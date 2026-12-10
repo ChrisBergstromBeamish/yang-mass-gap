@@ -1,43 +1,656 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The where, when, what geometry</title>
-<style>
-  :root {
-    --bg: #fbfaf7; --fg: #1f2328; --muted: #5b6470; --rule: #d9d6cf;
-    --card: #ffffff; --accent: #1d5c8f; --pending: #8a6d1f;
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Where, when and what: seven candidate internal spaces, explicit wave samples, attribute readouts, minimal proof chains and a checked Lean appendix."><title>Where, when and what</title><style>
+:root{color-scheme:light;--ink:#192e38;--muted:#536873;--paper:#faf9f5;--panel:#fff;--line:#d9e1e2;--accent:#087969;--soft:#e7f3ee;--gold:#956320;--code:#152c36;--codeink:#e8f0ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Georgia,'Times New Roman',serif}a{color:var(--accent);text-underline-offset:3px}header,main,footer{max-width:980px;margin:auto;padding:0 36px}header{padding-top:55px;padding-bottom:30px;border-bottom:1px solid var(--line)}.eyebrow,.meta,nav,button,select,label,th,.tag,figcaption,.small,.stepno,summary{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}h1{font-size:clamp(36px,5.3vw,61px);line-height:1.08;font-weight:500;letter-spacing:-.035em;margin:18px 0}h1 span{display:block;font-size:.52em;letter-spacing:-.01em;color:var(--muted);margin-top:16px}.lede{max-width:730px;font-size:22px;line-height:1.5}.meta,.small{font-size:13px;color:var(--muted)}nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:13px;margin-top:25px}nav a{text-decoration:none}main>section{padding:42px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}h2{font-size:29px;line-height:1.25;font-weight:500;margin:0 0 22px}h3{font-size:22px;line-height:1.35;margin:30px 0 10px}p{margin:0 0 17px}strong{font-weight:700}.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--soft);padding:4px 9px;margin-right:8px}.tag.open{background:#f4ead6;color:#795519}.formula{font-family:'Cambria Math','STIX Two Math',Georgia,serif;background:var(--panel);border-left:3px solid var(--accent);padding:20px 25px;margin:22px 0;font-size:21px;line-height:1.6;overflow-wrap:anywhere}.formula.target{background:var(--soft);font-size:25px}.formula .small{display:block;margin-top:8px}.math{font-family:'Cambria Math','STIX Two Math',Georgia,serif}.symbols{display:grid;grid-template-columns:75px 1fr;gap:8px 18px;margin:20px 0}.symbols dt{font-weight:700}.symbols dd{margin:0}.note{padding:15px 20px;background:#f0f2ee;margin:20px 0}.chain{list-style:none;padding:0;margin:25px 0}.chain li{display:grid;grid-template-columns:34px 1fr;gap:15px;padding:17px 0;border-top:1px solid var(--line)}.chain p{margin:5px 0 0}.stepno{font-size:13px;color:var(--accent);padding-top:5px}.page{margin-top:35px}.page-label{font:12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}.overview-intro{font-size:20px}.thought{border-left:2px solid var(--gold);padding-left:21px;margin:25px 0}.thought h4{font-size:18px;margin:0 0 8px}.thought p{margin-bottom:0}figure{margin:25px 0;background:var(--panel);padding:24px;border:1px solid var(--line)}figcaption{font-size:13px;line-height:1.6;color:var(--muted);margin-top:15px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}button,select{font-size:14px;padding:9px 13px;border:1px solid #9fafb3;background:var(--paper);color:var(--ink);border-radius:5px;min-height:42px;cursor:pointer}button:hover{background:var(--soft)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8ac9b4;outline-offset:3px}.controls label{font-size:13px}.controls input{max-width:100%;accent-color:var(--accent)}.external{width:100%;height:90px;display:block}.external path,.trace{fill:none;stroke:var(--accent);stroke-width:2}.baseline{stroke:#c2cdce;stroke-width:1}.packet{fill:var(--accent)}.slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}.slot{min-width:0;text-align:center;background:var(--paper);padding:10px 3px}.slot svg{width:100%;height:56px;display:block}.slot b{font:14px system-ui,sans-serif}.slot small{font:10px/1.3 system-ui,sans-serif;color:var(--muted);display:block}.trace.second{stroke:var(--gold);stroke-dasharray:4 3}.readout{font:14px/1.5 system-ui,sans-serif;margin-top:17px;min-height:44px}.stage{padding:19px 20px;background:var(--soft);min-height:155px}.stage h4{font:600 17px system-ui,sans-serif;margin:0 0 10px}.stage p{margin:0}.steps{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.steps button[aria-pressed="true"]{background:var(--ink);color:white}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;font-weight:600;color:var(--muted)}td:first-child{font-weight:600}.open-text{color:var(--gold)}details{margin:20px 0;border:1px solid var(--line);background:var(--panel)}summary{padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600}details>div{padding:0 20px 20px}pre{margin:0;white-space:pre;overflow-x:auto;background:var(--code);color:var(--codeink);padding:24px;font:12.5px/1.65 Consolas,'Courier New',monospace;tab-size:2}code{font-family:Consolas,'Courier New',monospace;font-size:.88em}.check-list{padding-left:24px}.check-list li{margin-bottom:10px}.result{border-top:2px solid var(--accent);padding-top:18px;margin-top:25px}.references{font-size:14px}.references li{margin-bottom:10px}footer{padding-top:25px;padding-bottom:40px;font-size:13px;color:var(--muted)}.print-note{display:none}.animate-change{animation:arrive .3s ease-out}@keyframes arrive{from{transform:translateY(8px)}to{transform:translateY(0)}}
+@media(max-width:620px){header,main,footer{padding-left:20px;padding-right:20px}header{padding-top:35px}body{font-size:16px}main>section{padding:30px 0}.formula,.formula.target{font-size:19px;padding:16px}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}figure{padding:15px}h2{font-size:25px}.symbols{grid-template-columns:55px 1fr}th,td{padding:9px 8px}pre{font-size:11px;padding:16px}.lede{font-size:20px}.stage{min-height:205px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.animate-change{animation:none}}
+@media print{@page{size:A4;margin:18mm}body{background:white;color:#172a32;font-size:10.5pt;line-height:1.45}header,main,footer{max-width:none;padding-left:0;padding-right:0}header{padding-top:0}h1{font-size:32pt}h2{font-size:19pt}h3{font-size:15pt}nav,.controls,.steps,.download{display:none}.page{break-before:page;margin-top:0}.page h3{margin-top:10px}main>section{padding:22px 0}#overview{border:0;padding-top:0}#derivations{break-before:page}.formula,.formula.target{font-size:14pt;margin:12px 0;padding:12px 15px}figure{padding:12px;margin:14px 0;break-inside:avoid}.slots{grid-template-columns:repeat(7,minmax(0,1fr))}.thought{margin:14px 0}.thought h4{font-size:12pt}.page-label{font-size:9pt}.overview-intro{font-size:12pt}p{margin-bottom:10px}h2,h3,h4{break-after:avoid}tr,li{break-inside:avoid}details:not([open])>div{display:block}pre{white-space:pre-wrap;overflow:visible;background:#f0f2ef;color:#172a32;font-size:7.5pt;line-height:1.3}.print-note{display:block}a{color:inherit}.stage{min-height:0}.readout{min-height:0}.references{font-size:9pt}}
+
+.fraction{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.4;margin:0 .3em;font-size:.9em}.fraction>span:first-child{border-bottom:1px solid currentColor;padding:0 .3em .15em}.fraction>span:last-child{padding:.1em .3em 0}.prob-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.prob-cell{text-align:center;font:14px/1.5 system-ui,sans-serif}.prob-cell b,.prob-cell span,.prob-cell output{display:block}.prob-cell span{font-size:12px;color:var(--muted)}.bartrack{height:120px;background:#edf2ef;position:relative;margin:12px 0}.prob-bar{position:absolute;bottom:0;width:100%;background:var(--accent);height:20%}.prob-cell output{font-variant-numeric:tabular-nums;font-weight:600}.controls output{font-variant-numeric:tabular-nums}.controls label{max-width:100%}.controls input[type=range]{width:210px;max-width:100%;min-height:24px}.controls input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin-right:7px}#force-chart{display:block;width:100%;height:270px;overflow:visible}#force-chart text{font:12px system-ui,sans-serif;fill:var(--muted)}.chart-grid{stroke:var(--line);stroke-width:1}.chart-force{fill:none;stroke:var(--accent);stroke-width:2.5}.chart-point{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-dasharray:6 5}.chart-marker-line{stroke:#9cb4ac;stroke-width:1;stroke-dasharray:3 4}.chart-marker{fill:var(--accent);stroke:var(--paper);stroke-width:2}.legend{display:flex;gap:12px 22px;flex-wrap:wrap;font:12px system-ui,sans-serif;color:var(--muted);margin:10px 0}.legend span{display:inline-flex;gap:8px;align-items:center}.swatch{display:inline-block;width:22px;height:0;border-top:2px solid var(--accent)}.swatch.dashed{border-top:2px dashed var(--gold)}td{overflow-wrap:anywhere}.formula{overflow-wrap:anywhere}.article-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-family:system-ui,sans-serif}.related{font:13px system-ui,sans-serif;padding-top:10px}.lean-scope{font-size:14px}.math{font-style:normal}
+@media(max-width:620px){.prob-cells{gap:10px}.bartrack{height:100px}.fraction{font-size:.84em}.formula.target{font-size:18px}.formula{font-size:18px}#force-chart text{font-size:12px}.table-wrap table{font-size:13px}}
+@media print{.bartrack{height:80px}.formula .fraction{font-size:.85em}.page{break-before:page}.page-label{margin-top:0}.related{display:none}#force-chart{height:220px}.legend{font-size:9pt}.prob-cell{font-size:10pt}}
+
+.space-card{padding:24px 0 16px;border-top:1px solid var(--line);scroll-margin-top:20px}.space-heading{display:flex;gap:15px;align-items:center;margin:15px 0}.space-heading>b{display:grid;place-items:center;flex-shrink:0;width:42px;height:42px;background:var(--accent);color:white;font:22px system-ui,sans-serif;border-radius:50%}.space-heading h3{margin:0}.local-chain{padding-left:24px}.local-chain li{padding-left:5px;margin:11px 0}.status-key{font:13px/1.9 system-ui,sans-serif;padding:16px 20px;background:#f0f2ee}.tag.checked{background:#e1eee9;color:#12654e}.carrier-diagram{display:block;width:100%;height:auto}.carrier-diagram text{font:14px system-ui,sans-serif;fill:var(--ink)}#standing-chart{display:block;width:100%;height:auto}#standing-chart text{font:12px system-ui,sans-serif;fill:var(--muted)}.formula.target{font-size:23px}.formula .small{font-size:13px}.symbols{grid-template-columns:95px 1fr}.meta{max-width:760px}.local-chain code{overflow-wrap:anywhere}.space-card p:last-child{margin-bottom:0}#appendix{break-before:page}
+@media(max-width:620px){.carrier-diagram text{font-size:15px}.space-heading h3{font-size:20px}.formula.target{font-size:19px}.symbols{grid-template-columns:65px 1fr}.status-key{padding:13px}.space-heading{gap:10px}.space-heading>b{width:34px;height:34px;font-size:19px}}
+@media print{.space-card{padding:14px 0}.space-heading>b{width:28px;height:28px;font-size:14px}.formula.target{font-size:14pt}.formula .small{font-size:8pt}.status-key{font-size:9pt}.carrier-diagram{max-height:45mm}#standing-chart{max-height:42mm}.local-chain li{margin:7px 0}.space-heading h3{font-size:14pt}.page{break-before:page}#overview-three{break-after:page}}
+</style></head>
+<body><header><div class="eyebrow">Geometry, Granularity and Collapse · Foundation for the overlap articles</div>
+<h1>Where, when and what<span>One candidate internal space for each quark attribute</span></h1>
+<p class="lede">Where and when locate the whole. Internal standing waves supply its “what”. Here is the rationale, a mathematical sample for every working slot, and the proof each sample still needs.</p>
+<p class="meta">Working reconstruction · 10 December 2026 · Exact physical geometry open · 24 finite/rational Lean theorems checked</p>
+<nav aria-label="Contents"><a href="#premise">1 · Premise</a><a href="#target">2 · One test</a><a href="#chain">3 · Minimum chain</a><a href="#overview">4 · Three-page overview</a><a href="#derivations">5 · Seven spaces &amp; proofs</a><a href="#example">6 · Worked example</a><a href="#appendix">Appendix · Lean</a></nav></header>
+<main><section id="premise">
+<h2>1. The premise, in words and mathematics</h2>
+<p><strong>Where and when describe an event; what describes the internal wave state carried by the whole at that event.</strong> Our candidate geometry assigns a separate internal space to each attribute in the working quark catalogue. The exact spaces, their metrics, wave equations and physical admission rules remain to be selected.</p>
+<div class="formula">𝒢 = M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub><span class="small">Q: electric charge · S: spin · C: colour · F: flavour · I: inertia · G: gravitational coupling · E: charge coupling.</span></div>
+<p>The plus signs catalogue the spaces. They do not supply a product metric or make every combination of internal states a particle. The seven slots are the project's current candidate organisation. Their necessity, independence and completeness have not been proved. In particular, the inertia and coupling slots are proposed parts of this reconstruction, rather than a claim that established particle physics lists seven independent quark quantum numbers.</p>
+<p>Let <span class="math">M</span> be the external four-dimensional event manifold, locally labelled <span class="math">x = (t, <b>x</b>)</span>. Writing <span class="math">M³ + M¹</span> does not require its physical metric to be flat. Above each event, attribute <span class="math">a</span> has a fibre:</p>
+<div class="formula">π<sub>a</sub> : ℰ<sub>a</sub> → M, &nbsp; K<sub>a,x</sub> = π<sub>a</sub><sup>−1</sup>(x), &nbsp; Dπ<sub>a</sub>(v) = 0 for an internal tangent v.</div>
+<p>An internal displacement therefore leaves the external event unchanged. An internal length, if its selected form has one, is not automatically an external distance. The word “above” describes this mathematical association; it does not place tiny rooms beside a particle.</p>
+<p>For each slot, supply a support <span class="math">K<sub>a</sub></span>, field values <span class="math">V<sub>a</sub></span>, a wave family, an evolution law, an attribute readout and admission conditions. A state includes the field and its rate:</p>
+<div class="formula">s<sub>a</sub>(T) = (φ<sub>a</sub>(τ<sub>a</sub>(T), ·), ∂<sub>τₐ</sub>φ<sub>a</sub>(τ<sub>a</sub>(T), ·)),<br>z = (e<sub>z</sub>, (s<sub>a</sub><sup>z</sup>)<sub>a∈A</sub>), &nbsp; A = {Q,S,C,F,I,G,E}.</div>
+<p><span class="math">T</span> labels the whole history; <span class="math">τ<sub>a</sub></span> is the local time used in the internal equation. Their relation must be supplied by the whole's clock rules. The examples below use a fixed local clock, without asserting that all places share its rate.</p>
+<div class="note"><strong>The standing-wave premise.</strong> The proposal admits persistent “what” through suitable standing-wave histories and the grain's closure conditions. A generic wave equation also permits other solutions. Restricting physical particles to the selected family is a model premise to justify, not a conclusion from writing down an internal space.</div>
+</section>
+
+<section id="target">
+<h2>2. One formula to test</h2>
+<p><strong>Can one admitted whole realise all the required attributes of a quark share together?</strong> This follows the existing library's description of quarks as shares of observed wholes; it does not require a free, isolated quark.</p>
+<div class="formula target">∀ f ∈ {u,d,s,c,b,t}, &nbsp; ∃ Z ∈ ℋ<sub>adm</sub>, &nbsp; ∃ ξ ∈ Shares(Z) :<br>(R<sub>a</sub>(ξ; Z))<sub>a∈A</sub> ∈ 𝒟<sub>f</sub>.</div>
+<dl class="symbols"><dt>ℋ<sub>adm</sub></dt><dd>The whole histories admitted by the complete Geometry, Granularity and Collapse rules, including dynamics and conservation.</dd><dt>ξ</dt><dd>A share of that same whole, under a specified decomposition or restriction rule. Seven independently constructed examples do not establish this common share.</dd><dt>R<sub>a</sub></dt><dd>The attribute readout, which may depend on the share and its whole. A tensor or response law is allowed; every attribute need not be a scalar number.</dd><dt>𝒟<sub>f</sub></dt><dd>The independently specified allowed readout tuples for flavour f: measured calibrations and explicitly declared model requirements. An unknown response remains an open constraint; it is not assigned a measured value.</dd></dl>
+<p><span class="tag open">Open physical target</span> This is a proof-target schema until the readouts, share rule, admission rule and each <span class="math">𝒟<sub>f</sub></span> are frozen. Fix them before testing the witnesses. Choosing them afterwards to accept the examples would not reconstruct the attributes. Success establishes coverage; excluding additional unwanted states is a further test.</p>
+</section>
+
+<section id="chain">
+<h2>3. The minimum proof chain</h2>
+<ol class="chain">
+<li><span class="stepno">01</span><div><strong>Specify the attribute before selecting its space.</strong><p>Record what is read, its units, transformation rule and independent comparisons. Keep a measured value distinct from a proposed interpretation.</p></div></li>
+<li><span class="stepno">02</span><div><strong>Construct a mathematical carrier.</strong><p>Give <span class="math">K<sub>a</sub></span>, its measure and metric where needed, the field values and the wave equation. Exhibit a nonzero standing solution and define its field-and-rate state.</p></div></li>
+<li><span class="stepno">03</span><div><strong>Calculate the readout.</strong><p>Derive its transformation, sign, conservation or response properties. Identify calibration constants explicitly.</p></div></li>
+<li><span class="stepno">04</span><div><strong>Apply granularity to the actual cycles.</strong><p>Specify the cycle and its phase-action relation, then check the allowed values. Integer mode labels alone do not set a minimum nonzero amplitude.</p></div></li>
+<li><span class="stepno">05</span><div><strong>Assemble one compatible whole.</strong><p>Verify every restriction, clock relation, cross-space coupling, conserved total and collapse condition on the same history. A list of valid modes is only a candidate assignment.</p></div></li>
+<li><span class="stepno">06</span><div><strong>Test the fixed target.</strong><p>Calculate all seven readouts of a specified share and compare them with <span class="math">𝒟<sub>f</sub></span>. Repeat over the required flavours without altering the admission rule.</p></div></li>
+</ol>
+<p>Each internal space has its own short chain in Section 5. Those local chains feed this common assembly step.</p>
+<div class="status-key"><span class="tag">Derived here</span> An analytic consequence of a stated sample. <span class="tag checked">Lean checked</span> Only the named finite or rational theorem. <span class="tag open">Lean unproved</span> Not formalised in this deliverable. <span class="tag open">Physical open</span> The sample has not been selected as nature's geometry.</div>
+</section>
+
+<section id="overview">
+<div class="page" id="overview-one"><div class="page-label">Overview · page 1 of 3</div>
+<h2>4. Why separate where, when and what?</h2>
+<p class="overview-intro">Knowing where something is and when it is there does not yet tell us what properties it carries.</p>
+<p>Imagine two preparations with the same external wave profile. Their charge readings differ. The external position and time labels alone cannot encode that difference. We need a further state variable. The proposal represents such variables through waves on internal spaces, with one working slot for each attribute.</p>
+<p>This is a constructive choice: an attribute becomes something we can calculate from a state. A signed winding might carry an electric reading; a doublet can carry a rotation response; a multi-component pattern can carry a colour or flavour reading. The geometry provides room for the pattern, the equation tells us how it evolves, and a specified readout connects the pattern to a comparison or measurement.</p>
+<div class="thought"><h4>Thought experiment · Two preparations, one external history</h4><p>Keep the location, clock and external profile fixed. Change a proposed internal charge mode from n = 2 to n = −1. The drawing of the path is unchanged; the calibrated charge reading changes from 2e/3 to −e/3. This shows how an internal description can work. Whether both choices can belong to admitted physical wholes is a separate calculation.</p></div>
+<figure aria-labelledby="carrier-caption">
+<div class="controls"><label for="attribute">Inspect a candidate space</label><select id="attribute"><option value="Q">Q · charge</option><option value="S">S · spin</option><option value="C">C · colour</option><option value="F">F · flavour</option><option value="I">I · inertia</option><option value="G">G · gravitational coupling</option><option value="E">E · charge coupling</option></select></div>
+<svg viewBox="0 0 760 180" class="carrier-diagram" role="img" aria-label="An external history and a selected internal fibre, with no external distance assigned to their association"><path d="M30 130 C190 55 310 170 450 105" fill="none" stroke="#087969" stroke-width="3"/><circle cx="276" cy="120" r="6" fill="#087969"/><path d="M282 116 Q380 42 510 72" fill="none" stroke="#9caaa9" stroke-dasharray="5 5"/><rect x="510" y="20" width="220" height="130" rx="12" fill="#e7f3ee" stroke="#c2d9d1"/><text x="35" y="160">Where and when · x = (t, x)</text><text x="530" y="50" id="fibre-title">K_Q · circle</text><text x="530" y="80" id="fibre-wave">φ = A eⁱⁿθ cos(ωτ)</text><text x="530" y="110" id="fibre-readout">q = en/3, for an occupied mode</text></svg>
+<div class="readout" id="attribute-note" aria-live="polite">A circle carries signed integer mode labels. The charge scale and the selection of physical labels remain inputs to test.</div>
+<figcaption id="carrier-caption">A catalogue browser, not a particle selector. The dashed association is a fibre over the event; it has no displayed external length. Changing the selected panel does not construct an admitted whole.</figcaption>
+</figure>
+<p>One internal space per attribute is a candidate starting point. If one reading is completely determined by the others, an additional independent space may be unnecessary. Conversely, two preparations with identical existing readings and a different new reading establish that the existing description is insufficient. Neither outcome yet determines the new space's topology or dimension.</p>
+</div>
+
+<div class="page" id="overview-two"><div class="page-label">Overview · page 2 of 3</div>
+<h3>How a wave can carry an attribute</h3>
+<p>A standing pattern retains its spatial shape while its time coordinate oscillates. On a circle, fitting the pattern around the support selects integer spatial labels. Those labels are discrete even when the amplitude can be made arbitrarily small. This distinction is essential to the proposed minimum floor: a lowest nonzero frequency and a lowest nonzero admitted action are different ingredients.</p>
+<p>The sample charge circle uses the orientation of a complex character. The spin and colour examples use transformation families on SU(2) and SU(3). The flavour example uses six discrete sites. The inertia and two response examples use distinct circle waves. These examples demonstrate mathematical carriers; they do not select the physical geometry. In particular, a six-site flavour space contains six labels because we put six sites into it.</p>
+<div class="thought"><h4>Thought experiment · Turn down a standing wave</h4><p>Keep the mode number, internal size and frequency fixed. Halve the amplitude. Its quadratic energy becomes one quarter as large. The pattern still fits. A positive energy floor therefore needs a physical restriction on the admitted action or amplitude, as well as control of the frequencies.</p></div>
+<figure aria-labelledby="mode-caption">
+<div class="controls"><label for="action-level">Action J/ℏ <input id="action-level" type="range" min="0" max="4" step="0.01" value="1"></label><output id="action-value" for="action-level">1.00</output><label><input id="grain" type="checkbox">Illustrate J = Nℏ admission</label><button id="animate" type="button">Animate</button></div>
+<svg id="standing-chart" viewBox="0 0 760 185" role="img" aria-label="The displacement and rate of a standing wave on an internal circle"><line x1="20" y1="85" x2="740" y2="85" stroke="#c2cdce"/><path id="displacement" fill="none" stroke="#087969" stroke-width="3"/><path id="rate" fill="none" stroke="#956320" stroke-width="2" stroke-dasharray="6 5"/><text x="22" y="170">0</text><text x="707" y="170">2π</text></svg>
+<p class="small">Solid: field · dashed: scaled rate · fixed n = 1 and ω = 1 in dimensionless illustration units.</p><p class="readout" id="energy-readout" aria-live="polite">Continuous family: J = 1.00; E = ωJ = 1.00.</p>
+<figcaption id="mode-caption">The checkbox illustrates an additional admission rule by snapping the action to nonnegative integer levels. It does not derive that rule. At a field node the rate can be nonzero; the state is then occupied. Zero action switches off both traces in this positive-frequency example.</figcaption>
+</figure>
+<p>Granularity can provide the missing action restriction if the selected physical cycle has the required phase-action relation. For a nonnegative modal action J, the explicit rule exp(2πiJ/ℏ) = 1 gives J = Nℏ. The choice of cycle, the link between its phase and action, and whether it closes separately or jointly across spaces must still be proved or adopted as named premises.</p>
+</div>
+
+<div class="page" id="overview-three"><div class="page-label">Overview · page 3 of 3</div>
+<h3>One whole, and why gravity needs this account</h3>
+<p>The seven panels belong to one proposed history. Their clocks, charges, energies and couplings must agree with that whole. In the library's quark picture, a share can carry a reading inside a whole even when it would fail admission by itself. This is why the reconstruction target asks for a share of an admitted whole.</p>
+<p>Gravity then has two distinct mathematical inputs. The overlap articles use an external profile and a source/response strength of the whole. An occupied internal state can contribute to that strength through a complete energy and response law. The gravitational-coupling space K<sub>G</sub> in the existing catalogue supplies an internal tidal response. Setting that receiver to zero removes this response; it does not by itself set the whole's external source to zero.</p>
+<div class="formula">External gravity input: &nbsp; ρ<sub>z</sub>(x) = μ<sub>z</sub> p<sub>z</sub>(x)<br>Internal tidal input: &nbsp; ℚ<sub>G</sub> = (κ<sub>G</sub>ν<sub>G</sub>²λ<sub>G</sub>D/2) eeᵀ.</div>
+<p class="small">The first line is the source bridge used by the overlap model, with p normalised and μ independently specified by the whole theory. The second line follows from the sample receiver action below. Identifying μ with complete energy divided by c² is an additional bridge, not a consequence of the catalogue.</p>
+<div class="thought"><h4>Thought experiment · An empty receiver in a nonempty whole</h4><p>Put the K<sub>G</sub> field and rate to zero while another sector remains occupied. The receiver's tidal tensor vanishes. Now evaluate the whole's external source law. If that law gives μ &gt; 0, the whole still gravitates. The same test must be made, with all admission checks, for a proposed particle whose entire “what” is empty.</p></div>
+<p>“No what” means that all internal fields and rates vanish throughout the history. It is stronger than zero electric charge, zero tidal reading or zero displacement at an instant. The dark-matter article uses this exact condition. Whether an admitted, non-vacuum history can satisfy it remains an existence problem.</p>
+<p>The proposed mass-floor route also becomes precise. First establish which admitted excitations require occupied internal states. Then establish a positive action floor and a positive frequency bound that is uniform over that class. Finally control the complete energy, including binding and cross-space contributions. The resulting bound is conditional until those bridges are supplied. Relating it to the Yang–Mills target would additionally require an identification with that theory's physical state space and dynamics.</p>
+<p><strong>This document's contribution is a common specification:</strong> each “what” slot has a mathematical candidate, a readout to calculate and a short list of remaining proof obligations. The next selection can replace a sample without changing the question it must answer.</p>
+</div>
+</section>
+
+<section id="derivations">
+<h2>5. Candidate spaces, derivations and local proof chains</h2>
+<p>All seven examples are illustrative. Relative to the older Part III choices, the charge circle, SU(3) colour support and six-point flavour support are alternative samples. They are not silent replacements of the interval, twisted circle and interval in those pages. The spin sphere and the three circle receivers retain the broad support types already explored. No final dimension count follows from this list.</p>
+
+<h3>5.1 A common wave specification</h3>
+<p>On a chosen support with measure dμ, let Y be a normalised spatial mode and let b(τ) be its temporal coordinate. A simple positive-frequency sample is:</p>
+<div class="formula">φ(τ,y) = b(τ)Y(y), &nbsp; ∫<sub>K</sub>|Y|² dμ = 1,<br>b̈ + ω²b = 0, &nbsp; E = (κ/2)(|ḃ|² + ω²|b|²), &nbsp; J = E/ω,<br>κ &gt; 0, &nbsp; ω &gt; 0.</div>
+<p>Differentiate E and substitute the mode equation to obtain dE/dτ = 0. Both terms are nonnegative, so E = 0 exactly when b = ḃ = 0. Under b ↦ εb, E and J scale by ε². These statements apply to this fixed quadratic mode. They neither select its physical constants nor prove a positive action floor.</p>
+<p>For geometric wave equations one may use <span class="math">∂²<sub>τ</sub>φ − ν²Δ<sub>K</sub>φ + ω₀²φ = 0</span>. An eigenmode <span class="math">−Δ<sub>K</sub>Y = λY</span> then has <span class="math">ω² = ν²λ + ω₀²</span>. The metric, boundary conditions, inclusion of zero modes and any term ω₀ remain declared choices. The continuum spectral statements here are <span class="tag open">Lean unproved in this file</span>.</p>
+
+<article class="space-card" id="space-q"><div class="space-heading"><b>Q</b><h3>5.2 Electric charge · an oriented circle mode</h3></div>
+<p>Choose <span class="math">K<sub>Q</sub> = ℝ/(2πℤ)</span>, <span class="math">dμ = dθ/(2π)</span>, complex-valued fields and modes <span class="math">Y<sub>n</sub>(θ) = exp(inθ)</span>. A candidate separated standing state is <span class="math">φ = A Y<sub>n</sub> cos(ω<sub>n</sub>τ)</span>, with its rate included. Its real and imaginary components have fixed spatial shapes.</p>
+<div class="formula">Y<sub>n</sub>(θ + 2π) = Y<sub>n</sub>(θ) ⇔ n ∈ ℤ,<br>−∂²<sub>θ</sub>Y<sub>n</sub> = n²Y<sub>n</sub>, &nbsp; ω<sub>n</sub>² = ω₀² + ν<sub>Q</sub>²n²,<br>q(s<sub>n</sub>) = en/3 for an occupied pure-mode sector; &nbsp; q(0) = 0.</div>
+<p>For the first equivalence, begin with real n: periodicity requires exp(2πin) = 1. The integer label follows. The factor e/3 is a calibration, and selecting n = 2 or −1 is a proposed assignment. Neither follows from periodicity. “Occupied” refers to a nonzero mode amplitude across its history, not the instantaneous displacement at a node. A mixed-mode charge rule has to be defined separately.</p>
+<ol class="local-chain"><li><strong>Periodicity → integer label.</strong> Derived for these characters; <span class="open-text">continuum Lean unproved.</span></li><li><strong>Label → charge reading.</strong> Declare q = en/3 on the occupied sector; <span class="open-text">physical normalisation open.</span></li><li><strong>Compute the proposed labels.</strong> n = 2 gives 2e/3; n = −1 gives −e/3. <code>charge_up_down</code>: <span class="tag checked">Lean checked</span></li><li><strong>Close and assemble.</strong> Select allowed cycles, exclude unwanted charge sectors and realise the labels as shares of the same admitted wholes. <span class="open-text">Lean unproved · physical open.</span></li></ol>
+<p>A nonzero n = 0 mode has zero charge in this sample. With ω₀ &gt; 0 it can carry positive energy. Thus zero charge does not imply zero internal state; <code>neutral_occupied_has_zero_readout</code> checks an exact finite version.</p>
+</article>
+
+<article class="space-card" id="space-s"><div class="space-heading"><b>S</b><h3>5.3 Spin · a sample doublet on SU(2)</h3></div>
+<p>Choose <span class="math">K<sub>S</sub> = SU(2) ≅ S³</span>, normalised Haar measure and a complex two-component field. A sample spatial family is <span class="math">Y<sub>χ</sub>(g) = gχ</span>, where <span class="math">χ†χ = 1</span>. Its norm integral is one. On the unit round three-sphere its component functions have Laplacian eigenvalue 3; this supplies a standing mode under the common equation.</p>
+<div class="formula">R<sub>z</sub>(α) = diag(e<sup>−iα/2</sup>, e<sup>iα/2</sup>),<br>R<sub>z</sub>(2π)χ = −χ, &nbsp; R<sub>z</sub>(4π)χ = χ,<br>S<sub>z</sub> = (ℏ/2) diag(1, −1), &nbsp; s<sub>z</sub>(χ) = χ†S<sub>z</sub>χ.</div>
+<p>The coefficient basis (1,0) and (0,1) gives projection readings +ℏ/2 and −ℏ/2. A general normalised coefficient gives a continuous mean reading between them. A rule for individual measurement outcomes is an additional collapse statement. The sign after 2π is detectable relative to a phase reference; an isolated ray is unchanged by a common sign.</p>
+<ol class="local-chain"><li><strong>Support → doublet family.</strong> Specify SU(2), its metric and the fundamental transformation; <span class="open-text">geometric Lean unproved.</span></li><li><strong>Rotation → sign and return.</strong> The displayed matrices give the 2π/4π law. <code>spin_two_flips</code> and <code>spin_one_flip_nontrivial</code> check only the rational sign action. <span class="tag checked">Lean checked, limited scope</span></li><li><strong>Doublet → spin readout.</strong> The stated tensor gives ±ℏ/2 on its two basis vectors; <span class="open-text">complex tensor Lean unproved.</span></li><li><strong>Readout → admitted share.</strong> Select the representation and external-rotation bridge, then derive how a share inherits the whole's reading. <span class="open-text">Lean unproved · physical open.</span></li></ol>
+<p>The existing share account does not establish an independently assigned spin 1/2 for every quark. This sample demonstrates a doublet carrier, while leaving the whole/share interpretation to the reconstruction.</p>
+</article>
+
+<article class="space-card" id="space-c"><div class="space-heading"><b>C</b><h3>5.4 Colour · a triplet family on SU(3)</h3></div>
+<p>Choose <span class="math">K<sub>C</sub> = SU(3)</span>, normalised Haar measure, a chosen bi-invariant metric, and <span class="math">Y<sub>z</sub>(g) = gz</span> with <span class="math">z ∈ ℂ³</span>, <span class="math">z†z = 1</span>. The matrix coefficients supply a finite mode family. Their Laplacian eigenvalue λ<sub>fund</sub> &gt; 0 depends on the metric normalisation; a standing solution has <span class="math">ω² = ν<sub>C</sub>²λ<sub>fund</sub> + ω₀²</span>.</p>
+<div class="formula">Π<sub>C</sub> = zz†, &nbsp; Q<sub>C</sub> = Π<sub>C</sub> − ⅓I₃,<br>Π<sub>C</sub>² = Π<sub>C</sub>, &nbsp; tr Π<sub>C</sub> = 1, &nbsp; Q<sub>C</sub>† = Q<sub>C</sub>, &nbsp; tr Q<sub>C</sub> = 0,<br>z ↦ Uz ⇒ Q<sub>C</sub> ↦ UQ<sub>C</sub>U†, &nbsp; U ∈ SU(3).</div>
+<p>For example, <span class="math">(zz†)² = z(z†z)z† = zz†</span>. Unitarity preserves the normalisation. Quotienting the normalised coefficient states by common phase gives <span class="math">ℂP²</span>; this is the ray space of this family, not a second support silently replacing K<sub>C</sub>. The traceless Hermitian tensor has eight real components, which are not eight simultaneously sharp classical charges.</p>
+<ol class="local-chain"><li><strong>Support → triplet mode family.</strong> Define the measure, metric and transformation law; <span class="open-text">Lie-group and spectral Lean unproved.</span></li><li><strong>Normalisation → covariant tensor.</strong> The displayed algebra gives the projector and traceless tensor; <span class="open-text">full complex-matrix Lean unproved.</span></li><li><strong>Check a finite symmetry.</strong> Cyclically permuting three rational coefficients preserves their squared norm and returns after three cycles. <code>colour_cycle_preserves_weight</code>, <code>colour_three_cycles</code>: <span class="tag checked">Lean checked</span></li><li><strong>Tensor → physical colour.</strong> Derive the interactions, local comparison law and admissible composites. A triplet alone proves neither confinement nor a colour force. <span class="open-text">Lean unproved · physical open.</span></li></ol>
+<p>The conventional red, green and blue names label a chosen coefficient basis. The earlier twisted-circle candidate may illustrate half-integer mode spacing, but does not by itself supply this SU(3) structure. Selecting between carriers requires the attribute constraints.</p>
+</article>
+
+<article class="space-card" id="space-f"><div class="space-heading"><b>F</b><h3>5.5 Flavour · six discrete sites</h3></div>
+<p>Choose the finite support <span class="math">K<sub>F</sub> = {u,d,c,s,t,b}</span>, counting measure and complex coordinates <span class="math">a = (a<sub>f</sub>) ∈ ℂ⁶</span>. This is a simple internal geometry with six sites and no assumed continuous flavour symmetry.</p>
+<div class="formula">Y<sub>f</sub>(g) = δ<sub>fg</sub>, &nbsp; ⟨Y<sub>f</sub>,Y<sub>g</sub>⟩ = δ<sub>fg</sub>,<br>ä + Ω<sub>F</sub>²a = 0, &nbsp; Ω<sub>F</sub>² = diag(ω<sub>u</sub>²,ω<sub>d</sub>²,ω<sub>c</sub>²,ω<sub>s</sub>²,ω<sub>t</sub>²,ω<sub>b</sub>²),<br>P<sub>f</sub> = Y<sub>f</sub>Y<sub>f</sub>†, &nbsp; B<sub>f</sub> = |a<sub>f</sub>|² + |ȧ<sub>f</sub>|²/ω<sub>f</sub>², &nbsp; w<sub>f</sub> = B<sub>f</sub>/Σ<sub>g</sub>B<sub>g</sub>.</div>
+<p>For the independent fixed oscillators, each B<sub>f</sub> is conserved. With positive frequencies the denominator is positive exactly when the field-and-rate state is occupied, including at a displacement node. A pure occupied site gives one flavour weight equal to one and the others zero. The six frequencies are positive parameters, not a predicted mass hierarchy. Mixing requires additional evolution terms and compatibility with the other sectors.</p>
+<ol class="local-chain"><li><strong>Finite support → distinct sectors.</strong> Six basis labels are different. <code>flavour_labels_injective</code>: <span class="tag checked">Lean checked</span></li><li><strong>Sector → mode and reading.</strong> Solve each oscillator and calculate the projector weights; <span class="open-text">continuum Lean unproved.</span></li><li><strong>Compare with charge.</strong> Distinct u and c labels can share charge 2/3 in the calibration. <code>distinct_flavours_same_charge</code>: <span class="tag checked">Lean checked</span></li><li><strong>Assemble and select.</strong> Enforce the charge/flavour relations, derive permitted transitions and justify why six sectors are required. <span class="open-text">Lean unproved · physical open.</span></li></ol>
+<p>The construction contains six sectors because six were specified. The charge calibration alone does not distinguish all six; it also does not prove that a separate flavour geometry is the unique way to supply the missing information.</p>
+</article>
+
+<article class="space-card" id="space-i"><div class="space-heading"><b>I</b><h3>5.6 Inertia · a positive internal energy store</h3></div>
+<p>Choose a distinct circle <span class="math">K<sub>I</sub> = S¹</span>, normalised measure and a real mean-zero field. The normalised modes <span class="math">Y<sub>n</sub> = √2 cos(nθ)</span>, <span class="math">n ≥ 1</span>, have <span class="math">ω<sub>n</sub> = nν<sub>I</sub></span>. The sine family supplies the companion modes; one cosine mode suffices for this example.</p>
+<div class="formula">φ<sub>I</sub> = b(τ)Y<sub>n</sub>, &nbsp; b̈ + ω<sub>n</sub>²b = 0,<br>E<sub>I</sub> = (κ<sub>I</sub>/2)(ḃ² + ω<sub>n</sub>²b²), &nbsp; J<sub>I</sub> = E<sub>I</sub>/ω<sub>n</sub>,<br>m<sub>I,store</sub> := E<sub>I</sub>/c² = α<sub>I</sub>J<sub>I</sub>, &nbsp; α<sub>I</sub> = ω<sub>n</sub>/c² &gt; 0.</div>
+<ol class="local-chain"><li><strong>Mean-zero circle → positive mode frequency.</strong> With fixed ν<sub>I</sub> &gt; 0 and n ≥ 1, ω<sub>n</sub> ≥ ν<sub>I</sub>; <span class="open-text">spectral Lean unproved.</span></li><li><strong>Equation → conserved positive store.</strong> Differentiation gives Ė<sub>I</sub> = 0 and E<sub>I</sub> = 0 iff b = ḃ = 0; <span class="open-text">analytic Lean unproved.</span></li><li><strong>Store → candidate inertia contribution.</strong> Given α<sub>I</sub> &gt; 0, m &gt; 0 for J &gt; 0 and m = 0 iff J = 0. <code>inertia_positive</code>, <code>inertia_zero_iff</code>: <span class="tag checked">Lean checked</span></li><li><strong>Contribution → whole inertia.</strong> Derive the complete momentum-response law, including other sectors and binding. Select the allowed action and scale. <span class="open-text">Lean unproved · physical open.</span></li></ol>
+<p>This definition does not identify the displayed contribution with the whole inertial mass. It also does not enforce J<sub>I</sub> = Nℏ; that would be a further granularity condition.</p>
+</article>
+
+<article class="space-card" id="space-g"><div class="space-heading"><b>G</b><h3>5.7 Gravitational coupling · the existing tidal receiver</h3></div>
+<p>Preserve the current library's candidate: a real mean-zero circle field u, with a marked external unit direction e and a symmetric tidal tensor 𝒯. Use <span class="math">dμ = dθ/(2π)</span>. The tide and direction are held fixed for the following conserved-mode calculation.</p>
+<div class="formula">h<sub>e</sub> = eᵀ𝒯e, &nbsp; F<sub>G</sub> = 1 + λ<sub>G</sub>h<sub>e</sub> &gt; 0,<br>L<sub>G</sub> = (κ<sub>G</sub>/2)∫(u̇² − ν<sub>G</sub>²F<sub>G</sub>u<sub>θ</sub>²)dμ,<br>u = b(τ)√2 cos(nθ), &nbsp; n ≥ 1,<br>b̈ + Ω<sub>n</sub>²b = 0, &nbsp; Ω<sub>n</sub>² = n²ν<sub>G</sub>²F<sub>G</sub>,<br>E<sub>G</sub> = (κ<sub>G</sub>/2)(ḃ² + Ω<sub>n</sub>²b²), &nbsp; D = ∫u<sub>θ</sub>²dμ = n²b².</div>
+<p>Varying the action gives the mode equation. Differentiate the energy with respect to the tidal tensor at fixed canonical state. Since a symmetric variation H changes h<sub>e</sub> by eᵀHe, the response is:</p>
+<div class="formula">ℚ<sub>G</sub> := ∂E<sub>G</sub>/∂𝒯 = −∂L<sub>G</sub>/∂𝒯 = (κ<sub>G</sub>ν<sub>G</sub>²λ<sub>G</sub>D/2) eeᵀ.<br>For time-varying F<sub>G</sub>: &nbsp; dE<sub>G</sub>/dτ = (κ<sub>G</sub>ν<sub>G</sub>²/2) Ḟ<sub>G</sub>D.</div>
+<p>Thus a changing tide exchanges energy with the receiver. The sign of λ<sub>G</sub> is not fixed here. The positivity condition is F<sub>G</sub> &gt; 0; it must not be replaced by an unjustified assumption that the tide is nonnegative. λ<sub>G</sub> has the reciprocal units needed to make λ<sub>G</sub>h<sub>e</sub> dimensionless.</p>
+<ol class="local-chain"><li><strong>Action → tidal-dependent wave equation.</strong> Variation yields the displayed equation; <span class="open-text">continuum Lean unproved in this deliverable.</span></li><li><strong>Positive stiffness → positive mode energy.</strong> For F<sub>G</sub> &gt; 0 the quadratic form is positive. The algebraic Ω² formula, its zero-coupling limit and its shift are checked in <code>tidal_frequency_nonnegative</code> and the companion G theorems. <span class="tag checked">Lean checked, algebra only</span></li><li><strong>Differentiate → tidal tensor and work exchange.</strong> The derivation above fixes the sign and factors; <span class="open-text">tensor/calculus Lean unproved here.</span></li><li><strong>Receiver → admitted whole response.</strong> Select the constants, define the tide from the external theory and derive motion when the store changes. <span class="open-text">Lean unproved · physical open.</span></li></ol>
+<p>When u = u̇ = 0, D = 0 and the receiver's tidal response is zero. At b = 0 but ḃ ≠ 0 the same instantaneous response vanishes while the state is occupied. The external source μ and the fall of the whole are separate calculations. Neither is set to zero by this receiver equation.</p>
+</article>
+
+<article class="space-card" id="space-e"><div class="space-heading"><b>E</b><h3>5.8 Charge coupling · a separate response coefficient</h3></div>
+<p>Choose another real mean-zero circle <span class="math">K<sub>E</sub></span>, with a positive-frequency mode and conserved action <span class="math">J<sub>E</sub> = E<sub>E</sub>/ω<sub>E</sub></span> in the absence of external driving. A concrete illustrative response map is:</p>
+<div class="formula">g<sub>E</sub>(s<sub>E</sub>) := J<sub>E</sub>/J<sub>*</sub>, &nbsp; J<sub>*</sub> &gt; 0,<br>U<sub>E</sub> = q<sub>Q</sub> g<sub>E</sub> Φ<sub>ext</sub>, &nbsp; q<sub>eff</sub> = ∂U<sub>E</sub>/∂Φ<sub>ext</sub> = q<sub>Q</sub>g<sub>E</sub>.</div>
+<p>The derivative holds the internal state and charge fixed. Here J<sub>*</sub> has action units; g<sub>E</sub> is dimensionless, and Φ<sub>ext</sub> has energy-per-charge units. This is a specified scalar interaction example, retaining the earlier library's separation between the charge reading and the interaction coefficient. It is not a derivation of the full electromagnetic interaction. If coupling changes J<sub>E</sub>, its dynamics and the exchanged energy must be included.</p>
+<ol class="local-chain"><li><strong>Circle → standing receiver state.</strong> Supply the oscillator dynamics as for I; <span class="open-text">continuum Lean unproved.</span></li><li><strong>State → coefficient.</strong> Define g<sub>E</sub> = J<sub>E</sub>/J<sub>*</sub>; <span class="open-text">physical choice and calibration open.</span></li><li><strong>Coefficient × charge → scalar response.</strong> q = 0 gives q<sub>eff</sub> = 0; if g<sub>E</sub> ≠ 0, the converse holds. <code>electric_neutral_response</code>, <code>electric_zero_iff_charge_zero</code>: <span class="tag checked">Lean checked</span></li><li><strong>Scalar response → complete electric law.</strong> Derive gauge-consistent dynamics, charge conservation and an independent test of this slot. <span class="open-text">Lean unproved · physical open.</span></li></ol>
+<p>If every observation reads only the product q<sub>Q</sub>g<sub>E</sub>, it does not independently determine both factors. An independent charge calibration or another response comparison is required to justify keeping these as distinct physical degrees of freedom.</p>
+</article>
+
+<h3>5.9 When does a new attribute require more information?</h3>
+<p>Let r collect existing readings and let b be a proposed additional reading. If two preparations agree in r and differ in b, no single function of r can recover b:</p>
+<div class="formula">[∃ x,y : r(x) = r(y) ∧ b(x) ≠ b(y)] ⇒ ¬∃ f : b = f ∘ r.</div>
+<p>Proof: b = f ∘ r and r(x) = r(y) would imply b(x) = b(y), a contradiction. The generic implication is checked in Lean. This is an information test, not a proof that the additional data must occupy a separate manifold. It supplies a reason to retain a separate candidate slot while the geometric selection is open.</p>
+
+<h3>5.10 Join the spaces without granting arbitrary combinations</h3>
+<div class="formula">Checks(z) := ExternalAllowed(e<sub>z</sub>) ∧ [∀a, InternalAllowed<sub>a</sub>(s<sub>a</sub><sup>z</sup>)] ∧ Joint(z).<br>[∀z, Checks(z) ⇒ Admitted(z)] ∧ Checks(z<sub>*</sub>) ⇒ Admitted(z<sub>*</sub>).</div>
+<p>The last implication is elementary and checked by <code>assemble_with_admission_bridge</code>. Its premise is the actual admission bridge. It is not established by naming the checks. <span class="math">Joint</span> must contain the real cross-space equations, phase/clock relations, restriction maps and conservation conditions. It cannot simply mean “the displayed tuple is accepted”.</p>
+<div class="formula">EmptyWhat(z) ⇔ ∀a,T : φ<sub>a</sub><sup>z</sup>(T) = 0 ∧ ∂<sub>τₐ</sub>φ<sub>a</sub><sup>z</sup>(T) = 0.</div>
+<p><code>empty_iff_fields_and_rates_zero</code> checks this state-level equivalence. It neither supplies an admitted empty-what witness nor excludes one. A type of internal states, its zero state and an attribute readout must remain distinct.</p>
+
+<h3>5.11 The precise conditional floor</h3>
+<div class="formula">J ≥ J<sub>min</sub> &gt; 0, &nbsp; ω ≥ ω<sub>min</sub> &gt; 0, &nbsp; E<sub>complete</sub> ≥ ωJ<br>⇒ E<sub>complete</sub> ≥ ω<sub>min</sub>J<sub>min</sub> &gt; 0.</div>
+<p>The inequality is checked over rational quantities by <code>conditional_energy_floor</code>. Its real-number extension is elementary, but is not the theorem compiled in this package. The physical work is to establish its premises uniformly over the claimed class: a nonzero admitted action, no uncontrolled zero-frequency modes or unbounded internal sizes, and a complete-energy lower bound despite binding and coupling.</p>
+<p>At fixed frequency, allowing every positive action leaves no positive lower bound: for any proposed bound B &gt; 0, B/2 is smaller and positive. <code>continuous_action_has_no_positive_floor</code> checks that exact rational step. Quantising spatial labels does not remove this amplitude freedom.</p>
+<p>This internal-mode inequality is not by itself the Yang–Mills mass-gap theorem. The identification of state space, vacuum, complete energy and continuum dynamics would be a further proof. Observability alone supplies no exemption from a spectral target defined on all physical states of the chosen theory.</p>
+
+<h3>5.12 Formal proof register</h3>
+<div class="table-wrap"><table><thead><tr><th>Part of the chain</th><th>Checked here</th><th>Still unproved in this deliverable</th></tr></thead><tbody>
+<tr><td>Q</td><td>Calibrated rational charges; canonical empty label; neutral occupied example.</td><td>Circle spectral theory; selected charge rule, scale and admission.</td></tr>
+<tr><td>S</td><td>One nontrivial sign flip; two flips restore a rational four-coordinate state.</td><td>SU(2) topology; external rotation bridge; complex spin tensor; physical share reading.</td></tr>
+<tr><td>C</td><td>Cyclic permutation preserves a rational norm and closes after three steps.</td><td>SU(3), complex projectors, gauge dynamics and physical colour.</td></tr>
+<tr><td>F</td><td>Six distinct labels; same-charge distinct-flavour example.</td><td>Selection of six, frequencies, mixing and whole compatibility.</td></tr>
+<tr><td>I</td><td>Positive linear reading αJ and its zero criterion.</td><td>Oscillator calculus; inertia bridge and complete whole mass.</td></tr>
+<tr><td>G</td><td>Signed-tide frequency algebra; zero-coupling limits; zero-displacement response factor.</td><td>Action variation; tidal tensor calculus; whole motion and source bridge.</td></tr>
+<tr><td>E</td><td>Charge-times-strength response and zero criterion.</td><td>Selection of the coefficient and complete electromagnetic dynamics.</td></tr>
+<tr><td>Whole</td><td>Field/rate emptiness; conditional assembly; conditional energy floor; information test.</td><td>The reconstruction target and any physical existence, uniqueness or gap theorem.</td></tr>
+</tbody></table></div>
+<p>The appendix contains only completed Lean declarations. Open items above are proof obligations written in prose and mathematics; they are not hidden behind <code>sorry</code>, <code>admit</code> or extra physical axioms. Proof-status claims made by the public source pages are cited as source claims and have not been re-certified here.</p>
+</section>
+
+<section id="example">
+<h2>6. A worked candidate assignment</h2>
+<p>Choose local illustrative units <span class="math">ℏ = c = e = 1</span>. We compare up-type and down-type candidate shares. These are calculations within the samples, not fitted quark masses or admitted isolated particles.</p>
+<div class="table-wrap"><table><thead><tr><th>Slot</th><th>Up-type assignment</th><th>Down-type assignment</th><th>Calculated result</th></tr></thead><tbody>
+<tr><td>Q</td><td>Occupied n = 2 character</td><td>Occupied n = −1 character</td><td>q<sub>u</sub> = 2/3; q<sub>d</sub> = −1/3.</td></tr>
+<tr><td>S</td><td>Sample χ = (1,0)</td><td>Same sample χ</td><td>s<sub>z</sub> = 1/2 in the doublet model; whole/share identification pending.</td></tr>
+<tr><td>C</td><td>z = (1,0,0)</td><td>Same sample z</td><td>Q<sub>C</sub> = diag(2/3,−1/3,−1/3); colour basis conventional.</td></tr>
+<tr><td>F</td><td>Occupied site u</td><td>Occupied site d</td><td>Distinct flavour basis states.</td></tr>
+<tr><td>I</td><td>ω<sub>I</sub> = 2, J<sub>I</sub> = 1</td><td>Same demonstration values</td><td>E<sub>I</sub> = 2; m<sub>I,store</sub> = 2. Not the whole mass.</td></tr>
+<tr><td>G</td><td>u = u̇ = 0 on K<sub>G</sub></td><td>Same empty receiver</td><td>D = 0, ℚ<sub>G</sub> = 0; external gravity still to be evaluated.</td></tr>
+<tr><td>E</td><td>J<sub>E</sub> = J<sub>*</sub> = 1</td><td>Same demonstration values</td><td>g<sub>E</sub> = 1; q<sub>eff</sub> = 2/3 or −1/3.</td></tr>
+</tbody></table></div>
+<p>For the inertia row choose κ<sub>I</sub> = 1 and b(τ) = cos(2τ). Direct substitution gives <span class="math">E<sub>I</sub> = ½[4sin²(2τ) + 4cos²(2τ)] = 2</span> and <span class="math">J<sub>I</sub> = E<sub>I</sub>/2 = 1</span>. At τ = π/4, b = 0 while ḃ = −2: the field has crossed zero and the state is still occupied.</p>
+<p>If charge readouts add for the proposed whole's shares, the familiar arithmetic follows:</p>
+<div class="formula">q(uud) = 2(2/3) − 1/3 = 1, &nbsp; q(udd) = 2/3 − 2(1/3) = 0.</div>
+<p>This checks an additive charge assignment. It does not prove that either whole is admitted, select a physical colour state or derive its spin. In particular, the displayed colour coefficients must still satisfy the whole's colour constraints, and the share-spin rule must still be supplied.</p>
+<div class="result"><strong>What the example establishes:</strong> every slot has an explicit mathematical carrier and a calculable sample reading. <strong>The next physical calculation:</strong> choose one actual whole and solve its joint restrictions so the same share realises those readings. That common witness is the missing step between a catalogue and a reconstruction.</div>
+</section>
+
+<section id="appendix"><h2>Appendix A. Completed Lean proofs</h2>
+<p><span class="tag checked">Kernel checked</span> <strong>24 theorems</strong> in a self-contained module using <code>Std</code>, checked with <code>Lean 4.37.0-rc1</code>. The mathematical carrier is finite or rational. The code does not formalise the full manifolds, continuum wave equations or physical selection.</p>
+<p>Every theorem's axiom dependencies were inspected. They contain no <code>sorryAx</code> and no declared physical axioms; only Lean's ordinary foundational dependencies occur where needed. A proof using a stated admission bridge or energy bound proves a conditional implication, not those physical premises.</p>
+<p><button type="button" id="download-lean" class="download">Download the exact Lean source</button></p>
+<details><summary>Show the completed source · WhereWhenWhat.lean</summary><div><pre><code id="lean-source">import Std
+
+/-!
+# WhereWhenWhat: checked examples and conditional interfaces
+
+This Std-only file checks exact finite/rational examples. It does not construct
+the proposed manifolds, their wave operators, quantum field theory, or a physical
+admission law. In particular, rational slices of spin and colour representations
+are not formalizations of the full SU(2) and SU(3) geometry. Each theorem states
+its mathematical assumptions; no physical existence or Yang--Mills result is
+introduced as an axiom.
+-/
+
+namespace WhereWhenWhat
+
+inductive Attr where
+  | Q | S | C | F | I | G | E
+  deriving DecidableEq, Repr
+
+/- Q: a Fourier-mode label and an amplitude, with a unique representation of
+   the empty mode. The n=0 occupied mode is distinct from the zero field.
+   Its possible energy requires a separately specified onsite frequency. -/
+structure ChargeMode where
+  winding : Int
+  amplitude : Rat
+  zero_has_zero_winding : amplitude = 0 -&gt; winding = 0
+  deriving DecidableEq
+
+def zeroChargeMode : ChargeMode :=
+  { winding := 0, amplitude := 0, zero_has_zero_winding := fun _ =&gt; rfl }
+def occupiedChargeMode (n : Int) (a : Rat) (ha : a ≠ 0) : ChargeMode :=
+  { winding := n, amplitude := a, zero_has_zero_winding := fun h =&gt; (ha h).elim }
+def chargeInE (q : ChargeMode) : Rat :=
+  if q.amplitude = 0 then 0 else (q.winding : Rat) / 3
+def neutralOccupied : ChargeMode := occupiedChargeMode 0 1 (by decide)
+
+theorem empty_charge_mode_iff_zero_amplitude (q : ChargeMode) :
+    q = zeroChargeMode &lt;-&gt; q.amplitude = 0 := by
+  constructor
+  · intro h
+    exact congrArg ChargeMode.amplitude h
+  · intro h
+    have hw := q.zero_has_zero_winding h
+    cases q with
+    | mk n a hc =&gt;
+      simp only at h hw
+      cases h
+      cases hw
+      rfl
+
+theorem empty_charge_has_zero_readout : chargeInE zeroChargeMode = 0 := by
+  simp [chargeInE, zeroChargeMode]
+
+theorem charge_up_down :
+    chargeInE (occupiedChargeMode 2 1 (by decide)) = (2 : Rat) / 3 ∧
+    chargeInE (occupiedChargeMode (-1) 1 (by decide)) = -(1 : Rat) / 3 := by
+  simp only [chargeInE, occupiedChargeMode]
+  constructor &lt;;&gt; grind
+
+theorem neutral_occupied_has_zero_readout :
+    chargeInE neutralOccupied = 0 /\ neutralOccupied ≠ zeroChargeMode := by
+  constructor
+  · simp only [chargeInE, neutralOccupied, occupiedChargeMode]
+    grind
+  · intro h
+    have hh := congrArg ChargeMode.amplitude h
+    simp only [neutralOccupied, occupiedChargeMode, zeroChargeMode] at hh
+    grind
+
+/- S: four rational coordinates form a rational slice of a complex two-spinor.
+   Only the sign action is checked. Its physical interpretation as a full turn
+   requires the separately specified SU(2) representation and rotation map. -/
+structure Spinor where
+  a : Rat
+  b : Rat
+  c : Rat
+  d : Rat
+  deriving DecidableEq
+
+def zeroSpinor : Spinor := { a := 0, b := 0, c := 0, d := 0 }
+def spinFlip (s : Spinor) : Spinor :=
+  { a := -s.a, b := -s.b, c := -s.c, d := -s.d }
+
+theorem spin_two_flips (s : Spinor) : spinFlip (spinFlip s) = s := by
+  cases s
+  simp only [spinFlip, Spinor.mk.injEq]
+  grind
+
+theorem spin_one_flip_nontrivial (s : Spinor) (hs : s ≠ zeroSpinor) :
+    spinFlip s ≠ s := by
+  intro h
+  apply hs
+  cases s with
+  | mk a b c d =&gt;
+    simp only [spinFlip, Spinor.mk.injEq] at h
+    simp only [zeroSpinor, Spinor.mk.injEq]
+    grind
+
+/- C: the cyclic subgroup acting on a rational slice of a colour triplet. -/
+structure Colour where
+  r : Rat
+  g : Rat
+  b : Rat
+  deriving DecidableEq
+
+def zeroColour : Colour := { r := 0, g := 0, b := 0 }
+def colourNormSq (v : Colour) : Rat := v.r*v.r + v.g*v.g + v.b*v.b
+def cycleColour (v : Colour) : Colour := { r := v.g, g := v.b, b := v.r }
+
+theorem colour_cycle_preserves_weight (v : Colour) :
+    colourNormSq (cycleColour v) = colourNormSq v := by
+  simp only [colourNormSq, cycleColour]
+  grind
+
+theorem colour_three_cycles (v : Colour) :
+    cycleColour (cycleColour (cycleColour v)) = v := by
+  cases v
+  rfl
+
+/- F: six distinct basis labels; labels are not a claim that flavour is an
+   exact continuous symmetry or that mixing dynamics have been derived. -/
+inductive Flavour where
+  | up | down | charm | strange | top | bottom
+  deriving DecidableEq, Repr
+
+def flavourCode : Flavour -&gt; Fin 6
+  | .up =&gt; 0 | .down =&gt; 1 | .charm =&gt; 2
+  | .strange =&gt; 3 | .top =&gt; 4 | .bottom =&gt; 5
+
+theorem flavour_labels_injective (f g : Flavour) :
+    flavourCode f = flavourCode g -&gt; f = g := by
+  cases f &lt;;&gt; cases g &lt;;&gt; decide
+
+def flavourBasis (f : Flavour) : Flavour -&gt; Rat := fun g =&gt; if g = f then 1 else 0
+def flavourCharge : Flavour -&gt; Rat
+  | .up | .charm | .top =&gt; 2/3
+  | .down | .strange | .bottom =&gt; -1/3
+
+theorem distinct_flavours_same_charge :
+    Flavour.up ≠ Flavour.charm /\
+    flavourCharge .up = flavourCharge .charm /\
+    flavourBasis .up ≠ flavourBasis .charm := by
+  refine And.intro (by decide) (And.intro rfl ?_)
+  intro h
+  have hh := congrFun h Flavour.up
+  simp [flavourBasis] at hh
+
+/- I: a provisional readout of an internal nonnegative action coordinate.
+   The positive calibration alpha is supplied, not derived here. -/
+def inertialReadout (alpha action : Rat) : Rat := alpha * action
+
+theorem inertia_positive (alpha action : Rat)
+    (ha : 0 &lt; alpha) (hi : 0 &lt; action) :
+    0 &lt; inertialReadout alpha action := by
+  exact Rat.mul_pos ha hi
+
+theorem inertia_zero_iff (alpha action : Rat) (ha : 0 &lt; alpha) :
+    inertialReadout alpha action = 0 &lt;-&gt; action = 0 := by
+  unfold inertialReadout
+  grind
+
+/- G: a tidal frequency factor F_G=1+lambda*h. The scalar h is signed and the
+   stable regime F_G&gt;0 is an explicit condition. This response of an internal
+   wave is separate from an external gravitational source. -/
+def tidalFactor (lambda h : Rat) : Rat := 1 + lambda * h
+def bareOmegaSq (n : Int) (nu : Rat) : Rat := ((n : Rat) * nu) * ((n : Rat) * nu)
+def tidalOmegaSq (n : Int) (nu lambda h : Rat) : Rat :=
+  bareOmegaSq n nu * tidalFactor lambda h
+def tidalResponse (lambda derivativeWeight : Rat) : Rat := lambda * derivativeWeight
+
+theorem tidal_zero_coupling (h : Rat) : tidalFactor 0 h = 1 := by
+  simp only [tidalFactor]
+  grind
+
+theorem tidal_zero_field (lambda : Rat) : tidalFactor lambda 0 = 1 := by
+  simp only [tidalFactor]
+  grind
+
+theorem tidal_frequency_shift (n : Int) (nu lambda h : Rat) :
+    tidalOmegaSq n nu lambda h - bareOmegaSq n nu =
+      bareOmegaSq n nu * lambda * h := by
+  simp only [tidalOmegaSq, tidalFactor]
+  grind
+
+theorem tidal_frequency_nonnegative (n : Int) (nu lambda h : Rat)
+    (hf : 0 &lt; tidalFactor lambda h) : 0 &lt;= tidalOmegaSq n nu lambda h := by
+  have hs : 0 &lt;= bareOmegaSq n nu := by
+    unfold bareOmegaSq
+    rcases Rat.nonneg_total ((n : Rat) * nu) with hp | hn
+    · exact Rat.mul_nonneg hp hp
+    · have hh := Rat.mul_nonneg hn hn
+      grind
+  exact Rat.mul_nonneg hs (Rat.le_of_lt hf)
+
+theorem empty_gradient_has_zero_tidal_response (lambda : Rat) :
+    tidalResponse lambda 0 = 0 := by
+  simp [tidalResponse]
+
+/- E: coupling strength and charge readout are separate inputs. A vanishing
+   electric response can coexist with nonzero strength and occupied fields. -/
+def electricReadout (strength charge : Rat) : Rat := strength * charge
+
+theorem electric_neutral_response (strength : Rat) :
+    electricReadout strength (chargeInE neutralOccupied) = 0 := by
+  simp only [electricReadout, chargeInE, neutralOccupied, occupiedChargeMode]
+  grind
+
+theorem electric_zero_iff_charge_zero (strength charge : Rat)
+    (hg : strength ≠ 0) : electricReadout strength charge = 0 &lt;-&gt; charge = 0 := by
+  unfold electricReadout
+  grind
+
+/- The dependent family is bookkeeping, not an independently admissible
+   Cartesian product. Actual field histories, geometry and constraints are
+   still to be supplied. These are example coordinate/value types only. -/
+def SampleValue : Attr -&gt; Type
+  | .Q =&gt; ChargeMode | .S =&gt; Spinor | .C =&gt; Colour
+  | .F =&gt; (Flavour -&gt; Rat)
+  | .I =&gt; Rat
+  | .G =&gt; Rat
+  | .E =&gt; Rat
+
+def sampleZero : (a : Attr) -&gt; SampleValue a
+  | .Q =&gt; zeroChargeMode
+  | .S =&gt; zeroSpinor
+  | .C =&gt; zeroColour
+  | .F =&gt; (fun _ =&gt; 0)
+  | .I =&gt; (0 : Rat)
+  | .G =&gt; (0 : Rat)
+  | .E =&gt; (0 : Rat)
+
+universe u v w
+
+structure InternalState (V : Type u) where
+  field : V
+  rate : V
+
+def zeroState {V : Type u} (zero : V) : InternalState V :=
+  { field := zero, rate := zero }
+
+structure History (Time : Type u) (External : Type v) (Value : Attr -&gt; Type w) where
+  outside : Time -&gt; External
+  inside : (a : Attr) -&gt; Time -&gt; InternalState (Value a)
+
+variable {Time : Type u} {External : Type v} {Value : Attr -&gt; Type w}
+local notation &quot;Hist&quot; =&gt; History Time External Value
+
+def EmptyWhat (zero : (a : Attr) -&gt; Value a) (z : Hist) : Prop :=
+  forall a t, z.inside a t = zeroState (zero a)
+
+theorem empty_iff_fields_and_rates_zero (zero : (a : Attr) -&gt; Value a) (z : Hist) :
+    EmptyWhat zero z &lt;-&gt; forall a t,
+      (z.inside a t).field = zero a /\ (z.inside a t).rate = zero a := by
+  constructor
+  · intro h a t
+    exact And.intro (congrArg InternalState.field (h a t))
+      (congrArg InternalState.rate (h a t))
+  · intro h a t
+    obtain ⟨hf, hr⟩ := h a t
+    cases hs : z.inside a t with
+    | mk f r =&gt;
+      simp only [hs] at hf hr
+      cases hf
+      cases hr
+      rfl
+
+def WholeChecks
+    (externalAllowed : (Time -&gt; External) -&gt; Prop)
+    (internalAllowed : (a : Attr) -&gt; (Time -&gt; InternalState (Value a)) -&gt; Prop)
+    (joint : Hist -&gt; Prop) (z : Hist) : Prop :=
+  externalAllowed z.outside /\ (forall a, internalAllowed a (z.inside a)) /\ joint z
+
+theorem assemble_with_admission_bridge
+    (admitted : Hist -&gt; Prop)
+    (externalAllowed : (Time -&gt; External) -&gt; Prop)
+    (internalAllowed : (a : Attr) -&gt; (Time -&gt; InternalState (Value a)) -&gt; Prop)
+    (joint : Hist -&gt; Prop)
+    (bridge : forall z, WholeChecks externalAllowed internalAllowed joint z -&gt; admitted z)
+    (z : Hist) (he : externalAllowed z.outside)
+    (hi : forall a, internalAllowed a (z.inside a)) (hj : joint z) : admitted z := by
+  exact bridge z ⟨he, hi, hj⟩
+
+/- Standing-wave frequencies alone do not bound continuous amplitudes away
+   from zero. The next exact inequality requires both a positive action floor
+   and a positive frequency floor, plus control of the complete energy. -/
+theorem conditional_energy_floor
+    (energy omega action omegaMin actionMin : Rat)
+    (hw : 0 &lt; omegaMin) (ha : 0 &lt; actionMin)
+    (hwo : omegaMin &lt;= omega) (haa : actionMin &lt;= action)
+    (he : omega * action &lt;= energy) :
+    omegaMin * actionMin &lt;= energy /\ 0 &lt; omegaMin * actionMin := by
+  have ha0 : 0 &lt;= action := by grind
+  have hw0 : 0 &lt;= omegaMin := Rat.le_of_lt hw
+  have hdw : 0 &lt;= omega - omegaMin := by grind
+  have hda : 0 &lt;= action - actionMin := by grind
+  have h1 := Rat.mul_nonneg hdw ha0
+  have h2 := Rat.mul_nonneg hw0 hda
+  constructor
+  · grind
+  · exact Rat.mul_pos hw ha
+
+theorem continuous_action_has_no_positive_floor (bound : Rat) (hb : 0 &lt; bound) :
+    0 &lt; bound / 2 /\ bound / 2 &lt; bound := by
+  grind
+
+/- A distinguishability test for proposing an additional internal coordinate.
+   It rules out recovering the extra reading from existing readings alone;
+   it neither proves a new manifold exists nor specifies its geometry. -/
+theorem extra_reading_does_not_factor
+    {X : Type u} {Y : Type v} {Z : Type w}
+    (existing : X -&gt; Y) (extra : X -&gt; Z)
+    (h : Exists fun x =&gt; Exists fun y =&gt;
+      existing x = existing y /\ extra x ≠ extra y) :
+    Not (Exists fun f : Y -&gt; Z =&gt; extra = f ∘ existing) := by
+  obtain ⟨x, y, same, different⟩ := h
+  intro factors
+  obtain ⟨f, hf⟩ := factors
+  apply different
+  calc
+    extra x = f (existing x) := congrFun hf x
+    _ = f (existing y) := congrArg f same
+    _ = extra y := (congrFun hf y).symm
+
+end WhereWhenWhat
+
+#print axioms WhereWhenWhat.empty_charge_mode_iff_zero_amplitude
+#print axioms WhereWhenWhat.empty_charge_has_zero_readout
+#print axioms WhereWhenWhat.charge_up_down
+#print axioms WhereWhenWhat.neutral_occupied_has_zero_readout
+#print axioms WhereWhenWhat.spin_two_flips
+#print axioms WhereWhenWhat.spin_one_flip_nontrivial
+#print axioms WhereWhenWhat.colour_cycle_preserves_weight
+#print axioms WhereWhenWhat.colour_three_cycles
+#print axioms WhereWhenWhat.flavour_labels_injective
+#print axioms WhereWhenWhat.distinct_flavours_same_charge
+#print axioms WhereWhenWhat.inertia_positive
+#print axioms WhereWhenWhat.inertia_zero_iff
+#print axioms WhereWhenWhat.tidal_zero_coupling
+#print axioms WhereWhenWhat.tidal_zero_field
+#print axioms WhereWhenWhat.tidal_frequency_shift
+#print axioms WhereWhenWhat.tidal_frequency_nonnegative
+#print axioms WhereWhenWhat.empty_gradient_has_zero_tidal_response
+#print axioms WhereWhenWhat.electric_neutral_response
+#print axioms WhereWhenWhat.electric_zero_iff_charge_zero
+#print axioms WhereWhenWhat.empty_iff_fields_and_rates_zero
+#print axioms WhereWhenWhat.assemble_with_admission_bridge
+#print axioms WhereWhenWhat.conditional_energy_floor
+#print axioms WhereWhenWhat.continuous_action_has_no_positive_floor
+#print axioms WhereWhenWhat.extra_reading_does_not_factor
+</code></pre></div></details>
+<p class="small">Reproduce with the installed toolchain: <code>lean +leanprover/lean4:v4.37.0-rc1 WhereWhenWhat.lean</code>. The downloadable package includes the source and the build/axiom report.</p>
+</section>
+
+<section id="sources"><h2>Source connections</h2>
+<p>This is a new foundation document. It retains the project's seven-slot catalogue and whole/share distinction, gives replaceable mathematical samples, and states the bridge needed by the overlap articles. Source pages are working drafts; their assumptions and proof-status labels are not promoted to independently verified results here.</p>
+<ul class="references">
+<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/geometry-where-when-what/geometry-where-when-what.html">Where, when and what geometry</a> — external events, internal fibres, wholes, shares and overlaps.</li>
+<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-attributes/quark-attributes.html">The fundamental attributes of quarks</a> — current seven-space catalogue, share interpretation and the information test.</li>
+<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-standing-waves/particle-standing-waves.html">One whole and its standing waves</a> · <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/attr-standing-waves/attr-standing-waves.html">Standing-wave and closure conditions</a> — whole admission and phase/action requirements.</li>
+<li>Current internal-space carriers: <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-charge/space-charge.html">Q</a>, <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-spin/space-spin.html">S</a>, <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-colour/space-colour.html">C</a>, <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-flavour/space-flavour.html">F</a>, <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-inertia/space-inertia.html">I</a>, <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-gravitational-coupling/space-gravitational-coupling.html">G</a>, <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-charge-coupling/space-charge-coupling.html">E</a>.</li>
+<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-geometry/object-geometry.html">Geometry</a> · <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-granularity/object-granularity.html">Granularity</a> · <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-collapse/object-collapse.html">Collapse</a> — the eventual holders of selection and admission.</li>
+</ul><p class="small">Companion documents prepared in this discussion: <em>Curvature, wave amplitude and probability</em>, <em>Gravity from overlaps</em> and <em>Dark matter: a particle with no “what”</em>. This document adds their internal-state specification; it does not replace their force law or existence target.</p>
+</section>
+</main><footer>Where, when and what · The candidate carriers, physical identification and completed formal proofs are stated separately. All illustrations work offline.</footer><script>(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const cards = {
+    Q: ['K_Q · circle', 'φ = A eⁱⁿθ cos(ωτ)', 'q = en/3, occupied sector', 'A circle carries signed integer mode labels. The charge scale and the selection of physical labels remain inputs to test.'],
+    S: ['K_S · SU(2)', 'Yχ(g) = gχ; χ ∈ ℂ²', 'Sample doublet rotation', 'The example doublet changes sign after a 2π rotation and returns after 4π. Selecting it and assigning a share reading remain open.'],
+    C: ['K_C · SU(3)', 'Yz(g) = gz; z ∈ ℂ³', 'Q_C = zz† − I₃/3', 'The sample triplet gives a covariant traceless tensor. The interaction, local comparison rule and confinement do not follow from the support alone.'],
+    F: ['K_F · six sites', '{u, d, c, s, t, b}', 'Six basis-mode readings', 'Six sites demonstrate six distinct sectors. Their number, frequencies, mixing and joint charge constraints still need physical selection.'],
+    I: ['K_I · circle', 'φ = b(τ)√2 cos(nθ)', 'm_store = E_I/c²', 'A positive internal energy gives a candidate inertia contribution. The whole mass requires all energy and response terms.'],
+    G: ['K_G · tidal circle', 'Ω² = n²ν²(1 + λh)', 'ℚ_G ∝ λD eeᵀ', 'This receiver responds to a tide. Its empty state has zero tidal response; the whole’s external gravitational source is evaluated separately.'],
+    E: ['K_E · circle', 'g_E = J_E/J_*', 'q_eff = q_Q g_E', 'Charge and response strength are separate candidate readings. Their independence and the complete electric interaction remain to be established.']
+  };
+  byId('attribute').addEventListener('change', () => {
+    const c = cards[byId('attribute').value];
+    ['fibre-title','fibre-wave','fibre-readout','attribute-note'].forEach((id,i) => byId(id).textContent = c[i]);
+  });
+  let phase = 0, frame = null, lastTime = null, lastPaint = 0;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function currentAction() {
+    const raw = Number(byId('action-level').value);
+    return byId('grain').checked ? Math.round(raw) : raw;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #15181c; --fg: #e6e3dc; --muted: #a3aab3; --rule: #343a42;
-      --card: #1c2026; --accent: #7fb6e6; --pending: #d9b65c;
+  function plot() {
+    const action = currentAction();
+    // b amplitude sqrt(2J), Y = sqrt(2) cos(theta), kappa = omega = 1.
+    const amp = 2 * Math.sqrt(action);
+    const scale = 16;
+    let fieldPath = '', ratePath = '';
+    for (let i=0; i<=180; i++) {
+      const theta = i / 180 * 2 * Math.PI;
+      const x = 20 + i / 180 * 720;
+      const spatial = Math.cos(theta);
+      const field = amp * Math.cos(phase) * spatial;
+      const rate = -amp * Math.sin(phase) * spatial;
+      fieldPath += `${i ? 'L' : 'M'}${x.toFixed(2)},${(85-scale*field).toFixed(2)} `;
+      ratePath += `${i ? 'L' : 'M'}${x.toFixed(2)},${(85-scale*rate).toFixed(2)} `;
     }
+    byId('displacement').setAttribute('d',fieldPath);
+    byId('rate').setAttribute('d',ratePath);
+    byId('action-value').textContent = action.toFixed(2);
+    const tag = byId('grain').checked ? 'Illustrative admitted level' : 'Continuous family';
+    const text = `${tag}: J = ${action.toFixed(2)}; E = ωJ = ${action.toFixed(2)}. ${action === 0 ? 'Both field and rate are zero.' : 'The mode remains occupied throughout the cycle.'}`;
+    if (byId('energy-readout').textContent !== text) byId('energy-readout').textContent = text;
   }
-  html { background: var(--bg); }
-  body {
-    margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.25rem 4rem;
-    color: var(--fg); background: var(--bg);
-    font: 17px/1.6 Georgia, "Times New Roman", serif;
+  function stop() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null; lastTime = null; lastPaint = 0; byId('animate').textContent = motion.matches ? 'Advance phase' : 'Animate';
   }
-  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .4rem; }
-  a { color: var(--accent); }
-  .sub { color: var(--muted); margin: 0 0 1.8rem; }
-  .draft { font: 13px/1.4 system-ui, sans-serif; color: var(--pending); border: 1px solid var(--pending);
-           border-radius: 6px; padding: .5rem .75rem; margin-bottom: 1.8rem; }
-  .tocome { font: 14px/1.5 system-ui, sans-serif; color: var(--pending); font-style: italic; }
-</style>
-</head>
-<body>
-
-<p class="draft">Stub, 10 December 2026: this document is still to be written.</p>
-
-<h1>The where, when, what geometry</h1>
-
-<p class="sub">Yang–Mills mass gap, section 1: Gravity. Document 1.1. <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap#readme">All documents</a></p>
-
-<p class="tocome">To be written.</p>
-
-</body>
-</html>
+  function tick(time) {
+    if (lastTime !== null) phase = (phase + Math.min((time-lastTime)/1000,0.1)*1.5) % (2*Math.PI);
+    lastTime = time;
+    if (time-lastPaint >= 80) { plot(); lastPaint = time; }
+    frame = requestAnimationFrame(tick);
+  }
+  byId('animate').addEventListener('click',() => {
+    if (motion.matches) { phase = (phase + Math.PI/2) % (2*Math.PI); plot(); return; }
+    if (frame !== null) { stop(); return; }
+    byId('animate').textContent = 'Pause'; frame = requestAnimationFrame(tick);
+  });
+  ['action-level','grain'].forEach(id => byId(id).addEventListener('input',plot));
+  document.addEventListener('visibilitychange',() => { if(document.hidden) stop(); });
+  motion.addEventListener('change',() => { stop(); byId('animate').textContent = motion.matches ? 'Advance phase' : 'Animate'; });
+  if (motion.matches) byId('animate').textContent = 'Advance phase';
+  plot();
+  byId('download-lean').addEventListener('click',() => {
+    const source = byId('lean-source').textContent;
+    const url = URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'WhereWhenWhat.lean'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+  });
+})();
+</script></body></html>

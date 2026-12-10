@@ -4,10 +4,8 @@ The documents, section by section, in the order to read them. Those already writ
 
 ## Section 1: Gravity
 
-1.1. **The where, when, what geometry.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
-1.2. **The overlaps idea of gravity: the probability is the square of the curvature.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/overlap-probability-square-of-curvature/overlap-probability-square-of-curvature.html).
-1.3. **The overlaps idea of gravity: the force is dependent on the square of the distance.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/overlap-force-square-of-distance/overlap-force-square-of-distance.html).
-1.4. **The overlaps idea of gravity: the force at r=0 is 0 (there’s no singularity).** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/overlap-no-singularity/overlap-no-singularity.html).
+1.1. **Where, when and what.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
+1.2. **Curvature, wave amplitude and probability: how they give rise to inverse-square gravity, with a force that falls to zero at r = 0.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/curvature-probability/curvature-probability.html).
 
 ## Section 2: Dark Matter
 

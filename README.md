@@ -14,7 +14,7 @@ The documents, section by section, in the order to read them. Those already writ
 2.1. **Dark matter: a particle with no “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html).
 2.2. **Dark matter is admissible under the Yang–Mills mass gap.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
 
-## Section 3: The Where geometry
+## Section 3: The What geometry
 
 3.1. **How attributes can be defined by an internal space.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/attributes-internal-space/attributes-internal-space.html).
 3.2. **Only standing waves can exist.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/only-standing-waves/only-standing-waves.html).

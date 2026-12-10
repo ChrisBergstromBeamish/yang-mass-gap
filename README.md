@@ -26,7 +26,19 @@ The documents, section by section, in the order to read them. Those already writ
 
 ## Section 4: Tie it all together
 
-4.1. **Tie it all together.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tie-it-all-together/tie-it-all-together.html).
+4.1. **Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap.html).
    - Particles we cannot observe are not required to meet the Yang–Mills mass gap.
    - All particles that we can observe need a quantity in the what internal space.
    - As such, there is a minimum value for the Yang–Mills mass gap.
+
+The seven reference documents of 4.1 (each is also inside 4.1):
+
+- **L01 · Which excitations require occupied “what”?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L01-Sector.html).
+- **L02 · The positive action quantum.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L02-Action.html).
+- **L03 · A uniform frequency floor.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L03-Frequency.html).
+- **L04 · Complete energy and binding.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L04-Energy.html).
+- **L05 · From mode bounds to the physical spectrum.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L05-Spectrum.html).
+- **L06 · The Yang–Mills identification.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L06-YangMills.html).
+- **L07 · Empty “what”, gravity and sector compatibility.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L07-DarkMatter.html).
+
+The Lean proofs of 4.1, in [lean-proofs/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/lean-proofs): MassGapCore.lean, its theorem map (MassGapCore-map.md) and its build report (mass-gap-lean-check.txt).

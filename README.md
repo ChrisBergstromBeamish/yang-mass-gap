@@ -42,3 +42,5 @@ The seven reference documents of 4.1 (each is also inside 4.1):
 - **L07 · Empty “what”, gravity and sector compatibility.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L07-DarkMatter.html).
 
 The Lean proofs of 4.1, in [lean-proofs/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/lean-proofs): MassGapCore.lean, its theorem map (MassGapCore-map.md) and its build report (mass-gap-lean-check.txt).
+
+Closure work on 4.1 under Plan v2 (the plan, the audit of the package, the frozen base, the runs and their checks): [document-4-closure/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/document-4-closure).

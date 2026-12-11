@@ -1,3 +1,5 @@
+> **Superseded by Plan v4 (10 December 2026).** Kept as it was. Start at [FOUR_STEPS_v4.md](FOUR_STEPS_v4.md).
+
 # Plan v2 for the Yang–Mills work (msg_1861), after the check
 
 For: msg_1865 ("Can you check the plan? I enabled fable so you can check, and improve the plan.") and msg_1866 ("Can you also read the files here: …/yang-mass-gap").

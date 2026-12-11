@@ -1,3 +1,5 @@
+> **Superseded by Plan v4 (10 December 2026).** Kept as it was. Start at [FOUR_STEPS_v4.md](../FOUR_STEPS_v4.md).
+
 <!-- Coordinator's note, not sent: Plan v2 (yang_mills_msg1861\PLAN_v2_msg1865.md), Step 2, Run A, on msg_1867 ("Please implement plan v2"). Assemble with tools\codex_dispatch.py ym_runA_floor <this file> BASE=..\..\yang_mills_msg1861\BASE_v2.md ; the workspace texts are placed by yang_mills_msg1861\tools\build_codex_workspaces.py. -->
 RUN A: the least admitted action and the least frequency of a complete packet on the colour space K_C = G, for every compact simple group G (certificates G02 and G03 of document 4.1)
 

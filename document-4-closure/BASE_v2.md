@@ -1,3 +1,5 @@
+> **Superseded by Plan v4 (10 December 2026).** Kept as it was. Start at [FOUR_STEPS_v4.md](FOUR_STEPS_v4.md).
+
 # Base v2: the frozen base for the Yang–Mills runs (Plan v2, Step 0)
 
 10 December 2026. Frozen before Runs A, B and C. Every run, check and revised document works from this base. A change to it is recorded here with its date.

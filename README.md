@@ -16,52 +16,92 @@ The documents, section by section, in the order to read them. Those already writ
 
 1.5. **Gravity from overlaps: why does gravity grow stronger as two bodies approach, then fall to zero when their centres coincide?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html).
 
-## Section 2: Dark Matter
+Companion to 1.1, 1.3 and 2.2: **Granularity: which differences can a detector resolve?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/granularity/granularity.html).
 
-2.0. **Dark matter: overview.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).
+## Section 2: Internal Spaces
 
-2.1. **Dark matter: curvature with no “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html).
+2.0. **Summary.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html).
 
-2.2. **Dark matter is admissible under the Yang–Mills mass gap.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
+2.1. **The Geometry Inside a Particle.** The summary (2.0) is this article, Internal Spaces · Article 01: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html).
 
-2.3. **All possible paths: a wave lives only in the spaces where it is a standing wave.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html).
+2.2. **The First Internal Space — Charge and Light.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/charge-and-light/charge-and-light.html).
 
-2.4. **What a photon is, and why it’s special.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html).
+2.3. **The Second Internal Space — Spin and the Weak Interaction.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html).
 
-2.5. **Three resonant frequencies.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html).
+2.4. **The Third Internal Space — Colour and the Strong Interaction.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/colour-and-the-strong-interaction/colour-and-the-strong-interaction.html).
 
-2.6. **All possible paths include the where and when.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html).
+2.5. **The Quark Test: can one wave carry charge, spin and colour?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-quark-test/the-quark-test.html).
 
-2.7. **Quantum tunnelling.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html).
+2.6. **Reconstructing a Quark: can we build the up and down quarks before looking up their charges?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html).
 
-2.8. **Black body radiation.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html).
+The supporting documents of 2.5 and 2.6 (the Markdown versions, the claim registers, the Lean checks, the reproduction script, its output and the checksums): [references/quark-articles-review/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/references/quark-articles-review).
 
-2.9. **Dark matter: the frequencies that can’t enter any internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html).
+2.7. **Photon: what is a photon?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html).
 
-2.10. **A larger internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html).
+## Section 3: The Geometry of i
 
-2.11. **A simple toy example.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html).
+3.1. **Why Nature Uses Imaginary Numbers.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html).
 
-2.12. **How dark matter sits still and clumps.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html).
+3.2. **The Geometry of a Quarter Turn.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/02.html).
 
-## Section 3: The What geometry
+3.3. **The Complete State of a Standing Wave.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/03.html).
 
-3.1. **How attributes can be defined by an internal space.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/attributes-internal-space/attributes-internal-space.html).
+3.4. **The Schrödinger Equation from Real Waves.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/04.html).
 
-3.2. **Only standing waves can exist.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/only-standing-waves/only-standing-waves.html).
+3.5. **The Meaning of Negative Energy.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/05.html).
 
-3.3. **A simple spin attribute.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-attribute/spin-attribute.html).
+3.6. **Matter and Antimatter — Opposite Internal Rotations.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html).
 
-3.4. **How the “what” is quantized.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-quantized/what-is-quantized.html).
+3.7. **Annihilation and Pair Production.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/07.html).
 
-## Section 4: Tie it all together
+3.8. **The Antimatter Test.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html).
 
-4.1. **Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap.html).
+## Section 4: Dark Matter
+
+4.0. **Dark matter: overview.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).
+
+4.1. **Dark matter: curvature with no “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html).
+
+4.2. **Dark matter is admissible under the Yang–Mills mass gap.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
+
+4.3. **All possible paths: a wave lives only in the spaces where it is a standing wave.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html).
+
+4.4. **What a photon is, and why it’s special.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html).
+
+4.5. **Three resonant frequencies.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html).
+
+4.6. **All possible paths include the where and when.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html).
+
+4.7. **Quantum tunnelling.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html).
+
+4.8. **Black body radiation.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html).
+
+4.9. **Dark matter: the frequencies that can’t enter any internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html).
+
+4.10. **A larger internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html).
+
+4.11. **A simple toy example.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html).
+
+4.12. **How dark matter sits still and clumps.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html).
+
+## Section 5: The What geometry
+
+5.1. **How attributes can be defined by an internal space.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/attributes-internal-space/attributes-internal-space.html).
+
+5.2. **Only standing waves can exist.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/only-standing-waves/only-standing-waves.html).
+
+5.3. **A simple spin attribute.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-attribute/spin-attribute.html).
+
+5.4. **How the “what” is quantized.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-quantized/what-is-quantized.html).
+
+## Section 6: Tie it all together
+
+6.1. **Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap.html).
    - Particles we cannot observe are not required to meet the Yang–Mills mass gap.
-   - All particles that we can observe need a quantity in the what internal space, with one exception: light ([2.4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html)).
+   - All particles that we can observe need a quantity in the what internal space, with one exception: light ([4.4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html)).
    - As such, there is a minimum value for the Yang–Mills mass gap.
 
-The seven reference documents of 4.1 (each is also inside 4.1):
+The seven reference documents of 6.1 (each is also inside 6.1):
 
 - **L01 · Which excitations require occupied “what”?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L01-Sector.html).
 - **L02 · The positive action quantum.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L02-Action.html).
@@ -71,6 +111,6 @@ The seven reference documents of 4.1 (each is also inside 4.1):
 - **L06 · The Yang–Mills identification.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L06-YangMills.html).
 - **L07 · Empty “what”, gravity and sector compatibility.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L07-DarkMatter.html).
 
-The Lean proofs of 4.1, in [lean-proofs/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/lean-proofs): MassGapCore.lean, its theorem map (MassGapCore-map.md) and its build report (mass-gap-lean-check.txt).
+The Lean proofs of 6.1, in [lean-proofs/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/lean-proofs): MassGapCore.lean, its theorem map (MassGapCore-map.md) and its build report (mass-gap-lean-check.txt).
 
-Closure work on 4.1 (Plan v4: the four-step document, the analogue theorem on the colour space, its Lean check and the correspondence with the textbook question; Plan v2's files kept, marked superseded): [document-4-closure/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/document-4-closure).
+Closure work on 6.1 (Plan v4: the four-step document, the analogue theorem on the colour space, its Lean check and the correspondence with the textbook question; Plan v2's files kept, marked superseded): [document-4-closure/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/document-4-closure).

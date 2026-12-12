@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Geometry of a Quarter Turn · The Geometry of i</title><meta name="description" content="How can two real measurements supply the arithmetic of i?"><style>:root{--ink:#193440;--muted:#425b65;--sub:#425b65;--teal:#00675e;--rust:#9a4320;--line:#c1d5d0;--paper:#faf9f5;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;font:19px/1.64 var(--serif);background:var(--paper);color:var(--ink)}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--rust)}main{width:min(100% - 52px,1020px);margin:36px auto}
+header{border-top:3px solid var(--ink)}.top,.intro,footer,.band,.pager,.controls,.control,.line{display:flex;justify-content:space-between;align-items:center;gap:16px}.top,.band,.unit,.tag,.chapter,.run,figcaption:before,.above,.numbers,.pager,.contents,.series,nav,button,label,output,select,input,.demo,.note,.caption,.scroll,summary,#sources ol,#sources ul,.formal,footer{font:15px/1.55 var(--ui)}.top,.unit,.tag,.chapter,.above,figcaption:before{font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}.top{margin-top:12px}.top a{text-decoration:none}.intro{padding:40px 0 30px;gap:22px}.intro>div{flex:1}.tag,.chapter,figcaption:before{color:var(--rust)}.tag{font-size:14px}.emblem{width:27%;flex:none}
+h1,h2,h3,h4,figcaption{font-family:var(--serif);font-weight:500;line-height:1.14;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(47px,6vw,77px);margin:12px 0 17px;line-height:1.04}.lead{font-size:clamp(21px,2.45vw,28px);line-height:1.32;margin:0;color:var(--muted);max-width:41em}.lead em{color:var(--teal)}h2{font-size:clamp(33px,4.1vw,44px);margin-block:10px 22px}h3{font-size:27px;margin-block:30px 14px}h4{font-size:22px}.band{padding-block:14px;border-block:1px solid var(--line);font-size:13px;color:var(--muted)}.band a{font-weight:600}.numbers{display:flex;gap:3px;flex-wrap:wrap}.numbers a{font-size:12px;display:block;background:#e7f1ed;width:32px;padding:5px 0;text-align:center;text-decoration:none;border-radius:50%}.numbers a[aria-current],.numbers a:hover{background:var(--teal);color:white}
+section,header details,.band,footer,.core{max-width:760px;margin-inline:auto;min-width:0}p{margin:0 0 15px;text-wrap:pretty}section li{margin-block:6px}li::marker{color:var(--teal);font-weight:600}ul,ol{padding-left:1.4em}section{margin-block:46px 34px;overflow-wrap:anywhere}section+section{border-top:1px solid var(--line);padding-top:24px}.chapter{margin-bottom:8px}.chapter a{color:inherit;text-decoration:none}#premise>p:first-of-type{font-size:1.1em}.above{margin-bottom:6px}aside,blockquote,.goal{margin:22px 0;padding:17px 21px;background:#e6f1ec;border-left:3px solid var(--teal);line-height:1.55}aside>:last-child,.goal>:last-child,blockquote>:last-child,details>:last-child{margin-bottom:0}aside>:first-child,.goal>:first-child{margin-top:0}.goal{background:#143c43;color:white;border-radius:9px;border:0}.goal a{color:#c0eee3}.goal .eq{background:none;color:white}.goal .eq>a{color:#b1e0d7}.goal strong{color:#d6f3e9}
+.eq{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:14px auto 18px;color:#143c43;background:#eff4f1;padding:10px 13px;border-radius:6px;font:1.075em/1.65 "Cambria Math","STIX Two Math",var(--serif)}.eq:target{outline:2px solid #c77836}.eq>a{text-decoration:none;color:var(--muted);font:13px var(--ui)}.mathline{display:block;text-align:center;white-space:nowrap;overflow-x:auto;overflow-y:hidden;padding-block:6px;overscroll-behavior-x:contain}.mathline math{margin:auto}math{font-family:"Cambria Math","STIX Two Math",math}math[display=block]{width:max-content;display:block math;margin:12px auto;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 2px}.eq math[display=block]{max-width:none;overflow:visible}sup,sub{line-height:0;font-size:.74em}section>p math,li math{max-width:100%;overflow-x:auto}p code{font-size:.86em}
+.scroll{overflow:auto;margin:23px 0}.scroll:focus-visible,.mathline:focus-visible{outline-offset:1px}table{width:100%;border-collapse:collapse;font:14.5px/1.55 var(--ui);font-variant-numeric:tabular-nums;overflow-wrap:normal}thead{background:#deeee7}tbody tr:nth-child(even){background:#ffffffcf}td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:650}caption{text-align:left;color:var(--teal);margin-bottom:7px;font-weight:600}figure{margin:20px auto}svg{max-width:100%;height:auto}figure svg{display:block;margin:16px auto;width:100%}figcaption{font-size:25px;margin:0 0 15px}figure.demo>figcaption:first-child:before{display:block;content:"Explore";margin-bottom:7px}.demo{border-radius:12px;background:white;border:1px solid #bed3ce;padding:24px 26px;margin:24px auto;box-shadow:0 7px 18px #172c3010}.demo svg{max-width:670px}.note,.caption,small{font-size:14px;color:var(--muted)}.line,.control,.controls,.buttons{flex-wrap:wrap;gap:8px 15px}.buttons{display:flex}.demo label,.demo output{font-weight:620}output{color:var(--rust);font-variant-numeric:tabular-nums}input[type=range]{accent-color:var(--teal);width:100%;height:31px;padding:0;cursor:pointer;margin:5px 0}input[type=checkbox],input[type=radio]{accent-color:var(--teal)}button,select{cursor:pointer;border-radius:5px;border:1px solid #97bdb3;padding:8px 13px;background:#fff;color:var(--teal);font-weight:600;font-size:14px;max-width:100%}button:hover,select:hover{background:#edf6f3}button[aria-pressed=true],button.active{background:var(--teal);color:#fff}button:disabled{cursor:default;opacity:.56}.result,.readout{padding:11px 13px;background:#e9f4ef;border-radius:6px;margin-block:13px}.demo p:last-child{margin-bottom:0}details{border:1px solid var(--line);padding:14px 17px;background:#fff;margin-block:19px;border-radius:6px}summary{cursor:pointer;color:var(--teal);font-weight:630}details[open] summary{margin-bottom:16px}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 19px}nav a{display:flex;text-decoration:none;gap:10px;font-size:14px;line-height:1.42}nav span{color:var(--rust);font-weight:650;min-width:1.3em}.series nav a{padding:6px 0}.series nav a[aria-current]{font-weight:700}.series{border-top:1px solid var(--line);padding-top:17px;margin-top:38px}
+pre{overflow:auto;max-height:540px;font:13px/1.55 Consolas,monospace;background:#edf3f1;padding:14px;white-space:pre;overflow-wrap:normal}pre code{font:inherit}#sources li{margin-block:11px}#sources a{overflow-wrap:anywhere}.run{color:var(--muted);font-size:13px}.pager{border-top:1px solid var(--line);padding-top:18px}.pager a{flex:1;text-decoration:none}.pager a:last-child{text-align:right}.pager a span{display:block;color:var(--rust);font-weight:640;text-transform:uppercase;font-size:11px;letter-spacing:.07em}footer{gap:8px;margin:40px auto 20px;padding:17px 0;border-top:1px solid var(--line);font-size:13px}footer a{flex:none}:focus-visible{outline:3px solid #cf783e;outline-offset:3px}dialog{padding:20px 26px;color:var(--ink);max-width:min(695px,94vw);max-height:87vh;border:0;border-radius:12px;background:var(--paper)}dialog::backdrop{background:#092632b8}dialog form{text-align:right}body:has(dialog[open]){overflow:hidden}
+@media(max-width:775px){main{width:calc(100% - 36px);margin:21px auto}body{font-size:17.5px}.top,.tag{font-size:11px}.intro{padding:27px 0}.emblem{width:23%}h1{font-size:clamp(36px,7.8vw,50px)}.band{flex-wrap:wrap;gap:8px}section{margin-block:34px}.demo{margin-inline:-6px;padding:17px 13px}.demo svg{margin-block:10px}figcaption{font-size:22px}.eq{padding:6px 7px;gap:6px;font-size:1em}.goal{padding:15px 12px}nav{grid-template-columns:1fr}td,th{padding:9px;font-size:13.7px}.scroll table{min-width:500px}.top a{flex-shrink:0}.numbers a{width:29px}h3{font-size:24px}.pager{font-size:13px}}
+@media(max-width:530px){.emblem{display:none}.top{align-items:flex-start;font-size:10.5px}.intro{padding:25px 0 17px}.deck,.lead{font-size:20px}.mathline{font-size:.92em}.demo label,.demo output,.demo button{font-size:13.5px}aside{padding:13px 15px}.numbers{width:100%;justify-content:space-between}.chapter{font-size:11px}}
+@media print{body{font-size:11pt;background:white}main{margin:0;width:100%}header details,.numbers,.pager,footer,.series,button,input,select,.top a{display:none}section{margin-block:16px}.intro{padding:12px 0}h1{font-size:36pt}h2{font-size:20pt}h3{font-size:15pt}h2,h3,.chapter,figcaption{break-after:avoid}.demo,table,aside,.eq,.goal,svg{break-inside:avoid}.eq,.goal,.goal .eq,.goal strong,.goal .eq>a,aside{color:#152c34;background:#f4f6f5}.eq{font-size:10pt}.mathline{white-space:normal;overflow:visible}.demo svg{max-height:250px}.scroll{overflow:visible}.demo{box-shadow:none}a{color:inherit}.band{border-top:none}details{break-inside:auto}pre{max-height:none;white-space:pre-wrap;font-size:8pt}}
+</style></head>
+<body><main><header id="top"><div class="top"><span>Geometry, Granularity and Collapse</span><a href="#all-articles">All eight articles ↓</a></div>
+<div class="intro"><div><div class="tag">IV &nbsp; / &nbsp; The Geometry of <i style="text-transform:lowercase">i</i> &nbsp; · &nbsp; 02</div><h1>The Geometry of a Quarter Turn</h1><p class="lead">How can two real measurements supply the arithmetic of <i>i</i>?</p></div><svg class="emblem" viewBox="0 0 260 210" aria-hidden="true"><circle cx="130" cy="105" r="96" stroke="#ccdad5" fill="none" stroke-width="1"/><circle cx="130" cy="105" r="90" stroke="#e3e8e2" fill="none" stroke-width="1"/><path d="M15 105H245M130 0V210" fill="none" stroke="#afc6be" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M216.00 105.00L220.00 105.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M214.35 121.78L218.27 122.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M209.45 137.91L213.15 139.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M201.51 152.78L204.83 155.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M190.81 165.81L193.64 168.64" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.78 176.51L180.00 179.83" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M162.91 184.45L164.44 188.15" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M146.78 189.35L147.56 193.27" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 191.00L130.00 195.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M113.22 189.35L112.44 193.27" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M97.09 184.45L95.56 188.15" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.22 176.51L80.00 179.83" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M69.19 165.81L66.36 168.64" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.49 152.78L55.17 155.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.55 137.91L46.85 139.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.65 121.78L41.73 122.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.00 105.00L40.00 105.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.65 88.22L41.73 87.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.55 72.09L46.85 70.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.49 57.22L55.17 55.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M69.19 44.19L66.36 41.36" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.22 33.49L80.00 30.17" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M97.09 25.55L95.56 21.85" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M113.22 20.65L112.44 16.73" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 19.00L130.00 15.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M146.78 20.65L147.56 16.73" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M162.91 25.55L164.44 21.85" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.78 33.49L180.00 30.17" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M190.81 44.19L193.64 41.36" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M201.51 57.22L204.83 55.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M209.45 72.09L213.15 70.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M214.35 88.22L218.27 87.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M208 105A78 78 0 0 0 130 27l9 -6m-9 6 9 7" fill="none" stroke="#00675e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M130 105V27" fill="none" stroke="#00675e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M130 105h78" fill="none" stroke="#a84e29" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="208" cy="105" r="4" stroke="#a84e29" fill="#a84e29" stroke-width="1"/><circle cx="130" cy="27" r="4" stroke="#00675e" fill="#00675e" stroke-width="1"/><text x="151" y="76" font-family="Georgia,serif" font-size="30" font-style="italic" fill="#00675e">i</text><circle cx="130" cy="105" r="4" stroke="#233f52" fill="#233f52" stroke-width="1"/></svg></div>
+<div class="band"><span>Technical article · 13 numbered formulas · Lean appendix</span><div class="numbers"><a href="01.html" title="Why Nature Uses Imaginary Numbers">01</a><a href="02.html" title="The Geometry of a Quarter Turn" aria-current="page">02</a><a href="03.html" title="The Complete State of a Standing Wave">03</a><a href="04.html" title="The Schrödinger Equation from Real Waves">04</a><a href="05.html" title="The Meaning of Negative Energy">05</a><a href="06.html" title="Matter and Antimatter — Opposite Internal Rotations">06</a><a href="07.html" title="Annihilation and Pair Production">07</a><a href="08.html" title="The Antimatter Test">08</a></div></div>
+<details id="contents"><summary>In this article</summary><nav><a href="#premise"><span>01</span>Two photographs of a tuning fork</a><a href="#test"><span>02</span>One equation to test</a><a href="#scale"><span>03</span>Why the axes have these lengths</a><a href="#arithmetic"><span>04</span>Which operations respect every setting of the clock?</a><a href="#relative"><span>05</span>How to measure the sign of a phase difference</a><a href="#gauge"><span>06</span>Whose clock can be turned?</a><a href="#limits"><span>07</span>Where the argument can fail</a><a href="#worked"><span>08</span>Try the cards with numbers</a><a href="#formal"><span>A</span>Check the algebra in Lean</a><a href="#sources"><span>B</span>Sources and further reading</a></nav></details></header>
+<noscript><p class="core">Enable JavaScript for the demonstrations and source download buttons. The article and its equations are available offline.</p></noscript>
+<article><section id="premise"><div class="chapter"><a href="#premise">Section 01</a></div><h2>Two photographs of a tuning fork</h2>
+<p>Place a tuning fork on its side so the tips move up and down. Give a class a photograph taken as the upper tip passes its resting height. Ask which way that tip will move. A second photograph, taken a quarter of a period later, settles the question. Now hand the class a different pair of photographs, taken a quarter of a period apart at a different stage of the cycle. Can they predict the <em>third</em> picture?</p>
+<p>There is a rule simple enough to try with two cards. Write the signed height in the first picture on the left card and the height in the second picture on the right. Move the right card to the left, then change the sign of the old left card and put it on the right. Repeat. If the fork vibrates in a single ideal mode, those cards predict a whole sequence of pictures. Two moves reverse both signs. Four moves bring back both original numbers.</p>
+<p><strong>Premise.</strong> A single standing wave can have a fixed shape and a changing state. Write its displacement as <var>u</var>(<var>s</var>)<var>q</var>(<var>t</var>), with a dimensionless real profile <var>u</var> equal to one at our observation point. Use a small, free oscillation with negligible damping, constant effective inertia <var>M</var> &gt; 0 and constant angular frequency ω &gt; 0. The dynamical input is the harmonic law <a href="#ref-osc">[1]</a>.</p>
+<div class="eq"><div class="mathline" tabindex="0">q̈ + ω²q = 0</div><a id="e-1" href="#e-1" aria-label="Equation 1">(1)</a></div>
+<p>The proposal in this series is to ask how far this familiar structure can take us in describing an internal wave. We can establish a precise result before making any claim about the substance of a particle. The complete real data for this mode admit an operation whose square is minus the identity. Requiring a linear operation on the mode to work the same way at every phase then gives the whole arithmetic of complex scalars.</p>
+</section>
+
+<section id="test"><div class="chapter"><a href="#test">Section 02</a></div><h2>One equation to test</h2>
+<p>Let <var>p</var> = <var>M</var>q̇ and <var>T</var> = 2π/ω. Put the height and the scaled velocity on equal footing. Write <var>X</var> = (<var>x</var>, <var>y</var>) = (<var>q</var>, <var>p</var>/(<var>M</var>ω)). Both entries have the units of height. Define the positive, counterclockwise quarter turn by <var>J</var>(<var>x</var>, <var>y</var>) = (−<var>y</var>, <var>x</var>). Here is the prediction for forward time.</p>
+<div class="goal"><div class="eq"><div class="mathline" tabindex="0">X(t + T/4) = −JX(t) = (y(t), −x(t))</div><a id="e-2" href="#e-2" aria-label="Equation 2">(2)</a></div></div>
+<p>Notice the minus sign. Start high and at rest. After a quarter cycle the tip is at its resting height and moving down, so the point that started on the right of the diagram is now at the bottom. The positive mathematical turn and the forward turn of this clock go opposite ways. We will write <var>F</var> = −<var>J</var> for the forward step.</p>
+<h3>The shortest proof</h3>
+<ol>
+<li>The definitions give ẋ = ω<var>y</var>. The restoring law gives ẏ = −ω<var>x</var>. Together they give Ẋ = −ω<var>JX</var>.</li>
+<li>Apply the turn twice. <var>J</var>(−<var>y</var>, <var>x</var>) = (−<var>x</var>, −<var>y</var>), or <var>J</var>² = −<var>I</var>, where <var>I</var> leaves every pair unchanged.</li>
+<li>Advance by any interval τ using the expression below. Differentiating it with respect to τ gives −ω<var>J</var> times itself, and setting τ = 0 returns the starting pair.</li>
+</ol>
+<div class="eq"><div class="mathline" tabindex="0">X(t + τ) = cos(ωτ) X(t) − sin(ωτ) JX(t)</div><a id="e-3" href="#e-3" aria-label="Equation 3">(3)</a></div>
+<p>There is only one such motion. The difference of two candidates follows the same linear equation. Its squared length has zero derivative because every vector is perpendicular to its quarter turn. A difference starting at zero stays zero. At τ = <var>T</var>/4 the cosine vanishes and the sine equals one, proving the prediction.</p>
+<aside><strong>Why the two cards work.</strong> The first component of the prediction says exactly that <var>q</var>(<var>t</var> + <var>T</var>/4) = q̇(<var>t</var>)/ω. The second card supplies the missing velocity in units the first card can use. The second component predicts the next card. No assumption about imaginary numbers entered the argument.</aside>
+<details>
+<summary>How accurately must the photographs be timed?</summary>
+<p>Write <var>h</var> for their known separation and θ = ω<var>h</var>. The first component of the general solution gives a reconstruction whenever sin θ ≠ 0.</p>
+<div class="eq"><div class="mathline" tabindex="0">y(t) = [q(t + h) − q(t) cos θ] / sin θ</div><a id="e-4" href="#e-4" aria-label="Equation 4">(4)</a></div>
+<p>If the absolute error in each height is bounded by ε, the worst possible error in <var>y</var> is ε(1 + |cos θ|)/|sin θ|. This bound is smallest at odd quarter periods. At half a period the second photograph merely reverses the first, leaving the velocity undetermined. These statements assume the frequency and the interval are known exactly.</p>
+</details>
+</section>
+
+<section id="scale"><div class="chapter"><a href="#scale">Section 03</a></div><h2>Why the axes have these lengths</h2>
+<p>A circle can be made to look like an ellipse by stretching the paper. One might worry that we drew just the right picture to get the answer we wanted. The oscillator supplies an independent way of calibrating the paper. Add its kinetic and elastic energies.</p>
+<div class="eq"><div class="mathline" tabindex="0">E = p²/(2M) + Mω²q²/2 = (Mω²/2)(x² + y²)</div><a id="e-5" href="#e-5" aria-label="Equation 5">(5)</a></div>
+<p>Equal distances along the two axes now cost equal energies. If we kept <var>x</var> = <var>q</var> and used <var>y</var> = κ<var>p</var> instead, matching the two quadratic coefficients would require κ² = 1/(<var>M</var>ω)². The positive sign makes an upward velocity point up the page. Once these conventions are fixed, the scale follows from the energy.</p>
+<h3>Can conservation force a turn?</h3>
+<p>In two real dimensions it can, with a crucial qualification. Suppose the rate at each point is a fixed linear function <var>BX</var> of the state, and every initial condition conserves the squared length. Write the rows of <var>B</var> as (<var>a</var>, <var>b</var>) and (<var>c</var>, <var>d</var>). Half the derivative of the squared length must vanish everywhere.</p>
+<div class="eq"><div class="mathline" tabindex="0">X · BX = ax² + (b + c)xy + dy² = 0</div><a id="e-6" href="#e-6" aria-label="Equation 6">(6)</a></div>
+<p>Test the three points (1, 0), (0, 1) and (1, 1). They force <var>a</var> = <var>d</var> = 0 and <var>b</var> = −<var>c</var>. Thus <var>B</var> = <var>cJ</var>. Conservation allows either direction and even a motionless state. The measured relation ẋ = ω<var>y</var> selects <var>c</var> = −ω. If the rate law were nonlinear, different circles could turn at different speeds while conserving the same length. The linearity assumption has done real work.</p>
+<p>The diagram lives in the space of possible initial data. At a fixed position on the fork there is still only one displacement to measure. An extra axis on this diagram makes no prediction of an extra spatial direction inside the fork or inside a particle.</p>
+</section>
+
+<section id="arithmetic"><div class="chapter"><a href="#arithmetic">Section 04</a></div><h2>Which operations respect every setting of the clock?</h2>
+<p>Imagine a device acting on an incoming pair. We require that it respect superposition over real numbers and that applying it before or after a period of free evolution give the same result. What can the device do? This question gets us from the single identity <var>J</var>² = −<var>I</var> to the entire complex number system.</p>
+<p>Call the device <var>L</var>. Commuting with every time step includes commuting with <var>F</var>, hence with <var>J</var>. Conversely, commuting with <var>J</var> suffices because every free step is a real combination of <var>I</var> and <var>J</var>. Choose the first unit vector <var>e</var> = (1, 0). The other is <var>Je</var>. Once we measure <var>Le</var> = (<var>a</var>, <var>b</var>), the second output is already fixed.</p>
+<div class="eq"><div class="mathline" tabindex="0">L(Je) = J(Le) = (−b, a)</div><a id="e-7" href="#e-7" aria-label="Equation 7">(7)</a></div>
+<p>So every admissible device has the form <var>L</var> = <var>aI</var> + <var>bJ</var>. It takes (<var>x</var>, <var>y</var>) to (<var>ax</var> − <var>by</var>, <var>bx</var> + <var>ay</var>). Adding two such maps adds the coefficients. Connect two in series and use <var>J</var>² = −<var>I</var>.</p>
+<div class="eq"><div class="mathline" tabindex="0">(aI + bJ)(cI + dJ) = (ac − bd)I + (ad + bc)J</div><a id="e-8" href="#e-8" aria-label="Equation 8">(8)</a></div>
+<p>This multiplication is commutative. Its identity is <var>I</var>. Every nonzero map has inverse (<var>aI</var> − <var>bJ</var>)/(<var>a</var>² + <var>b</var>²), as direct multiplication shows. Associativity and distributivity come from composition and addition of linear maps. Write the coefficient pair as <var>a</var> + <var>ib</var>. Choosing <var>e</var> as the real unit identifies a state with <var>z</var> = <var>x</var> + <var>iy</var>, and applying <var>J</var> becomes multiplying by <var>i</var>. A dimensionless scalar can now act on a state measured in millimetres. The physical units stay with the state.</p>
+<p>The length of the output is √(<var>a</var>² + <var>b</var>²) times the input length. A device preserving energy as well as phase relations must therefore lie on the unit circle. Real linear maps outside this family also have their uses. Reflection <var>C</var>(<var>x</var>, <var>y</var>) = (<var>x</var>, −<var>y</var>) preserves length and satisfies <var>CJ</var> = −<var>JC</var>. In complex notation it is conjugation. Reflecting a free trajectory reverses the sense of the clock. The energy stays positive for every nonzero reflected state.</p>
+<h3>Where the exponential enters</h3>
+<p>Define the exponential of a matrix by its absolutely convergent power series. For θ<var>J</var> the even powers cycle between <var>I</var> and −<var>I</var>, the odd powers between <var>J</var> and −<var>J</var>, with the corresponding powers of θ. Grouping the terms gives the cosine and sine series <a href="#ref-euler">[2]</a>.</p>
+<div class="eq"><div class="mathline" tabindex="0">exp(θJ) = I cos θ + J sin θ</div><a id="e-9" href="#e-9" aria-label="Equation 9">(9)</a></div>
+<p>Read the same expression as a scalar and it is Euler’s formula, e<sup>iθ</sup> = cos θ + <var>i</var> sin θ. At θ = π we get e<sup>iπ</sup> = −1. For our oscillator the angle is −ωτ, so <var>z</var>(<var>t</var> + τ) = e<sup>−iωτ</sup><var>z</var>(<var>t</var>). The differential equation is now <var>i</var>ż = ω<var>z</var>. Multiplying through by ℏ gives the dimensions of an energy equation. The identification of ℏω with the energy of one excitation needs the further physics in <a href="03.html">Article 3</a>.</p>
+</section>
+
+<section id="relative"><div class="chapter"><a href="#relative">Section 05</a></div><h2>How to measure the sign of a phase difference</h2>
+<p>Call two coherent contributions <var>U</var> and <var>V</var>. Take them at a common frequency and in the same output mode, with the same scale for their two axes. Denote their complex coordinates by <var>z</var><sub>U</sub> and <var>z</var><sub>V</sub>. If both are nonzero, let δ be the angle from <var>U</var> to <var>V</var>, positive counterclockwise. Multiplying by the conjugate of the reference gives two real numbers at once.</p>
+<div class="eq"><div class="mathline" tabindex="0">z<sub>U</sub><sup>*</sup> z<sub>V</sub> = U · V + i det(U, V) = |U| |V| e<sup>iδ</sup></div><a id="e-10" href="#e-10" aria-label="Equation 10">(10)</a></div>
+<p>The dot product measures alignment. The determinant <var>U</var>₁<var>V</var>₂ − <var>U</var>₂<var>V</var>₁ is the signed area of the parallelogram spanned by the two arrows. If both amplitudes acquire the same unit factor, conjugation turns the first factor into its inverse. The two factors cancel. So both alignment and signed area survive a change of the common phase origin.</p>
+<p>Suppose the only readout available is squared length. First measure the two inputs separately to find <var>S</var> = |<var>U</var>|² + |<var>V</var>|². Then add the inputs. Finally repeat with a calibrated clockwise quarter turn applied to <var>V</var> alone. Expand the squares.</p>
+<div class="eq"><div class="mathline" tabindex="0">|U + V|² − S = 2 U · V</div><a id="e-11" href="#e-11" aria-label="Equation 11">(11)</a></div>
+<div class="eq"><div class="mathline" tabindex="0">|U + FV|² − S = 2 det(U, V)</div><a id="e-12" href="#e-12" aria-label="Equation 12">(12)</a></div>
+<p>The first measurement alone confuses δ with −δ. The second resolves that ambiguity because <var>U</var> · <var>FV</var> is exactly the determinant. A clock running on both arms would rotate them equally and leave both answers unchanged. The apparatus has to change one arm relative to the other. These are two settings in separate trials. Any gain or beam splitter factor must be calibrated out of the readouts.</p>
+<figure class="demo">
+<figcaption>A phase difference that one reading misses</figcaption>
+<p>The open circle marks <var>U</var>. The diamond marks <var>V</var>. Both inputs have unit length. Reverse the relative angle and compare the two bars, then rotate both inputs together.</p>
+<svg viewBox="0 0 540 240" role="img" aria-labelledby="qt-title qt-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="qt-title">Two input phases and two recombination measurements</title>
+<desc id="qt-desc">The first squared length is 2. The second is zero because turning the second arrow clockwise puts it opposite the first.</desc>
+<g fill="none" stroke="#b4c8c6" stroke-width="1.3">
+<circle cx="117" cy="110" r="81"/>
+<path d="M19 110H215 M117 12V208"/>
+<path d="M247 22V218"/>
+</g>
+<g stroke="#00675e" stroke-width="3" fill="#fff">
+<line id="qt-u" x1="117" y1="110" x2="198" y2="110"/>
+<circle id="qt-u-tip" cx="198" cy="110" r="8"/>
+</g>
+<g stroke="#9a4320" stroke-width="3">
+<line id="qt-v" x1="117" y1="110" x2="117" y2="191" stroke-dasharray="6 4"/>
+<path id="qt-v-tip" transform="translate(117 191)" d="M0 -6L6 0 0 6 -6 0Z" fill="#9a4320" stroke-width="1"/>
+</g>
+<circle cx="117" cy="110" r="3.5" fill="#193440"/>
+<g font-size="16" fill="#193440">
+<text x="222" y="115">x</text><text x="125" y="17">y</text>
+<text x="62" y="232" fill="#00675e">○ U</text>
+<text x="139" y="232" fill="#9a4320">◆ V</text>
+<text x="270" y="44">|U + V|²</text><text id="qt-out1" x="518" y="44" text-anchor="end" font-weight="700">2.00</text>
+<text x="270" y="131">|U + FV|²</text><text id="qt-out2" x="518" y="131" text-anchor="end" font-weight="700">0.00</text>
+<rect x="270" y="56" width="248" height="23" fill="#e6efec" rx="3"/>
+<rect x="270" y="143" width="248" height="23" fill="#e6efec" rx="3"/>
+<rect id="qt-bar1" x="270" y="56" width="124" height="23" fill="#00675e" rx="3"/>
+<rect id="qt-bar2" x="270" y="143" width="0" height="23" fill="#9a4320" rx="3"/>
+<path d="M270 178H518 M270 174V182 M394 174V182 M518 174V182" stroke="#698584" fill="none"/>
+<g text-anchor="middle"><text x="270" y="201">0</text><text x="394" y="201">2</text><text x="518" y="201">4</text><text x="394" y="229">Squared length</text></g>
+</g>
+</svg>
+<div class="control"><label for="qt-delta">Relative angle δ</label><output id="qt-delta-val" for="qt-delta">−90°</output></div>
+<input type="range" id="qt-delta" min="-180" max="180" step="1" value="-90">
+<div class="control"><label for="qt-alpha">Common turn α</label><output id="qt-alpha-val" for="qt-alpha">0°</output></div>
+<input type="range" id="qt-alpha" min="-180" max="180" step="1" value="0">
+<div class="buttons"><button type="button" id="qt-reverse">Reverse δ</button><button type="button" id="qt-both">Turn both by 90°</button><button type="button" id="qt-start">Reset</button></div>
+<p id="qt-pair" aria-live="polite" class="readout">Dot product 0.00 · Signed area −1.00</p>
+<p class="note">Each bar has its own full scale of four. At δ = −90° the second sum vanishes. At +90° the same sum reaches four. In both cases the first reading is two.</p>
+</figure>
+<p>For a single oscillator this signed area has a further meaning. If the arrows stand for displacements in the plane of initial data, multiplying their determinant by <var>M</var>ω gives <var>U</var><sub>q</sub><var>V</var><sub>p</sub> − <var>U</var><sub>p</sub><var>V</var><sub>q</sub>, the canonical oriented area in position and momentum. It has units of action. Thus the imaginary part of a complex pairing can carry a familiar piece of real mechanics. The area can be arbitrarily small in this model.</p>
+<script>
+(function () {
+  const el = id => document.getElementById('qt-' + id);
+  const d = el('delta'), a = el('alpha'), rad = Math.PI / 180;
+  const fmt = x => (Math.abs(x) < .00001 ? 0 : x).toFixed(2).replace('-', '−');
+  const deg = x => String(x).replace('-', '−') + '°';
+  function move(name, angle) {
+    const x = 117 + 81 * Math.cos(angle), y = 110 - 81 * Math.sin(angle);
+    el(name).setAttribute('x2', x);
+    el(name).setAttribute('y2', y);
+    if (name === 'u') {
+      el('u-tip').setAttribute('cx', x);
+      el('u-tip').setAttribute('cy', y);
+    } else {
+      el('v-tip').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+    }
+  }
+  function show() {
+    const alpha = Number(a.value), delta = Number(d.value);
+    move('u', alpha * rad);
+    move('v', (alpha + delta) * rad);
+    const dot = Math.cos(delta * rad), area = Math.sin(delta * rad);
+    const one = 2 + 2 * dot, two = 2 + 2 * area;
+    el('alpha-val').textContent = deg(alpha);
+    el('delta-val').textContent = deg(delta);
+    el('bar1').setAttribute('width', 62 * one);
+    el('bar2').setAttribute('width', 62 * two);
+    el('out1').textContent = fmt(one);
+    el('out2').textContent = fmt(two);
+    el('pair').textContent = 'Dot product ' + fmt(dot) + ' · Signed area ' + fmt(area);
+    el('desc').textContent = 'The angle from U to V is ' + deg(delta) +
+      '. Squared lengths are ' + fmt(one) + ' and ' + fmt(two) + '.';
+  }
+  a.addEventListener('input', show);
+  d.addEventListener('input', show);
+  el('reverse').addEventListener('click', () => { d.value = String(-Number(d.value)); show(); });
+  el('both').addEventListener('click', () => {
+    const next = Number(a.value) + 90;
+    a.value = String(next > 180 ? next - 360 : next);
+    show();
+  });
+  el('start').addEventListener('click', () => { d.value = '-90'; a.value = '0'; show(); });
+  show();
+})();
+</script>
+</section>
+
+<section id="gauge"><div class="chapter"><a href="#gauge">Section 06</a></div><h2>Whose clock can be turned?</h2>
+<p>Imagine arriving at the fork with a stopwatch. Resetting the stopwatch and relabelling every time in the record changes the phase assigned to the start. Physically advancing the fork’s oscillation while keeping the stopwatch fixed can change the height you read. One has to say what else is held fixed before calling a phase unobservable.</p>
+<div class="scroll" tabindex="0"><table>
+<caption>Three comparisons that use the same arithmetic</caption>
+<thead><tr><th scope="col">Operation</th><th scope="col">What changes together?</th><th scope="col">Observable consequence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Classical phase shift</th><td>Only the oscillation shifts against an external time reference.</td><td>The measured height at a given clock reading generally changes.</td></tr>
+<tr><th scope="row">Global quantum phase</th><td>Every component of a state vector acquires one common constant phase.</td><td>All outcome probabilities agree.</td></tr>
+<tr><th scope="row">Local electromagnetic gauge change</th><td>The phase convention can vary with position and time. The potentials must transform with it.</td><td>Comparisons made using the transformed potentials agree with the original ones.</td></tr>
+</tbody></table></div>
+<p>The second row follows once we adopt the quantum state and measurement rules <a href="#ref-phase">[3]</a>. For a normalised state ψ and a projector <var>P</var> describing an outcome, the Born probability is ‖<var>P</var>ψ‖². Linearity passes a common factor e<sup>iα</sup> through <var>P</var>, and the squared norm removes it. Changing the phase of only one term in a superposition can change its overlap with another term at an output, just as in the two readings above. Assigning probabilities to those overlaps is an additional physical rule.</p>
+<p>A revealing limit is one complex coordinate at fixed nonzero length. If all common phases describe the same physical state, every point on its circle represents a single state. The oscillator’s moving hand has disappeared from the observable description. In a two-component state an angle between components can remain. A theory that treats the hand itself as a physical internal variable must specify which interactions can compare it with another hand and recover the observed insensitivity to a global phase.</p>
+<h3>Comparing different places</h3>
+<p>For a charged field take the conventional electromagnetic coupling in a static example <a href="#ref-gauge">[4]</a>. Let <var>Q</var> be the charge and <b>A</b> the vector potential. At two locations <var>a</var> and <var>b</var> the raw difference of the phases φ changes when we choose a different phase convention at each end. A comparison along a specified path Γ from <var>a</var> to <var>b</var> can instead use</p>
+<div class="eq"><div class="mathline" tabindex="0">Δ<sub>Γ</sub> = φ(b) − φ(a) − (Q/ℏ) ∫<sub>Γ</sub> <b>A</b> · d<b>ℓ</b> &nbsp; (mod 2π)</div><a id="e-13" href="#e-13" aria-label="Equation 13">(13)</a></div>
+<p>Under <b>A</b> → <b>A</b> + ∇χ and φ → φ + <var>Q</var>χ/ℏ the two endpoint contributions cancel the integral of the gradient. Two different paths can still give different answers. Subtracting the comparisons leaves a closed line integral, sensitive to enclosed magnetic flux. The ability to form a quarter turn supplies neither a value of <var>Q</var> nor a law coupling phase to a field. The internal orientation proposed in <a href="06.html">Article 6</a> has its own dynamical assumptions.</p>
+</section>
+
+<section id="limits"><div class="chapter"><a href="#limits">Section 07</a></div><h2>Where the argument can fail</h2>
+<p>To test the prediction, determine the period from an independent run and measure height and velocity at several phases. Compare the measured pair a quarter period later with (<var>y</var>, −<var>x</var>). Estimating the initial velocity from that same later height would make the first comparison circular. Check intermediate intervals as well. For instance, a small fifth harmonic of a fundamental repeats the same sign pattern every quarter period of the fundamental, yet its velocity contribution is five times the frequency scale inferred from that pattern. A perfect sequence of card predictions by itself would miss this contamination.</p>
+<p>There are direct ways to leave the regime of the proof. Add viscous damping 2γq̇ with γ &gt; 0 to the left side of the original equation. The same coordinates now give d(<var>x</var>² + <var>y</var>²)/d<var>t</var> = −4γ<var>y</var>². The radius shrinks over a cycle. At ω = 0 the free solution is a straight drift and the proposed vertical scale is undefined. With several frequencies each mode needs its own scale and its own quarter period. A single waiting time need not turn them all by the same angle.</p>
+<p>Even a perfect result on a fork would test the assumed mode dynamics. Identifying the same pair inside matter calls for independent evidence. Deriving the spatial evolution of a quantum amplitude, including which modes to combine and with what dispersion, is the separate problem of <a href="04.html">Article 4</a>.</p>
+</section>
+
+<section id="worked"><div class="chapter"><a href="#worked">Section 08</a></div><h2>Try the cards with numbers</h2>
+<p>Suppose the measured period of a low-frequency fork is 20 ms, so ω = 100π radians per second. At the first exposure the tip is 3 mm above equilibrium and moves upward at 400π mm/s. The scaled velocity is 4 mm. Each step takes 5 ms.</p>
+<div class="scroll" tabindex="0"><table>
+<caption>Predicted measurements from one initial pair</caption>
+<thead><tr><th scope="col">Elapsed time</th><th scope="col">Height (mm)</th><th scope="col">Velocity (mm/s)</th><th scope="col">Pair (mm)</th></tr></thead>
+<tbody>
+<tr><td>0 ms</td><td>3</td><td>400π</td><td>(3, 4)</td></tr>
+<tr><td>5 ms</td><td>4</td><td>−300π</td><td>(4, −3)</td></tr>
+<tr><td>10 ms</td><td>−3</td><td>−400π</td><td>(−3, −4)</td></tr>
+<tr><td>15 ms</td><td>−4</td><td>300π</td><td>(−4, 3)</td></tr>
+<tr><td>20 ms</td><td>3</td><td>400π</td><td>(3, 4)</td></tr>
+</tbody></table></div>
+<p>Every row gives a squared length of 25 mm². The tip reaches 5 mm between the first two photographs. We can even say when. Its velocity first vanishes at ω<var>t</var> = arctan(4/3), about 2.95 ms after the first exposure.</p>
+<p>Use the first two pairs as the inputs <var>U</var> and <var>V</var> in the comparison experiment. Their sum is (7, 1) mm, whose squared length is 50 mm². Turn <var>V</var> one more clockwise quarter and the sum is zero. Subtracting the separate squared lengths gives a dot product of zero and a signed area of −25 mm². We can tell which of the two possible right angles joined the arrows. That is the extra information carried by the imaginary part of their overlap.</p>
+</section>
+
+<section id="formal"><div class="chapter"><a href="#formal">Appendix A</a></div><h2>Check the algebra in Lean</h2>
+ <p>The quarter-turn, the form of a map that commutes with it, and the algebra of phase comparisons. These are the targets checked in this file. Its exact algebra uses rational numbers. The physical premises, continuum arguments and empirical comparisons remain outside these checks.</p>
+ <div class="formal"><p class="run">Verified with Lean 4.37.0-rc1 · 13 named theorems · Standard library</p>
+ <details><summary>View the full Lean source and save a copy</summary>
+ <p>Use the command below in a folder containing the saved file.</p>
+ <pre><code>lean +leanprover/lean4:v4.37.0-rc1 -j1 Geometry02.lean</code></pre>
+ <button type="button" id="save-lean">Save Geometry02.lean</button>
+ <pre tabindex="0"><code id="formal-source">import Std
+
+/-!
+# The geometry of a quarter turn
+
+Exact algebra on rational coordinate pairs. The theorems with variables
+hold for every rational input in their hypotheses. The matrix F below
+represents the proposed quarter-period map. Identifying F with an elapsed
+time, solving the real differential equation and summing the exponential
+series are analytic steps in the accompanying article. No experimental
+assumption or probability law is encoded here.
+-/
+
+namespace QuarterTurn
+
+structure Plane where
+  x : Rat
+  y : Rat
+  deriving DecidableEq, Repr
+
+def J (v : Plane) : Plane := ⟨-v.y, v.x⟩
+def F (v : Plane) : Plane := ⟨v.y, -v.x⟩
+def mirror (v : Plane) : Plane := ⟨v.x, -v.y⟩
+def scale (a : Rat) (v : Plane) : Plane := ⟨a*v.x, a*v.y⟩
+def add (u v : Plane) : Plane := ⟨u.x + v.x, u.y + v.y⟩
+def dot (u v : Plane) : Rat := u.x*v.x + u.y*v.y
+def area (u v : Plane) : Rat := u.x*v.y - u.y*v.x
+def normSq (v : Plane) : Rat := dot v v
+def mul (u v : Plane) : Plane :=
+  ⟨u.x*v.x - u.y*v.y, u.y*v.x + u.x*v.y⟩
+def act (a b c d : Rat) (v : Plane) : Plane :=
+  ⟨a*v.x + b*v.y, c*v.x + d*v.y⟩
+
+theorem square (v : Plane) : J (J v) = scale (-1) v := by
+  unfold J scale
+  congr 1 &lt;;&gt; grind
+
+theorem quarterInverse (v : Plane) : F (J v) = v ∧ J (F v) = v := by
+  cases v
+  simp [J, F]
+
+theorem twoReadings (v : Plane) : (⟨v.x, (F v).x⟩ : Plane) = v := rfl
+
+theorem tangent (w : Rat) (v : Plane) :
+    dot v (scale (-w) (J v)) = 0 := by
+  simp only [dot, scale, J]
+  grind
+
+/-- Three samples suffice to identify every entry except angular speed. -/
+theorem skewFromConservation (a b c d : Rat)
+    (h : ∀ v : Plane, dot v (act a b c d v) = 0) :
+    a = 0 ∧ d = 0 ∧ b = -c := by
+  have hx := h ⟨1, 0⟩
+  have hy := h ⟨0, 1⟩
+  have hs := h ⟨1, 1⟩
+  simp only [dot, act] at hx hy hs
+  grind
+
+/-- A linear map respects quarter turns exactly when it is multiplication
+by the coordinate pair which is its first column. -/
+theorem commutesIff (a b c d : Rat) :
+    (∀ v : Plane, act a b c d (J v) = J (act a b c d v)) ↔
+    (∀ v : Plane, act a b c d v = mul ⟨a, c⟩ v) := by
+  constructor
+  · intro h v
+    have e := h ⟨1, 0⟩
+    simp only [J, act, Plane.mk.injEq] at e
+    simp only [act, mul, Plane.mk.injEq]
+    grind
+  · intro h v
+    rw [h (J v), h v]
+    simp only [mul, J, Plane.mk.injEq]
+    grind
+
+theorem composition (u v w : Plane) :
+    mul u (mul v w) = mul (mul u v) w := by
+  simp only [mul, Plane.mk.injEq]
+  grind
+
+theorem normProduct (u v : Plane) :
+    normSq (mul u v) = normSq u * normSq v := by
+  simp only [normSq, dot, mul]
+  grind
+
+theorem reflectionReverses (v : Plane) :
+    mirror (F v) = J (mirror v) := by
+  simp [mirror, J, F]
+
+theorem relativePair (u v : Plane) :
+    mul (mirror u) v = ⟨dot u v, area u v⟩ := by
+  simp only [mirror, mul, dot, area, Plane.mk.injEq]
+  grind
+
+theorem commonTurn (r u v : Plane) (h : normSq r = 1) :
+    dot (mul r u) (mul r v) = dot u v ∧
+    area (mul r u) (mul r v) = area u v := by
+  simp only [normSq, dot, area, mul] at *
+  grind
+
+/-- The second recombination uses the forward quarter turn F = -J. -/
+theorem twoRecombinations (u v : Plane) :
+    normSq (add u v) = normSq u + normSq v + 2 * dot u v ∧
+    normSq (add u (F v)) = normSq u + normSq v + 2 * area u v := by
+  simp only [normSq, dot, area, add, F]
+  grind
+
+theorem exampleReadings :
+    let u : Plane := ⟨3,4⟩
+    let v : Plane := ⟨4,-3⟩
+    F u = v ∧ normSq u = 25 ∧ normSq v = 25 ∧
+    normSq (add u v) = 50 ∧ normSq (add u (F v)) = 0 := by
+  simp only [normSq, dot, add, F]
+  grind
+
+end QuarterTurn
+</code></pre></details></div>
+ <script>(()=>{document.getElementById('save-lean').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([document.getElementById('formal-source').textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Geometry02.lean';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000)})})()</script></section><section id="sources"><div class="chapter"><a href="#sources">Appendix B</a></div><h2>Sources and further reading</h2>
+<ol>
+<li id="ref-osc">R. P. Feynman, R. B. Leighton and M. Sands, <a href="https://www.feynmanlectures.caltech.edu/I_21.html">“The Harmonic Oscillator”</a>, <cite>The Feynman Lectures on Physics</cite>, vol. I, ch. 21, especially §§21–2 and 21–3. The harmonic law, its general solution and the relation to circular motion.</li>
+<li id="ref-euler">MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/complex-arithmetic-and-exponentials/">“Complex Arithmetic and Exponentials”</a>, <cite>18.03SC Differential Equations</cite>, 2011. Complex multiplication, conjugation and Euler’s formula.</li>
+<li id="ref-phase">A. C. Quillen, <a href="https://astro.pas.rochester.edu/~aquillen/phy265/lectures/QI_A.pdf">“Introducing Quantum Systems, Measurement and the Qubit!”</a>, University of Rochester, PHY265 lecture notes, §3.1. Global phase and measurements sensitive to a relative phase.</li>
+<li id="ref-gauge">D. Tong, <a href="https://www.damtp.cam.ac.uk/user/tong/aqm/aqm.pdf"><cite>Applications of Quantum Mechanics</cite></a>, University of Cambridge, 2017, §§1.1 and 1.3. The transformation of charged states and electromagnetic potentials, with a two-path comparison in the Aharonov–Bohm effect.</li>
+</ol>
+</section></article>
+<div class="core"><div class="pager"><a href="01.html"><span>← Previous</span>Why Nature Uses Imaginary Numbers</a><a href="03.html"><span>Next →</span>The Complete State of a Standing Wave</a></div><div id="all-articles" class="series"><p class="above">Section IV &nbsp; / &nbsp; All eight articles</p><nav><a href="01.html"><span>01</span>Why Nature Uses Imaginary Numbers</a><a href="02.html" aria-current="page"><span>02</span>The Geometry of a Quarter Turn</a><a href="03.html"><span>03</span>The Complete State of a Standing Wave</a><a href="04.html"><span>04</span>The Schrödinger Equation from Real Waves</a><a href="05.html"><span>05</span>The Meaning of Negative Energy</a><a href="06.html"><span>06</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="07.html"><span>07</span>Annihilation and Pair Production</a><a href="08.html"><span>08</span>The Antimatter Test</a></nav></div></div><footer><span>The Geometry of <i>i</i> &nbsp;·&nbsp; 02 / 08</span><a href="#top">Back to the beginning ↑</a></footer></main></body></html>

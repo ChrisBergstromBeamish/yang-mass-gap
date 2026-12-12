@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Nature Uses Imaginary Numbers · The Geometry of i</title><meta name="description" content="Follow a vibrating string from a classroom experiment to a question about the difference between matter and antimatter."><style>:root{--ink:#193440;--muted:#425b65;--sub:#425b65;--teal:#00675e;--rust:#9a4320;--line:#c1d5d0;--paper:#faf9f5;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;font:19px/1.64 var(--serif);background:var(--paper);color:var(--ink)}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--rust)}main{width:min(100% - 52px,1020px);margin:36px auto}
+header{border-top:3px solid var(--ink)}.top,.intro,footer,.band,.pager,.controls,.control,.line{display:flex;justify-content:space-between;align-items:center;gap:16px}.top,.band,.unit,.tag,.chapter,.run,figcaption:before,.above,.numbers,.pager,.contents,.series,nav,button,label,output,select,input,.demo,.note,.caption,.scroll,summary,#sources ol,#sources ul,.formal,footer{font:15px/1.55 var(--ui)}.top,.unit,.tag,.chapter,.above,figcaption:before{font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}.top{margin-top:12px}.top a{text-decoration:none}.intro{padding:40px 0 30px;gap:22px}.intro>div{flex:1}.tag,.chapter,figcaption:before{color:var(--rust)}.tag{font-size:14px}.emblem{width:27%;flex:none}
+h1,h2,h3,h4,figcaption{font-family:var(--serif);font-weight:500;line-height:1.14;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(47px,6vw,77px);margin:12px 0 17px;line-height:1.04}.lead{font-size:clamp(21px,2.45vw,28px);line-height:1.32;margin:0;color:var(--muted);max-width:41em}.lead em{color:var(--teal)}h2{font-size:clamp(33px,4.1vw,44px);margin-block:10px 22px}h3{font-size:27px;margin-block:30px 14px}h4{font-size:22px}.band{padding-block:14px;border-block:1px solid var(--line);font-size:13px;color:var(--muted)}.band a{font-weight:600}.numbers{display:flex;gap:3px;flex-wrap:wrap}.numbers a{font-size:12px;display:block;background:#e7f1ed;width:32px;padding:5px 0;text-align:center;text-decoration:none;border-radius:50%}.numbers a[aria-current],.numbers a:hover{background:var(--teal);color:white}
+section,header details,.band,footer,.core{max-width:760px;margin-inline:auto;min-width:0}p{margin:0 0 15px;text-wrap:pretty}section li{margin-block:6px}li::marker{color:var(--teal);font-weight:600}ul,ol{padding-left:1.4em}section{margin-block:46px 34px;overflow-wrap:anywhere}section+section{border-top:1px solid var(--line);padding-top:24px}.chapter{margin-bottom:8px}.chapter a{color:inherit;text-decoration:none}#premise>p:first-of-type{font-size:1.1em}.above{margin-bottom:6px}aside,blockquote,.goal{margin:22px 0;padding:17px 21px;background:#e6f1ec;border-left:3px solid var(--teal);line-height:1.55}aside>:last-child,.goal>:last-child,blockquote>:last-child,details>:last-child{margin-bottom:0}aside>:first-child,.goal>:first-child{margin-top:0}.goal{background:#143c43;color:white;border-radius:9px;border:0}.goal a{color:#c0eee3}.goal .eq{background:none;color:white}.goal .eq>a{color:#b1e0d7}.goal strong{color:#d6f3e9}
+.eq{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:14px auto 18px;color:#143c43;background:#eff4f1;padding:10px 13px;border-radius:6px;font:1.075em/1.65 "Cambria Math","STIX Two Math",var(--serif)}.eq:target{outline:2px solid #c77836}.eq>a{text-decoration:none;color:var(--muted);font:13px var(--ui)}.mathline{display:block;text-align:center;white-space:nowrap;overflow-x:auto;overflow-y:hidden;padding-block:6px;overscroll-behavior-x:contain}.mathline math{margin:auto}math{font-family:"Cambria Math","STIX Two Math",math}math[display=block]{width:max-content;display:block math;margin:12px auto;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 2px}.eq math[display=block]{max-width:none;overflow:visible}sup,sub{line-height:0;font-size:.74em}section>p math,li math{max-width:100%;overflow-x:auto}p code{font-size:.86em}
+.scroll{overflow:auto;margin:23px 0}.scroll:focus-visible,.mathline:focus-visible{outline-offset:1px}table{width:100%;border-collapse:collapse;font:14.5px/1.55 var(--ui);font-variant-numeric:tabular-nums;overflow-wrap:normal}thead{background:#deeee7}tbody tr:nth-child(even){background:#ffffffcf}td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:650}caption{text-align:left;color:var(--teal);margin-bottom:7px;font-weight:600}figure{margin:20px auto}svg{max-width:100%;height:auto}figure svg{display:block;margin:16px auto;width:100%}figcaption{font-size:25px;margin:0 0 15px}figure.demo>figcaption:first-child:before{display:block;content:"Explore";margin-bottom:7px}.demo{border-radius:12px;background:white;border:1px solid #bed3ce;padding:24px 26px;margin:24px auto;box-shadow:0 7px 18px #172c3010}.demo svg{max-width:670px}.note,.caption,small{font-size:14px;color:var(--muted)}.line,.control,.controls,.buttons{flex-wrap:wrap;gap:8px 15px}.buttons{display:flex}.demo label,.demo output{font-weight:620}output{color:var(--rust);font-variant-numeric:tabular-nums}input[type=range]{accent-color:var(--teal);width:100%;height:31px;padding:0;cursor:pointer;margin:5px 0}input[type=checkbox],input[type=radio]{accent-color:var(--teal)}button,select{cursor:pointer;border-radius:5px;border:1px solid #97bdb3;padding:8px 13px;background:#fff;color:var(--teal);font-weight:600;font-size:14px;max-width:100%}button:hover,select:hover{background:#edf6f3}button[aria-pressed=true],button.active{background:var(--teal);color:#fff}button:disabled{cursor:default;opacity:.56}.result,.readout{padding:11px 13px;background:#e9f4ef;border-radius:6px;margin-block:13px}.demo p:last-child{margin-bottom:0}details{border:1px solid var(--line);padding:14px 17px;background:#fff;margin-block:19px;border-radius:6px}summary{cursor:pointer;color:var(--teal);font-weight:630}details[open] summary{margin-bottom:16px}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 19px}nav a{display:flex;text-decoration:none;gap:10px;font-size:14px;line-height:1.42}nav span{color:var(--rust);font-weight:650;min-width:1.3em}.series nav a{padding:6px 0}.series nav a[aria-current]{font-weight:700}.series{border-top:1px solid var(--line);padding-top:17px;margin-top:38px}
+pre{overflow:auto;max-height:540px;font:13px/1.55 Consolas,monospace;background:#edf3f1;padding:14px;white-space:pre;overflow-wrap:normal}pre code{font:inherit}#sources li{margin-block:11px}#sources a{overflow-wrap:anywhere}.run{color:var(--muted);font-size:13px}.pager{border-top:1px solid var(--line);padding-top:18px}.pager a{flex:1;text-decoration:none}.pager a:last-child{text-align:right}.pager a span{display:block;color:var(--rust);font-weight:640;text-transform:uppercase;font-size:11px;letter-spacing:.07em}footer{gap:8px;margin:40px auto 20px;padding:17px 0;border-top:1px solid var(--line);font-size:13px}footer a{flex:none}:focus-visible{outline:3px solid #cf783e;outline-offset:3px}dialog{padding:20px 26px;color:var(--ink);max-width:min(695px,94vw);max-height:87vh;border:0;border-radius:12px;background:var(--paper)}dialog::backdrop{background:#092632b8}dialog form{text-align:right}body:has(dialog[open]){overflow:hidden}
+@media(max-width:775px){main{width:calc(100% - 36px);margin:21px auto}body{font-size:17.5px}.top,.tag{font-size:11px}.intro{padding:27px 0}.emblem{width:23%}h1{font-size:clamp(36px,7.8vw,50px)}.band{flex-wrap:wrap;gap:8px}section{margin-block:34px}.demo{margin-inline:-6px;padding:17px 13px}.demo svg{margin-block:10px}figcaption{font-size:22px}.eq{padding:6px 7px;gap:6px;font-size:1em}.goal{padding:15px 12px}nav{grid-template-columns:1fr}td,th{padding:9px;font-size:13.7px}.scroll table{min-width:500px}.top a{flex-shrink:0}.numbers a{width:29px}h3{font-size:24px}.pager{font-size:13px}}
+@media(max-width:530px){.emblem{display:none}.top{align-items:flex-start;font-size:10.5px}.intro{padding:25px 0 17px}.deck,.lead{font-size:20px}.mathline{font-size:.92em}.demo label,.demo output,.demo button{font-size:13.5px}aside{padding:13px 15px}.numbers{width:100%;justify-content:space-between}.chapter{font-size:11px}}
+@media print{body{font-size:11pt;background:white}main{margin:0;width:100%}header details,.numbers,.pager,footer,.series,button,input,select,.top a{display:none}section{margin-block:16px}.intro{padding:12px 0}h1{font-size:36pt}h2{font-size:20pt}h3{font-size:15pt}h2,h3,.chapter,figcaption{break-after:avoid}.demo,table,aside,.eq,.goal,svg{break-inside:avoid}.eq,.goal,.goal .eq,.goal strong,.goal .eq>a,aside{color:#152c34;background:#f4f6f5}.eq{font-size:10pt}.mathline{white-space:normal;overflow:visible}.demo svg{max-height:250px}.scroll{overflow:visible}.demo{box-shadow:none}a{color:inherit}.band{border-top:none}details{break-inside:auto}pre{max-height:none;white-space:pre-wrap;font-size:8pt}}
+</style></head>
+<body><main><header id="top"><div class="top"><span>Geometry, Granularity and Collapse</span><a href="#all-articles">All eight articles ↓</a></div>
+<div class="intro"><div><div class="tag">IV &nbsp; / &nbsp; The Geometry of <i style="text-transform:lowercase">i</i> &nbsp; · &nbsp; 01</div><h1>Why Nature Uses Imaginary Numbers</h1><p class="lead">Follow a vibrating string from a classroom experiment to a question about the difference between matter and antimatter.</p></div><svg class="emblem" viewBox="0 0 260 210" aria-hidden="true"><circle cx="130" cy="105" r="96" stroke="#ccdad5" fill="none" stroke-width="1"/><circle cx="130" cy="105" r="90" stroke="#e3e8e2" fill="none" stroke-width="1"/><path d="M15 105H245M130 0V210" fill="none" stroke="#afc6be" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M216.00 105.00L220.00 105.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M214.35 121.78L218.27 122.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M209.45 137.91L213.15 139.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M201.51 152.78L204.83 155.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M190.81 165.81L193.64 168.64" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.78 176.51L180.00 179.83" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M162.91 184.45L164.44 188.15" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M146.78 189.35L147.56 193.27" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 191.00L130.00 195.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M113.22 189.35L112.44 193.27" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M97.09 184.45L95.56 188.15" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.22 176.51L80.00 179.83" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M69.19 165.81L66.36 168.64" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.49 152.78L55.17 155.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.55 137.91L46.85 139.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.65 121.78L41.73 122.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.00 105.00L40.00 105.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.65 88.22L41.73 87.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.55 72.09L46.85 70.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.49 57.22L55.17 55.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M69.19 44.19L66.36 41.36" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.22 33.49L80.00 30.17" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M97.09 25.55L95.56 21.85" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M113.22 20.65L112.44 16.73" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 19.00L130.00 15.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M146.78 20.65L147.56 16.73" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M162.91 25.55L164.44 21.85" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.78 33.49L180.00 30.17" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M190.81 44.19L193.64 41.36" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M201.51 57.22L204.83 55.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M209.45 72.09L213.15 70.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M214.35 88.22L218.27 87.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="130" cy="105" r="60" stroke="#00675e" fill="none" stroke-width="2"/><path d="M130 105L172.43 62.57V105" fill="none" stroke="#00675e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M172.43 62.57 L172.94 62.61 L173.46 62.74 L173.97 62.95 L174.49 63.25 L175.00 63.63 L175.52 64.10 L176.03 64.65 L176.54 65.28 L177.06 65.98 L177.57 66.77 L178.09 67.64 L178.60 68.58 L179.12 69.59 L179.63 70.67 L180.14 71.83 L180.66 73.05 L181.17 74.33 L181.69 75.68 L182.20 77.08 L182.72 78.55 L183.23 80.06 L183.74 81.63 L184.26 83.24 L184.77 84.89 L185.29 86.59 L185.80 88.32 L186.32 90.09 L186.83 91.89 L187.34 93.71 L187.86 95.56 L188.37 97.42 L188.89 99.30 L189.40 101.20 L189.92 103.10 L190.43 105.00 L190.94 106.90 L191.46 108.80 L191.97 110.70 L192.49 112.58 L193.00 114.44 L193.52 116.29 L194.03 118.11 L194.54 119.91 L195.06 121.68 L195.57 123.41 L196.09 125.11 L196.60 126.76 L197.12 128.37 L197.63 129.94 L198.14 131.45 L198.66 132.92 L199.17 134.32 L199.69 135.67 L200.20 136.95 L200.72 138.17 L201.23 139.33 L201.74 140.41 L202.26 141.42 L202.77 142.36 L203.29 143.23 L203.80 144.02 L204.32 144.72 L204.83 145.35 L205.34 145.90 L205.86 146.37 L206.37 146.75 L206.89 147.05 L207.40 147.26 L207.92 147.39 L208.43 147.43 L208.94 147.39 L209.46 147.26 L209.97 147.05 L210.49 146.75 L211.00 146.37 L211.52 145.90 L212.03 145.35 L212.54 144.72 L213.06 144.02 L213.57 143.23 L214.09 142.36 L214.60 141.42 L215.12 140.41 L215.63 139.33 L216.14 138.17 L216.66 136.95 L217.17 135.67 L217.69 134.32 L218.20 132.92 L218.72 131.45 L219.23 129.94 L219.74 128.37 L220.26 126.76 L220.77 125.11 L221.29 123.41 L221.80 121.68 L222.32 119.91 L222.83 118.11 L223.34 116.29 L223.86 114.44 L224.37 112.58 L224.89 110.70 L225.40 108.80 L225.92 106.90 L226.43 105.00 L226.94 103.10 L227.46 101.20 L227.97 99.30 L228.49 97.42 L229.00 95.56 L229.52 93.71 L230.03 91.89 L230.54 90.09 L231.06 88.32 L231.57 86.59 L232.09 84.89 L232.60 83.24 L233.12 81.63 L233.63 80.06 L234.14 78.55 L234.66 77.08 L235.17 75.68 L235.69 74.33 L236.20 73.05 L236.72 71.83 L237.23 70.67 L237.74 69.59 L238.26 68.58 L238.77 67.64 L239.29 66.77 L239.80 65.98 L240.32 65.28 L240.83 64.65 L241.34 64.10 L241.86 63.63 L242.37 63.25 L242.89 62.95 L243.40 62.74 L243.92 62.61 L244.43 62.57" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="172.43" cy="62.57" r="4" stroke="#a84e29" fill="#a84e29" stroke-width="2"/><circle cx="130" cy="105" r="4" stroke="#233f52" fill="#233f52" stroke-width="1"/></svg></div>
+<div class="band"><span>About 15 minutes · Classroom introduction</span><div class="numbers"><a href="01.html" title="Why Nature Uses Imaginary Numbers" aria-current="page">01</a><a href="02.html" title="The Geometry of a Quarter Turn">02</a><a href="03.html" title="The Complete State of a Standing Wave">03</a><a href="04.html" title="The Schrödinger Equation from Real Waves">04</a><a href="05.html" title="The Meaning of Negative Energy">05</a><a href="06.html" title="Matter and Antimatter — Opposite Internal Rotations">06</a><a href="07.html" title="Annihilation and Pair Production">07</a><a href="08.html" title="The Antimatter Test">08</a></div></div>
+<details id="contents"><summary>In this article</summary><nav><a href="#premise"><span>01</span>Can you build a square root of minus one?</a><a href="#turn"><span>02</span>Give the picture a second number</a><a href="#click"><span>03</span>Can a delay silence a detector?</a><a href="#quantum"><span>04</span>How much wave makes one particle?</a><a href="#opposite"><span>05</span>Which circle could turn the other way?</a><a href="#worked"><span>06</span>What cancels when matter meets antimatter?</a><a href="#sources"><span>07</span>Sources and further reading</a></nav></details></header>
+<noscript><p class="core">Enable JavaScript for the demonstrations and source download buttons. The article and its equations are available offline.</p></noscript>
+<article><section id="premise"><div class="chapter"><a href="#premise">Section 01</a></div><h2>Can you build a square root of minus one?</h2>
+<p>Point a video camera at a vibrating string. Put two identical boxes in the cable between the camera and the screen. Here is the challenge for the class. Whenever the string bends up, its image must bend down by exactly the same amount. Whenever the string bends down, the image must bend up. What goes in each box?</p>
+<p>One box could do the whole job by flipping the picture. Put two such boxes in a row and the second undoes the first. Try multiplying every height by a number instead. Two gains of 3 give 9. Two gains of −3 also give 9. We are looking for a number whose square is −1.</p>
+<p>Now listen to the string. Suppose it plays one pure, steady note. It bows up, passes through the middle, bows down and comes back, over and over. A picture from half a cycle ago is exactly the picture we want.</p>
+<div class="goal"><p><strong>Put a delay in each box.</strong> Each shows the picture from a quarter of a cycle earlier. Call the operation of one box <var>D</var> and the signed height of the midpoint <var>q</var>.</p>
+<div class="eq"><div class="mathline" tabindex="0">D(Dq) = −q</div><a id="e-1" href="#e-1" aria-label="Equation 1">(1)</a></div>
+<p>Two identical operations have done what no pair of identical real gains could do.</p></div>
+<p>There is a catch. The box has to remember something. A picture of the string stretched straight across the screen could have come from a string moving up or one moving down. Which picture should the box retrieve? The answer depends on the motion that brought the string there.</p>
+<p>That missing piece of information gives us a way into the physics of <i>i</i>. We will follow it from a picture on a screen to the click of a light detector. Then we will ask whether the same geometry could explain a difference between matter and antimatter.</p>
+</section>
+
+<section id="turn"><div class="chapter"><a href="#turn">Section 02</a></div><h2>Give the picture a second number</h2>
+<p>Use the <a href="03.html#normal-mode">simplest standing wave</a>, with the two ends fixed and one arch between them. Let <var>x</var> be the midpoint’s height above its resting line, negative below. Let <var>y</var> be its upward velocity divided by the angular frequency <var>ω</var>, the rate of the cycle in radians per second. Both readings now fit on the same millimetre scale. <a href="02.html#scale">Article 2 explains this choice of scale.</a></p>
+<p>Draw a dot with coordinates (<var>x</var>, <var>y</var>). Start at the highest point. The velocity is zero, so the dot sits on the far right. A quarter of a cycle later the height is zero and the velocity is most negative. The dot is at the bottom. For this ideal harmonic motion it goes round a circle at steady speed. <a href="#ref-motion">[1]</a></p>
+<figure class="demo">
+<figcaption>Replay a quarter of a cycle</figcaption>
+<p>Hold the live frame still and change the number of boxes. Then slide time forwards. Watch which way the dot turns in each experiment.</p>
+<svg viewBox="0 0 480 215" role="img" aria-labelledby="cam-title cam-desc" fill="#193440" font-size="16">
+<title id="cam-title">The string on the screen and its two readings</title>
+<desc id="cam-desc">The dashed arch is the live string at its highest point. With one delay, the screen shows the straight string moving up. The dot is at the top of the circle.</desc>
+<g text-anchor="middle" font-weight="600"><text x="114" y="22">Screen</text><text x="362" y="22">Height and motion</text></g>
+<path d="M9 121H219 M248 35V205 M281 121H445 M362 40V202" stroke="#bed3ce" fill="none"/>
+<g stroke="#193440" stroke-width="3"><path d="M12 111V131M216 111V131"/></g>
+<path id="cam-live" d="M12 121C29 107.39 46 93.86 63 84.23S97 69 114 69S148 74.61 165 84.23S199 107.39 216 121" fill="none" stroke="#536e76" stroke-width="2.4" stroke-dasharray="4 5"/>
+<path id="cam-string" d="M12 121H216" stroke="#00675e" fill="none" stroke-width="3.5"/>
+<path id="cam-motion" d="M114 121V84l-5 7m5 -7 5 7" stroke="#9a4320" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="cam-dot" cx="114" cy="121" r="5" fill="#00675e"/>
+<circle cx="362" cy="121" r="66" fill="none" stroke="#95b7b2" stroke-width="2"/>
+<path id="cam-guide" d="M362 121V55" stroke-dasharray="4 4" fill="none" stroke="#9a4320" stroke-width="1.6"/>
+<path id="cam-pointer" d="M362 121L362 55" stroke="#00675e" stroke-width="3.5"/>
+<circle cx="362" cy="121" r="3.5"/><circle id="cam-pin" cx="362" cy="55" r="5.5" fill="#00675e"/>
+<g font-family="Georgia,serif" font-size="21" font-style="italic"><text x="449" y="126">x</text><text x="371" y="49">y</text></g>
+</svg>
+<div class="line"><label for="cam-time">Elapsed part of the live cycle</label><output id="cam-angle" for="cam-time">0°</output></div>
+<input type="range" id="cam-time" min="0" max="360" step="5" value="0" disabled>
+<div class="buttons" role="group" aria-label="Number of quarter-cycle delays">
+<button type="button" id="cam-0" aria-pressed="false" disabled>Live</button>
+<button type="button" id="cam-1" aria-pressed="true" disabled>One box</button>
+<button type="button" id="cam-2" aria-pressed="false" disabled>Two boxes</button>
+</div>
+<div class="result"><output id="cam-values" for="cam-time">On screen (0, 4) mm · Moving up</output></div>
+<p class="note">The dashed line shows the live string. The solid line shows the screen, with an arrow for the midpoint’s velocity. The lines coincide in the live view. One cycle is 360°.</p>
+</figure>
+<script>
+(()=>{
+ const el=id=>document.getElementById('cam-'+id), time=el('time');
+ let boxes=1;
+ const fixed=n=>Math.abs(n)<1e-8?'0':String(+n.toFixed(2)).replace('-','−');
+ function curve(x){
+   const d=[];
+   for(let j=0;j<=80;j++)d.push((j?'L':'M')+(12+204*j/80).toFixed(2)+' '+(121-52*x*Math.sin(Math.PI*j/80)).toFixed(2));
+   return d.join(' ');
+ }
+ function draw(){
+   const t=Number(time.value)*Math.PI/180,b=boxes*Math.PI/2-t,x=Math.cos(b),y=Math.sin(b);
+   const h=121-52*x, u=362+66*x,v=121-66*y,f=h-37*y,tip=7*y;
+   el('angle').textContent=time.value+'°';
+   time.setAttribute('aria-valuetext',time.value+' degrees');
+   el('live').setAttribute('d',curve(Math.cos(t)));
+   el('string').setAttribute('d',curve(x));
+   el('dot').setAttribute('cy',h);
+   el('motion').setAttribute('d',Math.abs(y)<1e-8?'M114 '+h:'M114 '+h+'V'+f+'l-5 '+tip+'M114 '+f+'l5 '+tip);
+   el('pointer').setAttribute('d','M362 121L'+u+' '+v);
+   el('guide').setAttribute('d','M'+u+' 121V'+v+'H362');
+   el('pin').setAttribute('cx',u);el('pin').setAttribute('cy',v);
+   const motion=Math.abs(y)<1e-8?'Momentarily still':y>0?'Moving up':'Moving down';
+   const values='On screen ('+fixed(4*x)+', '+fixed(4*y)+') mm · '+motion;
+   el('values').textContent=values;
+   el('desc').textContent='Live height '+fixed(4*Math.cos(t))+' mm. '+values+'.';
+   for(let n=0;n<3;n++)el(n).setAttribute('aria-pressed',String(n===boxes));
+ }
+ for(let n=0;n<3;n++){
+   el(n).removeAttribute('disabled');
+   el(n).addEventListener('click',()=>{boxes=n;draw()});
+ }
+ time.removeAttribute('disabled');time.addEventListener('input',draw);draw();
+})();
+</script>
+<p>Waiting turns the dot clockwise. A delay retrieves an earlier state, so adding a box turns the dot <em>counterclockwise</em>. To do that quarter turn on graph paper, swap the two coordinates and change the sign of the new first one.</p>
+<div class="eq"><div class="mathline" tabindex="0">(x, y) &nbsp;→&nbsp; (−y, x) &nbsp;→&nbsp; (−x, −y)</div><a id="e-2" href="#e-2" aria-label="Equation 2">(2)</a></div>
+<p>Write the pair as the complex number <var>x</var> + <i>i</i><var>y</var>. Multiply it by <i>i</i>, using the rule <i>i</i>² = −1. Out comes −<var>y</var> + <i>i</i><var>x</var>. We have just built multiplication by <i>i</i> for this wave. Advancing time a quarter cycle gives the other square root, −<i>i</i>.</p>
+<p>Here is one reason imaginary numbers keep turning up in physics. A single multiplication can turn <em>every possible starting state</em> through the same angle. It works at the top of the arch, at the crossing and everywhere between. In our example both parts of the “complex” number are measurable. The extra axis on the graph records motion along a direction the string already has.</p>
+<button type="button" hidden id="open-scalar" aria-haspopup="dialog" aria-controls="note-scalar">Why does the rest of complex arithmetic work?</button>
+<details id="more-scalar"><summary>Why does the rest of complex arithmetic work?</summary>
+<div id="text-scalar"><p>Suppose a device adds its responses to separate signals and respects real scaling. Also require that delaying a signal before the device gives the same result as delaying it afterwards. If the device sends (1, 0) to (<var>a</var>, <var>b</var>), it has to send (0, 1) to (−<var>b</var>, <var>a</var>). Now add <var>x</var> copies of the first response and <var>y</var> copies of the second.</p>
+<p>The result (<var>ax</var> − <var>by</var>, <var>bx</var> + <var>ay</var>) is exactly multiplication by <var>a</var> + <i>i</i><var>b</var>. <a href="02.html#arithmetic">Follow the proof through Euler’s formula.</a></p></div></details>
+<dialog hidden id="note-scalar" aria-labelledby="title-scalar"><form method="dialog"><button type="submit">Close</button></form><h3 id="title-scalar">A device that respects the clock</h3></dialog>
+</section>
+
+<section id="click"><div class="chapter"><a href="#click">Section 03</a></div><h2>Can a delay silence a detector?</h2>
+<p>Send light through a half-silvered mirror. The two paths lead by way of mirrors to a second half-silvered mirror, with a light detector at each exit. Send one photon at a time. Arrange the apparatus so that every photon reaches detector A in the ideal experiment. Now put a transparent plate in one arm to delay the light. Can we make every photon go to B instead?</p>
+<p>Draw two arrows for the two ways to reach A. These arrows are <em>probability amplitudes</em>. The angle of an arrow is its phase. Each arrow has length ½ because a photon encounters two balanced splitters, each contributing a factor of 1/√2. Include any turns due to reflection in the starting angles. <a href="#ref-optics">[2]</a></p>
+<p>Keep the paths coherent, with a stable phase difference and no record of the route. Add the arrows tip to tail. The <strong>Born rule</strong> gives the probability of a click at A as the squared length of the result. Two aligned arrows give length 1, hence certainty. Turn one through a right angle and Pythagoras gives ¼ + ¼ = ½. Turn it another right angle and the arrows cancel. <a href="#ref-quantum">[3]</a></p>
+<figure class="demo">
+<figcaption>Steer the clicks with a piece of glass</figcaption>
+<p>Change the phase in the upper arm. Then let a device keep a perfect record of the path without absorbing the photon, and repeat.</p>
+<svg viewBox="0 0 480 222" role="img" aria-labelledby="light-title light-desc" fill="#193440" font-size="16">
+<title id="light-title">Two paths and the probabilities at two exits</title>
+<desc id="light-desc">Light follows two paths between balanced splitters. At 90 degrees of relative phase the exit probabilities are each one half.</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 169H107M304 78H441M304 78V25" stroke="#193440" stroke-width="2.5"/>
+<path d="M107 169V78H304" stroke="#00675e" stroke-width="3"/>
+<path d="M107 169H304V78" stroke="#9a4320" stroke-width="3"/>
+<path d="M82 169l-6 -4m6 4-6 4M338 78l-6 -4m6 4-6 4M304 45l-4 6m4 -6 4 6" stroke="#193440" stroke-width="2"/>
+<path d="M107 118l-4 6m4 -6 4 6M255 78l-6 -4m6 4-6 4" stroke="#00675e" stroke-width="2.2"/>
+<path d="M255 169l-6 -4m6 4-6 4M304 122l-4 6m4 -6 4 6" stroke="#9a4320" stroke-width="2.2"/>
+<path d="M92 93l30 -30M289 184l30 -30" stroke="#193440" stroke-width="6"/>
+<path d="M90 186l34 -34M287 95l34 -34" stroke="#67949a" stroke-width="5"/>
+<rect id="light-plate" x="192" y="58" width="12" height="40" rx="2" fill="#c5e7dc" stroke="#00675e" stroke-width="1.8"/>
+<g id="light-log" opacity="0" stroke="#193440" stroke-width="2" fill="#f3e1c2"><circle cx="144" cy="78" r="8"/><rect x="136" y="161" width="16" height="16"/></g>
+</g>
+<circle cx="18" cy="169" r="5"/>
+<g text-anchor="middle"><text x="44" y="153">Input</text><text x="198" y="43" id="light-turn" fill="#00675e">90°</text><text x="107" y="210">Splitter</text><text x="304" y="210">Mirror</text></g>
+<rect x="289" y="11" width="30" height="15" rx="3" fill="#193440"/>
+<rect x="436" y="63" width="15" height="30" rx="3" fill="#193440"/>
+<text x="329" y="25" font-weight="600">B</text><text x="458" y="84" font-weight="600">A</text>
+<g fill="#e2eeeb"><rect x="351" y="129" width="113" height="10" rx="3"/><rect x="351" y="179" width="113" height="10" rx="3"/></g>
+<rect id="light-a" x="351" y="129" width="56.5" height="10" rx="3" fill="#00675e"/>
+<rect id="light-b" x="351" y="179" width="56.5" height="10" rx="3" fill="#9a4320"/>
+<g font-weight="600"><text x="351" y="122">A</text><text x="351" y="172">B</text></g>
+<g text-anchor="end"><text id="light-pa" x="464" y="122">50%</text><text id="light-pb" x="464" y="172">50%</text></g>
+</svg>
+<div class="line"><label for="light-phase">Relative phase</label><output id="light-angle" for="light-phase">90°</output></div>
+<input type="range" id="light-phase" min="0" max="360" step="5" value="90" disabled>
+<label><input type="checkbox" id="light-record" disabled> Keep a perfect path record</label>
+<div class="result"><output id="light-values" for="light-phase light-record">Chance of a click at A 50% · at B 50%</output></div>
+<p class="note">The two slanted blue lines are the splitters. The dark slanted lines are mirrors. The bars give ideal probabilities for repeated trials. One photon produces one click.</p>
+</figure>
+<script>
+(()=>{
+ const el=id=>document.getElementById('light-'+id),phase=el('phase'),record=el('record');
+ const pct=p=>String(+(100*p).toFixed(1))+'%';
+ function draw(){
+   const deg=Number(phase.value),a=record.checked?0.5:(1+Math.cos(deg*Math.PI/180))/2;
+   el('angle').textContent=el('turn').textContent=deg+'°';
+   phase.setAttribute('aria-valuetext',deg+' degrees');
+   el('plate').setAttribute('x',196-deg/24);el('plate').setAttribute('width',4+deg/12);
+   el('log').setAttribute('opacity',record.checked?'1':'0');
+   el('a').setAttribute('width',113*a);el('b').setAttribute('width',113*(1-a));
+   el('pa').textContent=pct(a);el('pb').textContent=pct(1-a);
+   const values='Chance of a click at A '+pct(a)+' · at B '+pct(1-a);
+   el('values').textContent=values;
+   el('desc').textContent=deg+' degrees of relative phase, '+(record.checked?'with':'without')+' a path record. '+values+'.';
+ }
+ phase.removeAttribute('disabled');record.removeAttribute('disabled');
+ phase.addEventListener('input',draw);record.addEventListener('change',draw);draw();
+})();
+</script>
+<p>When the paths leave distinct records, each contributes a probability of ¼ at A. The total is ½ for every setting, even if nobody reads the record. With no record, sliding from 0° to 180° takes us from certainty to impossibility. A <a href="02.html#relative">relative phase</a> has consequences we can count. <a href="02.html#gauge">Turning both arrows together</a> leaves the probabilities unchanged.</p>
+<p>Here is one difficulty for the idea that a photon settles on a path early. A simple lottery that silently picks an arm and sends the photon to an ordinary balanced splitter predicts half the clicks at A. How would it explain the setting where A stays silent? Any proposed <a href="03.html#worked">rule for collapse</a>, the selection of a definite outcome, has to say when a choice is made and which alternatives can still interfere.</p>
+</section>
+
+<section id="quantum"><div class="chapter"><a href="#quantum">Section 04</a></div><h2>How much wave makes one particle?</h2>
+<p>A quieter string plays the same note. We could halve the size of the motion again and again and still make our quarter turn. Where could a smallest unit enter?</p>
+<p>Let <var>E</var> be the energy of one harmonic vibration, or mode. Divide it by the angular frequency to get a quantity called <em>action</em>. Draw the loop with displacement and momentum on the axes. Its area divided by 2π gives <a href="03.html#area">the same answer, as Article 3 shows</a>. <a href="#ref-action">[4]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">I = E / ω</div><a id="e-3" href="#e-3" aria-label="Equation 3">(3)</a></div>
+<p>Suppose a single excitation of matter is a real wave pattern with a fixed total action, one unit of the reduced Planck constant, ℏ. This is the series’ <a href="03.html#granularity">granularity hypothesis</a>. Put the whole amount into one mode and the energy is ℏ<var>ω</var> above the vacuum. Double the frequency and each quantum costs twice as much energy. Equal shares of the energy in two such modes would therefore give twice as many counts at the lower frequency, if we use the proposed amplitude scale and the Born rule. <a href="03.html#shares">Try the counting experiment.</a></p>
+<p>What would make this wave spread through a room the way a quantum wave does? Imagine a row of pendulums swinging together. Link neighbours with weak springs. A ripple along the row stretches the springs and gains a little on the common swing. Count how often the ripple gets a full cycle ahead. For long ripples that gain slowly, halving the wavelength makes that happen about four times as often.</p>
+<p>That factor of four is a signature of the free Schrödinger equation. <a href="04.html#neighbours">Article 4 builds the links</a> and <a href="04.html#worked">shows when the factor falls short of four</a>. The way neighbouring places influence one another is an extra physical assumption. With two particles, we also need a rule for <a href="04.html#together">amplitudes belonging to the pair</a>. <a href="#ref-position">[5]</a></p>
+<button type="button" hidden id="open-rate" aria-haspopup="dialog" aria-controls="note-rate">Where does the i in Schrödinger’s equation come in?</button>
+<details id="more-rate"><summary>Where does the <i>i</i> in Schrödinger’s equation come in?</summary>
+<div id="text-rate"><p>For a rotating arrow <var>z</var>, its instantaneous rate of change is tangent to the circle. Turn the arrow clockwise by 90° and multiply by its angular speed. That gives d<var>z</var>/d<var>t</var> = −<i>iωz</i>. Multiply through by <i>i</i>ℏ to obtain <i>i</i>ℏ d<var>z</var>/d<var>t</var> = ℏ<var>ωz</var>.</p>
+<p>To reach the spatial equation, subtract the common rotation and describe the remaining slow changes. For the free continuum model of Article 4 the excess frequency is √(ω₀² + <var>v</var>²<var>k</var>²) − ω₀. When <var>vk</var> is small compared with ω₀, this is approximately <var>v</var>²<var>k</var>²/(2ω₀). Halving the wavelength doubles the wave number <var>k</var>. <a href="04.html#accuracy">Check how the approximation accumulates error.</a></p></div></details>
+<dialog hidden id="note-rate" aria-labelledby="title-rate"><form method="dialog"><button type="submit">Close</button></form><h3 id="title-rate">The tangent to the circle</h3></dialog>
+</section>
+
+<section id="opposite"><div class="chapter"><a href="#opposite">Section 05</a></div><h2>Which circle could turn the other way?</h2>
+<p>An electron and its antiparticle, the positron, have the same mass and opposite electric charges. <a href="#ref-anti">[6]</a> Could they be versions of one pattern turning in opposite directions?</p>
+<p>Try it with the string. Start at the top instead of the bottom. Give it an upward push instead of a downward one. Every time, its dot still goes clockwise. At the far right the string is high, and the tension pulls it down. Starting somewhere else on the circle cannot change that law.</p>
+<p>So change what the axes mean. Give the string room to vibrate both sideways and vertically, with the same frequency and the same arch between the pins. Film each motion separately. When the sideways motion reaches its extreme, the vertical motion can cross the centre going <em>either</em> up <em>or</em> down.</p>
+<figure class="demo">
+<figcaption>Two clocks running forwards</figcaption>
+<p>Advance the film. The first two dials each plot displacement across and scaled velocity upwards. The third plots the two displacements together, as seen looking along the string.</p>
+<svg viewBox="0 0 480 194" role="img" aria-labelledby="pair-title pair-desc" font-size="16" text-anchor="middle" fill="#193440">
+<title id="pair-title">Two oscillator clocks and a view along the string</title>
+<desc id="pair-desc">Both clocks run clockwise. The two displacements together trace a counterclockwise circle. Each short arrow shows the next direction of motion.</desc>
+<g font-weight="600"><text x="80" y="21">Sideways</text><text x="240" y="21">Vertical</text><text x="400" y="21">End view</text></g>
+<g stroke="#bed3ce" stroke-width="1.5" fill="none">
+<path d="M80 38V154M22 96H138 M240 38V154M182 96H298 M400 38V154M342 96H458"/>
+<circle cx="80" cy="96" r="48"/><circle cx="240" cy="96" r="48"/><circle cx="400" cy="96" r="48"/>
+</g>
+<g stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none">
+<g transform="translate(80 96)" stroke="#00675e"><g id="pair-h1"><path d="M0 0H48V21l-4 -6m4 6 4 -6"/><circle cx="48" cy="0" r="4" fill="#00675e"/></g></g>
+<g transform="translate(240 96)" stroke="#9a4320"><g id="pair-h2" transform="rotate(-90)"><path d="M0 0H48V21l-4 -6m4 6 4 -6"/><circle cx="48" cy="0" r="4" fill="#9a4320"/></g></g>
+<g transform="translate(400 96)" stroke="#193440">
+<path id="pair-x" d="M0 0H48" stroke="#00675e" stroke-width="5"/>
+<path id="pair-y" d="M48 0V0" stroke="#9a4320" stroke-width="5"/>
+<g id="pair-joint"><path d="M0 0H48" stroke-width="1.6"/><path id="pair-tip" d="M48 0V-21l-4 6m4 -6 4 6"/><circle cx="48" cy="0" r="4" fill="#193440"/></g>
+</g></g>
+<text x="80" y="180">Clockwise</text><text x="240" y="180">Clockwise</text><text id="pair-sign" x="400" y="180" font-size="15">Counterclockwise</text>
+</svg>
+<div class="line"><label for="pair-time">Elapsed part of the cycle</label><output id="pair-angle" for="pair-time">0°</output></div>
+<input type="range" id="pair-time" min="0" max="360" step="5" value="0" disabled>
+<button type="button" id="pair-flip" aria-pressed="false" disabled>Reflect the vertical motion</button>
+<div class="result"><output id="pair-values" for="pair-time pair-flip">End view turns counterclockwise · Energy unchanged</output></div>
+<p class="note">Reflect the vertical motion and advance the film again. Watch the short arrows. Which of the three rotations has reversed?</p>
+</figure>
+<script>
+(()=>{
+ const el=id=>document.getElementById('pair-'+id),time=el('time'),flip=el('flip');
+ let sign=1;
+ function draw(){
+   const t=Number(time.value),x=48*Math.cos(t*Math.PI/180),y=-sign*48*Math.sin(t*Math.PI/180);
+   el('angle').textContent=t+'°';time.setAttribute('aria-valuetext',t+' degrees');
+   el('h1').setAttribute('transform','rotate('+t+')');
+   el('h2').setAttribute('transform','rotate('+(t-sign*90)+')');
+   el('joint').setAttribute('transform','rotate('+(-sign*t)+')');
+   el('x').setAttribute('d','M0 0H'+x.toFixed(3));
+   el('y').setAttribute('d','M'+x.toFixed(3)+' 0V'+y.toFixed(3));
+   el('tip').setAttribute('d',sign>0?'M48 0V-21l-4 6m4 -6 4 6':'M48 0V21l-4 -6m4 6 4 -6');
+   const turn=sign>0?'Counterclockwise':'Clockwise';
+   flip.setAttribute('aria-pressed',String(sign<0));
+   el('sign').textContent=turn;
+   el('values').textContent='End view turns '+turn.toLowerCase()+' · Energy unchanged';
+   el('desc').textContent='Both clocks run clockwise. At '+t+' degrees, the sideways and vertical displacements are '+(x/48).toFixed(2)+' and '+(-y/48).toFixed(2)+' of the radius. The end view turns '+turn.toLowerCase()+'.';
+ }
+ flip.removeAttribute('disabled');time.removeAttribute('disabled');
+ time.addEventListener('input',draw);flip.addEventListener('click',()=>{sign=-sign;draw()});draw();
+})();
+</script>
+<p>Reflecting one motion preserves every speed and the amount of stretch. It reverses a signed quantity, angular momentum. The energy stays positive. This is a clue to a puzzle in particle physics. A minus sign on a frequency can tell us which way an arrow turns. What does it tell us about energy? <a href="05.html#one-mode">Article 5 sorts out the signs</a> and explains <a href="05.html#field">why creating an antiparticle costs energy</a>. <a href="#ref-field">[7]</a></p>
+<p>Now imagine replacing the two physical displacements by <a href="06.html#two-components">two internal components of a field</a>. Each has the same fixed standing pattern. Their values can turn while the nodes stay put. The proposal is that an electric field can distinguish the two senses of this turn. <a href="06.html#electric">Article 6 specifies an interaction</a> that makes the signed quantity act as an electric charge. We could equally well have left the field electrically neutral.</p>
+<p>The electron poses a further challenge. Its spin and the rule that two electrons cannot occupy the same quantum state need <a href="06.html#quanta">more structure than these two dials supply</a>. And a <a href="06.html#neutral">neutron and an antineutron</a> are different particles even though both have charge zero. A single electric sign cannot tell the whole story.</p>
+<button type="button" hidden id="open-charge" aria-haspopup="dialog" aria-controls="note-charge">How can a charge change sign at fixed energy?</button>
+<details id="more-charge"><summary>How can a charge change sign at fixed energy?</summary>
+<div id="text-charge"><p>For two free equal-frequency components with effective inertia <var>M</var>, call their displacements <var>q</var>₁ and <var>q</var>₂ and their velocities <var>v</var>₁ and <var>v</var>₂. The signed quantity is <var>L</var> = <var>M</var>(<var>q</var>₁<var>v</var>₂ − <var>q</var>₂<var>v</var>₁). Reflecting the second component reverses one factor in each product. All four readings enter the energy through squares.</p>
+<p>On a circle <var>L</var> = ±<var>E</var>/<var>ω</var>. At action ℏ those two values become ±ℏ. An assumed coupling <var>Q</var> = <var>eL</var>/ℏ then gives charges ±<var>e</var>. A straight-line motion can carry the same energy with zero <var>L</var>. <a href="06.html#energy-bound">See what selects the circular extremes.</a></p></div></details>
+<dialog hidden id="note-charge" aria-labelledby="title-charge"><form method="dialog"><button type="submit">Close</button></form><h3 id="title-charge">A difference of two products</h3></dialog>
+<script>
+(()=>{
+ for(const key of ['scalar','rate','charge']){
+   const el=prefix=>document.getElementById(prefix+'-'+key);
+   const box=el('note'),button=el('open');
+   if(typeof box.showModal!=='function')continue;
+   box.appendChild(el('text'));el('more').setAttribute('hidden','');
+   button.removeAttribute('hidden');box.removeAttribute('hidden');
+   button.addEventListener('click',()=>box.showModal());
+   box.addEventListener('close',()=>button.focus());
+ }
+})();
+</script>
+</section>
+
+<section id="worked"><div class="chapter"><a href="#worked">Section 06</a></div><h2>What cancels when matter meets antimatter?</h2>
+<p>Put this question to the class just after the experiment with detector A. If two opposite amplitudes can cancel completely, what should be left when an electron and a positron annihilate?</p>
+<p>Take a free pair with negligible kinetic energy and zero total momentum. Each particle has a rest energy of about 511 kiloelectronvolts, abbreviated keV. <a href="#ref-mass">[8]</a> Do the two additions separately.</p>
+<div class="eq"><div class="mathline" tabindex="0">Q = −e + e = 0</div><a id="e-4" href="#e-4" aria-label="Equation 4">(4)</a></div>
+<div class="eq"><div class="mathline" tabindex="0">E ≈ 511 keV + 511 keV = 1,022 keV</div><a id="e-5" href="#e-5" aria-label="Equation 5">(5)</a></div>
+<p>If the pair produces two photons, they must fly apart in opposite directions to keep the total momentum zero. Equal and opposite momenta mean equal photon energies. A detector on each side can therefore register about 511 keV. One photon alone could never carry all that energy and have zero momentum. In reverse, <a href="07.html#threshold">the angle between two incoming photons</a> helps decide whether they can create a pair.</p>
+<p>The two paths to A were alternatives for one event. Here both particles were present. Their charges cancelled and their energies added. <a href="07.html#overlap">Article 7 follows the difference</a> into a subtler question. Could the source already have chosen a direction of polarisation for each photon? Both energy readings could look exactly right while the <a href="07.html#worked">angles through which the photons scatter</a> reveal a difference. Physicists have measured such correlations. <a href="#ref-scatter">[9]</a></p>
+<p><a href="08.html#premise">Article 8 tries a test with two clocks.</a> Could a comparison of proton and antiproton orbits in a magnetic field predict a shift in the frequency of light absorbed by antihydrogen? <a href="08.html#worked">Work through the comparison</a> and see which extra assumption puts a number on that shift. To choose between explanations we need a measurement on which they disagree.</p>
+<aside><p><strong>One last question for the class.</strong> Keep both delay boxes exactly as they are and play a note one octave higher. Will the image still be upside down?</p>
+<p>The new frequency is twice as high. Each box now delays half a cycle. Together they delay a whole cycle, so the image is upright. The arithmetic of <i>i</i> still works. We have learned precisely which motion our machine was built to describe.</p></aside>
+</section>
+
+<section id="sources"><div class="chapter"><a href="#sources">Section 07</a></div><h2>Sources and further reading</h2>
+<ol>
+<li id="ref-motion">R. P. Feynman, R. B. Leighton and M. Sands, <a href="https://www.feynmanlectures.caltech.edu/I_21.html">The Harmonic Oscillator</a>, <cite>The Feynman Lectures on Physics</cite>, I, chapter 21, especially §21–3.</li>
+<li id="ref-optics">Gregor Weihs and Anton Zeilinger, <a href="https://painterlab.caltech.edu/wp-content/uploads/2019/06/iqd_photon_stats_at_beamsplitters.pdf">Photon statistics at beam splitters</a>, figure 1.3 and equations 1.4–1.6. The balanced Mach–Zehnder interferometer.</li>
+<li id="ref-quantum">Feynman, Leighton and Sands, <a href="https://www.feynmanlectures.caltech.edu/III_01.html">Quantum Behavior</a>, III, chapter 1, equations 1.6–1.8. Adding amplitudes and adding probabilities.</li>
+<li id="ref-action">David Tong, <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics/dynhtml/S4.html">The Hamiltonian Formalism</a>, University of Cambridge, §4.5.1. Action for a harmonic oscillator.</li>
+<li id="ref-position">Feynman, Leighton and Sands, <a href="https://www.feynmanlectures.caltech.edu/III_16.html">The Dependence of Amplitudes on Position</a>, III, chapter 16, §§16–4 and 16–5. Two particles and the Schrödinger equation.</li>
+<li id="ref-anti">CERN, <a href="https://home.cern/science/physics/antimatter">Antimatter</a>. The positron and experimental comparisons of matter and antimatter.</li>
+<li id="ref-field">David Tong, <cite>Quantum Field Theory</cite>, University of Cambridge, chapters 2 and 5, <a href="https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S2.html">Free Fields</a> and <a href="https://www.damtp.cam.ac.uk/user/tong/qft/qfthtml/S5.html">Quantizing the Dirac Field</a>.</li>
+<li id="ref-mass">NIST, <a href="https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev%7Csearch_for=atomnuc">Electron mass energy equivalent in MeV</a>, 2022 CODATA recommended value.</li>
+<li id="ref-scatter">D. P. Watts and colleagues, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8113573/">Photon quantum entanglement in the MeV regime and its application in PET imaging</a>, <cite>Nature Communications</cite> 12, 2646 (2021).</li>
+</ol>
+</section></article>
+<div class="core"><div class="pager"><a href="08.html"><span>← Previous</span>The Antimatter Test</a><a href="02.html"><span>Next →</span>The Geometry of a Quarter Turn</a></div><div id="all-articles" class="series"><p class="above">Section IV &nbsp; / &nbsp; All eight articles</p><nav><a href="01.html" aria-current="page"><span>01</span>Why Nature Uses Imaginary Numbers</a><a href="02.html"><span>02</span>The Geometry of a Quarter Turn</a><a href="03.html"><span>03</span>The Complete State of a Standing Wave</a><a href="04.html"><span>04</span>The Schrödinger Equation from Real Waves</a><a href="05.html"><span>05</span>The Meaning of Negative Energy</a><a href="06.html"><span>06</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="07.html"><span>07</span>Annihilation and Pair Production</a><a href="08.html"><span>08</span>The Antimatter Test</a></nav></div></div><footer><span>The Geometry of <i>i</i> &nbsp;·&nbsp; 01 / 08</span><a href="#top">Back to the beginning ↑</a></footer></main></body></html>

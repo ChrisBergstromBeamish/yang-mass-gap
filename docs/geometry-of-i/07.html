@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annihilation and Pair Production · The Geometry of i</title><meta name="description" content="What can two detectors learn about a proposed collapse when they agree on the energy of every photon?"><style>:root{--ink:#193440;--muted:#425b65;--sub:#425b65;--teal:#00675e;--rust:#9a4320;--line:#c1d5d0;--paper:#faf9f5;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;font:19px/1.64 var(--serif);background:var(--paper);color:var(--ink)}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--rust)}main{width:min(100% - 52px,1020px);margin:36px auto}
+header{border-top:3px solid var(--ink)}.top,.intro,footer,.band,.pager,.controls,.control,.line{display:flex;justify-content:space-between;align-items:center;gap:16px}.top,.band,.unit,.tag,.chapter,.run,figcaption:before,.above,.numbers,.pager,.contents,.series,nav,button,label,output,select,input,.demo,.note,.caption,.scroll,summary,#sources ol,#sources ul,.formal,footer{font:15px/1.55 var(--ui)}.top,.unit,.tag,.chapter,.above,figcaption:before{font-size:12px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}.top{margin-top:12px}.top a{text-decoration:none}.intro{padding:40px 0 30px;gap:22px}.intro>div{flex:1}.tag,.chapter,figcaption:before{color:var(--rust)}.tag{font-size:14px}.emblem{width:27%;flex:none}
+h1,h2,h3,h4,figcaption{font-family:var(--serif);font-weight:500;line-height:1.14;letter-spacing:-.024em;text-wrap:balance}h1{font-size:clamp(47px,6vw,77px);margin:12px 0 17px;line-height:1.04}.lead{font-size:clamp(21px,2.45vw,28px);line-height:1.32;margin:0;color:var(--muted);max-width:41em}.lead em{color:var(--teal)}h2{font-size:clamp(33px,4.1vw,44px);margin-block:10px 22px}h3{font-size:27px;margin-block:30px 14px}h4{font-size:22px}.band{padding-block:14px;border-block:1px solid var(--line);font-size:13px;color:var(--muted)}.band a{font-weight:600}.numbers{display:flex;gap:3px;flex-wrap:wrap}.numbers a{font-size:12px;display:block;background:#e7f1ed;width:32px;padding:5px 0;text-align:center;text-decoration:none;border-radius:50%}.numbers a[aria-current],.numbers a:hover{background:var(--teal);color:white}
+section,header details,.band,footer,.core{max-width:760px;margin-inline:auto;min-width:0}p{margin:0 0 15px;text-wrap:pretty}section li{margin-block:6px}li::marker{color:var(--teal);font-weight:600}ul,ol{padding-left:1.4em}section{margin-block:46px 34px;overflow-wrap:anywhere}section+section{border-top:1px solid var(--line);padding-top:24px}.chapter{margin-bottom:8px}.chapter a{color:inherit;text-decoration:none}#premise>p:first-of-type{font-size:1.1em}.above{margin-bottom:6px}aside,blockquote,.goal{margin:22px 0;padding:17px 21px;background:#e6f1ec;border-left:3px solid var(--teal);line-height:1.55}aside>:last-child,.goal>:last-child,blockquote>:last-child,details>:last-child{margin-bottom:0}aside>:first-child,.goal>:first-child{margin-top:0}.goal{background:#143c43;color:white;border-radius:9px;border:0}.goal a{color:#c0eee3}.goal .eq{background:none;color:white}.goal .eq>a{color:#b1e0d7}.goal strong{color:#d6f3e9}
+.eq{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin:14px auto 18px;color:#143c43;background:#eff4f1;padding:10px 13px;border-radius:6px;font:1.075em/1.65 "Cambria Math","STIX Two Math",var(--serif)}.eq:target{outline:2px solid #c77836}.eq>a{text-decoration:none;color:var(--muted);font:13px var(--ui)}.mathline{display:block;text-align:center;white-space:nowrap;overflow-x:auto;overflow-y:hidden;padding-block:6px;overscroll-behavior-x:contain}.mathline math{margin:auto}math{font-family:"Cambria Math","STIX Two Math",math}math[display=block]{width:max-content;display:block math;margin:12px auto;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:5px 2px}.eq math[display=block]{max-width:none;overflow:visible}sup,sub{line-height:0;font-size:.74em}section>p math,li math{max-width:100%;overflow-x:auto}p code{font-size:.86em}
+.scroll{overflow:auto;margin:23px 0}.scroll:focus-visible,.mathline:focus-visible{outline-offset:1px}table{width:100%;border-collapse:collapse;font:14.5px/1.55 var(--ui);font-variant-numeric:tabular-nums;overflow-wrap:normal}thead{background:#deeee7}tbody tr:nth-child(even){background:#ffffffcf}td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:650}caption{text-align:left;color:var(--teal);margin-bottom:7px;font-weight:600}figure{margin:20px auto}svg{max-width:100%;height:auto}figure svg{display:block;margin:16px auto;width:100%}figcaption{font-size:25px;margin:0 0 15px}figure.demo>figcaption:first-child:before{display:block;content:"Explore";margin-bottom:7px}.demo{border-radius:12px;background:white;border:1px solid #bed3ce;padding:24px 26px;margin:24px auto;box-shadow:0 7px 18px #172c3010}.demo svg{max-width:670px}.note,.caption,small{font-size:14px;color:var(--muted)}.line,.control,.controls,.buttons{flex-wrap:wrap;gap:8px 15px}.buttons{display:flex}.demo label,.demo output{font-weight:620}output{color:var(--rust);font-variant-numeric:tabular-nums}input[type=range]{accent-color:var(--teal);width:100%;height:31px;padding:0;cursor:pointer;margin:5px 0}input[type=checkbox],input[type=radio]{accent-color:var(--teal)}button,select{cursor:pointer;border-radius:5px;border:1px solid #97bdb3;padding:8px 13px;background:#fff;color:var(--teal);font-weight:600;font-size:14px;max-width:100%}button:hover,select:hover{background:#edf6f3}button[aria-pressed=true],button.active{background:var(--teal);color:#fff}button:disabled{cursor:default;opacity:.56}.result,.readout{padding:11px 13px;background:#e9f4ef;border-radius:6px;margin-block:13px}.demo p:last-child{margin-bottom:0}details{border:1px solid var(--line);padding:14px 17px;background:#fff;margin-block:19px;border-radius:6px}summary{cursor:pointer;color:var(--teal);font-weight:630}details[open] summary{margin-bottom:16px}nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 19px}nav a{display:flex;text-decoration:none;gap:10px;font-size:14px;line-height:1.42}nav span{color:var(--rust);font-weight:650;min-width:1.3em}.series nav a{padding:6px 0}.series nav a[aria-current]{font-weight:700}.series{border-top:1px solid var(--line);padding-top:17px;margin-top:38px}
+pre{overflow:auto;max-height:540px;font:13px/1.55 Consolas,monospace;background:#edf3f1;padding:14px;white-space:pre;overflow-wrap:normal}pre code{font:inherit}#sources li{margin-block:11px}#sources a{overflow-wrap:anywhere}.run{color:var(--muted);font-size:13px}.pager{border-top:1px solid var(--line);padding-top:18px}.pager a{flex:1;text-decoration:none}.pager a:last-child{text-align:right}.pager a span{display:block;color:var(--rust);font-weight:640;text-transform:uppercase;font-size:11px;letter-spacing:.07em}footer{gap:8px;margin:40px auto 20px;padding:17px 0;border-top:1px solid var(--line);font-size:13px}footer a{flex:none}:focus-visible{outline:3px solid #cf783e;outline-offset:3px}dialog{padding:20px 26px;color:var(--ink);max-width:min(695px,94vw);max-height:87vh;border:0;border-radius:12px;background:var(--paper)}dialog::backdrop{background:#092632b8}dialog form{text-align:right}body:has(dialog[open]){overflow:hidden}
+@media(max-width:775px){main{width:calc(100% - 36px);margin:21px auto}body{font-size:17.5px}.top,.tag{font-size:11px}.intro{padding:27px 0}.emblem{width:23%}h1{font-size:clamp(36px,7.8vw,50px)}.band{flex-wrap:wrap;gap:8px}section{margin-block:34px}.demo{margin-inline:-6px;padding:17px 13px}.demo svg{margin-block:10px}figcaption{font-size:22px}.eq{padding:6px 7px;gap:6px;font-size:1em}.goal{padding:15px 12px}nav{grid-template-columns:1fr}td,th{padding:9px;font-size:13.7px}.scroll table{min-width:500px}.top a{flex-shrink:0}.numbers a{width:29px}h3{font-size:24px}.pager{font-size:13px}}
+@media(max-width:530px){.emblem{display:none}.top{align-items:flex-start;font-size:10.5px}.intro{padding:25px 0 17px}.deck,.lead{font-size:20px}.mathline{font-size:.92em}.demo label,.demo output,.demo button{font-size:13.5px}aside{padding:13px 15px}.numbers{width:100%;justify-content:space-between}.chapter{font-size:11px}}
+@media print{body{font-size:11pt;background:white}main{margin:0;width:100%}header details,.numbers,.pager,footer,.series,button,input,select,.top a{display:none}section{margin-block:16px}.intro{padding:12px 0}h1{font-size:36pt}h2{font-size:20pt}h3{font-size:15pt}h2,h3,.chapter,figcaption{break-after:avoid}.demo,table,aside,.eq,.goal,svg{break-inside:avoid}.eq,.goal,.goal .eq,.goal strong,.goal .eq>a,aside{color:#152c34;background:#f4f6f5}.eq{font-size:10pt}.mathline{white-space:normal;overflow:visible}.demo svg{max-height:250px}.scroll{overflow:visible}.demo{box-shadow:none}a{color:inherit}.band{border-top:none}details{break-inside:auto}pre{max-height:none;white-space:pre-wrap;font-size:8pt}}
+</style></head>
+<body><main><header id="top"><div class="top"><span>Geometry, Granularity and Collapse</span><a href="#all-articles">All eight articles ↓</a></div>
+<div class="intro"><div><div class="tag">IV &nbsp; / &nbsp; The Geometry of <i style="text-transform:lowercase">i</i> &nbsp; · &nbsp; 07</div><h1>Annihilation and Pair Production</h1><p class="lead">What can two detectors learn about a proposed collapse when they agree on the energy of every photon?</p></div><svg class="emblem" viewBox="0 0 260 210" aria-hidden="true"><circle cx="130" cy="105" r="96" stroke="#ccdad5" fill="none" stroke-width="1"/><circle cx="130" cy="105" r="90" stroke="#e3e8e2" fill="none" stroke-width="1"/><path d="M12.00 105.00 L12.84 106.88 L13.69 108.72 L14.53 110.50 L15.37 112.18 L16.21 113.73 L17.06 115.12 L17.90 116.33 L18.74 117.33 L19.59 118.11 L20.43 118.65 L21.27 118.94 L22.11 118.99 L22.96 118.78 L23.80 118.31 L24.64 117.61 L25.49 116.68 L26.33 115.54 L27.17 114.21 L28.01 112.71 L28.86 111.07 L29.70 109.33 L30.54 107.50 L31.39 105.63 L32.23 103.75 L33.07 101.88 L33.91 100.08 L34.76 98.37 L35.60 96.77 L36.44 95.33 L37.29 94.05 L38.13 92.98 L38.97 92.13 L39.81 91.50 L40.66 91.13 L41.50 91.00 L42.34 91.13 L43.19 91.50 L44.03 92.13 L44.87 92.98 L45.71 94.05 L46.56 95.33 L47.40 96.77 L48.24 98.37 L49.09 100.08 L49.93 101.88 L50.77 103.75 L51.61 105.63 L52.46 107.50 L53.30 109.33 L54.14 111.07 L54.99 112.71 L55.83 114.21 L56.67 115.54 L57.51 116.68 L58.36 117.61 L59.20 118.31 L60.04 118.78 L60.89 118.99 L61.73 118.94 L62.57 118.65 L63.41 118.11 L64.26 117.33 L65.10 116.33 L65.94 115.12 L66.79 113.73 L67.63 112.18 L68.47 110.50 L69.31 108.72 L70.16 106.88 L71.00 105.00 L71.84 103.12 L72.69 101.28 L73.53 99.50 L74.37 97.82 L75.21 96.27 L76.06 94.88 L76.90 93.67 L77.74 92.67 L78.59 91.89 L79.43 91.35 L80.27 91.06 L81.11 91.01 L81.96 91.22 L82.80 91.69 L83.64 92.39 L84.49 93.32 L85.33 94.46 L86.17 95.79 L87.01 97.29 L87.86 98.93 L88.70 100.67 L89.54 102.50 L90.39 104.37 L91.23 106.25 L92.07 108.12 L92.91 109.92 L93.76 111.63 L94.60 113.23 L95.44 114.67 L96.29 115.95 L97.13 117.02 L97.97 117.87 L98.81 118.50 L99.66 118.87 L100.50 119.00 L101.34 118.87 L102.19 118.50 L103.03 117.87 L103.87 117.02 L104.71 115.95 L105.56 114.67 L106.40 113.23 L107.24 111.63 L108.09 109.92 L108.93 108.12 L109.77 106.25 L110.61 104.37 L111.46 102.50 L112.30 100.67 L113.14 98.93 L113.99 97.29 L114.83 95.79 L115.67 94.46 L116.51 93.32 L117.36 92.39 L118.20 91.69 L119.04 91.22 L119.89 91.01 L120.73 91.06 L121.57 91.35 L122.41 91.89 L123.26 92.67 L124.10 93.67 L124.94 94.88 L125.79 96.27 L126.63 97.82 L127.47 99.50 L128.31 101.28 L129.16 103.12 L130.00 105.00" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 105.00 L130.84 103.12 L131.69 101.28 L132.53 99.50 L133.37 97.82 L134.21 96.27 L135.06 94.88 L135.90 93.67 L136.74 92.67 L137.59 91.89 L138.43 91.35 L139.27 91.06 L140.11 91.01 L140.96 91.22 L141.80 91.69 L142.64 92.39 L143.49 93.32 L144.33 94.46 L145.17 95.79 L146.01 97.29 L146.86 98.93 L147.70 100.67 L148.54 102.50 L149.39 104.37 L150.23 106.25 L151.07 108.12 L151.91 109.92 L152.76 111.63 L153.60 113.23 L154.44 114.67 L155.29 115.95 L156.13 117.02 L156.97 117.87 L157.81 118.50 L158.66 118.87 L159.50 119.00 L160.34 118.87 L161.19 118.50 L162.03 117.87 L162.87 117.02 L163.71 115.95 L164.56 114.67 L165.40 113.23 L166.24 111.63 L167.09 109.92 L167.93 108.12 L168.77 106.25 L169.61 104.37 L170.46 102.50 L171.30 100.67 L172.14 98.93 L172.99 97.29 L173.83 95.79 L174.67 94.46 L175.51 93.32 L176.36 92.39 L177.20 91.69 L178.04 91.22 L178.89 91.01 L179.73 91.06 L180.57 91.35 L181.41 91.89 L182.26 92.67 L183.10 93.67 L183.94 94.88 L184.79 96.27 L185.63 97.82 L186.47 99.50 L187.31 101.28 L188.16 103.12 L189.00 105.00 L189.84 106.88 L190.69 108.72 L191.53 110.50 L192.37 112.18 L193.21 113.73 L194.06 115.12 L194.90 116.33 L195.74 117.33 L196.59 118.11 L197.43 118.65 L198.27 118.94 L199.11 118.99 L199.96 118.78 L200.80 118.31 L201.64 117.61 L202.49 116.68 L203.33 115.54 L204.17 114.21 L205.01 112.71 L205.86 111.07 L206.70 109.33 L207.54 107.50 L208.39 105.63 L209.23 103.75 L210.07 101.88 L210.91 100.08 L211.76 98.37 L212.60 96.77 L213.44 95.33 L214.29 94.05 L215.13 92.98 L215.97 92.13 L216.81 91.50 L217.66 91.13 L218.50 91.00 L219.34 91.13 L220.19 91.50 L221.03 92.13 L221.87 92.98 L222.71 94.05 L223.56 95.33 L224.40 96.77 L225.24 98.37 L226.09 100.08 L226.93 101.88 L227.77 103.75 L228.61 105.63 L229.46 107.50 L230.30 109.33 L231.14 111.07 L231.99 112.71 L232.83 114.21 L233.67 115.54 L234.51 116.68 L235.36 117.61 L236.20 118.31 L237.04 118.78 L237.89 118.99 L238.73 118.94 L239.57 118.65 L240.41 118.11 L241.26 117.33 L242.10 116.33 L242.94 115.12 L243.79 113.73 L244.63 112.18 L245.47 110.50 L246.31 108.72 L247.16 106.88 L248.00 105.00" fill="none" stroke="#00675e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M130 19V75l-6 -8m6 8 6 -8M130 191V135l-6 8m6 -8 6 8" fill="none" stroke="#233f52" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="130" cy="105" r="15" stroke="#233f52" fill="none" stroke-width="1.5"/><circle cx="130" cy="105" r="3" stroke="#233f52" fill="#233f52" stroke-width="1"/></svg></div>
+<div class="band"><span>Technical article · 18 numbered formulas · Lean appendix</span><div class="numbers"><a href="01.html" title="Why Nature Uses Imaginary Numbers">01</a><a href="02.html" title="The Geometry of a Quarter Turn">02</a><a href="03.html" title="The Complete State of a Standing Wave">03</a><a href="04.html" title="The Schrödinger Equation from Real Waves">04</a><a href="05.html" title="The Meaning of Negative Energy">05</a><a href="06.html" title="Matter and Antimatter — Opposite Internal Rotations">06</a><a href="07.html" title="Annihilation and Pair Production" aria-current="page">07</a><a href="08.html" title="The Antimatter Test">08</a></div></div>
+<details id="contents"><summary>In this article</summary><nav><a href="#premise"><span>01</span>Could we run the film backwards?</a><a href="#overlap"><span>02</span>What cancels when opposite rotations meet?</a><a href="#threshold"><span>03</span>The energy that can become mass</a><a href="#spin"><span>04</span>Two photons or three?</a><a href="#amplitude"><span>05</span>A quarter turn in the detector plane</a><a href="#selection"><span>06</span>How much can collapse decide?</a><a href="#worked"><span>07</span>What two right-angle scatters should give</a><a href="#formal"><span>A</span>Check the algebra in Lean</a><a href="#sources"><span>B</span>Sources and calculation notes</a></nav></details></header>
+<noscript><p class="core">Enable JavaScript for the demonstrations and source download buttons. The article and its equations are available offline.</p></noscript>
+<article><section id="premise"><div class="chapter"><a href="#premise">Section 01</a></div><h2>Could we run the film backwards?</h2>
+<p>Imagine a pair of detectors facing one another across an evacuated chamber. A slow electron and its antiparticle, a positron, meet halfway between them with equal and opposite momenta. Two flashes arrive together. Each detector accounts for just over the electron’s rest energy, almost exactly 511 kiloelectronvolts. Now run the film backwards. Two flashes leave the detectors, meet in the middle and produce an electron and a positron.</p>
+<p>Try directing the two incoming flashes at right angles instead. Their energies have stayed the same. Their total charge is still zero. Yet the free pair can no longer appear. How could turning a detector have made some of the energy unavailable?</p>
+<p>The premise of <a href="06.html">Article 6</a> gives us a starting point. Two occupied matter modes can carry opposite internal rotations. Their charges sum to −e + e = 0. For equal frequencies and one excitation of each orientation their free energies add.</p>
+<div class="eq"><div class="mathline" tabindex="0">E<sub>free</sub> = ℏω + ℏω = 2ℏω.</div><a id="e-1" href="#e-1" aria-label="Equation 1">(1)</a></div>
+<p>Annihilation would leave neither matter excitation occupied. The energy and momentum would belong to a new state of the electromagnetic field. The series proposes that collapse can select such a joint outcome. How much detail can it select at the source? Two detectors that record just the energies would miss an important difference between possible answers.</p>
+<div class="goal">
+<p><strong>The test.</strong> Let each photon scatter once from an electron in a detector. Count coincidences as a function of the angle Δ between the two scattering planes. For a ground-state spin singlet at rest, the following family compares coherent emission with a particular extra selection of polarisation.</p>
+<div class="eq"><div class="mathline" tabindex="0">N(Δ) / N̄ = 1 − A<sub>1</sub>A<sub>2</sub>(1 − f/2) cos(2Δ).</div><a id="e-2" href="#e-2" aria-label="Equation 2">(2)</a></div>
+<p>Each <var>A</var> measures the sensitivity of one scatter to linear polarisation. <var>N̄</var> is the angular mean. In a fraction <var>f</var> of events, suppose the source has already selected two perpendicular linear polarisations along uniformly random axes. In the rest, the two alternatives retain their full quantum coherence. The standard prediction for an ideal, isolated singlet is <var>f</var> = 0. The general idea of channel selection leaves <var>f</var> undetermined.</p>
+</div>
+<p>To reach this test we need to establish which charges can disappear together, which momenta can replace them and which amplitudes have to survive the transition.</p>
+</section>
+
+<section id="overlap"><div class="chapter"><a href="#overlap">Section 02</a></div><h2>What cancels when opposite rotations meet?</h2>
+<p>In the charge-circle convention of <cite>Charge and Light</cite>, a mode with integer label <var>n</var> has an internal profile <var>Y</var><sub>n</sub>(χ) = exp(i<var>n</var>χ). These phase factors are called characters. The electron and positron have labels −3 and +3 in units of e/3. We use these labels for the same electric charge as the signed rotation in Article 6. Counting both contributions would count that charge twice.</p>
+<p>Suppose the electromagnetic interaction is invariant under shifts of the internal reference. Averaging the product of the incoming profiles around the circle projects it onto the neutral outgoing character.</p>
+<div class="eq"><div class="mathline" tabindex="0">C<sub>nm</sub> = (1/2π) ∫<sub>0</sub><sup>2π</sup> Y<sub>n</sub>(χ) Y<sub>m</sub>(χ) dχ = δ<sub>n+m,0</sub>.</div><a id="e-3" href="#e-3" aria-label="Equation 3">(3)</a></div>
+<p>Both particles enter the initial state, so their phases multiply. The complex conjugate belongs to the outgoing character, which here is 1. For opposite charges the integrand stays at 1 throughout a circuit. For two electrons it makes six turns and averages to zero. The mode coefficients transform with the opposite phase under a change of reference, giving the same zero-sum condition. For comparison, if one charged particle enters and one leaves, the outgoing factor is <var>Y</var><sub>m</sub><sup>*</sup>. That calculation gives δ<sub>n,m</sub>, the familiar rule that photon emission preserves the charge of the emitter.</p>
+<p>The value 1 means that the charge part of the transition survives the average. It has exactly the same value if the electron is in Vancouver and the positron is in Halifax. Their ability to interact locally depends on quite another overlap. Even within a single atom of positronium, the bound state of an electron and a positron, the spin state can make an otherwise promising two-photon amplitude vanish.</p>
+<aside><strong>A useful distinction.</strong> Adding two ordinary waves with a relative phase of π can give zero displacement. A state containing an electron and a positron has two occupied modes. Its vanishing net charge says nothing about destructive interference of their displacements. A transition must transfer the positive energy somewhere.</aside>
+</section>
+
+<section id="threshold"><div class="chapter"><a href="#threshold">Section 03</a></div><h2>The energy that can become mass</h2>
+<p>Use the rest energy <var>μ</var> = <var>m</var><sub>e</sub>c² ≈ 510.99895069 keV, rounded to 511 keV in the examples below. We assume the usual relativistic energy and momentum relations. In an isolated system total energy <var>E</var> and total momentum <b>P</b> are separately conserved. They give an invariant energy <var>W</var> that all observers agree on. <a href="#ref1">[1]</a> <a href="#ref2">[2]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">W² = E² − c²|<b>P</b>|².</div><a id="e-4" href="#e-4" aria-label="Equation 4">(4)</a></div>
+<p>In the centre-of-momentum frame, <b>P</b> vanishes and <var>W</var> is the system’s total energy. A free pair has momenta ±<b>p</b><sub>∗</sub> in that frame. Its energy is</p>
+<div class="eq"><div class="mathline" tabindex="0">W = 2√(μ² + c²|<b>p</b><sub>∗</sub>|²) ≥ 2μ.</div><a id="e-5" href="#e-5" aria-label="Equation 5">(5)</a></div>
+<p>One real photon in vacuum satisfies c|<b>p</b>| = <var>E</var>, so its invariant energy is zero, however high its frequency. This excludes both the annihilation of an isolated free pair into one real photon and creation of a free pair by one real photon in empty space. A virtual photon exchanged within a reaction can have positive invariant mass. A nucleus that recoils changes the total four-momentum calculation as well.</p>
+<p>With two real photons of energies <var>E</var><sub>1</sub> and <var>E</var><sub>2</sub>, the direction matters. Let θ be the angle between their directions of motion. Expand the square of the sum of the momenta. Each photon’s own energy squared cancels its own momentum term. The cross term remains.</p>
+<div class="eq"><div class="mathline" tabindex="0">W² = 2E<sub>1</sub>E<sub>2</sub>(1 − cos θ) = 4E<sub>1</sub>E<sub>2</sub> sin²(θ/2).</div><a id="e-6" href="#e-6" aria-label="Equation 6">(6)</a></div>
+<p>Requiring <var>W</var> ≥ 2μ gives the threshold for the two-photon production of a free electron and positron, the Breit–Wheeler process. <a href="#ref3">[3]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">E<sub>1</sub>E<sub>2</sub> sin²(θ/2) ≥ μ².</div><a id="e-7" href="#e-7" aria-label="Equation 7">(7)</a></div>
+<p>For equal energies the entire result is <var>W</var> = 2<var>E</var><sub>1</sub> sin(θ/2). Parallel light carries all its energy with the net momentum. Head-on light can have zero net momentum. At right angles, two photons of energy μ offer only √2 μ in the centre-of-momentum frame. The missing energy in our film was needed to carry the system forward.</p>
+
+<figure class="demo">
+<figcaption><strong>Turn one beam.</strong> Each incoming photon carries 600 keV. The marker is the free-pair threshold. The bar shows the invariant energy available at the chosen angle.</figcaption>
+<svg viewBox="0 0 540 208" role="img" aria-label="Two equal photon momenta converge at a variable angle. An energy bar compares their invariant energy to 1022 keV." width="100%" font-family="system-ui,sans-serif" font-size="15" fill="#193440">
+<g transform="translate(123 103)">
+<g id="pair-ray1" transform="rotate(45)"><path d="M-91 0 H-12" stroke="#00675e" stroke-width="4"/><path d="M-18 -6 L0 0 L-18 6Z" fill="#00675e"/></g>
+<g id="pair-ray2" transform="rotate(-45)"><path d="M-91 0 H-12" stroke="#9a4320" stroke-width="4"/><path d="M-18 -6 L0 0 L-18 6Z" fill="#9a4320"/></g>
+<path id="pair-arc" d="M-29.70 -29.70 A42 42 0 0 0 -29.70 29.70" stroke="#193440" fill="none" stroke-width="1.5"/>
+<circle r="3.5" fill="#193440"/>
+</g>
+<text x="149" y="109" id="pair-angle-svg" font-size="17">90°</text>
+<text x="224" y="46">Centre-of-momentum energy</text>
+<rect x="224" y="73" width="288" height="22" rx="2" fill="#e1eeec"/>
+<rect id="pair-bar" x="224" y="73" width="203.647" height="22" rx="2" fill="#00675e"/>
+<path d="M469.28 62 V106" stroke="#9a4320" stroke-width="2.5"/>
+<text x="469.28" y="125" fill="#9a4320" text-anchor="middle">1022 keV</text>
+<text x="224" y="125">0</text>
+<text id="pair-energy-svg" x="224" y="169" font-size="20" font-weight="600">848.5 keV</text>
+</svg>
+<div class="control"><label for="pair-angle">Crossing angle θ</label> <output id="pair-angle-out" for="pair-angle">90°</output></div>
+<input type="range" id="pair-angle" min="0" max="180" value="90" step="1">
+<p><button type="button" id="pair-square">Right angles</button> <button type="button" id="pair-head">Head-on</button></p>
+<p class="result" id="pair-result" aria-live="polite">Short by 173.5 keV. The free pair is excluded.</p>
+</figure>
+<p>For 600 keV per beam, solve θ = 2 arcsin(511/600) to get about 116.8°. At equality the outgoing relative momentum vanishes. In the lowest-order free-pair calculation the available two-body phase space shrinks to zero there. A threshold marks a boundary. Predicting counts above it also requires the interaction, the beam intensities and the collision geometry.</p>
+<details><summary>How can a single gamma ray create a pair in matter?</summary>
+<p>Let a nucleus initially at rest have rest energy <var>B</var> and remain intact. Including its initial energy and the incident photon gives <var>W</var>² = (<var>B</var> + <var>E</var><sub>γ</sub>)² − <var>E</var><sub>γ</sub>². At threshold all three products are at rest relative to one another, so <var>W</var> = <var>B</var> + 2μ. Equating squares gives</p>
+<div class="eq"><div class="mathline" tabindex="0">E<sub>γ,min</sub> = 2μ + 2μ²/B.</div><a id="e-8" href="#e-8" aria-label="Equation 8">(8)</a></div>
+<p>The small second term accounts for recoil. The threshold approaches 1.022 MeV as the target gets very heavy. This calculation assumes free final particles and neglects atomic and nuclear excitation.</p>
+</details>
+<script>
+(function(){
+  const byId = id => document.getElementById(id);
+  const control = byId('pair-angle');
+  function updatePair(){
+    const t = Number(control.value), half = t*Math.PI/360;
+    const W = 1200*Math.sin(half), excess = W-1022;
+    const x = (-42*Math.cos(half)).toFixed(3), y = (42*Math.sin(half)).toFixed(3);
+    byId('pair-ray1').setAttribute('transform','rotate('+(t/2)+')');
+    byId('pair-ray2').setAttribute('transform','rotate('+(-t/2)+')');
+    byId('pair-arc').setAttribute('d',t===0?'M-42 0':'M'+x+' -'+y+' A42 42 0 0 0 '+x+' '+y);
+    byId('pair-bar').setAttribute('width',(W*0.24).toFixed(3));
+    byId('pair-angle-svg').textContent = t+'°';
+    byId('pair-angle-out').textContent = t+'°';
+    byId('pair-energy-svg').textContent = W.toFixed(1)+' keV';
+    byId('pair-result').textContent = excess<0 ? 'Short by '+(-excess).toFixed(1)+' keV. The free pair is excluded.' : 'The pair can share '+excess.toFixed(1)+' keV of kinetic energy in its centre-of-momentum frame.';
+  }
+  control.addEventListener('input',updatePair);
+  byId('pair-head').addEventListener('click',function(){control.value='180';updatePair();});
+  byId('pair-square').addEventListener('click',function(){control.value='90';updatePair();});
+  updatePair();
+})();
+</script>
+</section>
+
+<section id="spin"><div class="chapter"><a href="#spin">Section 04</a></div><h2>Two photons or three?</h2>
+<p>Return to the forward film. If two photons are the only products of a source at rest, they must have equal and opposite momenta. Each carries <var>W</var>/2. For a slow, unbound pair the limiting energy of each is therefore μ. For ground-state positronium the binding lowers <var>W</var> by about 6.8 eV, or 3.4 eV per photon. Even head-on, those two photons fall just short of the energy needed to recreate a <em>free</em> pair. Motion of the source can further shift the two energies in opposite directions. The familiar 511 keV line has a precise meaning only after we specify the source and the frame. <a href="#ref4">[4]</a></p>
+<p>Why would the source choose two photons? Charge conservation and the energy calculation allow three as well. Try changing just the spin of the pair. In its ground orbital the two spins of ½ can combine to total spin <var>S</var> = 0 or 1. The two resulting atoms have nearly the same mass and very different lives.</p>
+<div class="scroll" tabindex="0"><table>
+<caption>Isolated ground-state positronium in vacuum <a href="#ref4">[4]</a></caption>
+<thead><tr><th scope="col">State</th><th scope="col">Total spin</th><th scope="col">Charge conjugation</th><th scope="col">Leading decay</th><th scope="col">Mean life</th></tr></thead>
+<tbody><tr><th scope="row">Para, singlet</th><td>0</td><td>+1</td><td>2 photons</td><td>≈ 0.125 ns</td></tr>
+<tr><th scope="row">Ortho, triplet</th><td>1</td><td>−1</td><td>3 photons</td><td>≈ 142 ns</td></tr></tbody>
+</table></div>
+<p>Charge conjugation interchanges the electron and positron. In a state with relative orbital quantum number ℓ it reverses the relative position, giving (−1)<sup>ℓ</sup>. Interchanging the spin labels gives −1 for the antisymmetric singlet and +1 for the symmetric triplet. Restoring the order of the two fermion creation operators contributes one more minus sign. Multiplying gives (−1)<sup>ℓ+S</sup>. The electromagnetic field changes sign under charge conjugation, so a state of <var>n</var> photons has eigenvalue (−1)<sup>n</sup>. <a href="#ref4">[4]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">(−1)<sup>ℓ+S</sup> = (−1)<sup>n</sup>.</div><a id="e-9" href="#e-9" aria-label="Equation 9">(9)</a></div>
+<p>This equality follows from charge-conjugation symmetry of quantum electrodynamics (QED). With ℓ = 0 the singlet requires even <var>n</var>. The triplet requires odd <var>n</var>, and four-momentum conservation has already eliminated one. Higher multiplicities are possible. In a material the positron can also annihilate with a different electron, so the isolated-atom rule needs careful application.</p>
+<details><summary>How does a spatial overlap become a lifetime?</summary>
+<p>At low speeds the annihilation region is small compared with the positronium radius. To leading order the probability per unit time for a ground-state singlet factors into the probability density at contact and a short-distance coefficient. The Coulomb ground state with reduced mass <var>m</var><sub>e</sub>/2 has radius parameter <var>a</var> = 2ℏ/(<var>m</var><sub>e</sub>cα) and density |ψ(0)|² = 1/(π<var>a</var>³), where α is the fine-structure constant. The singlet QED coefficient is 4π<var>r</var><sub>e</sub>²c with <var>r</var><sub>e</sub> = αℏ/(<var>m</var><sub>e</sub>c). Multiplying gives <a href="#ref4">[4]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">Γ<sub>2γ</sub> ≃ 4πr<sub>e</sub>²c |ψ(0)|² = α⁵μ/(2ℏ).</div><a id="e-10" href="#e-10" aria-label="Equation 10">(10)</a></div>
+<p>With α ≈ 1/137.036 and ℏ ≈ 6.58212 × 10<sup>−16</sup> eV s, this gives 8.03 × 10<sup>9</sup> s<sup>−1</sup>, or 0.1245 ns before higher-order corrections. The spatial factor alone has units of inverse volume. The coefficient supplies the dynamics and the units needed to get a rate.</p>
+</details>
+</section>
+
+<section id="amplitude"><div class="chapter"><a href="#amplitude">Section 05</a></div><h2>A quarter turn in the detector plane</h2>
+<p>In QED the electron field couples to the electromagnetic field through the electric current. Each interaction with the field can create or remove one photon. The leading two-photon amplitude has two terms. Along the electron line of a Feynman diagram we can attach photon 1 and then photon 2, or interchange their attachments. Both contribute to the same outgoing state. <a href="#ref5">[5]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">ℳ<sub>2γ</sub> = ℳ<sub>12</sub> + ℳ<sub>21</sub>.</div><a id="e-11" href="#e-11" aria-label="Equation 11">(11)</a></div>
+<p>There is a stringent check on any proposed microscopic account. Replace the polarisation four-vector of photon 1 by its four-momentum. A physically meaningful amplitude must vanish under this substitution, called a Ward identity. In the two terms the replacements give opposite contributions, each generally nonzero. Choosing one attachment order before adding the amplitudes would ruin the cancellation. A drawing of an individual contribution cannot by itself tell us which history occurred.</p>
+<p>We can recover the angular dependence for the singlet without computing either term separately. Choose the direction of photon 1 as <b>n</b>. Both linear polarisations lie in one transverse plane. A source of total angular momentum zero has no preferred transverse direction. A rotationally invariant expression linear in each polarisation can use their dot product or the oriented area they enclose. These exhaust the possibilities because a two-dimensional matrix commuting with every rotation is a combination of the identity and the quarter turn <var>J</var> of <a href="02.html">Article 2</a>.</p>
+<p>The ground singlet has odd spatial parity. The intrinsic parities of a fermion and antifermion have opposite signs and the orbital part is even. Under spatial inversion the dot product stays fixed, whereas the oriented area measured along <b>n</b> changes sign. Parity conservation therefore selects the second form. Let ε<sub>1</sub> and ε<sub>2</sub> be real linear polarisation vectors and <var>g</var> the common dynamical factor. <a href="#ref6">[6]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">ℳ = g <b>n</b> · (ε<sub>1</sub> × ε<sub>2</sub>) = g (Jε<sub>1</sub>) · ε<sub>2</sub>.</div><a id="e-12" href="#e-12" aria-label="Equation 12">(12)</a></div>
+<p>Exchanging the photons reverses both <b>n</b> and the cross product. The complete amplitude is symmetric as identical photons require. Here <var>J</var> acts on the physical transverse axes. Its mathematics is the same as for the phase plane of an oscillator, but the two planes describe different quantities. The sign of an electric charge has no direct assignment to either photon.</p>
+<p>Choose the same laboratory axes <var>x</var> and <var>y</var> for both beams. Conditional on these opposite directions, the normalised polarisation state is</p>
+<div class="eq"><div class="mathline" tabindex="0">|Ψ⟩ = (|x⟩<sub>1</sub>|y⟩<sub>2</sub> − |y⟩<sub>1</sub>|x⟩<sub>2</sub>)/√2.</div><a id="e-13" href="#e-13" aria-label="Equation 13">(13)</a></div>
+<p>The two surviving components have opposite amplitudes. Ideal linear analysers at angles <var>a</var> and <var>b</var> transmit both photons with probability ½ sin²(<var>b</var> − <var>a</var>), by the Born rule. Turn both analysers to 45°. Each component alone would contribute 1/8. Their amplitudes cancel exactly. An incoherent fifty-fifty mixture of those two components would instead give 1/4.</p>
+<p>For the inverse reaction, time reversal in QED relates the corresponding transition probabilities with momenta and spins reversed. Close to threshold the leading spin-singlet S wave therefore favours perpendicular incoming linear polarisations. Other partial waves contribute away from threshold. The inverse and forward cross sections also carry different incident flux and final phase-space factors. Simply reversing the film does not equate the observed rates.</p>
+</section>
+
+<section id="selection"><div class="chapter"><a href="#selection">Section 06</a></div><h2>How much can collapse decide?</h2>
+<p>Let <var>U</var> evolve the joint state of matter and radiation. Let Π<sub>2γ</sub> select states with two outgoing photons and neither of the original matter excitations. For a normalised initial state |<var>i</var>⟩ the conventional conditional state of that channel, when its weight is positive, is</p>
+<div class="eq"><div class="mathline" tabindex="0">|out⟩<sub>2γ</sub> = Π<sub>2γ</sub> U|i⟩ / ‖Π<sub>2γ</sub> U|i⟩‖.</div><a id="e-14" href="#e-14" aria-label="Equation 14">(14)</a></div>
+<p>The proposal in this series assigns a definite outcome to that transition. Selecting the two-photon channel can preserve every relative phase in |Ψ⟩. A rule that also selected individual polarisations would go further. The projection supplies neither the interaction <var>U</var> nor a clock for the event. The amplitude, selection rules and rate above are benchmarks for any proposed underlying dynamics.</p>
+<p>Consider a specific extra rule that introduces no preferred laboratory axis. For a fraction <var>f</var> of the events let the source emit a product state with linear polarisations λ and λ + π/2, choosing λ uniformly over half a turn. This is a phenomenological modification of the outgoing state. A microscopic version would also have to explain how the missing angular-momentum correlations are accounted for, for example by additional degrees of freedom carrying a record. Randomising the axis guarantees rotational symmetry of an ensemble. It does not put each individual pair in a state of total angular momentum zero.</p>
+<h3>Reading the polarisation of a gamma ray</h3>
+<p>A gamma ray scattered by an electron at rest tends to scatter across its electric polarisation. Denote the polar deflection by <var>t</var> and the azimuth of the scattering plane by φ, measured using the same transverse axes on both sides. At fixed <var>t</var> the Klein–Nishina angular law for an incoming linear polarisation λ, divided by its azimuthal mean, is 1 − <var>A</var> cos 2(φ − λ). The sensitivity <var>A</var> depends on the scattered energy <var>E′</var>. <a href="#ref7">[7]</a></p>
+<div class="eq"><div class="mathline" tabindex="0">E′/E = 1/[1 + (E/μ)(1 − cos t)].</div><a id="e-15" href="#e-15" aria-label="Equation 15">(15)</a></div>
+<div class="eq"><div class="mathline" tabindex="0">A = sin²t / (E/E′ + E′/E − sin²t).</div><a id="e-16" href="#e-16" aria-label="Equation 16">(16)</a></div>
+<p>For the coherent singlet the two ideal linear outcomes are anticorrelated for identical axes. At different axes their correlation is −cos 2Δ, with Δ = φ<sub>1</sub> − φ<sub>2</sub>. Each scatter reduces this contrast by its own analysing power. Thus the normalised coincidence density is 1 − <var>A</var><sub>1</sub><var>A</var><sub>2</sub> cos 2Δ. <a href="#ref7">[7]</a></p>
+<details><summary>Why do the two analysing powers multiply?</summary>
+<p>For each plane assign <var>s</var> = +1 to linear polarisation along the plane and −1 to the perpendicular direction. An unobserved outgoing polarisation gives the relative response 1 − <var>A</var><var>s</var> on these two eigenstates. The joint response is the expectation of the product of the two local responses. Each marginal of |Ψ⟩ is unpolarised, so the terms linear in <var>s</var> average to zero. The probability of equal signs is sin²Δ and of opposite signs is cos²Δ. This leaves the product term <var>A</var><sub>1</sub><var>A</var><sub>2</sub> (sin²Δ − cos²Δ).</p>
+</details>
+<p>For the postulated product state the two responses multiply at fixed λ. The second cosine changes sign because of the perpendicular polarisation. Each cosine averages to zero separately, and the product-to-sum identity gives</p>
+<div class="eq"><div class="mathline" tabindex="0">⟨cos 2(φ<sub>1</sub> − λ) cos 2(φ<sub>2</sub> − λ)⟩<sub>λ</sub> = ½ cos 2Δ.</div><a id="e-17" href="#e-17" aria-label="Equation 17">(17)</a></div>
+<p>Half the contrast survives. Averaging the two source preparations with weights 1 − <var>f</var> and <var>f</var> gives the test equation at the beginning. All values of <var>f</var> give identical single-detector energy spectra in this model.</p>
+<details><summary>Check the angular average with only four directions</summary>
+<p>Try λ = 0°, 45°, 90° and 135° with equal weights. The pairs (cos 2λ, sin 2λ) visit the four compass points. Each coordinate averages to zero, its square averages to ½ and the product of the coordinates vanishes. A continuous uniform average has exactly those same moments. Since the joint response is at most quadratic in these coordinates, the four directions suffice to verify this integral.</p>
+</details>
+</section>
+
+<section id="worked"><div class="chapter"><a href="#worked">Section 07</a></div><h2>What two right-angle scatters should give</h2>
+<p>Take <var>E</var> = μ and <var>t</var><sub>1</sub> = <var>t</var><sub>2</sub> = 90°. Each scattered photon carries half its initial energy. Substitution gives <var>A</var> = 1/(2 + ½ − 1) = ⅔. The modulation <var>V</var> = <var>A</var><sub>1</sub><var>A</var><sub>2</sub>(1 − <var>f</var>/2) is 4/9 for the coherent pair and 2/9 for the randomly selected perpendicular pair. Divide the count density for perpendicular planes by that for parallel planes.</p>
+<div class="eq"><div class="mathline" tabindex="0">R = N(90°)/N(0°) = (1 + V)/(1 − V).</div><a id="e-18" href="#e-18" aria-label="Equation 18">(18)</a></div>
+<p>The coherent prediction is 13/5 = 2.60. Complete preselection gives 11/7 ≈ 1.57. Half the events of each kind give exactly 2. The energies and momenta in the opening film could be identical in all three cases.</p>
+<figure class="demo">
+<figcaption><strong>Keep the energy line fixed.</strong> Change the fraction of preselected pairs or the common deflection of the two photons. The solid curve follows the chosen mixture. The dashed curve shows the coherent prediction at the same deflection.</figcaption>
+<svg viewBox="0 0 540 250" role="img" aria-label="Normalised coincidences versus the difference between scattering-plane azimuths. The modulation is greatest for no preselection." width="100%" font-family="system-ui,sans-serif" font-size="15" fill="#193440">
+<text x="62" y="18">Coincidences / angular mean</text>
+<g stroke="#c1d5d0" stroke-width="1" fill="none">
+<path d="M62 35 H514 M62 187 H514 M175 35 V187 M288 35 V187 M401 35 V187 M514 35 V187"/>
+<path d="M62 111 H514" stroke="#6f898a" stroke-dasharray="2 3"/>
+<path d="M62 35 V187 H514" stroke="#193440"/>
+</g>
+<g text-anchor="end"><text x="50" y="40">1.5</text><text x="50" y="116">1.0</text><text x="50" y="192">0.5</text></g>
+<g text-anchor="middle"><text x="62" y="210">0°</text><text x="175" y="210">45°</text><text x="288" y="210">90°</text><text x="401" y="210">135°</text><text x="514" y="210">180°</text><text x="288" y="239">Angle Δ between the scattering planes</text></g>
+<polyline id="pair-reference" fill="none" stroke="#9a4320" stroke-width="2.4" stroke-dasharray="7 5" points="62.0,178.56 67.0,178.39 72.0,177.90 77.1,177.08 82.1,175.94 87.1,174.48 92.1,172.72 97.2,170.65 102.2,168.29 107.2,165.65 112.2,162.75 117.2,159.60 122.3,156.20 127.3,152.59 132.3,148.78 137.3,144.78 142.4,140.61 147.4,136.31 152.4,131.88 157.4,127.34 162.4,122.73 167.5,118.06 172.5,113.36 177.5,108.64 182.5,103.94 187.6,99.27 192.6,94.66 197.6,90.12 202.6,85.69 207.6,81.39 212.7,77.22 217.7,73.22 222.7,69.41 227.7,65.80 232.8,62.40 237.8,59.25 242.8,56.35 247.8,53.71 252.8,51.35 257.9,49.28 262.9,47.52 267.9,46.06 272.9,44.92 278.0,44.10 283.0,43.61 288.0,43.44 293.0,43.61 298.0,44.10 303.1,44.92 308.1,46.06 313.1,47.52 318.1,49.28 323.2,51.35 328.2,53.71 333.2,56.35 338.2,59.25 343.2,62.40 348.3,65.80 353.3,69.41 358.3,73.22 363.3,77.22 368.4,81.39 373.4,85.69 378.4,90.12 383.4,94.66 388.4,99.27 393.5,103.94 398.5,108.64 403.5,113.36 408.5,118.06 413.6,122.73 418.6,127.34 423.6,131.88 428.6,136.31 433.6,140.61 438.7,144.78 443.7,148.78 448.7,152.59 453.7,156.20 458.8,159.60 463.8,162.75 468.8,165.65 473.8,168.29 478.8,170.65 483.9,172.72 488.9,174.48 493.9,175.94 498.9,177.08 504.0,177.90 509.0,178.39 514.0,178.56"/>
+<polyline id="pair-selected" fill="none" stroke="#00675e" stroke-width="3.2" points="62.0,161.67 67.0,161.54 72.0,161.17 77.1,160.56 82.1,159.70 87.1,158.61 92.1,157.29 97.2,155.74 102.2,153.97 107.2,151.99 112.2,149.81 117.2,147.45 122.3,144.90 127.3,142.19 132.3,139.33 137.3,136.33 142.4,133.21 147.4,129.98 152.4,126.66 157.4,123.26 162.4,119.80 167.5,116.30 172.5,112.77 177.5,109.23 182.5,105.70 187.6,102.20 192.6,98.74 197.6,95.34 202.6,92.02 207.6,88.79 212.7,85.67 217.7,82.67 222.7,79.81 227.7,77.10 232.8,74.55 237.8,72.19 242.8,70.01 247.8,68.03 252.8,66.26 257.9,64.71 262.9,63.39 267.9,62.30 272.9,61.44 278.0,60.83 283.0,60.46 288.0,60.33 293.0,60.46 298.0,60.83 303.1,61.44 308.1,62.30 313.1,63.39 318.1,64.71 323.2,66.26 328.2,68.03 333.2,70.01 338.2,72.19 343.2,74.55 348.3,77.10 353.3,79.81 358.3,82.67 363.3,85.67 368.4,88.79 373.4,92.02 378.4,95.34 383.4,98.74 388.4,102.20 393.5,105.70 398.5,109.23 403.5,112.77 408.5,116.30 413.6,119.80 418.6,123.26 423.6,126.66 428.6,129.98 433.6,133.21 438.7,136.33 443.7,139.33 448.7,142.19 453.7,144.90 458.8,147.45 463.8,149.81 468.8,151.99 473.8,153.97 478.8,155.74 483.9,157.29 488.9,158.61 493.9,159.70 498.9,160.56 504.0,161.17 509.0,161.54 514.0,161.67"/>
+</svg>
+<div class="control"><label for="pair-fraction">Preselected fraction f</label> <output for="pair-fraction" id="pair-f-label">50%</output></div>
+<input type="range" id="pair-fraction" min="0" max="100" step="1" value="50">
+<div class="control"><label for="pair-deflection">Each polar deflection t</label> <output for="pair-deflection" id="pair-t-label">90°</output></div>
+<input type="range" id="pair-deflection" min="5" max="175" step="1" value="90">
+<div class="buttons"><button type="button" id="pair-coherent">Coherent pair</button><button type="button" id="pair-product">All preselected</button><button type="button" id="pair-reset">Reset both</button></div>
+<p class="result" id="pair-ratio" aria-live="polite">Analysing power 0.667 · Modulation 0.333 · Ratio 2.000</p>
+<p class="note">Ideal single scatters from stationary free electrons. The solid curve covers the dashed curve at f = 0. Try 82° for a slightly stronger modulation.</p>
+</figure>
+<p>Real detectors collect a range of angles. Watts and colleagues measured <var>R</var> = 1.85 ± 0.04 for polar angles from 70° to 110° and an energy window of 480–530 keV. Narrowing the angular selection to 93°–103° gave 1.95 ± 0.07. <a href="#ref8">[8]</a> Those are measured ratios for their apparatus. The ideal right-angle values cannot be used to extract <var>f</var> directly from either result.</p>
+<p>For a decisive comparison, calculate the two endpoint distributions through the same detector response, including angular resolution, material scattering, efficiencies and event cuts. Mix the predicted counts before normalising. Check accidental coincidences with displaced timing windows and vary the angular cuts. A single proposed <var>f</var> must account for every selection. A successful fit of the coherent model could constrain this particular loss of coherence while leaving open when a two-photon outcome becomes definite.</p>
+<p>Running the film backwards exposed the momentum constraint. Turning the two scattering planes reveals something the film left out altogether, the relative phase between two ways of polarising the outgoing light. <a href="08.html">Article 8</a> asks what other measurements could distinguish the proposed geometry from the physical inputs we used to complete it.</p>
+<script>
+(function(){
+  const byId = id => document.getElementById(id);
+  const frac = byId('pair-fraction'), polar = byId('pair-deflection');
+  function points(V){
+    const coords = [];
+    for(let j=0;j<=180;j++){
+      const x = 62+452*j/180, y = 111+152*V*Math.cos(j*Math.PI/90);
+      coords.push(x.toFixed(2)+','+y.toFixed(3));
+    }
+    return coords.join(' ');
+  }
+  function draw(){
+    const f = Number(frac.value)/100, t = Number(polar.value)*Math.PI/180;
+    const s2 = Math.sin(t)*Math.sin(t), r = 2-Math.cos(t);
+    const A = s2/(r+1/r-s2), V = A*A*(1-f/2);
+    byId('pair-reference').setAttribute('points',points(A*A));
+    byId('pair-selected').setAttribute('points',points(V));
+    byId('pair-f-label').textContent = frac.value+'%';
+    byId('pair-t-label').textContent = polar.value+'°';
+    byId('pair-ratio').textContent = 'Analysing power '+A.toFixed(3)+' · Modulation '+V.toFixed(3)+' · Ratio '+((1+V)/(1-V)).toFixed(3);
+  }
+  frac.addEventListener('input',draw);
+  polar.addEventListener('input',draw);
+  byId('pair-coherent').addEventListener('click',function(){frac.value='0';draw();});
+  byId('pair-product').addEventListener('click',function(){frac.value='100';draw();});
+  byId('pair-reset').addEventListener('click',function(){frac.value='50';polar.value='90';draw();});
+  draw();
+})();
+</script>
+</section>
+
+<section id="formal"><div class="chapter"><a href="#formal">Appendix A</a></div><h2>Check the algebra in Lean</h2>
+ <p>The threshold and angle tests for photons, and the arithmetic of the two polarisation models. These are the targets checked in this file. Its exact algebra uses rational numbers. The physical premises, continuum arguments and empirical comparisons remain outside these checks.</p>
+ <div class="formal"><p class="run">Verified with Lean 4.37.0-rc1 · 15 named theorems · Standard library</p>
+ <details><summary>View the full Lean source and save a copy</summary>
+ <p>Use the command below in a folder containing the saved file.</p>
+ <pre><code>lean +leanprover/lean4:v4.37.0-rc1 -j1 Geometry07.lean</code></pre>
+ <button type="button" id="save-lean">Save Geometry07.lean</button>
+ <pre tabindex="0"><code id="formal-source">import Std
+
+/-!
+# Article 7 · Annihilation and pair production
+
+Exact checks over rational components. The invariant is in energy squared
+units, and momentum components already include c. The photons obey the null
+condition. The centre-of-momentum pair has relative momentum magnitude p.
+Here d is the cosine of the angle between incident photons.
+
+The last section checks the linear-polarisation algebra with rational Stokes
+components. Its inputs are the singlet amplitudes and the Compton response.
+The file does not derive QED, prove the continuous angular integral or
+implement a dynamical collapse theory.
+-/
+
+namespace GeometryOfI.Pairs
+
+def neutralWeight (n m : Int) : Nat := if n + m = 0 then 1 else 0
+
+theorem opposite (n : Int) : neutralWeight n (-n) = 1 := by
+  simp [neutralWeight]
+  omega
+
+theorem sameNonzero (n : Int) (h : n ≠ 0) : neutralWeight n n = 0 := by
+  unfold neutralWeight
+  split &lt;;&gt; omega
+
+def inv (E x y z : Rat) : Rat := E*E - (x*x + y*y + z*z)
+def twoLight (E F d : Rat) : Rat := 2*E*F*(1-d)
+def pair (m p : Rat) : Rat := 4*(m*m + p*p)
+
+theorem addNull (E x y z F u v w d : Rat)
+    (a : inv E x y z = 0) (b : inv F u v w = 0)
+    (c : x*u + y*v + z*w = E*F*d) :
+    inv (E+F) (x+u) (y+v) (z+w) = twoLight E F d := by
+  unfold inv at a b ⊢
+  unfold twoLight
+  grind
+
+theorem threshold (E F d m p : Rat) (h : twoLight E F d = pair m p) :
+    2*m*m ≤ E*F*(1-d) := by
+  have hp : 0 ≤ p*p := by
+    rcases Rat.nonneg_total p with hp | hp
+    · exact Rat.mul_nonneg hp hp
+    · have hpp := Rat.mul_nonneg hp hp
+      grind
+  unfold twoLight pair at h
+  have eq : E*F*(1-d) = 2*m*m + 2*(p*p) := by grind
+  grind
+
+theorem oneRealPhotonExcluded (E x y z m p : Rat)
+    (a : inv E x y z = 0) (hm : 0 &lt; m) :
+    inv E x y z ≠ pair m p := by
+  intro h
+  have h0 : twoLight 0 0 1 = pair m p := by
+    rw [← h, a]
+    unfold twoLight
+    grind
+  have ht := threshold 0 0 1 m p h0
+  have hm2 := Rat.mul_pos hm hm
+  grind
+
+theorem parallel (E F : Rat) : twoLight E F 1 = 0 := by
+  unfold twoLight
+  grind
+
+theorem headOn (E F : Rat) : twoLight E F (-1) = 4*E*F := by
+  unfold twoLight
+  grind
+
+theorem thresholdEquality (E F d m p : Rat)
+    (h : twoLight E F d = pair m p) :
+    E*F*(1-d) = 2*m*m ↔ p = 0 := by
+  unfold twoLight pair at h
+  constructor
+  · intro eq
+    have hz : p*p = 0 := by grind
+    grind
+  · intro hp
+    grind
+
+-- Equal photon energies of 600 keV, rounded rest energy of 511 keV.
+theorem angleChangesOutcome :
+    twoLight 600 600 0 &lt; pair 511 0 ∧
+    pair 511 0 &lt; twoLight 600 600 (-1) := by
+  unfold pair twoLight
+  grind
+
+-- Transverse polarisation components in a common pair of axes.
+def area (a b c d : Rat) : Rat := a*d - b*c
+def dot (a b c d : Rat) : Rat := a*c + b*d
+
+theorem twoLinearOutcomes (a b c d : Rat)
+    (h : a*a+b*b = 1) (k : c*c+d*d = 1) :
+    area a b c d * area a b c d + dot a b c d * dot a b c d = 1 := by
+  unfold area dot
+  grind
+
+theorem doubleAngle (a b c d : Rat)
+    (h : a*a+b*b = 1) (k : c*c+d*d = 1) :
+    2 * area a b c d * area a b c d =
+      1 - ((a*a-b*b)*(c*c-d*d) + (2*a*b)*(2*c*d)) := by
+  unfold area
+  grind
+
+-- A,B are analysing powers. (x,y),(u,v) are the cosine and sine
+-- of twice each scattering-plane azimuth. (r,s) represents a
+-- prescribed linear polarisation in the same doubled-angle convention.
+def productResponse (A B x y u v r s : Rat) : Rat :=
+  (1 - A*(x*r + y*s))*(1 + B*(u*r + v*s))
+
+def averageFour (A B x y u v : Rat) : Rat :=
+  (productResponse A B x y u v 1 0 + productResponse A B x y u v 0 1 +
+   productResponse A B x y u v (-1) 0 + productResponse A B x y u v 0 (-1))/4
+
+theorem averageProduct (A B x y u v : Rat) :
+    averageFour A B x y u v = 1 - A*B*(x*u+y*v)/2 := by
+  unfold averageFour productResponse
+  grind
+
+def singlet (A B x y u v : Rat) : Rat := 1 - A*B*(x*u+y*v)
+def response (f A B D : Rat) : Rat := 1 - A*B*(1-f/2)*D
+
+-- S and C are the squared sine and cosine of the angle difference.
+-- Each equal-sign outcome has weight S/2. Each opposite-sign one has C/2.
+theorem jointResponse (A B S C D : Rat) (h : S+C = 1) (d : D = C-S) :
+    S/2*((1-A)*(1-B)+(1+A)*(1+B)) +
+    C/2*((1-A)*(1+B)+(1+A)*(1-B)) = 1 - A*B*D := by
+  grind
+
+theorem mixture (f A B x y u v : Rat) :
+    (1-f)*singlet A B x y u v + f*averageFour A B x y u v =
+      response f A B (x*u+y*v) := by
+  rw [averageProduct]
+  unfold singlet response
+  grind
+
+def ratio90 (f : Rat) : Rat :=
+  response f (2/3) (2/3) (-1) / response f (2/3) (2/3) 1
+
+theorem rightAngleCheck :
+    ratio90 0 = 13/5 ∧ ratio90 1 = 11/7 ∧ ratio90 (1/2) = 2 := by
+  unfold ratio90 response
+  grind
+
+end GeometryOfI.Pairs
+</code></pre></details></div>
+ <script>(()=>{document.getElementById('save-lean').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([document.getElementById('formal-source').textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Geometry07.lean';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),6000)})})()</script></section><section id="sources"><div class="chapter"><a href="#sources">Appendix B</a></div><h2>Sources and calculation notes</h2>
+<ol>
+<li id="ref1">Particle Data Group. <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-kinematics.pdf">Kinematics</a>, <cite>Review of Particle Physics</cite> (2024), §§49.1–49.2. Four-momentum and centre-of-momentum energy.</li>
+<li id="ref2">NIST. <a href="https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf">CODATA recommended values of the fundamental physical constants, 2022</a>. Electron rest energy, fine-structure constant and Planck constant.</li>
+<li id="ref3">G. Breit and J. A. Wheeler. <a href="https://doi.org/10.1103/PhysRev.46.1087">Collision of Two Light Quanta</a>. <cite>Physical Review</cite> 46, 1087 (1934). Pair production by two photons.</li>
+<li id="ref4">D. B. Cassidy. <a href="https://doi.org/10.1140/epjd/e2018-80721-y">Experimental progress in positronium laser physics</a>. <cite>European Physical Journal D</cite> 72, 53 (2018), equations 10–12 and table 2. Selection rules and lifetimes.</li>
+<li id="ref5">V. Kaplunovsky. <a href="https://web2.ph.utexas.edu/~vadim/Classes/2012f/annihilation.pdf">Annihilation</a>. University of Texas at Austin, lecture notes, equations 1–12. Two-photon amplitudes and Ward identities.</li>
+<li id="ref6">T. Hübsch. <a href="https://doi.org/10.1017/9781009291507.008">Gauge symmetries and interactions</a>. <cite>Advanced Concepts in Particle and Field Theory</cite>, Cambridge University Press (2023), chapter 5, pp. 203–204. Spin and polarisation dependence.</li>
+<li id="ref7">D. Abdurashitov and colleagues. <a href="https://doi.org/10.1038/s41598-023-34767-8">Testing entanglement of annihilation photons</a>. <cite>Scientific Reports</cite> (2023). Compton analysing power and joint angular law.</li>
+<li id="ref8">D. P. Watts and colleagues. <a href="https://doi.org/10.1038/s41467-021-22907-5">Photon quantum entanglement in the MeV regime and its application in PET imaging</a>. <cite>Nature Communications</cite> (2021), figure 2 and accompanying text. Measured coincidence ratios and detector selection.</li>
+</ol>
+</section></article>
+<div class="core"><div class="pager"><a href="06.html"><span>← Previous</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="08.html"><span>Next →</span>The Antimatter Test</a></div><div id="all-articles" class="series"><p class="above">Section IV &nbsp; / &nbsp; All eight articles</p><nav><a href="01.html"><span>01</span>Why Nature Uses Imaginary Numbers</a><a href="02.html"><span>02</span>The Geometry of a Quarter Turn</a><a href="03.html"><span>03</span>The Complete State of a Standing Wave</a><a href="04.html"><span>04</span>The Schrödinger Equation from Real Waves</a><a href="05.html"><span>05</span>The Meaning of Negative Energy</a><a href="06.html"><span>06</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="07.html" aria-current="page"><span>07</span>Annihilation and Pair Production</a><a href="08.html"><span>08</span>The Antimatter Test</a></nav></div></div><footer><span>The Geometry of <i>i</i> &nbsp;·&nbsp; 07 / 08</span><a href="#top">Back to the beginning ↑</a></footer></main></body></html>

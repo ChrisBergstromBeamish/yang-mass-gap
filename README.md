@@ -16,6 +16,26 @@ The documents, section by section, in the order to read them. Those already writ
 
 2.2. **Dark matter is admissible under the Yang–Mills mass gap.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
 
+2.3. **All possible paths: a wave lives only in the spaces it fits.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html).
+
+2.4. **What a photon is, and why it’s special.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html).
+
+2.5. **Three resonant frequencies.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html).
+
+2.6. **All possible paths include the where and when.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html).
+
+2.7. **Quantum tunnelling.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html).
+
+2.8. **Black body radiation.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html).
+
+2.9. **Dark matter: the frequencies that can’t enter any internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html).
+
+2.10. **A larger internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html).
+
+2.11. **A simple toy example.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html).
+
+2.12. **How dark matter sits still and clumps.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html).
+
 ## Section 3: The What geometry
 
 3.1. **How attributes can be defined by an internal space.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/attributes-internal-space/attributes-internal-space.html).

@@ -10,7 +10,7 @@ The documents, section by section, in the order to read them. Those already writ
 
 1.3. **The Schrödinger test: does the wave obey Schrödinger’s equation?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-schrodinger-test/the-schrodinger-test.html). Verification code: [verify_wave_models.py](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/standing-waves-and-schrodinger/verify_wave_models.py).
 
-1.4. **Why the wave is squared: from all possible paths to gravity.** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html). Its earlier version, which it builds on and which the pages of Section 2 cite: [Curvature, wave amplitude and probability](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/curvature-probability/curvature-probability.html).
+1.4. **Why the wave is squared: from all possible paths to gravity.** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html).
 
 ## Section 2: Dark Matter
 

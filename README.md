@@ -6,9 +6,9 @@ The documents, section by section, in the order to read them. Those already writ
 
 1.1. **Where, when and what.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
 
-1.2. **Spin, paths and mass: how much of a particle is here?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-paths-and-mass/spin-paths-and-mass.html).
+1.2. **Spin, paths and mass: how much of a particle is here?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-paths-and-mass/spin-paths-and-mass.html). Verification code: [verify_wave_models.py](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/standing-waves-and-schrodinger/verify_wave_models.py).
 
-1.3. **The Schrödinger test: does the wave obey Schrödinger’s equation?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-schrodinger-test/the-schrodinger-test.html).
+1.3. **The Schrödinger test: does the wave obey Schrödinger’s equation?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-schrodinger-test/the-schrodinger-test.html). Verification code: [verify_wave_models.py](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/standing-waves-and-schrodinger/verify_wave_models.py).
 
 1.4. **Curvature, wave amplitude and probability: how they give rise to inverse-square gravity, with a force that falls to zero at r = 0.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/curvature-probability/curvature-probability.html).
 

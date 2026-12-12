@@ -12,6 +12,8 @@ The documents, section by section, in the order to read them. Those already writ
 
 1.4. **Why the wave is squared: from all possible paths to gravity.** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html).
 
+1.5. **Gravity from overlaps: why does gravity grow stronger as two bodies approach, then fall to zero when their centres coincide?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html).
+
 ## Section 2: Dark Matter
 
 2.0. **Dark matter: overview.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).

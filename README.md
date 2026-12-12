@@ -16,7 +16,7 @@ The documents, section by section, in the order to read them. Those already writ
 
 2.2. **Dark matter is admissible under the Yang–Mills mass gap.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
 
-2.3. **All possible paths: a wave lives only in the spaces it fits.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html).
+2.3. **All possible paths: a wave lives only in the spaces where it is a standing wave.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html).
 
 2.4. **What a photon is, and why it’s special.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html).
 
@@ -50,7 +50,7 @@ The documents, section by section, in the order to read them. Those already writ
 
 4.1. **Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap.html).
    - Particles we cannot observe are not required to meet the Yang–Mills mass gap.
-   - All particles that we can observe need a quantity in the what internal space.
+   - All particles that we can observe need a quantity in the what internal space, with one exception: light ([2.4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html)).
    - As such, there is a minimum value for the Yang–Mills mass gap.
 
 The seven reference documents of 4.1 (each is also inside 4.1):

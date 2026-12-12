@@ -4,6 +4,8 @@ The documents, section by section, in the order to read them. Those already writ
 
 ## Section 1: Our Geometry
 
+1.0. **A particle takes all possible paths: a guide to the geometry.** *Summary:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html).
+
 1.1. **Where, when and what.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
 
 1.2. **Spin, paths and mass: how much of a particle is here?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-paths-and-mass/spin-paths-and-mass.html). Verification code: [verify_wave_models.py](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/standing-waves-and-schrodinger/verify_wave_models.py).

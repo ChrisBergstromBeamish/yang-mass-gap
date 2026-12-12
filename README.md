@@ -2,7 +2,7 @@
 
 The documents, section by section, in the order to read them. Those already written link to their pages; the others are stubs, to be written.
 
-## Section 1: Gravity
+## Section 1: Our Geometry
 
 1.1. **Where, when and what.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
 

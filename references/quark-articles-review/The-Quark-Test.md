@@ -2,7 +2,7 @@
 
 **Can one wave carry charge, spin and colour?**
 
-Internal Spaces · Article 05 · 12 December 2026
+Internal Spaces · Article 2.5 · 12 December 2026
 
 The equations have the same numbers as in The-Quark-Test.html. Open that file in a browser to vary the figures.
 
@@ -10,7 +10,7 @@ The equations have the same numbers as in The-Quark-Test.html. Open that file in
 
 ## Section 01 · The equations a quark must satisfy
 
-**Three tests of a single quark**
+**Three tests on the same quark share**
 
 | Property | Symmetry | Generator | Equation to recover |
 | --- | --- | --- | --- |
@@ -18,11 +18,13 @@ The equations have the same numbers as in The-Quark-Test.html. Open that file in
 | Colour | $\mathrm{SU}(3{)}_{c}$ | ${T}_{c}^{a}={\lambda }_{a}/2$ | $[{T}^{a},{T}^{b}]=i{f}^{abc}{T}^{c}$ |
 | Electric charge | $\mathrm{U}(1{)}_{\mathrm{EM}}$ | $Q$ in units of e | $Q={T}_{W}^{3}+{Y}_{W}/2$ |
 
-Imagine a calculation that gets the mass of a quark exactly right. Turn the laboratory through a full revolution along one arm of a thought experiment. Change the electromagnetic flux between two paths. Finally, ask the quark to combine with two others to make a proton. The mass alone cannot tell us the answer to any of these questions.
+A quark and an antiquark form a colour singlet. Turn the colour frame and the pair stays unchanged. Now let a magnetic field act on the quark’s spin. Must the pair still be a singlet after that operation? The answer depends on which field we apply. We will calculate the difference.
 
 The earlier *Schrödinger test* asked whether translating a standing pattern gives the wave equation observed in the laboratory. Here we ask a harder question. Can a single wave carry three properties, respond correctly to three different kinds of transformation and still move according to one equation?
 
 > **The answer is conditional.** The chosen wave families recover the spin and colour algebras. The electroweak construction sets the electric generator. A first-order relativistic motion law then gives a Dirac equation, and a particular rule for comparing neighbouring waves gives its interaction terms. At each step we will identify an alternative that the previous step alone cannot exclude.
+
+> **What counts as one wave?** Take a whole history allowed by the theory, for example a meson between its formation and decay. Identify one quark share in that history. The charge reading, rotation response and colour action must all apply to that same share. This paper constructs the actions on common amplitudes. A physical account must also show that the whole can form and evolve with those amplitudes. [10]
 
 ### Conventions that keep the test honest
 
@@ -108,7 +110,7 @@ $$
 
 Rotate a spin-up state about y in one arm of a balanced two-path interferometer. Compare a spin-up measurement on the rotated arm with the bright output port A after both paths meet.
 
-00.510°180°360°540°720°Rotation in one pathSpin up 100.00%. Port A 0.00%. The spin direction has returned. The relative minus sign moves all counts to port B.
+At 360° the spin-up probability is 100% and the probability at port A is zero. The relative minus sign moves all counts to port B.
 
 Spin up has probability cos²(β/2). For a coherent reference arm and no extra phase, port A has probability (1 + cos(β/2))/2. The apparatus is an idealised spin experiment.
 
@@ -198,13 +200,13 @@ $$
 {C}_{\mathrm{tot}}^{2}|H\rangle =0\quad \Leftrightarrow \quad {T}_{\mathrm{tot}}^{a}|H\rangle =0\quad \mathrm{for}\quad \mathrm{all}\quad a
 $$
 
-Every summand is nonnegative. For a quark–antiquark pair represented by a matrix $M$, the total generator acts by ${T}^{a}M-M{T}^{a}$. The normalised identity ${I}_{3}/\sqrt{3}$ passes all eight tests at once. Article 6 will build the corresponding three-quark state.
+Every summand is nonnegative. For a quark–antiquark pair represented by a matrix $M$, the total generator acts by ${T}^{a}M-M{T}^{a}$. The normalised identity ${I}_{3}/\sqrt{3}$ passes all eight tests at once. Article 2.6 will build the corresponding three-quark state.
 
 > **Singlet versus confinement.** A singlet is invariant under a common colour rotation. Describing separated fields requires gauge transport, and local gauge invariance imposes Gauss’s law. Explaining why isolated coloured states do not appear in the physical spectrum is a further dynamical problem. [2] [5]
 
 <a id="charge"></a>
 
-## Section 04 · How a circle produces charge
+## Section 04 · What the electric circle fixes
 
 **Internal input** Periodicity gives integers. The electric unit and the weak and hypercharge assignments require additional information.
 
@@ -216,9 +218,21 @@ $$
 -i{\partial }_{\phi }{Y}_{n}=n{Y}_{n},\quad Q{Y}_{n}=\frac{n}{3}{Y}_{n}
 $$
 
-In the second expression we use the series convention that three winding units equal one positive elementary charge. That normalisation is a choice. It is useful to ask why quarks occupy the particular windings $2$ and $-1$. The reconstruction paper answers without inserting either number.
+In the second expression we use the series convention that three winding units equal one positive elementary charge. That normalisation is a choice. It is useful to ask why quarks occupy the particular windings $2$ and $-1$. Article 2.6 compares two ways to select the pair, with different assumptions in each.
 
 A real standing displacement alone can combine opposite windings. Their densities are identical. To represent a signed charge keep a complex orientation, for example by retaining both displacement and rate and selecting a frequency branch. Reversing the winding then changes the transformation law while preserving the density.
+
+<a id="standing"></a>
+
+### Does a full turn give a standing wave?
+
+Compare a single positive winding with an equal superposition of opposite windings. Both return after one circuit. With the same positive-frequency time factor, the first has a travelling phase. The second has fixed nodes, like a standing wave on a ring.
+
+$$
+e^{in\phi},\qquad \frac{e^{in\phi}+e^{-in\phi}}{\sqrt{2}}=\sqrt{2}\cos(n\phi)
+$$
+
+For a positive integer n, equation (13) gives the first profile definite charge n/3. The second has half its norm at each sign. Its mean charge is zero and its charge variance is n²/9. This is a comparison of functions on the circle. A physical superposition of different total charges would require separate justification. A signed standing pattern in the proposed geometry needs a specified carrier for the sign, such as an oriented pair of field components. [10]
 
 ### Two different meanings of isospin
 
@@ -416,6 +430,31 @@ $$
 
 Here is a direct answer to the original question. The spin profile fixes the Pauli matrices. Electric winding fixes the factor multiplying the ordinary magnetic field. The triplet fixes the generators multiplying the colour field. They act together on a single two-by-three array of amplitudes. The coefficient shown follows from minimal Dirac dynamics at tree level. Matching a quantum effective theory can change it. The low-momentum heavy-quark expansion is not a controlled model of a light up or down quark inside a proton.
 
+<a id="singlet-response"></a>
+
+### Will the colour singlet survive a spin flip?
+
+Take the normalised quark–antiquark colour matrix M = I₃/√3 from Section 03. The quark starts with spin up along z. Leave the antiquark alone and take just the x term of (28) on a heavy quark. Write b = eQBₓ and c = gₛBₓ³ for the two field coefficients, with the colour field along T³ = diag(1, −1, 0)/2. The letter c here denotes the field coefficient. We keep the speed of light at unity.
+
+The spin matrix σₓ turns up into down. Strip off the common factor −1/(2m). Acting from the left on M leaves the following colour matrix in the down component.
+
+$$
+X=(bI_3+cT^3)M=bM+\frac{cT^3}{\sqrt3}
+$$
+
+Project back with the trace product. The singlet amplitude is tr(M†X) = b because T³ is traceless. The orthogonal term survives in the squared norm. Using (9) gives tr(X†X) = b² + c²/6. Any real unit direction in the eight generators gives the same factor 1/6.
+
+**Squared norms for one insertion · eBₓ and gₛBₓ³ each set to one common field unit**
+
+| Charge Q | Singlet part | Orthogonal part | Full result |
+| --- | --- | --- | --- |
+| +2/3 | 4/9 | 1/6 | 11/18 |
+| −1/3 | 1/9 | 1/6 | 5/18 |
+
+An ordinary magnetic insertion leaves the colour singlet intact. A purely chromomagnetic insertion on this one factor has zero singlet projection and nonzero norm. Projecting first would lose all of that response. The numbers compare squared matrix elements with the common mass factor removed. They give neither transition probabilities nor a meson energy splitting.
+
+> **Where did the colour go?** The traceless part transforms as an octet under a common rotation. The calculation kept a prescribed external colour field in a common frame. For a closed physical system the field and all other colour factors must enter the singlet test. A coloured pair alone cannot be the proposed outgoing hadron.
+
 ### An alternative with the same free motion
 
 One could instead start with two copies of the spin-independent Schrödinger equation and add $-gq\mathbf{S}\cdot \mathbf{B}/(2m)$ with any real coefficient. All these laws agree for the free wave. Rotation symmetry and electromagnetic gauge covariance permit the extra term. Even a relativistic effective theory can contain an additional Pauli coupling. The coefficient two came from first-order Dirac motion with minimal coupling.
@@ -434,30 +473,32 @@ For a clean laboratory comparison use the electron, which carries the same spin 
 | Colour algebra | Derived | Triplet with exact inner product and oriented volume. |
 | Singlet condition | Proved for colour tensors | Total generators act on all factors. Confinement is a further claim. |
 | Electric charge | Conditional | Higgs vacuum fixes the generator. Hypercharge assignments need an independent constraint. |
+| Standing pattern | Circle example | Equal opposite windings have zero mean and variance n²/9 in charge units. A physical sign rule is a separate input. |
 | Free Dirac equation | Derived in class | Complex-linear first-order local law, spin doublets, isotropy and relativistic spectrum. |
 | Interacting matter equation | Matched | Supply connection fields and minimal coupling. Field dynamics need their own action. |
 | Magnetic moment | Leading result | Minimal Dirac motion gives g = 2. The measured electron excess requires quantum corrections. |
+| Spin flip on a singlet | One insertion | A single colour generator leaves squared norm c²/6 outside the singlet. The field and spectator matter belong in the full dynamics. |
 
-The most useful result is the magnetic term. It appeared because the spin matrices have an antisymmetric product and two charged displacements fail to commute in a magnetic field. Remove either ingredient and the term disappears. This is a real connection between two parts of the proposed geometry.
+Three questions now have different answers. Can the actions share one set of coefficients? Yes. Do the specified internal circuits admit that profile? We must check the field and its returns together. Does the dynamics preserve the chosen space? A single magnetic insertion already shows why that last check matters.
 
-The next test changes the direction of the calculation. Instead of taking the measured quark labels and verifying what they do, begin with the allowed internal profiles and a few independent conditions. Ask which charge assignments survive, build the combined state and check whether its three-quark composites have the observed charges.
+Article 2.6 withholds the electric charges. It compares quantum consistency with a proposed rule for choosing the lowest joint harmonics. A profile can pass every return and still fall outside that choice. Whether it can propagate is another question. [11] [15]
 
 <a id="reproduction"></a>
 
 ## Appendix A · Formal checks and reproducibility
 
-All source code below is included in this document. Expand a panel to read or save the file. The numerical checks use only the Python standard library. The claim register contains the assumptions, scope, sources and checksums for independent review.
+The companion HTML contains the source code and the claim register. The same files are supplied individually beside this Markdown edition. The numerical checks use only the Python standard library. The claim register contains the assumptions, scope, sources and checksums for independent review.
 
 ### What the two documents check together
 
-The shared Lean file checks eleven algebraic statements. These concern the electric winding, charge selection, the matching of chiral partners, anomaly arithmetic, charges of composites and the finite spin–flavour coefficients. The inputs to the selection argument include the anomaly condition itself. No formal proof is claimed for the physical premises or the field equations.
+Lean checks seventeen algebraic statements, including the scaled diagonal spin-flip identity, the two anomaly residuals, the congruences for joint returns and the minimum over all integer triplet offsets. The trace formulae, field content, paths and dynamical laws enter as assumptions. These proofs concern the finite calculations.
 
 ~~~
 lean +leanprover/lean4:v4.37.0-rc1 -j1 QuarkChecks.lean
-python reproduce.py
+python -X utf8 reproduce.py
 ~~~
 
-The Python file checks the Pauli and colour matrices, the Dirac dispersion relation, both colour singlets and the inverse of the triplet wave map. It also matches wave amplitudes at two boundaries independently of the closed transmission formula. The eight signed quaternion axes integrate the quadratic spin moments exactly by symmetry. These computations test consistency within the stated models.
+Python checks the matrices, both singlets, 40 magnetic insertions, 61 charge offsets and 400 transmission cases. It recovers twelve complex coefficients at fixed winding in one colour frame. The eight signed quaternion axes integrate the quadratic spin moments by symmetry. A separate sample checks the two return phases for twelve scalar basis profiles of one copy and compares the unrestricted shift with the restricted weak ladder.
 
 <a id="reading"></a>
 
@@ -475,8 +516,14 @@ The Python file checks the Pauli and colour matrices, the Dirac dispersion relat
 
 [6] S. G. Naculich. [Flavour quantum numbers and the Gell-Mann–Nishijima relation](https://tildesites.bowdoin.edu/~naculich/lecture_notes/2260/spr2025/2260-17-Q.pdf). Bowdoin College physics lecture notes. Light-flavour convention.
 
-[7] X. Fan, T. G. Myers, B. A. D. Sukra and G. Gabrielse. [Measurement of the Electron Magnetic Moment](https://arxiv.org/abs/2209.13084). Physical Review Letters 130, 071801 (2023). The magnetic moment is a measured reference, not a result of this model.
+[7] X. Fan, T. G. Myers, B. A. D. Sukra and G. Gabrielse. [Measurement of the Electron Magnetic Moment](https://arxiv.org/abs/2209.13084). Physical Review Letters 130, 071801 (2023). The magnetic moment supplies an experimental comparison.
+
+[10] Geometry, Granularity and Collapse. [Where, when and what](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html). The same share of one admitted whole, standing patterns and the distinction between a carrier and its physical selection.
+
+[11] Geometry, Granularity and Collapse. [Reconstructing the Standard Model](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Standard-Model-Reconstruction.html). Article 4.6, §§02–05 and 08. Two right returns, a pair of lowest harmonics, the count of copies and the restricted weak ladder.
+
+[15] Geometry, Granularity and Collapse. [Could a quark itself vibrate differently?](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Internal-Excitations.html). Article 5.7. Additional propagation and interaction laws needed for a higher internal mode.
 
 ### The two papers in this test
 
-*The Quark Test* starts from the equations and asks which geometric choices recover them. *Reconstructing a Quark* starts from the candidate waves, derives the charges and builds explicit states. Both use the conventions of Articles 2–4 on charge, spin and colour. Each file can be read offline.
+*The Quark Test* starts from the equations and asks which geometric choices recover them. *Reconstructing a Quark* starts from the candidate waves, derives the charges and builds explicit states. Both use the conventions of Articles 2.2–2.4 on charge, spin and colour. Each file can be read offline.

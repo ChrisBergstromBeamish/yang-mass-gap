@@ -1,9 +1,9 @@
 import Std
 
 /-!
-Integer charges and a finite spin–flavour model for articles 05 and 06.
+Integer checks for the singlet response, charge routes and spin–flavour model.
 Check with lean +leanprover/lean4:v4.37.0-rc1 -j1 QuarkChecks.lean
-All assumptions are explicit. These are implications, not an anomaly calculation.
+The anomaly formulae and the choice of circuits are inputs.
 -/
 namespace QuarkChecks
 
@@ -72,6 +72,46 @@ theorem raisingZero : ∀ j : Fin 3, coeff j 0 + coeff j 1 + coeff j 2 = 0 := by
 def rowNorm (i : Fin 3) : Int := coeff i 0 ^ 2 + coeff i 1 ^ 2 + coeff i 2 ^ 2
 theorem norm18 : rowNorm 0 + rowNorm 1 + rowNorm 2 = 18 := by decide
 
+/-- Multiply the three diagonal squared amplitudes by 12.
+    b and c are integer numerators on any common rational scale. -/
+theorem singletResponse (b c : Int) :
+    (2*b+c)^2 + (2*b-c)^2 + (2*b)^2 = 12*b^2 + 2*c^2 := by grind
+
+/-- Use the Yukawa weights q ± 3, −6 and the anchored lepton weight −3. -/
+theorem cubicResidual (q : Int) :
+    6*q^3 - 3*(q+3)^3 - 3*(q-3)^3 + 2*(-3)^3 - (-6)^3 =
+      -54*(3*q-3) := by grind
+
+/-- All odd weights, before cancellation. Composite charges are in thirds. -/
+theorem shiftedBaryons (k : Int) :
+    2*(2+k)+(-1+k) = 3*(1+k) ∧ (2+k)+2*(-1+k) = 3*k ∧
+    3*(1+2*k)-3 = 6*k := by omega
+
+/-- In a spin-half triplet, the only possible right spin weight is −1.
+    The second circuit must close for both electric weights. -/
+theorem tripletReturns (s k : Int) (h : s = -1 ∨ s = 1) :
+    ((s+1)%3=0 ∧ ((-1+k)+1)%3=0 ∧ ((2+k)+1)%3=0) ↔
+      (s = -1 ∧ k%3=0) := by omega
+
+def pairCost (r : Int) : Int := 2*(r^2 + (r+1)^2) + ((r-1)^2 + r^2)
+
+/-- Restrict to the triplet with k = 3r. -/
+theorem tripletPolynomial (r : Int) :
+    pairCost r = 3 + 2*r*(3*r+1) := by unfold pairCost; grind
+
+theorem tripletMinimum (r : Int) :
+    3 ≤ pairCost r ∧ (pairCost r = 3 ↔ r = 0) := by
+  rw [tripletPolynomial]
+  by_cases hz : r = 0
+  · simp [hz]
+  have hpos : 0 < 2*r*(3*r+1) := by
+    by_cases hp : 0 < r
+    · exact Int.mul_pos (by omega) (by omega)
+    · have h : 0 < (-(2*r))*(-(3*r+1)) := Int.mul_pos (by omega) (by omega)
+      rw [show 2*r*(3*r+1) = (-(2*r))*(-(3*r+1)) by grind]
+      exact h
+  omega
+
 #print axioms parity
 #print axioms step
 #print axioms wholeFamily
@@ -83,4 +123,10 @@ theorem norm18 : rowNorm 0 + rowNorm 1 + rowNorm 2 = 18 := by decide
 #print axioms symmetric
 #print axioms raisingZero
 #print axioms norm18
+#print axioms singletResponse
+#print axioms cubicResidual
+#print axioms shiftedBaryons
+#print axioms tripletReturns
+#print axioms tripletPolynomial
+#print axioms tripletMinimum
 end QuarkChecks

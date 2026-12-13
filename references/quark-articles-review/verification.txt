@@ -1,10 +1,13 @@
-python reproduce.py
+python -X utf8 reproduce.py
 Spin products, total spin square and free Dirac dispersion passed.
 Noncommuting momentum test of the spin-colour Pauli identity passed.
 64 colour commutators, Casimir and both singlet tests passed.
-Joint spin, circle and colour map: norm and 12 complex coefficients recovered.
+40 magnetic insertions passed. At c=1 the discarded squared norm is 1/6.
+Joint map at fixed winding and one colour frame recovered 12 complex coefficients.
 Charge selection, odd-colour comparison and spin-flavour tests passed.
 400 scattering checks passed. Threshold transmission = 0.618486458
+61 charge offsets passed. Triplet pair costs at k=-3,0,3 are 7,3,11.
+Selected weak ladder stops at n=2. The unrestricted second shift closes at n=5.
 
 Exit 0
 
@@ -25,5 +28,11 @@ lean +leanprover/lean4:v4.37.0-rc1 -j1 QuarkChecks.lean
 'QuarkChecks.symmetric' depends on axioms: [propext]
 'QuarkChecks.raisingZero' depends on axioms: [propext]
 'QuarkChecks.norm18' depends on axioms: [propext]
+'QuarkChecks.singletResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarkChecks.cubicResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarkChecks.shiftedBaryons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarkChecks.tripletReturns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarkChecks.tripletPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarkChecks.tripletMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Exit 0

@@ -1,4 +1,4 @@
-"""Reproduce the finite calculations in articles 05 and 06. Python 3.10+."""
+"""Reproduce selected finite calculations in articles 2.5 and 2.6. Python 3.10+."""
 from math import pi,sin,cos,sinh,sqrt,cosh
 from cmath import exp
 from itertools import product, permutations
@@ -63,6 +63,26 @@ for A in T:
                   for k in range(3) for j in range(3))
         close(total,0)
 print("64 colour commutators, Casimir and both singlet tests passed.")
+# A single magnetic insertion on the quark of a normalised q qbar colour
+# singlet. The spin is initially up. The antiquark is a spectator.
+def norm2(A):return trace(mul(dagger(A),A)).real
+singlet=scale(1/sqrt(3),I(3))
+for i,A in enumerate(T):
+    for b,c in [(2/3,1),(-1/3,1),(0,1),(2,0),(3,-2)]:
+        K=kron(s[0],add(scale(b,I(3)),scale(c,A)))
+        # The vector index runs over spin x quark colour x antiquark colour.
+        state=[singlet[a][d] if z==0 else 0 for z,a,d in product(range(2),range(3),range(3))]
+        output=[sum(x*y for x,y in zip(row,state)) for row in kron(K,I(3))]
+        close(sum(abs(x)**2 for x in output[:9]),0)
+        flip=M(3,lambda a,d:output[9+3*a+d])
+        amp=trace(mul(dagger(singlet),flip))
+        residual=add(flip,scale(-amp,singlet))
+        close(amp,b)
+        close(norm2(residual),c*c/6)
+        close(norm2(flip),b*b+c*c/6)
+        if i==2 and c==1 and b!=0:
+            close(norm2(flip),11/18 if b>0 else 5/18)
+print("40 magnetic insertions passed. At c=1 the discarded squared norm is 1/6.")
 # Check the inverse of the joint mode expansion on one non-factorised array.
 # The eight signed quaternion axes exactly integrate spin second moments.
 rng=Random(512)
@@ -85,7 +105,7 @@ for u in nodes:
         out[b]=add(out[b],scale(sqrt(2)*fb/8,mul(u,dagger(eps))))
 for b in range(3):same(out[b],L[b])
 close(norm,sum(trace(mul(dagger(C),C)) for C in L))
-print("Joint spin, circle and colour map: norm and 12 complex coefficients recovered.")
+print("Joint map at fixed winding and one colour frame recovered 12 complex coefficients.")
 for j in range(-30,31):
     y=1+2*j
     up,down=(y+3)//2,(y-3)//2
@@ -118,3 +138,52 @@ for n in range(1,101):
     for t in [0,pi/4,pi/2,pi]:probability(n*pi/100,t)
 close(probability(pi/2,pi/2),1/(1+pi*pi/16))
 print("400 scattering checks passed. Threshold transmission = %.9f"%probability(pi/2,pi/2))
+
+# Compare two independent sets of premises using the same charge offset k.
+# Triplet orientation. Work with the left rates for the colour–electric circuit.
+def returns(spin_row,n):
+    return (spin_row+1)%3==0 and (n+1)%3==0
+def cost(d,u):
+    assert u-d==3 and (d+1)%3==0
+    return sum(((n+h)//3)**2 for n in (d,u) for h in (1,1,-2))
+for k in range(-30,31):
+    q=1+2*k
+    u,d=(q+3)//2,(q-3)//2
+    weak=3*q-3
+    cubic=6*q**3-3*(q+3)**3-3*(q-3)**3+2*(-3)**3-(-6)**3
+    assert weak==6*k and cubic==-54*weak
+    assert (2*u+d,u+2*d)==(3*(1+k),3*k)
+    for spin_row in (-1,1):
+        ok=returns(spin_row,d) and returns(spin_row,u)
+        assert ok==(spin_row==-1 and k%3==0)
+    if k%3==0:
+        r=k//3
+        H=cost(d,u)
+        assert H==6*r*r+2*r+3 and H>=3
+        assert (H==3)==(weak==0)
+assert [cost(-1+k,2+k) for k in (-3,0,3)]==[7,3,11]
+print("61 charge offsets passed. Triplet pair costs at k=-3,0,3 are 7,3,11.")
+
+# Compare an unrestricted shift with a weak ladder on a selected pair.
+# Check the two internal return phases on all 12 scalar basis functions of
+# one fixed copy (2 spins x 3 colours x 2 charges), at one generic point in G.
+# The common right spin row is -1 and the physical components transform on the left.
+v=scale(1/sqrt(2),add(I(2),scale(1j,s[0])))
+h1=add(scale(zeta,E(2,0,0)),scale(zeta**-1,E(2,1,1)))
+centre=scale(zeta,I(3))
+def scalar(S,U,angle,n,spin,colour):
+    return sqrt(6)*exp(-1j*n*angle)*dagger(S)[1][spin]*dagger(U)[0][colour]
+for n in (-1,2):
+    for spin,colour in product(range(2),range(3)):
+        f0=scalar(v,g,.729,n,spin,colour)
+        assert abs(f0)>0
+        close(scalar(mul(v,h1),mul(g,centre),.729,n,spin,colour),f0)
+        close(scalar(v,mul(g,centre),.729+2*pi/3,n,spin,colour),f0)
+        close(scalar(v,g,.729,n+3,spin,colour),exp(-3j*.729)*f0)
+ladder=E(2,0,1)
+weight=add(scale(2,E(2,0,0)),scale(-1,E(2,1,1)))
+same(mul(ladder,ladder),scale(0,I(2)))
+same(comm(weight,ladder),scale(3,ladder))
+same(comm(ladder,dagger(ladder)),s[2])
+assert returns(-1,-1+2*3)
+print("Selected weak ladder stops at n=2. The unrestricted second shift closes at n=5.")

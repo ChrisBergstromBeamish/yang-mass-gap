@@ -56,6 +56,8 @@ The supporting documents of 2.5 and 2.6 (the Markdown versions, the claim regist
 
 3.8. **The Antimatter Test.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html).
 
+A reader’s guide to Sections 2 and 3: [START-HERE](https://chrisbergstrombeamish.github.io/yang-mass-gap/START-HERE.html). Their verification files: [verification/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/verification); the checksums of this edition: [SHA256SUMS](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/SHA256SUMS).
+
 ## Section 4: Standard Model
 
 Particle Reconstruction, seven linked articles.

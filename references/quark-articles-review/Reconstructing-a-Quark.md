@@ -2,7 +2,7 @@
 
 **Can we build the up and down quarks before looking up their charges?**
 
-Internal Spaces · Article 06 · 12 December 2026
+Internal Spaces · Article 2.6 · 12 December 2026
 
 The equations have the same numbers as in Reconstructing-a-Quark.html. Open that file in a browser to vary the figures.
 
@@ -12,9 +12,9 @@ The equations have the same numbers as in Reconstructing-a-Quark.html. Open that
 
 Put the measured electric charges of the up and down quarks in a sealed envelope. Give us an internal circle, a spin space, a colour space and the observed assignments of the electron and its neutrino. Could we work out what is in the envelope?
 
-The question has two parts. We need a wave with the right number of components and the right transformations. Then we need to find out whether those transformations fix the electric charge. An arbitrary product of three waves can always be given a name. A reconstruction has to exclude plausible alternatives.
+There are two ways to open the envelope. In the first, use one generation of chiral fields and ask whether its gauge anomalies cancel. In the second, set that calculation aside and ask which pair of scalar waves makes the simplest joint return through colour and electric space. We can compare both answers by changing the same integer.
 
-**Reconstruction specification · one generation**
+**First route · one generation**
 
 | Specification | Input to the construction | Required output |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ The last equality is the unbroken electroweak generator written in these units. 
 
 <a id="inputs"></a>
 
-## Section 02 · The minimum set of assumptions
+## Section 02 · What each assumption fixes
 
 **Which assumptions do the work?**
 
@@ -60,7 +60,7 @@ It helps to distinguish three different levels of explanation. The number of col
 
 ### Why the circle needs care
 
-The first internal space was introduced as an electric phase circle. That is a convenient description of a particle with fixed charge at low energy. A difficulty appears when a single weak transformation has to connect two different electric charges.
+Article 2.2 introduced an electric phase circle. That is a convenient description of a particle with fixed charge at low energy. A difficulty appears when a single weak transformation has to connect two different electric charges.
 
 If electric charge were an independent number on a separate tensor factor that commuted with every weak operation, a weak ladder step could not change it. But ${T}_{W}^{\pm }$ changes ${T}_{W}^{3}$ by one. With $Q={T}_{W}^{3}+{Y}_{W}/2$ we need
 
@@ -86,7 +86,7 @@ After a full electric turn the two factors can each acquire a minus sign. Their 
 
 <a id="selection"></a>
 
-## Section 03 · The step that fixes the fractions
+## Section 03 · Two routes to the fractions
 
 **Conditional result** Only one mixed anomaly equation is needed once the lepton anchor, field content and electric generator have been fixed.
 
@@ -126,17 +126,56 @@ $$
 {n}_{u}=2,\quad {n}_{d}=-1\quad \Rightarrow \quad {Q}_{u}=+\frac{2}{3},\quad {Q}_{d}=-\frac{1}{3}
 $$
 
-We can open the envelope. The results agree with the standard up-type and down-type assignments. [1] The three came from the multiplicity of the colour wave, the sign from the lepton anchor and the difference from the weak doublet. The circle made the surviving transformations single-valued.
+We can open the envelope. The results agree with the standard up-type and down-type assignments. [1] The factor three in (5) counts colour copies. The factor three in n = 3Q is a choice of units. Work directly with Q and the same argument says that the mean quark charge is 1/6, while the weak step fixes the difference at one. The fractions survive a change of units.
 
 **Experiment 01 · Which doublets survive?**
 
 Change the odd hypercharge weight of the quark pair. Every setting has integer electric windings and the required one-unit spacing. Only one makes the mixed anomaly sum vanish.
 
--2-10121 eduDown  -1/3Up  2/3Mixed anomaly sum   3yq − 3 = 0Up 2/3, down -1/3. The weak anomaly cancels for this generation.
+Up 2/3, down -1/3. The mixed weak anomaly cancels for this generation. Both scalar returns pass. Pair cost H = 3 (minimum).
 
-The sum uses one lepton doublet of weight −3 and three copies of the quark doublet. The alternatives are candidate labels before the full set of constraints.
+The sum uses one lepton doublet of weight −3 and three copies of the quark doublet. Choose 7 to see a pair that closes but misses the minimum. The next calculation defines H and explains the two return tests.
 
 Anomalies are a quantum field theory input. This is a known charge-quantisation argument expressed through the wave labels of the series. [8] It is useful precisely because we can name the assumption that removes the last ambiguity. An unrestricted collection of standing waves would leave it intact.
+
+<a id="two-routes"></a>
+
+### Which other pairs close?
+
+Keep the physical charge convention and the one-unit step. In the family above, the lower and upper windings are (−1 + k, 2 + k). Now try the scalar construction of Articles 4.4 and 4.6. Take the spin-½ triplet in the particle orientation. Replace the hypercharge circle by an electric angle φ and impose two extra identifications on the product of spin, colour and electric spaces. They are hypotheses about the field. [11] [12]
+
+Write ζ = exp(2πi/3). The first return multiplies the spin frame on the right by diag(ζ, ζ⁻¹) and the colour frame by ζI₃. The second combines that colour turn with φ → φ + 2π/3. A scalar must return unchanged under each. If sᵣ = ±1 is twice the right spin projection, the two phase exponents are sᵣ + 1 and n + 1, up to an overall sign. Both must be multiples of three.
+
+The first return keeps only sᵣ = −1. This is a row label, independent of the two physical spin projections. The second requires k = 3r for an integer r. The candidate pair (2, 5) therefore closes just as well as (−1, 2). Neither periodicity nor these joint returns finish the selection.
+
+<a id="pair-cost"></a>
+
+### One calculation that distinguishes the closed pairs
+
+Choose a colour axis. Spread the colour turn along the diagonal generator with entries (1/3, 1/3, −2/3) and advance the electric angle by a third of a turn. On the left triplet action add n/3 to each colour entry. The lower wave has integer rates (r, r, r − 1). Its partner adds one to each. A different axis rotates the eigenvectors and keeps the rates.
+
+For each lower rate m the two squared rates add to m² + (m + 1)², at least one for integral m. Equality requires m = −1 or 0. The proposed elementary sector requires the minimum in every colour direction on these circuits. To test all three at once, take the trace H of the pair’s squared rates.
+
+$$
+H=2[r^2+(r+1)^2]+(r-1)^2+r^2=3+2r(3r+1)
+$$
+
+Only r = 0 gives H = 3. For every other integer, r and 3r + 1 have the same sign. In particular the pair (2, 5) costs just one on the last axis and five on each of the other two. Testing a single convenient component would accept it.
+
+**Try these weights in Experiment 01 · lower winding first**
+
+| yq | k | Electric pair | 3yq − 3 | Both returns | H |
+| --- | --- | --- | --- | --- | --- |
+| −5 | −3 | (−4, −1) | −18 | Yes | 7 |
+| 1 | 0 | (−1, 2) | 0 | Yes | 3 |
+| 3 | 1 | (0, 3) | 6 | No | — |
+| 7 | 3 | (2, 5) | 18 | Yes | 11 |
+
+To compare with the section guide, its residual R = 3(Qd + Qu) − 1 equals 2k, or 6r on closed triplets. Equation (5) uses 3R. The guide looks at the largest excess on one axis. Summing all three here distinguishes the two neighbouring shifts, which have equal largest excess.
+
+> **Which inputs are shared?** Both routes here use the same charge step and colour representation. The anomaly route fixes k from the lepton anchor, chiral field content and quantum consistency. The scalar route assumes the triplet orientation, two returns and a minimum for a given partner step. It uses no lepton charge to choose r. Once one route fixes the pair, the other provides a consistency check.
+
+This restricted calculation holds spin and colour fixed. Article 4.6 tests the other representations, spin directions and the spin–colour circuit together. The minimum classifies angular patterns. Higher ones can still close. Giving them a propagation law or a threshold for production takes more physics. [11] [15]
 
 ### Why the right-handed charges match
 
@@ -182,9 +221,15 @@ $$
 
 The pure colour anomaly cancels between equal numbers of left and right triplets. There are four left-handed weak doublets including the three colour copies, an even count for the global weak anomaly. These are checks on the specified generation. They do not rule out other spectra involving additional matter. In a theory with multiple families, cancellation across the whole spectrum need not establish the same condition separately in every family.
 
+<a id="dependent-checks"></a>
+
+### How many independent checks?
+
+Undo (6) but keep the lepton anchor and the Yukawa relations. Write q for the trial weight yq in this paragraph. The first two sums in (8) vanish for every q. In the cubic sum the two quark singlets contribute −3[(q + 3)³ + (q − 3)³]. The full result is −162q + 162 = −54(3q − 3). Thus the cubic condition selects exactly the same offset as the mixed condition in this family. Changing the field list could change that conclusion.
+
 <a id="profile"></a>
 
-## Section 04 · Build the wave rather than just listing its labels
+## Section 04 · Assemble the joint wave
 
 **Constructive step** The same internal coordinates support the left doublet and two right singlets. The field values and the retained harmonic families must also be specified.
 
@@ -202,7 +247,7 @@ Use product measure $d\Omega =d\theta /(2\pi )\,d{\mu }_{2}(s)\,d{\mu }_{3}(g)$ 
 
 ### Assemble the left doublet
 
-For each colour input $a=1,2,3$, arrange the two spin components and two weak partners into a matrix ${L}_{a}(x)$. The rows are spinor components. The columns are up and down. Let ${e}_{a}$ be the corresponding unit colour column. With $\epsilon =i{\sigma }_{y}$, the spin profile of Article 3 is
+For each colour input $a=1,2,3$, arrange the two spin components and two weak partners into a matrix ${L}_{a}(x)$. The rows are spinor components. The columns are up and down. Let ${e}_{a}$ be the corresponding unit colour column. With $\epsilon =i{\sigma }_{y}$, the spin profile of Article 2.3 is
 
 **(10)**
 
@@ -244,9 +289,23 @@ $$
 
 Indeed, the colour product gives ${\delta }_{ab}$ and the remaining spin integral gives ${L}_{b}\epsilon /\sqrt{2}$. Multiplication by $\sqrt{2}{\epsilon }^{\dagger }$ completes the recovery. Two different coefficient arrays cannot produce the same internal wave.
 
+<a id="scalar-profile"></a>
+
+### Does this prove a joint return?
+
+Equation (13) proves that the map preserves information. Its wave is colour-valued, with a hypercharge circle and a weak action on the column index. The scalar construction used for the second route has different field values and an electric circle. To check its returns directly, let S and U be the spin and colour matrices. Let η carry six spin–colour amplitudes and choose a colour row labelled a. Use the inverse matrix coefficient [12]
+
+$$
+F_a^{(n)}=\sqrt6\,e^{-in\varphi}(e_-\otimes e_a)^\dagger(S^\dagger\otimes U^\dagger)\eta
+$$
+
+Here e₋ selects the lower spin row. The inverse convention uses i∂φ to read n. On the first return the spin and colour phases cancel. On the second the multiplier is ζ⁻⁽ⁿ⁺¹⁾, unity for both selected weights. Normalised matrix orthogonality supplies √6. Every a survives, giving three independent copies of a six-component multiplet per charge. Physical colour acts on η. Counting a as another physical colour would count the wrong states.
+
+For comparison with (11), fix a single copy. The two charges then give twelve amplitudes. Matching this count and the spin, colour and electric actions leaves the weak action to specify. Multiplication by exp(−3iφ) takes −1 to 2 and then 2 to 5. To obtain a doublet, first project onto the lower space, shift and project onto the upper space. The resulting raising operator squares to zero. Its restriction to left-handed fields remains an input. [11]
+
 ### Assemble the right singlets
 
-A scalar function of $s$ invariant under all right translations is constant. It cannot change sign under a left turn. We therefore use the two-component fibre from Article 3, whose rotation law is $F(s)\mapsto SF({S}^{-1}sW)$. A constant column $r$ transforms as $Sr$ and has no weak index.
+A scalar function of $s$ invariant under all right translations is constant. It cannot change sign under a left turn. We therefore use the two-component fibre from Article 2.3, whose rotation law is $F(s)\mapsto SF({S}^{-1}sW)$. A constant column $r$ transforms as $Sr$ and has no weak index.
 
 **(14)**
 
@@ -302,7 +361,7 @@ $$
 
 This shows how two different circle frequencies in the unbroken description give the same electromagnetic coupling to left and right parts of a massive up quark. For the left part $1/2+1/6=2/3$. For the right part $0+4/6=2/3$. Treating the hypercharge winding itself as the observed electric charge would have failed this check.
 
-With charged and neutral weak backgrounds set to zero, the two chiralities have a common derivative ${D}_{\mu }^{(f)}$. The coupled Weyl equations then combine into the matter equation of Article 5.
+With charged and neutral weak backgrounds set to zero, the two chiralities have a common derivative ${D}_{\mu }^{(f)}$. The coupled Weyl equations then combine into the matter equation of Article 2.5.
 
 **(18)**
 
@@ -344,6 +403,8 @@ Differentiating at the identity gives $({T}_{1}^{a}+{T}_{2}^{a}+{T}_{3}^{a})C=0$
 
 Now combine two up quarks with one down, then one up with two down. No proton or neutron charge was used to determine the quark hypercharge.
 
+If we had kept the displacement k, every quark charge would shift by k/3. The two valence combinations would therefore have charges 1 + k and k. Either observed value would fix the very same offset. Their difference is one throughout the family.
+
 **(21)**
 
 $$
@@ -366,7 +427,7 @@ The total raising operator takes each ket to the same all-up ket. Its coefficien
 
 ### Assemble a symmetric spin–flavour state
 
-There is a short construction that finishes the symmetry check for a proton in the three-quark, symmetric spatial ground-state model. Let $|j,k\rangle$ label an ordered three-quark basis vector. The down *flavour* is at position $j$. The down *spin* is at position $k$. The other two flavours are up and the other two spins point up. These are nine different states, including the three in which the two labels coincide.
+There is a short construction that finishes the symmetry check for a proton in the three-quark, symmetric spatial ground-state model. Let $|j,k\rangle$ label an ordered three-quark basis vector. The down *flavour* is at position $j$. The down *spin* is at position $k$. The other two flavours are up and the other two spins point up. Here k is a position, independent of the charge offset in Section 03. These are nine different states, including the three in which the two labels coincide.
 
 **(23)**
 
@@ -378,6 +439,14 @@ Three coefficients are two and six are minus one. Their squared sum is eighteen.
 
 Multiply by the normalised alternating colour tensor and a normalised symmetric spatial wave. The complete valence state is now antisymmetric under every exchange. Interchanging up and down flavours gives the neutron partner up to a phase. We have built an explicit admissible quark-model state. A physical nucleon also has gluonic and sea-quark contributions, and we have not solved for its spatial profile. [5]
 
+<a id="common-share"></a>
+
+### Why the three slots matter
+
+Could we simply multiply the three scalar profiles above at one internal point? Each has right spin weight −1, so the product has weight −3. A spin-½ representation has only weights ±1. Among three spin doublets only spin 3/2 can carry −3. The spin-½ projection of that product vanishes. Keeping the three slots in a tensor state before coupling them, as in (23), avoids this obstruction. [13]
+
+The tensor state supplies a joint symmetry example for a quark share. To identify an actual proton we still need an allowed bound history with the appropriate currents, correlations and energies on that same state. Comparing a proton with a Δ⁺ tests part of that missing dynamics at fixed valence charge. [10] [14]
+
 ### A check on how much the charges really tell us
 
 Repeat the mixed anomaly calculation for an odd number ${N}_{c}\ge 3$ of colours. For this comparison allow the integer normalisation of the circle to change with ${N}_{c}$. Keep the lepton doublet at ${Y}_{l}=-1$. Then ${N}_{c}{Y}_{q}+{Y}_{l}=0$ and
@@ -388,7 +457,7 @@ $$
 {Q}_{u}=\frac{1}{2}(1+\frac{1}{{N}_{c}}),\quad {Q}_{d}=\frac{1}{2}(-1+\frac{1}{{N}_{c}})
 $$
 
-An ${N}_{c}$-quark baryon with $({N}_{c}+1)/2$ up and $({N}_{c}-1)/2$ down quarks still has charge one. Interchanging the counts gives charge zero. Thus proton-like and neutron-like charges alone cannot determine the number of colours. The independent colour evidence in Article 4 is doing real work.
+An ${N}_{c}$-quark baryon with $({N}_{c}+1)/2$ up and $({N}_{c}-1)/2$ down quarks still has charge one. Interchanging the counts gives charge zero. Thus proton-like and neutron-like charges alone cannot determine the number of colours. The independent colour evidence in Article 2.4 is doing real work.
 
 <a id="alternative"></a>
 
@@ -474,7 +543,7 @@ Below the barrier $w$ is imaginary and the sine ratio becomes $\mathrm{sinh}|w|/
 
 The profile turns through π/2 inside the interval. Vary the incident wave number while keeping the internal labels unchanged.
 
-00.510π/2π3π/22πIncident wave number × width, kLLaw A transmits 100%. Law B transmits 61.85%. Here the kinetic energy equals the barrier height.
+At kL = π/2 the kinetic energy equals the barrier height. Law A transmits 100% and law B transmits 61.85%.
 
 The vertical axis is the transmitted fraction. The pale line at π/2 marks the barrier threshold. The oscillations above threshold follow from interference between the two interfaces.
 
@@ -491,31 +560,35 @@ This is a controlled comparison between two effective motion laws. The second us
 | Three internal supports | Chosen | The same coordinates can support inequivalent field profiles. |
 | Charge difference | Derived | The electroweak doublet and electric generator fix the separation. |
 | Absolute charges | Conditional | The neutral lepton and quantum consistency condition fix the offset for this field list. |
+| Lowest triplet pair | Conditional | Fix the two scalar returns and the unit partner step. Among closed spin-½ triplet pairs only r = 0 attains the three minima. |
+| Cubic anomaly | Dependent check | For the stated weights the cubic residual equals −54 times the mixed residual. Both constrain the same offset. |
 | Left wave and inverse | Constructed | The internal norm map recovers all twelve complex coefficients. |
+| Scalar return and weak step | Constructed separately | An electric scalar profile gives three copies per charge. The unrestricted shift continues to n = 5. Restricting to a doublet stops it. |
 | Massive quark fields | Matched | Weyl dynamics and Higgs couplings are supplied. The masses are free. |
 | Proton and neutron labels | Recovered | A spin, flavour and colour model is possible. Binding, radii and masses remain open. |
+| Three scalar profiles | Obstruction | At one point their product has right spin weight −3. The spin-½ tensor state requires keeping the slots distinct. |
 | Different motion laws | Derived for a toy model | The kinetic rule changes the scattering result even at fixed labels. A microscopic selection rule remains open. |
 
-We can now point to a particular normalised internal wave, take its spin projection, identify its colour representation and derive its electric charge using a stated quantum consistency condition. The right-handed construction and Higgs vacuum give a second check on that charge. The resulting fields have the required index structure for the usual quark equation.
+We can now point to a particular normalised internal wave, take its spin projection, identify its colour representation and derive its electric charge using a stated quantum consistency condition. The Yukawa terms enforce the agreement of the two chiralities. The separate scalar minimum picks the same charge pair under its own assumptions. The resulting fields have the required index structure for the usual quark equation.
 
-The most important unresolved choice is how the geometry moves. The distinction between the two kinetic laws is one the list of quark properties cannot settle. A microscopic theory would have to specify which full waves are allowed to move, how the other modes are excluded and whether the energy of those discarded directions survives in the observable equation.
+The most important unresolved choice is how the geometry moves. The distinction between the two kinetic laws is one the list of quark properties cannot settle. A microscopic theory would have to specify the moving profiles and establish that the retained family stays closed, or calculate the effects of leaving it. A field can return after every internal circuit while its spacetime dynamics mixes it with other fields.
 
 <a id="reproduction"></a>
 
 ## Appendix A · Formal checks and reproducibility
 
-All source code below is included in this document. Expand a panel to read or save the file. The numerical checks use only the Python standard library. The claim register contains the assumptions, scope, sources and checksums for independent review.
+The companion HTML contains the source code and the claim register. The same files are supplied individually beside this Markdown edition. The numerical checks use only the Python standard library. The claim register contains the assumptions, scope, sources and checksums for independent review.
 
 ### What the two documents check together
 
-The shared Lean file checks eleven algebraic statements. These concern the electric winding, charge selection, the matching of chiral partners, anomaly arithmetic, charges of composites and the finite spin–flavour coefficients. The inputs to the selection argument include the anomaly condition itself. No formal proof is claimed for the physical premises or the field equations.
+Lean checks seventeen algebraic statements, including the scaled diagonal spin-flip identity, the two anomaly residuals, the congruences for joint returns and the minimum over all integer triplet offsets. The trace formulae, field content, paths and dynamical laws enter as assumptions. These proofs concern the finite calculations.
 
 ~~~
 lean +leanprover/lean4:v4.37.0-rc1 -j1 QuarkChecks.lean
-python reproduce.py
+python -X utf8 reproduce.py
 ~~~
 
-The Python file checks the Pauli and colour matrices, the Dirac dispersion relation, both colour singlets and the inverse of the triplet wave map. It also matches wave amplitudes at two boundaries independently of the closed transmission formula. The eight signed quaternion axes integrate the quadratic spin moments exactly by symmetry. These computations test consistency within the stated models.
+Python checks the matrices, both singlets, 40 magnetic insertions, 61 charge offsets and 400 transmission cases. It recovers twelve complex coefficients at fixed winding in one colour frame. The eight signed quaternion axes integrate the quadratic spin moments by symmetry. A separate sample checks the two return phases for twelve scalar basis profiles of one copy and compares the unrestricted shift with the restricted weak ladder.
 
 <a id="reading"></a>
 
@@ -531,6 +604,18 @@ The Python file checks the Pauli and colour matrices, the Dirac dispersion relat
 
 [9] J. Dalibard, F. Gerbier, G. Juzeliūnas and P. Öhberg. [Artificial gauge potentials for neutral atoms](https://arxiv.org/abs/1008.5378). Reviews of Modern Physics 83, 1523 (2011). Projected dynamics and geometric scalar potentials. The barrier here is an illustrative calculation.
 
+[10] Geometry, Granularity and Collapse. [Where, when and what](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html). The same share of one admitted whole, standing patterns and the distinction between a carrier and its physical selection.
+
+[11] Geometry, Granularity and Collapse. [Reconstructing the Standard Model](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Standard-Model-Reconstruction.html). Article 4.6, §§02–05 and 08. Two right returns, a pair of lowest harmonics, the count of copies and the restricted weak ladder.
+
+[12] Geometry, Granularity and Collapse. [Six quarks on one internal space](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Six-Quarks.html). Article 4.4, §§02–05 and 08. Scalar matrix coefficients, the triplet comparison and the separate test of the energy law.
+
+[13] Geometry, Granularity and Collapse. [Which particles does the geometry allow?](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Particle-Constraints.html). Article 4.2, §09. Multiparticle tensor states and the obstruction to multiplying three profiles at one internal point.
+
+[14] Geometry, Granularity and Collapse. [Same quarks, different particles](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Same-Quarks-Different-Particles.html). Article 5.2. Spin coupling in two states with the same valence content.
+
+[15] Geometry, Granularity and Collapse. [Could a quark itself vibrate differently?](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Internal-Excitations.html). Article 5.7. Additional propagation and interaction laws needed for a higher internal mode.
+
 ### The two papers in this test
 
-*The Quark Test* starts from the equations and asks which geometric choices recover them. *Reconstructing a Quark* starts from the candidate waves, derives the charges and builds explicit states. Both use the conventions of Articles 2–4 on charge, spin and colour. Each file can be read offline.
+*The Quark Test* starts from the equations and asks which geometric choices recover them. *Reconstructing a Quark* starts from the candidate waves, derives the charges and builds explicit states. Both use the conventions of Articles 2.2–2.4 on charge, spin and colour. Each file can be read offline.

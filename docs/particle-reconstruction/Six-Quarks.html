@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six quarks on one internal space · Particle Reconstruction 4.4</title><meta name="description" content="Three internal patterns support six quarks. The original metric fails a test of their energies, but one extra kind of derivative lets us fit the full pattern of masses and mixing.">
+<style>:root{color-scheme:light;--ink:#16313f;--muted:#455d67;--teal:#00685e;--rust:#973f22;--rule:#c6d4d1;--paper:#fbfaf6;--mist:#eaf4ef;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.62 var(--serif)}main{width:min(1030px,100% - 56px);margin:34px auto 24px}header{border-top:4px solid var(--ink)}.ridge,.heads,footer,.part,.actions,.key,.buttons,.instack{display:flex;align-items:center;justify-content:space-between;gap:10px}.ridge,.part,.tag,footer{font:700 12px/1.45 var(--ui);text-transform:uppercase;letter-spacing:.105em}.ridge{padding:14px 0 13px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.ridge span:first-child,.tag,.part>span{color:var(--rust)}.part a,footer a{letter-spacing:0;text-transform:none;font-weight:550;font-size:14px}.heads{gap:36px;padding:32px 0 29px}.heads>div{min-width:0}.art{width:28%;max-width:292px;height:auto;flex:none}h1,h2,h3{font-weight:500;letter-spacing:-.026em;text-wrap:balance;line-height:1.1}h1{margin:0 0 21px;font-size:clamp(42px,5.75vw,66px);max-width:20ch;line-height:1.04}h2{font-size:clamp(32px,4.1vw,43px);margin:14px 0 23px}h3{font-size:27px;margin:1.27em 0 13px}.deck{font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--muted);max-width:64ch}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #be671d;outline-offset:4px}p{margin:0 0 .95em}p:last-child{margin-bottom:0}summary,li,p{overflow-wrap:anywhere}sup,sub{font-size:.74em;line-height:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--ink);max-width:100%}nav a{display:flex;gap:12px;font:560 15px/1.42 var(--ui);text-decoration:none;border-bottom:1px solid var(--rule);padding:11px 3px}nav b{font-variant-numeric:tabular-nums;color:var(--rust);font-weight:550}section{max-width:774px;margin:54px auto 0;min-width:0}section+section{border-top:1.5px solid var(--ink);padding-top:21px}.part{color:var(--muted)}aside{padding:18px 22px;margin:24px 0;background:var(--mist);border-left:3px solid var(--teal)}aside strong{color:#0a534e}.theorem{border-top:1px solid var(--teal);border-left:none;padding:21px 24px 22px}.theorem .tag{margin:0 0 9px}.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;line-height:1.82;font-size:1.06em;text-align:center;color:#103f43;padding:13px 20px;background:#eff4f1;overflow-wrap:anywhere;max-width:100%;margin:17px 0 21px;border-radius:4px}aside .eq{background:#ffffffd9;margin:13px 0}.eq:target{outline:2px solid var(--rust)}.eq:first-child{margin-top:0}.scroll{max-width:100%;overflow:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font:15px/1.5 var(--ui);font-variant-numeric:tabular-nums}td,th{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right}thead{background:#e5eee9;line-height:1.36}tbody th{font-weight:600}tbody tr:nth-child(even){background:#ffffffed}th:first-child{text-align:left}td{white-space:nowrap}caption,.small{font:14px/1.56 var(--ui);color:var(--muted)}caption{text-align:left;color:var(--teal);padding:0 0 10px;font-weight:620}details{border:1px solid var(--rule);border-radius:6px;background:#fff;padding:15px 19px;margin:19px 0;font-size:.97em}summary{font:620 16px/1.5 var(--ui);cursor:pointer;color:var(--teal)}details[open]>summary{margin-bottom:16px}details[open]{border-top:2px solid var(--teal)}.plate{padding:21px 24px;background:white;border:1px solid var(--rule);border-top:3px solid var(--teal);margin:25px 0;font:15px/1.54 var(--ui)}.plate figcaption strong{display:block;font:500 26px/1.2 var(--serif);letter-spacing:-.018em;margin:5px 0 16px}.key,.buttons,.actions{flex-wrap:wrap;justify-content:flex-start;gap:10px 21px}.key{font-size:13px;font-weight:550}.key>span{display:flex;align-items:center;gap:7px}
+.goal,.dot{display:inline-block;width:14px;height:14px;background:white;border:2px solid var(--ink);border-radius:100%;flex:none}.dot{width:8px;height:8px;background:var(--teal);border:0}.lower .dot,.dot.brown{background:var(--rust)}#chart{margin:15px 0 8px}.plotrow{display:grid;grid-template-columns:70px 1fr 98px;align-items:center;font-weight:540;height:37px;font-size:14px}.plotrow.lower{color:#76381f}.plotrow:nth-child(4){border-top:1px solid var(--rule)}.plotline{position:relative;height:100%;margin:0 8px}.plotline span,.plotline i,.plotline b{position:absolute}.plotline span{inset-block:0;border-left:1px solid #dae4e2;color:transparent;user-select:none;font-size:0}.plotline b{border-top:3px solid #bdcaca;top:calc(50% - 1.5px)}.plotline i{top:50%;transform:translate(-50%,-50%)}.num,.axis>span{text-align:right;font-variant-numeric:tabular-nums}.axis{height:31px;font-size:12px;color:var(--muted)}.axis .plotline span{color:var(--muted);transform:translateX(-50%);border:0;font-size:12px;top:4px}.actions{padding:11px 0;border-block:1px solid var(--rule);margin:10px 0 15px;font-weight:600}.actions input{flex:1;min-width:90px;accent-color:var(--teal)}.actions output{min-width:3em;font-variant-numeric:tabular-nums}button,input{font:inherit;color:var(--ink);min-width:0;padding:7px 9px;border:1px solid #99b9b4;border-radius:5px}button{cursor:pointer;font-weight:580;font-size:14px;color:var(--teal);background:#f6faf8}button:hover{background:#e3f2ee}.buttons{gap:6px;margin-bottom:13px}.instack{display:grid;grid-template-columns:102px repeat(3,minmax(0,1fr));gap:7px;margin-block:7px}.instack input{font-variant-numeric:tabular-nums;width:100%}.testBtn{margin:3px 0 0;background:var(--teal);color:white}.testBtn:hover{background:#174d47}.diagnosis{margin-top:15px;padding:11px 13px;color:var(--ink);background:#f0f5f4;font-weight:600}.plate .scroll{margin:14px 0}.plate td,.plate th{padding:8px 9px}.plate tbody tr.ok{background:var(--mist);color:#00564f;font-weight:620}
+#sources{font:15px/1.65 var(--ui)}#sources h2{font:500 34px/1.12 var(--serif)}#sources ol{padding-left:24px}#sources li{margin-bottom:14px;padding-left:5px}li::marker{color:var(--teal);font-weight:650}a.cite{white-space:nowrap;text-decoration:none;font:.86em var(--ui);color:var(--teal)}li:target{background:var(--mist)}pre{padding:14px 15px;font:14px/1.64 Consolas,monospace;overflow:auto;background:#f5f7f6;color:var(--ink)}footer{margin-top:42px;padding:14px 0;border-top:1px solid var(--ink);flex-wrap:wrap}.js{display:none}.live .actions,.live .buttons{display:flex}.live form.js{display:block}.live span.js{display:inline}.live button.js{display:inline-block}.print{font-size:12px;padding:5px 10px;border-color:var(--rule);font-weight:600}
+@media(max-width:830px){main{width:calc(100% - 40px);margin-block:19px}.heads{gap:16px}.art{width:25%}.ridge,.part,.tag,footer{font-size:11px}nav{column-gap:16px}}
+@media(max-width:660px){body{font-size:17.7px}.heads{padding-block:25px}.art{display:none}.ridge{align-items:flex-start;gap:9px}.ridge>span{display:block;width:100%}.print{position:absolute;right:20px}.deck{font-size:20px}.part{gap:6px}nav{grid-template-columns:1fr}nav a{font-size:14.5px;padding:10px 0}h1{font-size:42px}h3{font-size:24px}section{margin-top:36px}aside,.theorem{padding:13px 14px}details{padding:12px 13px}summary{font-size:15px}.eq{font-size:1em;padding:12px 10px;text-align:left}.plate{padding:15px 11px}.plate figcaption strong{font-size:24px}.instack{grid-template-columns:repeat(3,minmax(0,1fr))}.instack span{grid-column:1/-1;font-size:13px}.instack input{padding-inline:4px;font-size:14px}.plotrow{grid-template-columns:56px 1fr 72px;font-size:12px;height:33px}.plotline{margin:0 7px}.plotline .goal{width:12px;height:12px}.plotline .dot{width:6px;height:6px}.axis,.axis .plotline span{font-size:10px}.key,.actions{font-size:12px;gap:6px 12px}.actions label{flex-basis:100%}td,th,.plate td,.plate th{padding:8px 6px}table{font-size:13px}.small,caption{font-size:13px}.buttons button{font-size:13px}.plate .scroll{overflow:auto}.plate table{font-size:12px}#sources ol{padding-left:21px}}
+@media(max-width:390px){main{width:calc(100% - 28px)}h1{font-size:37px}.print{right:14px}.ridge{font-size:10px}.part a{font-size:12px}}
+@media print{@page{margin:15mm}body{background:white;color:black;font:11pt/1.43 var(--serif)}main,section{width:100%;max-width:none;margin:0}.heads{padding:15pt 0}.ridge{padding:6pt 0}.art{display:block;width:22%}h1{font-size:32pt}.deck{font-size:14pt}h2{font-size:21pt;margin:10pt 0}h3{font-size:16pt}h1,h2,h3,summary,.part,caption{break-after:avoid}section{margin:17pt 0}nav,footer,.part a,.js,.live .js{display:none!important}aside,.eq,figure,table,tr{break-inside:avoid}.plate,details{padding:8pt}.plate,.small,#sources{font-size:9pt}.eq{font-size:11pt}.plotrow{height:20pt}.plotrow .dot{print-color-adjust:exact}details{border:0;margin:9pt 0;padding:0}details::details-content{display:block;content-visibility:visible}summary{font-size:11pt}.scroll,pre{overflow:visible}pre{font-size:8pt;white-space:pre-wrap}table,th,td,.plate table{font-size:9pt}td,th{padding:5pt}.scroll{margin:8pt 0}p{widows:3;orphans:3}}
+.words td,.words th{white-space:normal;text-align:left;min-width:108px}tbody td:first-child{text-align:left}
+.matrow{display:inline-flex;align-items:center;gap:9px}.matrix{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px 18px;padding:3px 12px;border-inline:1.5px solid #345e57;border-radius:8px;text-align:center}.over{text-decoration:overline}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 125px;gap:10px;align-items:center;min-height:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar>span{height:16px;border-radius:3px;background:#e8eeec}.bar i{display:block;height:100%;border-radius:3px;background:var(--teal)}.bar i.meas{background:var(--rust)}.bar b{text-align:right}
+button[aria-pressed="true"]{color:white;background:var(--teal)}
+.balance{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:530}
+.art{width:29%;max-width:296px}
+.sectionmenu{display:flex;justify-content:flex-start;gap:6px 21px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:13px 0;font:550 13px/1.5 var(--ui)}
+.sectionmenu strong{color:var(--rust)}.diagnosis{margin-bottom:12px}
+aside .tag+div,aside .tag+p{margin-top:9px}section p+ul,section p+ol{margin-top:0}section li{margin-bottom:8px}
+@media(min-width:925px){nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:660px){.bar{font-size:13px;gap:6px;grid-template-columns:70px minmax(0,1fr) 100px}.matrix{gap:0 12px;padding:2px 7px}.part a{white-space:nowrap}.words td,.words th{min-width:95px}.sectionmenu{gap:6px 12px;font-size:12px}}
+@media print{.sectionmenu{display:none!important}.bar i,.bar span{print-color-adjust:exact}.eq,figure{break-inside:avoid}td{white-space:normal;overflow-wrap:anywhere}pre{overflow-wrap:anywhere}section .part{break-after:avoid}.plate{font-size:10pt}.art{width:24%}}.sectionmenu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:600 13px/1.55 var(--ui)}
+.sectionmenu a,.sectionmenu strong{white-space:nowrap}.sectionmenu strong{color:var(--rust);font-weight:720}.sectionmenu a{text-decoration:none}.sectionmenu a:hover,.sectionmenu a:focus-visible{text-decoration:underline}
+.sectionmenu+footer{border-top:none}.stepfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:19px 0 14px;border-top:1px solid var(--rule);font:590 14px/1.5 var(--ui)}.stepfoot a:last-child{margin-left:auto}.trailpair{font:500 15px/1.6 var(--ui);border-left:3px solid var(--teal);padding:13px 19px;background:#eaf3ee;margin-top:24px}.trailpair b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+@media(max-width:690px){.sectionmenu{gap:5px 14px;font-size:12px}.trailpair{font-size:14px}.stepfoot{font-size:13px}.stepfoot a:last-child{margin-left:0}}
+@media print{.sectionmenu,.stepfoot{display:none!important}.trailpair{font-size:10pt;break-inside:avoid}}</style></head>
+<body><main><header id="start">
+<div class="ridge"><span>Section 4 &nbsp; / &nbsp; Particle reconstruction</span><span>Geometry, Granularity &amp; Collapse</span><button id="print" class="js print" type="button">Print / PDF</button></div>
+<div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><strong aria-current="page">4.4 &nbsp; Six quarks</strong><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div><div class="heads"><div><p class="tag">Article 04 &nbsp; · &nbsp; Quarks</p><h1>Six quarks on one internal space</h1><p class="deck">Three internal patterns support six quarks. The original metric fails a test of their energies, but one extra kind of derivative lets us fit the full pattern of masses and mixing.</p></div><svg class="art" viewBox="0 0 288 270" font-family="Georgia,serif" role="img" aria-label="The dominant weak partners are up and down, charm and strange, top and bottom. Dot area follows the squared overlap."><text x="93" y="21" text-anchor="middle" font-size="21" fill="#00685e">d</text><text x="161" y="21" text-anchor="middle" font-size="21" fill="#00685e">s</text><text x="229" y="21" text-anchor="middle" font-size="21" fill="#00685e">b</text><text x="34" y="72" text-anchor="middle" font-size="21" fill="#16313f">u</text><circle cx="93" cy="66" r="28" fill="#e4eeea"></circle><circle cx="93" cy="66" r="25.33258" fill="#00685e"></circle><circle cx="161" cy="66" r="28" fill="#e4eeea"></circle><circle cx="161" cy="66" r="5.852418" fill="#973f22"></circle><circle cx="229" cy="66" r="28" fill="#e4eeea"></circle><circle cx="229" cy="66" r="0.09802" fill="#973f22"></circle><text x="34" y="138" text-anchor="middle" font-size="21" fill="#16313f">c</text><circle cx="93" cy="132" r="28" fill="#e4eeea"></circle><circle cx="93" cy="132" r="5.8488299999999995" fill="#973f22"></circle><circle cx="161" cy="132" r="28" fill="#e4eeea"></circle><circle cx="161" cy="132" r="25.309231999999998" fill="#00685e"></circle><circle cx="229" cy="132" r="28" fill="#e4eeea"></circle><circle cx="229" cy="132" r="1.111162" fill="#973f22"></circle><text x="34" y="204" text-anchor="middle" font-size="21" fill="#16313f">t</text><circle cx="93" cy="198" r="28" fill="#e4eeea"></circle><circle cx="93" cy="198" r="0.227344" fill="#973f22"></circle><circle cx="161" cy="198" r="28" fill="#e4eeea"></circle><circle cx="161" cy="198" r="1.092052" fill="#973f22"></circle><circle cx="229" cy="198" r="28" fill="#e4eeea"></circle><circle cx="229" cy="198" r="25.976054" fill="#00685e"></circle><text x="146" y="258" text-anchor="middle" font-size="14" fill="#16313f">CKM   /   squared overlaps</text></svg></div>
+<nav aria-label="Contents"><a href="#six"><b>01</b>Choosing a partner</a><a href="#quark-count"><b>02</b>Why three copies?</a><a href="#quark-data"><b>03</b>Six fitted inputs</a><a href="#metric"><b>04</b>The metric test</a><a href="#quark-fit"><b>05</b>A local wave equation</a><a href="#ckm"><b>06</b>Mixing and phase</a><a href="#mixing"><b>07</b>Projection experiment</a><a href="#quark-cost"><b>08</b>Extra harmonics</a><a href="#sources"><b>09</b>Reproduce the fit</a></nav>
+</header><section id="six">
+<div class="part"><span>01 &nbsp; / &nbsp; Choosing a partner</span><a href="#start">Contents ↑</a></div>
+<h2>Give the wave a choice of partner</h2>
+<p>A <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-top-quark.pdf#page=12">top quark</a> almost always decays into a bottom quark and a W⁺ boson. A strange or down quark could also balance the charge. Why does one partner dominate so completely?</p>
+<p>Draw three mutually perpendicular axes. A vector pointing almost along the third casts only a tiny shadow on the other two. Let the axes stand for the down, strange and bottom waves. Lower the charge of a top wave by one unit and project it onto these axes. Using the measured mixing angles, the bottom direction receives about 99.82% of the squared length. That number describes the weak coupling. A decay rate also depends on the particles’ masses and the available motion.</p>
+<p>Where did the three axes come from? And what set the angles? The geometry gives us three independent profiles once we specify the kind of field and how its waves must return. We fit the angles and energy scales. A stringent test remains. Can a single wave equation carry the six fitted levels and their relative orientations?</p>
+<aside class="theorem"><div class="tag">Result of the reconstruction</div>
+<p>We define elementary matter in this model by the <strong>lowest compatible joint harmonics</strong>. A wave and its weak partner must together minimize their angular variation on the prescribed internal circuits. For the scalar quark field this leaves three spin-½ colour-triplet profiles at each of two charges. All six are equally elementary by this criterion, even though the top is much heavier than the up.</p>
+<p>The original metric wave law fails the six-level test. Adding a mixed electric and colour derivative lets one local equation realize both spectra and the full mixing matrix. Its coefficients encode six scales, three angles and one complex phase. The fit leaves open whether nature can excite the higher harmonics.</p></aside>
+<p>Try the <a href="#mixing">projection experiment</a> first, or start with the <a href="#quark-count">proof of the count</a>. The <a href="#quark-cost">last calculation</a> shows what happens when we let the same equation act on higher waves.</p>
+</section>
+<section id="quark-count">
+<div class="part"><span>02 &nbsp; / &nbsp; Why three copies?</span><a href="#start">Contents ↑</a></div>
+<h2>Why three colours can appear three times</h2>
+<p>Specify a spin projection and a colour for an up-type wave. How many independent amplitudes are left? The key is that a colour matrix has both rows and columns. One index describes physical colour. The other can distinguish independent waves with that same colour.</p>
+<p>Keep the twelve-dimensional space <i>G</i>/<i>H</i> of Articles 4.1 and 4.2. A point on the covering group is <i>g</i> = (<i>S</i>, <i>U</i>, exp(<i>i</i>θ)) in SU(2) × SU(3) × U(1). The spin group describes rest-frame rotations. Write ζ = exp(2π<i>i</i>/3). An ordinary scalar obeys <i>F</i>(<i>gh</i>) = <i>F</i>(<i>g</i>) under both generators of <i>H</i>,</p>
+<div class="eq"><i>h</i>₁ = (diag(ζ, ζ⁻¹), ζ<i>I</i>₃, 1), &nbsp; <i>h</i>₂ = (<i>I</i>₂, ζ<i>I</i>₃, ζ).</div>
+<p>Work in the particle orientation with spin ½ and colour triplet. Article 4.6 compares all the candidate representations. Here we can see the selection directly within the triplet. At electric weight <i>n</i> = 3<i>Q</i>/<i>e</i>, where <i>e</i> is the positive elementary charge, use the representation ρ<sub>n</sub>(<i>g</i>) = exp(<i>in</i>θ)(<i>S</i> ⊗ <i>U</i>). Its six components are a spin doublet times a colour triplet. On the right index the return phases are ζ<sup><i>k</i>+1</sup> and ζ<sup><i>n</i>+1</sup>, where <i>k</i> = 2<i>m</i><sub>R</sub> is ±1. A matrix coefficient of <i>g</i>⁻¹ takes their inverses. Both must equal one. This fixes <i>k</i> = −1 and permits every <i>n</i> = −1 + 3<i>r</i> with integer <i>r</i>.</p>
+<h3>Which two charges belong together?</h3>
+<p>Choose a colour axis. On a single circuit rotate the electric angle by a third of a turn while rotating colour by one third of a turn on the two perpendicular axes and minus two thirds on the chosen axis. The endpoint is <i>h</i>₂. In the left action the three Fourier labels for the lower wave are (<i>r</i>, <i>r</i>, <i>r</i> − 1). Its partner, one electric charge higher, has labels (<i>r</i> + 1, <i>r</i> + 1, <i>r</i>).</p>
+<div class="eq"><i>m</i>² + (<i>m</i> + 1)² = 1 + 2<i>m</i>(<i>m</i> + 1) ≥ 1 &emsp; for integer <i>m</i>.</div>
+<p>Only −1 and 0 can serve as lower labels at the minimum. We need both <i>r</i> and <i>r</i> − 1 to qualify because any colour direction can be chosen. This forces <i>r</i> = 0. The lower and upper waves have weights −1 and +2, hence charges −⅓ and +⅔ in units of <i>e</i>. The next pair (+2, +5) closes perfectly, but on two axes the labels (1, 2) cost five instead of one. This comparison uses no mass data.</p>
+<h3>Count the waves at either charge</h3>
+<p>The first return keeps the spin row <i>e</i>₋ with <i>k</i> = −1. Both colour endpoints are multiples of the identity, so all three colour rows <i>e</i><sub>a</sub> survive. Write the corresponding normalized profiles as</p>
+<div class="eq"><i>F</i><sub>a,η</sub><sup>(n)</sup>(<i>gH</i>) = √6 (<i>e</i>₋ ⊗ <i>e</i><sub>a</sub>)<sup>†</sup>ρ<sub>n</sub>(<i>g</i>⁻¹)η, &nbsp; <i>a</i> = 1, 2, 3.</div>
+<p>Left translation acts on η ∈ ℂ² ⊗ ℂ³. Holding η fixed leaves the three coefficients in ∑<sub>a</sub> <i>z</i><sub>a</sub><i>F</i><sub>a,η</sub><sup>(n)</sup>. Changing the physical colour rotates η and leaves the column <i>z</i> alone. Each direction of <i>z</i> carries an entire six-component multiplet. The result is <strong>three copies and eighteen complex amplitudes per charge</strong>. The word “scalar” describes a complex value at each internal point. The spin of the wave follows from how its pattern transforms when we rotate the whole frame.</p>
+<details><summary>Why this accounts for every copy</summary>
+<p>Evaluation at the identity turns any equivariant linear family of scalar profiles into a functional on the six-dimensional representation. Right invariance restricts that functional to the span of the three displayed rows. Translating back to any <i>gH</i> recovers the family uniquely. Matrix coefficient orthogonality with normalized invariant volume gives the factor √6 and makes the three rows orthonormal for unit η. Repeating a circuit introduces no additional index.</p></details>
+</section>
+<section id="quark-data">
+<div class="part"><span>03 &nbsp; / &nbsp; Six fitted inputs</span><a href="#start">Contents ↑</a></div>
+<h2>Six quark couplings at one scale</h2>
+<p>How large must the gap between the up and top modes be? The answer depends on what the model identifies with a frequency. We use the six positive singular values <i>y</i><sub>q</sub> of the two Standard Model quark Yukawa matrices at a common renormalization scale μ = 1 TeV. A convenient rescaling keeps the smallest number near one.</p>
+<div class="eq"><i>X</i><sub>q</sub> = 10<sup>6</sup><i>y</i><sub>q</sub> &emsp; <i>y</i><sub>q</sub> = 10<sup>−6</sup><i>X</i><sub>q</sub></div>
+<div class="scroll"><table id="quark-inputs">
+<caption>Dimensionless targets in the modified minimal subtraction scheme (<span style="text-decoration:overline">MS</span>). The <i>X</i> column includes the quoted 1σ uncertainties.</caption>
+<thead><tr><th scope="col">Quark</th><th scope="col"><i>y</i><sub>q</sub></th><th scope="col"><i>X</i><sub>q</sub></th><th scope="col"><i>Q</i>/<i>e</i></th><th scope="col"><i>n</i></th></tr></thead>
+<tbody>
+<tr><th scope="row">Up u</th><td>6.15 × 10<sup>−6</sup></td><td>6.15 ± 0.14</td><td>+⅔</td><td>+2</td></tr>
+<tr><th scope="row">Charm c</th><td>3.11 × 10<sup>−3</sup></td><td>3,110 ± 50</td><td>+⅔</td><td>+2</td></tr>
+<tr><th scope="row">Top t</th><td>0.8616</td><td>861,600 ± 4,300</td><td>+⅔</td><td>+2</td></tr>
+<tr><th scope="row">Down d</th><td>1.35 × 10<sup>−5</sup></td><td>13.5 ± 0.2</td><td>−⅓</td><td>−1</td></tr>
+<tr><th scope="row">Strange s</th><td>2.68 × 10<sup>−4</sup></td><td>268 ± 3</td><td>−⅓</td><td>−1</td></tr>
+<tr><th scope="row">Bottom b</th><td>1.401 × 10<sup>−2</sup></td><td>14,010 ± 90</td><td>−⅓</td><td>−1</td></tr>
+</tbody></table></div>
+<p>All six carry spin ½ and transform as colour triplets. The electric label <i>n</i> = 3<i>Q</i>/<i>e</i> distinguishes the two sectors. The couplings and the mixing parameters below come from the first column of <a href="https://arxiv.org/pdf/2510.01312v2#page=14">Antusch, Hinze and Saad, Table 2</a>. The authors use 2024 PDG inputs, quark mixing information from UTfit and two-loop Standard Model evolution above the Z scale. Their 1σ ranges are highest posterior density intervals. We use the published central entries throughout.</p>
+<p>Set the model energy target <i>E</i><sub>q</sub> = <i>E</i><sub>∗</sub><i>X</i><sub>q</sub> with the same positive energy unit <i>E</i><sub>∗</sub> for all six. Divide each sector by its lightest member to get the frequency ratios</p>
+<div class="eq">up : charm : top &emsp; 1 : 505.69 : 140,097.56<br>down : strange : bottom &emsp; 1 : 19.85 : 1,037.78.</div>
+<p>The familiar rounded values 1, 506 and 140,098 come from the running couplings at the chosen scale. They supply targets for the fit. Reading them as integer winding numbers would confuse the energy of a wave with its angular pattern. Confinement also prevents us from measuring the free oscillation of an isolated quark at rest. See the <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-quark-masses.pdf">PDG review of quark masses</a>.</p>
+</section>
+<section id="metric">
+<div class="part"><span>04 &nbsp; / &nbsp; The metric test</span><a href="#start">Contents ↑</a></div>
+<h2>Why fitting the old metric still fails</h2>
+<p>In the original scalar wave law a single positive <i>G</i>-invariant metric assigns a length to each direction. We can adjust all its allowed entries. A constraint survives every adjustment. When a wave changes from the lower to the upper charge, the change in its gradient always has the same length <i>L</i> for any unit profile. The change in its energy can depend on the profile.</p>
+<p>Use the row convention of Article 4.1. For the fixed spin row the linear combination with coefficients <i>z</i><sub>a</sub> has row <i>w</i>†, where <i>w</i> = <i>e</i>₋ ⊗ <span class="over"><i>z</i></span> and the bar means complex conjugation. Stack the twelve normalized derivatives into maps <i>D</i><sub>u</sub> and <i>D</i><sub>d</sub> on the common three-dimensional copy space. Keep the full six-component result of each derivative, even when it leaves the three retained rows. In units of <i>E</i><sub>∗</sub>, the eigenvalues of <i>D</i>†<i>D</i> give squared energies, so the target singular values of <i>D</i> are the numbers <i>X</i> above.</p>
+<p>Write <i>t</i><sub>α</sub> for the normalized electric coefficient in frame direction α. Subtracting the two stacks cancels every spin and colour term. The electric labels differ by three.</p>
+<div class="eq">(<i>D</i><sub>u</sub> − <i>D</i><sub>d</sub>)<i>w</i> = (3<i>t</i><sub>α</sub><i>w</i>)<sub>α</sub>, &emsp; <i>L</i> = 3√(∑<sub>α</sub> <i>t</i><sub>α</sub>²).</div>
+<p>The norm of this difference is <i>L</i> for every unit <i>w</i>. Taking operator norms gives a lower bound from the two heaviest levels.</p>
+<div class="eq"><i>L</i> ≥ ‖<i>D</i><sub>u</sub>‖ − ‖<i>D</i><sub>d</sub>‖ = 861,600 − 14,010 = 847,590.</div>
+<p>The two-dimensional subspaces spanned by each map’s two lightest right singular vectors must intersect in at least a line. A unit vector on that line has both norms bounded by the middle values. The triangle inequality now gives</p>
+<div class="eq"><i>L</i> ≤ 3,110 + 268 = 3,378.</div>
+<p>The bounds are incompatible even when the two eigenbases differ. This is the shorter obstruction behind the common-side triangle test in Article 4.1. Allowing fitted parameters helps only if the equation gives those parameters enough freedom. The next construction changes the electric derivative’s action on the three profiles.</p>
+</section>
+<section id="quark-fit">
+<div class="part"><span>05 &nbsp; / &nbsp; A local wave equation</span><a href="#start">Contents ↑</a></div>
+<h2>One local equation for six energies and their mixing</h2>
+<p>Let <i>a</i>₁, <i>a</i>₂, <i>a</i>₃ and <i>b</i>₁, <i>b</i>₂, <i>b</i>₃ be any positive target energies in up and down order. For the running-parameter comparison take them proportional to the six <i>X</i> values at the same scale. In the up eigenbasis choose a unitary matrix <i>V</i> and form two positive matrices on the column <i>z</i>.</p>
+<div class="eq"><i>A</i> = diag(<i>a</i>₁, <i>a</i>₂, <i>a</i>₃), &nbsp;
+<i>B</i> = <i>V</i> diag(<i>b</i>₁, <i>b</i>₂, <i>b</i>₃) <i>V</i><sup>†</sup>.</div>
+<p>These are the positive square roots of the desired squared-energy matrices. The task is to realize both on a single scalar function, using derivatives available at each point of the original space.</p>
+<h3>How a colour derivative acts on copies</h3>
+<p>For a traceless Hermitian three-by-three matrix <i>C</i> and a dimensionless group parameter <i>s</i> put</p>
+<div class="eq"><i>R</i>(<i>C</i>)<i>F</i>(<i>g</i>) = <i>i</i> ∂<sub>s</sub> <i>F</i>(<i>g</i> (1, exp(<i>isC</i>), 1)) |<sub>s=0</sub>.</div>
+<p>Right colour motion commutes with both returns because the two colour endpoints are central. It also commutes with every left translation. Differentiating the inverse in the profile gives <i>R</i>(<i>C</i>)<i>F</i><sub>a</sub> = ∑<sub>b</sub> <i>C</i><sub>ab</sub><i>F</i><sub>b</sub>, suppressing the fixed labels. Thus on the column of expansion coefficients it acts as <i>C</i>ᵀ. For a Hermitian matrix <i>M</i> with mean eigenvalue μ define the operator</p>
+<div class="eq">ℛ(<i>M</i>) = μ<i>I</i> + <i>R</i>((<i>M</i> − μ<i>I</i>₃)ᵀ), &nbsp; μ = tr(<i>M</i>)/3.</div>
+<p>Its action on <i>z</i> is exactly <i>M</i>. The identity supplies the trace and the eight colour derivatives span the traceless part. Complex linear combinations also realize general matrices. The transpose matters when the mixing has a complex phase.</p>
+<h3>The electric weight selects the matrix</h3>
+<p>Let <i>N</i> = <i>i</i>∂<sub>θ</sub>. Its eigenvalue on the displayed profiles is <i>n</i>. Electric and right colour translations preserve Haar volume, so these derivatives with the factor <i>i</i> are formally Hermitian. They commute across the two factors. Use the following expression on smooth scalar waves before selecting any charge.</p>
+<aside class="theorem"><div class="eq">𝒟 = [(<i>N</i> + 1)ℛ(<i>A</i>) + (2 − <i>N</i>)ℛ(<i>B</i>)]/3,<br>
+<i>K</i> = 𝒟<sup>†</sup>𝒟, &nbsp; ℏ² ∂<sub>t</sub>²Φ + <i>K</i>Φ = 0 &nbsp; (at rest).</div>
+<p>Each term commutes with <i>N</i> and with left spin and colour. The free evolution preserves electric charge. The energy form ⟨Φ, <i>K</i>Φ⟩ = ‖𝒟Φ‖² is nonnegative on the full space. On the two three-copy spaces it gives</p>
+<div class="eq"><i>K</i>₂ = <i>A</i>², &nbsp; <i>K</i><sub>−1</sub> = <i>B</i>² = <i>V</i> diag(<i>b</i>₁², <i>b</i>₂², <i>b</i>₃²) <i>V</i><sup>†</sup>.</div></aside>
+<p>At <i>n</i> = −1 the first term vanishes and the second gives <i>B</i>. At <i>n</i> = 2 the reverse happens and we obtain <i>A</i>. This works even when <i>A</i> and <i>B</i> fail to commute. Every positive level <i>E</i> has angular frequency <i>E</i>/ℏ. The equation describes free rest energies on the selected profiles. Article 4.6 matches the same squared energies to Higgs couplings, counting each mass once.</p>
+<details><summary>Why fitting the energies preserves the lowest harmonics</summary>
+<p>Each right colour derivative commutes with the left spin and colour actions, the right spin axis, the electric derivative and the sum of squares of all right colour generators. These are exactly the ingredients of the joint harmonic comparison on a scalar in Article 4.6. Thus 𝒟 and <i>K</i> preserve its minimum space at each charge. They can still mix the three copies inside that space and give them distinct energies. Requiring the energy to commute with every individual right colour rotation would instead force equal energies on the irreducible set of three rows.</p></details>
+<h3>Which overlap is the CKM matrix?</h3>
+<p>The map <i>T</i>Φ = exp(−3<i>i</i>θ)Φ is single-valued under both returns, preserves the norm, and satisfies [<i>N</i>, <i>T</i>] = 3<i>T</i>. It raises a down wave to the up charge without changing η or <i>z</i>. On this identification of the row spaces the up eigenvectors are <i>e</i><sub>i</sub> and the down eigenvectors are <i>Ve</i><sub>j</sub>. For the same normalized physical component,</p>
+<div class="eq">⟨up <i>i</i> | <i>T</i> | down <i>j</i>⟩ = <i>e</i><sub>i</sub><sup>†</sup><i>V e</i><sub>j</sub> = <i>V</i><sub>ij</sub>.</div>
+<p>Taking <i>V</i> to be the Cabibbo–Kobayashi–Maskawa (CKM) matrix fits the complex overlap, including its phase. With degenerate energies the basis within a repeated level remains a choice. The map carries charge +<i>e</i>. The top decay in the introduction uses the reverse map <i>T</i>†, so the overlap is <i>V</i><sub>tj</sub>* and its squared magnitude is |<i>V</i><sub>tj</sub>|². The W⁺ carries away the unit of charge. A physical interaction also requires a prescription for chirality.</p>
+<p><strong>Numerical check.</strong> Take energy unit <i>E</i><sub>∗</sub> so the input numbers are <i>X</i> = 10⁶<i>y</i>. Using the 1 TeV central angles in the standard convention gives <i>B</i>₁₃/<i>E</i><sub>∗</sub> ≈ 19.65694 − 47.83528<i>i</i>. The coefficient of the transposed generator uses the conjugate entry. Omitting the transpose would conjugate the fitted mixing matrix, leaving all six energies unchanged.</p>
+</section>
+<section id="ckm">
+<div class="part"><span>06 &nbsp; / &nbsp; Mixing and phase</span><a href="#start">Contents ↑</a></div>
+<h2>Which down-type states does an up quark couple to?</h2>
+<p>Two sets of three singular values leave the relative orientation of their left-handed states undetermined. In the charged weak current, this orientation appears as the Cabibbo–Kobayashi–Maskawa matrix <i>V</i>. Its rows label u, c, t and its columns label d, s, b. We construct one unitary matrix from the four parameters in the same 1 TeV column.</p>
+<div class="scroll"><table class="words" id="ckm-inputs">
+<caption>Mixing angles and CP phase in radians, with the source’s 1σ intervals.</caption>
+<thead><tr><th scope="col">θ<sub>12</sub></th><th scope="col">θ<sub>23</sub></th><th scope="col">θ<sub>13</sub></th><th scope="col">δ</th></tr></thead>
+<tbody><tr><td>0.22704 ± 0.00082</td><td>0.04275 ± 0.00042</td><td>0.00377 ± 0.00008</td><td>1.139 ± 0.023</td></tr></tbody>
+</table></div>
+<p>Use the <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf#page=1">PDG convention, Eq. (12.3)</a>. With <i>s</i><sub>ij</sub> = sin θ<sub>ij</sub> and <i>c</i><sub>ij</sub> = cos θ<sub>ij</sub>, the first row is</p>
+<div class="eq">(<i>V</i><sub>ud</sub>, <i>V</i><sub>us</sub>, <i>V</i><sub>ub</sub>) = (<i>c</i><sub>12</sub><i>c</i><sub>13</sub>, <i>s</i><sub>12</sub><i>c</i><sub>13</sub>, <i>s</i><sub>13</sub> exp(−<i>i</i>δ)).</div>
+<div class="scroll"><table id="ckm-moduli">
+<caption>Calculated magnitudes |<i>V</i><sub>ij</sub>|. Six decimal places allow an arithmetic check of the central inputs. Only the display is rounded.</caption>
+<thead><tr><th scope="col">Up-type row</th><th scope="col">d</th><th scope="col">s</th><th scope="col">b</th></tr></thead>
+<tbody>
+<tr><th scope="row">u</th><td>0.974330</td><td>0.225093</td><td>0.003770</td></tr>
+<tr><th scope="row">c</th><td>0.224955</td><td>0.973432</td><td>0.042737</td></tr>
+<tr><th scope="row">t</th><td>0.008744</td><td>0.042002</td><td>0.999079</td></tr>
+</tbody></table></div>
+<p>Complex conjugation leaves every entry of this table unchanged. To check the sign of CP violation as well, we use the Jarlskog invariant, which is insensitive to the arbitrary phases assigned to individual quark states.</p>
+<div class="eq"><i>J</i> = Im(<i>V</i><sub>ud</sub><i>V</i><sub>cs</sub><i>V</i><sub>us</sub><sup>*</sup><i>V</i><sub>cd</sub><sup>*</sup>)<br>
+= <i>c</i><sub>12</sub><i>c</i><sub>23</sub><i>c</i><sub>13</sub>²<i>s</i><sub>12</sub><i>s</i><sub>23</sub><i>s</i><sub>13</sub> sin δ ≈ 3.2063 × 10<sup>−5</sup>.</div>
+<p>The three angles and one phase give the value above. Table 2 separately reports <i>J</i> = (3.23 ± 0.08) × 10<sup>−5</sup>. The calculation lies within that interval. This is a check on the fitted parameters and conventions.</p>
+<details><summary>How to recover the complex matrix</summary>
+<p>Form <i>V</i> = <i>R</i><sub>23</sub><i>U</i><sub>13</sub><i>R</i><sub>12</sub>. Each factor leaves the unlisted axis fixed. In the indicated pair of axes the two rows of <i>R</i><sub>ij</sub> are (<i>c</i><sub>ij</sub>, <i>s</i><sub>ij</sub>) and (−<i>s</i><sub>ij</sub>, <i>c</i><sub>ij</sub>). For <i>U</i><sub>13</sub> multiply the upper right entry of that block by exp(−<i>i</i>δ) and the lower left by exp(+<i>i</i>δ). Each factor is unitary, so the product has orthonormal rows and columns. Squaring the displayed magnitudes alone discards the relative phases needed to test their orthogonality.</p>
+</details>
+</section>
+<section id="mixing">
+<div class="part"><span>07 &nbsp; / &nbsp; Projection experiment</span><a href="#start">Contents ↑</a></div>
+<h2>Which partner does a quark see?</h2>
+<p>Compare the three destinations for one up-type quark. Each row is a unit vector in a complex three-dimensional space. A single row can display the hierarchy. To detect the complex phase we need interference involving more than one row.</p>
+<figure class="plate"><figcaption><span class="tag">Experiment &nbsp; / &nbsp; Charged current</span><strong>Choose the incoming wave</strong></figcaption>
+<div class="buttons js"><button id="up" type="button" aria-pressed="false">Up</button><button id="charm" type="button" aria-pressed="false">Charm</button><button id="top" type="button" aria-pressed="true">Top</button></div>
+<div class="actions js"><label for="delta">Complex phase δ in radians</label><input id="delta" type="range" min="-3.142" max="3.142" step="0.001" value="1.139"><button type="button" id="rephase">Reverse phase</button><button type="button" id="restore">Reset</button></div>
+<div id="chartQ"><div class="bar">Down<span aria-hidden="true"><i class="" style="width:0.00764603%"></i></span><b>0.007646%</b></div><div class="bar">Strange<span aria-hidden="true"><i class="" style="width:0.17641761%"></i></span><b>0.176418%</b></div><div class="bar">Bottom<span aria-hidden="true"><i class="" style="width:99.81593637%"></i></span><b>99.815936%</b></div></div><div id="noteQ" class="diagnosis" role="status">Incoming top · δ = 1.139 rad · Row total 100.0000%<br>CP invariant J = 3.20630 × 10<sup>−5</sup></div>
+<p class="small">Linear bars show squared overlaps expressed as percentages. Small entries are listed numerically. All three angles remain fixed. Changing δ away from its tabulated value is a hypothetical experiment.</p></figure>
+<p>Reverse the sign of δ. The displayed weights stay the same while the sign of the invariant <i>J</i> reverses. Complex conjugation does this to every entry of the matrix. A table of masses or transition strengths alone misses the orientation of CP violation.</p>
+<p>For the top-quark row the bottom component dominates. Actual partial widths include phase space and radiative corrections. For a light up quark these weights do not imply that all three final states can be produced in a decay. Quarks carry colour and the light flavours are observed in hadrons.</p>
+<details><summary>Recover a particularly strong cancellation</summary>
+<p>The up and charm rows are orthogonal, so ∑<sub>j=d,s,b</sub> <i>V</i><sub>uj</sub><i>V</i><sub>cj</sub>* = 0. Any contribution to a flavour-changing amplitude with the same factor for all three intermediate flavours cancels in this sum. Unequal masses can spoil that equality of factors. This is the algebra of the GIM cancellation, conditional on the universal charged-current operator and a complete unitary triple.</p></details>
+</section>
+<section id="quark-cost">
+<div class="part"><span>08 &nbsp; / &nbsp; Extra harmonics</span><a href="#start">Contents ↑</a></div>
+<h2>What the fit costs and which extra waves it leaves</h2>
+<p>Article 4.1 found a common step in the gradient of a scalar wave. Changing <i>n</i> by three added a vector of the same norm on every unit copy. Here <i>N</i> multiplies a colour derivative. The resulting operator 𝒟 is at most second order internally and <i>K</i> at most fourth order. Time evolution remains second order. The change in 𝒟 is now the matrix <i>A</i> − <i>B</i>. For any integer <i>r</i> at weight <i>n</i> = −1 + 3<i>r</i> the triplet row has</p>
+<div class="eq">𝒟(<i>r</i>) = <i>B</i> + <i>r</i>(<i>A</i> − <i>B</i>), &nbsp; <i>K</i>(<i>r</i>) = 𝒟(<i>r</i>)²,<br>
+<i>K</i>(<i>r</i> + 1) − 2<i>K</i>(<i>r</i>) + <i>K</i>(<i>r</i> − 1) = 2(<i>A</i> − <i>B</i>)².</div>
+<p>In the scalar metric model the second difference had to be a multiple of the identity. The new mixed derivative lifts this restriction. The quotient supplies the copy count, while the six levels and the relative basis enter the coefficients explicitly.</p>
+<div class="scroll"><table>
+<caption>Consequences of the unmodified square 𝒟<sup>†</sup>𝒟 for spin-½ triplets</caption>
+<thead><tr><th><i>n</i></th><th><i>Q</i>/<i>e</i></th><th>𝒟 on copies</th><th>Energies</th></tr></thead>
+<tbody>
+<tr><td>−4</td><td>−4/3</td><td>2<i>B</i> − <i>A</i></td><td>Singular values of 2<i>B</i> − <i>A</i></td></tr>
+<tr><td>−1</td><td>−1/3</td><td><i>B</i></td><td>Down inputs</td></tr>
+<tr><td>2</td><td>2/3</td><td><i>A</i></td><td>Up inputs</td></tr>
+<tr><td>5</td><td>5/3</td><td>2<i>A</i> − <i>B</i></td><td>Singular values of 2<i>A</i> − <i>B</i></td></tr>
+</tbody></table></div>
+<p>The two extra matrices can have negative eigenvalues. Their absolute values give the energies. There is an even stronger effect. Every half-integer spin <i>j</i> = ½, 3/2, 5/2, … retains the row <i>k</i> = −1. Since 𝒟 contains no spin derivative, all these partners repeat the fitted spectra exactly. The unmodified square provides no control of high spin.</p>
+
+<h3>What would it take to make the extra waves heavy?</h3>
+<p>Our elementary matter rule keeps the lowest compatible joint harmonics. The spin-3/2 copies above fail the angular test even though their energies repeat those of the spin-½ copies. That is a classification. To test an alternative in which the higher waves remain physical but costly to excite, let us start from the full scalar spectrum.</p>
+<p>We can raise unwanted waves while retaining precisely the fitted values. Let <i>J</i>² and <i>C</i>₂ be the dimensionless positive spin and colour Casimirs, with eigenvalues <i>j</i>(<i>j</i> + 1) and (<i>a</i>² + <i>ab</i> + <i>b</i>² + 3<i>a</i> + 3<i>b</i>)/3 for colour labels (<i>a</i>, <i>b</i>). Introduce one additional energy scale Λ &gt; 0 and change the law to</p>
+<div class="eq"><i>P</i> = (<i>J</i>² − ¾)² + (<i>C</i>₂ − 4/3)² + [(<i>N</i> + 1)(<i>N</i> − 2)]²,<br>
+<i>K</i><sub>Λ</sub> = 𝒟<sup>†</sup>𝒟 + Λ²<i>P</i>.</div>
+<p>The three squares test the spin, colour and charge simultaneously. The penalty vanishes on exactly the two specified representation sectors, with all three copies in each. It adds 9Λ² to the squared energies of their spin-3/2 partners and 324Λ² to those at spin ½ and <i>n</i> = 5 or −4.</p>
+<details><summary>Proof of the gap and of ellipticity in all twelve directions</summary>
+<p>For other electric weights the last square is at least 4. The only colours with Casimir 4/3 are the triplet and antitriplet. The singlet has zero and every other colour has Casimir at least 3 by the displayed polynomial. A different Casimir thus costs at least 16/9. At either selected charge the antitriplet fails the second return. For the remaining triplet, spin zero fails the first return. The nearest allowed spin beyond ½ is 1 with <i>k</i> = 2, costing (2 − ¾)² = 25/16. This is the exact minimum of <i>P</i> off its kernel.</p>
+<p>At a covector with spin, colour and electric components ξ<sub>S</sub>, ξ<sub>C</sub>, ξ<sub>E</sub>, the fourth-order symbol of <i>P</i> is ‖ξ<sub>S</sub>‖⁴ + ‖ξ<sub>C</sub>‖⁴ + ξ<sub>E</sub>⁴ in the normalized reference frame. It is positive away from zero. The leading square from 𝒟 contributes a nonnegative symbol. The modified law is elliptic, and its positive target energies and the gap on the complement make it strictly positive.</p></details>
+<aside><strong>What a cutoff achieves.</strong> Every scalar mode outside the selected subspace has energy at least 5Λ/4. Choose Λ above four fifths of the heaviest fitted energy. Any cutoff strictly between that energy and 5Λ/4 isolates the six quark multiplets in the free scalar spectrum. This extra term explicitly inserts the desired spin, colour and charges. Its separation is adjustable. At finite Λ the extra states remain, and the gap alone gives no symmetry forbidding their coupling to the light states.</aside>
+<p>The penalty selects triplets at the two quark charges. For antiparticles one must carry the conjugate profiles with the conjugate law. Assigning the same charge polynomial to an independent antiquark would give a different spectrum. For the finite matter construction we keep only the selected profiles and their conjugates. The question of why higher excitations would be physically absent remains open.</p>
+<div class="trailpair"><b>Follow the argument</b>The <a href="Bosons-and-the-Higgs.html#boson-maps">weak step</a> acts on these waves. The <a href="Standard-Model-Reconstruction.html#dynamics-rule">two boundary links</a> explain how to keep an interaction inside the selected pair.</div>
+</section>
+<section id="sources"><div class="part"><span>09 &nbsp; / &nbsp; Reproduce the fit</span><a href="#start">Contents ↑</a></div>
+<h2>Reproduce the calculations</h2><p>The formulas above give the argument. These independent numerical and finite algebra checks catch transcription, normalization and sign errors. They do not establish the physical premises. Use Python 3.10 or later with assertions enabled. The scripts use the standard library and work offline.</p><details><summary>Input tables and CKM parameters &nbsp; · &nbsp; check_targets.py</summary><pre><code>&quot;&quot;&quot;Run with Python 3. Inputs from Antusch, Hinze and Saad, arXiv:2510.01312v2,
+Table 2, first column (1 TeV). CKM convention from PDG 2026, Eq. (12.3).
+&quot;&quot;&quot;
+from cmath import exp
+from decimal import Decimal
+from math import cos, sin, isclose
+from pathlib import Path
+import re
+
+
+# Mantissa, uncertainty in the same units and decimal exponent from the paper.
+quarks = [(&quot;u&quot;, &quot;6.15&quot;, &quot;.14&quot;, -6), (&quot;c&quot;, &quot;3.11&quot;, &quot;.05&quot;, -3),
+          (&quot;t&quot;, &quot;.8616&quot;, &quot;.0043&quot;, 0), (&quot;d&quot;, &quot;1.35&quot;, &quot;.02&quot;, -5),
+          (&quot;s&quot;, &quot;2.68&quot;, &quot;.03&quot;, -4), (&quot;b&quot;, &quot;1.401&quot;, &quot;.009&quot;, -2)]
+angles = [(.22704, .00082), (.04275, .00042), (.00377, .00008), (1.139, .023)]
+
+
+def rotation(i, j, theta, phase=0):
+    mat = [[int(row == col) for col in range(3)] for row in range(3)]
+    mat[i][i] = mat[j][j] = cos(theta)
+    mat[i][j] = sin(theta) * exp(-1j * phase)
+    mat[j][i] = -mat[i][j].conjugate()
+    return mat
+
+
+def product(a, b):
+    return [[sum(x*y for x, y in zip(row, col)) for col in zip(*b)] for row in a]
+
+
+def adjoint(a):
+    return [[entry.conjugate() for entry in col] for col in zip(*a)]
+
+
+def ckm(t12, t23, t13, delta):
+    return product(rotation(1, 2, t23),
+                   product(rotation(0, 2, t13, delta), rotation(0, 1, t12)))
+
+
+def quartet(v):
+    return (v[0][0]*v[1][1]*(v[0][1]*v[1][0]).conjugate()).imag
+
+
+def check_html(html, v):
+    def cells(table_id):
+        table = html.split(&#x27;id=&quot;&#x27; + table_id + &#x27;&quot;&#x27;, 1)[1].split(&quot;&lt;/table&gt;&quot;, 1)[0]
+        return re.findall(r&quot;&lt;td&gt;(.*?)&lt;/td&gt;&quot;, table, re.S)
+
+    def pair(text):
+        return tuple(Decimal(x.replace(&quot;,&quot;, &quot;&quot;)) for x in text.split(&quot; ± &quot;))
+
+    values = cells(&quot;quark-inputs&quot;)
+    assert len(values) == 4*len(quarks)
+    for i, (name, y, error, exponent) in enumerate(quarks):
+        raw, scaled, charge, winding = values[4*i:4*i+4]
+        raw = raw.replace(&quot; × 10&lt;sup&gt;&quot;, &quot;e&quot;).replace(&quot;&lt;/sup&gt;&quot;, &quot;&quot;).replace(&quot;−&quot;, &quot;-&quot;)
+        assert Decimal(raw) == Decimal(y).scaleb(exponent), name
+        assert pair(scaled) == tuple(Decimal(z).scaleb(exponent+6) for z in (y, error))
+        assert (charge, winding) == ((&quot;+⅔&quot;, &quot;+2&quot;) if i &lt; 3 else (&quot;−⅓&quot;, &quot;−1&quot;))
+    assert [tuple(map(float, pair(t))) for t in cells(&quot;ckm-inputs&quot;)] == angles
+    assert cells(&quot;ckm-moduli&quot;) == [f&quot;{abs(z):.6f}&quot; for row in v for z in row]
+    assert f&quot;{quartet(v)*1e5:.4f} × 10&lt;sup&gt;−5&lt;/sup&gt;&quot; in html
+
+
+if __name__ == &quot;__main__&quot;:
+    for name, y, error, exponent in quarks:
+        x, dx = (Decimal(t).scaleb(exponent+6) for t in (y, error))
+        print(name, &quot;scaled coupling and uncertainty&quot;, x, dx)
+    a, b, c, d = (x for x, sigma in angles)
+    V = ckm(a, b, c, d)
+    for test in (product(V, adjoint(V)), product(adjoint(V), V)):
+        assert max(abs(x-(i == j)) for i, row in enumerate(test)
+                   for j, x in enumerate(row)) &lt; 1e-14
+    J = quartet(V)
+    formula = cos(a)*cos(b)*cos(c)**2*sin(a)*sin(b)*sin(c)*sin(d)
+    assert isclose(J, formula, rel_tol=1e-13)
+    assert isclose(quartet(ckm(a, b, c, -d)), -J, rel_tol=1e-13)
+    assert abs(J - 3.23e-5) &lt; .08e-5
+    print(&quot;CKM moduli&quot;)
+    for row in V:
+        print(*(f&quot;{abs(z):.6f}&quot; for z in row))
+    print(&quot;J from central angles&quot;, J)
+    path = Path(__file__).resolve().parent.parent / &quot;Six-Quarks.html&quot; if &quot;__file__&quot; in globals() else Path(&quot;Six-Quarks.html&quot;)
+    if not path.exists():
+        path = Path(&quot;Six-Quarks.html&quot;)
+    if path.exists():
+        check_html(path.read_text(encoding=&quot;utf-8&quot;), V)
+        print(&quot;All three tables and the reported central-angle invariant agree.&quot;)</code></pre></details><details><summary>Wave equation, overlap and gap &nbsp; · &nbsp; check_quark.py</summary><pre><code>&quot;&quot;&quot;Article 4.4. Local scalar quark fit and optional gap. Standard Python 3.&quot;&quot;&quot;
+from cmath import exp
+from math import cos, sin
+from itertools import product
+
+
+def matrix(f):
+    return [[f(i, j) for j in range(3)] for i in range(3)]
+
+
+def diagonal(x):
+    return matrix(lambda i, j: x[i] if i == j else 0)
+
+
+def trans(A):
+    return matrix(lambda i, j: A[j][i])
+
+
+def adj(A):
+    return matrix(lambda i, j: A[j][i].conjugate())
+
+
+def mul(A, B):
+    return matrix(lambda i, j: sum(A[i][k]*B[k][j] for k in range(3)))
+
+
+def combine(x, A, y, B):
+    return matrix(lambda i, j: x*A[i][j] + y*B[i][j])
+
+
+def close(A, B, atol=1e-8):
+    for x, y in zip(sum(A, []), sum(B, [])):
+        assert abs(x-y) &lt; atol + 2e-13*abs(y), (x, y)
+
+
+I = diagonal([1, 1, 1])
+
+
+def on_copies(F):
+    &quot;&quot;&quot;Differentiate each basis coefficient, then collect output columns.&quot;&quot;&quot;
+    close(F, adj(F))
+    mu = sum(F[i][i] for i in range(3))/3
+    C = trans(combine(1, F, -mu, I))
+    close(C, adj(C))
+    assert abs(sum(C[i][i] for i in range(3))) &lt; 1e-9
+    # R(C) sends the j-th basis function to sum_i C[j][i] F_i.
+    return matrix(lambda i, j: mu*I[i][j] + C[j][i])
+
+
+# 1 TeV central values. Antusch, Hinze and Saad, arXiv:2510.01312v2,
+# Table 2. One common unit so target entries are X = 10^6 y.
+up = (6.15, 3110, 861600)
+down = (13.5, 268, 14010)
+angles = (.22704, .04275, .00377)
+s, t, r = map(sin, angles)
+c, d, h = map(cos, angles)
+z = exp(1.139j)
+R12 = [[c, s, 0], [-s, c, 0], [0, 0, 1]]
+U13 = [[h, 0, r*z.conjugate()], [0, 1, 0], [-r*z, 0, h]]
+R23 = [[1, 0, 0], [0, d, t], [0, -t, d]]
+V = mul(R23, mul(U13, R12))
+close(mul(adj(V), V), I, 1e-14)
+A = diagonal(up)
+B = mul(V, mul(diagonal(down), adj(V)))
+assert abs(B[0][2] - (19.65694-47.83528j)) &lt; 6e-6
+RA, RB = on_copies(A), on_copies(B)
+close(RA, A)
+close(RB, B)
+
+
+def D(n):
+    return combine((n+1)/3, RA, (2-n)/3, RB)
+
+
+def K(n):
+    return mul(adj(D(n)), D(n))
+
+
+for n, U, values in [(2, I, up), (-1, V, down)]:
+    close(mul(adj(U), mul(D(n), U)), diagonal(values))
+    close(mul(adj(U), mul(K(n), U)), diagonal([x*x for x in values]), 3e-7)
+    print(&quot;n =&quot;, n, &quot;energies in X units&quot;, values)
+
+# Multiplication by exp(-3i theta) preserves the coefficient columns.
+overlap = mul(adj(I), V)
+close(overlap, V, 1e-14)
+J = (overlap[0][0]*overlap[1][1]*(overlap[0][1]*overlap[1][0]).conjugate()).imag
+assert abs(J - 3.206298095e-5) &lt; 1e-13
+print(&quot;B_13 =&quot;, B[0][2], &quot;J from the four central angles =&quot;, J)
+close(D(5), combine(2, A, -1, B))
+close(D(-4), combine(2, B, -1, A))
+step = combine(1, A, -1, B)
+for n in range(-10, 12, 3):
+    neighbors = combine(1, K(n+3), 1, K(n-3))
+    second = combine(1, neighbors, -2, K(n))
+    close(second, combine(2, mul(step, step), 0, I))
+
+
+def rows(d, a, b, n):
+    &quot;&quot;&quot;d=2j, (a,b) colour, n=3Q/e. Each row has dim(a,b) copies.&quot;&quot;&quot;
+    return [k for k in range(-d, d+1, 2)
+            if (k+a-b) % 3 == 0 and (n+a-b) % 3 == 0]
+
+
+def penalty144(d, a, b, n):
+    # Exact integer 144 P, avoiding roundoff in the two Casimirs.
+    return (9*(d*(d+2)-3)**2 + 16*(a*a+a*b+b*b+3*a+3*b-4)**2
+            + 144*((n+1)*(n-2))**2)
+
+
+for n in (-1, 2):
+    assert rows(1, 1, 0, n) == rows(3, 1, 0, n) == [-1]
+    assert rows(2, 1, 0, n) == [2]
+    assert penalty144(3, 1, 0, n) == 144*9
+for n in (-4, 5):
+    assert penalty144(1, 1, 0, n) == 144*324
+
+# Finite cross-check of the article&#x27;s unrestricted proof.
+allowed = {g: penalty144(*g) for g in
+           product(range(13), range(7), range(7), range(-10, 12)) if rows(*g)}
+assert {g for g, p in allowed.items() if p == 0} == {(1, 1, 0, -1), (1, 1, 0, 2)}
+assert min(p for p in allowed.values() if p) == 225  # 144 * 25/16
+print(&quot;Checked&quot;, len(allowed), &quot;allowed labels. Minimum nonzero P = 25/16.&quot;)</code></pre></details></section>
+
+<div class="stepfoot"><a href="Lepton-Frequencies-and-Lengths.html#start">← 4.3 &nbsp; Leptons</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons →</a></div><footer><span>Section 4 &nbsp; / &nbsp; Article 04</span><a href="#start">Return to the beginning ↑</a></footer><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><strong aria-current="page">4.4 &nbsp; Six quarks</strong><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div></main>
+<script>'use strict';
+const by=id=>document.getElementById(id);
+const bar=(label,p,text,other=false)=>'<div class="bar">'+label+'<span aria-hidden="true"><i class="'+(other?'meas':'')+'" style="width:'+p.toFixed(8)+'%"></i></span><b>'+text+'</b></div>';
+by('print').onclick=()=>window.print();
+let folded=[];
+window.addEventListener('beforeprint',()=>{folded=[...document.querySelectorAll('details:not([open])')]; folded.forEach(e=>e.open=true)});
+window.addEventListener('afterprint',()=>{folded.forEach(e=>e.open=false);folded=[]});
+let row=2;
+const names=['up','charm','top'];
+function draw(){
+  const [a,b,c,d]=[.22704,.04275,.00377,+by('delta').value];
+  const [s,t,u]=[a,b,c].map(Math.sin),[x,y,z]=[a,b,c].map(Math.cos);
+  const cross=2*s*x*t*y*u*Math.cos(d);
+  const w=[[(x*z)**2,(s*z)**2,u*u],[(s*y)**2+(x*t*u)**2+cross,(x*y)**2+(s*t*u)**2-cross,(t*z)**2],[(s*t)**2+(x*y*u)**2-cross,(x*t)**2+(s*y*u)**2+cross,(y*z)**2]][row];
+  const j=s*t*u*x*y*z*z*Math.sin(d);
+  names.forEach((n,i)=>by(n).setAttribute('aria-pressed',String(i===row)));
+  by('chartQ').innerHTML=w.map((v,i)=>bar(['Down','Strange','Bottom'][i],100*v,(100*v).toFixed(6)+'%')).join('');
+  by('noteQ').innerHTML='Incoming '+names[row]+' · δ = '+d.toFixed(3)+' rad · Row total '+(100*w.reduce((x,y)=>x+y,0)).toFixed(4)+'%<br>CP invariant J = '+(j*1e5).toFixed(5)+' × 10<sup>−5</sup>';
+}
+names.forEach((n,i)=>by(n).onclick=()=>{row=i;draw()});
+by('delta').oninput=draw;
+by('restore').onclick=()=>{row=2;by('delta').value='1.139';draw()};
+by('rephase').onclick=()=>{by('delta').value=String(-Number(by('delta').value));draw()};
+draw();
+document.documentElement.classList.add('live');</script></body></html>

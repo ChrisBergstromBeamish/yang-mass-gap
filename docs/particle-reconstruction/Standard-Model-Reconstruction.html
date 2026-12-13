@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconstructing the Standard Model · Particle Reconstruction 4.6</title><meta name="description" content="Which internal waves count as elementary matter? Test a wave together with its weak partner to find their spin, charge and colour before fitting a single mass.">
+<style>:root{color-scheme:light;--ink:#16313f;--muted:#455d67;--teal:#00685e;--rust:#973f22;--rule:#c6d4d1;--paper:#fbfaf6;--mist:#eaf4ef;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.62 var(--serif)}main{width:min(1030px,100% - 56px);margin:34px auto 24px}header{border-top:4px solid var(--ink)}.ridge,.heads,footer,.part,.actions,.key,.buttons,.instack{display:flex;align-items:center;justify-content:space-between;gap:10px}.ridge,.part,.tag,footer{font:700 12px/1.45 var(--ui);text-transform:uppercase;letter-spacing:.105em}.ridge{padding:14px 0 13px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.ridge span:first-child,.tag,.part>span{color:var(--rust)}.part a,footer a{letter-spacing:0;text-transform:none;font-weight:550;font-size:14px}.heads{gap:36px;padding:32px 0 29px}.heads>div{min-width:0}.art{width:28%;max-width:292px;height:auto;flex:none}h1,h2,h3{font-weight:500;letter-spacing:-.026em;text-wrap:balance;line-height:1.1}h1{margin:0 0 21px;font-size:clamp(42px,5.75vw,66px);max-width:20ch;line-height:1.04}h2{font-size:clamp(32px,4.1vw,43px);margin:14px 0 23px}h3{font-size:27px;margin:1.27em 0 13px}.deck{font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--muted);max-width:64ch}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #be671d;outline-offset:4px}p{margin:0 0 .95em}p:last-child{margin-bottom:0}summary,li,p{overflow-wrap:anywhere}sup,sub{font-size:.74em;line-height:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--ink);max-width:100%}nav a{display:flex;gap:12px;font:560 15px/1.42 var(--ui);text-decoration:none;border-bottom:1px solid var(--rule);padding:11px 3px}nav b{font-variant-numeric:tabular-nums;color:var(--rust);font-weight:550}section{max-width:774px;margin:54px auto 0;min-width:0}section+section{border-top:1.5px solid var(--ink);padding-top:21px}.part{color:var(--muted)}aside{padding:18px 22px;margin:24px 0;background:var(--mist);border-left:3px solid var(--teal)}aside strong{color:#0a534e}.theorem{border-top:1px solid var(--teal);border-left:none;padding:21px 24px 22px}.theorem .tag{margin:0 0 9px}.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;line-height:1.82;font-size:1.06em;text-align:center;color:#103f43;padding:13px 20px;background:#eff4f1;overflow-wrap:anywhere;max-width:100%;margin:17px 0 21px;border-radius:4px}aside .eq{background:#ffffffd9;margin:13px 0}.eq:target{outline:2px solid var(--rust)}.eq:first-child{margin-top:0}.scroll{max-width:100%;overflow:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font:15px/1.5 var(--ui);font-variant-numeric:tabular-nums}td,th{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right}thead{background:#e5eee9;line-height:1.36}tbody th{font-weight:600}tbody tr:nth-child(even){background:#ffffffed}th:first-child{text-align:left}td{white-space:nowrap}caption,.small{font:14px/1.56 var(--ui);color:var(--muted)}caption{text-align:left;color:var(--teal);padding:0 0 10px;font-weight:620}details{border:1px solid var(--rule);border-radius:6px;background:#fff;padding:15px 19px;margin:19px 0;font-size:.97em}summary{font:620 16px/1.5 var(--ui);cursor:pointer;color:var(--teal)}details[open]>summary{margin-bottom:16px}details[open]{border-top:2px solid var(--teal)}.plate{padding:21px 24px;background:white;border:1px solid var(--rule);border-top:3px solid var(--teal);margin:25px 0;font:15px/1.54 var(--ui)}.plate figcaption strong{display:block;font:500 26px/1.2 var(--serif);letter-spacing:-.018em;margin:5px 0 16px}.key,.buttons,.actions{flex-wrap:wrap;justify-content:flex-start;gap:10px 21px}.key{font-size:13px;font-weight:550}.key>span{display:flex;align-items:center;gap:7px}
+.goal,.dot{display:inline-block;width:14px;height:14px;background:white;border:2px solid var(--ink);border-radius:100%;flex:none}.dot{width:8px;height:8px;background:var(--teal);border:0}.lower .dot,.dot.brown{background:var(--rust)}#chart{margin:15px 0 8px}.plotrow{display:grid;grid-template-columns:70px 1fr 98px;align-items:center;font-weight:540;height:37px;font-size:14px}.plotrow.lower{color:#76381f}.plotrow:nth-child(4){border-top:1px solid var(--rule)}.plotline{position:relative;height:100%;margin:0 8px}.plotline span,.plotline i,.plotline b{position:absolute}.plotline span{inset-block:0;border-left:1px solid #dae4e2;color:transparent;user-select:none;font-size:0}.plotline b{border-top:3px solid #bdcaca;top:calc(50% - 1.5px)}.plotline i{top:50%;transform:translate(-50%,-50%)}.num,.axis>span{text-align:right;font-variant-numeric:tabular-nums}.axis{height:31px;font-size:12px;color:var(--muted)}.axis .plotline span{color:var(--muted);transform:translateX(-50%);border:0;font-size:12px;top:4px}.actions{padding:11px 0;border-block:1px solid var(--rule);margin:10px 0 15px;font-weight:600}.actions input{flex:1;min-width:90px;accent-color:var(--teal)}.actions output{min-width:3em;font-variant-numeric:tabular-nums}button,input{font:inherit;color:var(--ink);min-width:0;padding:7px 9px;border:1px solid #99b9b4;border-radius:5px}button{cursor:pointer;font-weight:580;font-size:14px;color:var(--teal);background:#f6faf8}button:hover{background:#e3f2ee}.buttons{gap:6px;margin-bottom:13px}.instack{display:grid;grid-template-columns:102px repeat(3,minmax(0,1fr));gap:7px;margin-block:7px}.instack input{font-variant-numeric:tabular-nums;width:100%}.testBtn{margin:3px 0 0;background:var(--teal);color:white}.testBtn:hover{background:#174d47}.diagnosis{margin-top:15px;padding:11px 13px;color:var(--ink);background:#f0f5f4;font-weight:600}.plate .scroll{margin:14px 0}.plate td,.plate th{padding:8px 9px}.plate tbody tr.ok{background:var(--mist);color:#00564f;font-weight:620}
+#sources{font:15px/1.65 var(--ui)}#sources h2{font:500 34px/1.12 var(--serif)}#sources ol{padding-left:24px}#sources li{margin-bottom:14px;padding-left:5px}li::marker{color:var(--teal);font-weight:650}a.cite{white-space:nowrap;text-decoration:none;font:.86em var(--ui);color:var(--teal)}li:target{background:var(--mist)}pre{padding:14px 15px;font:14px/1.64 Consolas,monospace;overflow:auto;background:#f5f7f6;color:var(--ink)}footer{margin-top:42px;padding:14px 0;border-top:1px solid var(--ink);flex-wrap:wrap}.js{display:none}.live .actions,.live .buttons{display:flex}.live form.js{display:block}.live span.js{display:inline}.live button.js{display:inline-block}.print{font-size:12px;padding:5px 10px;border-color:var(--rule);font-weight:600}
+@media(max-width:830px){main{width:calc(100% - 40px);margin-block:19px}.heads{gap:16px}.art{width:25%}.ridge,.part,.tag,footer{font-size:11px}nav{column-gap:16px}}
+@media(max-width:660px){body{font-size:17.7px}.heads{padding-block:25px}.art{display:none}.ridge{align-items:flex-start;gap:9px}.ridge>span{display:block;width:100%}.print{position:absolute;right:20px}.deck{font-size:20px}.part{gap:6px}nav{grid-template-columns:1fr}nav a{font-size:14.5px;padding:10px 0}h1{font-size:42px}h3{font-size:24px}section{margin-top:36px}aside,.theorem{padding:13px 14px}details{padding:12px 13px}summary{font-size:15px}.eq{font-size:1em;padding:12px 10px;text-align:left}.plate{padding:15px 11px}.plate figcaption strong{font-size:24px}.instack{grid-template-columns:repeat(3,minmax(0,1fr))}.instack span{grid-column:1/-1;font-size:13px}.instack input{padding-inline:4px;font-size:14px}.plotrow{grid-template-columns:56px 1fr 72px;font-size:12px;height:33px}.plotline{margin:0 7px}.plotline .goal{width:12px;height:12px}.plotline .dot{width:6px;height:6px}.axis,.axis .plotline span{font-size:10px}.key,.actions{font-size:12px;gap:6px 12px}.actions label{flex-basis:100%}td,th,.plate td,.plate th{padding:8px 6px}table{font-size:13px}.small,caption{font-size:13px}.buttons button{font-size:13px}.plate .scroll{overflow:auto}.plate table{font-size:12px}#sources ol{padding-left:21px}}
+@media(max-width:390px){main{width:calc(100% - 28px)}h1{font-size:37px}.print{right:14px}.ridge{font-size:10px}.part a{font-size:12px}}
+@media print{@page{margin:15mm}body{background:white;color:black;font:11pt/1.43 var(--serif)}main,section{width:100%;max-width:none;margin:0}.heads{padding:15pt 0}.ridge{padding:6pt 0}.art{display:block;width:22%}h1{font-size:32pt}.deck{font-size:14pt}h2{font-size:21pt;margin:10pt 0}h3{font-size:16pt}h1,h2,h3,summary,.part,caption{break-after:avoid}section{margin:17pt 0}nav,footer,.part a,.js,.live .js{display:none!important}aside,.eq,figure,table,tr{break-inside:avoid}.plate,details{padding:8pt}.plate,.small,#sources{font-size:9pt}.eq{font-size:11pt}.plotrow{height:20pt}.plotrow .dot{print-color-adjust:exact}details{border:0;margin:9pt 0;padding:0}details::details-content{display:block;content-visibility:visible}summary{font-size:11pt}.scroll,pre{overflow:visible}pre{font-size:8pt;white-space:pre-wrap}table,th,td,.plate table{font-size:9pt}td,th{padding:5pt}.scroll{margin:8pt 0}p{widows:3;orphans:3}}
+.words td,.words th{white-space:normal;text-align:left;min-width:108px}tbody td:first-child{text-align:left}
+.matrow{display:inline-flex;align-items:center;gap:9px}.matrix{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px 18px;padding:3px 12px;border-inline:1.5px solid #345e57;border-radius:8px;text-align:center}.over{text-decoration:overline}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 125px;gap:10px;align-items:center;min-height:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar>span{height:16px;border-radius:3px;background:#e8eeec}.bar i{display:block;height:100%;border-radius:3px;background:var(--teal)}.bar i.meas{background:var(--rust)}.bar b{text-align:right}
+button[aria-pressed="true"]{color:white;background:var(--teal)}
+.balance{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:530}
+.art{width:29%;max-width:296px}
+.sectionmenu{display:flex;justify-content:flex-start;gap:6px 21px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:13px 0;font:550 13px/1.5 var(--ui)}
+.sectionmenu strong{color:var(--rust)}.diagnosis{margin-bottom:12px}
+aside .tag+div,aside .tag+p{margin-top:9px}section p+ul,section p+ol{margin-top:0}section li{margin-bottom:8px}
+@media(min-width:925px){nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:660px){.bar{font-size:13px;gap:6px;grid-template-columns:70px minmax(0,1fr) 100px}.matrix{gap:0 12px;padding:2px 7px}.part a{white-space:nowrap}.words td,.words th{min-width:95px}.sectionmenu{gap:6px 12px;font-size:12px}}
+@media print{.sectionmenu{display:none!important}.bar i,.bar span{print-color-adjust:exact}.eq,figure{break-inside:avoid}td{white-space:normal;overflow-wrap:anywhere}pre{overflow-wrap:anywhere}section .part{break-after:avoid}.plate{font-size:10pt}.art{width:24%}}.pickrule{gap:8px;align-items:start;margin-bottom:16px}.live .pickrule{display:grid}.pickrule label{font:600 14px var(--ui)}
+.pickrule select{min-width:0;width:100%;font:inherit;font-weight:520;color:var(--ink);background:white;padding:10px;border:1px solid #86a8a6;border-radius:5px}
+#pattern p{margin:17px 0 10px}#pattern b{font-weight:620}.meter{font:14px/1.45 var(--ui);display:grid;grid-template-columns:155px 1fr 80px;gap:10px;align-items:center;padding:6px 0;font-variant-numeric:tabular-nums}
+.meter strong{text-align:right}.meter>span{height:13px;background:#e4ede9;border-radius:3px}.meter i{height:100%;display:block;background:var(--rust);border-radius:3px}.meter.off{color:#607374}.meter.off i{background:#a7b9b8}
+#cost span{font-weight:450}.buttonline{margin-top:10px}
+#alternatives>details>summary{font-size:17px}#alternatives>details[open]>summary{font:500 28px/1.24 var(--serif)}#alternatives>details[open]{padding:20px 22px}
+.tagline{background:var(--mist);padding:10px 14px;font:540 14px/1.45 var(--ui);margin-bottom:18px;color:var(--teal)}
+@media(max-width:650px){.meter{font-size:12px;grid-template-columns:123px minmax(0,1fr) 58px;gap:5px}.pickrule select{font-size:13px}#alternatives>details[open]{padding:12px 10px}#alternatives>details[open]>summary{font-size:22px}details details{padding:10px 8px}}
+@media print{.pickrule{display:none!important}.meter i,.meter span{print-color-adjust:exact}#alternatives>details[open]>summary{font-size:17pt}.meter{font-size:10pt}#alternatives>details[open]{padding:0}}.sectionmenu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:600 13px/1.55 var(--ui)}
+.sectionmenu a,.sectionmenu strong{white-space:nowrap}.sectionmenu strong{color:var(--rust);font-weight:720}.sectionmenu a{text-decoration:none}.sectionmenu a:hover,.sectionmenu a:focus-visible{text-decoration:underline}
+.sectionmenu+footer{border-top:none}.stepfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:19px 0 14px;border-top:1px solid var(--rule);font:590 14px/1.5 var(--ui)}.stepfoot a:last-child{margin-left:auto}.trailpair{font:500 15px/1.6 var(--ui);border-left:3px solid var(--teal);padding:13px 19px;background:#eaf3ee;margin-top:24px}.trailpair b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+@media(max-width:690px){.sectionmenu{gap:5px 14px;font-size:12px}.trailpair{font-size:14px}.stepfoot{font-size:13px}.stepfoot a:last-child{margin-left:0}}
+@media print{.sectionmenu,.stepfoot{display:none!important}.trailpair{font-size:10pt;break-inside:avoid}}</style></head>
+<body><main><header id="start">
+<div class="ridge"><span>Section 4 &nbsp; / &nbsp; Particle reconstruction</span><span>Geometry, Granularity &amp; Collapse</span><button id="print" class="js print" type="button">Print / PDF</button></div>
+<div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><strong aria-current="page">4.6 &nbsp; Combined model</strong></div><div class="heads"><div><p class="tag">Article 06 &nbsp; · &nbsp; Selection rules</p><h1>Reconstructing the Standard Model</h1><p class="deck">Which internal waves count as elementary matter? Test a wave together with its weak partner to find their spin, charge and colour before fitting a single mass.</p></div><svg class="art" viewBox="0 0 288 270" font-family="Georgia,serif" role="img" aria-label="Eleven lepton profiles separate into three independent singlets and a single group of eight under right colour."><text x="144" y="24" text-anchor="middle" font-size="16" fill="#16313f">11 candidate profiles</text><circle cx="83" cy="64" r="13" fill="#00685e"></circle><circle cx="144" cy="64" r="13" fill="#00685e"></circle><circle cx="205" cy="64" r="13" fill="#00685e"></circle><text x="144" y="105" text-anchor="middle" font-size="16" fill="#00685e">3 retained</text><rect x="43" y="129" width="202" height="88" rx="24" fill="none" stroke="#b9836c" stroke-width="1.5"></rect><circle cx="75" cy="155" r="10" fill="#973f22"></circle><circle cx="121" cy="155" r="10" fill="#973f22"></circle><circle cx="167" cy="155" r="10" fill="#973f22"></circle><circle cx="213" cy="155" r="10" fill="#973f22"></circle><circle cx="75" cy="191" r="10" fill="#973f22"></circle><circle cx="121" cy="191" r="10" fill="#973f22"></circle><circle cx="167" cy="191" r="10" fill="#973f22"></circle><circle cx="213" cy="191" r="10" fill="#973f22"></circle><text x="144" y="248" text-anchor="middle" font-size="16" fill="#973f22">8 transform together</text></svg></div>
+<nav aria-label="Contents"><a href="#profiles"><b>01</b>The particle table</a><a href="#returns"><b>02</b>Three internal trips</a><a href="#paired"><b>03</b>Test the partners</a><a href="#directions"><b>04</b>Why three copies?</a><a href="#experiment"><b>05</b>Try an extra wave</a><a href="#spin-rule"><b>06</b>Spin from propagation</a><a href="#chirality-rule"><b>07</b>The mirror test</a><a href="#closure"><b>08</b>Weak transitions</a><a href="#dynamics-rule"><b>09</b>Can a pair leak?</a><a href="#bridge"><b>10</b>Higgs couplings</a><a href="#action"><b>11</b>One action, two currents</a><a href="#inventory"><b>12</b>Count the states</a><a href="#status"><b>13</b>What remains open</a><a href="#alternatives"><b>14</b>Alternative proofs</a><a href="#sources"><b>15</b>Reproduce the tests</a></nav></header>
+<section id="profiles">
+<div class="part"><span>01 &nbsp; / &nbsp; The particle table</span><a href="#start">Contents ↑</a></div>
+<h2>How can three particles share the lowest harmonic?</h2>
+<p>On a violin string the second harmonic has twice the frequency of the first. It is tempting to picture the electron, muon and tau as three successive notes of that kind. Our calculation suggests a different picture. There are three independent ways to make a lowest pattern. The three particles can have very different masses even though they tie in this test.</p>
+<p>What makes the test interesting is the weak partner. An electron pairs with a neutrino. A down quark pairs with an up-type quark. We give the partners one unit of charge difference. On a particular trip through colour and electric space their phases then differ by exactly one turn. How little winding can the <em>pair</em> have? One wave can make a backward turn while its partner stays still, or one can stay still while its partner makes a forward turn.</p>
+<div class="eq">−1 → 0 &emsp; or &emsp; 0 → +1</div>
+<p>Change the colour direction of the trip. The same pair must work again. That requirement rules out every colour representation larger than a triplet from the simplest pairs. A trip through spin and colour then distinguishes three lepton patterns among the eleven candidates in Article 4.3.</p>
+<aside class="theorem" id="elementary"><div class="tag">What we mean by elementary matter</div>
+<p><strong>In this model, elementary matter consists of the lowest compatible joint internal harmonics.</strong> We compare a complete pair on three families of paths, subject to the same return rules. Within each chosen particle sector we keep every independent pattern tied at the minimum.</p>
+<p>“Lowest” measures angular variation along those internal paths. It says nothing by itself about the energy of a particle at rest, how long it lives or whether an experiment can see it.</p></aside>
+<p>In <a href="https://home.cern/science/physics/standard-model/">ordinary particle physics</a>, quarks and leptons are elementary because the theory treats them as fundamental fields with no constituent particles. Our definition proposes a way to identify their internal profiles. The gauge bosons and Higgs field enter through separate laws. We make no claim that a boson must be a lowest harmonic of this matter problem.</p>
+<p class="small">For the short argument, follow the <a href="#returns">three paths</a>, the <a href="#paired">partner test</a> and the <a href="#mass-splitting">three-way tie</a>. Then <a href="#experiment">try an extra wave</a> and see <a href="#status">what remains open</a>.</p>
+<h3>What is being reconstructed?</h3>
+<p>The “where” and “when” are the spacetime coordinates of the fields. The “what” consists of three spin directions, eight colour directions and one electric angle. One internal profile must work on every allowed circuit. We represent a change of particle type by a map between those profiles. A spacetime field specifies how that map acts from event to event. Different paths contribute to the same amplitude. The path tests below classify profiles. A calculation of propagation would also need amplitudes for the paths.</p>
+<div class="scroll"><table class="words"><caption>Particle inventory after symmetry breaking. Charges are in units of positive e. Each of the first three rows lists mass eigenstates ordered by generation.</caption>
+<thead><tr><th>States</th><th>Spin or helicity</th><th>Charge and colour</th><th>Role in the construction</th></tr></thead><tbody>
+<tr><th>u, c, t</th><td>½</td><td>+⅔, triplet</td><td>Upper quark profiles, electric weight 2</td></tr>
+<tr><th>d, s, b</th><td>½</td><td>−⅓, triplet</td><td>Lower quark profiles, weight −1</td></tr>
+<tr><th>e⁻, μ⁻, τ⁻</th><td>½</td><td>−1, singlet</td><td>Directional lepton profiles, weight −3</td></tr>
+<tr><th>ν₁, ν₂, ν₃</th><td>½</td><td>0, singlet</td><td>Neutral partners. A weak flavour ν<sub>e</sub>, ν<sub>μ</sub> or ν<sub>τ</sub> is a superposition.</td></tr>
+<tr><th>γ</th><td>±1</td><td>0, singlet</td><td>Unbroken electromagnetic direction</td></tr>
+<tr><th>g₁ … g₈</th><td>±1</td><td>0, octet</td><td>Eight generators acting on physical colour</td></tr>
+<tr><th>W⁺, W⁻</th><td>1</td><td>±1, singlet</td><td>Raise or lower the charge of a left-handed doublet</td></tr>
+<tr><th>Z</th><td>1</td><td>0, singlet</td><td>Neutral weak current</td></tr>
+<tr><th>h</th><td>0</td><td>0, singlet</td><td>Physical fluctuation around the Higgs vacuum</td></tr>
+</tbody></table></div>
+<p>Conjugate fields supply the antiquarks and positive charged leptons. W⁺ and W⁻ are conjugates. In the real adjoint representation the gluons have no additional independent anti-octet. A neutral fermion may be its own antiparticle. We exhibit a Dirac completion, adding three sterile right-handed neutrino fields. The minimal renormalizable Standard Model alone has massless neutrinos. The <a href="#inventory">state count</a> includes the Majorana alternative.</p>
+
+</section>
+<section id="returns">
+<div class="part"><span>02 &nbsp; / &nbsp; Three internal trips</span><a href="#start">Contents ↑</a></div>
+<h2>Three trips through one particle</h2>
+<p>Let a wave explore all twelve internal directions. We will test its behaviour on three families of paths. A path tells us which way to move inside the geometry. The wave tells us how fast its phase changes as we move. These phase changes are dimensionless. A period in seconds will require the separate equation of motion.</p>
+<div class="scroll"><table class="words"><caption>What each path measures</caption><thead><tr><th>Path</th><th>What moves</th><th>What the wave must do</th></tr></thead><tbody>
+<tr><th>Rotation</th><td>Turn the physical spin frame around any axis.</td><td>Change sign after one full turn. Use the slowest harmonics compatible with that sign.</td></tr>
+<tr><th>Colour and charge</th><td>Turn one colour phase, sharing the turn between colour and the electric circle.</td><td>Minimize the combined winding of a wave and its weak partner.</td></tr>
+<tr><th>Spin and colour</th><td>Turn the internal spin frame about the return axis while turning colour.</td><td>Use the lowest mean squared angular response compatible with each field’s return phase.</td></tr>
+</tbody></table></div>
+<p>Consider the same journey repeated ten times. A wave that makes one turn on the first lap makes ten on the whole trip. If we demanded at most one turn on <em>every</em> journey, we would wrongly remove that wave. We compare frequencies per elementary circuit. The return rule continues to apply to arbitrary combinations, including noncommuting paths and repeated trips.</p>
+<h3>What we put into the model</h3>
+<p>Write <i>g</i> = (<i>S</i>, <i>U</i>, exp(<i>i</i>θ)) in <i>G</i> = SU(2)<sub>spin</sub> × SU(3)<sub>colour</sub> × U(1)<sub>electric</sub>. Let ζ = exp(2π<i>i</i>/3). The internal space <i>G</i>/<i>H</i> identifies points differing by products of two right returns,</p>
+<div class="eq"><i>h</i>₁ = (diag(ζ, ζ⁻¹), ζ<i>I</i>₃, 1), &emsp; <i>h</i>₂ = (<i>I</i>₂, ζ<i>I</i>₃, ζ).</div>
+<p>Take one internal scalar <i>F</i> and one directional wave β, a complex one-form. “Scalar” here means the profile assigns one value at each internal point. Either field can carry physical spin through its dependence on <i>S</i>. Write <i>R</i><sub>h</sub> for right multiplication by <i>h</i>. Both fields return unchanged under <i>h</i>₂. Under the first return,</p>
+<div class="eq"><i>R</i><sub>h₁</sub>* <i>F</i> = <i>F</i>, &emsp; <i>R</i><sub>h₁</sub>* β = ζ⁻¹β.</div>
+<p>The star here means pullback, including the change of the direction on which the one-form is evaluated. We allow β to start with all twelve covectors and arbitrary colour dependence. No lepton colour restriction is used in the new derivation.</p>
+<p>Here “lower” and “upper” refer to electric charge. Give each candidate lower profile a possible upper partner by multiplying by <i>T</i> = exp(−3<i>i</i>θ). For <i>N</i> = <i>i</i>∂<sub>θ</sub>, the profile exp(−<i>in</i>θ) has integer weight <i>n</i> = 3<i>Q</i>/<i>e</i>, with <i>e</i> the positive elementary charge. The two labels are (<i>n</i>, <i>n</i> + 3). This step has the smallest positive charge of any purely electric character that leaves both returns unchanged. Assigning weak partners to that step is a premise. Initially we impose no odd–even pairing of the full tower.</p>
+<aside><strong>How to apply the definition.</strong> For each field compare all spinorial profiles of unit norm that obey the returns. Include the partner in the colour–charge test. Seek the smallest mean squared angular responses on all three families of paths together. We will exhibit waves that attain all three minima simultaneously. Thus “compatible” has a precise test, the <a href="#gap">joint equation</a>. Choosing these paths, these fields and this definition is a model premise. The count of the minimizing patterns is a calculation.</aside>
+<h3>First trip · a physical rotation</h3>
+<p>On spinorial matter a 2π rotation changes the sign of the wave. Along any axis the Fourier harmonics are half-integers. The minimum mean square is ¼, attained by ±½. Averaging the squared generator over directions gives <i>J</i>²/3 because the direction cosines have mean product δ<sub>ij</sub>/3. Thus the least response is <i>j</i>(<i>j</i> + 1)/3 = ¼, or <i>j</i> = ½. Spin 3/2 costs an extra unit. One component of it can have projection ½, which is why a single spin axis is insufficient.</p>
+<p>There is a separate <a href="#spin-rule">spacetime route</a> to the same result which trades the rotation sign and fundamental harmonic for assumptions about propagation. The two arguments are alternatives.</p>
+</section>
+<section id="paired">
+<div class="part"><span>03 &nbsp; / &nbsp; Test the partners</span><a href="#start">Contents ↑</a></div>
+<h2>What the partner rules out</h2>
+<p>Start with a single colour direction, say blue. Change its phase by one turn and leave the other two alone in the combined colour and electric description. In the original coordinates the path makes a third of an electric turn and ends at the colour centre. It closes exactly by the second return.</p>
+<div class="eq"><i>P</i> = |blue⟩⟨blue|, &emsp; <i>A</i><sub>P</sub> = <i>I</i>₃/3 − <i>P</i>,<br>
+γ₂(φ) = (<i>I</i>₂, exp(<i>i</i>φ<i>A</i><sub>P</sub>), exp(<i>i</i>φ/3)), &emsp; 0 ≤ φ ≤ 2π.</div>
+<p>In the combined matrix exp(−<i>i</i>θ)<i>U</i>, this is just exp(−<i>i</i>φ<i>P</i>). Any rank-one orthogonal projector is allowed. A different choice of colour basis cannot change which particles exist.</p>
+<p>Act on the left by evaluating the wave at γ₂(φ)⁻¹<i>g</i>, with the corresponding pullback on forms. The endpoint is central. The lower wave therefore has integer Fourier frequencies <i>m</i> on this path. Its partner has frequencies <i>m</i> + 1, because the electric step picks up exp(<i>i</i>φ). For each Fourier component,</p>
+<div class="eq"><i>m</i>² + (<i>m</i> + 1)² = 1 + 2<i>m</i>(<i>m</i> + 1) ≥ 1.<br><strong>Equality holds precisely at <i>m</i> = −1 or 0.</strong></div>
+<p>Integrating over the loop eliminates cross terms between different frequencies. In a normalized wave the excess is the sum of 2<i>m</i>(<i>m</i> + 1) weighted by the squared amplitudes. Every term is nonnegative. Destructive interference at one point cannot hide a higher harmonic from this test. This is a Fourier identity, independent of any rule for collapse.</p>
+<figure class="plate"><figcaption><span class="tag">A worked pair &nbsp; / &nbsp; One colour axis</span><strong>Why a down wave can become an up wave</strong></figcaption>
+<div class="scroll"><table><caption>In the chosen basis the colour generator has entries ⅓, ⅓, −⅔.</caption><thead><tr><th>Electric weight</th><th>Red</th><th>Green</th><th>Blue</th></tr></thead><tbody>
+<tr><th>Down, −1</th><td>0</td><td>0</td><td>−1</td></tr>
+<tr><th>Up, +2</th><td>1</td><td>1</td><td>0</td></tr>
+<tr><th>One more step, +5</th><td>2</td><td>2</td><td>1</td></tr>
+</tbody></table></div>
+<p>Read down each column. The first two rows have the minimum combined cost of one in every column. Pair the last two instead and the first two columns cost five each. Looking at blue alone would miss the failure.</p></figure>
+<h3>All orientations in a single calculation</h3>
+<p>Let <i>C</i><sub>L</sub> measure total squared response to the eight physical colour generators. Use the normalization 2 tr(<i>t</i><sub>a</sub><i>t</i><sub>b</sub>) = δ<sub>ab</sub>. The generator on the lower wave is <i>L</i><sub>P</sub> = <i>N</i>/3 + ρ(<i>A</i><sub>P</sub>), where ρ denotes the infinitesimal Hermitian colour action. Averaging over all colour orientations gives</p>
+<div class="eq"><i>D</i> = ⟨<i>L</i><sub>P</sub>² + (<i>L</i><sub>P</sub> + 1)² − 1⟩<sub>P</sub><br>
+= 2<i>N</i>(<i>N</i> + 3)/9 + <i>C</i><sub>L</sub>/3 ≥ 0.</div>
+<details><summary>Where the coefficient ⅓ comes from</summary>
+<p>The mean of <i>A</i><sub>P</sub> vanishes by symmetry. Expand it in the eight generators. Its squared coefficient length is 2 tr(<i>A</i><sub>P</sub>²) = 4/3. The invariant second moment is proportional to the identity because the adjoint action is irreducible, so each direction receives (4/3)/8 = 1/6. Thus ⟨ρ(<i>A</i><sub>P</sub>)²⟩ = <i>C</i><sub>L</sub>/6. The two partners together supply the factor of two. Positivity and continuity turn a zero average into equality for every orientation.</p></details>
+<p>For SU(3) labels (<i>a</i>,<i>b</i>), the colour centre acts by ζ<sup>τ</sup> with τ ≡ <i>a</i> − <i>b</i> modulo three. The <a href="https://arxiv.org/pdf/1808.07946#page=7">quadratic Casimir in this normalization</a> is</p>
+<div class="eq"><i>C</i>(<i>a</i>,<i>b</i>) = (<i>a</i>² + <i>ab</i> + <i>b</i>² + 3<i>a</i> + 3<i>b</i>)/3.</div>
+<p>The return requires <i>n</i> + τ ≡ 0. To reach <i>D</i> = 0 the integer <i>n</i> must lie between −3 and 0. At the endpoints the colour cost must vanish. At −2 and −1 it must be 4/3, possible only in a triplet or antitriplet. The centre distinguishes them.</p>
+<div class="scroll"><table><caption>The complete set before choosing particle orientation. Lower weight first.</caption><thead><tr><th>Lower <i>n</i></th><th>Upper <i>n</i></th><th>Colour</th><th>Charges in units of e</th></tr></thead><tbody>
+<tr><th>−3</th><td>0</td><td>1</td><td>(−1, 0)</td></tr>
+<tr><th>−2</th><td>1</td><td>3̄</td><td>(−⅔, +⅓)</td></tr>
+<tr><th>−1</th><td>2</td><td>3</td><td>(−⅓, +⅔)</td></tr>
+<tr><th>0</th><td>3</td><td>1</td><td>(0, +1)</td></tr>
+</tbody></table></div>
+<p>This is where the charge values enter the proof. We supplied the integer return, a one-unit weak step, and a minimum over the <em>pair</em>. No measured mass, electric root or preferred colour representation entered. The result applies to candidate matter doublets. A gluon acts on matter and need not satisfy this doublet condition.</p>
+<details><summary>Do paths with many windings introduce more restrictions?</summary><p>A diagonal path in the combined matrix can turn its three basis phases by integers <i>w</i>₁, <i>w</i>₂, <i>w</i>₃. Its Fourier numbers are the corresponding sums of the single-axis weights, so their magnitudes are at most |<i>w</i>₁| + |<i>w</i>₂| + |<i>w</i>₃| on a surviving pair. A primitive winding vector such as (10,1,0) can still have a large frequency. Applying the one-axis bound of one to every closed path would be inconsistent. Nonuniformly parametrized and noncommuting paths obey the global return rule. Their Fourier content need not have this simple form.</p></details>
+</section>
+<section id="directions">
+<div class="part"><span>04 &nbsp; / &nbsp; Why three copies?</span><a href="#start">Contents ↑</a></div>
+<h2>Why the third trip leaves three copies</h2>
+<p>A directional wave can move in colour space in two ways. Its value can change from one colour point to another, and the direction it measures can itself point along colour. Requiring only physical colour invariance still left eleven candidates at spin ½ in Article 4.3. The third trip tests both.</p>
+<div class="eq">γ₁(φ) = (diag(exp(<i>i</i>φ/3), exp(−<i>i</i>φ/3)), exp(<i>i</i>φ<i>A</i><sub>P</sub>), 1).</div>
+<p>This time use the <em>right</em> pullback by γ₁(φ)⁻¹. The path commutes with both discrete returns. The spin axis on the right is the one fixed by the first return. The colour direction <i>P</i> can still vary freely. The scalar comes back unchanged. The directional field comes back multiplied by ζ, since we used the inverse. Its frequencies are integers plus ⅓.</p>
+<h3>A directional wave has a unique slowest turn</h3>
+<p>The least possible squared frequency of β is 1/9. Equality requires precisely +⅓ on <em>every</em> colour orientation. Compare two such orientations at the start of the trip. The spin motion is identical and their phase derivatives agree. Subtracting leaves zero response to the difference of the two colour generators. Such differences span every traceless Hermitian matrix, so the entire right colour action fixes the field.</p>
+<p>A right-colour-invariant one-form can still point along colour. In a right-invariant frame for the colour factor, its spin and electric directions are physical colour singlets, while the eight components of (d<i>U</i>)<i>U</i>⁻¹ transform on the left as an octet. The <a href="#paired">partner calculation</a> has already ruled out an octet. We are left with the spin and electric directions, independent of the colour coordinate. Conversely, the three such patterns below attain both minima. This gives exactly what Article 4.3 called a colour-basic form.</p>
+<aside class="theorem"><div class="tag">Why both trips matter</div><p>The spin–colour trip alone allows a right-invariant colour form transforming as a physical octet. The colour–charge trip alone allows a physical singlet to point along any of eight colour directions in the left-invariant frame. Taking both minima removes both possibilities. No assumption that β was colourless was needed. The two trips perform different tests even though their colour segments look the same.</p></aside>
+<h3>Count the rows</h3>
+<p>Let <i>k</i> = ±1 denote twice the right spin projection of a spin-½ coefficient <i>f</i><sub>±</sub> = (<i>S</i>⁻¹ξ)<sub>±</sub>. Here ξ is a physical two-component spinor. Write σ₁, σ₂, σ₃ for the left-invariant spin covectors dual to <i>i</i> times the Pauli matrices divided by two. Under the inverse right rotation the four remaining directions σ₃, dθ, σ₁ − <i>i</i>σ₂, σ₁ + <i>i</i>σ₂ have exponents <i>p</i> = 0, 0, +2, −2 in units of φ/3. The required sum <i>t</i> = <i>k</i> + <i>p</i> = 1 leaves precisely</p>
+<div class="eq"><i>f</i>₊ σ₃, &emsp; <i>f</i>₊ dθ, &emsp; <i>f</i>₋ (σ₁ − <i>i</i>σ₂).</div>
+<p>Each carries both physical spin projections by varying ξ. We have three copies per allowed lepton charge. The third pattern already mixes two real spin directions.</p>
+<p>For a scalar <i>t</i> = <i>k</i>, and the first return requires <i>k</i> + τ ≡ 0 modulo three. At spin ½ this excludes the singlet. For a triplet <i>k</i> = −1. There are three independent rows of <i>U</i>⁻¹ because the colour return is central. Each row carries all three physical colours. For an antitriplet the signs reverse.</p>
+<h3 id="gap">One equation for the joint minimum</h3>
+<p>Use the invariant probability measure on the group. For forms use a reference inner product invariant under the left group, right colour and right axial spin, obtained if needed by averaging over these compact actions. This norm defines the harmonic comparison only. The fitted energy need not have these symmetries.</p>
+<p>The mean squared response on the right trip is <i>t</i>²/9 + <i>C</i><sub>R</sub>/6 by the same orientation average used on the left. In the equation <i>t</i> denotes the generator of the axial right rotation, including the covector, or its eigenvalue on the indicated row. Here <i>C</i><sub>R</sub> includes the colour action on the covector. The scalar has equal left and right Casimirs. On the spinorial scalar its smallest response is ⅓, reached by a triplet or antitriplet with |<i>k</i>| = 1. Colour triality zero would require |<i>k</i>| ≥ 3. For β the smallest response is 1/9 as above.</p>
+<div class="eq"><i>A</i> = <i>J</i>²/3 − ¼, &emsp; <i>B</i> = <i>t</i>²/9 + <i>C</i><sub>R</sub>/6 − <i>b</i>₀,<br>
+<i>D</i> = 2<i>N</i>(<i>N</i> + 3)/9 + <i>C</i><sub>L</sub>/3,<br>
+<i>b</i>₀ = ⅓ for <i>F</i>, &emsp; <i>b</i>₀ = 1/9 for β.</div>
+<aside class="theorem"><div class="tag">Selection equation · lower member</div><div class="eq"><strong>𝒮 Ψ = (<i>A</i> + <i>B</i> + <i>D</i>) Ψ = 0, &emsp; upper partner = <i>T</i> Ψ.</strong></div>
+<p>The offsets subtract the individual minima. For a normalized profile Ψ, the excess is ⟨Ψ, 𝒮Ψ⟩. Each of the three terms is nonnegative on spinorial profiles, and the displayed patterns with their allowed electric weights make all three vanish together. Hence the minimizers form the unit sphere in the kernel of 𝒮, the space of solutions of the equation above. Any strictly positive relative weights on the three tests give this same space. No fitted length ratio is needed for that conclusion.</p><p>The upper equation uses <i>T</i>𝒮<i>T</i>†, which replaces <i>N</i> by <i>N</i> − 3. Applying the lower equation to both partners would discard valid waves.</p></aside>
+<details><summary>Proof of the sharp dimensionless separation of 2/9</summary>
+<p>The operators commute. Left and right actions commute, the right spin axis commutes with right colour, and the Casimirs commute with the relevant generators. We can use simultaneous harmonics. The spin sign is necessary. For instance the untwisted constant scalar, if included at weight zero, would give −7/12 after subtracting the spinorial offsets. The spin sign makes <i>t</i> odd. For β the first return is <i>t</i> + τ ≡ 1. Thus |<i>t</i>| = 1 and <i>C</i><sub>R</sub> = 0 force <i>t</i> = +1, since the centre acts trivially on the colour coframe. If <i>B</i> is positive it is at least 2/9 for β, from the smallest nonzero colour Casimir 4/3. For the scalar the next nonzero-triality Casimir after 4/3 is 10/3. A positive <i>B</i> costs at least ⅓. A larger |<i>t</i>| costs still more.</p>
+<p>A positive <i>A</i> costs at least one. For <i>D</i>, outside −3 ≤ <i>n</i> ≤ 0 the electric term alone costs at least 8/9. At either endpoint the first nontrivial triality-zero colour has Casimir 3. At −2 and −1 the next colour raises the cost by at least ⅔. Hence every nonzero eigenvalue of 𝒮 is at least 2/9.</p>
+<p>The bound is attained. Use the twisted form <i>f</i>₋ σ₃ with an antitriplet colour coefficient and lower weight −2. Here <i>t</i> = −1, τ = −1, so both returns hold. Both colour Casimirs are 4/3. It gives (<i>A</i>, <i>B</i>, <i>D</i>) = (0, 2/9, 0). This example belongs to the enlarged starting space where coloured directional fields are permitted. The separation is computed before choosing which charge orientations describe particles.</p></details>
+<p><strong>What the separation means.</strong> The next eigenvalue is 2/9 in this normalization. The separation is dimensionless and depends on the weights given to the tests. It supplies neither a rest energy nor a Yang–Mills mass gap. A higher eigenmode lies outside our definition of elementary matter. The geometry still supports the mode.</p>
+<h3 id="mass-splitting">Three ways to tie, three different masses</h3>
+<p>Choose the negative lepton pair and fix a spin projection. Call the three orthonormal lower patterns β₁, β₂, β₃. Linearity gives</p>
+<div class="eq">𝒮(<i>z</i>₁β₁ + <i>z</i>₂β₂ + <i>z</i>₃β₃) = 0, &emsp; ∑<sub>a</sub> |<i>z</i><sub>a</sub>|² = 1.</div>
+<p>Infinitely many mixtures pass, but only three can be mutually orthogonal. A separate <a href="#bridge">mass matrix</a> chooses the electron, muon and tau as three orthogonal mixtures when their fitted masses are distinct. Change the masses or rotate the basis within this space and the angular minimum remains the same. Equal masses would leave the basis inside that degeneracy undetermined. The geometry supplies the number of independent patterns. The fit supplies their mass hierarchy.</p>
+</section>
+<section id="experiment">
+<div class="part"><span>05 &nbsp; / &nbsp; Try an extra wave</span><a href="#start">Contents ↑</a></div>
+<h2>Try a wave that nearly works</h2>
+<p>Start with a candidate at the first positive eigenvalue. Its spin and electric pair look perfectly ordinary. It is a coloured wave built from the directional field. Switch off the spin–colour test and the remaining tests admit it to their joint minimum. Try the same experiment with the extra spin or with the next electric step.</p>
+<figure class="plate">
+<figcaption><span class="tag">Experiment &nbsp; / &nbsp; Keep the masses fixed</span><strong>Which requirement catches the extra wave?</strong></figcaption>
+<div class="pickrule js"><label for="candidate">Choose a complete pair</label>
+<select id="candidate">
+<option value="0">Closest failure · coloured directional wave</option>
+<option value="1">Down and up quarks</option>
+<option value="2">Charged lepton and neutrino</option>
+<option value="3">Extra spin 3/2</option>
+<option value="4">One step above the quarks</option>
+<option value="5">One step below the quarks</option>
+<option value="6">Vertical colour component</option>
+<option value="7">Left octet with zero right response</option>
+<option value="8">Colour sextet</option>
+<option value="9">Opposite lepton orientation</option>
+</select></div>
+<div class="buttons js"><button type="button" id="ruleA" aria-pressed="true">Spin</button><button type="button" id="ruleB" aria-pressed="true">Spin–colour</button><button type="button" id="ruleD" aria-pressed="true">Colour–charge</button><button type="button" id="again">Reset</button></div>
+<div id="pattern"><p><b>Coloured directional wave</b><br>β · j = 1/2 · t = -1 · C<sub>L</sub> = 4/3 · C<sub>R</sub> = 4/3 · weights (-2, 1)</p><div class="meter"><b>A · Spin</b><span><i style="width:0.00000%"></i></span><strong>0</strong></div><div class="meter"><b>B · Spin–colour</b><span><i style="width:7.40741%"></i></span><strong>2/9</strong></div><div class="meter"><b>D · Colour–charge</b><span><i style="width:0.00000%"></i></span><strong>0</strong></div></div>
+<div class="diagnosis" id="cost" role="status">Excluded · Total excess 2/9<br><span>The spin–colour test sees the unwanted colour response even though the charge pair is allowed.</span></div>
+<p class="small">A filled button marks an active test. Each row shows the excess squared angular response in the stated normalization. The bars use the same linear scale from 0 to 3. Switching off a test changes the classification rule. The controls do not simulate a decay or change a mass.</p></figure>
+<h3>What fixes the charge orientation?</h3>
+<p>There are four minimizing pairs. We keep one triplet of quark colours and use the conjugate field for antiquarks. Counting the opposite orientation as another independent particle field would introduce extra matter. The two directional-field orientations also need attention. Conjugating the negatively charged field reverses its first return phase. The positive pair inside the <em>original</em> twist is a distinct candidate. It is not automatically the positron.</p>
+<p>For the first pass put the weak doublets on the left, with matching charged singlets on the right. Take the full three quark copies in the triplet orientation and one neutral lepton copy space. Write <i>r</i>₋ and <i>r</i>₊ for the numbers of negative and positive lepton doublets. Their neutral members have different weak isospin projections, so they occupy disjoint subspaces of a single three-dimensional space. They cannot both use the same neutral wave.</p>
+<p>In a quantum gauge theory the mixed weak–hypercharge anomaly must cancel. Using <i>Q</i>/<i>e</i> = <i>T</i>₃ + <i>Y</i>, the hypercharge of a doublet is the average of its two charges. Each left-handed doublet contributes one such number up to a common factor. With no additional contributions we obtain</p>
+<div class="eq">9(⅙) − ½<i>r</i>₋ + ½<i>r</i>₊ = 0, &emsp; <i>r</i>₋ + <i>r</i>₊ ≤ 3.<br><strong><i>r</i>₋ = 3, &emsp; <i>r</i>₊ = 0.</strong></div>
+<p>There are nine quark doublets once colours are counted. The result fixes the lepton orientation even if we initially let different families choose different signs. It also uses up every neutral slot. This step depends on the particle content, chirality and cancellation law. The <a href="#chirality-rule">mirror test</a> below explains how much of the handedness choice can be recovered separately.</p>
+<details><summary>What if the angular equation is the only law?</summary>
+<p>It permits both orientations. By itself it cannot limit how many fields of the same type we introduce or decide whether an unrelated unpaired species exists. Doubling an entire anomaly-free generation also leaves an anomaly-free theory. We choose one scalar field, one directional field with the stated twist, complete weak pairs and their mass partners. The assumption that this is the full elementary field content is essential.</p></details>
+</section>
+<section id="spin-rule">
+<div class="part"><span>06 &nbsp; / &nbsp; Spin from propagation</span><a href="#start">Contents ↑</a></div>
+<h2>Can motion through spacetime select spin?</h2>
+<p>Turn a quark wave through one complete revolution. Its sign reverses. A spin-3/2 wave also reverses sign, and it can use the same return path through the internal space. Even the rule that a wave must come back exactly after two turns leaves both possibilities open.</p>
+<p>Now let the wave move. Imagine launching a very short pulse in any direction. Can every independent component have the same limiting speed while the wave keeps its intrinsic spin? For one precise kind of propagation, the answer selects a unique spin.</p>
+<aside class="theorem"><div class="tag">A conditional spin rule</div>
+<p>Suppose the elementary matter amplitudes have unconstrained first-order propagation, a common light cone, rotation covariance and no mixing between different intrinsic spins in the leading propagation term. Then every such amplitude has spin ½. Neither the value ½ nor the sign after a full turn is an input.</p></aside>
+<h3>What the assumptions mean</h3>
+<p>On a finite set of components closed under rotations, take dimensionless Hermitian generators <i>J</i>₁, <i>J</i>₂, <i>J</i>₃ of the physical left spin action. Write the part of the free spacetime Hamiltonian linear in momentum as</p>
+<div class="eq"><i>H</i>₁(<b>p</b>) = <i>c</i> ∑<sub>i</sub> α<sub>i</sub><i>p</i><sub>i</sub>, &emsp; α<sub>i</sub>† = α<sub>i</sub>.</div>
+<p>Every component is allowed as initial data. For each nonzero momentum, require every eigenvalue of this leading matrix to have magnitude <i>c</i>|<b>p</b>|. This fixes the speed of a wavefront. A massive packet can move more slowly. Impose rotation covariance and spin preservation separately, with repeated indices summed.</p>
+<div class="eq">[<i>J</i><sub>i</sub>, α<sub>j</sub>] = <i>i</i> ε<sub>ijk</sub> α<sub>k</sub>, &emsp; [<i>J</i>², α<sub>j</sub>] = 0.</div>
+<p>The first condition rotates the velocity matrices as a vector. The second says that translating the wave freely cannot turn one intrinsic spin into another. It still permits changes of spin projection. The second condition is stronger than conservation of total angular momentum, which also includes orbital motion.</p>
+<h3>The shortest algebraic proof</h3>
+<p>Hermiticity and the common cone give <i>H</i>₁² = <i>c</i>²|<b>p</b>|²<i>I</i>. Comparing coefficients of the three momentum components gives the Clifford relations. Braces denote the sum of both orders of multiplication.</p>
+<div class="eq">{α<sub>i</sub>, α<sub>j</sub>} = 2δ<sub>ij</sub><i>I</i>, &emsp; <i>s</i>₁ = −<i>i</i> α₂α₃/2 &ensp; and cyclically.</div>
+<p>Direct multiplication gives [<i>s</i><sub>i</sub>, α<sub>j</sub>] = <i>i</i> ε<sub>ijk</sub> α<sub>k</sub>, [<i>s</i><sub>i</sub>, <i>s</i><sub>j</sub>] = <i>i</i> ε<sub>ijk</sub> <i>s</i><sub>k</sub> and {<i>s</i><sub>i</sub>, <i>s</i><sub>j</sub>} = δ<sub>ij</sub><i>I</i>/2. Define the possible extra rotation <i>R</i><sub>i</sub> = <i>J</i><sub>i</sub> − <i>s</i><sub>i</sub>. It commutes with all α and hence with all <i>s</i>.</p>
+<p>Spin preservation gives [<i>J</i>², <i>s</i><sub>j</sub>] = 0. Expand <i>J</i>² = <i>s</i>² + <i>R</i>² + 2∑<sub>k</sub> <i>R</i><sub>k</sub><i>s</i><sub>k</sub>. Only the last term contributes to the commutator. Thus</p>
+<div class="eq">0 = {<i>s</i><sub>m</sub>, [<i>J</i>², <i>s</i><sub>j</sub>]} = <i>i</i> ε<sub>kjm</sub> <i>R</i><sub>k</sub>.</div>
+<p>Taking the three cyclic pairs forces every <i>R</i><sub>k</sub> to vanish. Hence <i>J</i> = <i>s</i> and <strong><i>J</i>² = ¾<i>I</i></strong>. Conversely on any number of spin doublets, α<sub>i</sub> = 2<i>J</i><sub>i</sub> realizes these conditions. This proves existence as well as exclusion.</p>
+<h3>Read the result as a wavelength</h3>
+<p>Along any unit rotation axis <b>u</b>, (<b>u</b>·<b>J</b>)² = <i>I</i>/4. A complete rotation orbit of the profile therefore contains only the Fourier factors exp(±<i>i</i>φ/2). Its angular period is 4π. Spin zero has a constant orbit. A spin-3/2 multiplet contains the extra frequencies ±3/2. Higher spins also fail. Testing just one component along one axis could miss the extra frequencies.</p>
+<p>Conversely, demand that a rotation of every profile through 2π reverses its sign and that on every 4π rotation circle it uses only the fundamental harmonic. Squaring the generator along each of three orthogonal axes then gives ¼ on each, hence ¾ in total. This is an equivalent geometric test. The propagation argument explains when that test follows without a separate wavelength postulate.</p>
+<p>The left action commutes with both right returns. On the twisted lepton one-form the left-invariant coframe stays fixed under that action, while its right phases still enter the return test. Even the spin-zero covector σ₁ + <i>i</i>σ₂ passes the twisted return but fails the rotation test. The proof preserves all three quark rows and every allowed spin-½ lepton copy. Colour and charge selection remain separate.</p>
+<details><summary>What happens if free propagation mixes intrinsic spins?</summary>
+<p>Take α<sub>i</sub> = σ<sub>i</sub> ⊗ <i>I</i>₃ with Pauli matrices σ, and <i>J</i><sub>i</sub> = (σ<sub>i</sub>/2) ⊗ <i>I</i>₃ + <i>I</i>₂ ⊗ <i>L</i><sub>i</sub> with spin-one generators <i>L</i>. The cone and rotation covariance still hold. These six components contain spin ½ and 3/2, and [<i>J</i>², α₃] ≠ 0. Both spins can use the right quark row <i>k</i> = −1. The example identifies the extra premise doing the work. Constrained higher-spin fields and boson gauge fields lie outside the assumed evolution law.</p></details>
+<details><summary>Does the same argument choose the weak chirality?</summary>
+<p>Define Γ = −<i>i</i>α₁α₂α₃. Then Γ² = <i>I</i> and α<sub>i</sub> = 2Γ<i>J</i><sub>i</sub>. Both signs give the same spin. If a constant Dirac mass term <i>B</i> gives (<i>H</i>₁ + <i>B</i>)² = <i>c</i>²|<b>p</b>|²<i>I</i> + <i>B</i>², the linear terms imply {<i>B</i>, α<sub>i</sub>} = 0 and hence {<i>B</i>, Γ} = 0. The mass couples opposite signs wherever it acts. Which sign couples to the W still requires a separate law.</p>
+<p>For the conventional spinor and Weyl equations see <a href="https://davidtong.org/teaching/quantum-field-theory/qfthtml/S4">Tong, Quantum Field Theory, §§4.1–4.4</a>. The argument here uses only spatial rotations and a specified propagation law. It does not derive Lorentz boosts or particle statistics.</p></details>
+</section>
+<section id="chirality-rule">
+<div class="part"><span>07 &nbsp; / &nbsp; The mirror test</span><a href="#start">Contents ↑</a></div>
+<h2>Can one experiment fix the handedness of every weak pair?</h2>
+<p>Imagine a mirror world. The masses, electric charges and lengths of the internal waves stay the same. Every weak doublet switches from left to right, and every weak singlet switches too. The anomaly sums change sign, so a zero stays zero. What can tell these two worlds apart?</p><p class="small">This independent test holds the observed lepton charges fixed. It relaxes the common handedness assumed in the preceding count. The two arguments cannot be combined to infer both premises simultaneously without a further restriction.</p>
+<aside class="theorem"><div class="tag">A conditional reduction to one sign</div>
+<p>In the model below the quarks and leptons have to agree on a single handedness. Either mirror choice works mathematically. Scattering polarized electrons tells us which choice fits our world. Here left and right refer to spacetime chirality. The right colour rotations used to select profiles act on an entirely different index.</p></aside>
+<h3>First let either chirality form a pair</h3>
+<p>Repeat the family count without assigning the weak interaction to the left in advance. Keep only two adjacent charges per sector, with three quark copies at each charge and a common integer shift <i>a</i> of the quark charges. Use lepton charges (0, −1) in units of <i>e</i>. The weak action preserves each matter sector. A weak multiplet of isospin one or greater needs at least three distinct charges. This leaves doublets and singlets.</p>
+<p>For each quark charge and for the charged leptons take equal numbers of left and right amplitudes on the corresponding candidate profiles. The charged leptons have at most eleven copies on each side. Assume their Dirac mass matrices and those of the quarks have full rank and come entirely from gauge-invariant terms linear in one Higgs doublet or its conjugate. No bare mass term or extra charged field participates. This step needs no neutrino mass assumption.</p>
+<p>Let <i>D</i><sub>L</sub> and <i>D</i><sub>R</sub> project onto the weak doublet parts at a fixed charge. The weak centre −<i>I</i> acts by −1 on a doublet, including the Higgs, and +1 on a singlet. A mass coupling with one Higgs factor can therefore join only opposite weak centre signs. For the mass matrix <i>M</i> mapping right amplitudes to left amplitudes,</p>
+<div class="eq"><i>D</i><sub>L</sub><i>M</i> = <i>M</i>(<i>I</i> − <i>D</i><sub>R</sub>),<br>
+rank <i>D</i><sub>L</sub> + rank <i>D</i><sub>R</sub> = number of copies.</div>
+<p>The second identity uses invertibility. It prevents counting both chiralities of the same set of profiles as two complete sets of weak doublets. The two active subspaces need not coincide or be orthogonal to each other on a common copy space.</p>
+<h3>Why the choices agree</h3>
+<p>For this alternative argument add a symmetry requirement. Require right colour rotations to preserve the active doublet subspace of <em>each chirality</em> separately for both fields. The three quark rows transform irreducibly under right colour. Their only invariant subspaces have dimension zero or three. The rank equation puts all three doublets on one side. The charged step pairs the upper and lower members on that same side. Call its sign <i>s</i> = +1 for left or −1 for right. Preservation of the whole subspace allows arbitrary fitted energies and mixing inside it.</p>
+<p>Let <i>d</i><sub>L</sub> and <i>d</i><sub>R</sub> count lepton doublets. Right-handed doublets enter the mixed weak–hypercharge anomaly with the opposite sign. With no further contributions, cancellation gives</p>
+<div class="eq">9<i>s</i>(⅙ + <i>a</i>) − ½(<i>d</i><sub>L</sub> − <i>d</i><sub>R</sub>) = 0,<br>
+<i>d</i><sub>L</sub> − <i>d</i><sub>R</sub> = <i>s</i>(3 + 18<i>a</i>).</div>
+<p>Count the lepton doublets by their charged members. The sum of the ranks is at most eleven, so <i>a</i> = 0. An active right colour octet on either side would occupy eight places, leaving at most three on the other side. The absolute difference would be at least five. The required difference is three. This excludes the octet. With the three basic patterns derived from the mixed paths, we start directly with three available places. In either case each rank is at most three. Their difference forces all three lepton doublets to have the same chirality as the quark doublets.</p>
+<details><summary>Can the quark part of the colour premise be dropped?</summary>
+<p>Yes, given connected quark transitions. The mass identity and its adjoint give [<i>D</i><sub>L</sub>, <i>MM</i>†] = 0 and [<i>D</i><sub>R</sub>, <i>M</i>†<i>M</i>] = 0. With distinct masses at each charge, each mass eigenstate belongs to a doublet on exactly one side. A direct weak gauge vertex connects only matching sides. The five nonzero links d–u, u–s, s–c, c–b and b–t connect all six. This uses the <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-ckm-matrix.pdf#page=3">transition pattern</a> as an input, without using the numerical angles. Without either condition a disconnected third family, quarks and leptons together, could be mirrored while keeping anomaly cancellation.</p></details>
+<h3>The sign measured at HERA</h3>
+<p>For an ultrarelativistic electron beam let <i>P</i> = (<i>N</i><sub>R</sub> − <i>N</i><sub>L</sub>)/(<i>N</i><sub>R</sub> + <i>N</i><sub>L</sub>) measure its helicity imbalance. Neglecting electron mass, the fraction that participates in the pure charged current gives σ(<i>P</i>)/σ(0) = 1 − <i>sP</i>. The <a href="https://arxiv.org/pdf/1206.7007#page=38">H1 measurement, Table 12</a>, gives electron–proton cross sections of 66.5 and 33.7 picobarns at polarizations −0.258 and +0.360 with the same cuts.</p>
+<div class="eq">Measured ratio ≈ 1.97 &emsp; Left ≈ 1.97 &emsp; Right ≈ 0.55.</div>
+<p>The observed slope chooses the left-handed branch, giving the charged-current projector (1 − γ₅)/2. This comparison uses central values to discriminate two pure choices. It cannot exclude every small additional current. The common sign follows under the stated premises. Its orientation is an observation.</p>
+<p class="small">Background on the input laws appears in David Tong’s <a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel4.pdf#page=14">gauge anomaly discussion</a> and <a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf#page=7">Higgs couplings</a>.</p>
+</section>
+<section id="closure">
+<div class="part"><span>08 &nbsp; / &nbsp; Weak transitions</span><a href="#start">Contents ↑</a></div>
+<h2>Can a weak transition leave this finite space intact?</h2>
+<p>Multiplication by <i>T</i> = exp(−3<i>i</i>θ) raises <i>n</i> by three. It sends a down-type profile to an up-type profile and a charged lepton to a neutral one. Apply it twice and the new weights are 5 and 3, outside the chosen pairs. A weak raising operator must stop after the first step.</p>
+<h3>The two ends of a doublet</h3>
+<p>Call the lower and upper weights <i>l</i> and <i>h</i> = <i>l</i> + 3. On the selected space define</p>
+<div class="eq"><i>P</i><sub>l</sub> = (<i>h</i> − <i>N</i>)/3, &emsp; <i>P</i><sub>h</sub> = (<i>N</i> − <i>l</i>)/3.</div>
+<p>These are orthogonal projectors because the only eigenvalues are <i>l</i> and <i>h</i>. They sum to the identity. On the left-handed fields make the additional choice</p>
+<div class="eq"><i>T</i><sub>+</sub> = <i>T P</i><sub>l</sub>, &emsp; <i>T</i><sub>−</sub> = <i>T</i>⁻¹<i>P</i><sub>h</sub>, &emsp; <i>T</i>₃ = (<i>P</i><sub>h</sub> − <i>P</i><sub>l</sub>)/2.</div>
+<p>On right-handed weak singlets take all three to be zero. This choice of chirality is independent of the right rows used in the return test. Multiplication by <i>T</i> preserves norms and identifies the two copy spaces. On the left-handed pair, <i>T</i><sub>−</sub> = <i>T</i><sub>+</sub>†, both ladders square to zero, and</p>
+<div class="eq"><i>T</i><sub>+</sub><i>T</i><sub>−</sub> = <i>P</i><sub>h</sub>, &emsp; <i>T</i><sub>−</sub><i>T</i><sub>+</sub> = <i>P</i><sub>l</sub>,<br>
+[<i>T</i><sub>+</sub>, <i>T</i><sub>−</sub>] = 2<i>T</i>₃, &emsp; [<i>T</i>₃, <i>T</i><sub>±</sub>] = ±<i>T</i><sub>±</sub>.</div>
+<p>These are the weak SU(2) relations. Every generator commutes with left spin and colour. Since [<i>N</i>/3, <i>T</i><sub>±</sub>] = ±<i>T</i><sub>±</sub>, the combination <i>N</i>/3 − <i>T</i>₃ commutes with the weak action. A raising transition transfers one unit of charge to the fermion. A physical vertex must balance it elsewhere.</p>
+<details><summary>Why this works for every mixed circuit</summary>
+<p>A closed path lifted from <i>g</i> ends at <i>gh</i>₁<sup>r</sup><i>h</i>₂<sup>p</sup>. Its unwrapped electric displacement is 2π(<i>m</i> + <i>p</i>/3) for some integer <i>m</i>. Along this path the extra phase in <i>T</i> winds −3<i>m</i> − <i>p</i> times. It therefore has the same value at both ends. The projectors commute with each right return, and multiplication by <i>T</i> leaves the covector directions untouched. The endpoint rule survives even if intermediate spin or colour legs fail to commute. The wave can change along the way.</p>
+</details>
+<h3>Which mixing matrices are possible?</h3>
+<p>Choose an orthonormal basis of the three lower profiles and transport it to the upper profiles with <i>T</i>. In these bases the raising map is the identity on copies. Let <i>U</i><sub>u</sub>, <i>U</i><sub>d</sub>, <i>U</i><sub>ν</sub> and <i>U</i><sub>e</sub> have the left-handed mass eigenvectors as columns in the corresponding profile bases. In mass coordinates the raising blocks become</p>
+<div class="eq">down → up &emsp; <i>U</i><sub>u</sub>†<i>U</i><sub>d</sub> = <i>V</i><sub>CKM</sub>,<br>
+charged lepton → neutrino &emsp; <i>U</i><sub>ν</sub>†<i>U</i><sub>e</sub> = <i>U</i><sub>PMNS</sub>†.</div>
+<p>The lowering blocks are the adjoints. Article 4.3 uses the reverse step <i>T</i>† = exp(+3<i>i</i>θ) and hence gives <i>U</i><sub>PMNS</sub>. Every unitary pair is possible. For example take <i>U</i><sub>u</sub> = <i>U</i><sub>e</sub> = <i>I</i>₃ and put the desired matrices in <i>U</i><sub>d</sub> and <i>U</i><sub>ν</sub>. The algebra supplies no numerical mixing angles. A change of mass basis preserves the commutators even when the weak raising operator fails to commute with the mass matrix.</p>
+<h3>Write the individual matter waves</h3>
+<p>Choose orthonormal copies <i>F</i><sub>a</sub> of the three quark rows at −1 and β<sub>a</sub> of the three lepton patterns at −3. Suppress the shared spin components and, for quarks, the physical colour. Choose these bases so the transported up profiles and the charged leptons are diagonal in mass. The fitted mass eigenprofiles can now be written in a single table.</p>
+<div class="scroll"><table><caption>The column index j runs from 1 to 3. Repeated a is summed from 1 to 3.</caption>
+<thead><tr><th>Field</th><th>Internal wave for column j</th><th>Columns in order</th></tr></thead><tbody>
+<tr><th>Up type</th><td><i>T F</i><sub>j</sub></td><td>u, c, t</td></tr>
+<tr><th>Down type</th><td><i>F</i><sub>a</sub> <i>V</i><sub>aj</sub></td><td>d, s, b</td></tr>
+<tr><th>Charged lepton</th><td>β<sub>j</sub></td><td>e, μ, τ</td></tr>
+<tr><th>Neutrino</th><td><i>T</i>β<sub>a</sub> <i>U</i><sub>aj</sub></td><td>ν₁, ν₂, ν₃</td></tr>
+</tbody></table></div>
+<p>Here <i>V</i> and <i>U</i> denote CKM and PMNS. For example the strange wave is the second column of <i>V</i> multiplying the down-charge basis. Apply <i>T</i> and project onto the second up wave. The amplitude is exactly <i>V</i><sub>cs</sub>. Taking complex conjugate profiles reverses the electric weight and the colour representation. Charge conjugation also conjugates the lepton return phase.</p><h3>Which operations stay inside?</h3>
+<p>Take spacetime-dependent coefficients multiplying these finite matrices. Spacetime differentiation, sums, compositions and exponentials preserve the chosen profile space. This permits a gauge connection acting on the retained amplitudes. Couplings between chiralities also stay inside if their matrices map between the designated profile spaces, with the required charge transfer. Symmetry of the full interaction is a separate condition.</p>
+<p>The affine projectors above cease to be projectors on the full harmonic tower. Arbitrary multiplication of profiles also fails. For example, the square of an up-type scalar has weight 4, and two spin doublets contain only spin 0 and 1. Even a linear operator on all one-forms can introduce colour components forbidden by the basic condition. For a linear generator <i>K</i> acting on the profiles, the condition for the finite space to be invariant is (1 − Π)<i>K</i>Π = 0 for its orthogonal projector Π. Using Π<i>K</i>Π enforces that restriction explicitly. The finite weak action shows that these maps respect the classification. Whether other interactions can excite higher harmonics is a separate question.</p>
+</section>
+<section id="dynamics-rule">
+<div class="part"><span>09 &nbsp; / &nbsp; Can a pair leak?</span><a href="#start">Contents ↑</a></div>
+<h2>Can an interaction drive a wave out of its pair?</h2>
+<p>A down quark at weight −1 can step up to 2. What stops it from stepping down to −4? We have to check both ends of the pair. A rule that blocks a second upward step can still open an exit in the opposite direction.</p>
+<h3>Two zeros protect both ends</h3>
+<p>For this calculation use the invariant reference inner product, with the same norm at each weight. After selecting the paths and choosing the particle orientation, fix one surviving spin and colour profile space. Extend it in both electric directions, keeping its three copies at every step. Assume at least one exact weak doublet fills all copies of two neighbouring weights. Call its lower weight <i>l</i> without fixing its value. Write <i>X</i> = (<i>N</i> − <i>l</i>)/3 with eigenvalue <i>x</i> ∈ ℤ. Use one polynomial link on all copies, of the lowest differential order that works.</p>
+<div class="eq"><i>L</i>₊ = <i>T f</i>(<i>X</i>), &emsp; <i>L</i>₋ = <i>L</i>₊†.</div>
+<p>The raising amplitude at <i>x</i> is <i>f</i>(<i>x</i>). Lowering first moves to <i>x</i> − 1 and uses the complex conjugate of the amplitude there. Normalizing the middle link to one, the exact conditions are</p>
+<div class="eq"><i>f</i>(−1) = 0, &emsp; <i>f</i>(0) = 1, &emsp; <i>f</i>(1) = 0.</div>
+<aside class="theorem"><div class="tag">The unique polynomial of least degree</div>
+<div class="eq"><strong><i>f</i>(<i>X</i>) = 1 − <i>X</i>².</strong></div>
+<p>The boundary links fix the roots and the middle link fixes the scale. Both ladders preserve the pair and its orthogonal complement. On the pair they give exactly the weak doublet.</p></aside>
+<h3>Does any other wave satisfy the weak algebra?</h3>
+<p>Define <i>B</i> = [<i>L</i>₊, <i>L</i>₋]/2 and test [<i>B</i>, <i>L</i>₊] = <i>L</i>₊ and its adjoint. On the full tower direct subtraction gives</p>
+<div class="eq"><i>B</i>(<i>x</i>) = [<i>f</i>(<i>x</i> − 1)² − <i>f</i>(<i>x</i>)²]/2 = 3<i>x</i>² − 2<i>x</i>³ − ½,<br>
+[<i>B</i>, <i>L</i>₊] − <i>L</i>₊ = −6<i>T X</i>²(1 − <i>X</i>²).</div>
+<p>The defect vanishes at −1, 0, 1. Its adjoint vanishes at 0, 1, 2. Different input weights have orthogonal outputs, so superposition creates no further cancellations. <strong>Exactly the pair 0 and 1 passes both tests.</strong> For this particular polynomial it leaves one pair of weights per tower, with all copies at those weights. Their location still requires a charge rule. Additional weak singlets with their own generators evade the test. Requiring a doublet is essential. For example the quadratic (<i>x</i> + 1)(2 − <i>x</i>)/√2 protects a weak triplet on 0, 1, 2 with both links √2.</p>
+<div class="scroll"><table>
+<caption>Upward amplitudes in the transported basis. Only the two middle states, 0 and 1, belong to the chosen pair.</caption>
+<thead><tr><th>Rule</th><th>−1 → 0</th><th>0 → 1</th><th>1 → 2</th><th>2 → 3</th></tr></thead>
+<tbody>
+<tr><th>Unrestricted step</th><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><th>Affine 1 − <i>x</i></th><td>2</td><td>1</td><td>0</td><td>−1</td></tr>
+<tr><th>Quadratic 1 − <i>x</i>²</th><td>0</td><td>1</td><td>0</td><td>−3</td></tr>
+<tr><th>Half-turn of Article 4.5</th><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>The affine formula works on the pair alone. Extending its raising operator and taking the full adjoint gives a downward amplitude of 2 from the lower member. The quadratic blocks that exit. Adding a constant ε to the quadratic reopens each boundary with amplitude of magnitude |ε|.</p>
+<h3>Do arbitrary fitted masses spoil this?</h3>
+<p>The electric operations commute with spin, colour and both returns. For neutral copy matrices preserving these labels, (1 − <i>X</i>)<i>M</i>₀ + <i>X M</i>₁ acts by <i>M</i>₀ below and <i>M</i>₁ above. Its adjoint also stays inside. Composing the ladders with copy matrices gives the charged Higgs blocks, without assigning weak isospin to the right-handed singlets.</p>
+<details><summary>Local copy matrices for quarks and for directional leptons</summary>
+<p>For quarks Article 4.4 realizes every copy matrix by right colour derivatives and an identity term. For leptons work on the colour-basic forms. In the coframe directions σ₃, <i>d</i>θ and σ₁ − <i>i</i>σ₂ the coefficient rows have signs +, + and −. To transfer component <i>j</i> to component <i>i</i>, extract its coefficient and insert it in the target coframe direction, setting other outputs to zero. When the signs differ first apply the following derivative to the coefficient on the covering group, with τ₁ the first Pauli matrix.</p>
+<div class="eq"><i>D f</i>(<i>S</i>) = 2<i>i</i> ∂<sub>t</sub> <i>f</i>(<i>S</i> exp(<i>it</i>τ₁/2)) |<sub>t=0</sub>.</div>
+<p>Differentiating the inverse matrix gives <i>D f</i>₊ = <i>f</i>₋ and <i>D f</i>₋ = <i>f</i>₊. Average each differential operator over conjugation by the finite return group. Each conjugate retains the desired action because input and output share the same return character. The average is local, respects the returns and commutes with left translations. These three profiles exhaust the basic multiplicity at the fixed labels. Thus the adjoints preserve it for a left-invariant inner product. The nine resulting matrix units span all copy matrices.</p></details>
+<p>Sums and compositions of these operators with spacetime-dependent coefficients preserve the finite matter space. This is an exact statement for those couplings. Starting in the selected sector, this evolution stays there. It says nothing about initial populations, the fate of an excitation outside the sector or the effects of other interactions.</p>
+<h3>Why the whole tower is a different problem</h3>
+<p>The amplitude −3 at <i>x</i> = 2 rules out another ordinary doublet. Even allowing different weak multiplets and mixing copies cannot restore the full weak algebra with polynomial links in this setting.</p>
+<details><summary>Proof for fixed finite copy dimension on the infinite tower</summary>
+<p>Use the same orthonormal basis transported by <i>T</i> at each integer. Suppose the raising link is a matrix polynomial <i>A</i>(<i>x</i>), with lowering its adjoint. Work on finite sums of harmonics. The weak commutators require the third generator <i>B</i> and the links to satisfy</p>
+<div class="eq">2<i>B</i>(<i>x</i>) = <i>A</i>(<i>x</i> − 1)<i>A</i>(<i>x</i> − 1)† − <i>A</i>(<i>x</i>)†<i>A</i>(<i>x</i>),<br>
+<i>B</i>(<i>x</i> + 1)<i>A</i>(<i>x</i>) − <i>A</i>(<i>x</i>)<i>B</i>(<i>x</i>) = <i>A</i>(<i>x</i>).</div>
+<p>These are polynomial identities because they hold at all integers. Suppose <i>A</i> has degree <i>m</i> ≥ 1 with leading matrices <i>C</i> and <i>F</i> at degrees <i>m</i> and <i>m</i> − 1. The degree 2<i>m</i> coefficient of <i>B</i> is <i>H</i> = [<i>C</i>, <i>C</i>†]/2. At degree 3<i>m</i> the second identity gives [<i>H</i>, <i>C</i>] = 0. Multiplying by <i>C</i>† and tracing gives 2 tr(<i>H</i>²) = 0. Thus <i>C</i> is normal and <i>H</i> vanishes.</p>
+<p>Write <i>D</i> and <i>E</i> for the coefficients of <i>B</i> at degrees 2<i>m</i> − 1 and 2<i>m</i> − 2. Then</p>
+<div class="eq"><i>D</i> = ([<i>C</i>, <i>F</i>†] + [<i>F</i>, <i>C</i>†])/2 − <i>m C C</i>†.</div>
+<p>At degree 3<i>m</i> − 1 we get [<i>D</i>, <i>C</i>] = 0. The next coefficient is [<i>E</i>, <i>C</i>] + [<i>D</i>, <i>F</i>] + (2<i>m</i> − 1)<i>D C</i>. Multiply by <i>C</i>† and trace. Both commutators drop out by normality and [<i>C</i>†, <i>D</i>] = 0. The commutators inside <i>D</i> also vanish against <i>C C</i>†. What remains on the left is</p>
+<div class="eq">−<i>m</i>(2<i>m</i> − 1) tr((<i>C C</i>†)²) &lt; 0.</div>
+<p>The right side is tr(<i>C</i>†<i>C</i>) for <i>m</i> = 1 and zero otherwise. This contradiction leaves only constant links. A constant matrix can pair subspaces of different copies, but cannot be unitary on all copies at 0 and vanish at both neighbouring links. The half-turn avoids the proof by using a nonpolynomial dependence on the electric generator.</p></details>
+<p>The distinction matters physically. A local interaction can protect a selected pair. If every harmonic must participate in the same exact weak symmetry, no polynomial link can both do that and isolate a complete pair with all copies at fixed finite multiplicity. The half-turn gives that symmetry while leaving the extra pairs present.</p>
+</section>
+<section id="bridge">
+<div class="part"><span>10 &nbsp; / &nbsp; Higgs couplings</span><a href="#start">Contents ↑</a></div>
+<h2>One Higgs field connects both kinds of wave</h2>
+<p>We now have upper and lower profiles, each repeated three times, and a unitary step <i>T</i> taking the lower space to the upper. Can one scalar field couple to the two sides without changing colour, adding a second spin or counting the masses twice?</p>
+<p>In this section <i>H</i> denotes the Higgs field called Φ in Article 4.5. Take a colourless weak doublet <i>H</i> = (<i>h</i>⁺, <i>h</i>⁰)ᵀ. Its conjugate doublet is <i>H̃</i> = (<i>h</i>⁰*, −<i>h</i>⁺*)ᵀ. Identify the two profile spaces by the electric step. In the original spaces the two columns (<i>H̃</i>, <i>H</i>) then act by the following matrix. Units here are ℏ = <i>c</i> = 1.</p>
+<div class="eq"><span class="matrow"><span>ℋ = </span><span class="matrix"><span><i>h</i>⁰* <i>I</i></span><span><i>h</i>⁺ <i>T</i></span><span>−<i>h</i>⁺* <i>T</i>†</span><span><i>h</i>⁰ <i>I</i></span></span></span><br>
+ℋ†ℋ = (|<i>h</i>⁰|² + |<i>h</i>⁺|²) <i>I</i>.</div>
+<p>The cancellation in the off-diagonal block follows by direct multiplication. Each diagonal block uses <i>T</i>†<i>T</i> or <i>T T</i>† equal to the identity on the corresponding space. A charged entry of the Higgs doublet therefore moves a wave exactly one allowed step. Its neutral entry preserves the profile. The Higgs coefficients live on spacetime. The map <i>T</i> records the internal action of the charged entry once.</p>
+<h3>Putting the fitted matrices in one place</h3>
+<p>For each pair <i>F</i> = quark or lepton, collect the right-handed singlets into a column <i>R</i><sub>F</sub> for bookkeeping. Let <i>L</i><sub>F</sub> be the left-handed doublet. From here <i>Y</i>(<i>f</i>) denotes hypercharge. The matrices <i>Y</i><sub>u,d,ν,e</sub> act on the three copies and as the identity on physical colour and spin. They are Yukawa matrices, distinct from the hypercharge generator. Choose the Dirac neutrino option here.</p>
+<div class="eq">ℒ<sub>Y</sub> = −∑<sub>F</sub> <span class="over">L</span><sub>F</sub> ℋ<sub>F</sub> diag(<i>Y</i><sub>upper</sub>, <i>Y</i><sub>lower</sub>) <i>R</i><sub>F</sub> + Hermitian conjugate.</div>
+<p>In the bases identified by <i>T</i>, the columns transform as weak doublets with hypercharges −½ and +½. The right singlets have hypercharges <i>Y</i>(<i>L</i>) + ½ and <i>Y</i>(<i>L</i>) − ½. Each product therefore transforms like its left doublet.</p><p>In unitary gauge write <i>h</i>⁺ = 0 and <i>h</i>⁰ = (<i>v</i> + <i>h</i>)/√2. The vacuum has <i>h</i> = 0. Each species has the mass matrix <i>M</i><sub>f</sub> = <i>vY</i><sub>f</sub>/√2 and the physical Higgs interaction <i>h M</i><sub>f</sub>/<i>v</i>. Here <i>v</i> is the electroweak vacuum expectation value. Elsewhere the series sometimes uses that letter for an internal speed.</p>
+<aside class="theorem"><div class="tag">Match the same mass once</div>
+<p>The angular comparison 𝒮 vanishes on all the selected lower profiles. It cannot give their different masses. For the left-handed profiles identify the squared energy <i>K</i><sub>f</sub> of the free reconstruction with <i>M</i><sub>f</sub><i>M</i><sub>f</sub>† at the chosen matching convention. A positive matrix always has a positive square root, so <i>M</i><sub>f</sub> can be taken as √<i>K</i><sub>f</sub> up to a right-handed unitary transformation. We use this equality to define the effective interaction. Adding the earlier free eigenvalue again would count the same mass twice.</p>
+<p>This step supplies a Lorentz and gauge completion of the finite mass matrices. It assumes the Higgs dependence of the mass. A fixed bare rest-energy operator acting on both members of a left-handed doublet before symmetry breaking would generally violate weak gauge symmetry.</p></aside>
+<details><summary>How the earlier internal energies appear in this action</summary>
+<p>Use one consistent energy convention within each comparison. With the common scale factor restored, the quark equation in Article 4.4 has <i>K</i><sub>u</sub> = <i>A</i>² and <i>K</i><sub>d</sub> = <i>B</i>². In a basis with <i>A</i> diagonal, choose <i>M</i><sub>u</sub> = <i>A</i> and <i>M</i><sub>d</sub> = <i>V</i> diag(<i>b</i>₁, <i>b</i>₂, <i>b</i>₃). Its product with its adjoint is precisely <i>B</i>².</p>
+<p>For the directional lepton wave in Article 4.3 use the charged mass basis. Put <i>D</i> = diag(<i>m</i>ₑ², <i>m</i><sub>μ</sub>², <i>m</i><sub>τ</sub>²) and <i>L</i> = <i>U</i> diag(<i>m</i>₁², <i>m</i>₂², <i>m</i>₃²)<i>U</i>†. The restricted internal equation reads</p>
+<div class="eq"><i>K</i><sub>n</sub> = <i>L</i> + (<i>n</i>²/9)(<i>D</i> − <i>L</i>).</div>
+<p>It gives <i>L</i> at zero and <i>D</i> at −3. Since the heaviest neutral mass in the example is below the electron mass, <i>D</i> − <i>L</i> is positive. A common change of profile basis diagonalizes this difference, as required for the coframe coefficients of the earlier construction. Thus the four finite squared-energy matrices are realized by the same Yukawa couplings used for interactions. This equality on retained waves says nothing about their discarded partners.</p></details><h3>A numerical specification at a common scale</h3>
+<p>At 1 TeV choose an up-diagonal and charged-lepton-diagonal weak basis. The following three charged-fermion Yukawa matrices are dimensionless. The left factors are explicit, with the right-handed bases chosen for convenience. Use the CKM matrix at the same scale.</p>
+<div class="eq">10⁶<i>Y</i><sub>u</sub> = diag(6.15, 3110, 861600),<br>
+10⁶<i>Y</i><sub>d</sub> = <i>V</i><sub>CKM</sub> diag(13.5, 268, 14010),<br>
+10⁶<i>Y</i><sub>e</sub> = diag(2.8227, 594.65, 10101).</div>
+<p>These values and <i>g</i>ₛ = 1.0583, <i>g</i> = 0.63811 and <i>g</i>′ = √(3/5) × 0.467453 come from <a href="https://arxiv.org/pdf/2510.01312v2#page=14">Antusch, Hinze and Saad, Table 2</a> in the modified minimal subtraction scheme. The √(3/5) converts the unified normalization of the tabulated U(1) coupling. No on-shell mass is obtained by multiplying these running numbers by an unrelated low-energy vacuum scale.</p>
+<p>In the neutral lepton sector write <i>M</i><sub>ν</sub> = <i>U</i><sub>PMNS</sub> diag(<i>m</i>₁, <i>m</i>₂, <i>m</i>₃) in the charged-lepton mass basis. As one low-energy example, choose normal ordering and a lightest rest energy 10 meV. With the Article 4.3 splittings the masses in meV are approximately 10.00, 13.24 and 51.10. The corresponding example uses sin²θ₁₂ = 0.3088, sin²θ₁₃ = 0.02248, sin²θ₂₃ = 0.470 and δ = 212° in the standard three-angle convention. The lightest value and ordering are choices. The <a href="https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf">NuFIT 6.1 lower panel</a> supplies the oscillation inputs. For a Dirac fit, use <i>Y</i><sub>ν</sub> = √2<i>M</i><sub>ν</sub>/<i>v</i> at tree level in a consistent low-energy convention.</p>
+<p>The neutral benchmark, the boson resonance inputs in Article 4.5 and the 1 TeV running table have different roles. A precision global fit would match the schemes, evolve the couplings including the neutrino extension and propagate correlations. The case here is a construction at the level of representations and tree amplitudes.</p>
+</section>
+<section id="action">
+<div class="part"><span>11 &nbsp; / &nbsp; One action, two currents</span><a href="#start">Contents ↑</a></div>
+<h2>What propagates between spacetime events?</h2>
+<p>Take the two rotation components of the selected profiles as the components of Weyl spinors and supply their usual Lorentz transformations. Use fermionic anticommutation relations. Let the amplitudes depend on spacetime. The weak currents act on left-handed pairs, colour acts on the physical triplets, and hypercharge acts with the values just checked. A concrete renormalizable four-dimensional action density, omitting gauge-fixing terms and choosing the strong CP angle zero for this illustration, is</p>
+<div class="eq">ℒ = −¼ (<i>G</i>² + <i>W</i>² + <i>B</i>²) + ∑<sub>ψ</sub> <span class="over">ψ</span> <i>i</i>γ<sup>μ</sup><i>D</i><sub>μ</sub>ψ<br>
++ (<i>D</i><sub>μ</sub><i>H</i>)† <i>D</i><sup>μ</sup><i>H</i> − λ(<i>H</i>†<i>H</i> − <i>v</i>²/2)² + ℒ<sub>Y</sub>.</div>
+<p>The first three squares contract both spacetime and gauge indices of the field strengths. For a chiral field the fermion term uses the corresponding chiral projection. With Hermitian generators,</p>
+<div class="eq"><i>D</i><sub>μ</sub> = ∂<sub>μ</sub> − <i>ig</i>ₛ <i>t</i>ᵃ<i>G</i>ᵃ<sub>μ</sub> − <i>ig T</i>ⁱ<i>W</i>ⁱ<sub>μ</sub> − <i>ig</i>′<i>Y B</i><sub>μ</sub>,<br>
+<i>G</i>ᵃ<sub>μν</sub> = ∂<sub>μ</sub><i>G</i>ᵃ<sub>ν</sub> − ∂<sub>ν</sub><i>G</i>ᵃ<sub>μ</sub> + <i>g</i>ₛ <i>f</i>ᵃᵇᶜ<i>G</i>ᵇ<sub>μ</sub><i>G</i>ᶜ<sub>ν</sub>.</div>
+<p>Use the SU(2) structure constants for the weak field and omit the last term for U(1). The Higgs vacuum picks out the massless photon and leaves colour unbroken. At tree level <i>m</i><sub>W</sub> = <i>gv</i>/2, <i>m</i><sub>Z</sub> = <i>v</i>√(<i>g</i>² + <i>g</i>′²)/2 and <i>m</i><sub>h</sub> = √(2λ)<i>v</i>. There is one scalar Higgs particle, two charged W particles, one Z, the photon and eight gluon fields.</p>
+<p>The <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf">electroweak</a> and <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-qcd.pdf">QCD</a> laws here are inherited. We have exhibited the maps on which they act. Deriving these laws from a theory of granularity, propagation or collapse is a further problem. The construction does not address the continuum Yang–Mills mass gap.</p>
+<h3>A transition in both sectors at once</h3>
+<p>Consider the quark-level channel <i>d</i> → <i>u</i> + e⁻ + <span class="over">ν</span><sub>e</sub> inside beta decay. The down-to-up map raises electric weight from −1 to +2. The electron carries −3 and the neutral antineutrino carries 0, so the final weights add back to −1. The quark colour passes through unchanged. At low momentum transfer a virtual W connects the two currents. For neutrino mass label <i>i</i>, the tree amplitude contains the factor</p>
+<div class="eq">(<i>G</i><sub>F</sub>/√2) <i>V</i><sub>ud</sub> <i>U</i><sub>ei</sub> [<span class="over">u</span> γ<sup>μ</sup>(1 − γ₅)<i>d</i>] [<span class="over">e</span> γ<sub>μ</sub>(1 − γ₅)ν<sub>i</sub>].</div>
+<p>Sum over unobserved orthogonal final mass states with negligible mass-dependent phase-space differences. The mixing weight becomes |<i>V</i><sub>ud</sub>|² ∑<sub>i</sub> |<i>U</i><sub>ei</sub>|² = |<i>V</i><sub>ud</sub>|². This checks both the direction of charge flow and the normalization. A decay rate also requires a hadronic matrix element, phase space and radiative corrections. A free isolated down quark is not the experimental system.</p>
+</section>
+<section id="inventory">
+<div class="part"><span>12 &nbsp; / &nbsp; Count the states</span><a href="#start">Contents ↑</a></div>
+<h2>How many independent waves must fit?</h2>
+<p>Fix one spatial momentum. Count physical spin or polarization states of the elementary fields after weak symmetry breaking, including colour and distinct antiparticles. A massive electron gives two spin states and a positron gives two more. Its left and right components already belong to that count. Counting chirality again would double it.</p>
+<div class="scroll"><table>
+<caption>Three families and one Higgs doublet. Choose one neutrino row.</caption>
+<thead><tr><th scope="col">Fields</th><th scope="col">Factors</th><th scope="col">States</th></tr></thead>
+<tbody>
+<tr><th scope="row">Photon and eight gluons</th><td>(1 + 8) × 2</td><td>18</td></tr>
+<tr><th scope="row"><i>W</i>⁺, <i>W</i>⁻ and <i>Z</i></th><td>3 × 3</td><td>9</td></tr>
+<tr><th scope="row">Higgs boson</th><td>1 × 1</td><td>1</td></tr>
+<tr><th scope="row">Quarks and antiquarks</th><td>6 × 3 × 4</td><td>72</td></tr>
+<tr><th scope="row">Charged leptons and antiparticles</th><td>3 × 4</td><td>12</td></tr>
+<tr><th scope="row">Three Majorana neutrinos</th><td>3 × 2</td><td>6</td></tr>
+<tr><th scope="row">Three Dirac neutrinos and antiparticles</th><td>3 × 4</td><td>12</td></tr>
+</tbody></table></div>
+<p>The 28 bosonic states can also be counted before symmetry breaking. Twelve massless gauge fields give 24 transverse polarizations. The complex Higgs doublet adds four real components. Three become the longitudinal polarizations of the massive weak bosons and one remains as the Higgs particle.</p>
+<p>Suppose there are three light massive neutrinos. Each Majorana neutrino is its own antiparticle, giving <strong>28 + 90 = 118 states</strong> in total. Distinct Dirac antiparticles give <strong>28 + 96 = 124 states</strong>. The same fermion counts follow from 15 or 16 two-component fields per family, each contributing two states. The minimal renormalizable theory with 15 has massless neutrinos. A Majorana mass for the light neutrinos requires an additional interaction, for example the <a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel7.pdf#page=5">dimension-five operator</a> with two lepton doublets and two Higgs fields.</p>
+<details><summary>How do the 48 selected spin components compare?</summary>
+<p>The selected profiles have 36 quark, six charged-lepton and six neutrino spin components. With independent antiparticle states the count doubles to 96. With self-conjugate neutrinos only the first 42 double, giving 90.</p>
+<p>There is a geometric condition to check in the second case. An ordinary product of two lepton profiles picks up (ζ<sup>−1</sup>)² = ζ on the <i>h</i><sub>1</sub> return. A pointwise Majorana interaction with otherwise untwisted factors would need an additional compensating phase ζ<sup>−1</sup> to be single-valued. An effective mass term acting on the spacetime amplitudes alone leaves that internal construction open.</p>
+</details>
+<p>This counts perturbative field modes. Confinement prevents isolated quarks and gluons from appearing as free particles. The count excludes bound states and any additional heavy fields used to generate neutrino masses. The internal space has additional mathematical harmonics beyond this four-dimensional inventory.</p>
+<p class="small">For the polarization count see <a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf#page=19">Tong, <i>Electroweak Interactions</i></a>. For the two neutrino possibilities see <a href="https://www.mdpi.com/2218-1997/10/4/164">Alessandro Granelli, §3.3</a>.</p>
+</section>
+<section id="status">
+<div class="part"><span>13 &nbsp; / &nbsp; What remains open</span><a href="#start">Contents ↑</a></div>
+<h2>What follows from the definition?</h2>
+<p>Given the two starting fields, their return phases, spinorial sign and a one-unit partner step, the lowest compatible joint harmonics give three quark and three lepton copies per chosen charge assignment. We no longer need to list the electric roots, specify the two colour representations or separately remove eight lepton directions. The model still has to match those patterns to the particles we observe.</p>
+<div class="scroll"><table class="words"><caption>Audit of the shortest route. The optional checks use different premises.</caption><thead><tr><th>Question</th><th>What the calculation establishes</th><th>What it needs</th></tr></thead><tbody>
+<tr><th>Which fields?</th><td>The quotient makes a scalar and a twisted directional field possible.</td><td>We choose one of each, their phases, the complete joint minimum in each chosen sector and a one-unit partner step.</td></tr>
+<tr><th>Why spin ½?</th><td>Fundamental spinorial rotation gives exactly the doublet. A second proof uses first-order propagation.</td><td>A rotation sign and minimum, or the stated propagation conditions including preservation of intrinsic spin.</td></tr>
+<tr><th>Which colours and charges?</th><td>Four candidate pairs, with exactly three copies at each admissible assignment. Neither a neutral lepton nor its initial colourlessness has to be stipulated on this route.</td><td>At spin ½ require the minimum angular response on both mixed paths over all colour orientations. Arbitrary mixed metrics need not give this ordering.</td></tr>
+<tr><th>Which orientation?</th><td>The mixed anomaly selects three negative lepton doublets for the triplet quark convention.</td><td>One quark orientation, a common active chirality, one shared neutral space and no additional anomaly contributions. The mirror argument gives a separate test of chirality.</td></tr>
+<tr><th>Which interactions preserve the minimum?</th><td>A local quadratic step and the displayed matrix couplings preserve the selected fields.</td><td>We choose these interactions. Arbitrary products and an unrestricted tower need separate dynamics.</td></tr>
+<tr><th>Which energies?</th><td>A three-dimensional minimum accommodates three different masses and mixing. The angular equation alone fixes none of their values.</td><td>Fitted matrices, a massive-neutrino option and the gauge and Higgs dynamics. The single original metric fails.</td></tr>
+</tbody></table></div>
+<aside class="theorem" id="higher-modes"><div class="tag">The remaining physical question</div>
+<p>Which higher harmonics, if any, can be excited in nature? The definition settles what we call elementary matter. It cannot establish that every other wave is absent, short-lived or invisible. Those claims require separate evidence.</p></aside>
+<p>Consider the <a href="#experiment">coloured directional wave</a> with excess 2/9. A theory restricted to the minimum has no such degree of freedom. A theory that keeps it must say what energy it has and how it couples. A finite energy penalty leaves it in the spectrum. To claim it decays, exhibit an allowed final state and a nonzero transition rate. To explain why a search missed it, calculate production and detection rates for that search. Even an unstable excitation can leave an observable signature.</p>
+<p>The construction reproduces the Standard Model field content under the stated choices, with an explicit Dirac option for neutrino masses. It still inherits spacetime transformation laws, statistics, gauge interactions and the Higgs sector. It does not establish that the internal geometry is unique or experimentally confirmed.</p>
+<div class="trailpair"><b>Follow the argument</b>Return to <a href="index.html#conclusion">the question of three generations</a>, compare <a href="Lepton-Frequencies-and-Lengths.html#lowest-leptons">the lepton proof</a> or revisit <a href="Bosons-and-the-Higgs.html#invisible">the invisible-width test</a>.</div>
+</section>
+<section id="alternatives">
+<div class="part"><span>14 &nbsp; / &nbsp; Alternative proofs</span><a href="#start">Contents ↑</a></div>
+<h2>Which assumptions can we trade?</h2>
+<p>These are independent routes through parts of the calculation. They are kept here so the assumptions can be changed one at a time. The main derivation above does not require applying every test below. Each panel defines its own symbols.</p>
+<details id="charges"><summary>Can the quarks help count the leptons?</summary><p class="tagline">Assume geometric field types, a neutral lepton and a common charge pattern. The old argument counts active families without minimizing any winding.</p>
+<p>A quark wave returning through the colour centre picks up a third of a turn. A colourless lepton misses that turn. The electric phase must make the difference. This observation fixes the fractional parts of the charges. A separate consistency test can fix the integer parts and, within a specified class of fields, the number of lepton profiles.</p>
+<h3>State the assumptions before doing the count</h3>
+<ol>
+<li>The internal space is the Section 4 quotient. A colour triplet quark has three independent spin-½ profiles per allowed charge. These are copies of the colour triplet. The three physical colours remain inside each copy.</li>
+<li>There are <i>r</i> lepton profiles per charge with 1 ≤ <i>r</i> ≤ 11. The upper bound comes from testing one directional wave with the chosen return phase in Article 4.3. Requiring zero response along the eight purely colour directions is <em>not</em> imposed in this calculation.</li>
+<li>One family-universal pattern of left-handed weak doublets uses all these profiles. A weak step raises charge by one unit <i>e</i>. One member of each lepton doublet is neutral. Right-handed fields are weak singlets. There are no additional contributions to the mixed weak–hypercharge anomaly.</li>
+</ol>
+<p>We take the weak symmetry and cancellation requirement from chiral gauge theory. The three spin directions of the geometry represent spatial rotations. They play a different role from the weak rotations between species.</p>
+<h3>One integer calculation</h3>
+<p>Write <i>n</i> = 3<i>Q</i>/<i>e</i> with <i>e</i> positive, and let τ be the exponent of the colour centre in units of a third-turn. The combined return requires <i>n</i> + τ ≡ 0 modulo 3. For triplets τ = 1, for singlets τ = 0. All possible pairs with the stated electric step are therefore</p>
+<div class="eq"><i>n</i><sub>quarks</sub> = (2 + 3<i>a</i>, −1 + 3<i>a</i>), &emsp; <i>n</i><sub>leptons</sub> = (3<i>b</i>, −3 + 3<i>b</i>), &emsp; <i>a</i>, <i>b</i> ∈ ℤ.</div>
+<p>The first entry has weak isospin projection +½. Since <i>Q</i>/<i>e</i> = <i>T</i>₃ + <i>Y</i>, the hypercharges are <i>Y</i><sub>Q</sub> = 1/6 + <i>a</i> and <i>Y</i><sub>L</sub> = −1/2 + <i>b</i>. Neutrality gives <i>b</i> = 0 or 1. The mixed SU(2)<sub>L</sub>²U(1)<sub>Y</sub> anomaly sums the hypercharges of all left-handed doublets with the same common index. There are three quark profiles times three colours.</p>
+<div class="eq">9(1/6 + <i>a</i>) + <i>r</i>(−1/2 + <i>b</i>) = 0<br>
+<strong><i>r</i>(1 − 2<i>b</i>) = 3 + 18<i>a</i>.</strong></div>
+<p>The left side has magnitude at most eleven. The only number on the right in that range is 3. Thus <i>a</i> = 0, <i>b</i> = 0 and <i>r</i> = 3. In units of <i>e</i> the pairs are (+⅔, −⅓) and (0, −1).</p>
+<aside class="theorem"><div class="tag">Two independent ways to get three, given the field content</div>
+<p>The directional field in Article 4.3 leaves eleven colour-invariant profiles. Requiring zero response along each of eight colour directions leaves three. Here cancellation forces three <em>active weak doublets</em> within the same upper bound. It rules out assigning all eleven the same active role. Identifying which three to keep takes a <a href="#unique">separate symmetry argument</a>.</p></aside>
+<figure class="plate"><figcaption><span class="tag">Experiment &nbsp; / &nbsp; Charge balance</span><strong>Try to add another lepton family</strong></figcaption>
+<div class="buttons js"><button id="regular" type="button">Observed charges</button><button type="button" id="all">All eleven</button><button id="beyond" type="button">Release the bound</button></div>
+<div class="actions js"><label for="r">Active lepton profiles r</label><input type="range" value="3" min="1" max="15" step="1" id="r"></div>
+<div class="actions js"><label for="a">Quark shift a</label><input type="range" value="0" min="-1" max="1" step="1" id="a"><label for="b">Lepton shift b</label><input type="range" value="0" min="0" max="1" step="1" id="b"></div>
+<div id="chartC"><p>Quark shift 0 gives (+⅔, −⅓). Lepton shift 0 gives (0, −1).</p><p class="balance"><b>9 quark doublets</b> &nbsp; 3 &nbsp; + &nbsp; <b>3 lepton doublets</b> &nbsp; (-3) &nbsp; = &nbsp; <strong>0</strong></p></div><div class="diagnosis" id="noteC" role="status">Mixed anomaly cancels. This is the unique solution within the geometric bound.</div>
+<p class="small">The displayed sum is twice the mixed anomaly sum with the common doublet index removed. Both zero and the geometric bound are required. The slider samples the nearest quark shifts. The inequality above covers every integer.</p></figure>
+<details><summary>How easily can the conclusion change?</summary>
+<p>If extra doublets carry cancelling anomalies, the sum changes. If some profiles are weak singlets, this equation counts only the active ones. Nonuniversal hypercharges replace the two terms by separate sums. Without the upper bound, <i>a</i> = −1, <i>b</i> = 1 and <i>r</i> = 15 solve this particular equation as well. Finally, the count of three quark copies comes from choosing the original scalar field with fixed colour and spin. The proof does not derive the gauge group or the choice of field. The <a href="#anomaly">full anomaly test</a> checks the remaining currents.</p></details></details>
+
+<details id="unique"><summary>Which three of the eleven?</summary><p class="tagline">Assume that the active subspace is invariant under right colour. This identifies the three singlets within the eleven left-colour-invariant candidates.</p>
+<p>Imagine putting a tiny compass in the colour space. At first there are eight ways for the lepton wave to point along colour and three ways for it to point elsewhere. Suppose the weak interaction is allowed to choose three of these eleven patterns, but the choice must make sense without a preferred orientation of that compass. Can it keep even one of the eight?</p>
+<aside class="theorem"><div class="tag">Conditional uniqueness</div>
+<p>Take the eleven profiles per lepton charge counted in Article 4.3. Assume each active subspace is preserved by all <em>right</em> colour rotations. Then the only three-dimensional active subspace consists of the three profiles that vanish along every pure colour direction. This is exactly the condition used to construct the leptons.</p></aside>
+<h3>Two actions of the same group</h3>
+<p>Physical colour changes a point <i>U</i> to <i>VU</i>. A different transformation takes it to <i>UV</i>, with <i>V</i> any SU(3) matrix. These actions commute. The two discrete returns use central colour elements, so right rotations act on the quotient, preserve the return phases and leave the physical colour singlet space invariant. A scalar coefficient in a left colour singlet is independent of <i>U</i>. A directional wave can still contain the eight components of the left-invariant colour coframe.</p>
+<div class="eq">(<i>UV</i>)⁻¹ d(<i>UV</i>) = <i>V</i>⁻¹(<i>U</i>⁻¹ d<i>U</i>)<i>V</i> &emsp; (<i>V</i> constant).</div>
+<p>The spin and electric one-forms stay fixed. Each colour covector has zero extra return exponent, so its coefficient uses the same allowed spin row. After factoring out the common physical spin doublet, the eleven-dimensional multiplicity space under right colour is</p>
+<div class="eq">ℳ = <b>1</b> ⊕ <b>1</b> ⊕ <b>1</b> ⊕ <b>8</b><sub>adjoint</sub>.</div>
+<p>Project any invariant active space onto the last summand. Its image is invariant. The complex adjoint of SU(3) is irreducible, so the image has dimension zero or eight. An image of a three-dimensional space cannot have dimension eight. Its colour projection must vanish, and the space fills the other three dimensions. This proves uniqueness of the subspace. Any unitary mixture of its three waves is still permitted.</p>
+<details><summary>Why the eight cannot split under all rotations</summary>
+<p>Identify the complexified colour covectors with traceless complex 3 × 3 matrices using the invariant trace pairing. Invariance under conjugation implies closure under commutators with every traceless matrix by differentiation and complex linearity. Such a subspace is an ideal of the simple Lie algebra 𝔰𝔩₃(ℂ). To see this directly, commuting repeatedly with a generic traceless diagonal matrix separates the six off-diagonal entries by their distinct nonzero eigenvalues. A nonzero traceless diagonal element also gives an off-diagonal entry by commutation with a matrix unit. From any one matrix unit, commutators with the others generate the diagonal differences and all remaining off-diagonal units.</p></details>
+<h3>Where the new assumption enters</h3>
+<p>The unrestricted electric step commutes with right colour. If both <em>active</em> weak ladders commute with these rotations, their ranges are invariant. It even suffices to require that right colour preserve the doublet subspace. This suffices for the proof. Multiplying the unrestricted step by an arbitrary rank-three projector could destroy that property. A passive relabelling of coordinates alone cannot enforce it.</p>
+<p>The requirement concerns which profiles enter the weak doublets. The fitted quark energy matrices in Article 4.4 generally break right colour symmetry on the copy index. Imposing it on every quark energy would force degeneracy. No such additional symmetry of all interactions is assumed here. Nor have we excluded other weak-singlet fields. We have identified a sufficient rule for the active lepton sector.</p>
+<h3>One geometric equation for both fields</h3>
+<p>Let <i>C</i><sub>R</sub> and <i>C</i><sub>L</sub> be the quadratic colour Casimirs of the two actions, normalized to 4/3 on a triplet. They measure the total squared response to the eight generators on each side. On the two candidate fields here the following single equation implements the selection just found.</p>
+<div class="eq"><strong>(<i>C</i><sub>R</sub> − <i>C</i><sub>L</sub>) Ψ = 0.</strong></div>
+<div class="scroll"><table><caption>Colour responses on the two initial fields, before selecting electric weights</caption><thead><tr><th>Profile</th><th>Left</th><th>Right</th><th>Passes?</th></tr></thead><tbody>
+<tr><th>Quark scalar, triplet</th><td>4/3</td><td>4/3</td><td>Yes</td></tr>
+<tr><th>Lepton, spin and electric components</th><td>0</td><td>0</td><td>Yes</td></tr>
+<tr><th>Lepton, eight colour components</th><td>0</td><td>3</td><td>No</td></tr>
+</tbody></table></div>
+<p>On scalar colour harmonics the two ends of a matrix coefficient carry dual representations with equal quadratic Casimirs. Thus every quark copy passes. On colour-singlet one-forms, right colour acts only on the coframe. Its adjoint eigenvalue is 3, as calculated in Article 4.5. Hence on these candidate fields <i>P</i> = <i>I</i> − (<i>C</i><sub>R</sub> − <i>C</i><sub>L</sub>)/3 obeys <i>P</i>² = <i>P</i>. The electric step commutes with it. This compact expression does not single out the electric charges or spin. Nor is it a projector on arbitrary tensor fields.</p>
+<p>We select the admissible field space first and give it the induced positive inner product. This avoids an unnecessary assumption that all right rotations are isometries of an arbitrary mixed metric. If instead both weak ladders on the full eleven-dimensional space were required to respect right colour and be mutual adjoints, the two summands would have to be orthogonal in that inner product. The finite construction discards the unwanted profiles. Keeping them as additional physical fields would require fresh charge, mass and anomaly checks.</p></details>
+
+<details id="anomaly"><summary>Can we derive neutrino neutrality?</summary><p class="tagline">Start from the conventional chiral fields and the Higgs interaction. This also checks the other gauge anomalies and the global charge assignment.</p>
+<p>The alternative integer test in this appendix assumes a neutral lepton. Try leaving its charge open. We can even set aside the discrete return rule for a moment and let all the hypercharges vary continuously. What will the quantum theory allow?</p>
+<p>Assume equal numbers of quark and lepton families, with the same hypercharges in each family. We can then work with one family and the colour and weak representations in the table below. The weak SU(2)<sub>L</sub> acts on left-handed pairs. The spin SU(2) of the twelve-dimensional space acts on spin projections. These are separate actions. Give one colourless weak Higgs doublet hypercharge <i>h</i> = ½. Its lower component has weak isospin <i>T</i><sub>3</sub> = −½, so a vacuum along that component preserves</p>
+<div class="eq"><i>Q</i>/<i>e</i> = <i>T</i><sub>3</sub> + <i>Y</i>.</div>
+<p>In this calculation write <i>q</i> and ℓ for the two unknown doublet hypercharges. Allow the usual Higgs couplings that generate masses for the up quark, down quark and charged lepton. Each coupling must have total hypercharge zero. For example, the conjugate left quark doublet, Higgs and right down quark contribute −<i>q</i> + <i>h</i> + <i>Y</i><sub>d</sub>. The up coupling uses the conjugate Higgs with hypercharge −<i>h</i>. This fixes all three right-handed charges in terms of the first two unknowns.</p>
+<div class="eq"><i>Y</i><sub>u</sub> = <i>q</i> + <i>h</i>, &emsp; <i>Y</i><sub>d</sub> = <i>q</i> − <i>h</i>, &emsp; <i>Y</i><sub>e</sub> = ℓ − <i>h</i>.</div>
+<h3>Two cancellations fix the two unknowns</h3>
+<p>A gauge anomaly would spoil a gauge symmetry in the quantum theory. With just these fermions, the mixed weak–hypercharge anomaly counts one hypercharge per weak doublet. The mixed gravitational anomaly counts every left-handed fermion, writing each right-handed fermion as its left-handed antiparticle. This reverses its hypercharge and conjugates its colour representation. The two sums must vanish.</p>
+<div class="eq">3<i>q</i> + ℓ = 0,<br>
+6<i>q</i> + 2ℓ − 3<i>Y</i><sub>u</sub> − 3<i>Y</i><sub>d</sub> − <i>Y</i><sub>e</sub> = ℓ + <i>h</i> = 0.</div>
+<p>So ℓ = −½ and <i>q</i> = ⅙. The upper lepton has charge ½ + ℓ = 0. Add both quark charges over three colours and we get +1, exactly balancing the electron. No mass or mixing angle entered the calculation.</p>
+<div class="scroll"><table>
+<caption>One family without a right-handed neutrino. The table gives the fields themselves before conjugating any of them for the anomaly sums.</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">Colour, weak</th><th scope="col"><i>Y</i></th><th scope="col"><i>Q</i>/<i>e</i></th><th scope="col"><i>n</i> = 3<i>Q</i>/<i>e</i></th></tr></thead>
+<tbody>
+<tr><th scope="row">(<i>u</i>, <i>d</i>)<sub>L</sub></th><td>(3, 2)</td><td>⅙</td><td>⅔, −⅓</td><td>2, −1</td></tr>
+<tr><th scope="row"><i>u</i><sub>R</sub></th><td>(3, 1)</td><td>⅔</td><td>⅔</td><td>2</td></tr>
+<tr><th scope="row"><i>d</i><sub>R</sub></th><td>(3, 1)</td><td>−⅓</td><td>−⅓</td><td>−1</td></tr>
+<tr><th scope="row">(ν, <i>e</i>)<sub>L</sub></th><td>(1, 2)</td><td>−½</td><td>0, −1</td><td>0, −3</td></tr>
+<tr><th scope="row"><i>e</i><sub>R</sub></th><td>(1, 1)</td><td>−1</td><td>−1</td><td>−3</td></tr>
+</tbody></table></div>
+<aside><strong>Now release the equal-family assumption.</strong> Each quark family contributes 6<i>q</i> − 3<i>Y</i><sub>u</sub> − 3<i>Y</i><sub>d</sub> = 0 to the gravitational sum by itself. With three quark profiles and <i>r</i> active lepton profiles the sum is therefore <i>r</i>(ℓ + ½). For any positive <i>r</i> this forces the upper lepton to be neutral. In the alternative integer calculation we now have <i>b</i> = 0 and <i>r</i> = 3 + 18<i>a</i>. The range 1 through 11 leaves only <i>r</i> = 3. Thus the minimal chiral field content and Higgs couplings let us drop the initial neutrality assumption.</aside>
+<details><summary>Do the other gauge anomalies cancel?</summary>
+<p>For the cubic colour anomaly the two left-handed triplets cancel the two conjugate triplets, giving 2 − 1 − 1 = 0. The mixed colour–hypercharge coefficient is proportional to 2<i>q</i> − <i>Y</i><sub>u</sub> − <i>Y</i><sub>d</sub> = 0. Terms with a single generator of either simple group vanish by tracelessness. The weak doublet has zero symmetric cubic trace. For the three-hypercharge diagram, expanding the cubes gives</p>
+<div class="eq">6<i>q</i>³ + 2ℓ³ − 3<i>Y</i><sub>u</sub>³ − 3<i>Y</i><sub>d</sub>³ − <i>Y</i><sub>e</sub>³<br>
+= (ℓ + <i>h</i>)³ − 6<i>h</i>²(3<i>q</i> + ℓ) = 0.</div>
+<p>Thus the cubic equation could replace the gravitational one here. A separate global test concerns the sign of the fermion integral under a large weak gauge transformation. Each left-handed doublet contributes a factor −1. Three colours and one lepton give (−1)<sup>4</sup> = +1, so the Witten anomaly cancels. The Higgs is a scalar and contributes to none of these fermion sums. Any number of identical complete families passes these tests.</p>
+<p class="small">For the anomaly conditions and the Yukawa couplings see David Tong, <i>The Standard Model</i>, <a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel4.pdf#page=14">§4.1.3</a> and <a href="https://davidtong.org/pdfs/teaching/standard-model/standardmodel5.pdf#page=3">§§5.1.1–5.1.2</a>.</p>
+</details>
+<aside class="theorem"><div class="tag">What changes for a Dirac neutrino?</div>
+<p>Return to equal numbers of quark and lepton families. Add one right-handed colour and weak singlet per family. Leave its hypercharge <i>Y</i><sub>N</sub> open. A Dirac coupling to the conjugate Higgs requires <i>Y</i><sub>N</sub> = ℓ + <i>h</i>. The extra conjugate fermion subtracts <i>Y</i><sub>N</sub> from the gravitational sum and <i>Y</i><sub>N</sub>³ from the cubic sum. Now both vanish for <em>every</em> ℓ with 3<i>q</i> + ℓ = 0.</p>
+<p>The local equations allow <i>Y</i> = <i>Y</i><sub>standard</sub> + ε(<i>B</i> − <i>L</i>), where baryon number minus lepton number is ⅓ for quarks, −1 for leptons and zero for the Higgs. Both neutrino chiralities then carry charge −ε<i>e</i>. Requiring a truly sterile right-handed neutrino, or allowing a gauge-invariant bare Majorana mass for it, fixes ε = 0. Without the angular selection law or another condition fixing the charge, neutrality of the added singlet is an input in the sterile Dirac case. Measurements set limits on departures from it.</p>
+<p class="small">See <a href="https://arxiv.org/pdf/hep-ph/9209259#page=7">Foot, Lew and Volkas, Eq. (16)</a>, with twice our hypercharge normalization, and the <a href="https://pdg.lbl.gov/2025/listings/rpp2025-list-neutrino-prop.pdf#page=17">Particle Data Group limits on neutrino charge</a>. Family universality matters. With independent family charges, further differences of lepton numbers can survive for some choices of interactions.</p>
+</aside>
+<h3>Where the earlier return rule reappears</h3>
+<p>Use the integer weight <i>y</i> = 6<i>Y</i> for the hypercharge circle and put ζ = exp(2π<i>i</i>/3). In colour, weak and hypercharge order, try the simultaneous transformation (ζ<i>I</i><sub>3</sub>, −<i>I</i><sub>2</sub>, exp(<i>i</i>π/3)). Let the colour centre act by ζ<sup>τ</sup>. The weak centre acts by exp(2π<i>iT</i><sub>3</sub>). On each component the combined phase is</p>
+<div class="eq">exp[2π<i>i</i>(τ/3 + <i>T</i><sub>3</sub> + <i>Y</i>)] = exp[2π<i>i</i>(τ + <i>n</i>)/3].</div>
+<p>It equals one for every entry in the table. Quarks have τ = 1 and <i>n</i> = 2 or −1. Leptons have τ = 0 and <i>n</i> divisible by three. The Higgs components have <i>n</i> = 3 and 0. Gauge fields in the adjoint are insensitive to the centre.</p>
+<p>This is precisely the earlier <i>h</i><sub>2</sub> return test. It checks the electric and colour assignments once we supply the weak multiplets. The twelve-dimensional space by itself supplies neither those chiral multiplets nor the electroweak gauge group. The listed fields permit a <a href="https://arxiv.org/pdf/1705.01853#page=10">quotient by this order-six centre subgroup or any of its subgroups</a>. Their charges alone leave that choice open.</p>
+<details><summary>Does the continuous freedom in ε survive a fixed circle?</summary>
+<p>The anomaly equations are local. A compact circle with the specified normalization also requires integer <i>y</i>. The shifts of <i>y</i> are 2ε for quarks and −6ε for leptons, so 2ε must be integral. If we also impose the full order-six quotient, the shifts must be multiples of six. This leaves ε in 3ℤ. These extra global assumptions turn a continuous ambiguity into a discrete one.</p>
+</details></details>
+
+<details id="electric-rule"><summary>How little winding can a doublet carry?</summary><p class="tagline">Test electric winding alone. This version is weaker than the paired colour path and illustrates the effect of allowing extra charge assignments.</p>
+<p>Imagine two waves on the electric circle. Count their turns with a sign for direction. The pair (2, 5) has the right spacing for a weak transition. Subtract three turns from both and we get (−1, 2). The spacing stays the same. Both waves now turn less. Why start with the more complicated pair?</p>
+<aside class="theorem"><div class="tag">Proposed rule for elementary doublets</div>
+<p>Keep a pair only if no common shift by a multiple of three reduces its <em>total absolute winding</em>. Apply this test within each return class before assigning the weak action. It compares candidate fields. A real transition between the two assignments would change electric charge.</p></aside>
+<p>List the <em>lower</em> electric weight first. In this section ℓ denotes that weight. The step is multiplication by <i>T</i> = exp(−3<i>i</i>θ), so the pair is (ℓ, ℓ + 3). Both return phases survive any common integer power of <i>T</i>, including on mixed circuits with repeated trips. The first return has no electric turn. On the second the extra phase is exp(−2π<i>i</i>) = 1. Spin, colour and the type of field stay fixed.</p>
+<h3>One inequality tests the entire tower</h3>
+<p>By the triangle inequality |ℓ| + |ℓ + 3| ≥ 3. Equality holds exactly when the pair straddles zero or touches it. Every residue class reaches equality. One partner can wind more as the total falls. For example (−4, −1) becomes (−1, 2). The same winners minimize the sum of squared electric derivatives on two unit profiles, in angular units.</p>
+<div class="eq"><i>D</i>(ℓ) = ℓ² + (ℓ + 3)²,<br>
+<i>D</i>(ℓ − 3) − <i>D</i>(ℓ) = −12ℓ, &emsp; <i>D</i>(ℓ + 3) − <i>D</i>(ℓ) = 12(ℓ + 3).<br>
+<strong>−3 ≤ ℓ ≤ 0.</strong></div>
+<p>The differences increase along the tower, so neighbouring comparisons suffice. This cost is a trace over a complete pair and is unchanged by a change of basis within it. It measures winding alone. A mixed metric, a background phase offset or fitted energy matrices can rank the pairs differently.</p>
+<div class="scroll"><table>
+<caption>All three residue classes of the lower weight. A different electric return phase can change which class a field uses.</caption>
+<thead><tr><th>Return class ℓ mod 3</th><th>Minimum pair(s)</th><th><i>D</i></th><th>Field for the chosen returns</th></tr></thead>
+<tbody>
+<tr><th>2</th><td>(−1, 2)</td><td>5</td><td>Quark triplet</td></tr>
+<tr><th>1</th><td>(−2, 1)</td><td>5</td><td>Conjugate triplet</td></tr>
+<tr><th>0</th><td>(−3, 0) or (0, 3)</td><td>9</td><td>Colour singlet</td></tr>
+</tbody></table></div>
+<p>The unwanted quark charges −4/3 and +5/3 first occur in (−4, −1) and (2, 5), of costs 17 and 29. For leptons the rule gives a neutral member automatically. The sign of the charged partner remains open. Conjugation sends (ℓ, ℓ + 3) to (−ℓ − 3, −ℓ) and conjugates the field’s return phase. A conjugate particle does not count as a second independent left-handed matter doublet.</p>
+<h3>Can different families choose different signs?</h3>
+<p>Allow both orientations in the same lepton field. Let <i>r</i>₋ and <i>r</i>₊ count the doublets containing a negative or a positive charged lepton, respectively. Their neutral components have opposite weak isospin projections. They occupy disjoint subspaces of the same eleven neutral copies. With three quark copies of three colours, and no other contributions to the mixed weak anomaly,</p>
+<div class="eq">9(1/6) − <i>r</i>₋/2 + <i>r</i>₊/2 = 0, &emsp; <i>r</i>₋ + <i>r</i>₊ ≤ 11.</div>
+<p>Thus <i>r</i>₋ − <i>r</i>₊ = 3 and <i>r</i>₋ ≤ 7. Assume right colour rotations preserve each active neutral isospin subspace separately. The <a href="#unique">three singlets and one irreducible eight</a> then force <i>r</i>₋ ≤ 3. Any nonzero projection onto the eight would require at least eight dimensions. Consequently <strong>(<i>r</i>₋, <i>r</i>₊) = (3, 0)</strong>. Transport by the electric step gives the same three charged profiles. This version drops family universality for the lepton charges. Invariance of the combined active subspace alone is a weaker premise.</p>
+<details><summary>What if the half-turn pairing was fixed first?</summary>
+<p>Article 4.5 pairs odd lower weights with even upper ones. Only shifts by six preserve that prescription. Minimizing <i>D</i> in the restricted towers still selects (−1, 2) and (−3, 0). Reversing the pairing on both matter fields instead selects (−4, −1) and (0, 3). Their hypercharges are −5/6 and +½. The mixed anomaly would require fifteen lepton doublets. Testing all adjacent pairs first avoids choosing a parity in advance.</p></details>
+<details><summary>Why charge conservation and anomaly cancellation alone leave extra pairs</summary>
+<p>Give every member its own right-handed weak singlet of matching electric charge. Keep three families and use quarks (5, 8) and leptons (−21, −18). Both pass the odd-lower rule. Their hypercharges satisfy 3(13/6) − 13/2 = 0. For a doublet of hypercharge <i>Y</i> the two singlets have hypercharges <i>Y</i> ± ½. The gravitational sum vanishes and the cubic sum is 2<i>Y</i>³ − (<i>Y</i> + ½)³ − (<i>Y</i> − ½)³ = −3<i>Y</i>/2. Thus the cubic anomaly cancels too. Colour is vectorlike and there are twelve weak doublets. This is an example of the <a href="https://arxiv.org/pdf/hep-ph/9209259#page=7">charge freedom with both singlets</a>. It has no neutral lepton. The winding rule puts these pairs outside the elementary class. The example shows how much freedom is left by the anomaly equations alone.</p></details></details>
+
+<details id="colour-rule"><summary>Can one missing harmonic fix the colour of matter?</summary><p class="tagline">Test colour alone at fixed electric weight. This route exposes why the second harmonic matters.</p>
+<p>Choose two colours. Turn the phase of one forward while turning the other backward. A triplet has one component that follows each turn and a third that stays still. A wave carrying two copies of the first colour can turn twice as fast. Could we detect every unwanted colour multiplet by looking only for that second harmonic?</p>
+<aside class="theorem"><div class="tag">Proposed rule for elementary matter</div>
+<p>Use the primitive circuit <i>Z</i>(<i>t</i>) = diag(exp(<i>it</i>), 1, exp(−<i>it</i>)), with 0 ≤ <i>t</i> ≤ 2π. The parameter <i>t</i> is an angle. In a complete colour representation ρ require</p>
+<div class="eq"><i>P</i>₂ = (1/2π) ∫₀<sup>2π</sup> exp(−2<i>it</i>) ρ(<i>Z</i>(<i>t</i>)) d<i>t</i> = 0.</div>
+<p>This condition leaves exactly singlets, triplets and conjugate triplets, in any number of copies. The absence of that harmonic is a model premise. The classification follows from SU(3).</p></aside>
+<p>The integral tests a whole multiplet. A single component could be stationary even in an octet. Conjugating the loop conjugates the projector, so vanishing on the full multiplet tests every orientation. The conjugates of the generator span all eight colour directions, since their span is a nonzero ideal in the simple Lie algebra. Longer paths remain allowed. On an <i>m</i>-fold traversal the test uses the harmonic 2<i>m</i> relative to the traversal parameter. Counting a triplet’s second trip as its second harmonic would wrongly discard it.</p>
+<h3>Why a higher harmonic cannot skip the second</h3>
+<p>In a finite irreducible multiplet with nonnegative integer labels (<i>a</i>, <i>b</i>), use the two commuting generators <i>H</i>₁ = diag(1, −1, 0) and <i>H</i>₂ = diag(0, 1, −1). The loop generator is their sum. The highest weight vector has eigenvalues (<i>a</i>, <i>b</i>), so its frequency is <i>a</i> + <i>b</i>. Follow any simultaneous eigenvector <i>w</i> at positive frequency <i>k</i> = <i>r</i>₁ + <i>r</i>₂. At least one <i>r</i>ᵢ is positive.</p>
+<p>Take the corresponding simple lowering matrix <i>F</i>₁ = <i>E</i>₂₁ or <i>F</i>₂ = <i>E</i>₃₂ in the representation, with <i>E</i>ᵢⱼ denoting a matrix unit. In a unitary realization [<i>F</i>ᵢ†, <i>F</i>ᵢ] = <i>H</i>ᵢ. Hence</p>
+<div class="eq">‖<i>F</i>ᵢ<i>w</i>‖² = ‖<i>F</i>ᵢ†<i>w</i>‖² + <i>r</i>ᵢ ‖<i>w</i>‖² &gt; 0.</div>
+<p>Both lowering matrices decrease the frequency by exactly one. Starting anywhere above two, repeat until two is reached. Thus every multiplet with <i>a</i> + <i>b</i> ≥ 2 fails. The three smaller possibilities pass by inspection. This argument works separately on every irreducible summand. The invariant inner product used in this proof can be obtained by group averaging and places no isometry condition on the fitted energy law.</p>
+<div class="scroll"><table><caption>The second return requires <i>n</i> + <i>a</i> − <i>b</i> ≡ 0 modulo three</caption>
+<thead><tr><th>Representation</th><th>Labels</th><th>Possible <i>n</i> mod 3</th><th>Highest harmonic</th><th>Passes?</th></tr></thead><tbody>
+<tr><th>Singlet</th><td>(0, 0)</td><td>0</td><td>0</td><td>Yes</td></tr>
+<tr><th>Triplet</th><td>(1, 0)</td><td>2</td><td>1</td><td>Yes</td></tr>
+<tr><th>Antitriplet</th><td>(0, 1)</td><td>1</td><td>1</td><td>Yes</td></tr>
+<tr><th>Conjugate sextet</th><td>(0, 2)</td><td>2</td><td>2</td><td>No</td></tr>
+<tr><th>Octet</th><td>(1, 1)</td><td>0</td><td>2</td><td>No</td></tr>
+<tr><th>Decuplet</th><td>(3, 0)</td><td>0</td><td>3</td><td>No</td></tr>
+</tbody></table></div>
+<p>The conjugate sextet passes the same centre test as a quark. The octet passes the same test as a lepton. The missing harmonic separates them. At fixed electric weight the left test now fixes physical colour. The electric step changes <i>n</i> by three and preserves this assignment. The rule cannot distinguish −1 from 2 or 5.</p>
+<h3>Can we use the same test twice?</h3>
+<p>Yes, with an explicit extension of the premise. Apply the test also to the span of all right colour rotations of a candidate profile. Quark scalar rows carry the dual triplet and all pass. For a physical colour singlet the eleven directional lepton profiles transform on the right as three singlets and an octet. This second application keeps precisely the three basic profiles. It supplies an alternative to using the anomaly count and invariance to select them. The two arguments share the same representation content.</p>
+<details><summary>One directed colour step and an independent character check</summary>
+<p>Equivalently require <i>E</i>₁₃² = 0 on each complete matter multiplet. The root SU(2) generated by <i>E</i>₁₃, <i>E</i>₃₁ and <i>H</i>₁ + <i>H</i>₂ contains a string of highest weight <i>a</i> + <i>b</i>. When that weight is at least two, raising twice from two steps below the top succeeds. The three surviving representations obey the square-zero rule directly. It restricts the internal matrix for one directed change. Physical scattering can involve many gluons.</p>
+<p>A gluon acts on colour matrices by commutators. The matrix <i>E</i>₁₃ itself transforms with frequency two under conjugation by <i>Z</i>. Gauge fields, composite products and intermediate currents must be allowed such components. Applying the matter rule to every field would remove the gluon octet.</p>
+<p>For an independent check put <i>z</i> = exp(<i>it</i>) and <i>d</i> = <i>a</i> + <i>b</i>. The trace χ of the loop action counts frequencies by their multiplicities. The <a href="https://damtp.cam.ac.uk/user/ho/GNotes.pdf#page=192">Cambridge group theory notes, §7.3, equations (7.45) and (7.80)</a> give the weight shifts and character used here.</p>
+<div class="eq"><i>z</i><sup>d</sup> χ(<i>z</i>, 1, <i>z</i>⁻¹) = [(1 − <i>z</i><sup>a+1</sup>)(1 − <i>z</i><sup>b+1</sup>)(1 − <i>z</i><sup>d+2</sup>)] / [(1 − <i>z</i>)²(1 − <i>z</i>²)].</div>
+<p>The coefficient at degree <i>d</i> + 2 is the rank of the second-harmonic projector. The accompanying script expands this identity using integer arithmetic. The lowering argument covers arbitrarily large labels.</p></details></details>
+
+<details id="select"><summary>Can one equation pick out exactly the fermion profiles?</summary><p class="tagline">Compare the earlier fourth-order equation, which specifies its roots explicitly. It is a check on the final inventory.</p>
+<p>A down quark and an up quark differ by one full unit of electric charge. Add another unit to the up quark and the return conditions still hold. An electric weight of 5 passes just as well as −1 and 2. To stop after two charges we need a further rule. Here is one exact choice whose physical content can be checked.</p>
+<h3>Two fields on the same space</h3>
+<p>Write <i>g</i> = (<i>S</i>, <i>U</i>, exp(<i>i</i>θ)) in SU(2)<sub>spin</sub> × SU(3)<sub>colour</sub> × U(1)<sub>electric</sub>. With ζ = exp(2π<i>i</i>/3), identify points differing by either right translation</p>
+<div class="eq"><i>h</i>₁ = (diag(ζ, ζ⁻¹), ζ<i>I</i>₃, 1), &emsp; <i>h</i>₂ = (<i>I</i>₂, ζ<i>I</i>₃, ζ).</div>
+<p>Use the complex scalar profile of Article 4.1 for quarks. Both right translations leave it unchanged. For leptons use the complex one-form β of Article 4.3. It is invariant under left colour rotations and gives zero on each of the eight colour directions. Together these conditions make it <em>basic</em> for colour. Its pullbacks obey <i>R</i><sub>h₁</sub><sup>*</sup>β = ζ⁻¹β and <i>R</i><sub>h₂</sub><sup>*</sup>β = β. These field choices are part of the model. We can either stipulate the basic condition or use the preceding count and right colour premise to select it.</p>
+<p>Let <i>J</i>² and <i>C</i>₂ be the sums of squares of the Hermitian generators of the <em>left</em> spin and colour actions, with 2 tr(<i>T</i><sub>i</sub><i>T</i><sub>j</sub>) = δ<sub>ij</sub> in each defining representation. On a form the action includes its covector. Let <i>N</i> = <i>i</i>∂<sub>θ</sub>, with eigenvalue <i>n</i> = 3<i>Q</i>/<i>e</i> on exp(−<i>in</i>θ). Impose the following three conditions simultaneously.</p>
+<div class="scroll"><table>
+<caption>Each entry in the last three columns acts on the whole profile</caption>
+<thead><tr><th>Field</th><th>Spin <i>J</i>²</th><th>Colour <i>C</i>₂</th><th>Electric polynomial that must vanish</th></tr></thead>
+<tbody>
+<tr><th>Quark scalar</th><td>¾</td><td>4/3</td><td>(<i>N</i> + 1)(<i>N</i> − 2)</td></tr>
+<tr><th>Lepton one-form</th><td>¾</td><td>0</td><td><i>N</i>(<i>N</i> + 3)</td></tr>
+</tbody></table></div>
+<p>This formulation uses the basic lepton form and the oriented charges of the retained sector. The spin eigenvalue <i>j</i>(<i>j</i> + 1) fixes <i>j</i> = ½. For colour labels (<i>a</i>, <i>b</i>) the eigenvalue is (<i>a</i>² + <i>ab</i> + <i>b</i>² + 3<i>a</i> + 3<i>b</i>)/3. Only (1, 0) and (0, 1) give 4/3. These are the triplet and antitriplet. The second return distinguishes them. It requires <i>n</i> + <i>a</i> − <i>b</i> ≡ 0 modulo three. Both quark roots select the triplet.</p>
+<h3>Where each factor of three enters</h3>
+<p>In a left-invariant frame a spin doublet has two possible coefficient rows <i>f</i><sub>±</sub> = (<i>S</i>⁻¹ξ)<sub>±</sub>, with right exponents <i>k</i> = ±1. Varying ξ gives both physical spin projections in <em>each</em> row. For a quark, <i>k</i> + 1 ≡ 0 selects the minus row. All three right rows of <i>U</i>⁻¹ survive because the colour endpoint is central. Each row carries the full left colour triplet.</p>
+<p>For leptons let σ₁, σ₂, σ₃ be the left-invariant spin coframe dual to <i>i</i> times the Pauli matrices divided by two. The directions σ₃, <i>d</i>θ, σ₁ − <i>i</i>σ₂ and σ₁ + <i>i</i>σ₂ add right exponents <i>p</i> = 0, 0, 2 and −2 respectively. The first return now requires <i>k</i> + <i>p</i> ≡ 1. The three surviving patterns, with the electric factor understood, are</p>
+<div class="eq"><i>f</i><sub>+</sub> σ₃, &emsp; <i>f</i><sub>+</sub> <i>d</i>θ, &emsp; <i>f</i><sub>−</sub> (σ₁ − <i>i</i>σ₂).</div>
+<p>The coframe is fixed by left translations. Its extra right exponent enters the return test without adding another left spin. These counts exhaust the possibilities. Evaluating a family of profiles transforming in a given left representation at the identity fixes a row for each coframe component. Left translation then gives its value everywhere by applying that row to the inverse representation matrix.</p>
+<div class="scroll"><table>
+<caption>Complex dimensions of the joint solution space before conjugation</caption>
+<thead><tr><th>Sector</th><th>Weights <i>n</i></th><th>Copies per weight</th><th>Left spin × colour</th><th>Total</th></tr></thead>
+<tbody>
+<tr><th>Down and up types</th><td>−1, 2</td><td>3</td><td>2 × 3</td><td>36</td></tr>
+<tr><th>Charged leptons and neutrinos</th><td>−3, 0</td><td>3</td><td>2 × 1</td><td>12</td></tr>
+</tbody></table></div>
+<p>Thus there are <strong>24 spin doublets, or 48 complex profile components</strong>, counting colour. To use these profiles for a Weyl field, identify the two rotation components with the Weyl spin index. Tensoring in a second independent spin doublet would give spin 0 and 1. The profile count alone determines neither Lorentz chirality nor the presence of a right-handed neutrino.</p>
+<p>Complex conjugation reverses <i>n</i>, exchanges colour triplets with antitriplets and conjugates the lepton return phase. Even at <i>n</i> = 0 the conjugate lepton line has phase ζ. Conjugate profiles give the corresponding antiparticle transformations without a new set of generation parameters.</p>
+<details><summary>A single positive operator and the gap above its kernel</summary>
+<p>In each row let <i>c</i> be the chosen colour eigenvalue and <i>P</i> the electric polynomial. The three operators commute. With normalized invariant volume the equation</p>
+<div class="eq">[(<i>J</i>² − ¾)² + (<i>C</i>₂ − <i>c</i>)² + <i>P</i>(<i>N</i>)²] Ψ = 0</div>
+<p>is equivalent to all three conditions, since the inner product with Ψ is the sum of three squared norms. The highest derivative terms give a sum of fourth powers of the spin, colour and electric covector lengths. It is positive in every nonzero direction, so this operator is elliptic. For basic forms one can equivalently work on the four-dimensional colour quotient.</p>
+<p>Missing the selected spin costs at least (¾)². Missing the colour eigenvalue costs at least (4/3)². An integer outside either pair of electric roots gives |<i>P</i>(<i>n</i>)| ≥ 2. Across both fields the exact gap above zero is 9/16, attained by the neutral spin-zero form σ₁ + <i>i</i>σ₂. Its right exponent −2 passes the twisted return. For the quark scalar alone spin zero fails at the chosen triplet charges, so the first allowed change is to spin 1 and the gap is 25/16.</p>
+</details>
+<aside><strong>What if this polynomial is used alone?</strong> The anomaly calculation can explain the choice of charge pairs under its hypotheses. Restricting all fermion profiles to these pairs, spins and colour representations is an extra assumption. The new mixed-path calculation gives the same oriented profiles under different assumptions. The 9/16 comparison in this appendix concerns a different operator on a different starting space from the 2/9 calculation. Adding a finite energy penalty leaves the other harmonics present. The gap is dimensionless and predicts no particle mass.</aside></details>
+
+</section>
+<section id="sources">
+<div class="part"><span>15 &nbsp; / &nbsp; Reproduce the tests</span><a href="#start">Contents ↑</a></div>
+<h2>Reproduce the calculations</h2><p>The scan covers 112,476 allowed combinations of labels and coframe components, with twice the spin from 1 to 11 in odd steps, both colour labels from 0 to 8 and lower electric weights from −12 to +12. It includes coloured one-forms and both orientations. The scan uses integer arithmetic. The proofs cover unbounded labels.</p><p>The formulas above give the argument. These independent numerical and finite algebra checks catch transcription, normalization and sign errors. They do not establish the physical premises. Use Python 3.10 or later with assertions enabled. The scripts use the standard library and work offline.</p><details><summary>Both mixed paths and the 2/9 separation &nbsp; · &nbsp; check_returns.py</summary><pre><code>&quot;&quot;&quot;Article 4.6. Joint selector, integer arithmetic in units of 1/36.
+Python 3.10+, assertions enabled. Analytic estimates cover the full spectrum.
+&quot;&quot;&quot;
+from collections import Counter
+from fractions import Fraction as F
+from itertools import product
+
+def dim(u):
+    a,b = u
+    return (a+1)*(b+1)*(a+b+2)//2
+
+def c3(u):
+    a,b = u
+    return a*a+a*b+b*b+3*(a+b)
+
+def tensor(u,bar=False):
+    a,b=u
+    if bar:
+        yield from ((y,x) for x,y in tensor((b,a)))
+    else:
+        yield a+1,b
+        if a: yield a-1,b+1
+        if b: yield a,b-1
+
+def adjoint(u):
+    # 8 = 3 x 3bar minus 1. Exchange of both Dynkin labels only
+    # conjugates the product and does not change dimensions or Casimirs.
+    r=Counter(w for v in tensor(u) for w in tensor(v,True))
+    r[u]-=1
+    assert min(r.values())&gt;=0
+    assert sum(dim(w)*m for w,m in r.items())==8*dim(u)
+    return list(r.elements())
+
+def components(u,field):
+    if field==&#x27;F&#x27;:
+        return [(&#x27;scalar&#x27;,0,u)]
+    return [(&#x27;axis&#x27;,0,u),(&#x27;electric&#x27;,0,u),(&#x27;minus&#x27;,2,u),(&#x27;plus&#x27;,-2,u)]+[
+       (&#x27;vertical&#x27;,0,v) for v in adjoint(u)]
+
+def values(field,J,t,u,v,n):
+    # J denotes twice j. u and v give colour labels up to conjugacy.
+    return (3*(J*(J+2)-3),4*t*t+2*c3(v)-(12 if field==&#x27;F&#x27; else 4),
+            8*n*(n+3)+4*c3(u))
+
+def angles(u,n):
+    # Restrict the left representation to the mixed colour/electric circle.
+    # GL(3) top row (a+b,b,0). Interlacing U(2) labels determine the
+    # third occupation. Each U(2) row has i-j+1 states.
+    a,b=u
+    h=Counter()
+    for i in range(b,a+b+1):
+        for j in range(b+1):
+            m=F(n+a+2*b,3)-(a+2*b-i-j)
+            assert m.denominator==1
+            h[int(m)]+=i-j+1
+    return h
+
+all_colours=list(product(range(9),repeat=2))
+for u in all_colours:
+    for n in range(-12,13):
+        if (n+u[0]-u[1])%3: continue
+        spec=angles(u,n)
+        assert sum(spec.values())==dim(u)
+        total=sum(2*m*(m+1)*freq for m,freq in spec.items())
+        assert F(total,dim(u))==F(2*n*(n+3)+c3(u),9)
+        assert min(spec)==(n-2*u[0]-u[1])//3
+        assert max(spec)==(n+u[0]+2*u[1])//3
+
+ker=Counter()
+least={&#x27;F&#x27;:10**6,&#x27;beta&#x27;:10**6}
+count=0
+for field in (&#x27;F&#x27;,&#x27;beta&#x27;):
+  for u in all_colours:
+    tau=u[0]-u[1]
+    for name,p,v in components(u,field):
+      assert (v[0]-v[1]-tau)%3==0
+      for J in range(1,12,2):
+       for k in range(-J,J+1,2):
+        t=k+p
+        if (t+tau-int(field==&#x27;beta&#x27;))%3: continue
+        for n in range(-12,13):
+            if (n+tau)%3: continue
+            count+=1
+            costs=values(field,J,t,u,v,n)
+            assert min(costs)&gt;=0
+            score=sum(costs)
+            if score:
+                least[field]=min(least[field],score)
+                assert score&gt;=8
+            else:
+                assert J==1 and name!=&#x27;vertical&#x27;
+                ker[field,u,n]+=dim(v)
+assert ker=={(&#x27;F&#x27;,(1,0),-1):3, (&#x27;F&#x27;,(0,1),-2):3,
+             (&#x27;beta&#x27;,(0,0),-3):3, (&#x27;beta&#x27;,(0,0),0):3}
+assert least[&#x27;beta&#x27;]==8
+assert values(&#x27;beta&#x27;,1,-1,(0,1),(0,1),-2)==(0,8,0)
+assert values(&#x27;beta&#x27;,1,1,(0,0),(1,1),-3)==(0,18,0)
+assert values(&#x27;beta&#x27;,1,1,(1,1),(0,0),-3)==(0,0,36)
+assert values(&#x27;F&#x27;,3,-1,(1,0),(1,0),-1)==(36,0,0)
+assert values(&#x27;F&#x27;,1,-1,(1,0),(1,0),2)==(0,0,96)
+assert values(&#x27;F&#x27;,1,-1,(1,0),(1,0),-4)==(0,0,48)
+assert values(&#x27;F&#x27;,1,1,(2,0),(2,0),-2)==(0,12,24)
+assert [(m,p) for m in range(4) for p in range(4-m) if 3-m+p==0]==[(3,0)]
+print(&#x27;Allowed sample blocks:&#x27;,count)
+print(&#x27;Surviving copies by field, representation and lower weight:&#x27;,ker)
+print(&#x27;Sample minimum positive cost by field:&#x27;,{k:F(v,36) for k,v in least.items()})
+print(&#x27;Charge orientations and all harmonic tests passed.&#x27;)</code></pre></details><details><summary>Propagation and spin preservation &nbsp; · &nbsp; check_spin.py</summary><pre><code>&quot;&quot;&quot;Article 4.6. Spin from first-order propagation. Standard Python 3.&quot;&quot;&quot;
+from itertools import product
+
+
+def make(n,f):
+    return [[f(i,j) for j in range(n)] for i in range(n)]
+
+
+def eye(n):
+    return make(n,lambda i,j:int(i==j))
+
+
+def scale(x,A):
+    return [[x*z for z in row] for row in A]
+
+
+def add(*AA):
+    return [[sum(xs) for xs in zip(*rows)] for rows in zip(*AA)]
+
+
+def mul(A,B):
+    return [[sum(a*b for a,b in zip(r,c)) for c in zip(*B)] for r in A]
+
+
+def tensor(A,B):
+    m=len(B)
+    return make(len(A)*m,lambda i,j:A[i//m][j//m]*B[i%m][j%m])
+
+
+def bracket(A,B,sign=-1):
+    return add(mul(A,B),scale(sign,mul(B,A)))
+
+
+def eps(i,j,k):
+    return (j-i)*(k-j)*(k-i)//2
+
+
+def dot(x,A):
+    return add(*(scale(c,a) for c,a in zip(x,A)))
+
+
+def norm_squared(A):
+    return add(*(mul(a,a) for a in A))
+
+
+def rotation_test(alpha,J,spin_preserved):
+    n=len(J[0])
+    I,Z=eye(n),scale(0,eye(n))
+    s=[scale(-.5j,mul(alpha[(i+1)%3],alpha[(i+2)%3])) for i in range(3)]
+    J2=norm_squared(J)
+    R=[add(j,scale(-1,k)) for j,k in zip(J,s)]
+    for i,j in product(range(3),repeat=2):
+        delta=int(i==j)
+        assert bracket(alpha[i],alpha[j],1)==scale(2*delta,I)
+        assert bracket(s[i],s[j],1)==scale(.5*delta,I)
+        e=[1j*eps(i,j,k) for k in range(3)]
+        assert bracket(J[i],J[j])==dot(e,J)
+        assert bracket(J[i],alpha[j])==dot(e,alpha)
+        assert bracket(R[i],alpha[j])==Z
+        assert bracket(s[j],bracket(J2,s[i]),1)==dot(e,R)
+    for p in [(1,0,0),(0,1,0),(0,0,1),(2,-3,6)]:
+        A=dot(p,alpha)
+        assert mul(A,A)==scale(sum(x*x for x in p),I)
+    assert all(bracket(J2,a)==Z for a in alpha)==spin_preserved
+    if spin_preserved:
+        assert J==s and J2==scale(.75,I)
+    return J2
+
+
+sigma=[[[0,1],[1,0]],[[0,-1j],[1j,0]],[[1,0],[0,-1]]]
+for copies in (1,3,9):
+    J=[tensor(scale(.5,s),eye(copies)) for s in sigma]
+    for sign in (-1,1):
+        rotation_test([scale(2*sign,j) for j in J],J,True)
+
+# Chiral velocities and a mass term exchanging the two signs.
+alpha=[tensor(sigma[2],s) for s in sigma]
+J=[tensor(eye(2),scale(.5,s)) for s in sigma]
+rotation_test(alpha,J,True)
+Gamma=scale(-1j,mul(alpha[0],mul(alpha[1],alpha[2])))
+B=tensor(sigma[0],eye(2))
+assert Gamma==tensor(sigma[2],eye(2))
+assert all(bracket(B,a,1)==scale(0,eye(4)) for a in alpha+[Gamma])
+
+# Six components with the same wavefront speed but mixed spin.
+L=[make(3,lambda r,c:-1j*eps(i,r,c)) for i in range(3)]
+alpha=[tensor(s,eye(3)) for s in sigma]
+J=[add(scale(.5,a),tensor(eye(2),l)) for a,l in zip(alpha,L)]
+J2=rotation_test(alpha,J,False)
+assert bracket(J2,alpha[2])!=scale(0,eye(6))
+P3=add(J2,scale(-.75,eye(6)))  # Three times the spin-3/2 projector
+assert mul(P3,P3)==scale(3,P3) and sum(P3[i][i] for i in range(6))==12
+assert mul(J2,P3)==scale(3.75,P3)
+
+# d=twice spin, k=twice right projection. Count covectors separately.
+def rows(d,powers,required):
+    return [(k,p) for k in range(-d,d+1,2) for p in powers
+            if (k+p-required)%3==0]
+
+
+for d in range(32):
+    assert all(abs(k)==1 for k in range(-d,d+1,2))==(d==1)
+assert rows(1,[0],-1)==rows(3,[0],-1)==[(-1,0)]
+for extras in (0,8):
+    assert len(rows(1,[0,0,2,-2]+[0]*extras,1))==3+extras
+assert rows(0,[0,0,2,-2],1)==[(0,-2)]
+print(&quot;Cone, spin selection, mass exchange, mixed-spin counterexample and return rows passed.&quot;)</code></pre></details><details><summary>The mirror test and the HERA ratio &nbsp; · &nbsp; check_chirality.py</summary><pre><code>&quot;&quot;&quot;Article 4.6. Test Higgs ranks, signed doublets and beam asymmetry.
+Uses standard Python 3.10+ with assertions enabled.
+&quot;&quot;&quot;
+from itertools import product
+from fractions import Fraction as F
+
+
+def null_centre(i, j):
+    # i,j = 1 on a doublet and 0 on a singlet. Include one Higgs sign.
+    return (1-2*i) * (-1) * (1-2*j) == 1
+
+
+for i, j in product((0, 1), repeat=2):
+    assert null_centre(i, j) == (i == 1-j)
+
+# In bases diagonalizing the weak-centre signs, the only allowed
+# blocks of M link opposite signs. A rectangular block can have
+# rank at most the smaller of its row and column counts.
+for n in range(1, 12):
+    for left, right in product(range(n+1), repeat=2):
+        rank_bound = min(left, n-right) + min(n-left, right)
+        assert (rank_bound == n) == (left + right == n)
+
+# The quark right-colour representation on copies is irreducible.
+quark_pairs = [(l, r) for l, r in product([0, 3], repeat=2) if l+r == 3]
+assert quark_pairs == [(0, 3), (3, 0)]
+
+# Eight right-colour directions form an irreducible octet.
+# Before applying the anomaly test, allow it independently on
+# either chirality. The two ranks must sum to at most 11.
+lepton_ranks = [copies + octet for copies in range(4) for octet in [0, 8]]
+# Every nonzero integer quark shift a has |3+18a| &gt;= 15 &gt; 11.
+assert 18 - 3 &gt; 11
+results = set()
+for lq, rq in quark_pairs:
+    sign = (lq-rq)//3
+    for left, right in product(lepton_ranks, repeat=2):
+        if left+right &gt; 11:
+            continue
+        for a in [-1, 0, 1]:
+            mixed = 3*(lq-rq)*(F(1, 6)+a) - F(left-right, 2)
+            assert 2*mixed == sign*(3+18*a) - (left-right)
+            if mixed == 0:
+                results.add((sign, a, left, right))
+assert results == {(+1, 0, 3, 0), (-1, 0, 0, 3)}
+print(&#x27;Allowed sign, quark shift, left and right lepton doublets:&#x27;, sorted(results))
+
+
+def orientations(edges):
+    answers = []
+    for bits in product([1, -1], repeat=6):
+        choice = dict(zip(&#x27;duscbt&#x27;, bits))
+        if all(choice[a] == choice[b] for a, b in edges):
+            answers.append(bits)
+    return answers
+
+
+edges = [&#x27;du&#x27;, &#x27;us&#x27;, &#x27;sc&#x27;, &#x27;cb&#x27;, &#x27;bt&#x27;]
+assert set(orientations(edges)) == {(1,)*6, (-1,)*6}
+# Removing the c-b edge permits a mirrored third family.
+assert (1, 1, 1, 1, -1, -1) in orientations([&#x27;du&#x27;, &#x27;us&#x27;, &#x27;sc&#x27;, &#x27;bt&#x27;])
+assert (3*F(1, 6)-F(1, 2))*sum([1, 1, -1]) == 0
+
+# H1 Collaboration arXiv:1206.7007, Eq. 7 and Table 12, electrons.
+measured = F(665, 337)
+p1, p2 = F(-258, 1000), F(360, 1000)
+ratios = [(1-s*p1)/(1-s*p2) for s in [1, -1]]
+comparison = [round(float(x), 2) for x in [measured, *ratios]]
+assert comparison == [1.97, 1.97, .55]
+print(&#x27;Beam cross section ratios, measured / left / right:&#x27;, comparison)</code></pre></details><details><summary>Weak links, both exits and local couplings &nbsp; · &nbsp; check_dynamics.py</summary><pre><code>&quot;&quot;&quot;Article 4.6. Test the guarded pair, coframe maps and weak commutators.
+
+No cutoff is used to define the links. The polynomial obstruction is proved
+in the article. Here we test examples and the sign of its coefficient.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+from itertools import product
+from math import comb
+
+
+def local(x):
+    return 1 - x*x
+
+
+def half(x):
+    return int(x % 2 == 0)
+
+
+def third(f, x):
+    return F(f(x-1)**2 - f(x)**2, 2)
+
+
+def residual(f, x):
+    return (third(f, x+1) - third(f, x) - 1)*f(x)
+
+
+rules = [lambda x: 1, lambda x: 1-x, local, half]
+expected = [(1,1,1,1), (2,1,0,-1), (0,1,0,-3), (0,1,0,1)]
+for rule, row in zip(rules, expected):
+    assert tuple(rule(i) for i in range(-1,3)) == row
+for low in (-1,-3):
+    for x in range(-100,101):
+        n = low + 3*x
+        assert half(x) == n % 2
+        assert residual(half, x) == 0
+        assert third(local,x) == 3*x*x-2*x**3-F(1,2)
+        assert residual(local,x) == -6*x*x*local(x)
+        both = (residual(local,x) == residual(local,x-1) == 0)
+        assert both == (x in (0,1))
+        for step, link in ((1,x),(-1,x-1)):
+            if (x in (0,1)) != ((x+step) in (0,1)):
+                assert local(link) == 0
+        if x in (0,1):
+            assert third(local,x) == x-F(1,2)
+            assert residual(local,x) == 0
+epsilon = F(1,1000)
+assert local(-1)+epsilon == local(1)+epsilon == epsilon
+assert residual(local,2) != 0
+print(&quot;Unique joint defect kernel, affine leakage and half-turn SU(2) checked.&quot;)
+
+# Use (coframe slot, spin sign) for the eight coframe-row combinations.
+# A conjugation average kills an entry unless the exponents agree mod 3.
+phase = [0,0,2,-2]
+slots = list(product(range(4), (1,-1)))
+allowed = [(a,s) for a,s in slots if (s+phase[a]) % 3 == 1]
+assert allowed == [(0,1),(1,1),(2,-1)]
+for i,j in product(range(3), repeat=2):
+    for a,s in slots:
+        if a != j:
+            continue
+        t = s*allowed[j][1]*allowed[i][1]  # D swaps the two signs
+        kept = (s+phase[a]-t-phase[i]) % 3 == 0
+        if (a,s) in allowed:
+            assert kept and (i,t) == allowed[i]
+        if kept:
+            assert ((a,s) in allowed) == ((i,t) in allowed)
+print(&quot;All nine return-averaged coframe matrix units checked.&quot;)
+
+
+def adj(a):
+    return [[x.conjugate() for x in c] for c in zip(*a)]
+
+
+def mul(a,b):
+    return [[sum(x*y for x,y in zip(row,col)) for col in zip(*b)] for row in a]
+
+
+def add(a,b,s=1):
+    return [[x+s*y for x,y in zip(r,t)] for r,t in zip(a,b)]
+
+
+def scale(a,s):
+    return [[x*s for x in r] for r in a]
+
+
+def tr(a):
+    return sum(r[i] for i,r in enumerate(a))
+
+
+def twice_B(A,x):
+    return add(mul(A(x-1),adj(A(x-1))),mul(adj(A(x)),A(x)),-1)
+
+
+def twice_left(A,x):
+    return add(mul(twice_B(A,x+1),A(x)),mul(A(x),twice_B(A,x)),-1)
+
+
+# A constant partial isometry can pair distinct copies on an infinite
+# tower. It does not pair all copies at the desired link.
+def partial(x):
+    return [[0,1],[0,0]]
+
+
+for x in range(-5,6):
+    assert twice_left(partial,x) == scale(partial(x),2)
+
+# Test the negative trace coefficient with normal leading matrix C.
+# In both examples the next coefficient D commutes with C.
+for C,G in [([[1,0],[0,2]],[[0,3],[3,1]]),
+            ([[0,1],[-1,0]],[[1,1],[-1,1]])]:
+    P = mul(C,adj(C))
+    assert P == mul(adj(C),C)
+    for m in (1,2,3):
+        def A(x):
+            return add(scale(C,x**m),scale(G,x**(m-1)))
+        n = 3*m-2
+        def trace_at(x):
+            return tr(mul(adj(C),twice_left(A,x)))
+        # n-th forward difference of a polynomial of degree n, divided
+        # by n!, gives its leading coefficient.
+        from math import factorial
+        values = [trace_at(x) for x in range(n+1)]
+        diff = sum((-1)**(n-k)*comb(n,k)*z for k,z in enumerate(values))
+        assert diff == -2*factorial(n)*m*(2*m-1)*tr(mul(P,P)) &lt; 0
+print(&quot;Constant-link exception and matrix obstruction examples checked.&quot;)</code></pre></details><details><summary>Absolute winding and the anomaly example &nbsp; · &nbsp; check_electric.py</summary><pre><code>&quot;&quot;&quot;Article 4.6. Check the electric-pair calculation with exact arithmetic.
+The proof for all windings uses the inequalities in the article. This script
+checks examples, threshold cases, finite multiplicities and a countermodel.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+
+
+def pair(l):
+    return l, l + 3
+
+
+def winding(l):
+    return sum(map(abs, pair(l)))
+
+
+def d(l):
+    return sum(n * n for n in pair(l))
+
+
+def y(l):
+    return F(2*l + 3, 6)
+
+
+def least(labels, cost=d):
+    labels = tuple(labels)
+    best = min(map(cost, labels))
+    return {l for l in labels if cost(l) == best}
+
+
+labels = range(-600, 601)
+expected = {0: {-3, 0}, 1: {-2}, 2: {-1}}
+for l in labels:
+    assert d(l - 3) - d(l) == -12*l
+    assert d(l + 3) - d(l) == 12*(l + 3)
+    assert (winding(l) == 3) == (-3 &lt;= l &lt;= 0)
+    assert d(l) == 18*y(l)**2 + F(9, 2)
+    conjugate = -l - 3
+    assert pair(conjugate) == tuple(-n for n in reversed(pair(l)))
+    assert y(conjugate) == -y(l) and d(conjugate) == d(l)
+for t in range(3):
+    tower = [l for l in labels if l % 3 == t]
+    assert least(tower) == least(tower, winding) == expected[t]
+assert [d(l) for l in [-4, -1, 2]] == [17, 5, 29]
+assert [d(l) for l in [-3, 0]] == [9, 9]
+for parity, winners in [(1, (-1,-3)), (0, (-4,0))]:
+    for t, winner in zip((2, 0), winners):
+        assert least(l for l in labels if l % 3 == t and l % 2 == parity) == {winner}
+assert -9*y(-4)/y(0) == 15
+
+# When both lepton orientations use one neutral 11-space, its irreducible
+# eight can occur in at most one orientation. The remaining three are trivial.
+pairs = {(m, p) for m in range(12) for p in range(12-m)
+         if 9*y(-1) + m*y(-3) + p*y(0) == 0}
+assert pairs == {(3,0), (4,1), (5,2), (6,3), (7,4)}
+invariant = {(a+8*(o == -1), b+8*(o == 1))
+             for a in range(4) for b in range(4-a) for o in (-1,0,1)}
+assert pairs &amp; invariant == {(3,0)}
+print(&quot;Minimum pairs and colours checked. Allowed lepton orientations:&quot;, pairs &amp; invariant)
+
+
+def anomalies(l):
+    h = y(l)
+    right = [h - F(1,2), h + F(1,2)]
+    assert right == [F(n,3) for n in pair(l)]
+    grav = 2*h - sum(right)
+    cube = 2*h**3 - sum(x**3 for x in right)
+    assert grav == 0 and cube == -F(3,2)*h
+    return h, grav, cube
+
+
+# Shift quarks by 6k and leptons by -18k. Every such family obeys the
+# odd-lower rule, mixed weak, mixed gravitational and cubic anomaly tests.
+for k in range(-64,65):
+    q, l = -1+6*k, -3-18*k
+    assert q % 2 == l % 2 == 1 and (q+1) % 3 == l % 3 == 0
+    assert all(9*x + 3*z == 0 for x,z in zip(anomalies(q), anomalies(l)))
+    assert (winding(l) == winding(q) == 3) == (k == 0)
+print(&quot;129 paired towers pass the anomaly tests. Only the central one minimizes winding.&quot;)</code></pre></details><details><summary>Colour characters and missing harmonics &nbsp; · &nbsp; check_colour.py</summary><pre><code>&quot;&quot;&quot;Article 4.6. Verify the second-harmonic rule with exact SU(3) characters.
+Reference: H. Osborn, Group Theory notes, Eqs. (7.80) and (7.81).
+https://damtp.cam.ac.uk/user/ho/GNotes.pdf
+&quot;&quot;&quot;
+
+
+def product(powers):
+    &quot;&quot;&quot;Ascending coefficients of the product of (1 - z**power).&quot;&quot;&quot;
+    p = [1]
+    for power in powers:
+        old = p
+        p = old + [0] * power
+        for i, x in enumerate(old):
+            p[i + power] -= x
+    return p
+
+
+def harmonic_ranks(a, b):
+    &quot;&quot;&quot;Divide the shifted character exactly. The shift is d=a+b.&quot;&quot;&quot;
+    d = a + b
+    p = product((a + 1, b + 1, d + 2))
+    q = product((1, 1, 2))
+    result = {}
+    for i in range(2*d + 1):
+        coeff = p[i]  # q[0] is 1
+        result[i - d] = coeff
+        for j, factor in enumerate(q):
+            p[i + j] -= factor * coeff
+    assert not any(p), &quot;nonzero remainder&quot;
+    assert sum(result.values()) == (a + 1)*(b + 1)*(d + 2)//2
+    assert all(x == result[-k] and x &gt; 0 for k, x in result.items())
+    return result
+
+
+def centre(n, a, b):
+    return (n + a - b) % 3 == 0
+
+
+def main():
+    assert harmonic_ranks(1, 0) == {-1: 1, 0: 1, 1: 1}
+    assert harmonic_ranks(0, 2) == {-2: 1, -1: 1, 0: 2, 1: 1, 2: 1}
+    assert harmonic_ranks(1, 1) == {-2: 1, -1: 2, 0: 2, 1: 2, 2: 1}
+    assert harmonic_ranks(3, 0)[2] == 1
+    passed = set()
+    limit = 45
+    for a in range(limit):
+        for b in range(limit):
+            ranks = harmonic_ranks(a, b)
+            if ranks.get(2, 0) == 0:
+                passed.add((a, b))
+    assert passed == {(0, 0), (1, 0), (0, 1)}
+    for n in range(-18, 19):
+        keep = {label for label in passed if centre(n, *label)}
+        assert keep == {[(0, 0), (0, 1), (1, 0)][n % 3]}
+        assert all(centre(n, *label) == centre(n + 3, *label) for label in passed)
+    # Apply the right test to the whole orbit span of each summand.
+    # Discarding only the single weight-2 vector of the octet is insufficient.
+    lepton = [(0, 0)] * 3 + [(1, 1)]
+    quark = [(0, 1)]
+    for fields, total in [(lepton, 11), (quark, 3)]:
+        dimensions = [sum(harmonic_ranks(*label).values()) for label in fields]
+        assert sum(dimensions) == total
+        assert sum(d for d, label in zip(dimensions, fields) if label in passed) == 3
+    print(&quot;SU(3) characters checked:&quot;, limit**2, &quot;survivors:&quot;, sorted(passed))
+    print(&quot;Right colour orbit test: lepton 11 -&gt; 3, quark 3 -&gt; 3.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></details><details><summary>Anomalies, global charges and state counts &nbsp; · &nbsp; check_consistency.py</summary><pre><code>&quot;&quot;&quot;Exact charge, anomaly, centre and state checks for Article 4.6.&quot;&quot;&quot;
+
+from fractions import Fraction as F
+from itertools import product
+
+
+h = F(1, 2)
+
+
+def family(q, ell, r=None):
+    # Input fields, before conjugation. Each value is
+    # (colour dimension, weak dimension, hypercharge, +1 for L or -1 for R).
+    fields = {
+        &quot;Q&quot;: (3, 2, q, 1),
+        &quot;L&quot;: (1, 2, ell, 1),
+        &quot;u&quot;: (3, 1, q + h, -1),
+        &quot;d&quot;: (3, 1, q - h, -1),
+        &quot;e&quot;: (1, 1, ell - h, -1),
+    }
+    if r is not None:
+        fields[&quot;N&quot;] = (1, 1, r, -1)
+    return fields
+
+
+def anomalies(fields):
+    # Convert every RH field to a left-handed conjugate. Use unit
+    # fundamental indices for the mixed non-Abelian coefficients.
+    colour3 = colour2Y = weak2Y = gravity = cubic = doublets = 0
+    for colour, weak, hypercharge, sign in fields.values():
+        y = sign * hypercharge
+        if colour == 3:
+            colour3 += sign * weak
+            colour2Y += weak * y
+        if weak == 2:
+            weak2Y += colour * y
+            doublets += colour
+        gravity += colour * weak * y
+        cubic += colour * weak * y**3
+    return colour3, colour2Y, weak2Y, gravity, cubic, doublets % 2
+
+
+# A polynomial of degree at most three in each variable is fixed by its
+# values on a Cartesian grid of four distinct points per variable.
+grid = (-1, 0, h, 1)
+for q, ell, r in product(grid, grid, grid):
+    weak = 3*q + ell
+    cubic = (ell + h)**3 - 6*h**2*weak - r**3
+    assert anomalies(family(q, ell, r)) == (
+        0, 0, weak, ell + h - r, cubic, 0)
+    if r == 0:
+        assert anomalies(family(q, ell)) == anomalies(family(q, ell, r))
+
+# Minimal spectrum from mixed gravity and SU(2)^2 Y cancellation.
+ell = -h
+q = -ell / 3
+minimal = family(q, ell)
+dirac = family(q, ell, 0)
+assert anomalies(minimal) == anomalies(dirac) == (0,)*6
+
+# Let the active lepton count differ from the three quark copies. At
+# positive count the gravity sum fixes ell = -h. The weak sum then
+# fixes q = count/18, before imposing the integer colour-centre test.
+allowed = []
+for count in range(1, 12):
+    candidate = family(F(count, 18), -h)
+    copies = {(name, i): row for name, row in candidate.items()
+              for i in range(3 if row[0] == 3 else count)}
+    assert anomalies(copies)[2:5] == (0, 0, 0)
+    upper = 3*(candidate[&quot;Q&quot;][2] + h)
+    if (upper + 1) % 3 == 0:
+        allowed.append(count)
+        assert anomalies(copies) == (0,)*6
+assert allowed == [3]
+
+weights = {&quot;Q&quot;: (2, -1), &quot;L&quot;: (0, -3), &quot;u&quot;: (2,), &quot;d&quot;: (-1,),
+           &quot;e&quot;: (-3,), &quot;N&quot;: (0,), &quot;H&quot;: (3, 0)}
+for name, (colour, weak, Y, _) in (dirac | {&quot;H&quot;: (1, 2, h, 0)}).items():
+    triality = int(colour == 3)
+    parity = int(weak == 2)
+    centre = 2*triality + 3*parity + 6*Y  # phase in sixths of a turn
+    assert (6*Y).denominator == 1 and centre % 6 == 0
+    t3 = (h, -h) if weak == 2 else (0,)
+    n = tuple(3*(m + Y) for m in t3)
+    assert n == weights[name]
+    for charge in n:
+        assert (centre - 2*(triality + charge)) % 6 == 0
+        assert (triality + charge) % 3 == 0
+
+# Allow r to vary. With the circle fixed the integer 2*epsilon labels
+# the possibilities. Check one complete set of residues modulo six.
+for eps in [F(k, 2) for k in range(6)] + [F(1, 7), F(-5, 9), F(3)]:
+    shifted = family(q + eps/3, ell - eps, -eps)
+    assert anomalies(shifted) == (0,)*6
+    shifts = []
+    for name, (colour, _, Y, _) in shifted.items():
+        delta = Y - dirac[name][2]
+        assert delta == eps * (F(1, 3) if colour == 3 else -1)
+        shifts.append(6*delta)
+    assert all(d % 1 == 0 for d in shifts) == (2*eps % 1 == 0)
+    assert all(d % 6 == 0 for d in shifts) == (eps % 3 == 0)
+
+# Two independent counts before and after weak symmetry breaking.
+bosons = 2*(8 + 3 + 1) + 4
+assert bosons == 2*(1 + 8) + 3*3 + 1 == 28
+for kind, fields, spins, total in (
+        (&quot;Majorana&quot;, minimal, 2, 118), (&quot;Dirac&quot;, dirac, 4, 124)):
+    weyl = sum(c*w for c, w, _, _ in fields.values())
+    fermions = 2 * 3 * weyl
+    assert fermions == 6*3*4 + 3*4 + 3*spins
+    assert bosons + fermions == total
+    print(f&quot;{kind}: {weyl} Weyl components per family, &quot;
+          f&quot;{bosons} boson + {fermions} fermion states = {total}&quot;)
+print(&quot;Anomalies, electric charges and centre phases verified.&quot;)</code></pre></details><details><summary>Finite profiles, gaps and weak action &nbsp; · &nbsp; check_selector.py</summary><pre><code>&quot;&quot;&quot;Check finite fermion selection and the weak action. Python 3, standard library.
+
+The proof for unbounded labels is in the article. This script checks exact
+integer labels in a finite box and tests matrices in complex arithmetic.
+&quot;&quot;&quot;
+from cmath import exp, pi
+from itertools import product
+from math import sqrt
+
+
+def rows(field, d, a, b, n):
+    # d = twice spin. The covector exponents count sigma3, dtheta, sigma-, sigma+.
+    if field == &quot;q&quot;:
+        powers, twist = [0], 0
+    else:
+        if a or b:  # left colour invariance of the basic form
+            return []
+        powers, twist = [0, 0, 2, -2], 1
+    triality = a-b
+    if (n+triality) % 3:
+        return []
+    return [(k,p) for k in range(-d,d+1,2) for p in powers
+            if (k+p+triality-twist) % 3 == 0]
+
+
+def cost144(field, d, a, b, n):
+    # 144 clears the denominators of all three squared terms.
+    low = -1 if field == &quot;q&quot; else -3
+    spin4 = d*(d+2)-3
+    colour3 = a*a+a*b+b*b+3*a+3*b-(4 if field == &quot;q&quot; else 0)
+    return 9*spin4**2 + 16*colour3**2 + 144*((n-low)*(n-low-3))**2
+
+
+selected = {}
+gaps = {}
+for field,d,a,b,n in product(&quot;ql&quot;,range(9),range(6),range(6),range(-12,13)):
+    keep = rows(field,d,a,b,n)
+    if not keep:
+        continue
+    value = cost144(field,d,a,b,n)
+    if value:
+        gaps[field] = min(gaps.get(field,value),value)
+        continue
+    colour_dim = (a+1)*(b+1)*(a+b+2)//2
+    copies = len(keep)*colour_dim
+    selected[field,d,a,b,n] = (copies,copies*(d+1)*colour_dim)
+    for (k,p),r,t,m in product(keep,range(3),range(3),range(-5,6)):
+        # Endpoint h1^r h2^t, with m additional electric turns.
+        phase = r*(k+p+a-b)+(3*m+t)*(n+a-b)
+        twist = r if field == &quot;l&quot; else 0
+        assert (phase-twist) % 3 == 0
+        opposite = r*(-k-p+b-a)+(3*m+t)*(-n+b-a)
+        assert (opposite+twist) % 3 == 0
+        assert (phase + 3*(3*m+t) - twist) % 3 == 0
+assert selected == {(&quot;q&quot;,1,1,0,n):(3,18) for n in (-1,2)} | {
+    (&quot;l&quot;,1,0,0,n):(3,6) for n in (-3,0)}
+assert sum(dim for copies,dim in selected.values()) == 48
+assert gaps == {&quot;q&quot;:225, &quot;l&quot;:81} and rows(&quot;l&quot;,0,0,0,0) == [(0,-2)]
+assert cost144(&quot;l&quot;,0,0,0,0) == 81
+print(&quot;Four sectors, 48 complex components, quark gap 25/16 and lepton gap 9/16.&quot;)
+
+
+def matrix(size, f):
+    return [[f(i,j) for j in range(size)] for i in range(size)]
+
+
+def adj(A):
+    return matrix(len(A),lambda i,j: A[j][i].conjugate())
+
+
+def mul(A,B):
+    return matrix(len(A),lambda i,j: sum(A[i][k]*B[k][j] for k in range(len(A))))
+
+
+def add(A,B,t=1):
+    return matrix(len(A),lambda i,j: A[i][j]+t*B[i][j])
+
+
+def comm(A,B):
+    return add(mul(A,B),mul(B,A),-1)
+
+
+def check(A,B,t=1):
+    assert all(abs(x-t*y) &lt; 2e-12 for r,s in zip(A,B) for x,y in zip(r,s))
+
+
+def unitary(angle):
+    # Fourier matrix between two nontrivial diagonal unitary factors.
+    return matrix(3,lambda i,j: exp(1j*(2*pi*i*j/3+angle*(i+2*j*j)))/sqrt(3))
+
+
+I = matrix(6,lambda i,j: int(i == j))
+Z = matrix(6,lambda i,j: 0)
+for low in (-1,-3):
+    # First three coordinates have lower charge, last three upper charge.
+    n = [low]*3+[low+3]*3
+    N = matrix(6,lambda i,j: n[i]*I[i][j])
+    L = matrix(6,lambda i,j: ((low+3-n[i])/3)*I[i][j])
+    H = matrix(6,lambda i,j: ((n[i]-low)/3)*I[i][j])
+    check(mul(L,H),Z)
+    check(add(L,H),I)
+    check(mul(L,L),L)
+    check(mul(H,H),H)
+    # Lower columns of the raising map multiply by exp(-3 i theta).
+    # Upper columns vanish BEFORE the shift could leave the pair.
+    plus = matrix(6,lambda i,j: int(n[i] == n[j]+3 and i%3 == j%3)*L[j][j])
+    minus = matrix(6,lambda i,j: int(n[i] == n[j]-3 and i%3 == j%3)*H[j][j])
+    for theta in (0,.58,1.79,2.1):
+        for w in n:
+            assert abs(exp(-3j*theta)*exp(-1j*w*theta)-exp(-1j*(w+3)*theta)) &lt; 1e-12
+    third = matrix(6,lambda i,j: (H[i][j]-L[i][j])/2)
+    Y = matrix(6,lambda i,j: N[i][j]/3-third[i][j])
+    for UL,UH in [(unitary(.15),unitary(-.83)), (unitary(-.4),unitary(.22))]:
+        bases = matrix(6,lambda i,j: (UL if i&lt;3 else UH)[i%3][j%3]
+                       if i//3 == j//3 else 0)
+        check(mul(adj(bases),bases),I)
+        up = mul(adj(bases),mul(plus,bases))
+        down = mul(adj(bases),mul(minus,bases))
+        mixing = mul(adj(UH),UL) if low == -1 else mul(adj(UL),UH)
+        check(matrix(3,lambda i,j: up[3+i][j]),
+              mixing if low == -1 else adj(mixing))
+        check(adj(up),down)
+        check(mul(up,up),Z)
+        check(mul(down,down),Z)
+        check(mul(up,down),H)
+        check(mul(down,up),L)
+        check(comm(up,down),third,2)
+        for ladder, sign in ((up,1),(down,-1)):
+            check(comm(third,ladder),ladder,sign)
+            check(comm(N,ladder),ladder,3*sign)
+            check(comm(Y,ladder),Z)
+    # On the unselected tower the same affine expression is not idempotent.
+    outside = (low+3-(low+6))/3
+    assert outside**2 != outside
+print(&quot;Mixed returns, conjugates, both weak pairs, mixing conventions and commutators passed.&quot;)</code></pre></details><details><summary>Colour equation, mass matching and beta decay &nbsp; · &nbsp; check_join.py</summary><pre><code>&quot;&quot;&quot;Run under Python 3.10+ without -O. Checks the conditional charge count,
+colour Casimirs, the Higgs norm identity and the inclusive beta weight.&quot;&quot;&quot;
+from math import pi, sqrt, sin, cos, radians, isclose
+from cmath import exp
+
+# From |3 + 18a| &lt;= 11 there are finitely many integers to check.
+lower, upper = -(14//18), (11-3)//18
+assert (lower, upper) == (0, 0)
+solutions = [(a,b,r) for a in range(lower,upper+1) for b in (0,1)
+             for r in range(1,12) if r*(1-2*b) == 3+18*a]
+assert solutions == [(0,0,3)]
+assert 15*(1-2) == 3-18
+print(&#x27;Allowed quark shift, lepton shift, active count:&#x27;,solutions)
+
+def dagger(a):
+    return [[z.conjugate() for z in col] for col in zip(*a)]
+
+def mul(a,b):
+    return [[sum(x*y for x,y in zip(row,col)) for col in zip(*b)] for row in a]
+
+def check(a,b):
+    assert len(a)==len(b) and all(len(x)==len(y) for x,y in zip(a,b))
+    assert max(abs(x-y) for u,v in zip(a,b) for x,y in zip(u,v)) &lt; 1e-12
+
+def comm(a,b):
+    return [[x-y for x,y in zip(u,v)] for u,v in zip(mul(a,b),mul(b,a))]
+
+def linear(a,s=1):
+    return [[x*s for x in row] for row in a]
+
+def diag(*w):
+    return [[x*(i==j) for j in range(len(w))] for i,x in enumerate(w)]
+
+def total(mats):
+    return [[sum(items) for items in zip(*rows)] for rows in zip(*mats)]
+
+# SU(3) using trace t_i t_j = delta_ij / 2.
+gen = [diag(.5,-.5,0),linear(diag(1,1,-2),1/(2*sqrt(3)))]
+for i,j in [(0,1),(0,2),(1,2)]:
+    for c in [.5,-.5j]:
+        a = diag(0,0,0)
+        a[i][j],a[j][i] = c,c.conjugate()
+        gen.append(a)
+I=diag(1,1,1)
+check(total([mul(g,g) for g in gen]),linear(I,4/3))
+for x in gen:
+    check(total([comm(g,comm(g,x)) for g in gen]),linear(x,3))
+for diff in [0,3]:
+    p=1-diff/3
+    assert p*p==p
+assert sum(1-d/3 for d in [0]*3+[3]*8)==3
+print(&#x27;Quadratic colour responses: triplet 4/3, adjoint 3, retained lepton dimension 3.&#x27;)
+
+def mixing(a,b,c,d):
+    def rot(i,j,t,phase=0):
+        m=diag(1,1,1)
+        m[i][i]=m[j][j]=cos(t)
+        m[i][j]=sin(t)*exp(-1j*phase)
+        m[j][i]=-m[i][j].conjugate()
+        return m
+    return mul(rot(1,2,b),mul(rot(0,2,c,d),rot(0,1,a)))
+
+from math import asin
+v=mixing(.22704,.04275,.00377,1.139)
+u=mixing(*[asin(sqrt(t)) for t in (.3088,.470,.02248)],radians(212))
+for T in (v,dagger(u)):
+    check(mul(T,dagger(T)),I)
+    for neutral,charged in [(2-1j,0),(0,3j),(2+1j,3-4j)]:
+        a,b=linear(I,neutral.conjugate()),linear(T,charged)
+        c,d=linear(dagger(T),-charged.conjugate()),linear(I,neutral)
+        h=[s+t for s,t in zip(a+c,b+d)]
+        check(mul(dagger(h),h),linear(diag(*([1]*6)),abs(neutral)**2+abs(charged)**2))
+w=sum(abs(v[0][0]*x)**2 for x in u[0])
+assert isclose(w,abs(v[0][0])**2,rel_tol=1e-14)
+nu=[sqrt(.010**2+d)*1000 for d in (0,7.537e-5,.002511)]
+assert [round(x,2) for x in nu] == [10,13.24,51.10]
+print(&#x27;Higgs norm checks passed. Inclusive mixing weight:&#x27;,w)
+print(&#x27;Illustrative neutrino rest energies, meV:&#x27;,nu)</code></pre></details>
+</section>
+<div class="stepfoot"><a href="Bosons-and-the-Higgs.html#start">← 4.5 &nbsp; Bosons</a><a href="index.html#start">4.0 &nbsp; Introduction →</a></div><footer><span>Section 4 &nbsp; / &nbsp; Article 06</span><a href="#start">Return to the beginning ↑</a></footer><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><strong aria-current="page">4.6 &nbsp; Combined model</strong></div></main>
+<script>'use strict';
+const by=id=>document.getElementById(id);
+const bar=(label,p,text,other=false)=>'<div class="bar">'+label+'<span aria-hidden="true"><i class="'+(other?'meas':'')+'" style="width:'+p.toFixed(8)+'%"></i></span><b>'+text+'</b></div>';
+by('print').onclick=()=>window.print();
+let folded=[];
+window.addEventListener('beforeprint',()=>{folded=[...document.querySelectorAll('details:not([open])')]; folded.forEach(e=>e.open=true)});
+window.addEventListener('afterprint',()=>{folded.forEach(e=>e.open=false);folded=[]});
+function draw(){
+ const [a,b,r]=['a','b','r'].map(k=>Number(by(k).value));
+ const sum=3+18*a-r*(1-2*b);
+ const q=[['−⅓','−4/3'],['+⅔','−⅓'],['+5/3','+⅔']][a+1],l=b?['+1','0']:['0','−1'];
+ by('chartC').innerHTML='<p>Quark shift '+a+' gives ('+q.join(', ')+'). Lepton shift '+b+' gives ('+l.join(', ')+').</p><p class="balance"><b>9 quark doublets</b> &nbsp; '+(3+18*a)+' &nbsp; + &nbsp; <b>'+r+' lepton doublets</b> &nbsp; ('+(r*(2*b-1))+') &nbsp; = &nbsp; <strong>'+sum+'</strong></p>';
+ by('noteC').innerHTML=(sum?'Mixed anomaly fails.':'Mixed anomaly cancels.')+' '+(r>11?'There are only eleven candidate profiles in this field.':sum?'This choice is inside the geometric bound.':'This is the unique solution within the geometric bound.');
+}
+['a','b','r'].forEach(k=>by(k).oninput=draw);
+[['regular',0,0,3],['all',0,0,11],['beyond',-1,1,15]].forEach(([k,a,b,r])=>by(k).onclick=()=>{by('a').value=String(a);by('b').value=String(b);by('r').value=String(r);draw()});
+draw();
+document.documentElement.classList.add('live');const cases=[
+['Coloured directional wave','β',1,-1,4,4,-2,'The spin–colour test sees the unwanted colour response even though the charge pair is allowed.'],
+['Quark pair','F',1,-1,4,4,-1,'The three independent rows each carry the full colour triplet.'],
+['Lepton pair','β',1,1,0,0,-3,'All three retained directional patterns have the same total axial exponent.'],
+['Spin 3/2 partner','F',3,-1,4,4,-1,'This wave has an allowed right spin row. Turning the physical spin frame exposes the extra harmonic.'],
+['Electric weight +5','F',1,-1,4,4,2,'The upper member has charge +5/3. The colour–charge trip catches the extra winding.'],
+['Electric weight −4','F',1,-1,4,4,-4,'The lower member has charge −4/3. The return phases alone accept it.'],
+['Vertical colour component','β',1,1,0,9,-3,'This physical singlet moves with the right colour frame. It is one of the eight directions behind the earlier count of eleven.'],
+['Physical octet','β',1,1,9,0,-3,'A right-invariant colour form can still carry physical colour. The charge-pair test rejects the octet.'],
+['Colour sextet','F',1,1,10,10,-2,'Here both mixed paths register excess variation. Turning off just one cannot rescue this wave.'],
+['Positive lepton pair','β',1,1,0,0,0,'All angular tests pass. With the quark orientation fixed, the weak anomaly below rules out this additional assignment.']
+];
+let enabled=[true,true,true];
+const rid=['ruleA','ruleB','ruleD'];
+function ratio(x,d=36){
+ let a=Math.abs(x),b=d;
+ while(b){let z=b;b=a%b;a=z}
+ return String(x/a).replace('-','−')+(a===d?'':'/'+(d/a))
+}
+function showCost(){
+ const [name,field,j,t,l,r,n,explain]=cases[Number(by('candidate').value)];
+ const values=[3*(j*(j+2)-3),4*t*t+2*r-(field==='F'?12:4),8*n*(n+3)+4*l];
+ let score=0;
+ let s='<p><b>'+name+'</b><br>'+field+' · j = '+ratio(j,2)+' · t = '+t+' · C<sub>L</sub> = '+ratio(l,3)+' · C<sub>R</sub> = '+ratio(r,3)+' · weights ('+n+', '+(n+3)+')</p>';
+ values.forEach((x,i)=>{
+   by(rid[i]).setAttribute('aria-pressed',String(enabled[i]));
+   if(enabled[i]) score+=x;
+   s+='<div class="meter'+(enabled[i]?'':' off')+'"><b>'+['A · Spin','B · Spin–colour','D · Colour–charge'][i]+'</b><span><i style="width:'+(100*x/108).toFixed(5)+'%"></i></span><strong>'+ratio(x)+(enabled[i]?'':' · off')+'</strong></div>';
+ });
+ by('pattern').innerHTML=s;
+ by('cost').innerHTML=(enabled.some(Boolean)?(score?'Excluded':'Passes the active tests')+' · Total excess '+ratio(score):'All three tests are off.')+'<br><span>'+explain+'</span>';
+}
+by('candidate').onchange=showCost;
+rid.forEach((id,i)=>by(id).onclick=()=>{enabled[i]=!enabled[i];showCost()});
+by('again').onclick=()=>{enabled=[true,true,true];by('candidate').value='0';showCost()};
+showCost();
+function expandTarget(){
+ let item=by(location.hash.slice(1));
+ if(!item)return;
+ const target=item;
+ while(item){if(item.tagName==='DETAILS')item.open=true;item=item.parentElement;}
+ target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',expandTarget);
+if(location.hash)expandTarget();
+</script></body></html>

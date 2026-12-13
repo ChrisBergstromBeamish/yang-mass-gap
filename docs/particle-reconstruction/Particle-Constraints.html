@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Section 4 · Particle Reconstruction | Which particles does the geometry allow?</title>
+<meta name="description" content="Which internal waves return consistently, which are elementary by definition, and what a proposed equation of motion implies for their frequencies.">
+<style>:root{color-scheme:light;--ink:#16313f;--muted:#455d67;--teal:#00685e;--rust:#973f22;--rule:#c6d4d1;--paper:#fbfaf6;--mist:#eaf4ef;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.62 var(--serif)}main{width:min(1030px,100% - 56px);margin:34px auto 24px}header{border-top:4px solid var(--ink)}.ridge,.heads,footer,.part,.actions,.key,.buttons,.instack{display:flex;align-items:center;justify-content:space-between;gap:10px}.ridge,.part,.tag,footer{font:700 12px/1.45 var(--ui);text-transform:uppercase;letter-spacing:.105em}.ridge{padding:14px 0 13px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.ridge span:first-child,.tag,.part>span{color:var(--rust)}.part a,footer a{letter-spacing:0;text-transform:none;font-weight:550;font-size:14px}.heads{gap:36px;padding:32px 0 29px}.heads>div{min-width:0}.art{width:28%;max-width:292px;height:auto;flex:none}h1,h2,h3{font-weight:500;letter-spacing:-.026em;text-wrap:balance;line-height:1.1}h1{margin:0 0 21px;font-size:clamp(42px,5.75vw,66px);max-width:20ch;line-height:1.04}h2{font-size:clamp(32px,4.1vw,43px);margin:14px 0 23px}h3{font-size:27px;margin:1.27em 0 13px}.deck{font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--muted);max-width:64ch}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #be671d;outline-offset:4px}p{margin:0 0 .95em}p:last-child{margin-bottom:0}summary,li,p{overflow-wrap:anywhere}sup,sub{font-size:.74em;line-height:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--ink);max-width:100%}nav a{display:flex;gap:12px;font:560 15px/1.42 var(--ui);text-decoration:none;border-bottom:1px solid var(--rule);padding:11px 3px}nav b{font-variant-numeric:tabular-nums;color:var(--rust);font-weight:550}section{max-width:774px;margin:54px auto 0;min-width:0}section+section{border-top:1.5px solid var(--ink);padding-top:21px}.part{color:var(--muted)}aside{padding:18px 22px;margin:24px 0;background:var(--mist);border-left:3px solid var(--teal)}aside strong{color:#0a534e}.theorem{border-top:1px solid var(--teal);border-left:none;padding:21px 24px 22px}.theorem .tag{margin:0 0 9px}.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;line-height:1.82;font-size:1.06em;text-align:center;color:#103f43;padding:13px 20px;background:#eff4f1;overflow-wrap:anywhere;max-width:100%;margin:17px 0 21px;border-radius:4px}aside .eq{background:#ffffffd9;margin:13px 0}.eq:target{outline:2px solid var(--rust)}.eq:first-child{margin-top:0}.scroll{max-width:100%;overflow:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font:15px/1.5 var(--ui);font-variant-numeric:tabular-nums}td,th{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right}thead{background:#e5eee9;line-height:1.36}tbody th{font-weight:600}tbody tr:nth-child(even){background:#ffffffed}th:first-child{text-align:left}td{white-space:nowrap}caption,.small{font:14px/1.56 var(--ui);color:var(--muted)}caption{text-align:left;color:var(--teal);padding:0 0 10px;font-weight:620}details{border:1px solid var(--rule);border-radius:6px;background:#fff;padding:15px 19px;margin:19px 0;font-size:.97em}summary{font:620 16px/1.5 var(--ui);cursor:pointer;color:var(--teal)}details[open]>summary{margin-bottom:16px}details[open]{border-top:2px solid var(--teal)}.plate{padding:21px 24px;background:white;border:1px solid var(--rule);border-top:3px solid var(--teal);margin:25px 0;font:15px/1.54 var(--ui)}.plate figcaption strong{display:block;font:500 26px/1.2 var(--serif);letter-spacing:-.018em;margin:5px 0 16px}.key,.buttons,.actions{flex-wrap:wrap;justify-content:flex-start;gap:10px 21px}.key{font-size:13px;font-weight:550}.key>span{display:flex;align-items:center;gap:7px}
+.goal,.dot{display:inline-block;width:14px;height:14px;background:white;border:2px solid var(--ink);border-radius:100%;flex:none}.dot{width:8px;height:8px;background:var(--teal);border:0}.lower .dot,.dot.brown{background:var(--rust)}#chart{margin:15px 0 8px}.plotrow{display:grid;grid-template-columns:70px 1fr 98px;align-items:center;font-weight:540;height:37px;font-size:14px}.plotrow.lower{color:#76381f}.plotrow:nth-child(4){border-top:1px solid var(--rule)}.plotline{position:relative;height:100%;margin:0 8px}.plotline span,.plotline i,.plotline b{position:absolute}.plotline span{inset-block:0;border-left:1px solid #dae4e2;color:transparent;user-select:none;font-size:0}.plotline b{border-top:3px solid #bdcaca;top:calc(50% - 1.5px)}.plotline i{top:50%;transform:translate(-50%,-50%)}.num,.axis>span{text-align:right;font-variant-numeric:tabular-nums}.axis{height:31px;font-size:12px;color:var(--muted)}.axis .plotline span{color:var(--muted);transform:translateX(-50%);border:0;font-size:12px;top:4px}.actions{padding:11px 0;border-block:1px solid var(--rule);margin:10px 0 15px;font-weight:600}.actions input{flex:1;min-width:90px;accent-color:var(--teal)}.actions output{min-width:3em;font-variant-numeric:tabular-nums}button,input{font:inherit;color:var(--ink);min-width:0;padding:7px 9px;border:1px solid #99b9b4;border-radius:5px}button{cursor:pointer;font-weight:580;font-size:14px;color:var(--teal);background:#f6faf8}button:hover{background:#e3f2ee}.buttons{gap:6px;margin-bottom:13px}.instack{display:grid;grid-template-columns:102px repeat(3,minmax(0,1fr));gap:7px;margin-block:7px}.instack input{font-variant-numeric:tabular-nums;width:100%}.testBtn{margin:3px 0 0;background:var(--teal);color:white}.testBtn:hover{background:#174d47}.diagnosis{margin-top:15px;padding:11px 13px;color:var(--ink);background:#f0f5f4;font-weight:600}.plate .scroll{margin:14px 0}.plate td,.plate th{padding:8px 9px}.plate tbody tr.ok{background:var(--mist);color:#00564f;font-weight:620}
+#sources{font:15px/1.65 var(--ui)}#sources h2{font:500 34px/1.12 var(--serif)}#sources ol{padding-left:24px}#sources li{margin-bottom:14px;padding-left:5px}li::marker{color:var(--teal);font-weight:650}a.cite{white-space:nowrap;text-decoration:none;font:.86em var(--ui);color:var(--teal)}li:target{background:var(--mist)}pre{padding:14px 15px;font:14px/1.64 Consolas,monospace;overflow:auto;background:#f5f7f6;color:var(--ink)}footer{margin-top:42px;padding:14px 0;border-top:1px solid var(--ink);flex-wrap:wrap}.js{display:none}.live .actions,.live .buttons{display:flex}.live form.js{display:block}.live span.js{display:inline}.live button.js{display:inline-block}.print{font-size:12px;padding:5px 10px;border-color:var(--rule);font-weight:600}
+@media(max-width:830px){main{width:calc(100% - 40px);margin-block:19px}.heads{gap:16px}.art{width:25%}.ridge,.part,.tag,footer{font-size:11px}nav{column-gap:16px}}
+@media(max-width:660px){body{font-size:17.7px}.heads{padding-block:25px}.art{display:none}.ridge{align-items:flex-start;gap:9px}.ridge>span{display:block;width:100%}.print{position:absolute;right:20px}.deck{font-size:20px}.part{gap:6px}nav{grid-template-columns:1fr}nav a{font-size:14.5px;padding:10px 0}h1{font-size:42px}h3{font-size:24px}section{margin-top:36px}aside,.theorem{padding:13px 14px}details{padding:12px 13px}summary{font-size:15px}.eq{font-size:1em;padding:12px 10px;text-align:left}.plate{padding:15px 11px}.plate figcaption strong{font-size:24px}.instack{grid-template-columns:repeat(3,minmax(0,1fr))}.instack span{grid-column:1/-1;font-size:13px}.instack input{padding-inline:4px;font-size:14px}.plotrow{grid-template-columns:56px 1fr 72px;font-size:12px;height:33px}.plotline{margin:0 7px}.plotline .goal{width:12px;height:12px}.plotline .dot{width:6px;height:6px}.axis,.axis .plotline span{font-size:10px}.key,.actions{font-size:12px;gap:6px 12px}.actions label{flex-basis:100%}td,th,.plate td,.plate th{padding:8px 6px}table{font-size:13px}.small,caption{font-size:13px}.buttons button{font-size:13px}.plate .scroll{overflow:auto}.plate table{font-size:12px}#sources ol{padding-left:21px}}
+@media(max-width:390px){main{width:calc(100% - 28px)}h1{font-size:37px}.print{right:14px}.ridge{font-size:10px}.part a{font-size:12px}}
+@media print{@page{margin:15mm}body{background:white;color:black;font:11pt/1.43 var(--serif)}main,section{width:100%;max-width:none;margin:0}.heads{padding:15pt 0}.ridge{padding:6pt 0}.art{display:block;width:22%}h1{font-size:32pt}.deck{font-size:14pt}h2{font-size:21pt;margin:10pt 0}h3{font-size:16pt}h1,h2,h3,summary,.part,caption{break-after:avoid}section{margin:17pt 0}nav,footer,.part a,.js,.live .js{display:none!important}aside,.eq,figure,table,tr{break-inside:avoid}.plate,details{padding:8pt}.plate,.small,#sources{font-size:9pt}.eq{font-size:11pt}.plotrow{height:20pt}.plotrow .dot{print-color-adjust:exact}details{border:0;margin:9pt 0;padding:0}details::details-content{display:block;content-visibility:visible}summary{font-size:11pt}.scroll,pre{overflow:visible}pre{font-size:8pt;white-space:pre-wrap}table,th,td,.plate table{font-size:9pt}td,th{padding:5pt}.scroll{margin:8pt 0}p{widows:3;orphans:3}}
+.adjust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:19px 0 13px}
+.adjust label{display:flex;flex-direction:column;gap:5px;font:600 13px/1.3 var(--ui)}
+select{font:500 16px/1.4 var(--ui);padding:9px 10px;border:1px solid #8fada9;background:#fcfdfa;color:var(--ink);border-radius:5px;width:100%;min-width:0;cursor:pointer}
+.live .adjust.js{display:grid}.live .tryPhase.js{display:block}.tryPhase>.adjust{grid-template-columns:repeat(3,minmax(0,1fr))}
+.buttons button[aria-pressed="true"]{color:white;background:var(--teal)}
+.readout{padding:14px 17px;color:#183f42;background:#eaf4ef;border-left:3px solid var(--teal);margin:14px auto}
+.readout strong,.readout span{display:block}.readout strong{font-size:17px;font-weight:610}.readout span{margin-bottom:4px}.over{text-decoration:overline;font-style:italic}
+.plate td{font-size:16px}.boundary-table td,.boundary-table th{font-size:14px}.plate .small{font-size:14px}.eq{overflow-wrap:break-word}.theorem strong{color:var(--ink)}.eq sub,.eq sup{font-size:.76em}.subnote{font:15px/1.55 var(--ui);padding:0 0 0 15px;border-left:2px solid var(--rust)}
+h1{max-width:21ch}nav b{min-width:22px}footer a{white-space:nowrap}
+@media(max-width:660px){.adjust,.live .adjust.js{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.readout strong{font-size:15px}.readout{padding:10px 12px}.plate th{vertical-align:bottom}.boundary-table td,.boundary-table th{font-size:12px}.adjust label{font-size:12px}.eq{overflow-wrap:anywhere}.plate td{font-size:14px}.tryPhase>.adjust{gap:6px}.plate p{font-size:14px}.plate .small{font-size:13px}}
+@media print{.live .adjust.js,.live .tryPhase.js{display:none!important}.eq{font-size:11pt}.readout{font-size:10pt}.plate td,.plate th,.plate .small,.plate p{font-size:9pt}}.adjust.js{display:none}.live .adjust.js{display:grid}@media print{.live .adjust.js{display:none!important}}.sectionmenu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:600 13px/1.55 var(--ui)}
+.sectionmenu a,.sectionmenu strong{white-space:nowrap}.sectionmenu strong{color:var(--rust);font-weight:720}.sectionmenu a{text-decoration:none}.sectionmenu a:hover,.sectionmenu a:focus-visible{text-decoration:underline}
+.sectionmenu+footer{border-top:none}.stepfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:19px 0 14px;border-top:1px solid var(--rule);font:590 14px/1.5 var(--ui)}.stepfoot a:last-child{margin-left:auto}.trailpair{font:500 15px/1.6 var(--ui);border-left:3px solid var(--teal);padding:13px 19px;background:#eaf3ee;margin-top:24px}.trailpair b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+@media(max-width:690px){.sectionmenu{gap:5px 14px;font-size:12px}.trailpair{font-size:14px}.stepfoot{font-size:13px}.stepfoot a:last-child{margin-left:0}}
+@media print{.sectionmenu,.stepfoot{display:none!important}.trailpair{font-size:10pt;break-inside:avoid}}</style></head>
+<body><main>
+<header id="start">
+<div class="ridge"><span>Section 4 &nbsp; / &nbsp; Particle Reconstruction</span><span>Geometry, Granularity &amp; Collapse</span><button class="print js" type="button" id="print">Print article</button></div>
+<div class="heads"><div>
+<h1>Which particles does the geometry allow?</h1>
+<p class="deck">A scalar wave can carry the up quark’s spin, colour and charge in three independent ways. Why does the same test leave no room for an electron?</p>
+</div><svg class="art" viewBox="0 0 286 248" role="img" aria-labelledby="coverTitle coverDesc">
+<title id="coverTitle">The three possible phases of a return</title>
+<desc id="coverDesc">A circle in the complex plane with a point at one and two further points a third of a turn apart. Only a combined phase of one passes the scalar boundary test.</desc>
+<defs><pattern id="dotgrid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".8" fill="#89a9a4"/></pattern></defs>
+<rect x="8" y="5" width="267" height="211" fill="url(#dotgrid)" opacity=".48"/>
+<path d="M26 111 H257 M138 7 V212" stroke="#a4bab6" stroke-width="1"/>
+<circle cx="138" cy="111" r="89" stroke="#294751" stroke-width="1.6" fill="none"/>
+<path d="M93.5 33.92 L227 111 L93.5 188.08 Z" fill="#00685e" fill-opacity=".055" stroke="#738f8a" stroke-dasharray="3 4"/>
+<path d="M93.5 33.92 L138 111 L93.5 188.08" fill="none" stroke="#994425" stroke-width="2.2"/>
+<path d="M138 111 H227" stroke="#00685e" stroke-width="3.2"/>
+<circle cx="138" cy="111" r="3.7" fill="#173442"/>
+<circle cx="93.5" cy="33.92" r="5.2" fill="#994425"/><circle cx="93.5" cy="188.08" r="5.2" fill="#994425"/>
+<circle cx="227" cy="111" r="10.5" fill="#fbfaf6" stroke="#00685e" stroke-width="1.5"/><circle cx="227" cy="111" r="6" fill="#00685e"/>
+<g fill="#994425" font-family="Georgia,serif" font-size="24"><text x="69" y="31">ζ</text><text x="62" y="203">ζ²</text><text x="241" y="101" fill="#00685e">1</text></g>
+<text x="138" y="237" fill="#455d67" font-size="14" font-family="system-ui,sans-serif" text-anchor="middle">Three phases, one scalar return</text></svg></div></header>
+<nav aria-label="Contents"><a href="#question"><b>01</b>The physical question</a><a href="#geometry"><b>02</b>The two returns</a><a href="#count"><b>03</b>Counting the copies</a><a href="#cases"><b>04</b>Test particle labels</a><a href="#rigidity"><b>05</b>All possible identifications</a><a href="#boundary"><b>06</b>Changing the boundary rule</a><a href="#spectrum"><b>07</b>The shared frequency scale</a><a href="#partners"><b>08</b>The extra modes</a><a href="#interactions"><b>09</b>Conservation and interference</a><a href="#conclusion"><b>10</b>What the model must explain</a><a href="#explorer"><b>↳</b>Try the particle calculator</a><a href="#sources"><b>A</b>Checks and sources</a></nav><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><strong aria-current="page">4.2 &nbsp; Constraints</strong><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div>
+
+<section id="question">
+<div class="part"><span>01 &nbsp; / &nbsp; The physical question</span><a href="#start">Contents ↑</a></div>
+<h2>A test before fitting any masses</h2>
+<p>Picture two waves with spin ½. One carries colour and the other is colourless. Follow each along a route that ends at a different description of the same internal point. A scalar wave assigns one complex number to that point, so the two descriptions must agree. A quark can pick up a phase from colour that cancels a phase from spin. An electron has no colour phase to offer. Can another choice of route or another wavelength rescue it?</p>
+<p>There are three questions here. Confusing them would turn every possible vibration into a new elementary particle.</p>
+<ol>
+<li><strong>Can the pattern exist?</strong> Test every return, including mixed paths and repeated trips. For a specified scalar representation the two congruences below are necessary and sufficient for a row to define a wave.</li>
+<li><strong>Is it elementary?</strong> In this model we define elementary matter by the lowest compatible joint internal harmonics of a complete weak pair. We compare angular variation along the specified paths before fitting masses. All copies that attain the joint minimum in the chosen sector count. Article 4.6 gives the test.</li>
+<li><strong>How fast does it oscillate?</strong> This takes an equation of motion. A high fitted mass is compatible with a lowest internal harmonic. Higher harmonics remain possible mathematical excitations. Their physical status requires a separate argument.</li>
+</ol>
+<aside><strong>Result for one scalar field.</strong> For the homogeneous space of the first reconstruction <a class="cite" href="#ref1">[1]</a>, we count every allowed spin, colour and electric representation. Each up-type and down-type quark label occurs three times. A spin-½ colour singlet never occurs in this scalar space, even at zero charge. We then allow <em>any closed stabilizer</em> in the same group. Keeping exactly three scalar copies at both quark charges still excludes the electron and the neutral spin-½ singlet. The proof also identifies every stabilizer that keeps those counts. The unrestricted free scalar equation also supports higher modes. The <a href="#partners">first higher-spin partner</a> and the <a href="#spectrum">common side of the three triangles</a> have exact frequency relations.</aside>
+<p>A copy is one independent multiplet with a given transformation law. The return tests count such multiplets. They leave open the field dynamics, the distinction between standing and travelling waves, and the interpretation of a copy as a species. In particular the phrase “spin ½” here refers to a proposed action of rest-frame rotations on internal waves. A scalar on the internal space can carry this action through its argument.</p>
+</section>
+
+<section id="geometry">
+<div class="part"><span>02 &nbsp; / &nbsp; The two returns</span><a href="#start">Contents ↑</a></div>
+<h2>Two ways to return to the same point</h2>
+<p>Write a point of the covering group as <i>g</i> = (<i>A</i>, <i>B</i>, <i>u</i>), with <i>u</i> = exp(<i>iθ</i>). The three factors of</p>
+<div class="eq"><i>G</i> = SU(2)<sub>spin</sub> × SU(3)<sub>colour</sub> × U(1)<sub>electric</sub></div>
+<p>act by left translation. We take SU(2) to be the double cover of spatial rotations, distinct from weak isospin. Single-valued characters of the electric circle have the form <i>u</i><sup>n</sup> with <i>n</i> an integer. We adopt <i>n</i> = 3<i>Q</i>/<i>e</i>, where <i>e</i> is the positive elementary charge. This convention fixes the unit and sign of the circle generator. For the left translation action below, the corresponding profile contains exp(−<i>inθ</i>).</p>
+<p>Set ζ = exp(2π<i>i</i>/3). On the right identify <i>g</i> with <i>gh</i> for each <i>h</i> in the group <i>H</i> generated by</p>
+<div class="eq"><i>h</i>₁ = (diag(ζ, ζ<sup>−1</sup>), ζ<i>I</i>₃, 1),<br>
+<i>h</i>₂ = (<i>I</i>₂, ζ<i>I</i>₃, ζ).</div>
+<p>The two generators have order three and commute. Their nine products act freely, so <i>G</i>/<i>H</i> is a smooth compact space of dimension twelve. A path from <i>g</i> to <i>gh</i>₁ or <i>gh</i>₂ closes in the quotient. Every closed path in the quotient lifts to a path in <i>G</i> from <i>g</i> to <i>gh</i> for some product <i>h</i> = <i>h</i>₁<sup>r</sup><i>h</i>₂<sup>s</sup>. Once the function is single-valued on <i>G</i>, invariance under the two generators everywhere therefore suffices. Intermediate rotations along a path need not commute. This argument concerns endpoint values. A separate law of parallel transport could depend on the whole route.</p>
+<h3>What the colour centre measures</h3>
+<p>Label an irreducible colour representation by nonnegative Dynkin labels (<i>a</i>, <i>b</i>). Its dimension <i>D</i> and triality τ are <a class="cite" href="#ref3">[3]</a></p>
+<div class="eq"><i>D</i> = (<i>a</i> + 1)(<i>b</i> + 1)(<i>a</i> + <i>b</i> + 2)/2,<br>
+τ ≡ <i>a</i> − <i>b</i> &nbsp; (mod 3).</div>
+<p>In the traceless tensor realization there are <i>a</i> fundamental indices and <i>b</i> conjugate indices. The centre element ζ<i>I</i>₃ therefore multiplies <em>every</em> colour vector by ζ<sup>τ</sup>. A triplet has τ = 1, an antitriplet has τ = −1, and both the singlet and octet have τ = 0. The second return multiplies the representation by ζ<sup>n+τ</sup>. It already forces <i>n</i> + τ ≡ 0 modulo three. This familiar charge–colour correlation also occurs for the global symmetry [SU(3) × U(1)]/ℤ₃ <a class="cite" href="#ref6">[6]</a>. The additional spin condition below is the distinctive assumption in this model.</p>
+<details>
+<summary>Which part follows from the global symmetry group alone?</summary>
+<p>The kernel of the left action on <i>G</i>/<i>H</i> is the intersection of all conjugates of <i>H</i>. It is a finite normal subgroup of a connected group, hence central, since each conjugation orbit is connected and finite. The central elements in <i>H</i> are precisely the powers of <i>h</i>₂. The effective group is thus</p>
+<div class="eq"><i>G</i>/⟨<i>h</i>₂⟩ ≅ SU(2) × U(3),<br>
+(<i>A</i>, <i>B</i>, <i>u</i>) ↦ (<i>A</i>, <i>u</i><sup>−1</sup><i>B</i>).</div>
+<p>The map is onto because every unit complex determinant has a cube root. Its kernel is exactly ⟨<i>h</i>₂⟩. The charge–triality condition follows for every representation of this effective group. The first return, which involves a noncentral spin rotation, imposes an additional restriction on scalar functions on this particular space. The effective group by itself admits an electron representation.</p>
+</details>
+</section>
+
+<section id="count">
+<div class="part"><span>03 &nbsp; / &nbsp; Counting the copies</span><a href="#start">Contents ↑</a></div>
+<h2>How many copies survive?</h2>
+<p>Write <i>d</i> = 2<i>j</i> for twice the spin. In the spin-<i>j</i> representation the diagonal matrix diag(ζ, ζ<sup>−1</sup>) acts with eigenvalues ζ<sup>k</sup>, one for each</p>
+<div class="eq"><i>k</i> = −<i>d</i>, −<i>d</i> + 2, …, <i>d</i> − 2, <i>d</i>.</div>
+<p>These exponents follow by taking the symmetric power of degree <i>d</i> of the doublet, whose two exponents are +1 and −1. Here <i>k</i> is twice a spin projection on the <em>right</em> index of a matrix coefficient. The spin projection measured by the proposed physical rotations belongs to the independent left index.</p>
+<aside class="theorem"><div class="tag">Scalar multiplicity theorem</div>
+<p>A row survives precisely when both congruences hold modulo three.</p>
+<div class="eq"><i>k</i> + τ ≡ 0, &emsp; <i>n</i> + τ ≡ 0.<br>
+Equivalently &nbsp; <i>k</i> ≡ <i>n</i> ≡ −τ.</div>
+<p>Let <i>R</i><sub>d</sub>(<i>n</i>) count the listed exponents congruent to <i>n</i>. The multiplicity <i>M</i> of the whole left representation is</p>
+<div class="eq"><i>M</i> = <i>D R</i><sub>d</sub>(<i>n</i>) &nbsp; if &nbsp; <i>n</i> + τ ≡ 0,<br>
+<i>M</i> = 0 &nbsp; otherwise.</div>
+<p>Each copy has (<i>d</i> + 1)<i>D</i> complex components. The total dimension at these labels is (<i>d</i> + 1)<i>DM</i>.</p></aside>
+<h3>Why this exhausts the scalar functions</h3>
+<p>Let ρ be the unitary representation on <i>V</i> with these labels. Write <i>W</i> = <i>V</i><sup>H</sup> for its subspace of vectors fixed by every element of <i>H</i>. With invariant volume normalized to one, its normalized matrix coefficients for unit vectors <i>w</i> ∈ <i>W</i> and <i>v</i> ∈ <i>V</i> are</p>
+<div class="eq"><i>f</i><sub>w,v</sub>(<i>gH</i>) = √(dim <i>V</i>) &nbsp;<i>w</i><sup>†</sup>ρ(<i>g</i><sup>−1</sup>)<i>v</i>.</div>
+<p>Replacing <i>g</i> by <i>gh</i> replaces <i>w</i> by ρ(<i>h</i>)<i>w</i>. Evaluating the profile at <i>x</i>⁻¹<i>gH</i> replaces <i>v</i> by ρ(<i>x</i>)<i>v</i>. In particular selecting one right row leaves every physical spin projection available. On a row of exponent <i>k</i>, the two generators act on <i>w</i> by ζ<sup>k+τ</sup> and ζ<sup>n+τ</sup>. The profile uses the inverse phases because it contains the adjoint row. Both phases must be one, and all <i>D</i> right colour components then pass together.</p>
+<p>Conversely, evaluate an equivariant map from <i>V</i> into smooth functions at the identity coset. This gives an <i>H</i>-invariant linear functional on <i>V</i>. Transitivity recovers the map everywhere from that functional by the formula above. The linear multiplicity space is (<i>V</i><sup>*</sup>)<sup>H</sup>, identified with <i>W</i> by the antilinear map <i>w</i> ↦ <i>w</i><sup>†</sup>. Peter–Weyl decomposition, or averaging matrix coefficients on the right over <i>H</i>, gives the same complete count in <i>L</i>² <a class="cite" href="#ref2">[2]</a>. Changing a frequency cannot supply a missing copy at fixed labels.</p>
+<details>
+<summary>A closed count and a quick test for every spin</summary>
+<p>Put <i>k</i> = −<i>d</i> + 2<i>i</i>, with 0 ≤ <i>i</i> ≤ <i>d</i>. The least nonnegative solution <i>i</i>₀ of <i>k</i> ≡ <i>n</i> is the residue of −(<i>n</i> + <i>d</i>) in {0, 1, 2}, since 2 is its own inverse modulo three. Subsequent indices differ by three. If <i>i</i>₀ exceeds <i>d</i> the count is zero, as included in the formula</p>
+<div class="eq"><i>R</i><sub>d</sub>(<i>n</i>) = 1 + ⌊(<i>d</i> − <i>i</i>₀)/3⌋, &nbsp;
+<i>R</i><sub>d+3</sub>(<i>n</i>) = <i>R</i><sub>d</sub>(<i>n</i>) + 1.</div>
+<p>At spin zero only triality zero survives. At spin ½ only nonzero triality survives. From spin one onwards the first three exponents run through all three residues. The charge–triality test then suffices for existence, while the spin still controls the number of copies.</p>
+</details>
+</section>
+
+<section id="cases">
+<div class="part"><span>04 &nbsp; / &nbsp; Test particle labels</span><a href="#start">Contents ↑</a></div>
+<h2>Quarks pass. Where are the leptons?</h2>
+<p>For a spin doublet the entire list of right exponents is −1 and +1. A colour triplet supplies the phase ζ. The row with <i>k</i> = −1 cancels it. At <i>n</i> = 2 and <i>n</i> = −1 the electric phase cancels the colour phase on the second return as well. Each charge therefore gives three independent copies, each with two spin and three colour components. That makes eighteen complex dimensions at each charge.</p>
+<p>An electron has <i>n</i> = −3 and is a colour singlet <a class="cite" href="#ref5">[5]</a>. Its electric return passes. On the first return there is no colour phase, and neither ζ nor ζ<sup>−1</sup> is one. The same calculation at <i>n</i> = 0 excludes a neutral spin-½ colour singlet. This exclusion applies to ordinary scalars. In Article 4.3 a directional wave also transforms the direction on which it is evaluated and obeys its own phase rule. That change of field makes the lepton test different.</p>
+<div class="scroll"><table>
+<caption>Ordinary scalar profiles before the elementary-matter test. A dash means no right row survives both returns.</caption>
+<thead><tr><th scope="col">Candidate</th><th scope="col">Spin</th><th scope="col">Colour</th><th scope="col"><i>Q</i>/<i>e</i></th><th scope="col"><i>n</i></th><th scope="col"><i>k</i></th><th scope="col">Copies</th></tr></thead>
+<tbody>
+<tr><th scope="row">Up type</th><td>½</td><td>3</td><td>⅔</td><td>2</td><td>−1</td><td>3</td></tr>
+<tr><th scope="row">Down type</th><td>½</td><td>3</td><td>−⅓</td><td>−1</td><td>−1</td><td>3</td></tr>
+<tr><th scope="row">Anti-up type</th><td>½</td><td><span class="over">3</span></td><td>−⅔</td><td>−2</td><td>1</td><td>3</td></tr>
+<tr><th scope="row">Charged lepton</th><td>½</td><td>1</td><td>−1</td><td>−3</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Neutral lepton</th><td>½</td><td>1</td><td>0</td><td>0</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Neutral singlet</th><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">Charged singlet</th><td>1</td><td>1</td><td>1</td><td>3</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">Neutral octet</th><td>1</td><td>8</td><td>0</td><td>0</td><td>0</td><td>8</td></tr>
+<tr><th scope="row">Scalar triplet</th><td>0</td><td>3</td><td>⅔</td><td>2</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Neutral triplet</th><td>½</td><td>3</td><td>0</td><td>0</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">Exotic triplet</th><td>½</td><td>3</td><td>−4/3</td><td>−4</td><td>−1</td><td>3</td></tr>
+<tr><th scope="row">Sextet (2, 0)</th><td>½</td><td>6</td><td>⅓</td><td>1</td><td>1</td><td>6</td></tr>
+<tr><th scope="row">Neutral singlet</th><td>3/2</td><td>1</td><td>0</td><td>0</td><td>−3, 3</td><td>2</td></tr>
+</tbody></table></div>
+<p>The scalar triplet fails only the spin return. The neutral spin-½ triplet fails only the electric return. The spin-3/2 singlet demonstrates why a ban on all half-integer spin singlets would be too strong. The trivial representation gives just the constant function by transitivity. An allowed spin-one octet has eight copies of a 24-component representation. This count supplies no massless helicity states or gauge redundancy.</p>
+<figure class="plate" id="explorer">
+<figcaption><span class="tag">Experiment 1 &nbsp; / &nbsp; Scalar waves</span><strong>Which rows survive both identifications?</strong></figcaption>
+<p>Compare Up, Down and Charge +5/3. All three pass the return tests. Try Electron to see where the scalar fails. The columns show the phases of the right row. Both must return 1.</p>
+<div class="js buttons"><button type="button" id="preset0">Up</button><button type="button" id="preset1">Down</button><button type="button" id="preset2">Anti-up</button><button type="button" id="preset3">Electron</button><button type="button" id="preset4">Neutral lepton</button><button type="button" id="preset5">Spin 3/2 singlet</button><button type="button" id="preset6">Charge +5/3</button><button type="button" id="preset7">Spin 1 octet</button></div>
+<div class="adjust js"><label>Spin j<select id="d"><option value="0">0</option><option value="1" selected>1/2</option><option value="2">1</option><option value="3">3/2</option><option value="4">2</option><option value="5">5/2</option><option value="6">3</option><option value="7">7/2</option><option value="8">4</option><option value="9">9/2</option><option value="10">5</option><option value="11">11/2</option><option value="12">6</option></select></label><label>Colour a<select id="a"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>Colour b<select id="b"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>Electric n<select id="n"><option value="-9">−9</option><option value="-8">−8</option><option value="-7">−7</option><option value="-6">−6</option><option value="-5">−5</option><option value="-4">−4</option><option value="-3">−3</option><option value="-2">−2</option><option value="-1">−1</option><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label></div>
+<div id="result" class="readout" role="status"><span>Spin 1/2 · colour (1, 0) · Q/e = 2/3 · triality 1</span><strong>3 copies × 6 components = 18 amplitudes.</strong></div>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Right row <i>k</i></th><th scope="col">Spin and colour</th><th scope="col">Colour and charge</th><th scope="col">Copies</th></tr></thead>
+<tbody id="rows"><tr class="ok"><th scope="row">−1</th><td>1</td><td>1</td><td>3</td></tr><tr><th scope="row">1</th><td>ζ²</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p class="small">Here ζ = exp(2π<i>i</i>/3). Each surviving row yields <i>D</i> copies of the entire left multiplet. The controls sample a finite range of labels. The formula applies at all spins, charges and colour representations.</p>
+</figure>
+<h3>What comes with every admitted wave</h3>
+<p>Complex conjugation sends (<i>d</i>, <i>a</i>, <i>b</i>, <i>n</i>, <i>k</i>) to (<i>d</i>, <i>b</i>, <i>a</i>, −<i>n</i>, −<i>k</i>). Both congruences change sign, preserving the count. A real Laplacian also pairs the eigenvalues. This statement concerns spatial profiles. A particle–antiparticle interpretation requires a field theory.</p>
+<p>There is a second exact correspondence. Multiplication by the unit-modulus function <i>u</i><sup>−3</sup> on <i>G</i>/<i>H</i> shifts the left electric label from <i>n</i> to <i>n</i> + 3 and leaves the row unchanged. Thus the entire tower <i>Q</i>/<i>e</i> = −⅓ + ℓ, ℓ ∈ ℤ, has the same three spin-½ triplet copies. The calculator therefore accepts charge +5/3 as readily as +⅔. A comparison of complete weak pairs separates them. We work through that example in the final section.</p>
+<details>
+<summary>Which representations have exactly three copies?</summary>
+<p>Since <i>D R</i><sub>d</sub> = 3, either <i>D</i> = 3 and one spin row passes, or <i>D</i> = 1 and three rows pass. The dimension formula gives only the triplet and antitriplet in the first case. For a nonzero residue the counts at <i>d</i> = 0, 1, 2 are 0, 1, 1. Adding three to <i>d</i> adds one row, giving precisely <i>d</i> = 1, 2, 3 for a single row. In the singlet case the initial counts for residue zero are 1, 0, 1. Three rows occur precisely at <i>d</i> = 6, 8, 10.</p>
+<p>Hence the complete list consists of triplets and antitriplets of spin ½, 1 or 3/2, and singlets of spin 3, 4 or 5, in each case with the required electric residue. Among spin doublets, exactly three copies do single out fundamental colour or its conjugate.</p>
+</details>
+</section>
+
+<section id="rigidity">
+<div class="part"><span>05 &nbsp; / &nbsp; All possible identifications</span><a href="#start">Contents ↑</a></div>
+<h2>Can another identification restore the electron?</h2>
+<p>Perhaps the first return was chosen too severely. Replace <i>H</i> by any closed subgroup <i>K</i> of the same <i>G</i>. Keep ordinary complex scalar functions on the single homogeneous space <i>G</i>/<i>K</i>. Impose just two counts, each taken over the entire function space. There must be exactly three spin-½ colour triplets at <i>n</i> = 2 and exactly three at <i>n</i> = −1.</p>
+<aside class="theorem"><div class="tag">Classification of the stabilizers</div>
+<p>Up to a rotation of the spin basis, the complete list is</p>
+<div class="eq"><i>K</i> = <i>H</i> &nbsp; or &nbsp; <i>K</i> = ⟨<i>h</i>₁<i>h</i>₂<sup>z</sup>⟩, &nbsp; <i>z</i> = 0, 1, 2.</div>
+<p>All four exclude every spin-½ colour singlet of integer electric charge in units of <i>e</i>. All four retain every representation admitted by <i>H</i>. Requiring the absence of even a single specified exotic label, a spin-one colour singlet of charge <i>e</i>/3, selects <i>H</i> uniquely from this list.</p></aside>
+<h3>Proof</h3>
+<p><strong>The two charges must use the same rows.</strong> Take any (<i>S</i>, <i>C</i>, <i>u</i>) ∈ <i>K</i>. The six-dimensional matrix <i>S</i> ⊗ <i>C</i> must have eigenvalues <i>u</i><sup>−2</sup> and <i>u</i>, each with multiplicity at least three. If distinct, they exhaust all six places and the determinant is <i>u</i><sup>−3</sup>. Both factors have determinant one, so <i>u</i>³ = 1, contradicting distinctness. Thus <i>u</i>³ = 1 for every element and the fixed spaces coincide <a class="cite" href="#ref1">[1]</a>. Denote their common three-dimensional space by <i>W</i>.</p>
+<p><strong>One spin line must carry all three colours.</strong> Some element has noncentral <i>S</i>. Otherwise every spin matrix is ±<i>I</i>₂ and the simultaneous fixed space is ℂ² ⊗ <i>U</i> for a colour subspace <i>U</i>. Its dimension would be even. Choose an element with noncentral <i>S</i> and diagonalize <i>S</i> with distinct eigenvalues <i>s</i> and <i>s</i><sup>−1</sup>. For each of three orthonormal eigenvectors of <i>C</i> at most one spin line can give eigenvalue <i>u</i> of <i>S</i> ⊗ <i>C</i>. We need all three. If <i>r</i> of them use <i>s</i>, the colour eigenvalues must be <i>u</i>/<i>s</i> on those <i>r</i> vectors and <i>us</i> on the rest. Consequently</p>
+<div class="eq">1 = det <i>C</i> = <i>u</i>³<i>s</i><sup>3−2r</sup> = <i>s</i><sup>3−2r</sup>.</div>
+<p>For <i>r</i> = 1 or 2 this forces <i>s</i> = 1, contrary to the choice of element. Hence <i>r</i> = 0 or 3. The eigenspace is exactly one spin line times all of ℂ³. It contains <i>W</i> and has the same dimension. Choose the spin basis so that <i>W</i> = <i>e</i>₂ ⊗ ℂ³.</p>
+<p><strong>This line determines the whole subgroup.</strong> For every element of <i>K</i> and every colour vector <i>v</i> we now have</p>
+<div class="eq"><i>Se</i>₂ ⊗ <i>Cv</i> = <i>u e</i>₂ ⊗ <i>v</i>.</div>
+<p>Thus <i>Se</i>₂ = η<i>e</i>₂ for some phase η, and <i>C</i> = <i>u</i>η<sup>−1</sup><i>I</i>₃. Its determinant gives η³ = 1. Write η = ζ<sup>−x</sup> and <i>u</i> = ζ<sup>y</sup>. The element is exactly <i>h</i>₁<sup>x</sup><i>h</i>₂<sup>y</sup>. It follows that <i>K</i> lies in <i>H</i> and has nonzero projection onto the first exponent. In the two-dimensional vector space over the field of three elements this leaves the whole plane and the three lines generated by (1, <i>z</i>). Conversely each listed subgroup retains precisely the required three rows, since <i>h</i>₂ acts trivially at both quark labels and <i>h</i>₁ selects one spin line.</p>
+<p><strong>The exclusions follow directly.</strong> For a singlet with <i>n</i> divisible by three, every electric and colour factor in <i>K</i> is trivial. The noncentral spin element has no fixed vector on a doublet. For a singlet with <i>n</i> = 1 and spin one, each cyclic alternative asks only for <i>k</i> + <i>z</i> ≡ 0. Exactly one of −2, 0, 2 works. The full group <i>H</i> excludes this label by its second return. Finally <i>K</i> ⊆ <i>H</i> makes every <i>H</i>-fixed vector automatically <i>K</i>-fixed.</p>
+<p>The exact count matters. If a model selects only three copies from a larger multiplicity, the determinant argument still fixes <i>u</i>³ = 1. The odd-dimension argument for a three-dimensional fixed space no longer applies. A field with additional internal components also changes the fixed-space problem.</p>
+</section>
+
+<section id="boundary">
+<div class="part"><span>06 &nbsp; / &nbsp; Changing the boundary rule</span><a href="#start">Contents ↑</a></div>
+<h2>Can a phase on return restore leptons?</h2>
+<p>Suppose the coordinates of the field acquire a phase at an identification. A nontrivial cube root of unity disappears after three repetitions. The prescribed phase must already be correct on the first circuit. This preserves the base geometry and changes what a wave on it means. We can test every finite-dimensional action of the two returns, including rules that mix components.</p>
+<aside class="theorem">
+<div class="tag">A constraint on a common boundary rule</div>
+<p>Let <i>N</i><sub>q</sub> count copies of a spin-½ triplet at one quark charge, <i>N</i><sub><span class="over">q</span></sub> those of the conjugate multiplet, and <i>N</i><sub>ℓ</sub> those of a spin-½ colour singlet at any one integer charge. Let <i>N</i>₀ count copies of the trivial representation. For the full space of sections of any one finite-rank complex homogeneous vector bundle over this quotient,</p>
+<div class="eq"><i>N</i><sub>q</sub> + <i>N</i><sub><span class="over">q</span></sub> = 3<i>N</i><sub>ℓ</sub> + 6<i>N</i>₀.</div>
+<p>Keeping exactly three quark and three antiquark copies permits <strong>zero or two</strong> copies of the lepton label. Retaining the original constant scalar as well forces the lepton count to zero.</p>
+</aside>
+<p>This tests a specific interpretation of three generations. It counts all available copies before imposing a field equation or choosing an observable subspace. If a particle corresponds to a selected subset of a larger spectrum, that selection must be specified separately.</p>
+<details id="twistproof"><summary>Proof using the phases of the two identifications</summary>
+<p>Let <i>F</i> be the complex space of components at the identity coset, with a unitary action σ of <i>H</i>. A section can be written as a function <i>f</i> on <i>G</i> with <i>f</i>(<i>gh</i>) = σ(<i>h</i>)<sup>−1</sup><i>f</i>(<i>g</i>). Evaluation at the identity identifies the multiplicity of <i>V</i> with dim Hom<sub>H</sub>(<i>V</i>, <i>F</i>). In the reverse direction an intertwiner <i>B</i> gives <i>f</i><sub>v</sub>(<i>g</i>) = <i>B</i>ρ(<i>g</i><sup>−1</sup>)<i>v</i>. This establishes the count without a choice of connection.</p>
+<p>The subgroup is abelian. Its two commuting generators diagonalize simultaneously on <i>F</i>. All four tested representations are trivial on the second generator. Within its eigenvalue-one sector let <i>m</i>₀, <i>m</i>₁ and <i>m</i>₂ be the component counts for first-generator phases 1, ζ and ζ². Components with other second-generator phases do not contribute here.</p>
+<div class="eq"><i>N</i><sub>q</sub> = 3(<i>m</i>₀ + <i>m</i>₂), &nbsp; <i>N</i><sub><span class="over">q</span></sub> = 3(<i>m</i>₀ + <i>m</i>₁),<br>
+<i>N</i><sub>ℓ</sub> = <i>m</i>₁ + <i>m</i>₂, &nbsp; <i>N</i>₀ = <i>m</i>₀.</div>
+<p>Indeed the two quark rows have phase exponents 0 and 2, each repeated three times. Their conjugates have exponents 0 and 1. The lepton rows have exponents 1 and 2. Adding the first two counts gives the identity. Equivalently, on restriction to <i>H</i> the quark representation plus its conjugate is isomorphic to three copies of the lepton representation plus six trivial lines. Restriction to any subgroup preserves this identity, including the three cyclic choices above.</p>
+</details>
+<figure class="plate" id="phase-test">
+<figcaption><span class="tag">Experiment 2 &nbsp; / &nbsp; Boundary phases</span><strong>Keep the quark count while changing the returning wave</strong></figcaption>
+<p>Read the three phase columns as component counts for the first return, restricted to components fixed by the second. The last three columns count complete multiplets at their respective charges. The lepton count applies separately to each integer charge.</p>
+<div class="scroll"><table class="boundary-table">
+<thead><tr><th scope="col">Return rule</th><th scope="col">1</th><th scope="col">ζ</th><th scope="col">ζ²</th><th scope="col">Quark</th><th scope="col">Antiquark</th><th scope="col">Lepton</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scalar</th><td>1</td><td>0</td><td>0</td><td>3</td><td>3</td><td>0</td></tr>
+<tr><th scope="row">Two conjugate phases</th><td>0</td><td>1</td><td>1</td><td>3</td><td>3</td><td>2</td></tr>
+<tr><th scope="row">One extra phase</th><td>0</td><td>1</td><td>2</td><td>6</td><td>3</td><td>3</td></tr>
+</tbody></table></div>
+<div class="js tryPhase">
+<div class="adjust"><label>Phase 1<select id="m0"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>Phase ζ<select id="m1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label><label>Phase ζ²<select id="m2"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label></div>
+<div class="readout" id="phase-result" role="status">Quark 3 · Antiquark 3 · Lepton 0. Both quark counts hold. The lepton label occurs zero times.</div></div>
+<p class="small">Adding fields together without restricting their profiles still obeys this identity, since the counts add. Article 4.6 compares a scalar and a directional field with different return laws and retains their respective joint minima. The full space and the selected subspace answer different counting questions.</p>
+</figure>
+</section>
+<section id="spectrum">
+<div class="part"><span>07 &nbsp; / &nbsp; The shared frequency scale</span><a href="#start">Contents ↑</a></div>
+<h2>What changes when the geometry acquires lengths?</h2>
+<p>Return to <i>G</i>/<i>H</i>. For a self-adjoint operator commuting with the left action, each finite block has the form <i>I</i> ⊗ <i>K</i>. The identity acts on the irreducible multiplet and the Hermitian matrix <i>K</i> acts on the copies. Three copies can therefore give one, two or three distinct eigenvalues. The count alone sets no separation between them.</p>
+<p>Choose a <i>G</i>-invariant Riemannian metric and the positive scalar Laplacian Δ. Set the common wave speed to one and adopt the free law ∂<sub>t</sub>²<i>f</i> + Δ<i>f</i> = 0. In this equation the eigenvalues of Δ give <em>squared</em> angular frequencies. This is a test of a particular dynamics. The later harmonic definition of elementary matter is independent of this metric. In an orthonormal frame for the lifted metric, let <i>S</i><sub>α</sub> and <i>C</i><sub>α</sub> be the Hermitian spin and colour generators acting on their respective factors, and <i>t</i><sub>α</sub> the electric coefficient. At fixed spin and colour, compare weights in a single allowed residue class on their common row space <i>W</i>.</p>
+<div class="eq"><i>D</i><sub>n</sub><i>w</i> = ((<i>S</i><sub>α</sub> + <i>C</i><sub>α</sub> + <i>nt</i><sub>α</sub><i>I</i>)<i>w</i>)<sub>α</sub>,<br>
+<i>K</i><sub>n</sub> = <i>D</i><sub>n</sub><sup>†</sup><i>D</i><sub>n</sub>, &nbsp; <i>T</i> = ‖<i>t</i>‖, &nbsp; <i>L</i> = 3<i>T</i>.</div>
+<p>Take the full derivative before computing its norm. Projecting each derivative back to the allowed rows first would discard transverse spin contributions. Integrating the squared gradient gives this matrix on row vectors by matrix coefficient orthogonality <a class="cite" href="#ref1">[1]</a>. Increasing <i>n</i> by three changes the derivative stack by (3<i>t</i><sub>α</sub><i>w</i>)<sub>α</sub>, of norm <i>L</i> for every unit row vector. The very operation that leaves multiplicity unchanged ties the spectra together.</p>
+<h3>The common side is itself a frequency</h3>
+<p>The function <i>u</i><sup>−3</sup> spans the unique spin-zero, colour-singlet copy with electric charge +<i>e</i>. Its derivative stack consists of the numbers 3<i>t</i><sub>α</sub>. Consequently <strong>its frequency is exactly <i>L</i></strong>. The shared side of the three triangles in the previous paper has a direct meaning inside the same model. It measures the cost of the smallest positive pure electric winding that survives both returns, three turns of phase around the covering circle. Its powers have frequencies |<i>r</i>|<i>L</i> for integer <i>r</i>. This gives a label and a frequency, with no claim that the charged wave is observed.</p>
+<details id="ladder"><summary>How four spectra determine every other charge in the triplet sequence</summary>
+<p>Fix spin ½ and colour 3. Put <i>P</i> = <i>K</i>₂, <i>Q</i> = <i>K</i><sub>−1</sub> in the same row basis. Since the derivative stack is affine in electric weight, its squared norm is quadratic. At weight 2 + 3<i>r</i> the exact matrix identity is</p>
+<div class="eq"><i>K</i><sub>2+3r</sub> = (1 + <i>r</i>)<i>P</i> − <i>rQ</i> + <i>r</i>(<i>r</i> + 1)<i>L</i>²<i>I</i>₃.</div>
+<p>Write <i>s</i>(<i>r</i>) for the sum of the three squared frequencies at this weight. Taking the trace gives a basis-independent test.</p>
+<div class="eq"><i>s</i>(<i>r</i> + 1) − 2<i>s</i>(<i>r</i>) + <i>s</i>(<i>r</i> − 1) = 6<i>L</i>².</div>
+<p>Four exact spectra at distinct known values of <i>r</i> suffice to recover the entire sequence, conditional on the model. First obtain <i>L</i>² from the quadratic trace. Subtract <i>r</i>²<i>L</i>² from each squared frequency. These shifted values are the eigenvalues of a matrix affine in <i>r</i>. Its three characteristic coefficients are sums of minors of orders one, two and three. They have degrees at most one, two and three respectively. Four samples fix all three polynomials by interpolation. Recover their roots at the desired charge and restore the common shift. Individual ordered levels can exchange places. The argument does not make each ordered level a quadratic.</p>
+<p>This is a statement of uniqueness if the spectra come from the stated operator. Interpolating four arbitrary lists does not establish a positive metric or determine any eigenvectors.</p>
+</details>
+<h3>Testing two proposed quark spectra</h3>
+<p>For the spin-½ triplet, take three positive frequencies <i>a</i>₁ ≤ <i>a</i>₂ ≤ <i>a</i>₃ at <i>n</i> = 2 and <i>b</i>₁ ≤ <i>b</i>₂ ≤ <i>b</i>₃ at <i>n</i> = −1. Count repeated levels. The joint criterion proved in the first reconstruction <a class="cite" href="#ref1">[1]</a> is exact for this quotient. Some invariant metric realizes both lists if and only if at least one of the six permutations π gives a nonempty open interval</p>
+<div class="eq">max<sub>i</sub> |<i>a</i><sub>i</sub> − <i>b</i><sub>π(i)</sub>| &lt; <i>L</i> &lt; min<sub>i</sub> (<i>a</i><sub>i</sub> + <i>b</i><sub>π(i)</sub>).</div>
+<p>The three triangles must share the side <i>L</i>. If its length has been measured independently, that value must lie inside the interval. Pairing the numbers requires no alignment of the eigenvectors and predicts no mixing angles.</p>
+<p>There is a shorter necessary test. The largest entry in one list must partner an entry no larger than the other maximum. At least one of the two smallest entries in each list must pair with one of the two smallest in the other. Thus |<i>a</i>₃ − <i>b</i>₃| &lt; <i>L</i> &lt; <i>a</i>₂ + <i>b</i>₂. If frequencies are taken proportional to running Yukawa singular values at 1 TeV, with one common conversion, the central values in units of 10<sup>−6</sup> <a class="cite" href="#ref4">[4]</a> require</p>
+<div class="eq">861,600 − 14,010 &lt; <i>L</i> &lt; 3,110 + 268,<br>
+847,590 &lt; <i>L</i> &lt; 3,378.</div>
+<p>The contradiction rules out this combination of the scalar Laplacian and the common identification with running couplings. Those inputs depend on scale. Passing the short test alone would leave the full triangle criterion to check. Article 4.4 gives a different kinetic law that accommodates the fitted inputs. The scalar exclusion of leptons holds without any spectral comparison.</p>
+<details><summary>A direct check without the full triangle theorem</summary>
+<p>Let <i>A</i> = <i>D</i>₂ and <i>B</i> = <i>D</i><sub>−1</sub>. Their singular values are the two frequency triples. For any unit vector <i>w</i> in the common three-dimensional space, ‖(<i>A</i> − <i>B</i>)<i>w</i>‖ = <i>L</i>. The operator norm inequality gives |<i>a</i>₃ − <i>b</i>₃| ≤ <i>L</i>. Now take the plane of the two lowest right singular vectors of each map. Two planes in three dimensions have a common line. A unit vector on that line gives <i>L</i> ≤ ‖<i>Aw</i>‖ + ‖<i>Bw</i>‖ ≤ <i>a</i>₂ + <i>b</i>₂. These weak inequalities alone exclude the data, even if the two sets of eigenvectors are unrelated.</p>
+</details>
+</section>
+
+<section id="partners">
+<div class="part"><span>08 &nbsp; / &nbsp; The extra modes</span><a href="#start">Contents ↑</a></div>
+<h2>Which extra harmonics does the scalar equation allow?</h2>
+<p>Pick any allowed invariant metric, including every cross term compatible with the two returns. Keep the scalar Laplacian as the squared-frequency law. Two consequences then survive every adjustment of the metric. There is a matching family with higher spin, and there is a long sequence of neutral colour singlets. A short derivation shows how little of the fitted geometry either conclusion needs.</p>
+<h3>One coefficient controls every spin step</h3>
+<p>Use the Hermitian generators <i>T</i><sub>i</sub> = σ<sub>i</sub>/2 for spin and an electric angle of period 2π. In this section α denotes a metric coefficient, and β indexes the orthonormal frame. The adjoint action of the first identification acts on the plane spanned by <i>T</i>₁ and <i>T</i>₂ by a rotation of 120° up to orientation. It fixes all other generator directions. An inverse metric that respects this rotation must be a positive scalar α times the identity on the plane, with no cross terms from the plane to its complement. The same rotation occurs in each of the three smaller subgroups.</p>
+<div class="eq">Δ = α(<i>T</i>₁² + <i>T</i>₂²) + Δ<sub>rest</sub>, &nbsp; α &gt; 0.</div>
+<p>On a fixed right spin row <i>m</i> = <i>k</i>/2, with charge and colour representation fixed, the first term is α[<i>j</i>(<i>j</i> + 1) − <i>m</i>²]. The remaining term depends on <i>m</i>, colour and charge. It has no dependence on <i>j</i> once <i>m</i> is specified. The row condition also depends only on <i>k</i>. The same row therefore survives at all spins <i>j</i>, <i>j</i> + 1, … .</p>
+<aside class="theorem"><div class="tag">A higher-spin partner in the full scalar spectrum</div>
+<p>For the two ordinary quark charges, <i>k</i> = −1 is the only surviving row at both spin ½ and spin 3/2. If their three ordered frequencies are ω<sub>j,i</sub>, the full squared-frequency matrices differ by 3α times the identity. For all three levels,</p>
+<div class="eq">ω<sub>3/2,i</sub>² − ω<sub>1/2,i</sub>² = 3α = (3/2) ω<sub>neutral spin 1</sub>².</div>
+<p>The neutral frequency here is the spin-one colour singlet at <i>k</i> = 0. The equation relates three independently labelled wave sectors. It makes no assumption about their production or lifetimes.</p></aside>
+<p>For the explicit metric in the preceding paper, α = 12/73 in up units. The spin-3/2 partner of the lightest up mode would have frequency √(109/73) ≈ 1.222. The neutral spin-one singlet has frequency √(24/73) ≈ 0.573. Neither number was fitted. Taking the existence of a wave as sufficient for the existence of an observable elementary particle would therefore add new particle content.</p>
+<h3>Counting neutral harmonics below a frequency threshold</h3>
+<p>Let <i>a</i>₁ be the lightest up frequency. Its transverse spin cost is α/2. The complementary cost is strictly positive since it includes a nonzero electric action in a positive metric. Thus α &lt; 2<i>a</i>₁². At every integer spin <i>j</i> ≥ 1, the neutral colour singlet with <i>k</i> = 0 has zero complementary cost and survives both identifications. It yields a distinct frequency</p>
+<div class="eq">ω<sub>j</sub>² = α<i>j</i>(<i>j</i> + 1) &lt; 2<i>a</i>₁²<i>j</i>(<i>j</i> + 1).</div>
+<p>At <i>j</i> = 357 the coefficient on the right is 255,612, below 506² = 256,036. This gives at least <strong>357 distinct positive neutral singlet frequencies</strong> below 506<i>a</i>₁. Counting the 2<i>j</i> + 1 spin components at each gives 358² − 1 = <strong>128,163 independent components</strong>. The unrounded ratio 3,110/6.15 gives the same lower count for this sequence. Calling this threshold the charm level presumes the up-sector calibration.</p>
+<details id="colourbound"><summary>How much larger is the count when colour is included?</summary>
+<p>We give a lower bound independent of the fitted metric entries. Take a normalized lightest up row <i>w</i> = <i>e</i>₂ ⊗ <i>v</i>, with <i>v</i> a unit colour vector. For a metric-orthonormal frame of spin, colour and electric generators (<i>S</i><sub>β</sub>, <i>C</i><sub>β</sub>, <i>t</i><sub>β</sub>), let</p>
+<div class="eq"><i>U</i> = Σ<sub>β</sub> ‖(1 − <i>e</i>₂<i>e</i>₂<sup>†</sup>)<i>S</i><sub>β</sub><i>e</i>₂‖² = α/2,<br>
+<i>V</i> = Σ<sub>β</sub> ‖(1 − <i>vv</i><sup>†</sup>)<i>C</i><sub>β</sub><i>v</i>‖².</div>
+<p>The two transverse variations are orthogonal. The remaining squared norm is the sum of the squares of ⟨<i>e</i>₂,<i>S</i><sub>β</sub><i>e</i>₂⟩ + ⟨<i>v</i>,<i>C</i><sub>β</sub><i>v</i>⟩ + 2<i>t</i><sub>β</sub>. These numbers cannot all vanish because the frame spans the pure electric direction. Hence <i>U</i> + <i>V</i> &lt; <i>a</i>₁².</p>
+<p>In the colour representation (ℓ, ℓ), choose the normalized traceless projection of <i>v</i><sup>⊗ℓ</sup> ⊗ <span class="over">v</span><sup>⊗ℓ</sup>, where the barred factor is in the conjugate representation. The projection is nonzero. Contract the two sets of indices against powers of orthogonal unit vectors (<i>v</i> ± <i>z</i>)/√2 with <i>z</i> a unit vector perpendicular to <i>v</i>. All trace terms vanish and the original tensor has a nonzero contraction. The projected vector is fixed by the stabilizer of the line ℂ<i>v</i>.</p>
+<p>Consequently its squared derivative vanishes on the stabilizer algebra. On the four real directions mixing the line with its orthogonal plane, the stabilizer acts transitively on the unit sphere, so the derivative form is proportional to ‖(1 − <i>vv</i><sup>†</sup>)<i>Cv</i>‖². Sum over a basis with 2 tr(<i>C</i><sub>r</sub><i>C</i><sub>s</sub>) = δ<sub>rs</sub>. Those four fundamental contributions are ¼ each. The sum on the projected vector is the quadratic Casimir ℓ(ℓ + 2) <a class="cite" href="#ref3">[3]</a>. This fixes the proportionality constant.</p>
+<p>Pair the vector with spin <i>j</i> at <i>m</i> = 0 and electric weight zero. The product survives the identifications. Spin–colour cross terms vanish because the spin expectations are zero. Its Rayleigh quotient bounds the lowest eigenvalue in that representation from above.</p>
+<div class="eq">ω<sub>min</sub>²(<i>j</i>, ℓ, ℓ, 0) ≤ 2<i>j</i>(<i>j</i> + 1)<i>U</i> + ℓ(ℓ + 2)<i>V</i>.</div>
+<p>At least one of the spin-one singlet and the lowest spin-zero colour octet has squared frequency below (12/7)<i>a</i>₁², since their bounds are 4<i>U</i> and 3<i>V</i>. This is the first consequence of the estimate. A second follows by counting the entire rectangle of labels.</p>
+<p>For 0 ≤ <i>j</i> ≤ 357 and 0 ≤ ℓ ≤ 505, both coefficients are below 506². Every block therefore contains at least one complete left multiplet below the threshold. Its dimension is (2<i>j</i> + 1)(ℓ + 1)³. Remove the unique constant to obtain the following lower bound on positive-frequency components.</p>
+<div class="eq">358² · [506 · 507 / 2]² − 1<br>= 2,108,739,894,156,323.</div>
+<p>This lower bound counts independent complex amplitudes in the full scalar space, with multiplicity. It includes electrically neutral states with nontrivial colour, degenerate levels and very high spins. The number of distinct frequencies can be far smaller. Production and detection rates do not enter the count. With the unrounded charm ratio the rectangle stops at ℓ = 504 and still gives more than 2 × 10¹⁵ components.</p>
+</details>
+<p>These bounds illustrate the difference between a lowest joint harmonic and a low frequency. A scalar mode can lie below the chosen charm threshold and still have spin 357. It fails the elementary spin test even if its fitted energy is small. Conversely, all three up-type copies can share the same lowest angular pattern and have widely separated masses.</p>
+</section>
+<section id="interactions">
+<div class="part"><span>09 &nbsp; / &nbsp; Conservation and interference</span><a href="#start">Contents ↑</a></div>
+<h2>What must be conserved, and what must return?</h2>
+<h3>One wave and several particles</h3>
+<p>When the dynamics preserves the continuous electric symmetry, a transition must balance the full integer <i>n</i> between initial and final states. Agreement modulo three is weaker. An up-type wave and a down-type wave have identical allowed rows, yet a transition from the first to the second must transfer one positive unit of electric charge elsewhere. An invariant colour amplitude also requires an intertwiner between the full colour representations. For example, a triplet times an antitriplet has triality zero, but decomposes only into a singlet and an octet. A decuplet has the right triality and is absent from that product.</p>
+<p>A useful check is a three-quark state with charges ⅔, −⅓ and −⅓ in units of <i>e</i>. Its tensor product admits a colour singlet by contraction with the alternating tensor. Three spin doublets contain spin ½. Thus a neutral spin-½ singlet is allowed by these tensor-product rules even though no single scalar wave carries it. To see the difference, multiply three such scalar profiles at the <em>same</em> internal point. Their right spin exponents add to −3. Only spin 3/2 in the product can carry that exponent. The spin-½ projection vanishes.</p>
+<p>A multiparticle theory must also address exchange symmetry, orbital angular momentum and binding. Conservation of total angular momentum and four-momentum requires the corresponding spacetime symmetries of the dynamics. None of the row counts supplies a transition amplitude or a production rate.</p>
+<h3>Internal return and temporal recurrence</h3>
+<p>A scalar profile must pass both internal identifications at every time. A stationary standing wave requires an appropriate superposition and dynamics. A travelling wave around a circle also returns to its initial value after one spatial turn. Exact repetition of a finite sum of positive-frequency modes after a time <i>P</i> &gt; 0 requires ω<sub>i</sub><i>P</i> ∈ 2πℤ for every occupied frequency. Repetition up to one common phase requires the same condition on frequency differences. Compactness alone implies neither temporal condition.</p>
+<h3 id="mixed-laps">A return through several internal spaces</h3>
+<p>Combine a diagonal spin turn of ⅓ with an electric turn of −⅓. The endpoint is <i>h</i>₁<i>h</i>₂⁻¹ and colour is unchanged. In the row representation the signed turn is (<i>k</i> − <i>n</i>)/3. The scalar profile takes the opposite sign. For a quark row with <i>k</i> = −1 and <i>n</i> = 2 the row makes −1 turn, so the profile returns exactly. The two electron rows give 1 ± ⅓ turns. Repeating this path three times hides the failed first return. Conversely, a neutral spin-½ triplet cannot be rescued by a successful spin–colour return alone. Both generators must pass. For example a spin-zero colour triplet with <i>n</i> = 0 has <i>k</i> − <i>n</i> = 0. It passes this combined path even though the two individual phases are both ζ.</p>
+<p>For a single Fourier component on a constant-speed diagonal circuit of length ℓ, write <i>w</i> for its signed number of phase turns. If <i>w</i> ≠ 0, the distance per phase turn after <i>N</i> laps is <i>N</i>ℓ/|<i>Nw</i>| = ℓ/|<i>w</i>|. At zero winding that Fourier component is constant along the circuit. A general superposition or a changing path direction can require several frequencies. Its full amplitude still has to satisfy the endpoint tests. Article 4.3 computes <a href="Lepton-Frequencies-and-Lengths.html#routes">mixed diagonal circuits</a>, tests a <a href="Lepton-Frequencies-and-Lengths.html#extension">separate lepton return phase</a> and constructs a <a href="Lepton-Frequencies-and-Lengths.html#forms">directional wave with three lepton profiles</a>.</p>
+<details>
+<summary>A nonrepeating sum at one fixed quark label</summary>
+<p>Use the reference frame of <a class="cite" href="#ref1">[1]</a>, with generators normalized by 2 tr(<i>T</i><sub>α</sub><i>T</i><sub>β</sub>) = δ<sub>αβ</sub> in the defining matrices and a unit electric generator. In this frame choose the inverse metric</p>
+<div class="eq">(12/73)<i>I</i>₁₂ + <i>YY</i><sup>T</sup>, &nbsp; <i>Y</i> = (0, diag(−1, 0, 1), ½).</div>
+<p>This is positive and invariant under the adjoint action of <i>H</i>. At the up label the first term gives (12/73)(3/4 + 4/3 + 4) = 1. The rates along <i>Y</i> are 0, 1, 2. Squaring and adding gives angular frequencies 1, √2 and √5. With all three occupied, even return up to a common phase would require (√5 − 1)/(√2 − 1) to be rational. That would put √5 in the form <i>p</i> + <i>q</i>√2 with rational coefficients. Squaring forces <i>pq</i> = 0, and neither remaining possibility works. All three waves still satisfy both internal identifications exactly.</p>
+</details>
+</section>
+
+<section id="conclusion">
+<div class="part"><span>10 &nbsp; / &nbsp; What the model must explain</span><a href="#start">Contents ↑</a></div>
+<h2>Which pair uses the lowest harmonics?</h2>
+<p>The scalar return test gives precisely three spin-½ triplet copies at each of the weights −1, 2 and 5. Compare the adjacent pairs (−1, 2) and (2, 5). They both differ by one unit of electric charge. We can tell them apart without assigning a mass to any of them.</p>
+<p>Make a third of an electric turn while moving to the colour centre. Choose the colour generator diag(⅓, ⅓, −⅔), so its exponential after a full parameter turn is ζ<i>I</i>₃. The endpoint is <i>h</i>₂. On the left triplet each electric weight contributes <i>n</i>/3 to each colour rate. Adding the colour rates gives</p>
+<div class="eq"><i>n</i> = −1 &emsp; (0, 0, −1)<br>
+<i>n</i> = 2 &emsp; (1, 1, 0)<br>
+<i>n</i> = 5 &emsp; (2, 2, 1).</div>
+<p>The two partners have integer rates <i>m</i> and <i>m</i> + 1 on this circuit. Their squared rates sum to at least one. The first pair achieves one in all three columns. The second costs five in the first two columns, though it passes the third. Every rotation of the chosen colour axis has to work. One convenient path can miss the obstruction.</p>
+<aside><strong>The definition used in Article 4.6.</strong> Elementary matter occupies the lowest compatible joint internal harmonics. The partner test uses every colour orientation. The spin–colour return and the physical spin test must attain their own minima on the same profiles. Requiring all three and keeping the complete minimizing space is a model premise. The scalar quark and directional lepton fields then each supply three independent copies per selected charge.</aside>
+<p>Fitted masses and mixing describe the surviving copies. Higher patterns remain solutions of the unrestricted harmonic problem. Whether any such pattern can propagate as another particle, bind into a composite or be produced in an experiment requires further dynamics.</p>
+<div class="trailpair"><b>Follow the argument</b>Article 4.3 tries <a href="Lepton-Frequencies-and-Lengths.html#forms">a field that responds to direction</a>. Article 4.6 tests <a href="Standard-Model-Reconstruction.html#paired">a wave together with its partner</a> before choosing a mass.</div>
+</section><section id="sources">
+<div class="part"><span>A &nbsp; / &nbsp; Checks and sources</span><a href="#start">Contents ↑</a></div>
+<h2>Checks and sources</h2>
+<details><summary>Reproduce the copy counts and neutral bounds in Python</summary>
+<p>Run with standard Python 3. These are arithmetic checks of the formulas, independent of the interactive displays. The two output lines give the maximum spin and colour indices used, followed by the guaranteed colour-singlet and all-colour component counts.</p>
+<pre><code>from fractions import Fraction as F
+
+def counts(d, a, b, n):
+    D = (a+1)*(b+1)*(a+b+2)//2
+    good = [k for k in range(-d, d+1, 2)
+            if (k+a-b)%3 == (n+a-b)%3 == 0]
+    copies = len(good)*D
+    return good, copies, (d+1)*D*copies
+
+for n in [-4, -1, 2, 5]:
+    assert counts(1, 1, 0, n) == ([-1], 3, 18)
+assert counts(1, 0, 0, -3) == ([], 0, 0)
+assert counts(3, 0, 0, 0) == ([-3, 3], 2, 8)
+assert counts(2, 1, 1, 0) == ([0], 8, 192)
+
+for ratio in (F(506), F(3110)/F(&quot;6.15&quot;)):
+    j = ell = 0
+    while 2*(j+1)*(j+2) &lt;= ratio**2:
+        j += 1
+    while (ell+1)*(ell+3) &lt;= ratio**2:
+        ell += 1
+    singlets = (j+1)**2 - 1
+    coloured_and_singlets = (j+1)**2*((ell+1)*(ell+2)//2)**2 - 1
+    print(j, ell, singlets, coloured_and_singlets)</code></pre>
+</details>
+<ol>
+<li id="ref1"><em>Can one geometry explain the quark generations?</em> Section 4, <em>Particle Reconstruction</em>, preceding article, §§03–06. The earlier article gives the fitted inverse metric and proves both directions of the common-triangle criterion. The <a href="#spectrum">two-sector exclusion</a> can also be checked directly here.</li>
+<li id="ref2">P. Etingof. <a href="https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=191">Lie Groups and Lie Algebras</a>, MIT 18.755, Theorem 35.6. See also E. A. Lauret, <a href="https://arxiv.org/pdf/2007.07199#page=6">Diameter and Laplace eigenvalue estimates for compact homogeneous Riemannian manifolds</a>, §2, for the matrix-coefficient and invariant Laplacian construction.</li>
+<li id="ref3">K. A. Hübner. <a href="https://noah.nrw/ubbihs/download/pdf/5120929#page=114">The Polyakov loop and its Correlators in higher Representations of SU(3) at finite Temperature</a>, Appendix B. Dimensions, triality and quadratic Casimirs. We use the convention 2 tr(<i>T</i><sub>i</sub><i>T</i><sub>j</sub>) = δ<sub>ij</sub> on the fundamental representation.</li>
+<li id="ref4">S. Antusch, K. Hinze and S. Saad. <a href="https://arxiv.org/pdf/2510.01312v2#page=14">Updated Running Quark and Lepton Parameters at Various Scales</a>, Table 2, first column. Only the numerical comparisons assume an identification with running Yukawa singular values.</li>
+<li id="ref5">Particle Data Group. <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-quark-model.pdf#page=2">Quark Model</a>, §15.2, and <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-standard-model.pdf">Electroweak Model and Constraints on New Physics</a>, §10.1. Physical particle labels used for comparison.</li>
+<li id="ref6">M. Reece. <a href="https://doi.org/10.1007/JHEP10(2023)116">Axion-gauge coupling quantization with a twist</a>, JHEP 10 (2023) 116, §2. The colour–charge relation for the quotient [SU(3) × U(1)]/ℤ₃. The extra spin identification in this article is a model choice.</li>
+</ol>
+<p class="small">The representation counts, alternative stabilizers, boundary-rule test and spectral bounds are deductions for the stated model. The cited works supply mathematical tools and physical comparison data.</p>
+</section>
+<div class="stepfoot"><a href="Particle-Reconstruction.html#start">← 4.1 &nbsp; Quark generations</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons →</a></div><footer><span>Section 4 &nbsp; / &nbsp; Particle Reconstruction</span><a href="#start">Back to contents ↑</a></footer><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><strong aria-current="page">4.2 &nbsp; Constraints</strong><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div></main>
+<script>(()=>{
+'use strict';
+const node=id=>document.getElementById(id);
+const mod=n=>((n%3)+3)%3;
+const phase=e=>['1','ζ','ζ²'][mod(e)];
+const num=x=>x.toLocaleString('en-US');
+const twice=x=>x%2===0?String(x/2):x+'/2';
+const charge=n=>(n<0?'−':'')+(n%3===0?String(Math.abs(n/3)):Math.abs(n)+'/3');
+const inputs=['d','a','b','n'];
+const tests=[[1,1,0,2],[1,1,0,-1],[1,0,1,-2],[1,0,0,-3],[1,0,0,0],[3,0,0,0],[1,1,0,5],[2,1,1,0]];
+function draw(){
+ const [d,a,b,n]=inputs.map(id=>Number(node(id).value));
+ const t=mod(a-b),D=(a+1)*(b+1)*(a+b+2)/2;
+ let total=0,body='';
+ for(let k=-d;k<=d;k+=2){
+    const first=phase(k+t),second=phase(n+t);
+    const ok=first==='1'&&second==='1';
+    if(ok)total+=D;
+    body+='<tr'+(ok?' class="ok"':'')+'><th scope="row">'+String(k).replace('-','−')+'</th><td>'+first+'</td><td>'+second+'</td><td>'+(ok?D:'0')+'</td></tr>';
+ }
+ const dim=(d+1)*D;
+ const result='Spin '+twice(d)+' · colour ('+a+', '+b+') · Q/e = '+charge(n)+' · triality '+t;
+ const detail=total?num(total)+(total===1?' copy':' copies')+' × '+num(dim)+(dim===1?' component':' components')+' = '+num(total*dim)+(total*dim===1?' amplitude.':' amplitudes.'):(mod(n+t)!==0?'Excluded. The electric and colour phases fail to cancel.':'Excluded. No spin row cancels the colour phase.');
+ node('result').innerHTML='<span>'+result+'</span><strong>'+detail+'</strong>';
+ node('rows').innerHTML=body;
+ tests.forEach((v,i)=>node('preset'+i).setAttribute('aria-pressed',String(v.every((x,j)=>x===[d,a,b,n][j]))));
+}
+function choose(i){
+ tests[i].forEach((v,j)=>node(inputs[j]).value=String(v)); draw();
+}
+function phases(){
+ const [x,y,z]=['m0','m1','m2'].map(id=>Number(node(id).value));
+ const quark=3*(x+z),anti=3*(x+y),lepton=y+z;
+ let text='Quark '+quark+' · Antiquark '+anti+' · Lepton '+lepton+'. ';
+ if(quark===3&&anti===3)text+='Both quark counts hold. The lepton label occurs '+(lepton===2?'twice.':'zero times.');
+ else if(lepton===3)text+='Three lepton copies require a change in at least one quark count.';
+ else if(x+y+z===0)text+='These phase sectors contain no components.';
+ else text+='At least one quark count differs from three.';
+ node('phase-result').textContent=text;
+}
+inputs.forEach(i=>node(i).addEventListener('change',draw));
+['m0','m1','m2'].forEach(i=>node(i).addEventListener('change',phases));
+tests.forEach((v,i)=>node('preset'+i).addEventListener('click',()=>choose(i)));
+draw();phases();
+node('print').addEventListener('click',()=>window.print());
+let closed=[];
+window.addEventListener('beforeprint',()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(x=>x.open=true);});
+window.addEventListener('afterprint',()=>{closed.forEach(x=>x.open=false);closed=[];});
+document.documentElement.classList.add('live');
+})();</script></body></html>

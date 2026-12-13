@@ -130,21 +130,29 @@ The calculations of Section 6 (the Python checks, the Lean files and their resul
 
 ## Section 7: Tie it all together
 
-7.1. **Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap.html).
+7.8. **The whole wave and the Yang–Mills mass gap: what keeps a whole wave from costing almost nothing?** *Research supplement:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-whole-wave-and-the-mass-gap/The-Whole-Wave-and-the-Mass-Gap.html).
+
+Its twelve technical notes, the two Lean files and their scope, the Python checks, the recorded run and the SHA-256 manifest: [docs/the-whole-wave-and-the-mass-gap/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/the-whole-wave-and-the-mass-gap).
+
+### Backup: the earlier Section 7
+
+Kept in [backup/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup).
+
+**Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap.html).
    - A dark sector can coexist with a gap in a separate pure Yang–Mills theory. A dark state inside the target physical state space counts towards its gap. If the sectors interact, a proof for the separate system needs a new argument before it applies to the coupled one ([6.10](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html)).
    - All particles that we can observe need a quantity in the what internal space, with one exception: light. In our picture a photon in flight has no occupied internal matter pattern ([6.0](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html#light)), and it can still pass the test for entry into a receiver ([6.4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html#entry)).
    - As such, there is a minimum value for the Yang–Mills mass gap.
 
-The seven reference documents of 7.1 (each is also inside 7.1):
+Its seven reference documents (each is also inside it):
 
-- **L01 · Which excitations require occupied “what”?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L01-Sector.html).
-- **L02 · The positive action quantum.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L02-Action.html).
-- **L03 · A uniform frequency floor.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L03-Frequency.html).
-- **L04 · Complete energy and binding.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L04-Energy.html).
-- **L05 · From mode bounds to the physical spectrum.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L05-Spectrum.html).
-- **L06 · The Yang–Mills identification.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L06-YangMills.html).
-- **L07 · Empty “what”, gravity and sector compatibility.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L07-DarkMatter.html).
+- **L01 · Which excitations require occupied “what”?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap-L01-Sector.html).
+- **L02 · The positive action quantum.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap-L02-Action.html).
+- **L03 · A uniform frequency floor.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap-L03-Frequency.html).
+- **L04 · Complete energy and binding.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap-L04-Energy.html).
+- **L05 · From mode bounds to the physical spectrum.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap-L05-Spectrum.html).
+- **L06 · The Yang–Mills identification.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap-L06-YangMills.html).
+- **L07 · Empty “what”, gravity and sector compatibility.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap-L07-DarkMatter.html).
 
-The Lean proofs of 7.1, in [lean-proofs/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/lean-proofs): MassGapCore.lean, its theorem map (MassGapCore-map.md) and its build report (mass-gap-lean-check.txt).
+Its Lean proofs, in [backup/lean-proofs/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/lean-proofs): MassGapCore.lean, its theorem map (MassGapCore-map.md) and its build report (mass-gap-lean-check.txt).
 
-Closure work on 7.1 (Plan v4: the four-step document, the analogue theorem on the colour space, its Lean check and the correspondence with the textbook question; Plan v2's files kept, marked superseded): [document-4-closure/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/document-4-closure).
+Its closure work (Plan v4: the four-step document, the analogue theorem on the colour space, its Lean check and the correspondence with the textbook question; Plan v2's files kept, marked superseded): [backup/document-4-closure/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/document-4-closure).

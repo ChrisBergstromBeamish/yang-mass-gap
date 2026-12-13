@@ -1,0 +1,79 @@
+Selected checks for 7.8. Python 3.12.10
+318878c705ff531cf66d74fca6e45c20fedd94225cec892e4c31fb642502b92a bridge.py
+2ca6ff6ea22946db3b014d5fddc12b389a65ba92c85adc18c817656c7a368d05 waves.py
+74d9463b4e014ecee10da2fa1a50e6c94fb63f10f40d41174c37b32813210f75 granularity.py
+649179be2ff0b78cc998bdd301b25cf9ab621b996f85aed92b6436ffea366584 spectral.py
+a37d2e4bea445c2a9f35322d30f3999af5dfc5bb42bf170d9de5b5b3c22c86aa Whole.lean
+062b3e94bb926786ff28d9d37f02604d86365d9b30b756f06617f5b68de7c923 Granular.lean
+> python -B -X utf8 bridge.py
+Gram test and SU(3) examples through p,q=20 passed.
+Spatial translation and angular bounds passed on test points.
+subdivision     1, Haar square at unit coarse cost 12, conditional test bound at beta=log(n): 12
+subdivision    10, Haar square at unit coarse cost 1.2, conditional test bound at beta=log(n): 12.2524
+subdivision   100, Haar square at unit coarse cost 0.12, conditional test bound at beta=log(n): 2.33048
+subdivision  1000, Haar square at unit coarse cost 0.012, conditional test bound at beta=log(n): 0.343572
+subdivision 10000, Haar square at unit coarse cost 0.0012, conditional test bound at beta=log(n): 0.0454096
+Single-link variance bounds at five tilts and axes passed.
+Comparison map and Wilson parameter translations passed.
+> python -B -X utf8 waves.py
+Turning polarisation with c=a=1, w=2
+min lambda 0.75000000, |k_1| 0.86602540, frequency 0.86602540
+E=0.50, integrated one-body density 0.000000000
+E=0.80, integrated one-body density 0.000000000
+E=0.87, integrated one-body density 0.000022373
+E=1.00, integrated one-body density 0.005192319
+E=1.40, integrated one-body density 0.048172472
+Exact rational magnetic shear cancellation passed.
+Long wavelength coefficient 1+4<primitive^2> = 2.27093982
+k=0.000, trace 2.000000000, slow frequency 0.00000000
+k=0.005, trace 1.998438768, slow frequency 0.00753511
+k=0.010, trace 1.993756052, slow frequency 0.01507199
+k=0.020, trace 1.975039872, slow frequency 0.03015809
+k=0.050, trace 1.844683085, slow frequency 0.07564646
+k=0.300, trace -2.638583883, slow frequency unstable
+k=0.600, trace -7.854439899, slow frequency unstable
+k=1.000, trace -0.619301924, slow frequency 0.35956920
+PASS. Static continuum bands and linearised SU(2) sample tests.
+> python -B -X utf8 granularity.py
+n   permutations   insertion images   directed reconnections
+2 1 2 0
+3 2 6 0
+4 9 36 24
+5 44 220 240
+6 265 1590 2520
+Gap >= 61/12, trial 6.7891826460, rest essential edge >= 301/40 (units hbar c/R)
+Radial quadrature 6.7891826460, rational trial bound < 314/45
+Finite algebra, graph and example checks passed.
+> python -B -X utf8 spectral.py
+Exact three-state identities and inequalities (2), (4), (6) passed.
+C/S = 0.54554891, I/S = 0.32516842, J/S = 0.21579331
+Upper bound for J / ||f||^2 when r = 1
+k =    10   0.14019756
+k =   100   0.0146420282
+k =  1000   0.00147078243
+k = 10000   0.000147144419
+Vanishing low-band weight and divergent first inverse moment checked.
+> lean +leanprover/lean4:v4.37.0-rc1 --version
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+> lean +leanprover/lean4:v4.37.0-rc1 -j2 Whole.lean
+'Whole.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.difference_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+> lean +leanprover/lean4:v4.37.0-rc1 -j2 Granular.lean
+'Granular.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.trapped_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.patch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.floor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.patch_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.finite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.summable_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.global_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.quantum_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.packet_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.quadratic_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Granular.overlap_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. 18 Lean statements. Analytic and physical claims are not certified as a whole.
+PASS. Four Python sample suites. No computation tests the continuum conjecture.

@@ -113,7 +113,7 @@ h1{font-size:clamp(39px,6.2vw,68px)}.hero>div{max-width:670px}
 <tr><th scope="row"><a href="#tetrahedron">Static splitting</a></th><td>Short separations and common coupling at leading order</td><td>Calculated</td><td>The sign depends on the geometry. The model supplies no mass for the observed doubly charmed state.</td></tr>
 </tbody></table></div><h3>The next calculation</h3><p>Start with the mode-selection mechanism in Section 6. Give the allowed subspace a covariant equation of motion. Determine whether its low-energy fluctuations have the independent transverse degrees of freedom and positive kinetic normalisation of QCD. In particular, compute the effective curvature term and any additional operators produced by the discarded modes. That would test whether the mechanism can replace an assumed interaction law.</p><p>The same wave can carry electric weight, spin, a weak partner label and colour. The triplet tells us how a quark changes, the eight generators tell us how to compare colours and the joint amplitudes tell us which combinations survive exchange. Several couplings of the same constituents can pass these tests. Which persist as particles is the question taken up in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html">Section 5</a>.</p></section>
 <section id="reproduction"><div class="num">Appendix A</div><h2>Formal checks and reproducibility</h2>
-<p>The original Lean source, Python script and <em>revision 1.0</em> claim register are preserved below. Their checksums and claim labels refer to that edition. The additional Python check covers the phase cancellation, paired minimum and the six individual colour exchanges in each four-source singlet. It uses only the standard library and is separate from the Lean results.</p>
+<p>The Lean source, Python script and claim register are below. The additional Python check covers the phase cancellation, paired minimum and the six individual colour exchanges in each four-source singlet. It uses only the standard library and is separate from the Lean results.</p>
 <h3>What Lean checked</h3>
 <p>Lean 4.37.0-rc1 with Std checked eleven theorems. The first four give determinant antisymmetry and covariance and the exact pair and triple remainder identities. The fifth proves the normalised product bound for a nonnegative overlap square with a nonnegative remainder. Use denominators three and six for the two cases.</p>
 <p>The Fierz check covers all 81 index choices, after the elementary imaginary and radical factors of the conventional generators have been reduced to scaled integers. The last five checks cover the two exchange contractions and their eigenvalues on the singlet, traceless, antisymmetric and symmetric sectors. The source states the scalar and order hypotheses. It uses no placeholders. The axiom reports use at most <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
@@ -342,7 +342,7 @@ end Fierz
 #print axioms sextetFactor
 
 end ColourChecks
-</code></pre></details><details class="source"><summary>Original calculations · Python standard library</summary><button data-file="reproduce.py" data-id="py">Save reproduce.py</button><pre tabindex="0"><code id="py">"""Article 04. Python 3.10+ standard library. Run with assertions enabled.
+</code></pre></details><details class="source"><summary>Calculations · Python standard library</summary><button data-file="reproduce.py" data-id="py">Save reproduce.py</button><pre tabindex="0"><code id="py">"""Article 04. Python 3.10+ standard library. Run with assertions enabled.
 Entries are complex, matrices row-major. No collider data or lattice fits
 are performed here. Published numerical inputs are identified in the text.
 """
@@ -608,7 +608,7 @@ def check_metrics():
 
 
 check_metrics()
-</code></pre></details><details class="source"><summary>Original claim register · revision 1.0 · JSON</summary><button data-file="claims.json" data-id="claims">Save claims.json</button><pre tabindex="0"><code id="claims">{
+</code></pre></details><details class="source"><summary>Claim register · JSON</summary><button data-file="claims.json" data-id="claims">Save claims.json</button><pre tabindex="0"><code id="claims">{
   "document": "The Third Internal Space — Colour and the Strong Interaction",
   "revision": "1.0",
   "language": "en",

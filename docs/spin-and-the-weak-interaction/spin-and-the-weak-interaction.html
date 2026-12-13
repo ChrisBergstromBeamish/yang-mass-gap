@@ -100,7 +100,7 @@ h1{font-size:clamp(39px,6.2vw,68px)}.hero>div{max-width:670px}
 <tr><th scope="row"><a href="#joint-spin">Joint spin</a></th><td>Symmetric spatial state, antisymmetric colour, fixed flavour order</td><td>Calculated</td><td>The projection tests the assumed spin wave. The interaction energy requires a separate calculation.</td></tr>
 </tbody></table></div><h3>What remains independent</h3><p>We can choose a chirality from beam data. Deriving that choice from the geometry would require the mirror construction to fail for an independent reason. We have also chosen which profiles propagate. The later joint minimum tests that selection in a different space, while an observable fixing the internal length scale remains to be found. The present construction also leaves flavour multiplicity, fermion mass hierarchies, neutrino masses and mixing parameters open. It uses standard quantum amplitudes and the probability rule. It makes no claim to derive collapse or to establish a Yang–Mills mass gap.</p><p>The conclusion we can defend today is a constructive one. A common internal support can represent ordinary spin and weak isospin through independent actions. Coupling several spins then opens possibilities that no single constituent carries, as the proton and Δ⁺ illustrate. Its overlap reproduces the required invariant. The higher harmonic gives the next calculation a definite target.</p></section>
 <section id="reproduction"><div class="num">Appendix A</div><h2>Formal checks and reproducibility</h2>
-<p>The original Lean source, Python script and <em>revision 1.0</em> claim register are preserved below. Their checksums and claim labels refer to that edition. The additional Python check covers the overlap interval, beam ratios and three-spin projection. It uses only the standard library and is separate from the Lean results.</p>
+<p>The Lean source, Python script and claim register are below. The additional Python check covers the overlap interval, beam ratios and three-spin projection. It uses only the standard library and is separate from the Lean results.</p>
 <h3>What Lean checked</h3>
 <p>Lean 4.37.0-rc1 with Std checked nine algebraic theorems without placeholders. The first three prove commutation of the two pullbacks, cancellation of the diagonal centre and the obstruction to a spin-half weak singlet under scalar pullbacks. The next two prove the Pauli commutant statement and the trivial kernel of four coefficient probes. For our profile take the complex conjugates of the probes’ group arguments and divide by √2 to use those four linear forms.</p>
 <p>The next pair prove the alignment identity over a commutative ring with involution and the sharp fraction bound over a linearly ordered field, given nonnegative weights and a nonzero total. The last two check the doublet charge step and beta-decay charge balance. The axiom reports are included. They use at most the standard <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
@@ -293,7 +293,7 @@ theorem betaCharge (u d electron antiNu : Int)
 #print axioms betaCharge
 
 end SpinChecks
-</code></pre></details><details class="source"><summary>Original calculations · Python standard library</summary><button data-file="reproduce.py" data-id="py">Save reproduce.py</button><pre tabindex="0"><code id="py">"""Reproduce the numerical checks in Spin and the Weak Interaction.
+</code></pre></details><details class="source"><summary>Calculations · Python standard library</summary><button data-file="reproduce.py" data-id="py">Save reproduce.py</button><pre tabindex="0"><code id="py">"""Reproduce the numerical checks in Spin and the Weak Interaction.
 Use Python &gt;= 3.10, no third-party modules. Run with assertions enabled.
 All MeV inputs and inclusive rates are taken from the article's cited sources.
 """
@@ -443,7 +443,7 @@ unc=k/2*m.hypot(.0023/experiment,.0019/experiment,.0001/reference)
 print(f"Pion R_tree = {R:.11e}, compared with inclusive R_ref = {reference}e-4 (external).")
 print(f"Effective relative amplitude k = {k:.8f} +/- {unc:.8f}.")
 print("All numerical checks passed. No radiative corrections are computed here.")
-</code></pre></details><details class="source"><summary>Original claim register · revision 1.0 · JSON</summary><button data-file="claims.json" data-id="claims">Save claims.json</button><pre tabindex="0"><code id="claims">{
+</code></pre></details><details class="source"><summary>Claim register · JSON</summary><button data-file="claims.json" data-id="claims">Save claims.json</button><pre tabindex="0"><code id="claims">{
   "document": "The Second Internal Space — Spin and the Weak Interaction",
   "revision": "1.0",
   "language": "en",

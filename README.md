@@ -76,6 +76,28 @@ Particle Reconstruction, seven linked articles.
 
 The numerical benchmarks (Inputs.json), Run-checks.py and the 20 check scripts of Articles 4.3 to 4.6 (Checks/): [docs/particle-reconstruction/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/particle-reconstruction).
 
+## Section 5: From Quarks to New Particles
+
+5.0. **Where do all the extra particles come from?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html).
+
+5.1. **What can the simplest waves make together?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Combining-Quarks.html).
+
+5.2. **Same quarks, different particles.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Same-Quarks-Different-Particles.html).
+
+5.3. **How do we know a short-lived particle existed?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Reconstructing-a-Resonance.html).
+
+5.4. **Can wave overlap explain a mass difference?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Overlap-and-Mass.html).
+
+5.5. **The three doubly charmed baryons.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Doubly-Charmed-Baryons.html).
+
+5.6. **Four quarks, five quarks, or two hadrons together?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Exotic-Hadrons.html).
+
+5.7. **Could a quark itself vibrate differently?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Internal-Excitations.html).
+
+5.8. **A particle to look for.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/The-Spin-Partner-Test.html).
+
+The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quarks-to-new-particles/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/from-quarks-to-new-particles).
+
 ## Section 6: Dark Matter
 
 6.0. **Dark matter: overview.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).

@@ -1,0 +1,170 @@
+Python 3.12.10
+90fc6442e1369890a40f6e0ba25011404eda289e44a688c035279e25442d7407 dark.py
+d4aaa58f55ed11515c021de0c3bfc66d718bafa5c4aad296500259b3216c597c geometry.py
+3ebb454e2a72b28ea3954e67aa3555b6a3d15c3872574cbb2081d871195853ae mixing.py
+81e990180f469043c589b651be0cdfe6084cb7b7fa478bbebee8c1acccabe39f gauge.py
+7c11ee8c592d6abf84ad5ebc04bbedc7db94aa6073661a534993a4ce697adbd8 homogeneous.py
+a7789aca5e4f28b62d06a158de11bedc4011ee4654fdb93168e31544b81cdbe5 transfer.py
+29ac5591e2110893d2c826ff74135f231e26d2c7098ab5a88bbbb026de48dd8a conditional.py
+8056f7cec8b6a77477d2ec41672809e24bc53fc4dbcf8f8a0a94da66a0470288 Gap.lean
+b3da053568d254de275aee31d4ce1452dc5d86da6304cb53481ee70576ec4ba9 Overlap.lean
+078e51e833f0d7c268942df0d8ca2490f0d9a2ee303c401e6715e70afc2fdd5c Transfer.lean
+
+python -B -X utf8 dark.py
+Bright branch probabilities 0 and 9/25. Screen regeneration 1/16.
+N= 1 eta=         0 dimension= 2  cyclic gap=5
+N= 1 eta= 1/1000000 dimension= 3  cyclic gap=1
+N= 1 eta=         1 dimension= 3  cyclic gap=1
+N= 2 eta=         0 dimension= 2  cyclic gap=5
+N= 2 eta= 1/1000000 dimension= 4  cyclic gap=1/2
+N= 2 eta=         1 dimension= 4  cyclic gap=1/2
+N= 4 eta=         0 dimension= 2  cyclic gap=5
+N= 4 eta= 1/1000000 dimension= 6  cyclic gap=1/4
+N= 4 eta=         1 dimension= 6  cyclic gap=1/4
+N= 8 eta=         0 dimension= 2  cyclic gap=5
+N= 8 eta= 1/1000000 dimension=10  cyclic gap=1/8
+N= 8 eta=         1 dimension=10  cyclic gap=1/8
+N=16 eta=         0 dimension= 2  cyclic gap=5
+N=16 eta= 1/1000000 dimension=18  cyclic gap=1/16
+N=16 eta=         1 dimension=18  cyclic gap=1/16
+t=    1   -log(C_2)/t about 1.92969025
+t=   10   -log(C_2)/t about 0.64959538
+t=  100   -log(C_2)/t about 0.22053920
+t= 1000   -log(C_2)/t about 0.07240662
+t=10000   -log(C_2)/t about 0.02328504
+All finite checks passed.
+
+python -B -X utf8 geometry.py
+Full lattice versus alternating reduction and tangent: OK
+Edge identity and residual bound: 2000 algebraic samples OK
+epsilon 0.000100    nu(0)^2 0.0002000050    lower 0.0002000000
+epsilon 0.003000    nu(0)^2 0.0060045272    lower 0.0060000000
+epsilon 0.050000    nu(0)^2 0.1013905202    lower 0.1000000000
+epsilon 0.200000    nu(0)^2 0.4346971678    lower 0.4000000000
+epsilon 0.249000    nu(0)^2 0.5656399132    lower 0.4980000000
+epsilon 0.250000    nu(0)^2 0.5685650152    lower 0.5000000000
+c = 1, g = 0.0016, e = 1. Frequencies along one axis.
+spacing      k=0          k=0.4       largest step change
+  1.000    0.080002668   0.405208874    1.69e-14
+  0.500    0.080000667   0.407242215    5.4e-14
+  0.250    0.080000167   0.407751651    5.13e-13
+  0.125    0.080000042   0.407879079    6.48e-13
+limit      0.080000000   0.407921561
+No fixed background floor if preparations can approach e = 0.
+e=1            limiting rest frequency 0.08000000
+e=0.01         limiting rest frequency 0.00800000
+e=0.0001       limiting rest frequency 0.00080000
+e=1e-06        limiting rest frequency 0.00008000
+All numerical checks passed. No gauge-field calculation was assumed.
+
+python -B -X utf8 mixing.py
+Complex star. 729 integer-vector checks and exact threshold witness at D=1.
+Near cancellation n = 2 normalised trial energy 1/6
+Near cancellation n = 4 normalised trial energy 1/12
+Near cancellation n = 16 normalised trial energy 1/48
+Near cancellation n = 256 normalised trial energy 1/768
+Near cancellation n = 4096 normalised trial energy 1/12288
+Geometric tail. T=1/6, verified finite prefixes with uniform D=5/9.
+PASS. No infinite-dimensional convergence is presumed from these checks.
+
+python -B -X utf8 gauge.py
+Grid (3, 3, 3, 6) vertices 162 links 648 squares 972
+Overlap labels 324 max link error 1.11e-15
+Largest flat square cost 2.43e-30; sum of general square costs 5804.494948804
+Z3 centre test: 81 possible link assignments, each with 81 lifts
+Smooth V* dV, maximum centred-difference error 2.02e-10
+spacing  d^2/a^4 for C = 0, 1/2, 1
+ 0.4000    0.48682552  0.12983244  0.01980425
+ 0.2000    0.49667665  0.12623952  0.00498860
+ 0.1000    0.49916729  0.12531184  0.00124930
+ 0.0500    0.49979171  0.12507808  0.00031246
+ 0.0250    0.49994792  0.12501953  0.00007812
+ 0.0125    0.49998698  0.12500488  0.00001953
+Finite checks passed. None tests a quantum continuum limit or a mass gap.
+
+python -B -X utf8 homogeneous.py
+SU(2) cross-product convention, C=2. Exact pairs checked: 15625
+Log10 of dimensionless analytic lower bound: -128374.087
+Localization radius 31.1127 and heat time 0.0311403
+Natural units. Columns L and gap divided by its L=1 value
+1 1.0
+2 0.5
+4 0.25
+8 0.125
+16 0.0625
+32 0.03125
+PASS. Arithmetic checks only. No spectral approximation or continuum claim.
+
+python -B -X utf8 transfer.py
+4D incidence and finite likelihood checks passed
+Sufficient local criterion beta < 0.05561281755511219
+beta = 0.03, a = hbar = 1
+q 0.5398380582987625  volume-independent lower bound 0.6164860764397556
+side 3 spatial links 81 global bound 0.01550127817450835
+side 4 spatial links 192 global bound 1.9859008612354828e-05
+side 8 spatial links 1536 global bound 1.8899509952982437e-40
+side 12 spatial links 5184 global bound 1.6522446126621498e-135
+SU(2), one spatial loop, no spatial plaquettes
+beta     fundamental ratio    energy above vacuum   finite bound
+ 0.03       0.007499718766        4.892889757034    3.50685783434
+  0.5       0.123717928278        2.089751076550   0.771936832905
+    1       0.240193723870        1.426309498445   0.272341468912
+    2       0.433127426722        0.836723306232  0.0366353747437
+    4       0.658047267359        0.418478515344 0.000670925280973
+Early and late effective rates for a faint state 1.4999999967368856 0.05000000000000029
+Errors for gapped measures approaching gapless limit [0.08772092911718503, 0.051989264804694, 0.028424514562357117, 0.014877969330574586, 0.00761330395073434]
+All checks passed. The continuum construction and gap remain open.
+
+python -B -X utf8 conditional.py
+SU(2) opposite conditional preparations on one neighbouring link
+beta     affinity       TV lower      row lower from 2 links
+  0.03    0.999887614    0.000112386    0.000224773
+  0.10    0.998763838    0.001236162    0.002472324
+  1.00    0.931018899    0.068981101    0.137962202
+  5.00    0.627516379    0.372483621    0.744967242
+ 10.00    0.382537647    0.617462353    1.234924707
+ 20.00    0.142125005    0.857874995    1.715749990
+ 40.00    0.019616159    0.980383841    1.960767682
+100.00    0.000051571    0.999948429    1.999896858
+Four-state check. Affinity, TV, variance certificate: 0.996387762382888 0.0631405915674866 0.12451330448828188
+PASS. Only microscopic worst-case single-link contraction is ruled out.
+
+lean +leanprover/lean4:v4.37.0-rc1 --version
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+
+lean +leanprover/lean4:v4.37.0-rc1 -j1 Gap.lean
+'Gap.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.sq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.link_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.clock_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.variable_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.block_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.block_floor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.modes_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.one_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.bare_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.funded_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.pass_to_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.closing_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Star.one_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Star.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.Star.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean +leanprover/lean4:v4.37.0-rc1 -j1 Overlap.lean
+'Overlap.squared_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.stiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.positive_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.graph_stiffness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.su2_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.inverse_length_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean +leanprover/lean4:v4.37.0-rc1 -j1 Transfer.lean
+'Transfer.exclude_low_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.two_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.affinity_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Seven Python scripts and 29 Lean axiom reports across three files.
+This checks finite examples, symbolic identities and conditional implications. The analytic arguments are in the articles.

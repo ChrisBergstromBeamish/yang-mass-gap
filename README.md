@@ -128,11 +128,17 @@ The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quar
 
 The calculations of Section 6 (the Python checks, the Lean files and their results): [references/dark-matter-checks/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/references/dark-matter-checks).
 
-## Section 7: Tie it all together
+## Section 7: The Yang–Mills mass gap
 
-7.8. **The whole wave and the Yang–Mills mass gap: what keeps a whole wave from costing almost nothing?** *Research supplement:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-whole-wave-and-the-mass-gap/The-Whole-Wave-and-the-Mass-Gap.html).
+**Standing colour waves and the mass gap.** The first five parts are a 15-minute guide for a high school physics teacher. Part six links to the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
 
-Its twelve technical notes, the two Lean files and their scope, the Python checks, the recorded run and the SHA-256 manifest: [docs/the-whole-wave-and-the-mass-gap/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/the-whole-wave-and-the-mass-gap).
+The free geometric model has a conditional sharp lower energy edge. Articles 7.22 to 7.25 prove information loss for specific observations and give examples of faithful descriptions. The underlying four-dimensional existence and mass gap problem remains open.
+
+- The cover letter: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/Cover-Letter.html) ([one-page PDF](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/Cover-Letter.pdf)).
+- The technical articles: [the technical index](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html#articles).
+- The mathematical checks, code and run logs: [the verification page](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/verification.html).
+- 7.8, the supplement: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/supplement/The-Whole-Wave-and-the-Mass-Gap.html). The original 7.1 to 7.7 and their own introduction: [the earlier folder](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/earlier/index.html).
+- The whole edition, with its checksums (SHA256SUMS): [docs/yang-mills-bridge/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/yang-mills-bridge).
 
 ### Backup: the earlier Section 7
 
@@ -156,3 +162,5 @@ Its seven reference documents (each is also inside it):
 Its Lean proofs, in [backup/lean-proofs/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/lean-proofs): MassGapCore.lean, its theorem map (MassGapCore-map.md) and its build report (mass-gap-lean-check.txt).
 
 Its closure work (Plan v4: the four-step document, the analogue theorem on the colour space, its Lean check and the correspondence with the textbook question; Plan v2's files kept, marked superseded): [backup/document-4-closure/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/document-4-closure).
+
+The first upload of 7.8 (the same files as the supplement above): [backup/docs/the-whole-wave-and-the-mass-gap/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/docs/the-whole-wave-and-the-mass-gap).

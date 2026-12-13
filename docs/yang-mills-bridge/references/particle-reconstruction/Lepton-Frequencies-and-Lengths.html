@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lepton frequencies and lengths | Section 4 · Particle Reconstruction</title>
+<meta name="description" content="One internal wave constrained by three spin, eight colour and one electric direction. Geometric multiplicities, charged and neutral frequencies, and mass tests.">
+<style>:root{color-scheme:light;--ink:#16313f;--muted:#455d67;--teal:#00685e;--rust:#973f22;--rule:#c6d4d1;--paper:#fbfaf6;--mist:#eaf4ef;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.62 var(--serif)}main{width:min(1030px,100% - 56px);margin:34px auto 24px}header{border-top:4px solid var(--ink)}.ridge,.heads,footer,.part,.actions,.key,.buttons,.instack{display:flex;align-items:center;justify-content:space-between;gap:10px}.ridge,.part,.tag,footer{font:700 12px/1.45 var(--ui);text-transform:uppercase;letter-spacing:.105em}.ridge{padding:14px 0 13px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.ridge span:first-child,.tag,.part>span{color:var(--rust)}.part a,footer a{letter-spacing:0;text-transform:none;font-weight:550;font-size:14px}.heads{gap:36px;padding:32px 0 29px}.heads>div{min-width:0}.art{width:28%;max-width:292px;height:auto;flex:none}h1,h2,h3{font-weight:500;letter-spacing:-.026em;text-wrap:balance;line-height:1.1}h1{margin:0 0 21px;font-size:clamp(42px,5.75vw,66px);max-width:20ch;line-height:1.04}h2{font-size:clamp(32px,4.1vw,43px);margin:14px 0 23px}h3{font-size:27px;margin:1.27em 0 13px}.deck{font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--muted);max-width:64ch}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #be671d;outline-offset:4px}p{margin:0 0 .95em}p:last-child{margin-bottom:0}summary,li,p{overflow-wrap:anywhere}sup,sub{font-size:.74em;line-height:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--ink);max-width:100%}nav a{display:flex;gap:12px;font:560 15px/1.42 var(--ui);text-decoration:none;border-bottom:1px solid var(--rule);padding:11px 3px}nav b{font-variant-numeric:tabular-nums;color:var(--rust);font-weight:550}section{max-width:774px;margin:54px auto 0;min-width:0}section+section{border-top:1.5px solid var(--ink);padding-top:21px}.part{color:var(--muted)}aside{padding:18px 22px;margin:24px 0;background:var(--mist);border-left:3px solid var(--teal)}aside strong{color:#0a534e}.theorem{border-top:1px solid var(--teal);border-left:none;padding:21px 24px 22px}.theorem .tag{margin:0 0 9px}.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;line-height:1.82;font-size:1.06em;text-align:center;color:#103f43;padding:13px 20px;background:#eff4f1;overflow-wrap:anywhere;max-width:100%;margin:17px 0 21px;border-radius:4px}aside .eq{background:#ffffffd9;margin:13px 0}.eq:target{outline:2px solid var(--rust)}.eq:first-child{margin-top:0}.scroll{max-width:100%;overflow:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font:15px/1.5 var(--ui);font-variant-numeric:tabular-nums}td,th{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right}thead{background:#e5eee9;line-height:1.36}tbody th{font-weight:600}tbody tr:nth-child(even){background:#ffffffed}th:first-child{text-align:left}td{white-space:nowrap}caption,.small{font:14px/1.56 var(--ui);color:var(--muted)}caption{text-align:left;color:var(--teal);padding:0 0 10px;font-weight:620}details{border:1px solid var(--rule);border-radius:6px;background:#fff;padding:15px 19px;margin:19px 0;font-size:.97em}summary{font:620 16px/1.5 var(--ui);cursor:pointer;color:var(--teal)}details[open]>summary{margin-bottom:16px}details[open]{border-top:2px solid var(--teal)}.plate{padding:21px 24px;background:white;border:1px solid var(--rule);border-top:3px solid var(--teal);margin:25px 0;font:15px/1.54 var(--ui)}.plate figcaption strong{display:block;font:500 26px/1.2 var(--serif);letter-spacing:-.018em;margin:5px 0 16px}.key,.buttons,.actions{flex-wrap:wrap;justify-content:flex-start;gap:10px 21px}.key{font-size:13px;font-weight:550}.key>span{display:flex;align-items:center;gap:7px}
+.goal,.dot{display:inline-block;width:14px;height:14px;background:white;border:2px solid var(--ink);border-radius:100%;flex:none}.dot{width:8px;height:8px;background:var(--teal);border:0}.lower .dot,.dot.brown{background:var(--rust)}#chart{margin:15px 0 8px}.plotrow{display:grid;grid-template-columns:70px 1fr 98px;align-items:center;font-weight:540;height:37px;font-size:14px}.plotrow.lower{color:#76381f}.plotrow:nth-child(4){border-top:1px solid var(--rule)}.plotline{position:relative;height:100%;margin:0 8px}.plotline span,.plotline i,.plotline b{position:absolute}.plotline span{inset-block:0;border-left:1px solid #dae4e2;color:transparent;user-select:none;font-size:0}.plotline b{border-top:3px solid #bdcaca;top:calc(50% - 1.5px)}.plotline i{top:50%;transform:translate(-50%,-50%)}.num,.axis>span{text-align:right;font-variant-numeric:tabular-nums}.axis{height:31px;font-size:12px;color:var(--muted)}.axis .plotline span{color:var(--muted);transform:translateX(-50%);border:0;font-size:12px;top:4px}.actions{padding:11px 0;border-block:1px solid var(--rule);margin:10px 0 15px;font-weight:600}.actions input{flex:1;min-width:90px;accent-color:var(--teal)}.actions output{min-width:3em;font-variant-numeric:tabular-nums}button,input{font:inherit;color:var(--ink);min-width:0;padding:7px 9px;border:1px solid #99b9b4;border-radius:5px}button{cursor:pointer;font-weight:580;font-size:14px;color:var(--teal);background:#f6faf8}button:hover{background:#e3f2ee}.buttons{gap:6px;margin-bottom:13px}.instack{display:grid;grid-template-columns:102px repeat(3,minmax(0,1fr));gap:7px;margin-block:7px}.instack input{font-variant-numeric:tabular-nums;width:100%}.testBtn{margin:3px 0 0;background:var(--teal);color:white}.testBtn:hover{background:#174d47}.diagnosis{margin-top:15px;padding:11px 13px;color:var(--ink);background:#f0f5f4;font-weight:600}.plate .scroll{margin:14px 0}.plate td,.plate th{padding:8px 9px}.plate tbody tr.ok{background:var(--mist);color:#00564f;font-weight:620}
+#sources{font:15px/1.65 var(--ui)}#sources h2{font:500 34px/1.12 var(--serif)}#sources ol{padding-left:24px}#sources li{margin-bottom:14px;padding-left:5px}li::marker{color:var(--teal);font-weight:650}a.cite{white-space:nowrap;text-decoration:none;font:.86em var(--ui);color:var(--teal)}li:target{background:var(--mist)}pre{padding:14px 15px;font:14px/1.64 Consolas,monospace;overflow:auto;background:#f5f7f6;color:var(--ink)}footer{margin-top:42px;padding:14px 0;border-top:1px solid var(--ink);flex-wrap:wrap}.js{display:none}.live .actions,.live .buttons{display:flex}.live form.js{display:block}.live span.js{display:inline}.live button.js{display:inline-block}.print{font-size:12px;padding:5px 10px;border-color:var(--rule);font-weight:600}
+@media(max-width:830px){main{width:calc(100% - 40px);margin-block:19px}.heads{gap:16px}.art{width:25%}.ridge,.part,.tag,footer{font-size:11px}nav{column-gap:16px}}
+@media(max-width:660px){body{font-size:17.7px}.heads{padding-block:25px}.art{display:none}.ridge{align-items:flex-start;gap:9px}.ridge>span{display:block;width:100%}.print{position:absolute;right:20px}.deck{font-size:20px}.part{gap:6px}nav{grid-template-columns:1fr}nav a{font-size:14.5px;padding:10px 0}h1{font-size:42px}h3{font-size:24px}section{margin-top:36px}aside,.theorem{padding:13px 14px}details{padding:12px 13px}summary{font-size:15px}.eq{font-size:1em;padding:12px 10px;text-align:left}.plate{padding:15px 11px}.plate figcaption strong{font-size:24px}.instack{grid-template-columns:repeat(3,minmax(0,1fr))}.instack span{grid-column:1/-1;font-size:13px}.instack input{padding-inline:4px;font-size:14px}.plotrow{grid-template-columns:56px 1fr 72px;font-size:12px;height:33px}.plotline{margin:0 7px}.plotline .goal{width:12px;height:12px}.plotline .dot{width:6px;height:6px}.axis,.axis .plotline span{font-size:10px}.key,.actions{font-size:12px;gap:6px 12px}.actions label{flex-basis:100%}td,th,.plate td,.plate th{padding:8px 6px}table{font-size:13px}.small,caption{font-size:13px}.buttons button{font-size:13px}.plate .scroll{overflow:auto}.plate table{font-size:12px}#sources ol{padding-left:21px}}
+@media(max-width:390px){main{width:calc(100% - 28px)}h1{font-size:37px}.print{right:14px}.ridge{font-size:10px}.part a{font-size:12px}}
+@media print{@page{margin:15mm}body{background:white;color:black;font:11pt/1.43 var(--serif)}main,section{width:100%;max-width:none;margin:0}.heads{padding:15pt 0}.ridge{padding:6pt 0}.art{display:block;width:22%}h1{font-size:32pt}.deck{font-size:14pt}h2{font-size:21pt;margin:10pt 0}h3{font-size:16pt}h1,h2,h3,summary,.part,caption{break-after:avoid}section{margin:17pt 0}nav,footer,.part a,.js,.live .js{display:none!important}aside,.eq,figure,table,tr{break-inside:avoid}.plate,details{padding:8pt}.plate,.small,#sources{font-size:9pt}.eq{font-size:11pt}.plotrow{height:20pt}.plotrow .dot{print-color-adjust:exact}details{border:0;margin:9pt 0;padding:0}details::details-content{display:block;content-visibility:visible}summary{font-size:11pt}.scroll,pre{overflow:visible}pre{font-size:8pt;white-space:pre-wrap}table,th,td,.plate table{font-size:9pt}td,th{padding:5pt}.scroll{margin:8pt 0}p{widows:3;orphans:3}}
+.live .inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:12px 0 17px;margin:0 0 15px;border-block:1px solid var(--rule);align-items:end}
+.inputs label{font:600 13px/1.4 var(--ui)}.inputs input,.inputs select,.inputs button{display:block;color:var(--ink);font:500 16px/1.3 var(--ui);margin-top:5px;padding:9px;border-radius:5px;border:1px solid #8fada9;height:43px;min-width:0;width:100%}.inputs input:invalid{border:2px solid var(--rust);background:#fff4ed}.inputs button{color:var(--teal);font-weight:600}
+.plate .diagnosis + p{margin-top:12px}nav{grid-template-columns:repeat(4,1fr);gap:0 18px}nav a{font-size:14px}.hero-eq{display:flex;align-items:center;justify-content:space-evenly;gap:6px;font-size:clamp(19px,3.4vw,32px);font-variant-numeric:tabular-nums;border-block:1px solid var(--rule)}
+.hero-eq span:nth-child(even){color:var(--rust)}.part>span{max-width:77%}.words td,.words th{text-align:left;white-space:normal;min-width:105px}.words th:first-child{width:26%}tbody td:first-child{text-align:left}
+#bars{margin-top:16px}#bars td:nth-child(3){vertical-align:middle;width:47%}#bars th:nth-child(3){text-align:left}
+.line{border-radius:2px;background:#edf2f1;height:13px;overflow:hidden}.line>div{height:100%;background:var(--teal)}.on .line>div{background:var(--rust)}#bars .on{font-weight:700;color:var(--rust);background:#fff4ec}button[aria-pressed=true]{background:var(--teal);color:white}
+#calculator caption,#window caption{font-weight:500}pre{line-height:1.48}.headnote{padding:12px 0;font:600 14px/1.6 var(--ui);border-bottom:1px solid var(--rule)}
+@media(max-width:940px){nav{grid-template-columns:1fr 1fr}}@media(max-width:680px){nav{grid-template-columns:1fr}.live .inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inputs label{font-size:12px}#bars th,#bars td{padding:7px 4px}#bars td:nth-child(3){width:32%}#bars table{font-size:12px}.line{height:11px}.words{min-width:530px}.part>span{max-width:68%}}
+@media print{#window .line,.line>div,.on,.hero-eq{print-color-adjust:exact}pre{font-size:7.5pt}thead{display:table-header-group}td,th,.plate td,.plate th{padding:4pt;font-size:8pt}.eq,aside{break-inside:auto}.eq{break-inside:avoid}.headnote{display:none}.part{margin-top:8pt}.live .inputs{display:none}}
+#modes{margin:15px 0}#modes td:nth-child(2){width:40%;vertical-align:middle}#modes th:nth-child(2){text-align:left}#modes tbody tr:last-child .line>div{background:var(--rust)}.hero-eq{font-size:clamp(17px,2.15vw,25px);justify-content:space-around}#instrument-panel .line{print-color-adjust:exact}sup,sub{line-height:.1}#sources details>p{margin-bottom:4px}
+@media(max-width:680px){.hero-eq{gap:4px;text-align:center;font-size:15px}#modes td:nth-child(2){width:22%}#modes th,#modes td{padding:7px 4px}#modes table{font-size:12px}#instrument-panel .inputs button{font-size:13px}}@media print{.line>div{print-color-adjust:exact}#modes th,#modes td{font-size:8pt}.hero-eq{font-size:11pt}}.tiles,.tiles>div{display:grid;gap:6px}.tiles{grid-template-columns:65px 1fr;align-items:center;border-top:1px solid var(--rule);padding:9px 0}.tiles>div{grid-template-columns:repeat(8,minmax(0,1fr))}.tiles>div>div{display:flex;flex-direction:column;align-items:center;border-radius:4px;padding:6px 1px}.tiles .active{background:var(--teal);color:white}.tiles .empty{background:#eff3f2;color:#4b626a}.tiles span{font:540 12px/1.5 var(--ui)}.tiles>div b{font:500 20px/1.35 var(--serif)}.tiles>b{font-size:13px}.plate .diagnosis{margin-bottom:14px}#counter .diagnosis{margin-top:6px}
+@media(max-width:745px){.tiles>div{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:450px){.tiles{grid-template-columns:1fr}.tiles span{font-size:11px}.tiles>div b{font-size:17px}.inputs label,.inputs button{overflow-wrap:break-word}.live #counter .inputs{grid-template-columns:1fr}#counter .inputs button{margin-top:0}#counter .inputs{gap:6px}}
+@media print{.tiles .active,.tiles .empty{print-color-adjust:exact}.tiles>div{grid-template-columns:repeat(8,minmax(0,1fr))}.tiles span{font-size:8pt}}.sectionmenu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:600 13px/1.55 var(--ui)}
+.sectionmenu a,.sectionmenu strong{white-space:nowrap}.sectionmenu strong{color:var(--rust);font-weight:720}.sectionmenu a{text-decoration:none}.sectionmenu a:hover,.sectionmenu a:focus-visible{text-decoration:underline}
+.sectionmenu+footer{border-top:none}.stepfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:19px 0 14px;border-top:1px solid var(--rule);font:590 14px/1.5 var(--ui)}.stepfoot a:last-child{margin-left:auto}.trailpair{font:500 15px/1.6 var(--ui);border-left:3px solid var(--teal);padding:13px 19px;background:#eaf3ee;margin-top:24px}.trailpair b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+@media(max-width:690px){.sectionmenu{gap:5px 14px;font-size:12px}.trailpair{font-size:14px}.stepfoot{font-size:13px}.stepfoot a:last-child{margin-left:0}}
+@media print{.sectionmenu,.stepfoot{display:none!important}.trailpair{font-size:10pt;break-inside:avoid}}</style></head>
+<body><main>
+<header id="start">
+<div class="ridge"><span>Section 4 &nbsp; / &nbsp; Particle Reconstruction</span><span>Geometry, Granularity &amp; Collapse</span><button type="button" class="js print" id="print">Print article</button></div>
+<div class="heads"><div><p class="tag">Article 03 &nbsp; / &nbsp; Leptons</p>
+<h1>Can twelve directions give us three leptons?</h1>
+<p class="deck">An electron, a muon and a tau have the same spin and charge. One directional wave gives us three ways to carry those labels. What determines how heavy each will be?</p></div>
+<svg class="art" viewBox="0 0 296 216" role="img" aria-labelledby="cover-title cover-desc">
+<title id="cover-title">The twelve internal directions</title><desc id="cover-desc">Three spin directions, eight colour directions and one electric angle are tested together. Each line represents one generator.</desc>
+<g font-family="system-ui,sans-serif" font-weight="600" font-size="14">
+<g stroke="#ccd8d4" stroke-width="1" fill="none"><path d="M0 4H296M0 70H296M0 136H296M0 202H296"/></g>
+<text x="3" y="42" fill="#00685e">Spin</text><text x="3" y="108" fill="#173949">Colour</text><text x="3" y="174" fill="#974022">Electric</text>
+<g stroke="#00685e" fill="#00685e"><path stroke-width="2" d="M96 21v32"/><circle cx="96" cy="37" r="4.6"/><path stroke-width="2" d="M117 21v32"/><circle cx="117" cy="37" r="4.6"/><path stroke-width="2" d="M138 21v32"/><circle cx="138" cy="37" r="4.6"/></g><g stroke="#173949" fill="#173949"><path stroke-width="2" d="M96 87v32"/><circle cx="96" cy="103" r="4.6"/><path stroke-width="2" d="M117 87v32"/><circle cx="117" cy="103" r="4.6"/><path stroke-width="2" d="M138 87v32"/><circle cx="138" cy="103" r="4.6"/><path stroke-width="2" d="M159 87v32"/><circle cx="159" cy="103" r="4.6"/><path stroke-width="2" d="M180 87v32"/><circle cx="180" cy="103" r="4.6"/><path stroke-width="2" d="M201 87v32"/><circle cx="201" cy="103" r="4.6"/><path stroke-width="2" d="M222 87v32"/><circle cx="222" cy="103" r="4.6"/><path stroke-width="2" d="M243 87v32"/><circle cx="243" cy="103" r="4.6"/></g><g stroke="#974022" fill="#974022"><path stroke-width="2" d="M96 153v32"/><circle cx="96" cy="169" r="4.6"/></g>
+<g font-size="22" text-anchor="end" font-family="Georgia,serif" font-weight="400"><text x="290" y="45" fill="#00685e">3</text><text x="290" y="111" fill="#173949">8</text><text x="290" y="177" fill="#974022">1</text></g></g></svg></div></header>
+<nav aria-label="Contents"><a href="#question"><b>01</b>One global wave</a><a href="#spectrum"><b>02</b>The internal geometry</a><a href="#fullwave"><b>03</b>All twelve derivatives</a><a href="#forms"><b>04</b>Three surviving patterns</a><a href="#hodge"><b>05</b>Their frequencies</a><a href="#instrument"><b>06</b>Tune the lengths</a><a href="#ambient"><b>07</b>All eight colour directions</a><a href="#routes"><b>08</b>Paths between spaces</a><a href="#returns"><b>09</b>Repeating a circuit</a><a href="#examples"><b>10</b>A coloured wave</a><a href="#lengths"><b>11</b>Lepton wavelengths</a><a href="#junction"><b>12</b>The old three-loop fit</a><a href="#leptons"><b>13</b>Lepton properties</a><a href="#charged"><b>14</b>Charged frequencies</a><a href="#neutrinos"><b>15</b>Neutral spectra</a><a href="#bench"><b>16</b>Try candidate lengths</a><a href="#extension"><b>17</b>Changing the returns</a><a href="#response"><b>18</b>Fitting six masses</a><a href="#next"><b>19</b>What the tests show</a><a href="#sources"><b>20</b>Sources and code</a></nav><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><strong aria-current="page">4.3 &nbsp; Leptons</strong><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div>
+<section id="question">
+<div class="part"><span>01 &nbsp; / &nbsp; One global wave</span><a href="#start">Contents ↑</a></div>
+<h2>One pattern has to work in every direction</h2>
+<p>Imagine drawing a wave on a drumhead. A narrow strip cut across its centre would look like a vibrating string. We could find a long list of notes that fit that string. Cut another strip at a different angle and we could do it again. Yet the instrument has only one surface. Where the strips cross, both drawings must describe the same displacement, and their slopes must come from the same smooth surface.</p>
+<p>We first tried three strings joined into loops. We could tune them to the electron, muon and tau, but we also found 6,950 other positive modes below the tau. The <a href="#junction">return-slope test</a> shows why even the three fitted notes fail when we try to trace them along smooth circuits in the new geometry. We need to solve a different wave problem from the beginning.</p>
+<p>Here we start from the whole surface. The spin space admits three independent infinitesimal rotations. The colour space admits eight. An electric phase supplies one more. A candidate wave must respond consistently to <strong>all twelve</strong>, including a path that moves through several spaces before returning.</p>
+<aside class="theorem"><div class="tag">How many independent waves fit the lepton labels?</div>
+<p>A scalar assigns a single complex number to a point. With the original boundary rule, no scalar profile has the lepton labels. Allowing a particular phase on return gives one profile for each charge.</p>
+<p>Give the wave a way to respond to a small displacement, much as the slope of a hill depends on which direction you walk. Mathematicians call such a linear response a <em>one-form</em>. If it is unchanged by physical colour rotations and gives zero response along all eight pure colour directions, <a href="#forms">exactly three independent spin-½ patterns survive</a> at each lepton charge with the chosen return phase.</p>
+<p><strong>Three patterns can share a frequency.</strong> The simplest wave law gives two of the three exactly the same pitch, however we choose the permitted lengths. A second law can split them, but the two highest frequencies then lie much closer together than the muon and tau. We derive the restriction and show explicitly what a more flexible law can fit.</p></aside>
+<h3>How the count works</h3>
+<p>Think of four possible directions for a colour-insensitive local response. One points along the electric angle. One lies along the selected spin axis. The other two are opposite circular combinations in the transverse spin plane. After a particular turn of the geometry, only three combinations of these directions with the spin wave return with the required phase.</p>
+<div class="eq hero-eq"><span>2 fixed directions</span><span>+</span><span>1 circular profile</span><span>=</span><span>3</span></div>
+<p>The two fixed directions are the electric angle and the spin axis. Each profile still has both physical spin projections. Permit a response along colour while keeping the wave unchanged under physical colour rotations, and the count rises from three to eleven. You can try that change in the <a href="#counter">pattern counter</a>.</p>
+<p><strong>Which waves count as elementary matter?</strong> In this model we give that name to the lowest compatible joint internal harmonics of a particle and its weak partner. We compare how much their phases and directions turn on the same internal trips. The eight extra patterns pass the return test but <a href="#lowest-leptons">turn more than necessary</a>. All three retained patterns attain the same minimum. The electron, muon and tau can therefore be three different mixtures within that minimum, even though their rest energies differ greatly.</p>
+<h3>From a pattern to a measured frequency</h3>
+<p>In units of the electron’s rest frequency, the target from the <a href="#leptons">charged masses</a> is 1 ∶ 206.7683 ∶ 3,477.3653. Neutrinos add a second test using differences of squared frequencies. If κ² is the internal eigenvalue in inverse length squared and <i>v</i> is a common internal speed, the proposed correspondence is</p>
+<div class="eq" id="test"><strong><i>mc</i>² = <i>hf</i> = ℏ<i>vκ</i></strong> &emsp; and &emsp; λ<sub>eff</sub> = 2π/<i>κ</i> = <i>v</i>/<i>f</i>.</div>
+<p>Converting a rest energy into a phase frequency uses standard physics. Equating that frequency to a geometric vibration with common speed is one trial law. Under that law a larger mass requires a shorter effective wavelength. In the <a href="#response">fitted construction</a>, the three patterns respond differently to the same electric phase gradient. Their masses and mixing set coefficients in the energy equation. The harmonic count alone fixes none of those numbers.</p>
+<details><summary>How this fits the “where, when, what” construction</summary>
+<p>Let the “where” be position <b>x</b> in ordinary space, the “when” be time <i>t</i>, and the “what” be a point <i>y</i> of the compact internal space. A minimal free equation using these coordinates is</p>
+<div class="eq">(∂<sub>t</sub>² − <i>c</i>²∇<sub><b>x</b></sub>² + <i>v</i>²Δ<sub><i>y</i></sub>)Φ = 0, &emsp; Δ<sub><i>y</i></sub>φ = κ²φ.</div>
+<p>Substitute Φ = φ(<i>y</i>) exp[<i>i</i>(<b>p</b>·<b>x</b> − <i>Et</i>)/ℏ]. The result is <i>E</i>² = <i>c</i>²|<b>p</b>|² + ℏ²<i>v</i>²κ². Comparing with the observed relativistic dispersion law gives the test above. The spatial phase can be constant at rest while the time phase keeps changing. In spacetime interference the entire phase difference, including the time term, matters. With an interacting wave one would have to compute the physical pole and width.</p>
+<p>This is a mass-spectrum test. A second-order wave equation alone does not supply a relativistic fermion field, its anticommutation relations, or chiral weak interactions. A real standing pattern can be formed from compatible modes of opposite spatial propagation. A fixed-charge complex normal mode can instead have stationary intensity and rotating phase. We keep that distinction throughout.</p>
+</details>
+<p class="small"><strong>Short route.</strong> See <a href="#fullwave">the twelve derivatives</a>, <a href="#forms">the three surviving patterns</a>, <a href="#instrument">the interactive spectrum</a> and <a href="#next">the conclusion</a>. For the experimental inputs, start with <a href="#leptons">the lepton tables</a>. Technical notes open in place.</p>
+</section>
+<section id="spectrum">
+<div class="part"><span>02 &nbsp; / &nbsp; The internal geometry</span><a href="#start">Contents ↑</a></div>
+<h2>How twelve directions set one frequency</h2>
+<p>Draw the crests of a plane wave on a sheet of paper. A ruler across the crests measures the wavelength. Turn the ruler towards the line of a crest and the marks get farther apart. Along the crest the ruler sees no oscillation at all. The frequency at a fixed point is unchanged. On the internal space we can make this distinction exact, even when a single plane wave cannot describe the whole pattern.</p>
+<p>Use the compact space of the two preceding articles. In this model SU(2) describes spin under rest-frame rotations, SU(3) describes colour and U(1) describes electric phase. Weak isospin plays a separate role in the <a href="#leptons">data</a>. No independent generation coordinate is included. Put ζ = exp(2π<i>i</i>/3) and let the nine elements of <i>H</i> act by right multiplication.</p>
+<div class="eq"><i>G</i> = SU(2) × SU(3) × U(1), &nbsp; <i>H</i> = ⟨<i>h</i>₁, <i>h</i>₂⟩,<br>
+<i>h</i>₁ = (diag(ζ, ζ⁻¹), ζ<i>I</i>₃, 1), &nbsp; <i>h</i>₂ = (<i>I</i>₂, ζ<i>I</i>₃, ζ).</div>
+<p>The finite quotient <i>G</i>/<i>H</i> preserves all 3 + 8 + 1 tangent directions. Spin has three independent generators. Colour has two diagonal generators and six more mixing the three pairs of colour coordinates, two per pair. The electric angle supplies the twelfth. Only four generators can be chosen simultaneously independent and commuting. Counting the four angles of a maximal torus alone would omit eight derivatives.</p>
+<h3>The full set of product harmonics</h3>
+<p>Normalize the Hermitian generators by 2 tr(<i>T</i><sub>i</sub><i>T</i><sub>j</sub>) = δ<sub>ij</sub> in each defining representation. Give a unit generator in each factor length <i>R</i><sub>S</sub>, <i>R</i><sub>C</sub> or <i>R</i><sub>E</sub> per radian, with all reference directions orthogonal. The positive Laplacian Δ then has the following contributions.</p>
+<div class="scroll"><table>
+<caption>Each row sums the squared derivatives in one factor</caption>
+<thead><tr><th>Factor</th><th>Harmonic labels</th><th>Contribution to Δ</th><th>Left components</th></tr></thead>
+<tbody>
+<tr><td>Spin</td><td><i>d</i> = 2<i>j</i> = 0, 1, …</td><td><i>j</i>(<i>j</i> + 1) / <i>R</i><sub>S</sub>²</td><td><i>d</i> + 1</td></tr>
+<tr><td>Colour</td><td><i>a</i>, <i>b</i> = 0, 1, …</td><td>(<i>a</i>² + <i>ab</i> + <i>b</i>² + 3<i>a</i> + 3<i>b</i>) / (3<i>R</i><sub>C</sub>²)</td><td><i>D</i> = (<i>a</i> + 1)(<i>b</i> + 1)(<i>a</i> + <i>b</i> + 2)/2</td></tr>
+<tr><td>Electric</td><td><i>n</i> = 3<i>Q</i>/<i>e</i> ∈ ℤ</td><td><i>n</i>² / <i>R</i><sub>E</sub>²</td><td>1</td></tr>
+</tbody></table></div>
+<p>Write τ = <i>a</i> − <i>b</i> modulo three. Keep every right spin row <i>k</i> = 2<i>m</i><sub>R</sub> in −<i>d</i>, −<i>d</i> + 2, …, <i>d</i> satisfying both <i>k</i> + τ ≡ 0 and <i>n</i> + τ ≡ 0 modulo three. Each retained row supplies <i>D</i> copies of the full (<i>d</i> + 1)<i>D</i>-component left multiplet. Matrix coefficient completeness gives the entire complex scalar spectrum this way. The <a href="#returns">path calculation</a> derives both tests. For the lepton calculation we first restrict to spin ½ at <i>n</i> = −3 or 0. We then ask how many copies of this fixed representation are possible. This does not remove other spins or charges from the theory.</p>
+<p>With internal wave speed <i>v</i>, the free equation is ∂<sub>t</sub>²Φ + <i>v</i>²ΔΦ = 0. For a product of three harmonics each factor Laplacian acts only on its own factor. Hence</p>
+<div class="eq">ω² = (2π<i>f</i>)² = <i>v</i>²(κ<sub>S</sub>² + κ<sub>C</sub>² + κ<sub>E</sub>²).</div>
+<p>Here the three κ² terms are the three entries in the contribution column. Requiring each to give the same frequency separately would impose three separate wave equations. A colour singlet, for instance, contributes zero in all eight colour directions while the other two factors can still oscillate. Its profile is constant along any pure colour excursion.</p>
+<details><summary>All invariant metrics and the complete frequency calculation</summary>
+<p>Use a positive symmetric matrix <i>B</i> for lengths in the reference frame. The adjoint action of <i>h</i>₁ rotates the two transverse spin directions by a third of a turn up to orientation and fixes the other ten. The second generator acts trivially by conjugation. Thus the most general invariant metric is a positive multiple of the identity on that plane and an arbitrary positive symmetric ten-by-ten block on the complement. There are 1 + 55 independent real entries. The inverse <i>M</i> = <i>B</i>⁻¹ weights gradients.</p>
+<p>For a direction <i>X</i> = (<i>S</i>, <i>C</i>, <i>u</i>), let <i>A</i>(<i>X</i>) be the Hermitian representation generator, the sum of the represented spin and colour matrices on their respective factors and <i>nuI</i>. Take a <i>B</i>-orthonormal frame <i>E</i>₁, …, <i>E</i>₁₂. On the fixed rows <i>W</i> = <i>V</i><sup>H</sup> form the operator <i>K</i> by its quadratic form</p>
+<div class="eq">⟨ξ, <i>K</i>ξ⟩ = ∑<sub>α=1</sub>¹² ‖<i>A</i>(<i>E</i><sub>α</sub>)ξ‖², &nbsp; ξ ∈ <i>W</i>.</div>
+<p>The derivative vectors live in the full representation <i>V</i>. Taking their norms before any projection retains the transverse energy. The formula follows by integrating the squared gradient of each matrix coefficient against normalized Haar measure. Diagonalize <i>K</i> at every retained label. Its eigenvalues give (2π<i>f</i>/<i>v</i>)² with one left multiplet per eigenvector. This includes all allowed cross terms and all harmonics, however high their labels.</p>
+</details>
+</section>
+<section id="fullwave">
+<div class="part"><span>03 &nbsp; / &nbsp; All twelve derivatives</span><a href="#start">Contents ↑</a></div>
+<h2>What do all twelve derivatives do to a lepton?</h2>
+<p>Suppose we ask for just one electron wave. We can first write down <em>every</em> possible spin-½, colour-singlet wave of its charge on the covering group. Then we can check every return and compute the frequency of whatever survives. The same calculation works for a neutral spin doublet.</p>
+<h3>Two rows before the return test</h3>
+<p>Write <i>g</i> = (<i>A</i>, <i>U</i>, exp(<i>i</i>θ)). The desired left representation is ρ<sub>n</sub>(<i>g</i>) = exp(<i>in</i>θ)<i>A</i>, with <i>n</i> = −3 or 0. For one complex scalar, every equivariant copy is of the form</p>
+<div class="eq"><i>F</i><sub>ξ,η</sub>(<i>g</i>) = ξ†ρ<sub>n</sub>(<i>g</i>⁻¹)η = exp(−<i>in</i>θ) ξ†<i>A</i>⁻¹η, &nbsp; ξ, η ∈ ℂ².</div>
+<p>To see completeness, evaluate a proposed linear family <i>F</i><sub>η</sub> at the identity. This gives a linear functional ξ†η. Equivariance under left translations then fixes its value at every <i>g</i> by the displayed formula. The two basis choices of η are the two physical spin projections in a chosen frame. The two basis choices of ξ give two independent copies on <i>G</i>, four complex amplitudes in all at a fixed charge. Their right exponents are <i>k</i> = +1 and −1. Choosing a right row leaves both physical projections available.</p>
+
+<h3>One test for every path</h3>
+<p>Lift a closed path starting at <i>g</i>. For successive legs the ordered product of their displacements must equal <i>h</i>₁<sup>r</sup><i>h</i>₂<sup>p</sup>. Noncommuting spin rotations can mix the two rows along the way. At the endpoint their full product is diagonal. On row <i>k</i> the result is exactly</p>
+<div class="eq"><i>F</i>(<i>gh</i>₁<sup>r</sup><i>h</i>₂<sup>p</sup>) = ζ<sup>−(<i>rk</i> + <i>pn</i>)</sup><i>F</i>(<i>g</i>).</div>
+<p>This uses only the endpoint, so it also covers continuously varying directions. An extra electric winding contributes exp(−2π<i>in</i>) = 1. Repetition raises the return factor to the corresponding power. For a general combination of rows, the return matrix acts separately on the two coefficients. Invariance for every starting point requires each occupied row to pass.</p>
+<p>First require an ordinary scalar on <i>G</i>/<i>H</i>. The second return passes for both charges. The first has eigenvalues ζ⁻¹ and ζ, so its fixed space is zero. Now change one assumption. Allow a single flat complex line with return rule <i>F</i>(<i>gh</i>₁) = ζ⁻¹<i>F</i>(<i>g</i>) and <i>F</i>(<i>gh</i>₂) = <i>F</i>(<i>g</i>). Locally we still differentiate an ordinary complex function on the cover. The phase specifies how to identify its values. The required equality for all <i>r</i>, <i>p</i> selects exactly <i>k</i> = +1.</p>
+<div class="scroll"><table>
+<caption>Number of independent spin doublets at each charge</caption>
+<thead><tr><th>Wave space</th><th>Right rows</th><th>Charged, <i>n</i> = −3</th><th>Neutral, <i>n</i> = 0</th></tr></thead>
+<tbody>
+<tr><td>Scalar on <i>G</i></td><td>+1, −1</td><td>2</td><td>2</td></tr>
+<tr><td>Scalar on <i>G</i>/<i>H</i></td><td>None</td><td>0</td><td>0</td></tr>
+<tr><td>One flat line on <i>G</i>/<i>H</i></td><td>+1</td><td>1</td><td>1</td></tr>
+</tbody></table></div>
+
+<h3>Eight separate colour derivatives</h3>
+<p>For a Hermitian generator <i>X</i>, use <i>D</i><sub>X</sub><i>F</i>(<i>g</i>) = <i>i</i> ∂<sub>t</sub><i>F</i>(<i>g</i> exp(<i>itX</i>)) at <i>t</i> = 0. Here <i>t</i> measures displacement. Let <i>E</i><sub>ab</sub> denote the matrix with a single 1 in row <i>a</i>, column <i>b</i>. The table gives all eight normalized generators in the colour triplet. Along each one the argument <i>U</i> changes to <i>U</i> exp(<i>itC</i><sub>i</sub>). The formula for <i>F</i> contains no <i>U</i>, so each derivative vanishes separately.</p>
+<div class="scroll"><table>
+<caption>Colour matrices with 2 tr(<i>C</i><sub>i</sub><i>C</i><sub>j</sub>) = δ<sub>ij</sub></caption>
+<thead><tr><th>Action</th><th>First generator</th><th>Second generator</th><th>On this singlet</th></tr></thead>
+<tbody>
+<tr><td>Mix 1 and 2</td><td><i>C</i>₁ = (<i>E</i>₁₂ + <i>E</i>₂₁)/2</td><td><i>C</i>₂ = <i>i</i>(<i>E</i>₂₁ − <i>E</i>₁₂)/2</td><td>0, 0</td></tr>
+<tr><td>Mix 1 and 3</td><td><i>C</i>₄ = (<i>E</i>₁₃ + <i>E</i>₃₁)/2</td><td><i>C</i>₅ = <i>i</i>(<i>E</i>₃₁ − <i>E</i>₁₃)/2</td><td>0, 0</td></tr>
+<tr><td>Mix 2 and 3</td><td><i>C</i>₆ = (<i>E</i>₂₃ + <i>E</i>₃₂)/2</td><td><i>C</i>₇ = <i>i</i>(<i>E</i>₃₂ − <i>E</i>₂₃)/2</td><td>0, 0</td></tr>
+<tr><td>Diagonal</td><td><i>C</i>₃ = diag(1, −1, 0)/2</td><td><i>C</i>₈ = diag(1, 1, −2)/(2√3)</td><td>0, 0</td></tr>
+</tbody></table></div>
+<p>The distinction matters. Triality zero tests only the centre. An octet has triality zero and responds to colour rotations. A singlet is invariant under the entire group.</p>
+
+<h3>Three spin derivatives and one electric derivative</h3>
+<p>On the right vector ξ the spin generators are the three Pauli matrices divided by two. Differentiating the inverse in the coefficient gives <i>D</i><sub>Sⱼ</sub><i>F</i><sub>ξ,η</sub> = <i>F</i><sub>Sⱼξ,η</sub>. The dagger conjugates the entries of the new row vector. For unit vectors ξ<sub>k</sub> the actions are</p>
+<div class="eq"><i>S</i>₁ξ<sub>k</sub> = ξ<sub>−k</sub>/2, &nbsp;
+<i>S</i>₂ξ<sub>k</sub> = <i>ik</i>ξ<sub>−k</sub>/2, &nbsp;
+<i>S</i>₃ξ<sub>k</sub> = <i>k</i>ξ<sub>k</sub>/2, &nbsp;
+<i>D</i><sub>E</sub><i>F</i> = <i>nF</i>.</div>
+<p>Notice where the first two derivatives go. They enter the opposite row, which fails the chosen return rule. Their squared norms still contribute ¼ each before metric weighting. Projecting back after the first derivative would erase both contributions. Also <i>S</i>₁<i>S</i>₂ = <i>iS</i>₃/2 while <i>S</i>₂<i>S</i>₁ = −<i>iS</i>₃/2. In general the symmetric product <i>S</i><sub>i</sub><i>S</i><sub>j</sub> + <i>S</i><sub>j</sub><i>S</i><sub>i</sub> is δ<sub>ij</sub><i>I</i>₂/2.</p>
+<p>Order the reference directions as spin, colour, electric. The inverse metric <i>M</i> has a scalar block α<i>I</i>₂ on directions 1 and 2, with α &gt; 0, zero couplings from this plane, and any positive symmetric block on the other ten directions. This follows from the third-turn rotation under <i>h</i>₁. Write <i>T</i> for the twelve represented generators (<i>S</i>₁, <i>S</i>₂, <i>S</i>₃, 0, 0, 0, 0, 0, 0, 0, 0, <i>nI</i>₂). Expanding the gradient norm gives</p>
+<div class="eq"><i>K</i> = ∑<sub>i,j</sub> <i>M</i><sub>ij</sub> (<i>T</i><sub>i</sub><i>T</i><sub>j</sub> + <i>T</i><sub>j</sub><i>T</i><sub>i</sub>)/2<br>
+= [tr(<i>M</i><sub>SS</sub>)/4 + <i>n</i>²<i>M</i><sub>EE</sub>]<i>I</i>₂ + 2<i>nM</i><sub>3E</sub><i>S</i>₃.</div>
+<p>The symmetry of <i>M</i> cancels all commutators. Every term involving colour has a zero factor. The trace is over the three spin directions. Couplings to colour can still affect these entries when one starts from the length metric <i>B</i> and inverts the full matrix.</p>
+<aside class="theorem"><strong>Frequency of each surviving row</strong>
+<div class="eq">κ²(<i>k</i>, <i>n</i>) = tr(<i>M</i><sub>SS</sub>)/4 + <i>n</i>²<i>M</i><sub>EE</sub> + <i>knM</i><sub>3E</sub>,<br>
+<i>f</i> = <i>v</i>κ/(2π), &nbsp; λ<sub>eff</sub> = 2π/κ.</div>
+<p>For the flat line, κ₀² = tr(<i>M</i><sub>SS</sub>)/4 and κ₋² = κ₀² + 9<i>M</i><sub>EE</sub> − 3<i>M</i><sub>3E</sub>. The neutral mode has positive frequency even with zero electric and colour derivatives. Both modes retain at least α/2 in κ² from transverse spin alone.</p></aside>
+
+<h3>A metric that mixes all three factors</h3>
+<p>Take a length <i>R</i> and set <i>R</i>²<i>M</i> = <i>I</i>₁₂ + <i>yy</i>ᵀ, where <i>y</i> has spin entries (0, 0, 1), eight colour entries all equal to 1 and electric entry ⅓. This positive metric respects both returns. Its added square acts on a lepton as (<i>k</i>/2 + <i>n</i>/3)². Hence</p>
+<div class="eq"><i>R</i>²κ² = ¾ + <i>n</i>² + (<i>k</i>/2 + <i>n</i>/3)².</div>
+<p>The retained row gives 1 for the neutral state and 10 for the charged state. Their effective wavelengths are 2π<i>R</i> and 2π<i>R</i>/√10. The other charged row would give 12 on the covering group. Its return phase excludes it. Even with all these couplings, the one flat line supplies just one frequency at each of the two labels.</p>
+</section>
+<section id="forms">
+<div class="part"><span>04 &nbsp; / &nbsp; Three surviving patterns</span><a href="#start">Contents ↑</a></div>
+<h2>Can the geometry supply the three copies?</h2>
+<p>A scalar records a value at each point. We now change the field while keeping the same twelve-dimensional space and the same phase rule. A one-form records a linear response to a displacement. Ask for a response that ignores every displacement in colour and is unchanged by every left colour transformation. The two conditions are called <em>horizontality</em> and <em>invariance</em>. Together they make the form <em>basic</em> for the colour action.</p>
+<p>Write <i>D</i> = diag(ζ, ζ⁻¹). The colour action on <i>X</i> = <i>G</i>/<i>H</i> is free because no nonidentity element of <i>H</i> is purely colour. Forgetting the colour coordinate leaves precisely</p>
+<div class="eq"><i>Y</i> = SU(3) ∖ <i>X</i> ≅ (SU(2)/⟨<i>D</i>⟩) × (U(1)/⟨ζ⟩).</div>
+<p>Basic forms are pullbacks from this four-dimensional space. In a local frame a one-form there has three spin components and one electric component. Apply a single return phase to the whole form β. On the cover require</p>
+<div class="eq"><i>R</i><sub><i>h</i>₁</sub><sup>*</sup>β = ζ⁻¹β, &emsp; <i>R</i><sub><i>h</i>₂</sub><sup>*</sup>β = β.</div>
+<p>The pullback acts on the direction of the response as well as its coefficient. This is what changes the count.</p>
+<h3>Count the directions that return</h3>
+<p>Use the left-invariant spin coframe σ₁, σ₂, σ₃ dual to <i>iT</i>₁, <i>iT</i>₂, <i>iT</i>₃, with <i>T</i><sub>j</sub> half the Pauli matrix. Let σ<sub>±</sub> = σ₁ ± <i>i</i>σ₂. Right multiplication by exp(<i>i</i>φ<i>T</i>₃) pulls these two forms back by exp(±<i>i</i>φ). Write each factor as exp(−<i>ip</i>φ/2). Thus the covector adds an exponent <i>p</i> to the coefficient’s right spin exponent <i>k</i>.</p>
+<p>On a spin doublet let <i>f</i><sub>+</sub> and <i>f</i><sub>−</sub> be the two rows of <i>A</i>⁻¹ acting on the same arbitrary left spin vector. They have <i>k</i> = +1 and −1. Include the common electric factor exp(−<i>in</i>θ). The first return has φ = 4π/3 and the second shifts θ by 2π/3. Hence</p>
+<div class="eq"><i>k</i> + <i>p</i> ≡ 1, &emsp; <i>n</i> ≡ 0 &nbsp; (mod 3).</div>
+<div class="scroll"><table>
+<caption>Every allowed coefficient at spin ½. The electric factor is understood.</caption>
+<thead><tr><th>Direction</th><th>Added exponent <i>p</i></th><th>Allowed term</th><th>Total exponent</th></tr></thead>
+<tbody>
+<tr><td>Spin axis</td><td>0</td><td><i>f</i><sub>+</sub> σ₃</td><td>1</td></tr>
+<tr><td>Electric angle</td><td>0</td><td><i>f</i><sub>+</sub> dθ</td><td>1</td></tr>
+<tr><td>Transverse σ<sub>−</sub></td><td>+2</td><td><i>f</i><sub>−</sub> σ<sub>−</sub></td><td>1</td></tr>
+<tr><td>Transverse σ<sub>+</sub></td><td>−2</td><td>None</td><td>—</td></tr>
+</tbody></table></div>
+<figure class="plate" id="counter">
+<figcaption><span class="tag">Count the patterns &nbsp; / &nbsp; Spin ½</span><strong>Which of the twelve directions can carry the wave?</strong></figcaption>
+<p>Fix the colour-singlet condition and either lepton charge. In the transverse plane two circular combinations of the original spin directions show the return phases directly. Each tile gives the surviving right row. A dash means neither spin row passes.</p>
+<div class="inputs js"><label>First return phase<select id="twist"><option value="1" selected>ζ⁻¹</option><option value="0">1</option><option value="-1">ζ</option></select></label>
+<label>Colour components<select id="vertical"><option value="0" selected>Require zero</option><option value="1">Allow them</option></select></label><button type="button" id="restoreCount">Restore example</button></div>
+<div id="tiles"><div class="tiles"><b>Spin</b><div><div class="active"><b>σ₃</b><span>k = +1</span></div><div class="active"><b>σ₋</b><span>k = −1</span></div><div class="empty"><b>σ₊</b><span>—</span></div></div></div><div class="tiles"><b>Colour</b><div><div class="empty"><b>C₁</b><span>zero</span></div><div class="empty"><b>C₂</b><span>zero</span></div><div class="empty"><b>C₃</b><span>zero</span></div><div class="empty"><b>C₄</b><span>zero</span></div><div class="empty"><b>C₅</b><span>zero</span></div><div class="empty"><b>C₆</b><span>zero</span></div><div class="empty"><b>C₇</b><span>zero</span></div><div class="empty"><b>C₈</b><span>zero</span></div></div></div><div class="tiles"><b>Electric</b><div><div class="active"><b>dθ</b><span>k = +1</span></div></div></div></div>
+<p class="diagnosis" id="copies" role="status">3 spin doublets per charge · first phase ζ⁻¹ · all eight colour components set to zero.</p>
+<p class="small">The “allow” setting retains invariance under left colour transformations. It permits the one-form to respond to a pure colour displacement. The frequency calculator below uses the three-profile case with first phase ζ⁻¹ and no such response.</p>
+</figure>
+<aside class="theorem"><div class="tag">Three copies from one field</div>
+<p>Each allowed term carries both left spin projections. This single basic one-form supplies exactly <strong>three spin-½ colour singlet multiplets</strong> at <i>n</i> = −3 and three at <i>n</i> = 0. The same count holds at every integer charge in units of <i>e</i> if we check only the returns. We still need a reason to select this pair of charges and these directions.</p></aside>
+<h3 id="lowest-leptons">Why the other eight turn too far</h3>
+<p>Start with all eleven spin-½ colour singlets. This time allow a response to a pure colour displacement. Article 4.6 asks how much angular variation a complete weak pair needs. Here is its test restricted to these candidates.</p>
+<p>On the combined colour and electric trip the electric angle advances one third of a turn. For a physical colour singlet, a lower member with weight <i>n</i> therefore makes <i>m</i> = <i>n</i>/3 turns in the left action. The upper partner at <i>n</i> + 3 makes one turn more. For integer <i>m</i>,</p>
+<div class="eq"><i>m</i>² + (<i>m</i> + 1)² = 1 + 2<i>m</i>(<i>m</i> + 1) ≥ 1.</div>
+<p>The minimizing pairs have electric charges (−1, 0) or (0, +1) in units of <i>e</i>. We use the first orientation for the negative leptons and their neutral partners. Relating the opposite charges to antiparticles also requires conjugating the return phase.</p>
+<p>Now turn the spin frame and colour together using the inverse right action. All eleven patterns have the same total spin exponent <i>k</i> + <i>p</i> = 1. The spin contribution to the mean squared angular rate is therefore 1/9. The eight colour covectors also rotate among themselves. Averaging over all choices of colour axis removes the cross term. The result is</p>
+<div class="eq">mean square = 1/9 + <i>C</i><sub>R</sub>/6 &emsp; → &emsp; 1/9 &nbsp; or &nbsp; 1/9 + ½.</div>
+<p>Here <i>C</i><sub>R</sub> is the sum of squares of the eight normalized right colour generators, including their action on the covector. It is zero on the three spin and electric patterns. The colour covectors form the adjoint representation, whose labels (1, 1) give 3 by the <a href="#spectrum">colour formula</a>. In the invariant comparison norm a unit wave with fraction <i>w</i> of its squared norm in those eight directions pays exactly <i>w</i>/2 extra. No combination with <i>w</i> positive can minimize the response.</p>
+<details><summary>Where the factor 1/6 comes from</summary>
+<p>Choose a rank-one projector <i>P</i> on a unit colour vector. For a trip parametrized by 0 ≤ φ ≤ 2π use colour generator <i>A</i> = <i>I</i>₃/3 − <i>P</i>. Then exp(2π<i>iA</i>) = ζ<i>I</i>₃. The squared length of the generator in the normalized basis is 2 tr(<i>A</i>²) = 4/3. Averaging uniformly over the colour vector gives zero mean. The second moment is invariant under conjugation and therefore proportional to the identity on the irreducible eight-dimensional adjoint space. Its entries on the diagonal are (4/3)/8 = 1/6. This average uses the same colour path in the left charge trip and the inverse right spin trip.</p></details>
+<p>Thus the lowest joint harmonics recover the zero colour response used above. This reasoning assumes the comparison rule. Its dimensionless cost measures internal variation. It does not give a mass or a lifetime to the other waves.</p>
+<details><summary>Where the phase comes from and which assumptions matter</summary>
+<p>The first return multiplies σ<sub>−</sub> by ζ. Its complex span therefore defines a line over <i>Y</i>. The tensor β ⊗ σ<sub>−</sub> descends as an ordinary tensor because its phases cancel. We use the flat connection that makes σ<sub>−</sub> parallel on the cover, with constant phase changes between frames. The conjugate line reverses the choice. This choice of circular polarization gives no spacetime chirality or weak interaction.</p>
+<p>With phase one, only the two transverse terms survive, one per spin row. Using the nontrivial phase on spin covectors alone gives two copies as well. Dropping horizontality while keeping colour invariance adds eight colour covectors, all fixed by the colour centre, for a total of eleven. Thus both the choice of basic one-forms and the return rule matter. At fixed spin and charge the two rows exhaust the coefficient functions in each left-invariant direction. There are no other copies hidden in higher harmonics.</p>
+</details>
+</section>
+
+<section id="hodge">
+<div class="part"><span>05 &nbsp; / &nbsp; Their frequencies</span><a href="#start">Contents ↑</a></div>
+<h2>How many frequencies do the three copies give?</h2>
+<p>Use the positive Hodge Laplacian Δ<sub>H</sub> = dδ + δd, where d is exterior differentiation in the flat line frame and δ is its adjoint. Its energy form measures both ‖dβ‖² and ‖δβ‖². Write κ² for an eigenvalue and ω = <i>v</i>κ. We can solve this problem for every invariant metric on <i>Y</i>, including those induced by mixing colour with the other directions on <i>X</i>.</p>
+<p>The first return rotates the transverse spin plane and fixes the other two directions. The plane must be round and orthogonal to those directions. Completing the remaining square gives</p>
+<div class="eq">d<i>s</i>² = <i>a</i>²(σ₁² + σ₂²) + <i>b</i>²(σ₃ + η dθ)² + <i>c</i>₀² dθ².</div>
+<p>Here <i>a</i>, <i>b</i> and <i>c</i>₀ are positive lengths per radian and η is real. The three right exponents in the preceding table are all exactly +1. As a result the spin–electric cross term shifts all three electric rates equally. Define</p>
+<div class="eq">λ = 1/(2<i>a</i>²) + 1/(4<i>b</i>²), &emsp;
+μ = [<i>b</i>/<i>a</i>² + 1/(2<i>b</i>)]², &emsp;
+<i>q</i><sub><i>n</i></sub> = (<i>n</i> − η/2)/<i>c</i>₀.</div>
+<aside class="theorem"><div class="tag">A repeated level for every metric</div>
+<div class="eq">κ² = λ + <i>q</i><sub><i>n</i></sub>², &nbsp; λ + <i>q</i><sub><i>n</i></sub>², &nbsp; μ + <i>q</i><sub><i>n</i></sub>².</div>
+<p>The gap μ − λ = <i>b</i>²/<i>a</i>⁴ + 1/(2<i>a</i>²) is positive and independent of charge. Two charged leptons would have identical masses. Two neutrinos would also coincide, leaving only one independent nonzero squared-mass gap. Changing the lengths cannot fix either problem.</p></aside>
+<p>For example, with <i>a</i> = <i>b</i> = <i>R</i><sub>S</sub>, η = 0 and <i>c</i>₀ = <i>R</i><sub>E</sub>, the spin contributions are 3/(4<i>R</i><sub>S</sub>²) twice and 9/(4<i>R</i><sub>S</sub>²) once. Each receives the same electric contribution <i>n</i>²/<i>R</i><sub>E</sub>².</p>
+<details><summary>Why this covers a twelve-dimensional metric with colour cross terms</summary>
+<p>Order the metric matrix on <i>X</i> by the four retained and eight colour coordinates. Write the diagonal blocks as <i>P</i> and <i>C</i> and the upper off-diagonal block as <i>B</i>. Minimizing the squared length of a lift of <i>x</i> over its colour velocity gives −<i>C</i>⁻¹<i>B</i>ᵀ<i>x</i> for that velocity and the quotient metric <i>P</i> − <i>BC</i>⁻¹<i>B</i>ᵀ. Its inverse is the retained block of the full inverse metric. Thus pullback preserves pointwise norms of forms. The determinant factors into det <i>C</i> times the quotient determinant. All fibres have equal volume by homogeneity, so integration differs by a single constant, removed by normalizing volumes.</p>
+<p>Exterior differentiation commutes with pullback. The adjoint applied to a basic one-form is a colour-invariant line-valued function and hence basic. Testing against all basic functions with the preceding volume identity identifies it with the pullback of δ on <i>Y</i>. The full Hodge energy restricted to basic one-forms therefore gives exactly the operator used here. The unrestricted operator may take a basic one-form outside that space, as the <a href="#ambient">ambient calculation</a> shows.</p>
+</details>
+<details><summary>Derive the two levels and separate exact from coexact forms</summary>
+<p>Locally set <i>A</i>′ = <i>A</i> exp(<i>i</i>ηθ<i>T</i>₃). This rotates the transverse coframe and replaces σ₃ by σ₃ + η dθ. In the new coordinates the metric is a product. Pullback from the spin factor contributes exp(−<i>i</i>ηθ/2) on each retained term, leaving the electric rate <i>q</i><sub><i>n</i></sub>. This local calculation retains the original global return conditions. On a product the Hodge Laplacian adds the two factor Laplacians, since the mixed terms in dδ + δd cancel.</p>
+<p>Work on the spin factor with orthonormal forms <i>e</i>¹ = <i>a</i>σ₁, <i>e</i>² = <i>a</i>σ₂, <i>e</i>³ = <i>b</i>σ₃ and <i>e</i>⁻ = (<i>e</i>¹ − <i>i</i><i>e</i>²)/√2. Put <i>u</i> = 1/(2<i>b</i>), <i>w</i> = 1/(√2 <i>a</i>) and <i>y</i> = <i>b</i>/<i>a</i>². In the ordered basis (<i>f</i><sub>+</sub><i>e</i>³, <i>f</i><sub>−</sub><i>e</i>⁻), the derivative of <i>f</i><sub>+</sub> is −<i>i</i> times the column <i>g</i> = (<i>u</i>, <i>w</i>)ᵀ. Its squared norm is λ.</p>
+<p>Using dσ₁ = σ₂ ∧ σ₃ and its cyclic partners gives the spin curl <i>C</i> = ∗d. The two columns follow by differentiating each basis form.</p>
+<div class="eq"><i>C</i> = [[<i>y</i>, −<i>w</i>], [−<i>w</i>, <i>u</i>]], &emsp;
+<i>Cg</i> = 0, &emsp; Δ<sub>spin,1</sub> = <i>gg</i>ᵀ + <i>C</i>².</div>
+<p>The gradient has eigenvalue λ. Its orthogonal line has eigenvalue (tr <i>C</i>)² = μ because <i>uy</i> = <i>w</i>². The electric covector times <i>f</i><sub>+</sub> carries the scalar spin eigenvalue λ. Restoring the common electric square gives the stated triple.</p>
+<p>In the full three-copy basis with the electric term last, the exact direction is proportional to (<i>u</i>, <i>w</i>, <i>q</i><sub><i>n</i></sub>). The other two directions orthogonal to it are coexact, one at each frequency. Indeed δ vanishes on that complement and any such eigenform β of positive eigenvalue equals δ(dβ/κ²). Imposing δβ = 0 or quotienting by gradients would leave only two copies. Treating gradients as a gauge redundancy needs an additional physical postulate.</p>
+</details>
+<details><summary>Two other derivative laws, including one that splits all three levels</summary>
+<p>First declare the left-invariant coframe parallel on the cover. This flat frame connection differentiates only the scalar coefficients. It assigns λ + [(<i>n</i> − η/2)/<i>c</i>₀]² to the two rows with <i>k</i> = +1 and λ + [(<i>n</i> + η/2)/<i>c</i>₀]² to the remaining row. All three coincide for neutral waves. This choice is separate from the flat line phase common to the calculations.</p>
+<p>Now use the Levi-Civita connection on <i>Y</i> and its rough Laplacian ∇*∇. The <a href="https://math.uchicago.edu/~dannyc/courses/riem_geo_2013/riem_geo_notes.pdf#page=53">Bochner identity for one-forms</a> gives Δ<sub>H</sub> − Ric for this operator. The line factor is flat, so it adds no curvature. The spin brackets have cyclic coefficients −1/<i>b</i>, −1/<i>b</i>, −<i>y</i>. By <a href="https://doi.org/10.1016/S0001-8708(76)80002-3">Milnor’s Theorem 4.3</a> the Ricci entries on the axis, transverse plane and electric direction are <i>y</i>²/2, 2<i>w</i>² − <i>y</i>²/2 and zero. Subtract them from the preceding Hodge block and remove the common <i>q</i><sub><i>n</i></sub>². The spin matrix and the electric entry become</p>
+<div class="eq">[[λ + <i>y</i>²/2, −<i>wy</i>], [−<i>wy</i>, <i>u</i>² + <i>y</i>²/2]], &emsp; λ.</div>
+<p>Set <i>t</i> = <i>b</i>²/<i>a</i>². The two roots and the electric entry, multiplied by 4<i>a</i>², are</p>
+<div class="eq"><i>U</i><sub>±</sub> = 1 + 1/<i>t</i> + 2<i>t</i> ± √(1 + 8<i>t</i>), &emsp; <i>P</i> = 2 + 1/<i>t</i>.</div>
+<p>At <i>t</i> = 1 they give three distinct spin costs 1, 3 and 7 in these units. Yet the largest frequency can never exceed <strong>√(37/7) ≈ 2.299 times the middle one</strong>. The tau-to-muon ratio is about 16.82.</p>
+<p>To see the bound, <i>U</i><sub>+</sub> is largest. Up to <i>t</i> = 3 the middle entry is <i>P</i>. The ratio <i>U</i><sub>+</sub>/<i>P</i> increases since its excess over one has increasing positive numerator 2<i>t</i> − 1 + √(1 + 8<i>t</i>) and decreasing denominator <i>P</i>. Above 3 the middle entry is <i>U</i><sub>−</sub>. Now √(1 + 8<i>t</i>)/(1 + 1/<i>t</i> + 2<i>t</i>) decreases, since its derivative has the sign of 2 + 12/<i>t</i> − 8<i>t</i> + 1/<i>t</i>². So <i>U</i><sub>+</sub>/<i>U</i><sub>−</sub> decreases too. At 3 the squared ratio is 37/7. Adding the common nonnegative electric square can only move that ratio towards one.</p>
+</details>
+</section>
+<section id="instrument">
+<div class="part"><span>06 &nbsp; / &nbsp; Tune the lengths</span><a href="#start">Contents ↑</a></div>
+<h2>Can we tune the three notes?</h2>
+<p>Let the transverse spin scale <i>a</i> set the ruler. Change the spin-axis length <i>b</i>, the electric length <i>c</i>₀ and the amount η of rotation between them. This tests the entire family of metrics induced on the colour-basic space. The calculator uses <i>aκ</i> as its frequency unit, so the displayed frequency means <i>f</i> divided by <i>v</i>/(2π<i>a</i>). The wavelength column gives λ<sub>eff</sub>/<i>a</i>.</p>
+<figure class="plate" id="instrument-panel">
+<figcaption><span class="tag">Experiment 1 &nbsp; / &nbsp; Three profiles</span><strong>Change the internal lengths and the wave law</strong></figcaption>
+<div class="inputs js">
+<label>Wave law<select id="law"><option value="hodge" selected>Hodge</option><option value="rough">Levi-Civita rough</option><option value="flat">Flat frame</option></select></label>
+<label>Particle charge<select id="charge"><option value="-3" selected>Charged, −e</option><option value="0">Neutral</option></select></label>
+<label>Spin axis b/a<input type="number" id="axis" min="0.001" max="1000" step="any" value="1"></label>
+<label>Electric length c₀/a<input type="number" id="electric" min="0.001" max="1000" step="any" value="3"></label>
+<label>Mixing η<input type="number" id="mix" min="-1000" max="1000" step="any" value="0"></label>
+<button type="button" id="best">Try the rough limit</button>
+</div>
+<div class="buttons js"><button type="button" id="round">Round spin space</button><button type="button" id="neutral">Neutral example</button><button type="button" id="mixed">Mixed directions</button></div>
+<p class="small" id="settings">Hodge · n = -3 · b/a = 1 · c₀/a = 3 · η = 0</p>
+<div id="modes"><table><caption>Allowed spin-½ profiles, ordered by frequency</caption><thead><tr><th>Level</th><th>Relative scale</th><th>aκ</th><th>λ<sub>eff</sub>/a</th></tr></thead><tbody><tr><th scope="row">1</th><td><div class="line"><div style="width:73.37994%"></div></div></td><td>1.32288</td><td>4.74964</td></tr><tr><th scope="row">2</th><td><div class="line"><div style="width:73.37994%"></div></div></td><td>1.32288</td><td>4.74964</td></tr><tr><th scope="row">3</th><td><div class="line"><div style="width:100.00000%"></div></div></td><td>1.80278</td><td>3.48528</td></tr></tbody></table></div>
+<div id="verdict" class="diagnosis" role="status">3 profiles · 2 distinct frequencies at numerical tolerance · highest / middle = 1.36277. The charged particles require three distinct masses.</div>
+<p class="small">Lengths are positive. Displayed bars scale with frequency. Equal rates share an eigenvalue and still count as independent profiles. These are the constrained wave equations on the quotient, with both spin projections included in each profile.</p>
+</figure>
+<h3>What the controls cannot change</h3>
+<p>The Hodge equation puts the first two levels together. The flat-frame equation always leaves a pair together. The Levi-Civita rough law measures the squared covariant gradient instead, so it can split all three. The <a href="#hodge">derivation above</a> gives a sharp ceiling, independent of the length scale.</p>
+<div class="eq"><i>f</i><sub>highest</sub> / <i>f</i><sub>middle</sub> ≤ √(37/7) ≈ 2.299 &emsp; (rough law)<br>
+<i>f</i><sub>τ</sub> / <i>f</i><sub>μ</sub> ≈ 16.82 &emsp; (charged data)</div>
+<p>At <i>b</i>² = 3<i>a</i>² and <i>q</i><sub>n</sub> = 0, the upper bound is attained. The two lower frequencies coincide at that point. Nearby shapes give three distinct frequencies, all below the same ratio ceiling. No common rescaling can repair the discrepancy.</p>
+</section>
+<section id="ambient">
+<div class="part"><span>07 &nbsp; / &nbsp; All eight colour directions</span><a href="#start">Contents ↑</a></div>
+<h2>Do the three waves stay together in twelve dimensions?</h2>
+<p>A one-form can give a nonzero reading along a colour direction even when every left colour rotation leaves the form unchanged. For example, each of the eight left-invariant colour one-forms is unchanged by both returns, since the colour endpoints are central. Multiply each by the allowed scalar row φ = exp(−<i>in</i>θ)(<i>A</i>⁻¹ξ)<sub>+</sub>. This adds eight independent spin doublets to the <a href="#hodge">three on the quotient</a>. The full colour-singlet count at spin ½ is <strong>eleven copies at each charge</strong>, for <i>n</i> = −3 or 0.</p>
+<p>Demanding zero reading along every colour direction leaves the three pullbacks from <i>Y</i>. Such invariant forms are called <em>basic</em>. We can impose this constraint throughout the motion, or start with a basic wave and let the full twelve-dimensional Hodge operator act. The two prescriptions can give different results.</p>
+<h3>What the mixed metric changes</h3>
+<p>For the quotient metric, lift each displacement on <i>Y</i> by choosing the colour displacement that minimizes the total squared length. This makes the lift orthogonal to colour. Write <i>X</i>₁, <i>X</i>₂, <i>X</i>₃ for the spin frame dual to σ₁, σ₂, σ₃ and <i>E</i> = ∂<sub>θ</sub>. The first return leaves the transverse plane uncoupled. The four lifts are therefore</p>
+<div class="eq"><i>X</i>₁, &nbsp; <i>X</i>₂, &nbsp; <i>X</i>₃ + <i>P</i>, &nbsp; <i>E</i> + <i>Q</i>,</div>
+<p>where <i>P</i> and <i>Q</i> are fixed colour generators determined by the metric. The inner products of the lifts determine <i>a</i>, <i>b</i>, η and <i>c</i>₀ in the metric on <i>Y</i>. Projecting the Hodge equation onto basic forms always gives the preceding spectrum. Without that projection the following table counts exactly the eigenmodes that stay basic.</p>
+<div class="scroll"><table>
+<caption>Basic spin doublets of the full Hodge operator at either charge</caption>
+<thead><tr><th>Colour corrections</th><th>At λ + <i>q</i><sub>n</sub>²</th><th>At μ + <i>q</i><sub>n</sub>²</th></tr></thead>
+<tbody>
+<tr><td><i>P</i> = 0, any <i>Q</i></td><td>2</td><td>1</td></tr>
+<tr><td><i>P</i> ≠ 0, [<i>P</i>, <i>Q</i>] = 0</td><td>2</td><td>0</td></tr>
+<tr><td>[<i>P</i>, <i>Q</i>] ≠ 0</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<details><summary>Why the projection works and which waves survive without it</summary>
+<p>The colour fibres all have the same volume by left symmetry. Inner products of pullbacks therefore agree with those on <i>Y</i> up to one common volume factor. Exterior differentiation <i>d</i> commutes with pullback. Its adjoint δ on a basic one-form gives a colour-invariant scalar, so testing against pullbacks of scalars shows that it too agrees with the quotient calculation. Thus the restricted energy ‖<i>d</i>α‖² + ‖δα‖² gives exactly the Hodge operator on <i>Y</i>.</p>
+<p>For the full equation, <i>d</i>δα is already basic. To check δ<i>d</i>α, test it against a one-form γ that vanishes on the four lifts. On any pair of lifts <i>L</i>, <i>M</i>, one has <i>d</i>γ(<i>L</i>, <i>M</i>) = −γ([<i>L</i>, <i>M</i>]). Only two brackets have colour components after subtracting the lift of the bracket on <i>Y</i>. The first is [<i>X</i>₁, <i>X</i>₂] = −<i>X</i>₃, leaving <i>P</i>. The other is [<i>X</i>₃ + <i>P</i>, <i>E</i> + <i>Q</i>] = [<i>P</i>, <i>Q</i>]. Hence ⟨<i>d</i>γ, <i>d</i>α⟩ vanishes for all such tests precisely when</p>
+<div class="eq"><i>P</i> (<i>d</i>α)₁₂ / <i>a</i>⁴ + [<i>P</i>, <i>Q</i>] (<i>d</i>α)<sub>3E</sub> / (<i>b</i>²<i>c</i>₀²) = 0.</div>
+<p>The subscripts denote evaluation on the indicated lifts. The denominators are the determinants of the two metric blocks. If the bracket is nonzero, it is independent of <i>P</i> because it is orthogonal to <i>P</i> in the invariant trace inner product.</p>
+<p>The three forms <i>d</i>φ, φ <i>d</i>θ and φ σ₃ span the basic copies, since only the first has a transverse component. Their pairs of derivatives in the test, in that order, are</p>
+<div class="eq">(0, 0), &emsp; (0, −<i>i</i>φ/2), &emsp; (φ, <i>in</i>φ).</div>
+<p>When <i>P</i> vanishes every combination passes. A nonzero <i>P</i> removes the third basis coefficient. A nonzero bracket also removes the second. The first two forms already share the quotient eigenvalue λ + <i>q</i><sub>n</sub>², which proves all three rows.</p>
+</details>
+<p>In this Hodge equation, mixing with colour can take a wave out of the three-copy space. It cannot give three distinct frequencies within it. This is a consistency test for the lowest-harmonic definition. If the three elementary profiles must evolve on their own, the unrestricted Hodge equation works here only for <i>P</i> = 0. For general metrics we must constrain the evolution or supply another law.</p>
+<details><summary>A direct bound on actual lengths, even for the eleven colour-invariant profiles</summary>
+<p>For these Hodge modes the total right spin exponent is +1. For <i>T</i> = <i>sX</i>₃ + <i>tE</i>, the Lie derivative is −<i>i</i>(<i>s</i>/2 + <i>tn</i>) times the form. Cartan’s identity writes this derivative as <i>d</i>ι<sub><i>T</i></sub> + ι<sub><i>T</i></sub><i>d</i> in the flat lift. Take its inner product with the mode and apply Cauchy–Schwarz. Contraction with <i>T</i> and exterior multiplication by its dual have squared norms adding to |<i>T</i>|² times the squared norm of the mode. Thus for unit norm</p>
+<div class="eq">|<i>s</i>/2 + <i>tn</i>| ≤ √(‖<i>d</i>α‖² + ‖δα‖²) √<i>B</i>(<i>T</i>,<i>T</i>) = κ √<i>B</i>(<i>T</i>,<i>T</i>).</div>
+<p>In the original length metric the charged mode therefore needs √<i>B</i><sub>EE</sub> ≥ 3ℏ<i>v</i>/<i>E</i><sub>charged</sub>. A neutral mode needs √<i>B</i>₃₃ ≥ ℏ<i>v</i>/(2<i>E</i><sub>neutral</sub>). At <i>v</i> = <i>c</i> the electron alone gives at least 1.158 pm per radian for the electric direction. A neutral energy of 10 meV would require at least 9.866 μm per radian along the spin axis. These are conditional lower bounds on the pure directions, distinct from the optimized quotient lengths.</p></details>
+</section>
+<section id="routes">
+<div class="part"><span>08 &nbsp; / &nbsp; Paths between spaces</span><a href="#start">Contents ↑</a></div>
+<h2>Which journeys close?</h2>
+<p>Start at <i>gH</i>. A path closes when its lift from <i>g</i> ends at <i>gh</i>₁<sup>r</sup><i>h</i>₂<sup>p</sup>. The individual factors can all end away from their starting points. To enumerate diagonal motions use turns as coordinates and let 0 ≤ σ ≤ 1.</p>
+<div class="eq">γ(σ) = <i>g</i> exp(2π<i>i</i>σ<i>X</i>)<i>H</i>,<br>
+<i>X</i> = (<i>s</i> diag(1, −1), <i>C</i>, <i>u</i>), &nbsp; <i>C</i> = diag(<i>c</i>₁, <i>c</i>₂, <i>c</i>₃), &nbsp; ∑ <i>c</i><sub>i</sub> = 0.</div>
+<p>Exponentiating each entry gives the complete lattice of closed diagonal routes. Take <i>r</i>, <i>p</i> modulo three and arbitrary signed integers <i>l</i>, <i>m</i>₁, <i>m</i>₂, <i>q</i>.</p>
+<div class="eq"><i>s</i> = <i>l</i> + <i>r</i>/3, &nbsp; <i>u</i> = <i>q</i> + <i>p</i>/3,<br>
+<i>c</i>₁ = <i>m</i>₁ + (<i>r</i> + <i>p</i>)/3, &nbsp; <i>c</i>₂ = <i>m</i>₂ + (<i>r</i> + <i>p</i>)/3, &nbsp; <i>c</i>₃ = −<i>c</i>₁ − <i>c</i>₂.</div>
+<p>The third colour entry automatically has the required residue. Zero entries allow a factor to stay still. Reversing a direction changes its sign. If one proposed step is open, the first return at a step boundary occurs at the least positive integer <i>N</i> for which <i>NX</i> belongs to this lattice, if such an integer exists. A closed route is primitive along its line when <i>X</i>/<i>N</i> fails the test for every integer <i>N</i> &gt; 1.</p>
+<h3>Together or in succession</h3>
+<p>For the product metric define three distances along the lifted motion. The spin generator used here is twice the normalized diagonal generator. One full spin coordinate turn corresponds to a 4π physical rotation. The phase of a spinor under a 2π rotation does not by itself authorize a half-integer wave on a periodic scalar ring.</p>
+<div class="eq">ℓ<sub>S</sub> = 4π<i>R</i><sub>S</sub>|<i>s</i>|, &nbsp; ℓ<sub>C</sub> = 2π<i>R</i><sub>C</sub>√(2∑ <i>c</i><sub>i</sub>²), &nbsp; ℓ<sub>E</sub> = 2π<i>R</i><sub>E</sub>|<i>u</i>|,<br>
+ℓ<sub>together</sub> = √(ℓ<sub>S</sub>² + ℓ<sub>C</sub>² + ℓ<sub>E</sub>²), &nbsp; ℓ<sub>successive</sub> = ℓ<sub>S</sub> + ℓ<sub>C</sub> + ℓ<sub>E</sub>.</div>
+<p>The second path follows one factor at a time. Its intermediate stops need not close. With the general metric the simultaneous length is 2π√(<i>X</i>ᵀ<i>BX</i>). For successive legs sum this expression for the individual leg generators. The two routes reach the same endpoint because different factors commute. The simultaneous path need not be a geodesic of a general invariant metric.</p>
+<details><summary>Other axes, curved paths and the actual topological windings</summary>
+<p>Every constant colour generator can be diagonalized. Its endpoint must be central, so its eigenbasis is arbitrary. A nonidentity spin endpoint fixes the spin axis because the generator commutes with its exponential and the endpoint has distinct eigenvalues. An identity endpoint allows any axis. For an anisotropic metric use the actual generator orientation in <i>B</i>. For any piecewise smooth lifted curve <i>g</i>(σ) put <i>Y</i> = −<i>i g</i>⁻¹<i>dg</i>/<i>d</i>σ and integrate √(<i>Y</i>ᵀ<i>BY</i>) over σ. Successive noncommuting legs require the ordered product of their exponentials for the endpoint test.</p>
+<p>Both special unitary groups are simply connected. One has SU(2) ≅ S³ and the fibration SU(2) → SU(3) → S⁵ gives the second case. Unwrap the electric angle to a real coordinate measured in turns. The lifts of the identity coset in this universal cover form the group</p>
+<div class="eq">{ (diag(ζ<sup>r</sup>, ζ<sup>−r</sup>), ζ<sup>r+P</sup><i>I</i>₃, <i>P</i>/3) &nbsp;|&nbsp; <i>r</i> ∈ ℤ/3, <i>P</i> ∈ ℤ }.</div>
+<p>Hence π₁(<i>G</i>/<i>H</i>) ≅ ℤ/3 × ℤ, with <i>P</i> = 3<i>u</i>. A pure closed spin or colour loop contracts. An excursion ending at the colour centre ζ<i>I</i>₃ alone remains open. The spin centre −<i>I</i>₂ never occurs in <i>H</i>. A path to <i>h</i>₁ with <i>u</i> = 0 has order three under repetition. Three traversals of a path to <i>h</i>₂ with <i>u</i> = 1/3 give one full electric winding. Extra diagonal circuits can change length without changing the homotopy class.</p>
+</details>
+</section>
+<section id="returns">
+<div class="part"><span>09 &nbsp; / &nbsp; Repeating a circuit</span><a href="#start">Contents ↑</a></div>
+<h2>How many waves fit on a route?</h2>
+<p>Take a right vector ξ with spin exponent <i>k</i> and colour weight μ, so the represented diagonal colour generator acts on it by μ(<i>C</i>). In the triplet these three values are simply <i>c</i>₁, <i>c</i>₂, <i>c</i>₃. In the coefficient ξ†ρ(<i>g</i>⁻¹)η the left vector η carries the physical components. Following the simultaneous route multiplies the coefficient by exp(−2π<i>i</i>σ<i>w</i>), where the signed representation turns are</p>
+<div class="eq"><i>w</i> = <i>ks</i> + μ(<i>C</i>) + <i>nu</i>.</div>
+<p>The colour centre acts by ζ<sup>τ</sup>. At the endpoint μ(<i>C</i>) therefore equals (<i>r</i> + <i>p</i>)τ/3 modulo one. This gives the exact test</p>
+<div class="eq"><i>w</i> ≡ [<i>r</i>(<i>k</i> + τ) + <i>p</i>(<i>n</i> + τ)] / 3 &nbsp; (mod 1).</div>
+<p>An ordinary scalar requires integer <i>w</i> for every closed route. Setting (<i>r</i>, <i>p</i>) to (1, 0) and (0, 1) proves necessity of the two row conditions. The formula proves sufficiency. For arbitrary curved paths the same endpoint action suffices. A spin-½ colour singlet on the first route would give ±1/3 of a turn modulo one. Three laps restore its phase, yet the first return already assigns incompatible values to the same point.</p>
+<aside><strong>Repeated trips.</strong> Where the restricted coefficient is nonzero and <i>w</i> ≠ 0, its wavelength along this constant-speed route is λ<sub>route</sub> = ℓ/|<i>w</i>|. For <i>N</i> identical laps the distance is <i>N</i>ℓ and the turn count is <i>Nw</i>. The spacing stays fixed. Fitting just one cycle across <i>N</i> laps would give a phase change of 2π/<i>N</i> on the first lap, which fails the scalar test for <i>N</i> &gt; 1.</aside>
+<p>Compare two experiments on the pure electric circle of length 2π<i>R</i><sub>E</sub> in the product metric. With spin zero and singlet colour the lowest positive weight is <i>n</i> = 3. Going around <i>N</i> times shows 3<i>N</i> cycles. Putting 3<i>N</i> cycles on <em>one</em> lap instead selects <i>n</i> = 3<i>N</i> for the same orientation. It divides the wavelength by <i>N</i>, multiplies <i>f</i> by <i>N</i> and changes the charge from <i>e</i> to <i>Ne</i>.</p>
+<p>With <i>w</i> = 0 the restriction is constant. A sum of weights can give several harmonics on the same route. On successive legs the phase rates generally differ, so dividing total length by net turns need not measure any local spacing. Periodicity permits travelling waves. A standing pattern with fixed nodes requires further structure, for example equal counterpropagating harmonics at the same frequency. Their availability within a prescribed charge sector must be checked.</p>
+<details><summary>When does a route measure the full spectral wavelength?</summary>
+<p>Let a unit eigenvector ξ of <i>K</i> also obey <i>A</i>(<i>X</i>)ξ = <i>w</i>ξ. Choose the first orthonormal direction along <i>X</i>. Separating just that derivative gives</p>
+<div class="eq">(2π<i>f</i>/<i>v</i>)² = (2π<i>w</i>/ℓ)² + ∑<sub>α=2</sub>¹² ‖<i>A</i>(<i>E</i><sub>α</sub>)ξ‖².</div>
+<p>Consequently λ<sub>route</sub> ≥ <i>v</i>/<i>f</i> for a nonzero turn count. Equality forces all transverse generators to annihilate ξ. Then every generator preserves the line through ξ. In an irreducible representation this requires a one-dimensional character, hence spin zero and singlet colour. At positive frequency its route must be parallel to the metric dual of the electric angle differential. For a mixed eigenvector the first term instead contains the mean of <i>w</i>² weighted by the squared norms of the orthogonal route components.</p>
+</details>
+</section>
+<section id="examples">
+<div class="part"><span>10 &nbsp; / &nbsp; A coloured wave</span><a href="#start">Contents ↑</a></div>
+<h2>A control case with nonzero colour</h2>
+<p>A lepton has no colour weight. To check the colour terms we need a wave that does. This example uses a quark representation as a control. Set all three scales equal to <i>R</i>. Choose the allowed spin doublet, colour triplet, <i>n</i> = 2 and <i>k</i> = −1. Put <i>C</i>₀ = diag(1, 1, −2)/3. Each column of turn counts below refers to one fixed right colour component.</p>
+<div class="scroll"><table>
+<caption>Simultaneous circuits with ℓ measured in units of 2π<i>R</i></caption>
+<thead><tr><th>Factors</th><th>Endpoint</th><th>(<i>s</i>, <i>C</i>, <i>u</i>)</th><th>ℓ/(2π<i>R</i>)</th><th><i>w</i>₁</th><th><i>w</i>₂</th><th><i>w</i>₃</th></tr></thead>
+<tbody>
+<tr><td>Spin, colour</td><td><i>h</i>₁</td><td>(⅓, <i>C</i>₀, 0)</td><td>4/3</td><td>0</td><td>0</td><td>−1</td></tr>
+<tr><td>Colour, electric</td><td><i>h</i>₂</td><td>(0, <i>C</i>₀, ⅓)</td><td>√13/3</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>Spin, electric</td><td><i>h</i>₁<i>h</i>₂⁻¹</td><td>(⅓, 0, −⅓)</td><td>√5/3</td><td>−1</td><td>−1</td><td>−1</td></tr>
+<tr><td>All three</td><td><i>h</i>₁<i>h</i>₂</td><td>(⅓, −<i>C</i>₀, ⅓)</td><td>√17/3</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>On the last route the third component accumulates −1/3 + 2/3 + 2/3 = 1 turn. Three trips cover 2π<i>R</i>√17 and show three cycles. Take the same three legs successively just once and their lengths add to 2π<i>R</i>(3 + √12)/3. The spin leg runs against the other two phases. The net count remains one. For the first component the simultaneous contributions cancel exactly, even though the individual legs each show variation.</p>
+<p>All four experiments probe the same frequency, <i>f</i> = <i>v</i>√(73/12)/(2π<i>R</i>), from 3/4 + 4/3 + 4. Even two paths to the same endpoint can differ. Concatenating the first two rows uses 2<i>C</i>₀ in place of −<i>C</i>₀. The difference 3<i>C</i>₀ exponentiates to the identity, changing the third component’s turn count by −2. Counting each route as a separate particle would count the same eigenvector repeatedly. Assigning a wave its own independent dynamics on a chosen circuit would introduce a new physical assumption.</p>
+</section>
+<section id="lengths">
+<div class="part"><span>11 &nbsp; / &nbsp; Lepton wavelengths</span><a href="#start">Contents ↑</a></div>
+<h2>Which length does a lepton measure?</h2>
+<p>Return briefly to the single scalar row with the lepton phase rule, the product metric and a flat connection. In this scalar example every negative spin-½ lepton has the same allowed spin row +1, electric index −3 and trivial colour weight. To see what three trips do, put <i>C</i>₀ = diag(1, 1, −2)/3 as before. The lifted charged wave has <i>w</i> = <i>s</i> − 3<i>u</i>. The neutral wave has <i>w</i> = <i>s</i>.</p>
+<div class="scroll"><table><caption>Lepton turns in the covering coordinates. The actual phase factor is exp(−2π<i>i w</i>). Fractions are permitted by the specified return phase.</caption>
+<thead><tr><th>Path</th><th>(<i>s</i>, <i>C</i>, <i>u</i>)</th><th>Charged</th><th>Neutral</th><th>Charged × 3 laps</th></tr></thead>
+<tbody>
+<tr><th>Spin</th><td>(1, 0, 0)</td><td>1</td><td>1</td><td>3</td></tr>
+<tr><th>Electric</th><td>(0, 0, 1)</td><td>−3</td><td>0</td><td>−9</td></tr>
+<tr><th>Colour</th><td>(0, 3<i>C</i>₀, 0)</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><th>Spin + colour</th><td>(⅓, <i>C</i>₀, 0)</td><td>⅓</td><td>⅓</td><td>1</td></tr>
+<tr><th>Colour + electric</th><td>(0, <i>C</i>₀, ⅓)</td><td>−1</td><td>0</td><td>−3</td></tr>
+<tr><th>Spin + electric</th><td>(⅓, 0, −⅓)</td><td>4/3</td><td>⅓</td><td>4</td></tr>
+<tr><th>All three</th><td>(⅓, −<i>C</i>₀, ⅓)</td><td>−⅔</td><td>⅓</td><td>−2</td></tr>
+</tbody></table></div>
+<p>Take the last row. The two waves return with the same phase because −⅔ and ⅓ differ by a whole turn. Their local phase rates along the path differ. Add any signed number of complete spins, pure colour circuits or electric revolutions. Every additional electric turn changes the charged count by −3 and leaves the neutral one unchanged. Neither wave acquires colour.</p>
+<h3>What the simplest radii would have to be</h3>
+<p>The product spectrum for one charged and one neutral copy gives, in energy units,</p>
+<div class="eq"><i>E</i>₀² = (ℏ<i>v</i>)² 3/(4<i>R</i><sub>S</sub>²), &emsp; <i>E</i>₋² = <i>E</i>₀² + (3ℏ<i>v</i>/<i>R</i><sub>E</sub>)².<br>
+<i>R</i><sub>S</sub> = √3 ℏ<i>v</i>/(2<i>E</i>₀), &emsp; <i>R</i><sub>E</sub> = 3ℏ<i>v</i>/√(<i>E</i>₋² − <i>E</i>₀²).</div>
+<p>This inverse calculation is for one hypothetical pair with <i>E</i>₋ &gt; <i>E</i>₀ &gt; 0. For <i>v</i> = <i>c</i> and <i>E</i>₀ = 10 meV it gives <i>R</i><sub>S</sub> ≈ 17.1 μm per radian. The three alternatives for <i>R</i><sub>E</sub> are approximately 1.16 pm, 5.60 fm and 0.333 fm per radian respectively. One common radius cannot take all three values. In this example the colour radius is unmeasurable with leptons alone. Making three identical copies only repeats the same frequency.</p>
+<aside><strong>The degeneracy of scale.</strong> Multiplying the speed and every radius by the same positive factor leaves all the frequencies invariant. Even perfect mass data would give time scales and ratios. To obtain lengths in metres we must independently fix a speed, or supply a calibrated length.</aside>
+<h3>The common length when the directions mix</h3>
+<p>For a general invariant metric, a path that winds electrically can lower its cost by moving in the other directions as it goes. The step energy <i>L</i> = 3ℏ<i>v</i>√<i>M</i><sub>EE</sub> in the <a href="#electric-step">electric-step inequality</a> still measures an actual length. Unwrap the electric angle θ in radians. Let ℓ<sub><i>r,P</i></sub> be the shortest lifted length to the endpoint of class (<i>r</i>, <i>P</i>) with Δθ = 2π<i>P</i>/3. Then</p>
+<div class="eq">lim<sub>|<i>P</i>|→∞</sub> ℓ<sub><i>r,P</i></sub>/|<i>P</i>| = 2π/(3√<i>M</i><sub>EE</sub>) = <i>hv</i>/<i>L</i>.</div>
+<p>This is the least length per unit of electric winding in a very long optimized circuit. In the product case it is one third of the electric circumference. The remaining distance to close the colour and spin components can be kept bounded even as the winding increases.</p>
+<details><summary>Proof for the full metric, including the mixed terms</summary>
+<p>The covector <i>d</i>θ has constant dual norm √<i>M</i><sub>EE</sub>. Integration along any path gives ℓ ≥ |Δθ|/√<i>M</i><sub>EE</sub>. In the cover, follow the left-invariant vector dual to <i>d</i>θ divided by <i>M</i><sub>EE</sub>, reversing sign for negative winding. Its angle speed has magnitude one and it attains this lower bound until the target angle. Correct the other two coordinates at fixed θ. The cost is bounded by the intrinsic diameter <i>D</i> of the compact SU(2) × SU(3) slice, independent of θ. Hence</p>
+<div class="eq">0 ≤ ℓ<sub><i>r,P</i></sub> − 2π|<i>P</i>|/(3√<i>M</i><sub>EE</sub>) ≤ <i>D</i>.</div>
+<p>Divide by |<i>P</i>|. Each endpoint is optimized afresh, so this limit is compatible with the fixed wavelength of an exactly retraced route. In this section <i>L</i> is an energy. Dividing it by ℏ gives the angular-frequency convention of the earlier articles.</p>
+</details>
+</section>
+<section id="junction">
+<div class="part"><span>12 &nbsp; / &nbsp; The old three-loop fit</span><a href="#start">Contents ↑</a></div>
+<h2>What becomes of the 6,950 other notes?</h2>
+<p>The old example allowed a wave to travel along three independent loops and scatter at a common junction. It required the same value on all six ends and a zero <em>sum</em> of outward derivatives. This is a legitimate <a href="https://arxiv.org/abs/1603.07356">quantum graph</a>. It can have a corner in the wave profile as a path returns. We can test directly whether its fitted profiles could instead be traces of a smooth wave on the internal space.</p>
+<p>Take any smooth circuit whose tangent also returns, such as the constant-generator paths above. Use travel time <i>s</i> as parameter. In a flat scalar trivialization a return with phase χ requires both</p>
+<div class="eq"><i>u</i>(<i>T</i>) = χ<i>u</i>(0), &emsp; <i>u</i>′(<i>T</i>) = χ<i>u</i>′(0).</div>
+<p>At the common junction the three fitted graph modes have the same nonzero amplitude <i>A</i> on departure and return, so each such scalar comparison requires χ = 1. Put <i>T</i> = 2<i>t</i> for one loop. The graph’s even profile and its two endpoint derivatives are</p>
+<div class="eq"><i>u</i>(<i>s</i>) = <i>A</i> cos[ω(<i>s</i> − <i>t</i>)] / cos(ω<i>t</i>),<br>
+<i>u</i>′(0) = <i>A</i>ω tan(ω<i>t</i>), &emsp; <i>u</i>′(2<i>t</i>) = −<i>A</i>ω tan(ω<i>t</i>).</div>
+<p>Equal slopes require tan(ω<i>t</i>) = 0 on <em>each</em> loop. The graph only required the three tangents to add to zero. Here is the old fit checked one loop at a time.</p>
+<div class="scroll"><table><caption>Cycles per circuit ω<i>t</i><sub>i</sub>/π. All three entries in a row would have to be integers for the smooth scalar interpretation.</caption><thead><tr><th>Fitted mode</th><th>Loop 1</th><th>Loop 2</th><th>Loop 3</th><th>Pass?</th></tr></thead>
+<tbody><tr><th>Electron · 1</th><td>0.002709</td><td>0.013351</td><td>0.983946</td><td>No</td></tr>
+<tr><th>Muon · 412</th><td>0.560187</td><td>2.760493</td><td>203.448787</td><td>No</td></tr>
+<tr><th>Tau · 6,953</th><td>9.421058</td><td>46.425121</td><td>3,421.538997</td><td>No</td></tr></tbody></table></div>
+<aside><strong>The three fitted graph modes fail the smooth scalar test.</strong> The old mode numbers belong to the junction problem. There is no one-to-one list of 6,950 waves that the twelve-dimensional calculation crossed out. The latter counts solutions on a different space with a different field. A physical scattering junction, a corner or a different transport law would change the slope test.</aside>
+<details><summary>Why the graph count was 6,950</summary>
+<p>Reflect each loop about its midpoint. The odd waves vanish at the junction and give one mode each time <i>x</i><sub>i</sub> = ω<i>t</i><sub>i</sub>/π reaches a positive integer. The even waves with nonzero junction value obey ∑<sub>i</sub> tan(π<i>x</i><sub>i</sub>) = 0. The sum increases strictly between consecutive poles. It starts at zero and has one positive root after each pole before the next.</p>
+<p>At a fitted nonzero root with no integer or half-integer entry, count all positive modes through that root, including the fitted wave itself. The odd count is ∑⌊<i>x</i><sub>i</sub>⌋ and the even count is ∑⌊<i>x</i><sub>i</sub> + ½⌋. If several poles coincide, the corresponding even waves with zero junction value have one derivative constraint, giving the missing multiplicity. The three rows above give totals of 0 + 1, 205 + 207 and 3,476 + 3,477. Below the tau there are 6,952 positive modes. Remove the fitted electron and muon, leaving 6,950.</p></details>
+<details><summary>Reproduce the comparison and see why summing all trips is insufficient</summary>
+<p>The old half-loop times in electron angular-frequency units were (0.008511365535618007, 0.041942335395090668, 3.091156944402989686). Multiply each by the charged mass ratio and divide by π. None of the near-integers is a rounding ambiguity. In the graph, let <i>S</i> = <b>1</b><b>1</b>ᵀ/3 − <i>I</i>₆ on the six ends, let <i>P</i> swap ends of each loop and let <i>D</i>(<i>z</i>) supply each travel factor exp(2<i>izt</i><sub>i</sub>). For Im <i>z</i> &gt; 0,</p>
+<div class="eq">[<i>I</i> − <i>SPD</i>(<i>z</i>)]⁻¹ = ∑<sub><i>N</i>≥0</sub> [<i>SPD</i>(<i>z</i>)]<sup><i>N</i></sup>.</div>
+<p>This sums every sequence of <i>N</i> trips in the graph. No term tests a derivative transverse to the graph. Conversely a full-space solution satisfies one wave equation summing the directional terms. Requiring each internal direction to support the whole frequency independently would overconstrain the wave. For example the restriction of a scalar lepton to a pure colour circuit is constant, even at positive rest frequency.</p>
+</details>
+</section>
+<section id="leptons">
+<div class="part"><span>13 &nbsp; / &nbsp; Lepton properties</span><a href="#start">Contents ↑</a></div>
+<h2>Which six states need a mass?</h2>
+<p>When a charged weak current produces a muon together with a neutrino or antineutrino, it tags the muon flavour of the neutral state. It does not pick out a single neutrino mass. This distinction changes the reconstruction. Three charged particles have individually measured masses. Three neutral propagation modes must reproduce two independent mass-squared differences and the observed pattern of mixing.</p>
+<div class="scroll"><table>
+<caption>Weak partners in the charged-lepton mass basis. The middle columns give rest energies and free-particle mean lives from the <a href="https://pdg.lbl.gov/2026/tables/rpp2026-sum-leptons.pdf">2026 PDG lepton tables</a>, pp. 1–2. Parentheses give the uncertainty in the final digits.</caption>
+<thead><tr><th scope="col">Charged lepton</th><th scope="col"><i>mc</i>² (MeV)</th><th scope="col">Mean life</th><th scope="col">Weak partner</th></tr></thead>
+<tbody>
+<tr><th scope="row">Electron e<sup>−</sup></th><td>0.51099895069(16)</td><td>Stable in the SM</td><td>ν<sub>e</sub></td></tr>
+<tr><th scope="row">Muon μ<sup>−</sup></th><td>105.6583755(23)</td><td>2.1969811(22) μs</td><td>ν<sub>μ</sub></td></tr>
+<tr><th scope="row">Tau τ<sup>−</sup></th><td>1776.93(9)</td><td>290.3(5) fs</td><td>ν<sub>τ</sub></td></tr>
+</tbody></table></div>
+<p>All six are spin-½ fermions and SU(3)<sub>colour</sub> singlets with zero triality and baryon number. In the convention <i>n</i> = 3<i>Q</i>/<i>e</i>, with <i>e</i> positive, the three charged leptons have <i>n</i> = −3 and the three neutrinos have <i>n</i> = 0. The positron, positive muon and positive tau have <i>n</i> = +3. CPT gives each antiparticle the same mass and total lifetime as its particle. These conjugates add no independent mass targets.</p>
+<details>
+<summary>How the weak interaction distinguishes the states</summary>
+<p>For each flavour α = e, μ, τ the fields (ν<sub>αL</sub>, ℓ<sub>αL</sub>) form one left-chiral weak doublet. The charged right-chiral field is a weak singlet. In the convention <i>Q</i>/<i>e</i> = <i>T</i><sub>3</sub> + <i>Y</i>, the assignments are as follows.</p>
+<div class="scroll"><table>
+<caption>Chiral fields before electroweak symmetry breaking. Weak isospin <i>T</i> and spatial spin are distinct.</caption>
+<thead><tr><th scope="col">Field</th><th scope="col"><i>T</i></th><th scope="col"><i>T</i><sub>3</sub></th><th scope="col"><i>Y</i></th><th scope="col"><i>Q</i>/<i>e</i></th></tr></thead>
+<tbody>
+<tr><th scope="row">ν<sub>αL</sub></th><td>½</td><td>+½</td><td>−½</td><td>0</td></tr>
+<tr><th scope="row">ℓ<sub>αL</sub></th><td>½</td><td>−½</td><td>−½</td><td>−1</td></tr>
+<tr><th scope="row">ℓ<sub>αR</sub></th><td>0</td><td>0</td><td>−1</td><td>−1</td></tr>
+<tr><th scope="row">ν<sub>R</sub> if added for Dirac mass</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p>The minimal Standard Model (SM) omits ν<sub>R</sub> and gives massless neutrinos. For massive fermions, chirality and helicity differ. The charged weak current selects left-chiral lepton fields, producing predominantly negative-helicity neutrinos and positive-helicity antineutrinos at high energy. A Dirac neutrino and its antiparticle are distinct, with conventional lepton numbers +1 and −1 as for the charged pairs. A Majorana mass eigenfield is self-conjugate and its mass term violates that lepton number by two units. Oscillations leave this choice open. See the PDG reviews of <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf">electroweak theory</a> and <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-neutrino-mixing.pdf">neutrino masses and mixing</a>, §§14.1–14.4.</p>
+</details>
+<details>
+<summary>What a mass fit leaves to explain about decays</summary>
+<p>Electric charge conservation protects the lightest charged particle in the SM. The experimental electron lifetime limit of 6.6 × 10<sup>28</sup> years at 90% confidence applies specifically to e<sup>−</sup> → νγ. The muon decays almost entirely to e<sup>−</sup>, an electron antineutrino and a muon neutrino. The tau also has hadronic decay channels. A theory of the widths must specify transition amplitudes and available final states.</p>
+<p>No neutrino decay has established a finite mean life. The <a href="https://pdg.lbl.gov/2026/tables/rpp2026-sum-leptons.pdf#page=10">PDG summary, pp. 10–11</a> lists, for example, a reactor bound on lifetime divided by mass above 300 s/eV in natural mass units at 90% confidence. Such bounds depend on which eigenstates can decay and how the daughters are detected. They cannot be assigned as three lifetimes to flavour labels.</p>
+</details>
+</section>
+
+<section id="charged">
+<div class="part"><span>14 &nbsp; / &nbsp; Charged frequencies</span><a href="#start">Contents ↑</a></div>
+<h2>From a rest energy to a frequency and a length</h2>
+<p>At rest a free massive mode of energy <i>E</i><sub>0</sub> = <i>mc</i>² accumulates phase as exp(−<i>iE</i><sub>0</sub><i>t</i>/ℏ). A full cycle changes the phase angle by 2π in magnitude. The cyclic and angular rates therefore give two corresponding Compton lengths.</p>
+<div class="eq"><i>f</i> = <i>E</i><sub>0</sub>/<i>h</i> &nbsp; &nbsp; ω = 2π<i>f</i> = <i>E</i><sub>0</sub>/ℏ<br>
+λ<sub>C</sub> = <i>c</i>/<i>f</i> = <i>h</i>/(<i>mc</i>) &nbsp; &nbsp; λ̄<sub>C</sub> = <i>c</i>/ω = ℏ/(<i>mc</i>)</div>
+<p>We use the physical charged-lepton masses in the on-shell convention, taking the real mass scale of the narrow muon and tau resonances. A running mass or Yukawa coupling would require a specified renormalization scheme, scale and matching calculation. For an unstable mode the narrow-width approximation also gives an amplitude factor exp[−<i>t</i>/(2τ)] in the rest frame, with energy width Γ = ℏ/τ.</p>
+<div class="scroll"><table id="charged-scales">
+<caption>Charged-lepton targets calculated from the central masses. The last two columns use the ordinary and reduced Compton conventions.</caption>
+<thead><tr><th scope="col">Mode</th><th scope="col"><i>f</i> (Hz)</th><th scope="col">ω (rad/s)</th><th scope="col">λ<sub>C</sub> (m)</th><th scope="col">λ̄<sub>C</sub> (m)</th></tr></thead>
+<tbody>
+<tr><th scope="row">e</th><td>1.235590 × 10<sup>20</sup></td><td>7.763441 × 10<sup>20</sup></td><td>2.426310 × 10<sup>−12</sup></td><td>3.861593 × 10<sup>−13</sup></td></tr>
+<tr><th scope="row">μ</th><td>2.554808 × 10<sup>22</sup></td><td>1.605233 × 10<sup>23</sup></td><td>1.173444 × 10<sup>−14</sup></td><td>1.867594 × 10<sup>−15</sup></td></tr>
+<tr><th scope="row">τ</th><td>4.29660 × 10<sup>23</sup></td><td>2.69963 × 10<sup>24</sup></td><td>6.97744 × 10<sup>−16</sup></td><td>1.11049 × 10<sup>−16</sup></td></tr>
+</tbody></table></div>
+<details>
+<summary>Check the electron conversion and propagate the errors</summary>
+<p>The <a href="https://www.nist.gov/si-redefinition/definitions-si-base-units">SI definitions</a> fix 1 eV = 1.602176634 × 10<sup>−19</sup> J, <i>h</i> = 6.62607015 × 10<sup>−34</sup> J s and <i>c</i> = 299792458 m/s exactly. The electron gives</p>
+<div class="eq"><i>E</i><sub>0</sub> = 510998.95069 eV ≈ 8.187105788 × 10<sup>−14</sup> J<br>
+<i>f</i> ≈ 1.2355899655 × 10<sup>20</sup> Hz<br>
+<i>c</i>/<i>f</i> ≈ 2.4263102354 × 10<sup>−12</sup> m.</div>
+<p>Both rates scale linearly with mass and both lengths inversely. To first order each has the same relative standard uncertainty as the mass, about 3.13 × 10<sup>−10</sup> for e, 2.18 × 10<sup>−8</sup> for μ and 5.06 × 10<sup>−5</sup> for τ. The four columns encode a single measurement per row. Use the input masses for precision comparisons.</p>
+</details>
+<aside><strong>What would make a length internal?</strong> The rest phase has zero spatial momentum. The distance light travels during one phase cycle supplies a reference scale. A proposed travelling wave of phase speed <i>v</i> would have wavelength <i>v</i>/<i>f</i>. Identifying that wavelength with a closed path also requires a boundary condition and a choice of mode. The mass alone fixes neither the internal speed nor the path length.</aside>
+</section>
+
+<section id="neutrinos">
+<div class="part"><span>15 &nbsp; / &nbsp; Neutral spectra</span><a href="#start">Contents ↑</a></div>
+<h2>Two families of neutral spectra</h2>
+<p>In the three-neutrino approximation, a coherent relativistic flavour state obeys |ν<sub>α</sub>⟩ = ∑<sub>i</sub> <i>U</i><sub>αi</sub><sup>*</sup>|ν<sub>i</sub>⟩. The unitary Pontecorvo–Maki–Nakagawa–Sakata matrix <i>U</i> connects charged-current flavours to mass eigenstates. Write <i>E</i><sub>i</sub> = <i>m</i><sub>i</sub><i>c</i>² and Δ<sub>ij</sub> = <i>E</i><sub>i</sub>² − <i>E</i><sub>j</sub>². For beam energy <i>E</i> and baseline <i>L</i>, the leading vacuum phase difference is Δ<sub>ij</sub><i>L</i>/(2ℏ<i>cE</i>). Adding the same constant to all three squared rest energies leaves it unchanged.</p>
+<div class="scroll"><table>
+<caption><a href="https://www.nu-fit.org/sites/default/files/v61.tbl-parameters.pdf#page=1">NuFIT 6.1 (2025)</a>, lower panel with IceCube IC24 and Super-Kamiokande atmospheric data. The 1σ intervals refer to each ordering’s local minimum. See <a href="https://arxiv.org/abs/2410.05380">Esteban et al., JHEP 12 (2024) 216</a> for the fit methodology.</caption>
+<thead><tr><th scope="col">Splitting</th><th scope="col">Best fit (eV²)</th><th scope="col">1σ interval (eV²)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Both, Δ<sub>21</sub></th><td>7.537 × 10<sup>−5</sup></td><td>[7.437, 7.631] × 10<sup>−5</sup></td></tr>
+<tr><th scope="row">Normal (NO), Δ<sub>31</sub></th><td>+2.511 × 10<sup>−3</sup></td><td>[2.491, 2.532] × 10<sup>−3</sup></td></tr>
+<tr><th scope="row">Inverted (IO), Δ<sub>32</sub></th><td>−2.483 × 10<sup>−3</sup></td><td>[−2.503, −2.463] × 10<sup>−3</sup></td></tr>
+</tbody></table></div>
+<p>Let <i>x</i> ≥ 0 be the lightest rest energy. Set <i>d</i> = Δ<sub>21</sub>, <i>A</i> = Δ<sub>31</sub> in NO and <i>B</i> = −Δ<sub>32</sub> in IO. Keep the indices in the order (1, 2, 3), even when state 3 is lightest.</p>
+<div class="eq">NO &nbsp; (<i>E</i><sub>1</sub>, <i>E</i><sub>2</sub>, <i>E</i><sub>3</sub>) = (<i>x</i>, √(<i>x</i>² + <i>d</i>), √(<i>x</i>² + <i>A</i>))<br>
+IO &nbsp; (<i>E</i><sub>1</sub>, <i>E</i><sub>2</sub>, <i>E</i><sub>3</sub>) = (√(<i>x</i>² + <i>B</i> − <i>d</i>), √(<i>x</i>² + <i>B</i>), <i>x</i>)</div>
+<p>At <i>x</i> = 0 the central spectra in meV are (0, 8.682, 50.11) and (49.07, 49.83, 0), respectively. For a strictly massless mode there is no rest frame. Zero rest frequency and infinite Compton length describe limits as the mass approaches zero. A massless mode in motion still carries energy.</p>
+<div class="scroll"><table id="neutral-scales">
+<caption>Illustration with <i>x</i> = 10 meV in each ordering. These conditional values use the central splittings. One THz is 10<sup>12</sup> Hz and one μm is 10<sup>−6</sup> m.</caption>
+<thead><tr><th scope="col">Mode</th><th scope="col"><i>E</i><sub>i</sub> (meV)</th><th scope="col"><i>f</i> (THz)</th><th scope="col">ω (10<sup>12</sup> rad/s)</th><th scope="col">λ<sub>C</sub> (μm)</th><th scope="col">λ̄<sub>C</sub> (μm)</th></tr></thead>
+<tbody>
+<tr><th scope="row">NO ν<sub>1</sub></th><td>10.00</td><td>2.418</td><td>15.19</td><td>124.0</td><td>19.73</td></tr>
+<tr><th scope="row">NO ν<sub>2</sub></th><td>13.24</td><td>3.202</td><td>20.12</td><td>93.62</td><td>14.90</td></tr>
+<tr><th scope="row">NO ν<sub>3</sub></th><td>51.10</td><td>12.36</td><td>77.63</td><td>24.26</td><td>3.862</td></tr>
+<tr><th scope="row">IO ν<sub>1</sub></th><td>50.08</td><td>12.11</td><td>76.08</td><td>24.76</td><td>3.941</td></tr>
+<tr><th scope="row">IO ν<sub>2</sub></th><td>50.82</td><td>12.29</td><td>77.21</td><td>24.40</td><td>3.883</td></tr>
+<tr><th scope="row">IO ν<sub>3</sub></th><td>10.00</td><td>2.418</td><td>15.19</td><td>124.0</td><td>19.73</td></tr>
+</tbody></table></div>
+<h3>What fixes the absolute scale?</h3>
+<p>The tritium endpoint constrains a weighted root mean square. The <a href="https://doi.org/10.1126/science.adq9592">KATRIN Collaboration, Science 388 (2025)</a> reports <i>E</i><sub>β</sub> = <i>m</i><sub>β</sub><i>c</i>² &lt; 0.45 eV at 90% confidence. In the unresolved three-state limit,</p>
+<div class="eq"><i>E</i><sub>β</sub>² = ∑<sub>i</sub> |<i>U</i><sub>ei</sub>|² <i>E</i><sub>i</sub>² = <i>x</i>² + <i>E</i><sub>β</sub>(0)².</div>
+<p>The bound applies to this combination. It supplies neither a measured mass for ν<sub>e</sub> nor a separate cut at 0.45 eV on every eigenstate. Cosmological constraints on the sum require additional assumptions about the cosmological model and data sets.</p>
+<details>
+<summary>Reconstruct the endpoint weights and compare mixing</summary>
+<p>Write <i>s</i><sub>ij</sub> = sin θ<sub>ij</sub> and <i>c</i><sub>ij</sub> = cos θ<sub>ij</sub>. The weights in order are (<i>c</i><sub>12</sub>²<i>c</i><sub>13</sub>², <i>s</i><sub>12</sub>²<i>c</i><sub>13</sub>², <i>s</i><sub>13</sub>²). Their sum is one. NuFIT gives <i>s</i><sub>12</sub>² = 0.3088 in both fits and <i>s</i><sub>13</sub>² = 0.02248 (NO) or 0.02262 (IO). Thus <i>E</i><sub>β</sub>(0) is 8.90 meV or 48.74 meV. The other central mixing parameters (<i>s</i><sub>23</sub>², δ<sub>CP</sub>) are (0.470, 212°) or (0.550, 274°), respectively. These enter flavour tests beyond the endpoint. A quantitative joint fit must retain parameter correlations.</p>
+</details>
+<aside><strong>A test independent of the lightest mass.</strong> Compare the calculated squared frequencies using <i>h</i>²(<i>f</i><sub>i</sub>² − <i>f</i><sub>j</sub>²) = Δ<sub>ij</sub>, with <i>h</i> in eV s. Both orderings require <i>f</i><sub>2</sub>² − <i>f</i><sub>1</sub>² ≈ 4.407 × 10<sup>24</sup> Hz². The second difference is about +1.468 × 10<sup>26</sup> Hz² for (3, 1) in NO or −1.452 × 10<sup>26</sup> Hz² for (3, 2) in IO. The eigenvectors must also give the observed charged-current overlaps.</aside>
+</section>
+<section id="bench">
+<div class="part"><span>16 &nbsp; / &nbsp; Try candidate lengths</span><a href="#start">Contents ↑</a></div>
+<h2>Turn a mass into candidate lengths</h2>
+<p>Suppose one independent coordinate really does carry the whole frequency. Let <i>m</i><sub>h</sub> be its positive harmonic number, distinct from particle mass and from the electric charge label. A periodic ring must fit <i>m</i><sub>h</sub> full wavelengths. A string with nodes at both ends fits <i>m</i><sub>h</sub> half-wavelengths. Both have the same round-trip phase condition when the ring circumference equals twice the string length.</p>
+<div class="eq">λ = <i>v</i>/<i>f</i>, &emsp; ℓ<sub>ring</sub> = <i>m</i><sub>h</sub> λ, &emsp; ℓ<sub>string</sub> = <i>m</i><sub>h</sub> λ/2.</div>
+<figure class="plate" id="calculator">
+<figcaption><span class="tag">Experiment 2 &nbsp; / &nbsp; The inverse problem</span><strong>Change the harmonic, then change the lap count</strong></figcaption>
+<div class="inputs js">
+<label>Neutrino ordering<select id="order"><option value="NO" selected>Normal</option><option value="IO">Inverted</option></select></label>
+<label>Lightest energy (meV)<input id="light" type="number" min="0" max="1000" step="any" value="10"></label>
+<label>Internal speed v/c<input id="speed" type="number" min="0.001" max="10" step="any" value="1"></label>
+<label>Harmonic number<input id="harm" type="number" min="1" max="10000000" step="1" value="1"></label>
+<label>Complete laps<input id="laps" type="number" min="1" max="10000000" step="1" value="3"></label>
+<button type="button" id="reset">Restore example</button></div>
+<p id="config" class="small">Normal ordering · 10 meV lightest · v/c = 1 · 1 cycle per ring · 3 laps · 3 cycles in all.</p>
+<div class="scroll"><table>
+<caption>Candidate ring lengths and distances travelled at the chosen speed. Frequencies are in Hz, all lengths in metres.</caption>
+<thead><tr><th>State</th><th>Rest rate <i>f</i></th><th>Wavelength</th><th>One ring</th><th>All laps</th></tr></thead>
+<tbody id="scaleRows"><tr><th scope="row">e</th><td>1.2356 × 10<sup>20</sup></td><td>2.4263 × 10<sup>−12</sup></td><td>2.4263 × 10<sup>−12</sup></td><td>7.2789 × 10<sup>−12</sup></td></tr><tr><th scope="row">μ</th><td>2.5548 × 10<sup>22</sup></td><td>1.1734 × 10<sup>−14</sup></td><td>1.1734 × 10<sup>−14</sup></td><td>3.5203 × 10<sup>−14</sup></td></tr><tr><th scope="row">τ</th><td>4.2966 × 10<sup>23</sup></td><td>6.9774 × 10<sup>−16</sup></td><td>6.9774 × 10<sup>−16</sup></td><td>2.0932 × 10<sup>−15</sup></td></tr><tr><th scope="row">ν₁</th><td>2.4180 × 10<sup>12</sup></td><td>1.2398 × 10<sup>−4</sup></td><td>1.2398 × 10<sup>−4</sup></td><td>3.7195 × 10<sup>−4</sup></td></tr><tr><th scope="row">ν₂</th><td>3.2021 × 10<sup>12</sup></td><td>9.3624 × 10<sup>−5</sup></td><td>9.3624 × 10<sup>−5</sup></td><td>2.8087 × 10<sup>−4</sup></td></tr><tr><th scope="row">ν₃</th><td>1.2355 × 10<sup>13</sup></td><td>2.4264 × 10<sup>−5</sup></td><td>2.4264 × 10<sup>−5</sup></td><td>7.2792 × 10<sup>−5</sup></td></tr></tbody></table></div>
+<div role="status" id="beta" class="diagnosis">Effective beta endpoint energy 13.39 meV. Below the 450 meV comparison limit.</div>
+<p class="small">These are six separate design requirements under one trial law. Interpreting a whole row as a one-dimensional ring is optional. The speed range is illustrative. The endpoint comparison uses the central oscillation parameters and the stated KATRIN limit.</p>
+</figure>
+<p>On an unrestricted circle the possible energy steps form an arithmetic sequence. On a curved multidimensional space one has to solve a different problem. Which derivatives can a wave have while retaining the particle’s labels? For the <a href="#forms">directional field</a> this fixed-label count is three. We can now compare it with three scalar fields and ask which wave laws could reproduce the measured rates.</p>
+</section>
+<section id="extension">
+<div class="part"><span>17 &nbsp; / &nbsp; Changing the returns</span><a href="#start">Contents ↑</a></div>
+<h2>Can three ways of returning give three masses?</h2>
+<p>As a comparison, return to scalar coefficients. One phase has admitted a spin doublet. Suppose instead that a circuit can exchange several wave components. A wave might return to its original component only after three trips. Does that give three independent doublets?</p>
+<p>Take a separate field with <i>r</i> complex components. Restrict it to the colour-singlet sector, so its lift is constant under pure colour rotations. This restriction keeps the new field from adding coloured multiplets to the quark count. Keep left translation as the physical group action. Write <i>R</i>₁ = <i>R</i>(<i>h</i>₁) and <i>R</i>₂ = <i>R</i>(<i>h</i>₂) in the rule</p>
+<div class="eq"><i>F</i>(<i>gh</i>) = <i>R</i>(<i>h</i>)<i>F</i>(<i>g</i>).</div>
+<p>For flat unitary returns on the covering group, <i>R</i>₁ and <i>R</i>₂ commute and their cubes are the identity. They have a common orthonormal eigenbasis. The lifted spin row contributes ζ<sup>−<i>k</i></sup> on the first return and the electric factor contributes ζ<sup>−<i>n</i></sup> on the second. Both <i>n</i> = 0 and <i>n</i> = −3 require eigenvalue one for <i>R</i>₂.</p>
+<aside class="theorem"><div class="tag">The number of copies</div>
+<p>Let <i>m</i><sub>+</sub> and <i>m</i><sub>−</sub> be the dimensions of the joint eigenspaces with (<i>R</i>₁, <i>R</i>₂) eigenvalues (ζ⁻¹, 1) and (ζ, 1). Since <i>k</i> = ±1 exhausts the spin-½ rows, the number of complete spin doublets at either charge is</p>
+<div class="eq"><i>m</i><sub>+</sub> + <i>m</i><sub>−</sub> ≤ <i>r</i>.</div>
+<p>Exactly three copies require this sum to equal three. If only the +1 row is allowed, the minimal choice is <i>r</i> = 3, <i>R</i>₁ = ζ⁻¹<i>I</i>₃ and <i>R</i>₂ = <i>I</i>₃. Three components are an extra assumption.</p></aside>
+<p>For example, let the first return cycle three components and the second do nothing. The cycle has eigenvalues 1, ζ and ζ⁻¹. Only two spin doublets survive. Counting trips until the starting component reappears would have given the wrong answer.</p>
+<details><summary>Does unwrapping the electric circle change the count?</summary>
+<p>On the universal cover the return group is ℤ/3 × ℤ. The second generator adds a third of an electric turn together with the colour-centre step. Its matrix <i>R</i>₂ may now have arbitrary unit-modulus eigenvalues. Commutativity still gives a common eigenbasis. At fixed electric weight <i>n</i> the factor exp(−<i>in</i>θ) still requires eigenvalue exp(−2π<i>in</i>/3) for <i>R</i>₂. At both tested weights this is one. A different eigenvalue changes the allowed electric weights. It cannot supply another copy at either specified charge.</p>
+</details>
+
+<h3>What the flat returns leave degenerate</h3>
+<p>Take the same scalar Laplacian on every component with any allowed inverse metric <i>M</i>. The transverse spin coefficients satisfy <i>M</i>₁₁ = <i>M</i>₂₂ = α. The transverse spin sum is ½ on a doublet, the third spin generator gives <i>k</i>/2 and the eight colour generators vanish. In energy units,</p>
+<div class="eq"><i>E</i>² / (ℏ<i>v</i>)² = α/2 + <i>M</i>₃₃/4 + <i>knM</i><sub>3E</sub> + <i>n</i>²<i>M</i><sub>EE</sub>.</div>
+<p>All copies have the same neutral energy. The charged copies can have at most two energies, distinguished by the sign of <i>k</i>. Three identical return phases give just one energy at each charge. On their common eigenspace every word in the return matrices acts by a scalar. Summing more paths with component-independent weights cannot split those copies.</p>
+
+<h3 id="electric-step">Can a connection split the levels enough?</h3>
+<p>Keep the return rules but allow an invariant unitary connection, possibly with curvature, to mix components. Use one metric and one speed. Take energy squared to be the sum of squared covariant derivatives multiplied by (ℏ<i>v</i>)². Let <i>D</i> stack those derivatives including the factor ℏ<i>v</i>. The energies are its singular values. With <i>u</i> = exp(<i>i</i>θ), multiplying a neutral wave by <i>u</i>³ gives a wave at <i>n</i> = −3 with exactly the same allowed rows.</p>
+<div class="eq"><i>D</i><sub>−</sub> = <i>D</i>₀ + <i>J</i>, &emsp;
+<i>J</i>†<i>J</i> = <i>L</i>²<i>I</i>₃, &emsp; <i>L</i> = 3ℏ<i>v</i>√<i>M</i><sub>EE</sub>.</div>
+<p>After removing the common unit phase, the product rule leaves only the derivative of <i>u</i>³ in the difference <i>J</i>. Even with all metric cross terms, this adds a vector of the same norm <i>L</i> for every unit amplitude.</p>
+<aside class="theorem"><div class="tag">A necessary neutral energy</div>
+<p>Let ε be the largest neutral energy. For every unit vector <i>w</i> in the three-copy space, ‖<i>D</i>₀<i>w</i>‖ ≤ ε. The triangle inequality in both directions gives</p>
+<div class="eq">| ‖<i>D</i><sub>−</sub><i>w</i>‖ − <i>L</i> | ≤ ε.<br>
+<i>E</i><sub>τ</sub> − <i>E</i><sub>e</sub> ≤ 2ε &emsp; ⇒ &emsp; ε ≥ 888.2 MeV.</div>
+<p>Apply the first line to the heaviest and lightest charged eigenvectors. No pairing of neutrinos with charged leptons enters the bound. In the three-active-state model, the lightest energy cannot exceed the effective beta endpoint. At the <a href="#neutrinos">0.45 eV comparison limit</a>, adding the fitted splittings places the heaviest below 0.454 eV. Thus three light neutrinos are incompatible with this common step.</p></aside>
+<details><summary>A second test using only the neutral sector</summary>
+<p>Take the minimal three-component field with <i>R</i>₁ = ζ⁻¹<i>I</i>₃ and <i>R</i>₂ = <i>I</i>₃. The first return rotates the transverse spin plane through a third of a turn. Its action on component matrices by conjugation is trivial. An invariant connection must therefore vanish on this plane, since the rotation fixes no nonzero linear functional there. The metric also has no cross terms from this plane to its complement.</p>
+<p>At spin ½ and 3/2 the sole retained row is +1. The other ten derivatives act identically on this row. For radius <i>R</i><sub>⊥</sub> = 1/√α, the transverse term in energy squared is (ℏ<i>v</i>/<i>R</i><sub>⊥</sub>)² [<i>j</i>(<i>j</i> + 1) − ¼]. The bracket rises from ½ to 7/2. If <i>x</i> is the lightest neutral doublet energy, positivity gives</p>
+<div class="eq"><i>R</i><sub>⊥</sub> ≥ ℏ<i>v</i> / (√2 <i>x</i>), &emsp;
+<i>E</i><sub>3/2,min</sub>² = <i>x</i>² + 3(ℏ<i>v</i> / <i>R</i><sub>⊥</sub>)² ≤ 7<i>x</i>².</div>
+<p>At <i>v</i> = <i>c</i> even <i>x</i> = 1 eV needs at least 139 nm per radian. A zero value of <i>x</i> is impossible for positive speed and finite radius.</p>
+</details>
+
+</section>
+<section id="response">
+<div class="part"><span>18 &nbsp; / &nbsp; Fitting six masses</span><a href="#start">Contents ↑</a></div>
+<h2>What must change for six masses to fit?</h2>
+<p>Take one wave with the three <a href="#forms">geometric profiles</a>. A simple idea is to give compressions and rotations different stiffnesses. Replace Δ<sub>H</sub> by <i>A d</i>δ + <i>B</i>δ<i>d</i>, with positive constants <i>A</i> and <i>B</i>. The exact part is a gradient. The two coexact parts have zero divergence. Their squared frequencies in common units become</p>
+<div class="eq"><i>A</i>(λ + <i>q</i><sub>n</sub>²), &emsp; <i>B</i>(λ + <i>q</i><sub>n</sub>²), &emsp; <i>B</i>(μ + <i>q</i><sub>n</sub>²).</div>
+<p>Now all three can differ. Yet the two coexact levels have the <em>same squared gap</em> at both charges, <i>B</i>(μ − λ). The smallest charged difference in squared rest energies is about 1.116 × 10¹⁶ eV². The largest neutral one is below 0.0026 eV² at the stated best fits. No pairing works.</p>
+<h3>A necessary property of the electric derivative</h3>
+<p>The same difficulty can be expressed without choosing a particular basis. Suppose the energy squared is a sum of squared norms of first-order differential maps with the same coefficients at both charges. Any additional common nonnegative term is included by stacking its square root as another map. Identify the neutral and negative three-dimensional input spaces by multiplication by exp(3<i>i</i>θ). Remove that phase on the output. By the product rule only the electric derivative contributes to the difference <i>J</i> of the stacked maps. In energy units write <i>D</i>₋ = <i>D</i>₀ + <i>J</i>, with ‖<i>D</i>₀‖ = ε the heaviest neutral energy.</p>
+<aside class="theorem"><div class="tag">A test for common first-order derivative laws</div>
+<p>In increasing order let <i>b</i>₁, <i>b</i>₂, <i>b</i>₃ be the singular values of <i>J</i>. Every unit input changes its output norm by at most ε when <i>D</i>₀ is added. Taking first the maximum on each <i>i</i>-dimensional subspace and then the minimum over those subspaces proves</p>
+<div class="eq">|<i>E</i><sub>i</sub> − <i>b</i><sub>i</sub>| ≤ ε, &emsp; <i>i</i> = e, μ, τ.</div>
+<p>The electric derivative must already distinguish all three profiles. Even allowing ε ≤ 1 eV, the largest eigenvalue of <i>J</i>†<i>J</i> must exceed the smallest by a factor greater than <strong>12 million</strong>. If just two singular values coincide, two charged energies differ by at most 2 eV. Changing a universal radius cannot supply the hierarchy.</p></aside>
+<p>This constrains the internal cost of an electric phase gradient. Every charged state still transforms with the same electric charge −<i>e</i>. A model would have to explain physically how such different costs coexist with that common charge.</p>
+<h3>Can one directional wave actually realize the targets?</h3>
+<p>Yes, if we supply independent stiffness coefficients. We write a local energy on the entire colour-basic field, including higher spins, then evaluate it on the selected profiles. This lets us check both the fit and what would happen if the same energy law governed additional waves.</p>
+<p>On the colour-basic space choose unit reference scales for the dimensionless angle coordinates. Use the orthonormal left coframe σ₃, <i>d</i>θ, σ<sub>−</sub>/√2, σ<sub>+</sub>/√2. Write the corresponding coefficients as <i>F</i> = (<i>F</i><sub>z</sub>, <i>F</i><sub>e</sub>, <i>F</i><sub>t</sub>, <i>F</i><sub>u</sub>). The first three have allowed spin-½ rows +, +, −. The fourth has none. Let <i>D</i>₁, <i>D</i>₂, <i>D</i>₃ act on the coefficients as in the <a href="#fullwave">scalar calculation</a>, using the flat coframe convention. Form</p>
+<div class="eq"><i>Z</i>(<i>F</i>) = (2<i>D</i>₃<i>F</i><sub>z</sub>, 2<i>D</i>₃<i>F</i><sub>e</sub>, (<i>D</i>₁ − <i>iD</i>₂)<i>F</i><sub>t</sub>)ᵀ.</div>
+<p>The last derivative raises the − row to the + row with unit amplitude at spin ½. All three outputs have the same return phase, so they can interfere. The following quadratic form uses the same coefficients for neutral and charged waves. Norms include integration over the normalized invariant volume.</p>
+<div class="eq">ℰ[<i>F</i>] = (4ρ/3) ∑<sub>j=1</sub>³ ‖<i>D</i><sub>j</sub><i>F</i>‖² + ⟨<i>Z</i>, (<i>X</i> − ρ<i>I</i>)<i>Z</i>⟩<br>
++ (1/9) ⟨∂<sub>θ</sub><i>F</i>, diag(<i>Y</i>₁, <i>Y</i>₂, <i>Y</i>₃, <i>Y</i>₃) ∂<sub>θ</sub><i>F</i>⟩.</div>
+<p>Here <i>X</i> is Hermitian, <i>Y</i> is positive diagonal and 0 &lt; ρ &lt; the smallest eigenvalue of <i>X</i>. All three coefficients have energy-squared units. The first and last terms control all derivatives on the quotient. This is a new nonnegative wave law. It uses the same four coframe directions and the eight colour restrictions. On normalized spin-½ coefficients the first term supplies ρ, and <i>Z</i> just reads the three amplitudes in a common row. The matrix for the squared rest energies is therefore</p>
+<div class="eq"><strong><i>K</i><sub>n</sub> = <i>X</i> + (<i>n</i>²/9)<i>Y</i>.</strong></div>
+<details><summary>Fit both orderings and the relative eigenvectors with positive coefficients</summary>
+<p>Choose any positive neutrino spectrum from <a href="#neutrinos">the data family</a> whose largest energy ε is below the electron’s, and any unitary matrix <i>V</i>. In the charged mass basis put <i>C</i> = diag(<i>E</i><sub>e</sub>², <i>E</i><sub>μ</sub>², <i>E</i><sub>τ</sub>²) and <i>N</i> = <i>V</i> diag(<i>E</i>₁², <i>E</i>₂², <i>E</i>₃²) <i>V</i>†. Then <i>C</i> − <i>N</i> ≥ (<i>E</i><sub>e</sub>² − ε²)<i>I</i> &gt; 0. Choose a unitary <i>U</i> that diagonalizes this difference and define</p>
+<div class="eq"><i>Y</i> = <i>U</i>†(<i>C</i> − <i>N</i>)<i>U</i>, &emsp; <i>X</i> = <i>U</i>†<i>N U</i>.</div>
+<p>The neutral matrix is <i>U</i>†<i>N U</i> and the charged matrix is <i>U</i>†<i>C U</i>. Their eigenvectors are the columns of <i>U</i>†<i>V</i> and <i>U</i>†. A charge-changing map acting as exp(3<i>i</i>θ) times the identity on coframe amplitudes would see the overlap <i>V</i>. Taking <i>V</i> to be the observed mixing matrix thus reproduces the relative basis by construction. A chiral weak interaction still has to produce that map. The strictly positive construction excludes an exactly massless lightest state.</p>
+<p>Why is the energy well-defined away from spin ½? The first two components are invariant directions of the coframe, while σ<sub>−</sub> transforms by ζ. Its coefficient transforms by ζ under the first return. The differential operator <i>D</i>₁ − <i>iD</i>₂ carries the compensating factor ζ, giving ζ² = ζ⁻¹ on its output. The left translations commute with these derivatives. The new law therefore respects the two returns and the left action without selecting a particular mass eigenvector in advance.</p>
+</details>
+<h3>What happens if we keep higher harmonics?</h3>
+<p>At spin 3/2 the same three coframe terms survive. The raising amplitude becomes 2 and the spin Casimir rises from 3/4 to 15/4. Write <i>L</i> = diag(1, 1, 2) here. On these three terms</p>
+<div class="eq"><i>K</i><sub>3/2,n</sub> = 5ρ<i>I</i> + <i>L</i>(<i>X</i> − ρ<i>I</i>)<i>L</i> + (<i>n</i>²/9)<i>Y</i>.</div>
+<p>Subtract <i>K</i><sub>n</sub>. Using ‖<i>L</i>‖ = 2 and ‖<i>L</i> − <i>I</i>‖ = 1, the norm of the difference is at most 4ρ + 3(ε² − ρ) &lt; 4ε². The ordered eigenvalues change by at most this amount. Consequently at ε ≤ 1 eV there is an additional spin-3/2 charged wave within <strong>7.83 × 10⁻⁶ eV</strong> of each fitted charged energy, using the conservative denominator <i>E</i><sub>e</sub>.</p>
+<p>The unrestricted fourth component also has two spin-3/2 rows with <i>k</i> = ±3, and a constant neutral spin-zero coefficient with zero energy. Additional integer charges are possible. The spin-zero coefficient fails the spinorial sign condition. Spin 3/2 has higher rotational cost. A further charge step leaves the minimum for the pair.</p>
+<aside><strong>What the distinction buys us.</strong> The simple pair at the lowest joint harmonics has three independent profiles at each charge. Every chosen mass eigenvector is a mixture within those three. The fitted law commutes with the left spin action and electric translations, so it preserves that space in free motion. The nearby spin-3/2 energies illustrate why a selection rule based solely on an energy threshold would be unreliable. The definition of elementary matter leaves the physical status of higher excitations open.</aside>
+<details><summary>Control calculation with three independent scalar components</summary>
+<p>Return to the three-component field and the <a href="#electric-step">electric step</a> <i>D</i><sub>−</sub> = <i>D</i>₀ + <i>J</i>. Keep the sum of derivative squares but allow the electric derivative to have a different coefficient on each component. Now the largest and smallest values of ‖<i>Jw</i>‖ on unit vectors can differ. If ε is the largest neutral energy, the triangle inequality places the maximum within ε of <i>E</i><sub>τ</sub> and the minimum within ε of <i>E</i><sub>e</sub>. For an illustrative ε ≤ 1 eV, the ratio of extreme eigenvalues of the electric coefficient obeys</p>
+<div class="eq">λ<sub>max</sub>(<i>J</i>†<i>J</i>) / λ<sub>min</sub>(<i>J</i>†<i>J</i>)<br>
+≥ [(<i>E</i><sub>τ</sub> − ε) / (<i>E</i><sub>e</sub> + ε)]² &gt; 12,000,000.</div>
+<p>Here is an explicit fit on the same twelve-dimensional space. Use three identical pairs of return phases (ζ⁻¹, 1). Let <i>S</i>² and <i>C</i>² denote the sums of the three spin and eight colour generator squares. Let <i>q</i> be the electric generator divided by three, with eigenvalue <i>n</i>/3. Replace the scalar wave law by</p>
+<div class="eq">ℏ²∂<sub>t</sub>²<i>F</i> + <i>U F</i> = 0, &emsp;
+<i>U</i> = (4/3)<i>X S</i>² + <i>Y q</i>² + γ<i>C</i>²<i>I</i>₃.</div>
+<p>Here γ is positive and <i>X</i>, <i>Y</i> are positive Hermitian matrices, all in units of energy squared. The sums of squares preserve the left symmetries and both returns. The scalar return phases permit arbitrary component matrices. The colour term vanishes on the lepton sector. The electric generator is unchanged, so the three charged modes still have equal charge.</p>
+<p>Choose positive neutral energies <i>x</i>₁, <i>x</i>₂, <i>x</i>₃ below the electron energy. In the charged basis let <i>V</i> be any unitary matrix and set</p>
+<div class="eq"><i>X</i> = <i>V</i> diag(<i>x</i>₁², <i>x</i>₂², <i>x</i>₃²) <i>V</i>†,<br>
+<i>Z</i> = diag(<i>E</i><sub>e</sub>², <i>E</i><sub>μ</sub>², <i>E</i><sub>τ</sub>²), &emsp; <i>Y</i> = <i>Z</i> − <i>X</i>.</div>
+<p>Every unit vector has expectation of <i>Y</i> at least <i>E</i><sub>e</sub>² − ε² &gt; 0. Since <i>S</i>² = ¾ at spin ½, the neutral matrix is <i>X</i> and the charged matrix is <i>X</i> + <i>Y</i> = <i>Z</i>. The two matrices can have different eigenvectors. A weak transition acting as the identity on components would see the relative basis <i>V</i>. That interaction and the value of <i>V</i> would be additional inputs.</p>
+<p><strong>The fit has a further consequence.</strong> At spin 3/2 the +1 row still survives and the coefficient of <i>X</i> rises from one to five. The neutral energies become √5 <i>x</i><sub>i</sub>. The charged matrix is <i>Z</i> + 4<i>X</i>. Since 0 ≤ 4<i>X</i> ≤ 4ε²<i>I</i>₃, the variational principle bounds each ordered increase in energy squared by 4ε², even if the matrices do not commute. Divide by the sum of the two energies to bound each increase in energy by 2ε²/<i>E</i><sub>e</sub>. At ε ≤ 1 eV this puts an extra spin-3/2 wave within 3.92 × 10⁻⁶ eV of each charged energy.</p>
+<p>This construction fits six energies by introducing them into the kinetic coefficients. It explains neither their values nor the visibility of the extra waves. Integer charges beyond ±1 also survive. A physical lepton theory would still need Lorentz transformations, fermion statistics and chiral weak interactions.</p>
+</details>
+</section>
+<section id="next">
+<div class="part"><span>19 &nbsp; / &nbsp; What the tests show</span><a href="#start">Contents ↑</a></div>
+<h2>What did the extra dimensions eliminate?</h2>
+<p>They eliminate the freedom to choose an independent wave for every journey. Once we give the field its transformation law, a single profile specifies every circuit, including circuits with arbitrarily many turns through the other spaces. In this geometry we can count the possibilities before choosing any radii.</p>
+<div class="scroll"><table class="words"><caption>Spin ½, colour singlet, at either fixed charge 0 or −e. A copy contains both spin projections.</caption><thead><tr><th>Wave and return rule</th><th>Copies</th><th>What the frequency calculation says</th></tr></thead><tbody>
+<tr><th>Ordinary scalar</th><td>0</td><td>The first return fails for both right rows.</td></tr>
+<tr><th>Scalar with one chosen phase</th><td>1</td><td>The full scalar metric gives one rate per charge.</td></tr>
+<tr><th>One-form, same phase, colour invariant</th><td>11</td><td>Eight colour covectors are still present. This larger spectrum has not been fitted.</td></tr>
+<tr><th>Also zero response in all eight colour directions</th><td>3</td><td>The Hodge law gives two frequencies. The rough law can give three but misses the mass ratios.</td></tr>
+<tr><th>Same three profiles with direction-dependent stiffness</th><td>3</td><td>The six energies and a mixing matrix can be fitted. Extra spin states remain.</td></tr>
+</tbody></table></div>
+<p>The count of three depends on treating the wave as a general directional response. Requiring a gradient of one scalar would remove that freedom. With our chosen phase and a weak partner, the <a href="#lowest-leptons">lowest joint harmonics</a> retain three independent profiles at each lepton charge. Their common minimum concerns turns on internal paths. The measured frequencies concern evolution in time.</p>
+<h3>What remains after fitting?</h3>
+<p>We can accept the energies and mixing matrix as inputs. Even then, a common positive first-order derivative law must meet a sharp test. Its electric step needs three singular values in ratios very close to 1 ∶ 206.7683 ∶ 3,477.3653. The <a href="#response">error bound</a> says exactly how close. No assignment of a unique neutrino mass to the electron, muon or tau enters the argument.</p>
+<p>We also need an interaction rule. An elementary weak transition must map the three charged profiles into the neutral three, with the measured mixing, and preserve their total coupling strength. Article 4.6 constructs such a map. It specifies which profiles are active in that interaction. Whether higher waves can be excited, carry energy or leave observable signals is a separate physical question.</p>
+<div class="trailpair"><b>Follow the argument</b>Compare the <a href="Six-Quarks.html#quark-count">three quark rows</a> with these three lepton patterns. The <a href="Standard-Model-Reconstruction.html#directions">full mixed-path calculation</a> lets the directional field start with arbitrary colour.</div>
+</section>
+<section id="sources">
+<div class="part"><span>20 &nbsp; / &nbsp; Sources and code</span><a href="#start">Contents ↑</a></div>
+<h2>Checks and sources</h2>
+<p>The <a href="#leptons">PDG lepton table</a>, <a href="#charged">SI conversion</a>, <a href="#neutrinos">NuFIT data and KATRIN comparison</a> are linked where the numbers enter. The lepton comparison uses the physical charged masses. The running quark ratios of Article 4.1 do not enter the fit.</p>
+<ol>
+<li>E. A. Lauret, <a href="https://arxiv.org/pdf/2007.07199#page=6">Diameter and Laplace eigenvalue estimates for compact homogeneous Riemannian manifolds</a>, equations (2.14)–(2.19). Matrix coefficients, multiplicity and the invariant Laplacian.</li>
+<li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FF8A95F0F22A67FABA729DBB39BA2816/9781009291002AR.pdf#page=65">Dynamics of the Standard Model</a>, SU(3) representations. The triplet quadratic Casimir is 4/3 in this normalization.</li>
+<li>M. Capoferri and D. Vassiliev, <a href="https://doi.org/10.1112/jlms.70431">Beyond the Hodge theorem</a>, Appendix D on curl on a Berger sphere. The two-dimensional curl calculation in this article is given directly in the chosen frame.</li>
+<li>P. Gilkey and J. Park, <a href="https://doi.org/10.1215/ijm/1255986099">Riemannian submersions which preserve the eigenforms of the Laplacian</a>. The distinction between projected and ambient dynamics matters for one-forms.</li>
+<li>G. Berkolaiko, <a href="https://arxiv.org/abs/1603.07356">An elementary introduction to quantum graphs</a>. The earlier junction model uses Kirchhoff conditions. It remains a separate model.</li>
+</ol>
+<p>These references supply methods or comparison data. The identification of the internal eigenvalue with mass, the choice of the quotient, the lepton phase, the colour conditions and the wave laws are the hypotheses tested here. The analytical arguments carry the claims for continuous parameter ranges. The numerical checks below test particular examples and catch normalization or sign errors.</p>
+<h3>Reproduce the calculations</h3>
+<p>Each listing is a standalone Python 3 check using only the standard library. Run with assertions enabled. The data script also compares the HTML tables when saved beside this article under its original filename. All interactive experiments and the proof notes work offline.</p>
+<details><summary>All twelve generators and scalar frequency</summary><p>verify_fullwave.py</p><pre><code>"""Twelve-direction lepton calculation. Run with ordinary Python 3."""
+from cmath import exp
+from math import pi, sqrt
+from random import Random
+
+
+def matrix(d, entry):
+    return [[entry(i, j) for j in range(d)] for i in range(d)]
+
+
+def scale(a, x):
+    return [[a * z for z in row] for row in x]
+
+
+def add(x, y):
+    return matrix(len(x), lambda i, j: x[i][j] + y[i][j])
+
+
+def mul(x, y):
+    d = len(x)
+    return matrix(d, lambda i, j: sum(x[i][t]*y[t][j] for t in range(d)))
+
+
+def trace(x):
+    return sum(x[i][i] for i in range(len(x)))
+
+
+def adj(x):
+    return matrix(len(x), lambda i, j: x[j][i].conjugate())
+
+
+def equal(x, y):
+    assert len(x) == len(y)
+    return all(abs(a-b) &lt; 1e-10 for r, s in zip(x, y) for a, b in zip(r, s))
+
+
+def diagonal(values):
+    return matrix(len(values), lambda i, j: values[i] if i == j else 0)
+
+
+def mixing(d, a, b):
+    u = matrix(d, lambda i, j: int(i == a and j == b))
+    return [scale(.5, add(u, adj(u))), scale(.5j, add(adj(u), scale(-1, u)))]
+
+
+I = diagonal([1, 1])
+S = mixing(2, 0, 1) + [diagonal([.5, -.5])]
+C = (mixing(3, 0, 1) + [diagonal([.5, -.5, 0])] + mixing(3, 0, 2)
+     + mixing(3, 1, 2) + [scale(1/(2*sqrt(3)), diagonal([1, 1, -2]))])
+assert len(S) == 3 and len(C) == 8
+for basis in (S, C):
+    for i, x in enumerate(basis):
+        assert equal(x, adj(x)) and abs(trace(x)) &lt; 1e-14
+        for j, y in enumerate(basis):
+            assert abs(2*trace(mul(x, y)) - int(i == j)) &lt; 1e-14
+for i, x in enumerate(S):
+    for j, y in enumerate(S):
+        assert equal(add(mul(x, y), mul(y, x)), scale(.5*(i == j), I))
+assert equal(mul(S[0], S[1]), scale(.5j, S[2]))
+
+# Check ordered noncommuting spin legs ending at each first-return power.
+z = exp(2j*pi/3)
+U, V = [scale(2j, x) for x in S[:2]]
+assert not equal(mul(U, V), mul(V, U))
+for n in (-3, 0):
+    for phase, expected in [(0, []), (1, [1])]:
+        keep = []
+        for i, k in enumerate([1, -1]):
+            ok = True
+            for r in range(3):
+                end = diagonal([z**r, z**(-r)])
+                last = mul(adj(mul(U, V)), end)
+                total = mul(U, mul(V, last))
+                assert equal(total, end)
+                for p in range(3):
+                    factor = adj(total)[i][i] * z**(-n*p)
+                    assert abs(factor - z**(-k*r-n*p)) &lt; 1e-12
+                    ok &amp;= abs(factor - z**(-phase*r)) &lt; 1e-12
+            if ok:
+                keep.append(k)
+        assert keep == expected
+
+
+def check(M, n):
+    # SU(3) singlet realized by det(U) = 1. Its generators are tr(C_i).
+    T = S + [scale(trace(x), I) for x in C] + [scale(n, I)]
+    assert len(T) == 12
+    K = scale(0, I)
+    for i, x in enumerate(T):
+        for j, y in enumerate(T):
+            K = add(K, scale(M[i][j], mul(adj(x), y)))
+    base = sum(M[i][i] for i in range(3))/4 + n*n*M[11][11]
+    assert equal(K, diagonal([base + k*n*M[2][11] for k in (1, -1)]))
+    return tuple(K[i][i].real for i in range(2))
+
+
+def outer(y):
+    return matrix(12, lambda i, j: y[i]*y[j])
+
+
+unit = diagonal([1]*12)
+y = [0, 0, 1] + [1]*8 + [1/3]
+M = add(unit, outer(y))
+for n, target in [(0, (1, 1)), (-3, (10, 12))]:
+    result = check(M, n)
+    assert all(abs(a-b) &lt; 1e-12 for a, b in zip(result, target))
+    print("n =", n, "R^2 kappa^2 at k = +1, -1:", result)
+
+# Reproducible positive inverse metrics with dense ten-dimensional blocks.
+rng = Random(43)
+for _ in range(32):
+    M = diagonal([rng.uniform(.1, 2)]*2 + [1]*10)
+    for _ in range(10):
+        M = add(M, outer([0, 0] + [rng.uniform(-2, 2) for _ in range(10)]))
+    for n in (-3, 0, 3):
+        check(M, n)
+print("All generator, return and mixed-metric checks passed.")</code></pre></details>
+<details><summary>Three one-form profiles, Hodge and rough spectra</summary><p>verify_forms.py</p><pre><code>"""Check the twisted basic one-form spectrum on Y. Standard library only.
+
+The calculation stays in the original spin/electric coordinates, including
+their cross term. It uses exterior differentiation and the Koszul formula
+directly, without the local change of coordinates or Ricci formula.
+"""
+from itertools import combinations
+from math import isclose, sqrt
+from random import Random
+
+
+def count(covectors, twist):
+    return [(k, p) for k in (-1, 1) for p in covectors if (k+p-twist) % 3 == 0]
+
+
+spin = (0, 2, -2)
+basic = spin + (0,)
+assert [len(count(spin, r)) for r in range(3)] == [2, 2, 2]
+assert [len(count(basic, r)) for r in range(3)] == [2, 3, 3]
+assert count(basic, 1) == [(-1, 2), (1, 0), (1, 0)]
+assert len(count(basic + (0,)*8, 1)) == 11
+
+
+def inner(u, v):
+    return sum(x.conjugate()*y for x, y in zip(u, v))
+
+
+def gram(columns):
+    return [[inner(x, y) for y in columns] for x in columns]
+
+
+def compare(matrix, expected):
+    scale = max(1, *(abs(v) for row in expected for v in row))
+    for row, ref in zip(matrix, expected):
+        for v, w in zip(row, ref):
+            assert abs(v-w) &lt; 3e-11*scale, (v, w)
+
+
+def check(a, b, c, eta, n):
+    # Left-invariant orthonormal vectors (X1/a,X2/a,X3/b,(d_theta-eta X3)/c).
+    # [Xi,Xj]=-epsilon_ijk Xk, Xi=i Pauli_i/2.
+    I = range(4)
+    C = [[[0.0]*4 for _ in I] for _ in I]
+    for i, j, k, v in ((0,1,2,-b/a**2), (1,2,0,-1/b), (2,0,1,-1/b),
+                        (3,0,1,eta/c), (3,1,0,-eta/c)):
+        C[i][j][k], C[j][i][k] = v, -v
+
+    def gamma(i, j, k):
+        return (C[i][j][k] - C[j][k][i] + C[k][i][j])/2
+
+    def df(i, f):
+        # f is the column of coefficients in the basis (f_+, f_-).
+        p, m = f
+        return ((-0.5j*m/a, -0.5j*p/a), (0.5*m/a, -0.5*p/a),
+                (-0.5j*p/b, 0.5j*m/b),
+                (-1j*(n-eta/2)*p/c, -1j*(n+eta/2)*m/c))[i]
+
+    def derivatives(form):
+        # Components in orthonormal frames. Coefficients are spin pairs.
+        delta = [-sum(df(i, form[i])[r] for i in I) for r in (0, 1)]
+        d = [df(i, form[j])[r] - df(j, form[i])[r]
+             - sum(C[i][j][k]*form[k][r] for k in I)
+             for i, j in combinations(I, 2) for r in (0, 1)]
+        flat = [df(i, form[j])[r] for i in I for j in I for r in (0, 1)]
+        nabla = [df(i, form[j])[r] - sum(gamma(i,j,k)*form[k][r] for k in I)
+                 for i in I for j in I for r in (0, 1)]
+        return d + delta, nabla, flat, delta
+
+    zero = (0, 0)
+    basis = [(zero, zero, (1, 0), zero),
+             ((0, 1/sqrt(2)), (0, -1j/sqrt(2)), zero, zero),
+             (zero, zero, zero, (1, 0))]
+    H, R, F, exact = [gram(block) for block in zip(*(derivatives(u) for u in basis))]
+    u, w, y, q = 1/(2*b), 1/(sqrt(2)*a), b/a**2, (n-eta/2)/c
+    lam = u*u+w*w
+    mu = (u+y)**2
+    assert isclose(mu-lam, y*y+w*w, rel_tol=2e-10)
+    g = (u, w, q)
+    compare(exact, [[v*t for t in g] for v in g])
+    H0 = [[lam+y*y+q*q, -w*y, 0], [-w*y, 2*w*w+u*u+q*q, 0], [0, 0, lam+q*q]]
+    compare(H, H0)
+    compare(F, [[lam+q*q, 0, 0], [0, lam+((n+eta/2)/c)**2, 0], [0, 0, lam+q*q]])
+    for i, ric in enumerate((y*y/2, 2*w*w-y*y/2, 0)):
+        H0[i][i] -= ric
+    compare(R, H0)
+
+    def values(M):
+        center = (M[0][0]+M[1][1]).real/2
+        gap = sqrt(((M[0][0]-M[1][1]).real/2)**2 + abs(M[0][1])**2)
+        return [center-gap, M[2][2].real, center+gap]
+
+    t = (b/a)**2
+    mid, rad = 1+1/t+2*t, sqrt(1+8*t)
+    rough = values(R)
+    compare([values(H)], [[lam+q*q, lam+q*q, mu+q*q]])
+    compare([rough], [[(v/(4*a*a)+q*q) for v in (mid-rad, 2+1/t, mid+rad)]])
+    assert min(rough) &gt; 0
+    assert max(rough)/sorted(rough)[1] &lt;= 37/7+1e-11
+    return sorted(rough)
+
+
+compare([check(1, 1, 1, 0, 0)], [[0.25, 0.75, 1.75]])
+for n in (0, -3):
+    levels = check(1, sqrt(3), 2, 2*n, n)
+    assert isclose(levels[2]/levels[1], 37/7)
+rng = Random(74351)
+for _ in range(100):
+    lengths = [10**rng.uniform(-0.7, 0.7) for _ in range(3)]
+    shear = rng.uniform(-7, 7)
+    for n in (-3, 0, 3):
+        check(*lengths, shear, n)
+print("Passed: return counts, exact sector, Hodge, rough and flat blocks.")
+print("300 mixed examples plus round and sharp cases. Maximum rough ratio:", sqrt(37/7))</code></pre></details>
+<details><summary>Full colour coupling and the three cases</summary><p>verify_ambient.py</p><pre><code>"""Hodge energy on basic one-forms and its coupling to eight colour forms.
+
+Python 3, standard library only. Rows s=0,1 stand for f_+, f_-.
+The frame is X1, X2, X3+P, E+Q, followed by the eight colour vectors.
+Only horizontal pairs enter a pairing against d of a basic form.
+"""
+from itertools import combinations, product
+
+
+def dot(x, y):
+    return sum(a.conjugate()*b for a, b in zip(x, y))
+
+
+def bracket(x, y):
+    # Anti-Hermitian, traceless 3 by 3 matrices stored in row order.
+    return tuple(sum(x[3*i+k]*y[3*k+j] - y[3*i+k]*x[3*k+j]
+                     for k in range(3)) for i, j in product(range(3), repeat=2))
+
+
+zero = (0,)*9
+colour = [(1j,0,0, 0,-1j,0, 0,0,0), (1j,0,0, 0,1j,0, 0,0,-2j)]
+for i, j in combinations(range(3), 2):
+    for z in (1, 1j):
+        g = list(zero)
+        g[3*i+j], g[3*j+i] = z, -z.conjugate()
+        colour.append(tuple(g))
+assert all(dot(g, h) == 0 for g, h in combinations(colour, 2))
+assert sum((k+r) % 3 == 1 for k in (1,-1) for r in [2,-2]+[0]*10) == 11
+
+
+def check(n, a, b, eta, c, P, Q, expected):
+    # Inverse metric in the horizontal frame. The three spin derivatives
+    # are -i times the Pauli matrices divided by two, acting on a row.
+    M = [[1/a**2,0,0,0], [0,1/a**2,0,0],
+         [0,0,1/b**2+eta**2/c**2,-eta/c**2], [0,0,-eta/c**2,1/c**2]]
+
+    def derivative(i, row):
+        u, v = row
+        return [(-.5j*v,-.5j*u), (.5*v,-.5*u),
+                (-.5j*u,.5j*v), (-1j*n*u,-1j*n*v)][i]
+
+    axes = range(4)
+    pairs = list(combinations(axes, 2))
+    phi, z = (1, 0), (0, 0)
+    forms = [[derivative(i, phi) for i in axes],
+             [z, z, z, phi], [z, z, phi, z]]
+
+    def d(form):
+        ans = {}
+        for i, j in pairs:
+            # [X_i,X_j] has horizontal part -epsilon_ijk X_k.
+            u, v = derivative(i, form[j]), derivative(j, form[i])
+            w = form[3-i-j] if j &lt; 3 else z
+            ans[i,j] = tuple(u[s]-v[s]+(1 if i+1 == j else -1)*w[s]
+                             for s in range(2))
+        return ans
+
+    def delta(form):
+        return tuple(-sum(M[i][j]*derivative(i,form[j])[s]
+                          for i,j in product(axes,repeat=2)) for s in range(2))
+
+    def inner2(x, y):
+        return sum((M[i][k]*M[j][l]-M[i][l]*M[j][k])*dot(x[i,j],y[k,l])
+                   for (i,j),(k,l) in product(pairs, repeat=2))
+
+    low = 1/(2*a*a)+1/(4*b*b)+(n-eta/2)**2/c**2
+    high = (b/a**2+1/(2*b))**2+(n-eta/2)**2/c**2
+    # Test both low eigenvectors and the orthogonal complement.
+    def mass(x, y):
+        return sum(M[i][j]*dot(x[i],y[j]) for i,j in product(axes,repeat=2))
+
+    basis = []
+    for x in forms:
+        for e in basis:
+            r = mass(e,x)/mass(e,e)
+            x = [tuple(u-r*v for u,v in zip(p,q)) for p,q in zip(x,e)]
+        assert mass(x,x).real &gt; 1e-8
+        basis.append(x)
+    for x, ev in zip(basis, (low, low, high)):
+        for y in forms:
+            energy = inner2(d(y),d(x)) + dot(delta(y),delta(x))
+            assert abs(energy-ev*mass(y,x)) &lt; 1e-9
+
+    # A vertical test gamma has delta gamma = 0. Compute the horizontal
+    # part of d gamma by bracketing the lifts and subtracting the lifted
+    # base bracket. Test each of the eight independent colour coordinates.
+    corrections = [zero, zero, P, Q]
+    couplings = []
+    for g in colour:
+        dg = {}
+        for i,j in pairs:
+            raw = bracket(corrections[i], corrections[j])
+            base = corrections[3-i-j] if j &lt; 3 else zero
+            value = dot(g,raw) + (1 if i+1 == j else -1)*dot(g,base)
+            dg[i,j] = (-value, 0)
+        couplings.append([inner2(dg, d(x)) for x in forms])
+    assert all(abs(row[0]) &lt; 1e-10 for row in couplings)
+    rank = int(any(abs(t) &gt; 1e-10 for row in couplings for t in row))
+    if any(abs(x[1]*y[2]-x[2]*y[1]) &gt; 1e-10
+           for x,y in combinations(couplings,2)):
+        rank = 2
+    assert 3-rank == expected
+    if rank == 1:
+        assert all(abs(row[1]) &lt; 1e-10 for row in couplings)
+
+
+for n in (-3, 0):
+    for metric in [(1,1,0,1), (1.3,.7,-.6,1.8), (.8,1.4,.2,.7)]:
+        for p,q,count in [(zero,colour[2],3), (colour[0],colour[1],2),
+                          (colour[0],colour[2],1)]:
+            check(n,*metric,p,q,count)
+print("Both charges, three quotient metrics and all three lift cases passed.")</code></pre></details>
+<details><summary>Mixed paths, repeated trips and scales</summary><p>verify_routes.py</p><pre><code>"""Closed routes, lepton turns and the product-metric example. Standard Python."""
+from fractions import Fraction as F
+from itertools import product
+from math import pi,sqrt
+a=F(1,3)
+# s, c, u, with diagonal C=(c,c,-2c)
+paths=[(1,0,0),(0,1,0),(0,0,1),(a,a,0),(0,a,a),(a,0,-a),(a,-a,a)]
+turns=[1,0,-3,a,-1,4*a,-2*a]
+for (s,c,u),w in zip(paths,turns):
+    assert (s-3*u)==w
+    assert (c-s-u)%1==0
+for (s,c,u),sq,row in zip(paths[3:],(16,13,5,17),[(0,0,-1),(1,1,0),(-1,-1,-1),(0,0,1)]):
+    assert 4*s*s+12*c*c+u*u==F(sq,9)
+    assert tuple(-s+ci+2*u for ci in (c,c,-2*c))==row
+assert F(3,4)+F(4,3)+4==F(73,12)
+n=0
+for r,p,l,m1,m2,q in product(range(-1,2),repeat=6):
+    s,u=l+r*a,q+p*a
+    c1,c2=m1+(r+p)*a,m2+(r+p)*a
+    for ci in (c1,c2,-c1-c2):
+        for k in (-1,1):
+            for w in range(-4,5):
+                assert (k*s+ci+w*u-a*(r*(k+1)+p*(w+1)))%1==0
+                n+=1
+    # For the lepton row, each return is twisted by the first generator only.
+    for w in (-3,0):
+        for laps in (1,2,3,4,10,1001):
+            assert (laps*(s+w*u-r*a))%1==0
+print("Triplet endpoint checks",n)
+hcbar=299792458*6.62607015e-34/(2*pi*1.602176634e-19)
+print('Spin, then electric radii (m/rad)',sqrt(3)*hcbar/.020,
+      *[3*hcbar/sqrt(y*y-.010**2) for y in (510998.95069,105658375.5,1776930000)])</code></pre></details>
+<details><summary>All 42 frequency and length entries</summary><p>verify_data.py</p><pre><code>"""Reproduce the lepton targets with Python 3, using only the standard library.
+If Lepton-Frequencies-and-Lengths.html is alongside the script, check every entry in both scale tables.
+"""
+from math import isclose, pi, sqrt
+from pathlib import Path
+import re
+
+# Exact SI definitions. All numerical energies below are in eV unless labelled.
+c, h, eV = 299792458, 6.62607015e-34, 1.602176634e-19
+charged_MeV = [("e", .51099895069, 1.6e-10),
+               ("mu", 105.6583755, 2.3e-6), ("tau", 1776.93, .09)]
+# NuFIT 6.1 (2025), IC24 with Super-Kamiokande atmospheric data.
+solar, normal31, inverted32 = 7.537e-5, 2.511e-3, -2.483e-3
+
+
+def scales(E):
+    """Return cycles/s, rad/s, ordinary m and reduced m. E must be positive."""
+    if E &lt;= 0:
+        raise ValueError("No rest frame for a massless particle")
+    f = E * eV / h
+    omega = 2 * pi * f
+    wavelength, reduced = c / f, c / omega
+    mass_kg = E * eV / c**2
+    assert isclose(wavelength * mass_kg * c, h, rel_tol=1e-14)
+    assert isclose(reduced * 2 * pi, wavelength, rel_tol=1e-14)
+    return f, omega, wavelength, reduced
+
+
+def neutral(order, x):
+    """Return rest energies (1,2,3) and the effective beta energy."""
+    assert x &gt;= 0 and order in ("NO", "IO")
+    if order == "NO":
+        offset, s13sq = (0, solar, normal31), .02248
+    else:
+        offset, s13sq = (-inverted32 - solar, -inverted32, 0), .02262
+    E = [sqrt(x*x + a) for a in offset]
+    d = [a*a for a in E]
+    assert isclose(d[1] - d[0], solar, rel_tol=1e-11)
+    assert isclose(d[2] - d[0 if order == "NO" else 1],
+                   normal31 if order == "NO" else inverted32, rel_tol=1e-11)
+    s12sq = .3088
+    weights = ((1-s12sq)*(1-s13sq), s12sq*(1-s13sq), s13sq)
+    assert isclose(sum(weights), 1)
+    beta = sqrt(sum(p * a for p, a in zip(weights, d)))
+    return E, beta
+
+
+def check_table(html, table_id, expected):
+    table = html.split('&lt;table id="' + table_id + '"&gt;')[1].split('&lt;/table&gt;')[0]
+    cells = re.findall(r'&lt;td&gt;(.*?)&lt;/td&gt;', table, re.S)
+    cells = [s.replace(' × 10&lt;sup&gt;', 'e').replace('&lt;/sup&gt;', '').replace('−', '-')
+             for s in cells]
+    assert len(cells) == len(expected), (table_id, len(cells))
+    for cell, value in zip(cells, expected):
+        mantissa, _, exponent = cell.partition('e')
+        unit = 10.0 ** (int(exponent or 0) - len(mantissa.partition('.')[2]))
+        assert abs(float(cell) - value) &lt;= 0.500001 * unit, (cell, value)
+
+
+if __name__ == "__main__":
+    charged_cells, neutral_cells = [], []
+    print("Charged: f (Hz), omega (rad/s), lambda (m), reduced lambda (m), relative uncertainty")
+    for lepton, mass, error in charged_MeV:
+        row = scales(mass * 1e6)
+        print(lepton, *row, error / mass)
+        charged_cells.extend(row)
+    print("Squared frequency gaps (Hz^2):", [a*(eV/h)**2 for a in (solar,normal31,inverted32)])
+    for order in ("NO", "IO"):
+        _, beta0 = neutral(order, 0)
+        for x in (0, .010, sqrt(.45**2-beta0**2)):
+            E, beta = neutral(order, x)
+            assert isclose(beta**2, beta0**2 + x**2, rel_tol=1e-13)
+            print(order, "lightest, triplet, sum, beta (eV):", x, E, sum(E), beta)
+            if x == .010:
+                for energy in E:
+                    f, omega, wave, reduced = scales(energy)
+                    row = (energy*1e3, f/1e12, omega/1e12, wave*1e6, reduced*1e6)
+                    print("meV, THz, 10^12 rad/s, um, um:", *row)
+                    neutral_cells.extend(row)
+        assert isclose(beta, .45)
+    path = Path(__file__).with_name("Lepton-Frequencies-and-Lengths.html") if "__file__" in globals() else Path("Lepton-Frequencies-and-Lengths.html")
+    if path.is_file():
+        html = path.read_text(encoding="utf-8")
+        check_table(html, "charged-scales", charged_cells)
+        check_table(html, "neutral-scales", neutral_cells)
+        print("All 42 scale-table entries agree to their displayed precision.")</code></pre></details>
+<details><summary>Multiple return phases and the scalar comparison</summary><p>verify_boundary.py</p><pre><code>"""Return multiplicities, derivative bounds and an exact two-matrix example.
+
+Run with Python 3. Energies are in eV throughout. Standard library only.
+"""
+from fractions import Fraction as F
+from itertools import product
+from math import pi, sqrt
+
+
+def rows(twice_spin, n, characters):
+    # A pair (a,b) means F(gh_i) = zeta^a F(g) or zeta^b F(g).
+    return [k for a, b in characters
+            for k in range(-twice_spin, twice_spin + 1, 2)
+            if (k + a) % 3 == (n + b) % 3 == 0]
+
+
+chars = list(product(range(3), repeat=2))
+for rank in range(5):
+    for labels in product(chars, repeat=rank):
+        expected = labels.count((2, 0)) + labels.count((1, 0))
+        for n in (0, -3):
+            kept = rows(1, n, labels)
+            assert len(kept) == expected &lt;= rank
+            assert len({n*k for k in kept}) &lt;= (1 if n == 0 else 2)
+for n in (0, -3):
+    assert sorted(rows(1, n, [(a, 0) for a in range(3)])) == [-1, 1]
+    for twice_spin in (1, 3):
+        assert rows(twice_spin, n, [(2, 0)]*3) == [1]*3
+
+charged = [F(t)*10**6 for t in ('.51099895069', '105.6583755', '1776.93')]
+electron, muon, tau = charged
+eps = F(1)
+neutral_floor = (tau - electron) / 2
+condition = ((tau - eps)/(electron + eps))**2
+assert F('888.2') &lt; neutral_floor/10**6 &lt; F('888.21')
+assert condition &gt; 12000000
+hc_bar = 6.62607015e-34 * 299792458 * 1e9 / (2*pi*1.602176634e-19)
+assert 139 &lt; hc_bar/sqrt(2) &lt; 140
+spin = [j*(j+1) - .25 for j in (.5, 1.5)]
+assert spin == [.5, 3.5] and spin[1]/spin[0] == 7
+
+# Fraction arithmetic keeps tiny neutral terms in sums with the tau square.
+indices = range(3)
+def matrix(entry):
+    return tuple(tuple(entry(i, j) for j in indices) for i in indices)
+
+
+def diagonal(values):
+    return matrix(lambda i, j: values[i] if i == j else F(0))
+
+
+def multiply(a, b):
+    return matrix(lambda i, j: sum(a[i][k]*b[k][j] for k in indices))
+
+
+def combine(a, b, c=1):
+    return matrix(lambda i, j: a[i][j] + c*b[i][j])
+
+
+def positive(a):
+    # Sylvester's criterion for a real symmetric matrix.
+    assert a == tuple(zip(*a))
+    (p, q, r), (_, s, t), (_, _, u) = a
+    return (p &gt; 0 and p*s &gt; q*q and
+            p*s*u + 2*q*r*t - p*t*t - s*r*r - u*q*q &gt; 0)
+
+
+# One arbitrary orthogonal relative basis, not a fit to weak transitions.
+V = matrix(lambda i, j: F(((1,2,2), (2,1,-2), (2,-2,1))[i][j], 3))
+VT = tuple(zip(*V))
+I = diagonal([F(1)]*3)
+assert multiply(VT, V) == I
+Z = diagonal([e*e for e in charged])
+for offsets in (['0', '.00007537', '.002511'],
+                ['.00240763', '.002483', '0']):
+    # Illustrative lightest energy of 0.01 eV in either ordering.
+    D = diagonal([F('.01')**2 + F(s) for s in offsets])
+    X = multiply(multiply(V, D), VT)
+    Y = combine(Z, X, -1)
+    assert positive(X) and positive(Y) and positive(combine(I, X, -1))
+    assert multiply(X, Y) != multiply(Y, X)
+    assert multiply(multiply(VT, X), V) == D
+    assert combine(X, Y) == Z
+    assert combine(Y, X, 5) == combine(Z, X, 4)
+    assert 2*eps**2/electron &lt; F('3.92e-6')
+
+print('Neutral floor (MeV), electric condition bound',
+      float(neutral_floor/10**6), float(condition))
+print('Both matrix examples pass. Charged partner gap bound (eV)',
+      float(2*eps**2/electron))</code></pre></details>
+<details><summary>Directional stiffness, extra spins and the old graph</summary><p>verify_response.py</p><pre><code>"""Independent small-matrix checks for the directional fit, using Python 3."""
+from decimal import Decimal as D, getcontext
+from math import pi, tan, sqrt
+getcontext().prec=90
+def tr(a): return [list(q) for q in zip(*a)]
+def mul(a,b): return [[sum(i*j for i,j in zip(row,col)) for col in tr(b)] for row in a]
+def add(a,b,sign=1): return [[x+sign*y for x,y in zip(u,v)] for u,v in zip(a,b)]
+def diag(a): return [[D(x) if i==j else D(0) for j in range(3)] for i,x in enumerate(a)]
+def sup(a): return max(sum(abs(x) for x in row) for row in a)
+def equal(a,b): assert sup(add(a,b,-1))&lt;D('1e-62')
+def rot(c,s): return [[c,-s,D(0)],[s,c,D(0)],[D(0),D(0),D(1)]]
+def conj(a,u): return mul(mul(tr(u),a),u)
+def norm_rows(j2,p):
+    return [k for k in range(-j2,j2+1,2) if (k+p-1)%3==0]
+for j2,t,expected in [(0,0,[[],[],[],[0]]),(1,1,[[1],[1],[-1],[]]),
+                      (3,2,[[1],[1],[-1],[-3,3]])]:
+    assert [norm_rows(j2,p) for p in (0,0,2,-2)]==expected
+    if j2: assert sqrt((j2/2+.5)*(j2/2+.5))==t
+energies=[D(x) for x in ('510998.95069','105658375.5','1776930000')]
+C=diag([x*x for x in energies])
+V=rot(D('.6'),D('.8')) # a trial real mixing of the first two states
+rho=D('1e-5')
+for offsets in [('0','7.537e-5','.002511'),('.00240763','.002483','0')]:
+    masses2=[D('.0001')+D(x) for x in offsets]
+    N=mul(mul(V,diag(masses2)),tr(V))
+    W=add(C,N,-1)
+    # An exact two-level rotation evaluated to high precision.
+    d=W[1][1]-W[0][0]
+    tangent=-2*W[0][1]/(d+(d*d+4*W[0][1]**2).sqrt())
+    c=1/(1+tangent**2).sqrt()
+    U=rot(c,c*tangent)
+    equal(mul(tr(U),U),diag([1,1,1]))
+    Y=conj(W,U);X=conj(N,U)
+    equal(Y,diag([Y[i][i] for i in range(3)]))
+    assert min(Y[i][i] for i in range(3))&gt;0 and min(masses2)&gt;rho
+    charged_basis=tr(U); neutral_basis=mul(tr(U),V)
+    equal(conj(X,neutral_basis),diag(masses2))
+    equal(conj(add(X,Y),charged_basis),C)
+    equal(mul(tr(charged_basis),neutral_basis),V)
+    L=diag([1,1,2])
+    K32=add(diag([5*rho]*3),conj(add(X,diag([rho]*3),-1),L))
+    # Row-sum check on these examples, not the general norm proof.
+    assert sup(add(K32,X,-1))&lt;4*max(masses2)
+    assert max(Y[i][i] for i in range(3))/min(Y[i][i] for i in range(3))&gt;12000000
+assert 4/energies[0]&lt;D('7.83e-6')
+# Previous loop assignments pass the graph rule but fail individual slopes.
+times=(.008511365535618007,.041942335395090668,3.091156944402989686)
+for E in energies:
+    angles=[float(E/energies[0])*u for u in times]
+    assert abs(sum(tan(u) for u in angles))&lt;1e-8
+    assert min(abs(a/pi-round(a/pi)) for a in angles)&gt;1e-3
+    print('Cycles per circuit:',*[round(a/pi,6) for a in angles])
+print('Passed both orderings with a trial mixing, spin rows, partner bounds and loop checks.')</code></pre></details>
+
+</section>
+<div class="stepfoot"><a href="Particle-Constraints.html#start">← 4.2 &nbsp; Constraints</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks →</a></div><footer><span>Section 4 &nbsp; / &nbsp; Particle Reconstruction &nbsp; · &nbsp; 03</span><a href="#start">Back to contents ↑</a></footer><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><strong aria-current="page">4.3 &nbsp; Leptons</strong><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div></main>
+<script>(function(){
+'use strict';
+const by=id=>document.getElementById(id);
+const c=299792458, h=6.62607015e-34/1.602176634e-19, pi=Math.PI;
+const ids=['order','light','speed','harm','laps'];
+const fmt=x=>{const [a,b]=x.toExponential(4).split('e');return a+' × 10<sup>'+String(+b).replace('-','−')+'</sup>';};
+const comma=x=>x.toLocaleString('en-US');
+function scales(){
+  const normal=by('order').value==='NO', x=+by('light').value/1000, v=+by('speed').value, m=+by('harm').value, N=+by('laps').value;
+  if(ids.some(id=>by(id).value===''||!by(id).validity.valid)||!Number.isInteger(m)||!Number.isInteger(N)){
+    by('config').textContent='Adjust the highlighted entry to continue.';
+    by('scaleRows').innerHTML='';
+    by('beta').textContent='Use 0–1,000 meV, speed ratio 0.001–10 and whole numbers from 1 to 10,000,000 for harmonics and laps.';
+    return;
+  }
+  const root=u=>Math.sqrt(x*x+u),d=7.537e-5,b=.002483;
+  const nu=normal?[x,root(d),root(.002511)]:[root(b-d),root(b),x];
+  const s13=normal ? .02248 : .02262, s12=.3088;
+  const beta=Math.sqrt((1-s13)*((1-s12)*nu[0]**2+s12*nu[1]**2)+s13*nu[2]**2);
+  const names=['e','μ','τ','ν₁','ν₂','ν₃'];
+  by('config').textContent=(normal?'Normal':'Inverted')+' ordering · '+(+by('light').value)+' meV lightest · v/c = '+v+' · '+comma(m)+' cycle'+(m===1?'':'s')+' per ring · '+comma(N)+' lap'+(N===1?'':'s')+' · '+comma(m*N)+' cycles in all.';
+  by('scaleRows').innerHTML=[510998.95069,105658375.5,1776930000,...nu].map((E,j)=>{
+    let f=E/h, w=c*v/f;
+    return '<tr><th scope="row">'+names[j]+'</th>'+(E===0?'<td colspan="4">Massless limit, no rest frame</td>':[f,w,m*w,N*m*w].map(y=>'<td>'+fmt(y)+'</td>').join(''))+'</tr>';
+  }).join('');
+  by('beta').textContent='Effective beta endpoint energy '+(1000*beta).toFixed(2)+' meV. '+(beta<.45?'Below the 450 meV comparison limit.':'At or above the 450 meV comparison limit.');
+}
+for (const id of ids)by(id).addEventListener('input',scales);
+by('reset').addEventListener('click',()=>{ids.forEach((id,j)=>by(id).value=['NO','10','1','1','3'][j]);scales();});
+function rows(){
+ const a=+by('twist').value, vertical=+by('vertical').value;
+ const groups=[['Spin', ['σ₃','σ₋','σ₊'],[0,2,-2]],['Colour', ['C₁','C₂','C₃','C₄','C₅','C₆','C₇','C₈'],Array(8).fill(0)],['Electric',['dθ'],[0]]];
+ let all=0;
+ by('tiles').innerHTML=groups.map(([label,names,weights],i)=>'<div class="tiles"><b>'+label+'</b><div>'+weights.map((p,j)=>{
+  const ruled=i===1&&!vertical,k=ruled?0:([1,-1].find(h=>(h+p-a)%3===0)||0);if(k)all++;
+  return '<div class="'+(k?'active':'empty')+'"><b>'+names[j]+'</b><span>'+(ruled?'zero':k?(k===1?'k = +1':'k = −1'):'—')+'</span></div>';
+ }).join('')+'</div></div>').join('');
+ by('copies').textContent=all+' spin doublets per charge · first phase '+({'1':'ζ⁻¹','0':'1','-1':'ζ'})[a]+' · '+(vertical?'colour components allowed.':'all eight colour components set to zero.');
+}
+by('twist').addEventListener('input', rows);by('vertical').addEventListener('input', rows);
+by('restoreCount').addEventListener('click',()=>{by('twist').value='1';by('vertical').value='0';rows();});
+rows();
+function spectrum(){
+ const law=by('law').value,n=+by('charge').value, b=+by('axis').value,c0=+by('electric').value,eta=+by('mix').value;
+ if(['axis','electric','mix'].some(id=>by(id).value===''||!by(id).validity.valid)){
+    by('settings').textContent='Adjust the highlighted value.';by('modes').innerHTML='';
+    by('verdict').textContent='Lengths must be between 0.001 and 1,000. Mixing can range from −1,000 to 1,000.';return;
+ }
+ const t=b*b, s=((n-eta/2)/c0)**2, l=.5+.25/t, h=(b+.5/b)**2;
+ const tri=law==='flat'?[l+s,l+s,l+((n+eta/2)/c0)**2]:law==='hodge'?[l+s,l+s,h+s]:[s+l,...[-1,1].map(i=>s+(1+1/t+2*t+i*Math.sqrt(1+8*t))/4)];
+ const f=tri.map(Math.sqrt).sort((x,y)=>x-y), ratio=f[2]/f[1];
+ const diff=(x,y)=>Math.abs(x-y)>Math.max(x,y)*1e-12;
+ const count=1+Number(diff(f[0],f[1]))+Number(diff(f[1],f[2]));
+ by('settings').textContent=({hodge:'Hodge',flat:'Flat frame',rough:'Levi-Civita rough'})[law]+' · n = '+n+' · b/a = '+Number(b.toPrecision(7))+' · c₀/a = '+c0+' · η = '+eta;
+ by('modes').innerHTML='<table><caption>Allowed spin-½ profiles, ordered by frequency</caption><thead><tr><th>Level</th><th>Relative scale</th><th>aκ</th><th>λ<sub>eff</sub>/a</th></tr></thead><tbody>'+f.map((v,j)=>'<tr><th scope="row">'+(j+1)+'</th><td><div class="line"><div style="width:'+(100*v/f[2]).toFixed(5)+'%"></div></div></td><td>'+v.toPrecision(6)+'</td><td>'+(2*pi/v).toPrecision(6)+'</td></tr>').join('')+'</tbody></table>';
+ by('verdict').textContent='3 profiles · '+count+' distinct '+(count===1?'frequency':'frequencies')+' at numerical tolerance · highest / middle = '+ratio.toFixed(5)+'. '+(n===0?(count===3?'Compare the two squared differences with the oscillation data.':'Oscillations require three different masses.'):(count<3?'The charged particles require three distinct masses.':'The measured ratio is about 16.82.'));
+}
+const iv=['law','charge','axis','electric','mix'];
+for (const id of iv)by(id).addEventListener('input',spectrum);
+for(const [tag,vals] of Object.entries({best:['rough',-3,Math.sqrt(3),3,-6],round:['hodge',-3,1,3,0],neutral:['hodge',0,1,3,0],mixed:['rough',-3,1.5,6,-1.4]}))by(tag).addEventListener('click',()=>{iv.forEach((id,i)=>by(id).value=String(vals[i]));spectrum();});
+spectrum();
+by('print').addEventListener('click',()=>window.print());
+let expanded=[];
+window.addEventListener('beforeprint',()=>{expanded=Array.from(document.querySelectorAll('details:not([open])'));expanded.forEach(d=>d.open=true);});
+window.addEventListener('afterprint',()=>{expanded.forEach(d=>d.open=false);});
+scales();
+document.documentElement.classList.add('live');
+})();</script></body></html>

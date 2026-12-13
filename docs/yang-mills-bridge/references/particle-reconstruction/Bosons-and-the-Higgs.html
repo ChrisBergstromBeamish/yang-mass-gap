@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bosons and the Higgs field · Particle Reconstruction 4.5</title><meta name="description" content="A single step on the electric circle connects both quarks and leptons. What must we add for that step to become a physical interaction?">
+<style>:root{color-scheme:light;--ink:#16313f;--muted:#455d67;--teal:#00685e;--rust:#973f22;--rule:#c6d4d1;--paper:#fbfaf6;--mist:#eaf4ef;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.62 var(--serif)}main{width:min(1030px,100% - 56px);margin:34px auto 24px}header{border-top:4px solid var(--ink)}.ridge,.heads,footer,.part,.actions,.key,.buttons,.instack{display:flex;align-items:center;justify-content:space-between;gap:10px}.ridge,.part,.tag,footer{font:700 12px/1.45 var(--ui);text-transform:uppercase;letter-spacing:.105em}.ridge{padding:14px 0 13px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.ridge span:first-child,.tag,.part>span{color:var(--rust)}.part a,footer a{letter-spacing:0;text-transform:none;font-weight:550;font-size:14px}.heads{gap:36px;padding:32px 0 29px}.heads>div{min-width:0}.art{width:28%;max-width:292px;height:auto;flex:none}h1,h2,h3{font-weight:500;letter-spacing:-.026em;text-wrap:balance;line-height:1.1}h1{margin:0 0 21px;font-size:clamp(42px,5.75vw,66px);max-width:20ch;line-height:1.04}h2{font-size:clamp(32px,4.1vw,43px);margin:14px 0 23px}h3{font-size:27px;margin:1.27em 0 13px}.deck{font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--muted);max-width:64ch}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #be671d;outline-offset:4px}p{margin:0 0 .95em}p:last-child{margin-bottom:0}summary,li,p{overflow-wrap:anywhere}sup,sub{font-size:.74em;line-height:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--ink);max-width:100%}nav a{display:flex;gap:12px;font:560 15px/1.42 var(--ui);text-decoration:none;border-bottom:1px solid var(--rule);padding:11px 3px}nav b{font-variant-numeric:tabular-nums;color:var(--rust);font-weight:550}section{max-width:774px;margin:54px auto 0;min-width:0}section+section{border-top:1.5px solid var(--ink);padding-top:21px}.part{color:var(--muted)}aside{padding:18px 22px;margin:24px 0;background:var(--mist);border-left:3px solid var(--teal)}aside strong{color:#0a534e}.theorem{border-top:1px solid var(--teal);border-left:none;padding:21px 24px 22px}.theorem .tag{margin:0 0 9px}.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;line-height:1.82;font-size:1.06em;text-align:center;color:#103f43;padding:13px 20px;background:#eff4f1;overflow-wrap:anywhere;max-width:100%;margin:17px 0 21px;border-radius:4px}aside .eq{background:#ffffffd9;margin:13px 0}.eq:target{outline:2px solid var(--rust)}.eq:first-child{margin-top:0}.scroll{max-width:100%;overflow:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font:15px/1.5 var(--ui);font-variant-numeric:tabular-nums}td,th{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right}thead{background:#e5eee9;line-height:1.36}tbody th{font-weight:600}tbody tr:nth-child(even){background:#ffffffed}th:first-child{text-align:left}td{white-space:nowrap}caption,.small{font:14px/1.56 var(--ui);color:var(--muted)}caption{text-align:left;color:var(--teal);padding:0 0 10px;font-weight:620}details{border:1px solid var(--rule);border-radius:6px;background:#fff;padding:15px 19px;margin:19px 0;font-size:.97em}summary{font:620 16px/1.5 var(--ui);cursor:pointer;color:var(--teal)}details[open]>summary{margin-bottom:16px}details[open]{border-top:2px solid var(--teal)}.plate{padding:21px 24px;background:white;border:1px solid var(--rule);border-top:3px solid var(--teal);margin:25px 0;font:15px/1.54 var(--ui)}.plate figcaption strong{display:block;font:500 26px/1.2 var(--serif);letter-spacing:-.018em;margin:5px 0 16px}.key,.buttons,.actions{flex-wrap:wrap;justify-content:flex-start;gap:10px 21px}.key{font-size:13px;font-weight:550}.key>span{display:flex;align-items:center;gap:7px}
+.goal,.dot{display:inline-block;width:14px;height:14px;background:white;border:2px solid var(--ink);border-radius:100%;flex:none}.dot{width:8px;height:8px;background:var(--teal);border:0}.lower .dot,.dot.brown{background:var(--rust)}#chart{margin:15px 0 8px}.plotrow{display:grid;grid-template-columns:70px 1fr 98px;align-items:center;font-weight:540;height:37px;font-size:14px}.plotrow.lower{color:#76381f}.plotrow:nth-child(4){border-top:1px solid var(--rule)}.plotline{position:relative;height:100%;margin:0 8px}.plotline span,.plotline i,.plotline b{position:absolute}.plotline span{inset-block:0;border-left:1px solid #dae4e2;color:transparent;user-select:none;font-size:0}.plotline b{border-top:3px solid #bdcaca;top:calc(50% - 1.5px)}.plotline i{top:50%;transform:translate(-50%,-50%)}.num,.axis>span{text-align:right;font-variant-numeric:tabular-nums}.axis{height:31px;font-size:12px;color:var(--muted)}.axis .plotline span{color:var(--muted);transform:translateX(-50%);border:0;font-size:12px;top:4px}.actions{padding:11px 0;border-block:1px solid var(--rule);margin:10px 0 15px;font-weight:600}.actions input{flex:1;min-width:90px;accent-color:var(--teal)}.actions output{min-width:3em;font-variant-numeric:tabular-nums}button,input{font:inherit;color:var(--ink);min-width:0;padding:7px 9px;border:1px solid #99b9b4;border-radius:5px}button{cursor:pointer;font-weight:580;font-size:14px;color:var(--teal);background:#f6faf8}button:hover{background:#e3f2ee}.buttons{gap:6px;margin-bottom:13px}.instack{display:grid;grid-template-columns:102px repeat(3,minmax(0,1fr));gap:7px;margin-block:7px}.instack input{font-variant-numeric:tabular-nums;width:100%}.testBtn{margin:3px 0 0;background:var(--teal);color:white}.testBtn:hover{background:#174d47}.diagnosis{margin-top:15px;padding:11px 13px;color:var(--ink);background:#f0f5f4;font-weight:600}.plate .scroll{margin:14px 0}.plate td,.plate th{padding:8px 9px}.plate tbody tr.ok{background:var(--mist);color:#00564f;font-weight:620}
+#sources{font:15px/1.65 var(--ui)}#sources h2{font:500 34px/1.12 var(--serif)}#sources ol{padding-left:24px}#sources li{margin-bottom:14px;padding-left:5px}li::marker{color:var(--teal);font-weight:650}a.cite{white-space:nowrap;text-decoration:none;font:.86em var(--ui);color:var(--teal)}li:target{background:var(--mist)}pre{padding:14px 15px;font:14px/1.64 Consolas,monospace;overflow:auto;background:#f5f7f6;color:var(--ink)}footer{margin-top:42px;padding:14px 0;border-top:1px solid var(--ink);flex-wrap:wrap}.js{display:none}.live .actions,.live .buttons{display:flex}.live form.js{display:block}.live span.js{display:inline}.live button.js{display:inline-block}.print{font-size:12px;padding:5px 10px;border-color:var(--rule);font-weight:600}
+@media(max-width:830px){main{width:calc(100% - 40px);margin-block:19px}.heads{gap:16px}.art{width:25%}.ridge,.part,.tag,footer{font-size:11px}nav{column-gap:16px}}
+@media(max-width:660px){body{font-size:17.7px}.heads{padding-block:25px}.art{display:none}.ridge{align-items:flex-start;gap:9px}.ridge>span{display:block;width:100%}.print{position:absolute;right:20px}.deck{font-size:20px}.part{gap:6px}nav{grid-template-columns:1fr}nav a{font-size:14.5px;padding:10px 0}h1{font-size:42px}h3{font-size:24px}section{margin-top:36px}aside,.theorem{padding:13px 14px}details{padding:12px 13px}summary{font-size:15px}.eq{font-size:1em;padding:12px 10px;text-align:left}.plate{padding:15px 11px}.plate figcaption strong{font-size:24px}.instack{grid-template-columns:repeat(3,minmax(0,1fr))}.instack span{grid-column:1/-1;font-size:13px}.instack input{padding-inline:4px;font-size:14px}.plotrow{grid-template-columns:56px 1fr 72px;font-size:12px;height:33px}.plotline{margin:0 7px}.plotline .goal{width:12px;height:12px}.plotline .dot{width:6px;height:6px}.axis,.axis .plotline span{font-size:10px}.key,.actions{font-size:12px;gap:6px 12px}.actions label{flex-basis:100%}td,th,.plate td,.plate th{padding:8px 6px}table{font-size:13px}.small,caption{font-size:13px}.buttons button{font-size:13px}.plate .scroll{overflow:auto}.plate table{font-size:12px}#sources ol{padding-left:21px}}
+@media(max-width:390px){main{width:calc(100% - 28px)}h1{font-size:37px}.print{right:14px}.ridge{font-size:10px}.part a{font-size:12px}}
+@media print{@page{margin:15mm}body{background:white;color:black;font:11pt/1.43 var(--serif)}main,section{width:100%;max-width:none;margin:0}.heads{padding:15pt 0}.ridge{padding:6pt 0}.art{display:block;width:22%}h1{font-size:32pt}.deck{font-size:14pt}h2{font-size:21pt;margin:10pt 0}h3{font-size:16pt}h1,h2,h3,summary,.part,caption{break-after:avoid}section{margin:17pt 0}nav,footer,.part a,.js,.live .js{display:none!important}aside,.eq,figure,table,tr{break-inside:avoid}.plate,details{padding:8pt}.plate,.small,#sources{font-size:9pt}.eq{font-size:11pt}.plotrow{height:20pt}.plotrow .dot{print-color-adjust:exact}details{border:0;margin:9pt 0;padding:0}details::details-content{display:block;content-visibility:visible}summary{font-size:11pt}.scroll,pre{overflow:visible}pre{font-size:8pt;white-space:pre-wrap}table,th,td,.plate table{font-size:9pt}td,th{padding:5pt}.scroll{margin:8pt 0}p{widows:3;orphans:3}}
+.words td,.words th{white-space:normal;text-align:left;min-width:108px}tbody td:first-child{text-align:left}
+.matrow{display:inline-flex;align-items:center;gap:9px}.matrix{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px 18px;padding:3px 12px;border-inline:1.5px solid #345e57;border-radius:8px;text-align:center}.over{text-decoration:overline}
+.bar{display:grid;grid-template-columns:92px minmax(0,1fr) 125px;gap:10px;align-items:center;min-height:40px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar>span{height:16px;border-radius:3px;background:#e8eeec}.bar i{display:block;height:100%;border-radius:3px;background:var(--teal)}.bar i.meas{background:var(--rust)}.bar b{text-align:right}
+button[aria-pressed="true"]{color:white;background:var(--teal)}
+.balance{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:530}
+.art{width:29%;max-width:296px}
+.sectionmenu{display:flex;justify-content:flex-start;gap:6px 21px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:13px 0;font:550 13px/1.5 var(--ui)}
+.sectionmenu strong{color:var(--rust)}.diagnosis{margin-bottom:12px}
+aside .tag+div,aside .tag+p{margin-top:9px}section p+ul,section p+ol{margin-top:0}section li{margin-bottom:8px}
+@media(min-width:925px){nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:660px){.bar{font-size:13px;gap:6px;grid-template-columns:70px minmax(0,1fr) 100px}.matrix{gap:0 12px;padding:2px 7px}.part a{white-space:nowrap}.words td,.words th{min-width:95px}.sectionmenu{gap:6px 12px;font-size:12px}}
+@media print{.sectionmenu{display:none!important}.bar i,.bar span{print-color-adjust:exact}.eq,figure{break-inside:avoid}td{white-space:normal;overflow-wrap:anywhere}pre{overflow-wrap:anywhere}section .part{break-after:avoid}.plate{font-size:10pt}.art{width:24%}}.sectionmenu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:600 13px/1.55 var(--ui)}
+.sectionmenu a,.sectionmenu strong{white-space:nowrap}.sectionmenu strong{color:var(--rust);font-weight:720}.sectionmenu a{text-decoration:none}.sectionmenu a:hover,.sectionmenu a:focus-visible{text-decoration:underline}
+.sectionmenu+footer{border-top:none}.stepfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:19px 0 14px;border-top:1px solid var(--rule);font:590 14px/1.5 var(--ui)}.stepfoot a:last-child{margin-left:auto}.trailpair{font:500 15px/1.6 var(--ui);border-left:3px solid var(--teal);padding:13px 19px;background:#eaf3ee;margin-top:24px}.trailpair b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+@media(max-width:690px){.sectionmenu{gap:5px 14px;font-size:12px}.trailpair{font-size:14px}.stepfoot{font-size:13px}.stepfoot a:last-child{margin-left:0}}
+@media print{.sectionmenu,.stepfoot{display:none!important}.trailpair{font-size:10pt;break-inside:avoid}}</style></head>
+<body><main><header id="start">
+<div class="ridge"><span>Section 4 &nbsp; / &nbsp; Particle reconstruction</span><span>Geometry, Granularity &amp; Collapse</span><button id="print" class="js print" type="button">Print / PDF</button></div>
+<div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><strong aria-current="page">4.5 &nbsp; Bosons</strong><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div><div class="heads"><div><p class="tag">Article 05 &nbsp; · &nbsp; Bosons</p><h1>The bosons and the Higgs field</h1><p class="deck">A single step on the electric circle connects both quarks and leptons. What must we add for that step to become a physical interaction?</p></div><svg class="art" viewBox="0 0 288 270" font-family="Georgia,serif" role="img" aria-label="The two neutral gauge fields mix into the photon and the Z."><path d="M 60 65 L 225 65" stroke="#00685e" stroke-width="3" stroke-linecap="round"></path><path d="M 60 65 L 225 192" stroke="#973f22" stroke-width="1.7" stroke-linecap="round"></path><path d="M 60 192 L 225 192" stroke="#00685e" stroke-width="3" stroke-linecap="round"></path><path d="M 60 192 L 225 65" stroke="#973f22" stroke-width="1.7" stroke-linecap="round"></path><circle cx="46" cy="65" r="30" fill="#e1efea"></circle><text x="46" y="72" text-anchor="middle" font-size="24" fill="#00685e">B</text><circle cx="46" cy="192" r="30" fill="#e1efea"></circle><text x="46" y="199" text-anchor="middle" font-size="24" fill="#00685e">W³</text><circle cx="239" cy="65" r="30" fill="#e1efea"></circle><text x="239" y="72" text-anchor="middle" font-size="24" fill="#00685e">γ</text><circle cx="239" cy="192" r="30" fill="#e1efea"></circle><text x="239" y="199" text-anchor="middle" font-size="24" fill="#00685e">Z</text><text x="144" y="135" text-anchor="middle" font-size="17" fill="#16313f"></text><text x="144" y="255" text-anchor="middle" font-size="15" fill="#16313f">Neutral field mixing</text></svg></div>
+<nav aria-label="Contents"><a href="#light"><b>01</b>One change of charge</a><a href="#boson-count"><b>02</b>The scalar test</a><a href="#boson-maps"><b>03</b>The weak step</a><a href="#scalar-test"><b>04</b>Light and the Higgs</a><a href="#strong"><b>05</b>Eight gluons</a><a href="#breaking"><b>06</b>Photon, W and Z</a><a href="#boson-data"><b>07</b>Fit and decay rates</a><a href="#invisible"><b>08</b>The invisible width</a><a href="#sources"><b>09</b>Reproduce the tests</a></nav>
+</header><section id="light">
+<div class="part"><span>01 &nbsp; / &nbsp; One change of charge</span><a href="#start">Contents ↑</a></div>
+<h2>Follow a single change of charge</h2>
+<p>Where does the electron in neutron decay get its negative charge? Follow the quark that changes. Measure charge in units of the positive elementary charge. A down quark starts at −⅓ and becomes an up quark at +⅔. The quark has gained exactly one unit. The electron takes away −1 and the antineutrino carries zero. The neutron becomes a proton.</p>
+<p>Now look at the same event from inside the geometry. Picture an electric circle with a mark where the wave begins. Count phase turns as you follow it around. Our signed label <i>n</i> measures charge in thirds of a unit. The down wave has label −1 and the up wave has label +2. The change is +3. Exactly the same step connects an electron at −3 to a neutrino at zero.</p>
+<div class="eq">−1 + 3 = 2 &emsp; and &emsp; −3 + 3 = 0.</div>
+<p>The step connects two <em>sets</em> of patterns. A particular down wave transferred to the upper set can overlap the up, charm and top waves by different amounts. Their overlaps and the energy available in neutron decay determine which transitions can occur. The change in electric charge is fixed throughout.</p>
+<p>We can now ask two questions about the “what” inside a particle. <em>Which pattern can matter sustain?</em> And <em>what can change one pattern into another?</em> In our model an elementary matter pair uses the lowest compatible harmonics on the specified spin, colour and electric paths. The two weak partners must pass the test together. Article 4.6 gives that test. It compares phase changes on internal paths. It does not rank particles by mass or put an upper limit on the frequency of light.</p>
+<p>The geometry also admits higher harmonics. The definition alone tells us neither whether they are physically excited nor what they decay into. In this article we ask what interactions preserve the selected matter waves. A field acting on two waves can carry their <em>difference</em> in winding. Applying the matter test to that field would confuse the two questions.</p>
+<aside class="theorem"><div class="tag">The distinction that makes the construction work</div>
+<p>The internal step says which charge sectors can connect. In neutron decay a virtual W⁻ transfers negative charge from the quark to the electron–antineutrino pair. The quark’s upward step describes the absorption of a W⁺ or the emission of a W⁻. At sufficient energy an experiment can produce a real W with three polarizations. The Standard Model gauge and Higgs fields supply the propagation, couplings and masses used here.</p></aside>
+<p>There is a sharp reason to make the distinction. The original scalar wave law of Article 4.1 would make the W heavier than the Z for every allowed positive invariant metric. The Higgs calculation gives the opposite ordering for a nonzero hypercharge coupling. We use both measured masses as inputs and then test a decay rate that we left out of the fit.</p>
+<h3>The space used here</h3>
+<p>The internal point has three rotation directions in SU(2), eight colour directions in SU(3) and an electric angle θ in U(1). Write ζ = exp(2π<i>i</i>/3). Identify points related by right multiplication by either of the following returns or any product of them.</p>
+<div class="eq"><i>h</i>₁ = (diag(ζ, ζ⁻¹), ζ<i>I</i>₃, 1), &nbsp; <i>h</i>₂ = (<i>I</i>₂, ζ<i>I</i>₃, ζ).</div>
+<p>Here <i>I</i> denotes an identity matrix. The covering group is <i>G</i>, the finite return group is <i>H</i> and the resulting space is <i>X</i>. Electric charge in units of positive <i>e</i> is <i>q</i> = <i>n</i>/3. Spin rotations act on the orientation of a particle. Weak rotations act on its choice of partner. They are different actions, even though both use the same SU(2) algebra.</p>
+<p class="small">For a short route, follow the <a href="#boson-count">mass ordering</a>, the <a href="#scalar-test">photon</a>, the <a href="#breaking">neutral fields</a> and the <a href="#invisible">decay experiment</a>.</p>
+</section>
+<section id="boson-count">
+<div class="part"><span>02 &nbsp; / &nbsp; The scalar test</span><a href="#start">Contents ↑</a></div>
+<h2>Can the same scalar waves represent the bosons?</h2>
+<p>As a trial, give each boson one scalar profile on <i>X</i> = <i>G</i>/<i>H</i> and let left rotations carry its spin. Choose any positive <i>G</i>-invariant metric. If Δ is the nonnegative scalar Laplacian and κ² its eigenvalue, use the original rule <i>E</i>² = (ℏ<i>v</i><sub>int</sub>)²κ² for the squared rest energy, with a common internal wave speed <i>v</i><sub>int</sub>. This trial can be rejected using the W and Z alone.</p>
+<p>For both the colour singlet and octet, the colour centre acts trivially. The two returns therefore require the electric weight <i>n</i> and twice the right spin projection <i>k</i> each to be divisible by three. Among the spin-one rows −2, 0, 2 only zero survives. Every right colour component then gives one copy of the entire left multiplet.</p>
+<div class="scroll"><table class="words">
+<caption>Testing internal labels against the <a href="https://pdg.lbl.gov/2026/tables/rpp2026-sum-gauge-higgs-bosons.pdf">PDG gauge and Higgs boson table</a>. For massless particles the spin-one row is a trial assignment.</caption>
+<thead><tr><th>Candidate</th><th>(Spin, colour, <i>n</i>)</th><th>Scalar profiles</th><th>Physical target</th></tr></thead>
+<tbody>
+<tr><td>Photon and Z</td><td>(1, 1, 0)</td><td>One shared multiplet</td><td>A massless photon and a separate massive Z</td></tr>
+<tr><td>W⁺ and W⁻</td><td>(1, 1, ±3)</td><td>One per sign</td><td>A conjugate charged pair</td></tr>
+<tr><td>Gluons</td><td>(1, 8, 0)</td><td>Eight copies of a spin-one octet</td><td>One adjoint gauge field with eight colour components</td></tr>
+<tr><td>Physical Higgs</td><td>(0, 1, 0)</td><td>One constant</td><td>A massive neutral scalar</td></tr>
+</tbody></table></div>
+<p>An octet copy already contains all eight colours. The scalar count gives 8 × 3 × 8 = 192 complex amplitudes before any reality condition. Nor can a nonconstant scalar profile have zero cost. On connected <i>X</i>, ⟨<i>f</i>, Δ<i>f</i>⟩ = ‖d<i>f</i>‖² vanishes only on constants. The one constant has the Higgs labels but gives zero rest energy.</p>
+<aside class="theorem"><div class="tag">The mass ordering is reversed</div>
+<p>Let α = <i>M</i>₁₁ = <i>M</i>₂₂ and <i>M</i><sub>EE</sub> denote entries of the inverse metric in the normalized spin and electric frame. The first return rotates the transverse spin plane by a nontrivial third-turn and fixes all the other directions in the tangent frame. Invariance forces equal coefficients in that plane and zero cross terms from the plane to its complement. On the surviving spin-one row the transverse cost is α[<i>j</i>(<i>j</i> + 1) − (<i>k</i>/2)²] = 2α. The axial spin and colour generators annihilate this colour singlet row. Even allowing every remaining metric cross term,</p>
+<div class="eq">κ²(1, 1, <i>n</i>) = 2α + <i>n</i>²<i>M</i><sub>EE</sub>,<br>
+<i>E</i><sub>W</sub>² − <i>E</i><sub>Z</sub>² = 9(ℏ<i>v</i><sub>int</sub>)²<i>M</i><sub>EE</sub> &gt; 0.</div>
+<p>Using the tabulated W and Z mass parameters, 80.3625 and 91.1879 GeV in units with <i>c</i> = 1, gives approximately <strong>−1,857 GeV²</strong>. The sign rules out this common free scalar law even if we reserve the neutral row entirely for the Z.</p></aside>
+<p>The same trial gives a neutral octet the spin cost 2α plus a positive colour cost. A colour vector annihilated by every generator would be a singlet. This tests a proposed internal mass term against the unbroken gauge symmetry of <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-qcd.pdf">QCD</a>. There is no isolated gluon at rest whose mass could be measured this way.</p>
+</section>
+<section id="boson-maps">
+<div class="part"><span>03 &nbsp; / &nbsp; The weak step</span><a href="#start">Contents ↑</a></div>
+<h2>Can the weak step act on the whole charge tower?</h2>
+<p>A down-type wave and its up-type partner share their spin row and three right colour rows. An electron and a neutral partner share their three allowed one-form directions. We can therefore identify the two ends of a pair without moving any of these directions. The electric step changes only the charge label.</p>
+<h3>What the interaction carries</h3>
+<p>Suppose two patterns acquire factors exp(<i>im</i><sub>in</sub>φ) and exp(<i>im</i><sub>out</sub>φ) under an internal rotation. A map from one to the other transforms on its output and by the inverse on its input. Its phase number is their difference.</p>
+<div class="eq">|out⟩⟨in| &nbsp; ↦ &nbsp; exp(<i>i</i>(<i>m</i><sub>out</sub> − <i>m</i><sub>in</sub>)φ) |out⟩⟨in|.</div>
+<p>For the electric step that difference is +3 on the full electric circle. On the combined colour and electric trip of Article 4.6, a third of an electric turn is accompanied by a colour turn. The colour contributions of the two partners cancel in the difference. The step then makes precisely one turn. Repeating the trip repeats the same phase change.</p>
+<h3>One electric step and one half-turn</h3>
+<p>Let <i>N</i> = <i>i</i>∂<sub>θ</sub>, with eigenvalue <i>n</i> on exp(−<i>in</i>θ). Hence <i>q</i> = <i>N</i>/3. The positive phase convention above refers to <em>acting</em> on the wave by the inverse rotation of its argument. Multiplication by <i>T</i> = exp(−3<i>i</i>θ) respects both returns and obeys [<i>N</i>, <i>T</i>] = 3<i>T</i>. It raises the label by three. Its inverse lowers it. Both operations together allow unlimited steps. How can a weak doublet stop at just two states?</p>
+<p>As an experiment extend the three selected profiles at each end to all electric weights allowed by the returns, keeping the same spin, colour, copy space and norm. This infinite sequence is the charge tower. Require every member to belong to a doublet. Put the odd weights at the lower ends. This extra choice reproduces the observed particle orientation. The mixed-path calculation of Article 4.6 can be made before imposing it.</p>
+<p>Use the half-turn <i>R</i><sub>π</sub>, acting by θ ↦ θ + π. Its eigenvalue is (−1)<sup><i>n</i></sup>, so <i>R</i><sub>π</sub> anticommutes with <i>T</i>. Set <i>P</i><sub>o</sub> = (1 − <i>R</i><sub>π</sub>)/2 and <i>P</i><sub>e</sub> = (1 + <i>R</i><sub>π</sub>)/2. On the proposed left-handed matter channels define</p>
+<div class="eq"><i>T</i>₊ = <i>TP</i><sub>o</sub>, &emsp; <i>T</i>₋ = <i>T</i>₊†, &emsp; <i>T</i>₃ = <i>R</i><sub>π</sub>/2.</div>
+<p>Now <i>T</i>₊<i>T</i>₋ = <i>P</i><sub>e</sub> and <i>T</i>₋<i>T</i>₊ = <i>P</i><sub>o</sub>. Thus [<i>T</i>₊, <i>T</i>₋] = 2<i>T</i>₃ and [<i>T</i>₃, <i>T</i>±] = ±<i>T</i>±. Also [<i>q</i>, <i>T</i>±] = ±<i>T</i>±. This gives a weak SU(2) commuting with spin and colour. In the convention <i>q</i> = <i>T</i>₃ + <i>Y</i>, the hypercharge <i>Y</i> is constant on each pair.</p>
+<div class="scroll"><table>
+<caption>The construction acts on every permitted charge, <i>r</i> ∈ ℤ. The familiar pairs occur at <i>r</i> = 0.</caption>
+<thead><tr><th>Matter</th><th>Lower <i>n</i></th><th>Upper <i>n</i></th><th><i>Y</i></th></tr></thead>
+<tbody>
+<tr><td>Quarks</td><td>−1 + 6<i>r</i></td><td>2 + 6<i>r</i></td><td>⅙ + 2<i>r</i></td></tr>
+<tr><td>Leptons</td><td>−3 + 6<i>r</i></td><td>6<i>r</i></td><td>−½ + 2<i>r</i></td></tr>
+</tbody></table></div>
+<p>On the selected charges the odd and even projectors agree exactly with the lower and upper projectors. Away from them the half-turn continues pairing states. For example, it pairs a lepton of charge +<i>e</i> in this tower with one of charge +2<i>e</i>. An added level <i>r</i> with all three quark and lepton copies contributes 9(⅙ + 2<i>r</i>) + 3(−½ + 2<i>r</i>) = 24<i>r</i> to the mixed weak–hypercharge sum. Opposite levels cancel this particular test. The algebra by itself supplies no reason to retain only <i>r</i> = 0.</p>
+<p>The positive lepton at <i>r</i> = 1 in this table has the original field’s return phase. The positron belongs to the conjugate field, with conjugate phase. For each Hermitian generator <i>A</i> the conjugate representation uses −<i>A</i>*, where the star denotes entrywise complex conjugation. This reverses the diagonal weights.</p>
+<p>We assign the particle doublets to left-handed spacetime fields. On right-handed weak singlets the three weak generators vanish. Odd and even electric weights distinguish the ends of a pair. They say nothing about which chirality participates. The mirror comparison in Article 4.6 uses polarized scattering to test that choice.</p>
+<details><summary>What forces the alternation, and where locality enters</summary>
+<p>Suppose all weights on a tower must form doublets and the raising map is a single step <i>T a</i>(<i>N</i>) acting alike on every copy. In a sum of doublets <i>T</i>₊² = 0 and <i>T</i>₊<i>T</i>₋ + <i>T</i>₋<i>T</i>₊ = <i>I</i>. Hence</p>
+<div class="eq"><i>a</i><sub><i>n</i></sub><i>a</i><sub><i>n</i>+3</sub> = 0, &emsp; |<i>a</i><sub><i>n</i></sub>|² + |<i>a</i><sub><i>n</i>−3</sub>|² = 1.</div>
+<p>The magnitudes alternate between zero and one. Choosing which neighbours pair fixes the alternation. We chose unit phases on the active links. The return tests alone impose neither the doublet condition nor this pairing.</p>
+<p>The half-turn samples the field at two distinct internal points. No polynomial in <i>N</i> gives this filter on the entire tower, since it would have infinitely many roots. One can instead identify the two points and store (<i>P</i><sub>e</sub><i>F</i>, <i>TP</i><sub>o</sub><i>F</i>) there. Both entries are even, and adding the first to <i>T</i>† times the second recovers <i>F</i>. On this smaller space the raising map transfers the lower entry to the upper one. It remains nonlocal on the original <i>X</i>.</p>
+</details>
+<aside><strong>One pair or the whole tower?</strong> If only the selected pair must carry the weak algebra, there is a local alternative. Write <i>x</i> = (<i>n</i> − <i>l</i>)/3, where <i>l</i> is the lower weight. Multiply the upward step by 1 − <i>x</i>² and take its adjoint for the reverse step. At <i>x</i> = 0 the amplitude is one. Its zeros at −1 and 1 close both exits. This agrees with the half-turn on the chosen pair. At <i>x</i> = 2 it gives −3, while the half-turn gives +1. The quadratic protects one pair and fails as a weak symmetry of the entire tower. Article 4.6 proves the precise result. Neither prescription by itself removes a higher harmonic from the space of possible waves.</aside>
+<h3>Charged, neutral and colour currents</h3>
+<p>Absorbing a W⁺ sends a down-type quark to the up-type sector and a charged lepton to its neutral sector. The map acts identically on copies in the transported basis. Changing to mass bases inserts the relative unitary matrices. The reverse W⁻ maps are the adjoints.</p>
+<p>With the <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf">Standard Model neutral-field rotation</a>, the photon and Z couple to <i>q</i> and <i>T</i>₃ − sin²θ<sub>W</sub> <i>q</i>, respectively, up to their overall couplings. Both act as multiples of the identity within each fixed charge and chirality here. Unitary changes of mass basis preserve that identity, so these tree-level currents remain diagonal. The eight traceless Hermitian colour generators act on the left quark colour index and vanish on leptons. They commute with the weak maps and leave the three copy indices alone.</p>
+</section>
+<section id="scalar-test">
+<div class="part"><span>04 &nbsp; / &nbsp; Light and the Higgs</span><a href="#start">Contents ↑</a></div>
+<h2>Can light travel without an internal matter wave?</h2>
+<p>The matrices specify changes of a matter profile. A gauge potential also compares local frames at neighbouring spacetime points. For a derivative ∂<sub>μ</sub> − <i>i</i>𝒜<sub>μ</sub> to transform consistently under ψ ↦ <i>g</i>(<i>x</i>)ψ, the connection must transform as</p>
+<div class="eq">𝒜′<sub>μ</sub> = <i>g</i>𝒜<sub>μ</sub><i>g</i>⁻¹ − <i>i</i>(∂<sub>μ</sub><i>g</i>)<i>g</i>⁻¹.</div>
+<p>The derivative of the frame change distinguishes the connection from a matter profile. The matrices alone supply no propagation law.</p>
+<h3>Light with no occupied matter orbit</h3>
+<p>In our geometry a free photon has no persistent standing wave in a matter profile of the “what”. Its electromagnetic field can have nonzero amplitude, energy, momentum and polarization in spacetime. A charged wave can emit or absorb it through the electric current. In a cavity the electromagnetic wave itself can form a standing pattern set by the mirrors. That pattern occupies ordinary space.</p>
+<p>This distinction has a precise limit. The absence of an occupied matter profile does not by itself identify the photon. Other gauge fields also act on matter. The photon is singled out by the unbroken electric generator and its coupling to charge. A proposed mechanism for collapse or emission would still have to reproduce those properties.</p>
+<p>For a free Maxwell wave of null four-momentum <i>p</i>, polarization obeys <i>p</i>·ε = 0 with ε equivalent to ε + ξ<i>p</i>. The constraint and gauge freedom leave two transverse polarizations. Their circular combinations have <a href="https://www.physics.rutgers.edu/~shapiro/613/lects/lect11_2.pdf#page=2">helicities +1 and −1</a>. There is no photon rest frame. A massive spin-one particle has three physical spin projections in its rest frame. This difference comes from the spacetime dynamics. Empty internal matter coordinates alone do not imply Maxwell’s equations.</p>
+<h3>A scalar doublet tests the proposed symmetry</h3>
+<p>To represent a Higgs doublet use the profiles 1 and <i>T</i> = exp(−3<i>i</i>θ). The former is neutral and the latter has charge +1. The Higgs assignment is a separate input. Here the lower weight 0 is even and the upper weight 3 is odd. Interchange the parity projectors, giving <i>T</i>₊ = <i>TP</i><sub>e</sub> and <i>T</i>₃ = −<i>R</i><sub>π</sub>/2. The doublet (<i>T</i>, 1) has <i>Y</i> = ½. In an interaction the charged spacetime coefficient multiplies the step <i>T</i> once. A second shift in the same term would transfer two charge units.</p>
+<p>There is an immediate consistency check. The bare scalar Laplacian annihilates 1 but gives 9<i>M</i><sub>EE</sub> on the other entry. Consequently [Δ, <i>T</i>₊]1 = 9<i>M</i><sub>EE</sub><i>T</i> ≠ 0. That energy already distinguishes the two directions before any vacuum has been chosen. A gauge-invariant Higgs theory needs a compatible energy law and a potential. The physical neutral scalar’s mass must follow from that additional dynamics.</p>
+</section>
+<section id="strong">
+<div class="part"><span>05 &nbsp; / &nbsp; Eight gluons</span><a href="#start">Contents ↑</a></div>
+<h2>What makes a colour wave a gluon?</h2>
+<p>Ask how many ways there are to change a three-component colour wave. A linear map has three possible outputs for each of three inputs. One combination, the identity, acts equally on every colour. The other eight directions make the traceless part. For an SU(3) transformation the identity direction drops out because the determinant must stay one.</p>
+<p>For example, turn the red colour phase forward by φ and blue backward by φ. A map from blue to red picks up exp(2<i>i</i>φ), by the phase difference rule. The second harmonic here is compatible with two matter waves that each use only the first harmonic. The matrix |red⟩⟨blue| is a complex combination of two Hermitian generators. Under all colour rotations the traceless matrices transform together as an octet. This is why excluding an octet of elementary matter can leave all eight gluon directions intact.</p>
+<p>Choose a basis for the three colours at one spacetime point. At a neighbouring point choose a different basis. To compare the two quark amplitudes we need a rule for transporting colour between the points. Requiring the physics to be independent of these local choices leads to a gauge connection. Its curvature measures the mismatch after transport around a small spacetime loop.</p>
+<p>This is an additional physical law. A list of internal harmonics supplies possible transformation properties. To obtain the Standard Model interactions we now impose local SU(3)<sub>c</sub> × SU(2)<sub>L</sub> × U(1)<sub>Y</sub> symmetry, with the usual gauge kinetic terms. Weak SU(2)<sub>L</sub> acts on the members of a left-handed weak doublet. Spatial rotations act on spin. They commute. For example, the weak raising operator takes a left-handed electron into its neutrino partner without raising its spin projection.</p>
+<p>Use ℏ = <i>c</i> = 1 and Hermitian generators. With colour generators <i>t</i><sup>a</sup>, weak generators <i>T</i><sub>i</sub> and hypercharge <i>Y</i>, the derivative on a matter field is</p>
+<div class="eq"><i>D</i><sub>μ</sub> = ∂<sub>μ</sub> − <i>i</i>𝒜<sub>μ</sub>,<br>
+𝒜<sub>μ</sub> = <i>g</i><sub>s</sub><i>t</i><sup>a</sup><i>G</i><sup>a</sup><sub>μ</sub> + <i>gT</i><sub>i</sub><i>W</i><sup>i</sup><sub>μ</sub> + <i>g</i>′<i>YB</i><sub>μ</sub>.</div>
+<p>Repeated indices are summed. A local transformation <i>U</i>(<i>x</i>) requires <i>D</i>′<sub>μ</sub> = <i>U D</i><sub>μ</sub><i>U</i>† so the derivative transforms with the matter field. This fixes the transformation of the connection, including a derivative of <i>U</i>. The commutator [<i>D</i><sub>μ</sub>, <i>D</i><sub>ν</sub>] gives the field strengths. For colour, [<i>t</i><sup>a</sup>, <i>t</i><sup>b</sup>] = <i>if</i><sup>abc</sup><i>t</i><sup>c</sup> gives</p>
+<div class="eq"><i>G</i><sup>a</sup><sub>μν</sub> = ∂<sub>μ</sub><i>G</i><sup>a</sup><sub>ν</sub> − ∂<sub>ν</sub><i>G</i><sup>a</sup><sub>μ</sub> + <i>g</i><sub>s</sub><i>f</i><sup>abc</sup><i>G</i><sup>b</sup><sub>μ</sub><i>G</i><sup>c</sup><sub>ν</sub>.</div>
+<p>The weak field strength has the same form with <i>g</i> and the three-index alternating tensor. The hypercharge field strength has only the two derivatives. For each factor take the kinetic density −¼<i>F</i><sup>a</sup><sub>μν</sub><i>F</i><sup>aμν</sup>, omitting the index <i>a</i> for hypercharge. Squaring the colour expression forces three-gluon and four-gluon interactions with strengths proportional to <i>g</i><sub>s</sub> and <i>g</i><sub>s</sub>². The same <i>g</i><sub>s</sub> appears in the quark derivative. These are tests of a proposed wave interaction.</p>
+<p>A traceless Hermitian three-by-three matrix has two independent diagonal entries and three complex off-diagonal entries. This gives eight real gluon fields in one adjoint multiplet. Colour remains unbroken in the construction below. The gluons have no gauge boson mass term, although confinement prevents their observation as isolated particles. See the <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-qcd.pdf#page=1">PDG review of quantum chromodynamics, §9.1</a>. Our choice of sign in <i>D</i><sub>μ</sub> fixes the sign of the nonlinear term.</p>
+<details><summary>A colour factor that the interactions must reproduce</summary>
+<p>Normalize the triplet generators by tr(<i>t</i><sup>a</sup><i>t</i><sup>b</sup>) = δ<sup>ab</sup>/2. Adding the identity direction to the eight traceless matrices completes an orthogonal matrix basis. Removing it again gives, for any three-by-three matrix <i>X</i>,</p>
+<div class="eq">∑<sub>a</sub> <i>t</i><sup>a</sup><i>X t</i><sup>a</sup> = ½ tr(<i>X</i>)<i>I</i>₃ − <i>X</i>/6.</div>
+<p>Putting <i>X</i> = <i>I</i>₃ gives the quark colour factor ∑<sub>a</sub> (<i>t</i><sup>a</sup>)² = (4/3)<i>I</i>₃. On a traceless <i>X</i>, expanding ∑<sub>a</sub> [<i>t</i><sup>a</sup>, [<i>t</i><sup>a</sup>, <i>X</i>]] gives 3<i>X</i>. Thus the gluon and quark quadratic colour factors have ratio 9/4. A common rescaling of the interaction cannot change it.</p>
+</details>
+</section>
+<section id="breaking">
+<div class="part"><span>06 &nbsp; / &nbsp; Photon, W and Z</span><a href="#start">Contents ↑</a></div>
+<h2>Why one neutral wave stays massless</h2>
+<p>The two neutral electroweak fields are <i>W</i>³ and <i>B</i>. Superscripts 1, 2 and 3 on <i>W</i> label field components. A particular combination becomes the photon because the Higgs vacuum is insensitive to it. The orthogonal combination becomes the Z. We can find both by applying the derivative to a single constant field.</p>
+<p>Introduce a colour-singlet complex scalar doublet Φ with <i>Y</i> = ½ and <i>T</i><sub>i</sub> = σ<sub>i</sub>/2, with σ<sub>i</sub> the Pauli matrices. Write <i>q</i> = <i>Q</i>/<i>e</i> = <i>T</i><sub>3</sub> + <i>Y</i>, so the two components have charges +1 and 0. The internal electric label after symmetry breaking is <i>n</i> = 3<i>q</i>. Both components have the same hypercharge. Use</p>
+<div class="eq">ℒ<sub>Φ</sub> = (<i>D</i><sub>μ</sub>Φ)†<i>D</i><sup>μ</sup>Φ − λ(Φ†Φ − <i>v</i>²/2)², &emsp; λ &gt; 0.<br>
+Φ = (0, (<i>v</i> + <i>h</i>)/√2)ᵀ &emsp; in unitary gauge.</div>
+<p>Here <i>v</i> is the electroweak vacuum scale in GeV. The lower component has <i>T</i><sub>3</sub> = −½, so <i>q</i> annihilates the vacuum. The upper component of <i>D</i><sub>μ</sub>Φ contains the combination <i>W</i>¹ − <i>iW</i>². Its lower component contains <i>gW</i>³ − <i>g</i>′<i>B</i>. Squaring, with spacetime indices contracted, gives the vector terms</p>
+<div class="eq">(<i>v</i> + <i>h</i>)²/8 × {<i>g</i>²[(<i>W</i>¹)² + (<i>W</i>²)²] + (<i>gW</i>³ − <i>g</i>′<i>B</i>)²}.</div>
+<p>In the ordered basis (<i>W</i>³, <i>B</i>) the neutral mass-squared matrix is the outer product (<i>v</i>²/4) <i>u u</i>ᵀ with <i>u</i> = (<i>g</i>, −<i>g</i>′)ᵀ. It has rank one. Its null vector is proportional to (<i>g</i>′, <i>g</i>)ᵀ. Write <i>s</i><sub>W</sub> = sin θ<sub>W</sub>, <i>c</i><sub>W</sub> = cos θ<sub>W</sub> and tan θ<sub>W</sub> = <i>g</i>′/<i>g</i>.</p>
+<div class="scroll"><table>
+<caption>Fields with definite mass at tree level</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">Combination</th><th scope="col">Mass squared</th></tr></thead>
+<tbody>
+<tr><th scope="row">Photon <i>A</i></th><td><i>s</i><sub>W</sub><i>W</i>³ + <i>c</i><sub>W</sub><i>B</i></td><td>0</td></tr>
+<tr><th scope="row">Z</th><td><i>c</i><sub>W</sub><i>W</i>³ − <i>s</i><sub>W</sub><i>B</i></td><td>(<i>g</i>² + <i>g</i>′²)<i>v</i>²/4</td></tr>
+<tr><th scope="row">W⁺ and W⁻</th><td>(<i>W</i>¹ ∓ <i>iW</i>²)/√2</td><td><i>g</i>²<i>v</i>²/4</td></tr>
+<tr><th scope="row">Higgs boson <i>h</i></th><td>Radial fluctuation of Φ</td><td>2λ<i>v</i>²</td></tr>
+</tbody></table></div>
+<p>Subtracting the two vector masses squared gives <i>m</i><sub>W</sub>² − <i>m</i><sub>Z</sub>² = −<i>g</i>′²<i>v</i>²/4. Any nonzero real hypercharge coupling makes it negative. This reverses the failed scalar result before either measured mass is used. The fit below fixes the size of the difference.</p>
+<p>The scalar mass follows from the quadratic term λ<i>v</i>²<i>h</i>² in the potential. The same replacement <i>v</i> → <i>v</i> + <i>h</i> fixes the couplings to W and Z. For instance the coefficient of <i>hW</i>⁺<i>W</i>⁻ is 2<i>m</i><sub>W</sub>²/<i>v</i>. Fitting a frequency without reproducing that coupling leaves an independent test open. The <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf#page=2">PDG electroweak review, §10.1</a> gives the field rotation and masses. Our λ denotes the coefficient of (Φ†Φ)².</p>
+<h3>Which currents do the waves see?</h3>
+<p>Insert the inverse rotation into the derivative. The photon couples with <i>e q</i>, where <i>e</i> = <i>g s</i><sub>W</sub> = <i>g</i>′<i>c</i><sub>W</sub>. The Z couples with (<i>g</i>/<i>c</i><sub>W</sub>)(<i>T</i><sub>3</sub> − <i>s</i><sub>W</sub>²<i>q</i>) on each chiral field. Thus both chiralities of the electron have identical electric charge but only the left-handed electron has a nonzero weak isospin. A left-handed neutrino couples to the Z despite being electrically neutral.</p>
+<p>The charged terms in 𝒜<sub>μ</sub> are (<i>g</i>/√2)(<i>T</i>₊<i>W</i>⁺<sub>μ</sub> + <i>T</i>₋<i>W</i>⁻<sub>μ</sub>), with <i>T</i><sub>±</sub> = <i>T</i><sub>1</sub> ± <i>iT</i><sub>2</sub>. Since [<i>q</i>, <i>T</i><sub>±</sub>] = ±<i>T</i><sub>±</sub>, each weak step changes <i>n</i> by three in magnitude. The weak singlets have no such step. This ties the allowed charge transfer to a specific current and coupling strength.</p>
+<h3>Where did the longitudinal polarizations come from?</h3>
+<p>A free massless gauge wave has four potential components. The condition <i>p</i>·ε = 0 leaves three, and the equivalence ε ∼ ε + ξ<i>p</i> removes one more. A massive vector has three physical polarizations. Three independent changes of the Higgs vacuum orientation, the would-be Goldstone fields, supply the longitudinal modes of W⁺, W⁻ and Z. The radial mode remains as the physical Higgs boson.</p>
+<div class="eq">Before alignment &nbsp; 4 × 2 + 4 = 12,<br>
+after alignment &nbsp; 2 + 3 × 3 + 1 = 12.</div>
+<p>This counts electroweak propagating degrees of freedom. The eight gluons contribute another sixteen transverse polarizations in perturbation theory. The equality of the first count to the number of internal coordinates is numerical. A map between those spaces would require a separate derivation. Gravity is outside this gauge-field calculation.</p>
+</section>
+<section id="boson-data">
+<div class="part"><span>07 &nbsp; / &nbsp; Fit and decay rates</span><a href="#start">Contents ↑</a></div>
+<h2>Fit four inputs and test a decay</h2>
+<p>At momenta small compared with the W mass, exchanging a W between two left-handed currents gives the effective interaction measured in muon decay. In the conventional normalization,</p>
+<div class="eq"><i>G</i><sub>F</sub>/√2 = <i>g</i>²/(8<i>m</i><sub>W</sub>²) = 1/(2<i>v</i>²).</div>
+<p>Take four inputs from the 2026 Particle Data Group <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-phys-constants.pdf">physical constants</a> and <a href="https://pdg.lbl.gov/2026/tables/rpp2026-sum-gauge-higgs-bosons.pdf">gauge and Higgs boson tables</a>. Use the quoted resonance masses directly in the lowest-order formulas. The right column uses the central inputs cumulatively.</p>
+<div class="scroll"><table>
+<caption>Electroweak inputs and the parameters they fix at tree level</caption>
+<thead><tr><th scope="col">Input</th><th scope="col">Measured value</th><th scope="col">Inferred parameter</th></tr></thead>
+<tbody>
+<tr><th scope="row"><i>G</i><sub>F</sub></th><td>1.1663785(6) × 10⁻⁵ GeV⁻²</td><td><i>v</i> = (√2 <i>G</i><sub>F</sub>)<sup>−½</sup> = 246.2197 GeV</td></tr>
+<tr><th scope="row"><i>m</i><sub>W</sub></th><td>80.3625 ± 0.0077 GeV</td><td><i>g</i> = 2<i>m</i><sub>W</sub>/<i>v</i> = 0.65277</td></tr>
+<tr><th scope="row"><i>m</i><sub>Z</sub></th><td>91.1879 ± 0.0020 GeV</td><td><i>g</i>′ = 2√(<i>m</i><sub>Z</sub>² − <i>m</i><sub>W</sub>²)/<i>v</i> = 0.35005</td></tr>
+<tr><th scope="row"><i>m</i><sub>H</sub></th><td>125.13 ± 0.11 GeV</td><td>λ = <i>m</i><sub>H</sub>²/(2<i>v</i>²) = 0.12914</td></tr>
+</tbody></table></div>
+<p>These values give <i>s</i><sub>W</sub>² = 1 − <i>m</i><sub>W</sub>²/<i>m</i><sub>Z</sub>² = 0.22334 and <i>e</i> = 0.30849 at this order. The strong coupling requires a separate input. At scale <i>m</i><sub>Z</sub>, α<sub>s</sub> = 0.1180 ± 0.0009 gives <i>g</i><sub>s</sub> = √(4πα<sub>s</sub>) ≈ 1.218. These electroweak relations use no quark Yukawa couplings evaluated at 1 TeV. Relating the two calculations beyond tree level requires matching conventions and evolution between scales.</p>
+<h3>How many light neutral waves does the Z see?</h3>
+<p>A partial width Γ measures the decay rate into a specified channel, expressed in energy units. We used the Z mass and left out its decay width. The comparison tests a consequence of the assumed Standard Model couplings. Any theory with the same light fields and couplings gives the same tree-level result. For a nearly massless colour-singlet fermion <i>f</i> with a left-handed doublet component and no right-handed weak isospin, define <i>g</i><sub>V</sub> = <i>T</i><sub>3L</sub> − 2<i>q s</i><sub>W</sub>² and <i>g</i><sub>A</sub> = <i>T</i><sub>3L</sub>. The lowest-order two-body result is</p>
+<div class="eq">Γ(Z → <i>f</i> <span style="text-decoration:overline"><i>f</i></span>) = <i>G</i><sub>F</sub><i>m</i><sub>Z</sub>³ (<i>g</i><sub>V</sub>² + <i>g</i><sub>A</sub>²) / (6√2 π).</div>
+<details><summary>How the coupling becomes a width</summary>
+<p>The Z vertex is proportional to κγ<sup>μ</sup>(<i>g</i><sub>V</sub> − <i>g</i><sub>A</sub>γ⁵) with κ = <i>g</i>/(2<i>c</i><sub>W</sub>). For massless final fermions the current is conserved. The longitudinal momentum term in the polarization sum drops out. The vector and axial spin traces give the same contribution, and their antisymmetric interference vanishes against the symmetric polarization sum. Using 2<i>p</i>₁·<i>p</i>₂ = <i>m</i><sub>Z</sub>² and averaging over the three initial spin states gives</p>
+<div class="eq">⟨|ℳ|²⟩ = (4/3)κ²<i>m</i><sub>Z</sub>² (<i>g</i><sub>V</sub>² + <i>g</i><sub>A</sub>²).</div>
+<p>The integrated two-body phase space gives Γ = ⟨|ℳ|²⟩/(16π<i>m</i><sub>Z</sub>). Substituting κ² = √2 <i>G</i><sub>F</sub><i>m</i><sub>Z</sub>² gives the stated expression.</p>
+</details>
+<p>For an active neutrino both couplings equal ½. Each light species contributes 165.88 MeV. Three give <strong>497.65 MeV</strong> and four would give <strong>663.54 MeV</strong>. The <a href="https://pdg.lbl.gov/2026/tables/rpp2026-sum-gauge-higgs-bosons.pdf#page=2">PDG summary table</a> gives 499.3 ± 1.5 MeV for the invisible width. A fourth light species with full standard coupling would add far too much. The same formula gives 83.89 MeV for one charged lepton, compared with 83.984 ± 0.086 MeV assuming lepton universality.</p>
+<aside class="theorem"><div class="tag">A test for extra internal modes</div>
+<p>Suppose the light neutral Dirac modes have a matrix <i>C</i> of left-handed Z couplings in units of the standard neutrino coupling. For negligible masses and no other invisible decays, each distinguishable pair contributes a rate proportional to |<i>C</i><sub>ij</sub>|². Sum over all pairs, including different final species.</p>
+<div class="eq">Γ<sub>inv</sub> / Γ<sub>ν,1</sub> = ∑<sub>i,j</sub> |<i>C</i><sub>ij</sub>|² = tr(<i>C</i>†<i>C</i>).</div>
+<p>If <i>C</i> = <i>U</i>†<i>P U</i> for a unitary change of basis and a projector <i>P</i> onto three active directions, then <i>C</i>² = <i>C</i> and the trace is three. This holds even with extra sterile directions if every mixed mode is light and accessible. A proposed geometry must supply the coupling matrix. Merely counting neutral eigenfunctions cannot decide this test.</p></aside>
+<details><summary>Why the numerical agreement has limits</summary>
+<p>Decay widths are extracted from data using fitted line shapes and assumptions about the channels. The <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf#page=33">PDG electroweak review, Table 10.4</a> lists a separate extraction assuming lepton universality, 500.5 ± 1.5 MeV for the invisible width. The review reports an effective light neutrino count of 2.9963 ± 0.0074 using the precision analysis. Dividing a measured width by the tree-level result above would not reproduce that analysis.</p>
+<p>Consider the electron polarization asymmetry <i>A</i><sub>e</sub> = 2<i>g</i><sub>V</sub><i>g</i><sub>A</sub> / (<i>g</i><sub>V</sub>² + <i>g</i><sub>A</sub>²). At tree level <i>g</i><sub>V</sub> = −0.05333 and <i>g</i><sub>A</sub> = −½, giving 0.2109. The <a href="https://pdg.lbl.gov/2026/tables/rpp2026-sum-gauge-higgs-bosons.pdf#page=2">tabulated value</a> is 0.1515 ± 0.0019. The small vector coupling makes this quantity particularly sensitive to radiative corrections. Precision work requires effective Z couplings, a specified mass and renormalization convention and the relevant loop and final-state corrections. See <a href="https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf#page=32">§10.4.7 of the electroweak review</a> for the decay calculation.</p>
+</details>
+</section>
+<section id="invisible">
+<div class="part"><span>08 &nbsp; / &nbsp; The invisible width</span><a href="#start">Contents ↑</a></div>
+<h2>How many invisible waves couple to the Z?</h2>
+<p>A Z can decay into a neutrino and an antineutrino. The experiment does not need to catch them. With the other decay rates fixed, each extra way to decay shortens the lifetime and broadens the resonance. Comparing the total width with the visible channels lets us test how strongly extra light waves in the geometry participate.</p>
+<figure class="plate"><figcaption><span class="tag">Experiment &nbsp; / &nbsp; Invisible width</span><strong>Change the strength of the neutral current</strong></figcaption>
+<div class="buttons js"><button type="button" id="two">Two active</button><button type="button" id="three">Three active</button><button type="button" id="four">Four active</button><button type="button" id="eleven">All eleven</button></div>
+<div class="actions js"><label for="active">Total squared coupling in neutrino units</label><input type="range" id="active" min="1" max="11" step="0.01" value="3"></div>
+<div id="chartZ"><div class="bar">Tree value<span aria-hidden="true"><i class="" style="width:26.19224266%"></i></span><b>497.65 MeV</b></div><div class="bar">Measured<span aria-hidden="true"><i class="meas" style="width:26.27894737%"></i></span><b>499.3 MeV</b></div></div>
+<div class="diagnosis" role="status" id="noteZ">3.00 neutrino units give a width 1.65 MeV below the measured central value.</div>
+<p class="small">The two bars share a linear scale. The measured width has a quoted uncertainty of 1.5 MeV. The tree calculation omits radiative corrections, so the difference shown here is a comparison of sizes. It is unsuitable for computing a statistical significance.</p></figure>
+<p>Try eleven. In Article 4.3 one colour-singlet field has eleven candidate patterns before testing its response along the eight colour directions. If all eleven were light neutrinos with full weak coupling, they would produce over three times the measured invisible width. The minimum-harmonic rule in Article 4.6 retains three of these patterns. Another model with three active directions and eight sterile ones could give the same width if all mass eigenstates were light. The experiment distinguishes the coupling strengths, but leaves that choice of geometry open.</p>
+<p>This gives the reconstruction a useful experimental requirement. For accessible neutral modes, compute the <em>sum of squared couplings</em>. For all chiral fields, light or heavy, check the cancellation of gauge anomalies. Article 4.6 carries out the second check. Both constrain the geometry, and they ask different questions.</p>
+<div class="trailpair"><b>Follow the argument</b>Use the <a href="Standard-Model-Reconstruction.html#experiment">selection experiment</a> to test the extra modes. Compare it with the <a href="Standard-Model-Reconstruction.html#action">interaction in beta decay</a>.</div>
+</section>
+<section id="sources"><div class="part"><span>09 &nbsp; / &nbsp; Reproduce the tests</span><a href="#start">Contents ↑</a></div>
+<h2>Reproduce the calculations</h2><p>The formulas above give the argument. These independent numerical and finite algebra checks catch transcription, normalization and sign errors. They do not establish the physical premises. Use Python 3.10 or later with assertions enabled. The scripts use the standard library and work offline.</p><details><summary>Scalar spectrum and weak algebra &nbsp; · &nbsp; check_boson.py</summary><pre><code>&quot;&quot;&quot;Reproduce the boson profile counts, energy test and current algebra.
+
+Use Python 3.10+ with assertions enabled. Only the standard library is used.
+Finite examples check the analytic formulas. They do not establish a gauge theory.
+&quot;&quot;&quot;
+from fractions import Fraction as Q
+from math import isclose, sqrt
+from random import Random
+
+
+def copies(j, a, b, n):
+    &quot;&quot;&quot;Integral spin j and SU(3) Dynkin labels (a,b).&quot;&quot;&quot;
+    dim = (a+1)*(b+1)*(a+b+2)//2
+    good = [k for k in range(-2*j, 2*j+1, 2)
+            if (k+a-b) % 3 == (n+a-b) % 3 == 0]
+    return good, len(good)*dim
+
+
+for n in (0, -3, 3):
+    assert copies(1, 0, 0, n) == ([0], 1)
+    assert copies(0, 0, 0, n) == ([0], 1)
+assert copies(1, 1, 1, 0) == ([0], 8)
+assert 3*8*copies(1, 1, 1, 0)[1] == 192
+delta = Q(&quot;80.3625&quot;)**2 - Q(&quot;91.1879&quot;)**2
+assert round(delta) == -1857
+
+
+def inner(a, b):
+    return sum(x.conjugate()*y for x, y in zip(a, b))
+
+
+def comm(a, b):
+    # Row-major 3 x 3 matrices.
+    return [sum(a[3*i+k]*b[3*k+j]-b[3*i+k]*a[3*k+j] for k in range(3))
+            for i in range(3) for j in range(3)]
+
+
+def positive(matrix):
+    &quot;&quot;&quot;Check positive pivots of a Hermitian Gram matrix.&quot;&quot;&quot;
+    a = [row[:] for row in matrix]
+    for k in range(len(a)):
+        pivot = a[k][k]
+        assert abs(pivot.imag) &lt; 1e-10 and pivot.real &gt; 1e-10
+        for i in range(k+1, len(a)):
+            for j in range(k+1, len(a)):
+                a[i][j] -= a[i][k]*a[k][j]/pivot
+
+
+# Colour generators with 2 tr(t_a t_b)=delta_ab.
+colour = [[.5,0,0, 0,-.5,0, 0,0,0],
+          [x/(2*sqrt(3)) for x in [1,0,0, 0,1,0, 0,0,-2]]]
+for i, j in ((0,1), (0,2), (1,2)):
+    for z in (.5, -.5j):
+        h = [0]*9
+        h[3*i+j], h[3*j+i] = z, z.conjugate()
+        colour.append(h)
+for i, a in enumerate(colour):
+    for j, b in enumerate(colour):
+        assert abs(2*inner(a,b)-(i == j)) &lt; 1e-12
+        ab = comm(a,b)
+        assert abs(sum(abs(2*inner(h,ab))**2 for h in colour)-2*inner(ab,ab)) &lt; 1e-12
+
+
+def check_metric(rng):
+    # A frame of covector contractions has two transverse rows and ten
+    # mixed rows in the order spin axis, eight colours, electric angle.
+    # Its Gram matrix is a positive, generally non-diagonal inverse metric.
+    alpha = rng.uniform(.2, 4)
+    mixed = [[rng.uniform(-.8,.8) if j &gt; i else float(j == i)*rng.uniform(.6,1.8)
+              for j in range(10)] for i in range(10)]
+    mee = sum(row[-1]**2 for row in mixed)
+    # Spin 1 on m=0. T1,T2 each give a unit norm and T3 gives zero.
+    t1 = [1/sqrt(2), 0, 1/sqrt(2)]
+    t2 = [-1j/sqrt(2), 0, 1j/sqrt(2)]
+    t3 = [0, 0, 0]
+    transverse = alpha*(inner(t1,t1)+inner(t2,t2)).real
+
+    def singlet(n):
+        return transverse + sum(sum(abs(row[0]*t3[j] + n*row[-1]*(j == 1))**2
+                                    for j in range(3)) for row in mixed)
+
+    assert isclose(singlet(0), 2*alpha)
+    assert isclose(singlet(-3), singlet(3))
+    assert isclose(singlet(3)-singlet(0), 9*mee) and mee &gt; 0
+    # On the octet the excess over 2 alpha is the Gram matrix of the
+    # colour commutators. Check all eight positive pivots.
+    derivatives = [[] for _ in colour]
+    for row in mixed:
+        C = [sum(row[j+1]*colour[j][k] for j in range(8)) for k in range(9)]
+        for out, h in zip(derivatives, colour):
+            out.extend(comm(C, h))
+    positive([[2*inner(a,b) for b in derivatives] for a in derivatives])
+
+
+rng = Random(962)
+for _ in range(15):
+    check_metric(rng)
+
+
+def parity(n):
+    return 1 if n % 2 == 0 else -1
+
+
+def charge(n):
+    return Q(n, 3)
+
+
+def check_tower(s):
+    # s=1 for matter and s=-1 for reversed parity, e.g. scalar doublet.
+    # Work on the infinite basis, with no artificial endpoints.
+    def t3(n):
+        return Q(s*parity(n), 2)
+
+    def raise_amp(n):
+        return int(t3(n) &lt; 0)
+
+    def lower_amp(n):
+        return raise_amp(n-3)
+
+    for n in range(-48, 49):
+        assert parity(n+3) == -parity(n)
+        up, down = raise_amp(n), lower_amp(n)
+        assert up*raise_amp(n+3) == down*lower_amp(n-3) == 0
+        pm, mp = down*raise_amp(n-3), up*lower_amp(n+3)
+        assert pm+mp == 1 and pm-mp == 2*t3(n)
+        assert (t3(n+3)-t3(n))*up == up
+        assert (t3(n-3)-t3(n))*down == -down
+        assert charge(n+3)-charge(n) == 1
+        if up:
+            assert charge(n+3)-t3(n+3) == charge(n)-t3(n)
+        if s == -1:
+            assert t3(-n) == -Q(parity(n), 2)
+    if s == 1:
+        for r in range(-10,11):
+            assert 9*(Q(1,6)+2*r) + 3*(-Q(1,2)+2*r) == 24*r
+            for n, Y in ((-1+6*r, Q(1,6)+2*r), (-3+6*r, -Q(1,2)+2*r)):
+                assert raise_amp(n) == lower_amp(n+3) == 1
+                assert charge(n)-t3(n) == charge(n+3)-t3(n+3) == Y
+    else:
+        assert raise_amp(0) == lower_amp(3) == 1
+        assert charge(0)-t3(0) == charge(3)-t3(3) == Q(1,2)
+        assert 3**2-0**2 == 9  # [electric Laplacian,T+] on the constant.
+
+
+check_tower(1)
+check_tower(-1)
+print(&quot;Spin-one copies: neutral singlet 1, each charged singlet 1, octet 8.&quot;)
+print(&quot;W squared minus Z squared, GeV^2:&quot;, float(delta), &quot;versus positive scalar prediction.&quot;)
+print(&quot;Passed 15 mixed metrics, colour algebra, both half-turn rules and hypercharges.&quot;)</code></pre></details><details><summary>Gauge fields, masses and widths &nbsp; · &nbsp; check_fields.py</summary><pre><code>&quot;&quot;&quot;Run with Python 3. All masses in GeV and partial widths in MeV.
+
+Inputs from the PDG 2026 Physical Constants and Gauge &amp; Higgs Bosons tables.
+The tree-level parameters do not include precision electroweak corrections.
+&quot;&quot;&quot;
+from math import isclose, pi, sqrt
+from pathlib import Path
+
+
+def close(a, b):
+    return isclose(abs(a - b), 0., abs_tol=1e-10)
+
+
+def matmul(a, b):
+    return [[sum(u*v for u, v in zip(row, col))
+             for col in zip(*b)] for row in a]
+
+
+def adjoint(a):
+    return [[v.conjugate() for v in col] for col in zip(*a)]
+
+
+def colour_test():
+    generators = []
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        for entry in (0.5, -0.5j):
+            t = [[0]*3 for _ in range(3)]
+            t[i][j], t[j][i] = entry, entry.conjugate()
+            generators.append(t)
+    for diag in ((0.5, -0.5, 0), (0.5/sqrt(3), 0.5/sqrt(3), -1/sqrt(3))):
+        generators.append([[x*(i == j) for j in range(3)]
+                           for i, x in enumerate(diag)])
+    for i, t in enumerate(generators):
+        for j, u in enumerate(generators):
+            tu = matmul(t, u)
+            assert close(sum(tu[a][a] for a in range(3)), (i == j)/2)
+    # Verify the completeness identity entry by entry on all nine matrix units.
+    for i in range(3):
+        for j in range(3):
+            for k in range(3):
+                for l in range(3):
+                    actual = sum(t[i][k]*t[l][j] for t in generators)
+                    expected = (k == l)*(i == j)/2 - (i == k)*(l == j)/6
+                    assert close(actual, expected)
+    cf = 3/2 - 1/6
+    ca = 2*cf + 2/6
+    assert close(cf, 4/3) and close(ca, 3) and close(ca/cf, 9/4)
+
+
+def invisible_test():
+    # Rotate one active and one sterile state, with all four states light.
+    u = [[1, 0, 0, 0], [0, 1, 0, 0],
+         [0, 0, .6, .8j], [0, 0, .8j, .6]]
+    active = u[:3]
+    c = matmul(adjoint(active), active)
+    cc = matmul(c, c)
+    assert all(close(c[i][j], cc[i][j]) for i in range(4) for j in range(4))
+    diagonal = sum(abs(c[i][i])**2 for i in range(4))
+    inclusive = sum(abs(x)**2 for row in c for x in row)
+    assert diagonal &lt; 3 and close(inclusive, 3)
+
+
+def electroweak_test():
+    gf, mw, mz, mh, alpha_s = 1.1663785e-5, 80.3625, 91.1879, 125.13, .1180
+    v = (sqrt(2)*gf)**(-.5)
+    g, gp = 2*mw/v, 2*sqrt(mz**2 - mw**2)/v
+    quartic = mh**2/(2*v**2)
+    sw, cw = gp/sqrt(g**2 + gp**2), g/sqrt(g**2 + gp**2)
+    e, gs = g*sw, sqrt(4*pi*alpha_s)
+    assert close(g*sw, gp*cw) and close(cw, mw/mz)
+    assert close(2*quartic*v*v, mh**2) and close(g**2*v**2/4, mw**2)
+    mass = [[a*b*v**2/4 for b in (g, -gp)] for a in (g, -gp)]
+    for state, value in (((sw, cw), 0), ((cw, -sw), mz**2)):
+        for row, component in zip(mass, state):
+            assert close(sum(x*y for x, y in zip(row, state)), value*component)
+    for t3, y in ((.5, -.5), (-.5, -.5), (0, -1), (-.5, .5), (.5, 1/6)):
+        q = t3 + y
+        assert close(g*t3*sw + gp*y*cw, e*q)
+        assert close(g*t3*cw - gp*y*sw, (g/cw)*(t3 - sw**2*q))
+    assert 4*2 + 4 == 2 + 3*3 + 1 == 12
+    base = 1000*gf*mz**3/(6*sqrt(2)*pi)
+    gv, ga = -.5 + 2*sw**2, -.5
+    leptonic = base*(gv**2 + ga**2)
+    asymmetry = 2*gv*ga/(gv**2 + ga**2)
+    neutrino = base/2
+    # An independent normalization check using the chiral Z vertex g/(2 c_W).
+    assert close(neutrino, 1000*(g/(2*cw))**2*mz/(24*pi))
+    assert 3*neutrino &lt; 499.3 &lt; 4*neutrino
+    entries = [f&#x27;{v:.4f}&#x27;, f&#x27;{g:.5f}&#x27;, f&#x27;{gp:.5f}&#x27;, f&#x27;{quartic:.5f}&#x27;,
+               f&#x27;{sw**2:.5f}&#x27;, f&#x27;{e:.5f}&#x27;, f&#x27;{gs:.3f}&#x27;, f&#x27;{neutrino:.2f}&#x27;,
+               f&#x27;{3*neutrino:.2f}&#x27;, f&#x27;{4*neutrino:.2f}&#x27;, f&#x27;{leptonic:.2f}&#x27;,
+               f&#x27;{gv:.5f}&#x27;.replace(&#x27;-&#x27;, &#x27;−&#x27;), f&#x27;{asymmetry:.4f}&#x27;]
+    source = Path(__file__).with_name(&#x27;fields.html&#x27;)
+    if source.exists():
+        page = source.read_text(encoding=&#x27;utf-8&#x27;)
+        for number in entries:
+            assert number in page, number
+    print(&#x27;v, g, g-prime, quartic, sin^2(theta), e, g_s&#x27;, *entries[:7])
+    print(&#x27;Widths for 1, 3, 4 neutrinos and one charged species&#x27;, *entries[7:11])
+    print(&#x27;Electron vector coupling and asymmetry&#x27;, *entries[11:])
+
+
+if __name__ == &#x27;__main__&#x27;:
+    colour_test()
+    invisible_test()
+    electroweak_test()</code></pre></details></section>
+
+<div class="stepfoot"><a href="Six-Quarks.html#start">← 4.4 &nbsp; Six quarks</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model →</a></div><footer><span>Section 4 &nbsp; / &nbsp; Article 05</span><a href="#start">Return to the beginning ↑</a></footer><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><a href="Particle-Reconstruction.html#start">4.1 &nbsp; Quark generations</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><strong aria-current="page">4.5 &nbsp; Bosons</strong><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div></main>
+<script>'use strict';
+const by=id=>document.getElementById(id);
+const bar=(label,p,text,other=false)=>'<div class="bar">'+label+'<span aria-hidden="true"><i class="'+(other?'meas':'')+'" style="width:'+p.toFixed(8)+'%"></i></span><b>'+text+'</b></div>';
+by('print').onclick=()=>window.print();
+let folded=[];
+window.addEventListener('beforeprint',()=>{folded=[...document.querySelectorAll('details:not([open])')]; folded.forEach(e=>e.open=true)});
+window.addEventListener('afterprint',()=>{folded.forEach(e=>e.open=false);folded=[]});
+function draw(){
+  const n=+by('active').value,meas=499.3,y=n*1.1663785e-5*91.1879**3*1000/(12*Math.SQRT2*Math.PI);
+  by('chartZ').innerHTML=bar('Tree value',y/19,y.toFixed(2)+' MeV')+bar('Measured',meas/19,'499.3 MeV',true);
+  by('noteZ').innerHTML=n.toFixed(2)+' neutrino units give a width '+Math.abs(y-meas).toFixed(2)+' MeV '+(y>meas?'above':'below')+' the measured central value.';
+}
+by('active').oninput=draw;
+[['two',2],['three',3],['four',4],['eleven',11]].forEach(([key,n])=>by(key).onclick=()=>{by('active').value=String(n);draw()});
+draw();
+document.documentElement.classList.add('live');</script></body></html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Section 4 · Particle Reconstruction | Can one geometry explain the quark generations?</title>
+<meta name="description" content="A coupled internal metric for up-type quarks, its independent down-type test and an exact feasibility criterion for two three-copy spectra.">
+<style>:root{color-scheme:light;--ink:#16313f;--muted:#455d67;--teal:#00685e;--rust:#973f22;--rule:#c6d4d1;--paper:#fbfaf6;--mist:#eaf4ef;--ui:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:25px}body{margin:0;color:var(--ink);background:var(--paper);font:19px/1.62 var(--serif)}main{width:min(1030px,100% - 56px);margin:34px auto 24px}header{border-top:4px solid var(--ink)}.ridge,.heads,footer,.part,.actions,.key,.buttons,.instack{display:flex;align-items:center;justify-content:space-between;gap:10px}.ridge,.part,.tag,footer{font:700 12px/1.45 var(--ui);text-transform:uppercase;letter-spacing:.105em}.ridge{padding:14px 0 13px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.ridge span:first-child,.tag,.part>span{color:var(--rust)}.part a,footer a{letter-spacing:0;text-transform:none;font-weight:550;font-size:14px}.heads{gap:36px;padding:32px 0 29px}.heads>div{min-width:0}.art{width:28%;max-width:292px;height:auto;flex:none}h1,h2,h3{font-weight:500;letter-spacing:-.026em;text-wrap:balance;line-height:1.1}h1{margin:0 0 21px;font-size:clamp(42px,5.75vw,66px);max-width:20ch;line-height:1.04}h2{font-size:clamp(32px,4.1vw,43px);margin:14px 0 23px}h3{font-size:27px;margin:1.27em 0 13px}.deck{font-size:clamp(20px,2vw,24px);line-height:1.4;color:var(--muted);max-width:64ch}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}a:hover{color:var(--rust)}:focus-visible{outline:3px solid #be671d;outline-offset:4px}p{margin:0 0 .95em}p:last-child{margin-bottom:0}summary,li,p{overflow-wrap:anywhere}sup,sub{font-size:.74em;line-height:0}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--ink);max-width:100%}nav a{display:flex;gap:12px;font:560 15px/1.42 var(--ui);text-decoration:none;border-bottom:1px solid var(--rule);padding:11px 3px}nav b{font-variant-numeric:tabular-nums;color:var(--rust);font-weight:550}section{max-width:774px;margin:54px auto 0;min-width:0}section+section{border-top:1.5px solid var(--ink);padding-top:21px}.part{color:var(--muted)}aside{padding:18px 22px;margin:24px 0;background:var(--mist);border-left:3px solid var(--teal)}aside strong{color:#0a534e}.theorem{border-top:1px solid var(--teal);border-left:none;padding:21px 24px 22px}.theorem .tag{margin:0 0 9px}.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;line-height:1.82;font-size:1.06em;text-align:center;color:#103f43;padding:13px 20px;background:#eff4f1;overflow-wrap:anywhere;max-width:100%;margin:17px 0 21px;border-radius:4px}aside .eq{background:#ffffffd9;margin:13px 0}.eq:target{outline:2px solid var(--rust)}.eq:first-child{margin-top:0}.scroll{max-width:100%;overflow:auto;margin:22px 0}table{width:100%;border-collapse:collapse;font:15px/1.5 var(--ui);font-variant-numeric:tabular-nums}td,th{padding:11px 12px;border-bottom:1px solid var(--rule);vertical-align:top;text-align:right}thead{background:#e5eee9;line-height:1.36}tbody th{font-weight:600}tbody tr:nth-child(even){background:#ffffffed}th:first-child{text-align:left}td{white-space:nowrap}caption,.small{font:14px/1.56 var(--ui);color:var(--muted)}caption{text-align:left;color:var(--teal);padding:0 0 10px;font-weight:620}details{border:1px solid var(--rule);border-radius:6px;background:#fff;padding:15px 19px;margin:19px 0;font-size:.97em}summary{font:620 16px/1.5 var(--ui);cursor:pointer;color:var(--teal)}details[open]>summary{margin-bottom:16px}details[open]{border-top:2px solid var(--teal)}.plate{padding:21px 24px;background:white;border:1px solid var(--rule);border-top:3px solid var(--teal);margin:25px 0;font:15px/1.54 var(--ui)}.plate figcaption strong{display:block;font:500 26px/1.2 var(--serif);letter-spacing:-.018em;margin:5px 0 16px}.key,.buttons,.actions{flex-wrap:wrap;justify-content:flex-start;gap:10px 21px}.key{font-size:13px;font-weight:550}.key>span{display:flex;align-items:center;gap:7px}
+.goal,.dot{display:inline-block;width:14px;height:14px;background:white;border:2px solid var(--ink);border-radius:100%;flex:none}.dot{width:8px;height:8px;background:var(--teal);border:0}.lower .dot,.dot.brown{background:var(--rust)}#chart{margin:15px 0 8px}.plotrow{display:grid;grid-template-columns:70px 1fr 98px;align-items:center;font-weight:540;height:37px;font-size:14px}.plotrow.lower{color:#76381f}.plotrow:nth-child(4){border-top:1px solid var(--rule)}.plotline{position:relative;height:100%;margin:0 8px}.plotline span,.plotline i,.plotline b{position:absolute}.plotline span{inset-block:0;border-left:1px solid #dae4e2;color:transparent;user-select:none;font-size:0}.plotline b{border-top:3px solid #bdcaca;top:calc(50% - 1.5px)}.plotline i{top:50%;transform:translate(-50%,-50%)}.num,.axis>span{text-align:right;font-variant-numeric:tabular-nums}.axis{height:31px;font-size:12px;color:var(--muted)}.axis .plotline span{color:var(--muted);transform:translateX(-50%);border:0;font-size:12px;top:4px}.actions{padding:11px 0;border-block:1px solid var(--rule);margin:10px 0 15px;font-weight:600}.actions input{flex:1;min-width:90px;accent-color:var(--teal)}.actions output{min-width:3em;font-variant-numeric:tabular-nums}button,input{font:inherit;color:var(--ink);min-width:0;padding:7px 9px;border:1px solid #99b9b4;border-radius:5px}button{cursor:pointer;font-weight:580;font-size:14px;color:var(--teal);background:#f6faf8}button:hover{background:#e3f2ee}.buttons{gap:6px;margin-bottom:13px}.instack{display:grid;grid-template-columns:102px repeat(3,minmax(0,1fr));gap:7px;margin-block:7px}.instack input{font-variant-numeric:tabular-nums;width:100%}.testBtn{margin:3px 0 0;background:var(--teal);color:white}.testBtn:hover{background:#174d47}.diagnosis{margin-top:15px;padding:11px 13px;color:var(--ink);background:#f0f5f4;font-weight:600}.plate .scroll{margin:14px 0}.plate td,.plate th{padding:8px 9px}.plate tbody tr.ok{background:var(--mist);color:#00564f;font-weight:620}
+#sources{font:15px/1.65 var(--ui)}#sources h2{font:500 34px/1.12 var(--serif)}#sources ol{padding-left:24px}#sources li{margin-bottom:14px;padding-left:5px}li::marker{color:var(--teal);font-weight:650}a.cite{white-space:nowrap;text-decoration:none;font:.86em var(--ui);color:var(--teal)}li:target{background:var(--mist)}pre{padding:14px 15px;font:14px/1.64 Consolas,monospace;overflow:auto;background:#f5f7f6;color:var(--ink)}footer{margin-top:42px;padding:14px 0;border-top:1px solid var(--ink);flex-wrap:wrap}.js{display:none}.live .actions,.live .buttons{display:flex}.live form.js{display:block}.live span.js{display:inline}.live button.js{display:inline-block}.print{font-size:12px;padding:5px 10px;border-color:var(--rule);font-weight:600}
+@media(max-width:830px){main{width:calc(100% - 40px);margin-block:19px}.heads{gap:16px}.art{width:25%}.ridge,.part,.tag,footer{font-size:11px}nav{column-gap:16px}}
+@media(max-width:660px){body{font-size:17.7px}.heads{padding-block:25px}.art{display:none}.ridge{align-items:flex-start;gap:9px}.ridge>span{display:block;width:100%}.print{position:absolute;right:20px}.deck{font-size:20px}.part{gap:6px}nav{grid-template-columns:1fr}nav a{font-size:14.5px;padding:10px 0}h1{font-size:42px}h3{font-size:24px}section{margin-top:36px}aside,.theorem{padding:13px 14px}details{padding:12px 13px}summary{font-size:15px}.eq{font-size:1em;padding:12px 10px;text-align:left}.plate{padding:15px 11px}.plate figcaption strong{font-size:24px}.instack{grid-template-columns:repeat(3,minmax(0,1fr))}.instack span{grid-column:1/-1;font-size:13px}.instack input{padding-inline:4px;font-size:14px}.plotrow{grid-template-columns:56px 1fr 72px;font-size:12px;height:33px}.plotline{margin:0 7px}.plotline .goal{width:12px;height:12px}.plotline .dot{width:6px;height:6px}.axis,.axis .plotline span{font-size:10px}.key,.actions{font-size:12px;gap:6px 12px}.actions label{flex-basis:100%}td,th,.plate td,.plate th{padding:8px 6px}table{font-size:13px}.small,caption{font-size:13px}.buttons button{font-size:13px}.plate .scroll{overflow:auto}.plate table{font-size:12px}#sources ol{padding-left:21px}}
+@media(max-width:390px){main{width:calc(100% - 28px)}h1{font-size:37px}.print{right:14px}.ridge{font-size:10px}.part a{font-size:12px}}
+@media print{@page{margin:15mm}body{background:white;color:black;font:11pt/1.43 var(--serif)}main,section{width:100%;max-width:none;margin:0}.heads{padding:15pt 0}.ridge{padding:6pt 0}.art{display:block;width:22%}h1{font-size:32pt}.deck{font-size:14pt}h2{font-size:21pt;margin:10pt 0}h3{font-size:16pt}h1,h2,h3,summary,.part,caption{break-after:avoid}section{margin:17pt 0}nav,footer,.part a,.js,.live .js{display:none!important}aside,.eq,figure,table,tr{break-inside:avoid}.plate,details{padding:8pt}.plate,.small,#sources{font-size:9pt}.eq{font-size:11pt}.plotrow{height:20pt}.plotrow .dot{print-color-adjust:exact}details{border:0;margin:9pt 0;padding:0}details::details-content{display:block;content-visibility:visible}summary{font-size:11pt}.scroll,pre{overflow:visible}pre{font-size:8pt;white-space:pre-wrap}table,th,td,.plate table{font-size:9pt}td,th{padding:5pt}.scroll{margin:8pt 0}p{widows:3;orphans:3}}.sectionmenu{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font:600 13px/1.55 var(--ui)}
+.sectionmenu a,.sectionmenu strong{white-space:nowrap}.sectionmenu strong{color:var(--rust);font-weight:720}.sectionmenu a{text-decoration:none}.sectionmenu a:hover,.sectionmenu a:focus-visible{text-decoration:underline}
+.sectionmenu+footer{border-top:none}.stepfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:19px 0 14px;border-top:1px solid var(--rule);font:590 14px/1.5 var(--ui)}.stepfoot a:last-child{margin-left:auto}.trailpair{font:500 15px/1.6 var(--ui);border-left:3px solid var(--teal);padding:13px 19px;background:#eaf3ee;margin-top:24px}.trailpair b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+@media(max-width:690px){.sectionmenu{gap:5px 14px;font-size:12px}.trailpair{font-size:14px}.stepfoot{font-size:13px}.stepfoot a:last-child{margin-left:0}}
+@media print{.sectionmenu,.stepfoot{display:none!important}.trailpair{font-size:10pt;break-inside:avoid}}</style></head><body><main>
+<header id="start">
+<div class="ridge"><span>Section 4 &nbsp; / &nbsp; Particle Reconstruction</span><span>Geometry, Granularity &amp; Collapse</span><button class="print js" id="print" type="button">Print article</button></div>
+<div class="heads"><div>
+<h1>Can one geometry explain the quark generations?</h1>
+<p class="deck">An up quark and a charm quark carry the same spin, electric charge and colour representation. How can two waves differ in energy while keeping all three properties?</p>
+</div><svg class="art" viewBox="0 0 268 205" role="img" aria-labelledby="titleArt descArt">
+<title id="titleArt">Three triangles on one common side</title><desc id="descArt">The three tips have different distances to the two endpoints. Each triangle has the same base L. This illustrates the criterion for compatible spectra.</desc>
+<defs><pattern id="paper" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".68" fill="#a5b9b4"/></pattern></defs>
+<rect width="268" height="176" fill="url(#paper)" opacity=".58"/>
+<g stroke-linejoin="round" stroke-width="1.65" fill-opacity=".06">
+<path d="M26 163 L53 58.43 L242 163 Z" stroke="#00685e" fill="#00685e"/>
+<path d="M26 163 L134 19 L242 163 Z" stroke="#143444" fill="#143444"/>
+<path d="M26 163 L230 92.01 L242 163 Z" stroke="#a34822" fill="#a34822"/></g>
+<g fill="#15303c"><circle cx="53" cy="58.43" r="4" fill="#00685e"/><circle cx="134" cy="19" r="4"/><circle cx="230" cy="92.01" r="4" fill="#a34822"/><circle cx="26" cy="163" r="4"/><circle cx="242" cy="163" r="4"/></g>
+<path d="M26 163H242" stroke="#143444" stroke-width="2.6"/>
+<text x="134" y="193" text-anchor="middle" font-size="14" font-family="system-ui,sans-serif" fill="#405967">One common side <tspan font-family="Georgia,serif" font-style="italic" font-size="18">L</tspan></text>
+</svg></div></header>
+<nav aria-label="Article contents"><a href="#question"><b>01</b> The comparison</a><a href="#labels"><b>02</b> One wave, six components</a><a href="#quotient"><b>03</b> Why three copies?</a><a href="#fit"><b>04</b> The fitted geometry</a><a href="#obstruction"><b>05</b> The two-sector obstruction</a><a href="#pairing"><b>06</b> The exact pairing criterion</a><a href="#scope"><b>07</b> From waves to particles</a><a href="#conclusion"><b>08</b> What survives</a><a href="#test"><b>↳</b> Try two spectra</a><a href="#sources"><b>A</b> Reproduction and references</a></nav><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><strong aria-current="page">4.1 &nbsp; Quark generations</strong><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div>
+
+<section id="question"><div class="part"><span>01 &nbsp; / &nbsp; The comparison</span><a href="#start">Contents ↑</a></div>
+<h2>The test of a common geometry</h2>
+<p>Imagine tuning three strings until the notes are exactly right. Then change one setting shared by all three and play a second chord. If that chord is wrong, could a cleverer tuning have produced both? Here the first chord represents the up, charm and top quarks. The second represents down, strange and bottom. The shared change is one unit of electric charge.</p>
+<p>All three quarks in either set share the same spin, charge and colour representation. They can still differ in how rapidly their waves vary along an internal direction. Shortening that direction raises the gradient energy of a wave that varies along it. A wave constant along it pays no extra cost. We ask how much freedom remains when a single rule for measuring lengths must serve both sets.</p>
+<aside><strong>Result.</strong> A scalar on the proposed twelve-dimensional space has exactly three copies of each specified quark multiplet. Two fitted parameters reproduce the rounded up-type ratios 1, 506 and 140,098. The same fit puts the three down-type frequencies within one per cent of one another. The comparison values span a factor of more than a thousand. A <a href="#pairing">triangle test</a> proves that every invariant metric on this space fails the joint fit <em>under the scalar Laplacian wave law</em>, however the two sets of eigenvectors are oriented.</aside>
+<p>For a short route, see <a href="#quotient">why there are three copies</a>, change the <a href="#spectrum">tuning</a> and try the <a href="#test">three triangles</a>. Article 4.4 keeps the space and changes the wave law. Article 4.6 treats the lowest compatible joint internal harmonics as the definition of elementary matter in this model. We can ask which patterns qualify before fitting any of their masses.</p>
+
+<h3>What goes into the comparison</h3>
+<p>Let <i>y</i> denote a positive singular value of a running quark Yukawa matrix and write <i>X</i> = 10<sup>6</sup><i>y</i>. We use one set of Standard Model values at 1 TeV <a class="cite" href="#ref1">[1]</a>. Quark confinement and the scale dependence of the parameters matter here <a class="cite" href="#ref2">[2]</a>. There is no measurement of a freely oscillating, isolated quark in this comparison.</p>
+<div class="scroll"><table>
+<caption>Comparison inputs <i>X</i> = 10⁶<i>y</i> at 1 TeV, with the quoted uncertainties <a class="cite" href="#ref1">[1, Table 2]</a></caption>
+<thead><tr><th scope="col">Sector</th><th scope="col">First generation</th><th scope="col">Second</th><th scope="col">Third</th></tr></thead>
+<tbody>
+<tr><th scope="row">Up type</th><td>u &nbsp; 6.15 ± 0.14</td><td>c &nbsp; 3,110 ± 50</td><td>t &nbsp; 861,600 ± 4,300</td></tr>
+<tr><th scope="row">Down type</th><td>d &nbsp; 13.5 ± 0.2</td><td>s &nbsp; 268 ± 3</td><td>b &nbsp; 14,010 ± 90</td></tr>
+</tbody></table></div>
+<p><strong>Comparison premise.</strong> Take <i>ω</i> = κ<i>X</i> with a common positive constant κ. Dividing by the up value gives (1, 505.6911, 140,097.5610) for the up sector. We use the rounded triple (1, 506, 140,098) as the target of an inverse problem. Its integers carry no assumed physical significance. The down values enter only after the fit. We then repeat the test with the published central values throughout.</p>
+</section>
+
+<section id="labels"><div class="part"><span>02 &nbsp; / &nbsp; One wave, six components</span><a href="#start">Contents ↑</a></div>
+<h2>Which part of a wave can change?</h2>
+<p>In the <em>where, when, what</em> picture, an event in spacetime carries an internal space. Its wave pattern describes what the particle carries. Here we isolate the internal part of a free mode at zero spatial momentum and ask what its time dependence can be. We treat a stationary spatial pattern with a complex time phase as a normal mode. Returning to the same phase around an internal loop gives a boundary condition. By itself that condition also allows travelling waves.</p>
+<p>Three transformation laws specify the internal labels. We combine them in one left action of the compact group</p>
+<div class="eq"><i>G</i> = SU(2)<sub>spin</sub> × SU(3)<sub>colour</sub> × U(1)<sub>electric</sub>.<br>
+ρ<sub>n</sub>(<i>A</i>, <i>B</i>, <i>u</i>) = <i>u</i><sup>n</sup>(<i>A</i> ⊗ <i>B</i>), &nbsp; <i>n</i> = 3<i>Q</i>/<i>e</i>.</div>
+<p>The SU(2) factor represents the double cover of rest-frame rotations. Weak isospin is a separate question. With <i>e</i> the positive elementary charge, the two electric weights are 2 and −1. For either weight the representation space <i>V</i> = ℂ² ⊗ ℂ³ has six components. Rotating the spin or changing the colour basis acts within those six components. It cannot turn up into charm.</p>
+<p>On the group itself, matrix coefficients of ρ<sub>n</sub> have two indices. One carries the six physical transformation components. The other distinguishes six copies of that same representation in the complex scalar functions. A symmetric product metric assigns <em>one</em> frequency to all 36 amplitudes. Changing the three radii changes this common frequency. Moving to a higher electric harmonic changes the charge. Requiring each factor separately to oscillate at the same frequency is even more restrictive, since a fixed winding on a fixed circle already fixes that frequency.</p>
+<details>
+<summary>Why independent deformations still miss the hierarchy</summary>
+<p>Allow any left-invariant metric within each factor and keep the factors orthogonal. On a spin doublet every traceless Hermitian generator squares to a scalar. Electric winding contributes another scalar. The squared-frequency matrix on the colour copies therefore has the form <i>K</i> = <i>cI</i> + Σ<sub>α</sub> <i>H</i><sub>α</sub>², where <i>c</i> &gt; 0 and each <i>H</i><sub>α</sub> is traceless Hermitian of order three. Each eigenvalue occurs for both right spin rows.</p>
+<p>For eigenvalues <i>x</i>, <i>y</i>, −<i>x</i>−<i>y</i>, expansion gives 2 tr(<i>H</i>⁴) = [tr(<i>H</i>²)]². Divide each nonzero summand by its trace. The resulting matrices have squared Frobenius norm 1/2 for a generator square and 1/3 for the scalar term. Convexity gives 2 tr(<i>K</i>²) &lt; [tr(<i>K</i>)]². For ordered positive frequencies the difference factors as</p>
+<div class="eq">[tr(<i>K</i>)]² − 2 tr(<i>K</i>²)<br>
+= (ω₁ + ω₂ + ω₃)(−ω₁ + ω₂ + ω₃)<br>
+× (ω₁ − ω₂ + ω₃)(ω₁ + ω₂ − ω₃).</div>
+<p>Thus ω₃ &lt; ω₁ + ω₂, whereas the target requires 140,098 &gt; 507. A cross term between electric and colour derivatives changes the argument by putting an identity matrix <em>inside</em> a generator square.</p>
+</details>
+</section>
+
+<section id="quotient"><div class="part"><span>03 &nbsp; / &nbsp; Why three copies?</span><a href="#start">Contents ↑</a></div>
+<h2>Three copies from a finite identification</h2>
+<p>We first choose which waves are single-valued. We then choose how much their gradients cost. Keeping the two choices separate makes it possible to see where the number three entered.</p>
+<p>Write ζ = exp(2π<i>i</i>/3). Identify <i>g</i> with <i>gh</i> for every element of the subgroup <i>H</i> generated by</p>
+<div class="eq"><i>h</i>₁ = (diag(ζ, ζ<sup>−1</sup>), ζ<i>I</i>₃, 1),<br>
+<i>h</i>₂ = (<i>I</i>₂, ζ<i>I</i>₃, ζ).</div>
+<p>The generators commute and give nine distinct translations acting freely on the right. The quotient <i>G</i>/<i>H</i> is smooth, connected and compact, of dimension 3 + 8 + 1 = 12. Left translations survive because they commute with the identifications.</p>
+<p>The scalar waves with this transformation law are spanned by matrix coefficients. A normalized coefficient, for unit vectors <i>v</i> and <i>w</i>, is</p>
+<div class="eq"><i>f</i><sub>w,v</sub>(<i>gH</i>) = √6 &nbsp;<i>w</i><sup>†</sup> ρ<sub>n</sub>(<i>g</i><sup>−1</sup>) <i>v</i>, &nbsp; <i>w</i> ∈ <i>W</i><sub>n</sub> = <i>V</i><sup>H</sup>.</div>
+<p>Left pullback by <i>k</i> sends <i>v</i> to ρ<sub>n</sub>(<i>k</i>)<i>v</i>. Single-valuedness requires <i>w</i> to be fixed by <i>H</i>. The first generator acts on the two spin rows by ζ² and 1, retaining exactly the second row. The second acts by ζ<sup>n+1</sup>. Thus for both weights we obtain the <em>same</em> copy space</p>
+<div class="eq"><i>W</i>₂ = <i>W</i><sub>−1</sub> = <i>W</i> = <i>e</i>₂ ⊗ ℂ³, &nbsp; dim<sub>ℂ</sub> <i>W</i> = 3.</div>
+<p>This exhausts the possibilities. Evaluating any equivariant map from <i>V</i> to scalar functions at the identity coset gives an <i>H</i>-invariant functional. Transitivity recovers the map everywhere from that functional, giving precisely the formula above. Matrix coefficient orthogonality supplies √6 for volume normalized to one. The conjugate functions carry the opposite charge and conjugate colour.</p>
+<aside><strong>What the count means.</strong> The choice of <i>H</i> supplies three copies. Each retains a full spin doublet and colour triplet. The count also holds for every weight <i>n</i> ≡ 2 modulo 3, including −4 and 5. The return conditions alone leave these higher windings available. We chose the subgroup before counting.</aside>
+</section>
+
+<section id="fit"><div class="part"><span>04 &nbsp; / &nbsp; The fitted geometry</span><a href="#start">Contents ↑</a></div>
+<h2>Solving backwards for the metric</h2>
+<p>Adopt the free scalar equation ∂<sub>t</sub>²<i>f</i> + ℒ<i>f</i> = 0, with ℒ the positive Laplace–Beltrami operator and the common wave speed absorbed into the units. An eigenvalue λ gives angular frequency √λ. Normalize Hermitian spin and colour generators by 2 tr(<i>T</i><sub>α</sub><i>T</i><sub>β</sub>) = δ<sub>αβ</sub> in each defining representation, and give the electric angle unit weight. In this reference frame the three sums of squares contribute 3/4, 4/3 and <i>n</i>².</p>
+<aside id="scale-note"><strong>Reading the fit as wavelengths.</strong> Restoring one common internal speed <i>v</i>, a mode of angular frequency ω has effective wavelength 2π<i>v</i>/ω. The rounded up-type targets 1, 506 and 140,098 therefore require effective wavelengths in the proportions 1, 1/506 and 1/140,098 at the adopted scale. These are ratios inferred from the input spectrum. They do not fix three path circumferences. A mode can vary in several directions at once, and a path can follow a crest. The <a href="Lepton-Frequencies-and-Lengths.html#returns">transverse derivative identity</a> gives the exact distinction.</aside>
+<details><summary>How an internal frequency could appear as a mass in spacetime</summary>
+<p>To see the physical motivation, let <i>q</i> denote an internal point and <i>x</i> an ordinary spatial position. Assume a separable free wave law on flat <i>M</i><sup>3,1</sup> times the internal space. Restore the overall internal frequency scale in ℒ.</p>
+<div class="eq">(∂<sub>t</sub>² − <i>c</i>²∇<sub>x</sub>² + ℒ<sub>q</sub>)Φ = 0, &nbsp; ℒ<sub>q</sub><i>f</i><sub>j</sub> = ω<sub>j</sub>²<i>f</i><sub>j</sub>.</div>
+<p>Insert Φ = exp[<i>i</i>(<b>k</b> · <b>x</b> − Ω<i>t</i>)]<i>f</i><sub>j</sub>(<i>q</i>). With <i>E</i> = ℏΩ and <b>p</b> = ℏ<b>k</b>, the dispersion relation becomes</p>
+<div class="eq"><i>E</i>² = <i>c</i>²|<b>p</b>|² + ℏ²ω<sub>j</sub>², &nbsp; <i>m</i><sub>j</sub><i>c</i>² = ℏω<sub>j</sub>.</div>
+<p>The rest-energy term measures the internal gradient cost. Rescaling the amplitude of a normalized mode leaves its frequency unchanged. This calculation motivates a mass comparison for free modes. The proposed relation to running Yukawa couplings and a relativistic description of spin-½ matter require further physical input.</p>
+</details><p>Start with an isotropic inverse metric α<i>I</i>. For the up sector its eigenvalue is α(3/4 + 4/3 + 4). Set α = 12/73 to make this one. We now need an additional squared derivative whose rates on the three copies are</p>
+<div class="eq"><i>r</i> = (0, <i>p</i>, <i>q</i>), &nbsp; <i>p</i> = √(506² − 1), &nbsp; <i>q</i> = √(140,098² − 1).</div>
+<p>A colour generator must have zero trace. Subtract the mean of the three rates to obtain a valid generator, then restore the mean through electric winding. Since the up weight is 2, the electric coefficient must be half the mean. This fixes the full inverse metric <i>M</i> at the identity.</p>
+<div class="eq"><i>m</i> = (<i>p</i> + <i>q</i>)/3, &nbsp; <i>D</i> = diag(<i>r</i>) − <i>mI</i>₃,<br>
+<i>Y</i> = (0, <i>D</i>, <i>m</i>/2), &nbsp; <i>M</i> = α<i>I</i>₁₂ + <i>Y</i><i>Y</i><sup>T</sup>.</div>
+<p>Here <i>Y</i> is a real column of generator coefficients. The metric <i>M</i><sup>−1</sup> is positive definite. Extend it by left translation. The adjoint action of <i>H</i> preserves the reference inner product and fixes <i>Y</i>, so the metric descends to the quotient. On copy <i>j</i> the additional derivative has rate <i>D</i><sub>jj</sub> + <i>nm</i>/2. Consequently</p>
+<div class="eq">ω<sub>j</sub>(<i>n</i>)² = (25 + 12<i>n</i>²)/73 + [<i>r</i><sub>j</sub> + (<i>n</i> − 2)<i>m</i>/2]².</div>
+<p>At <i>n</i> = 2 the square bracket returns the prescribed rates. Two input ratios have fixed two continuous parameters. Choosing the lightest rate to vanish and taking both other roots positive are design choices. The construction works for any ordered ratios above one, so agreement within the up sector has no independent predictive content.</p>
+
+<h3>Change the charge and hold the metric fixed</h3>
+<p>At <i>n</i> = −1 the three rates become −(<i>p</i> + <i>q</i>)/2, (<i>p</i> − <i>q</i>)/2 and (<i>q</i> − <i>p</i>)/2. Two are opposites. Their squares coincide exactly.</p>
+<div class="scroll"><table>
+<caption>Ordered frequencies in units of the fitted up frequency</caption>
+<thead><tr><th scope="col">Role</th><th scope="col">Lowest</th><th scope="col">Middle</th><th scope="col">Highest</th></tr></thead>
+<tbody>
+<tr><th scope="row">Up fit</th><td>1</td><td>506</td><td>140,098</td></tr>
+<tr><th scope="row">Down prediction</th><td>69,796.0005</td><td>69,796.0005</td><td>70,301.9995</td></tr>
+<tr><th scope="row">Down comparison</th><td>2.1951</td><td>43.5772</td><td>2,278.0488</td></tr>
+</tbody></table></div>
+<p>The predicted highest-to-lowest down ratio is 1.00725. The comparison gives 1,037.78. Fitting the unrounded up inputs still gives a down ratio below 1.008. Reversing one root moves the degeneracy to the upper pair.</p>
+<figure class="plate" id="spectrum">
+<figcaption><span class="tag">Figure 1 &nbsp; / &nbsp; Spectrum</span><strong>One deformation, two very different results</strong></figcaption>
+<div class="key"><span><i class="goal"></i>Comparison</span><span><i class="dot"></i>Up calculation</span><span><i class="dot brown"></i>Down calculation</span></div>
+<div id="chart"><div class="plotrow "><span>Up</span><div class="plotline" aria-hidden="true"><span style="left:4.42478%">1</span><span style="left:22.12389%">10</span><span style="left:39.82301%">100</span><span style="left:57.52212%">1k</span><span style="left:75.22124%">10k</span><span style="left:92.92035%">100k</span><b style="left:4.42478%;right:calc(100% - 4.42478%)"></b><i class="goal" style="left:4.42478%"></i><i class="dot" style="left:4.42478%"></i></div><span class="num">1</span></div><div class="plotrow "><span>Charm</span><div class="plotline" aria-hidden="true"><span style="left:4.42478%">1</span><span style="left:22.12389%">10</span><span style="left:39.82301%">100</span><span style="left:57.52212%">1k</span><span style="left:75.22124%">10k</span><span style="left:92.92035%">100k</span><b style="left:52.28585%;right:calc(100% - 52.28585%)"></b><i class="goal" style="left:52.28585%"></i><i class="dot" style="left:52.28585%"></i></div><span class="num">506</span></div><div class="plotrow "><span>Top</span><div class="plotline" aria-hidden="true"><span style="left:4.42478%">1</span><span style="left:22.12389%">10</span><span style="left:39.82301%">100</span><span style="left:57.52212%">1k</span><span style="left:75.22124%">10k</span><span style="left:92.92035%">100k</span><b style="left:95.51207%;right:calc(100% - 95.51207%)"></b><i class="goal" style="left:95.51207%"></i><i class="dot" style="left:95.51207%"></i></div><span class="num">140,098</span></div><div class="plotrow lower"><span>Down</span><div class="plotline" aria-hidden="true"><span style="left:4.42478%">1</span><span style="left:22.12389%">10</span><span style="left:39.82301%">100</span><span style="left:57.52212%">1k</span><span style="left:75.22124%">10k</span><span style="left:92.92035%">100k</span><b style="left:10.46829%;right:calc(100% - 90.15629%)"></b><i class="goal" style="left:10.46829%"></i><i class="dot" style="left:90.15629%"></i></div><span class="num">69,796</span></div><div class="plotrow lower"><span>Strange</span><div class="plotline" aria-hidden="true"><span style="left:4.42478%">1</span><span style="left:22.12389%">10</span><span style="left:39.82301%">100</span><span style="left:57.52212%">1k</span><span style="left:75.22124%">10k</span><span style="left:92.92035%">100k</span><b style="left:33.43822%;right:calc(100% - 90.15629%)"></b><i class="goal" style="left:33.43822%"></i><i class="dot" style="left:90.15629%"></i></div><span class="num">69,796</span></div><div class="plotrow lower"><span>Bottom</span><div class="plotline" aria-hidden="true"><span style="left:4.42478%">1</span><span style="left:22.12389%">10</span><span style="left:39.82301%">100</span><span style="left:57.52212%">1k</span><span style="left:75.22124%">10k</span><span style="left:92.92035%">100k</span><b style="left:63.85067%;right:calc(100% - 90.21182%)"></b><i class="goal" style="left:63.85067%"></i><i class="dot" style="left:90.21182%"></i></div><span class="num">70,302</span></div><div class="plotrow axis"><span></span><div class="plotline"><span style="left:4.42478%">1</span><span style="left:22.12389%">10</span><span style="left:39.82301%">100</span><span style="left:57.52212%">1k</span><span style="left:75.22124%">10k</span><span style="left:92.92035%">100k</span></div><span>Calculated</span></div></div>
+<div class="actions js"><label for="gain">Strength of <i>Y</i></label><input type="range" value="100" min="0" max="100" id="gain"><output for="gain" id="pct">100%</output><button type="button" id="restore">Reset</button></div>
+<p class="small">Each grid step multiplies frequency by ten. Circles mark the rounded up targets and the central down values in the same units. <span class="js">The slider multiplies <i>Y</i> by the displayed fraction, with the unit held fixed. At zero each family collapses to a single line.</span></p>
+</figure>
+<details>
+<summary>How short is the distinguished direction?</summary>
+<p>The metric has eleven eigenvalues 1/α and one eigenvalue 1/(α + ‖<i>Y</i>‖²), where ‖<i>Y</i>‖² = 2 tr(<i>D</i>²) + <i>m</i>²/4. The longest and shortest local lengths assigned to unit reference vectors differ by a factor of about 402,453. This comparison depends on the specified reference normalization. It gives no absolute internal length.</p>
+<p>The lightest up rate vanishes through cancellation. Altering the electric coefficient alone by a fractional amount ε raises its frequency from 1 to √(1 + ε²<i>m</i>²). With <i>m</i> ≈ 46,868, a change of ten parts per million raises that frequency by about 10.4%.</p>
+</details>
+</section>
+
+<section id="obstruction"><div class="part"><span>05 &nbsp; / &nbsp; The two-sector obstruction</span><a href="#start">Contents ↑</a></div>
+<h2>Why changing the metric cannot repair the fit</h2>
+<p>Discard the fitted metric entirely. Allow every <i>G</i>-invariant Riemannian metric on the quotient, including all permitted cross terms. Identify the two copy spaces by keeping the spin and colour rows fixed. For every unit vector in this common space, the <em>difference of the two derivative vectors</em> has the same length. Their individual lengths can change by different amounts. The top and bottom values require this change to be large. Two light states in each three-dimensional space force it to be small.</p>
+<aside><strong>Two-sector bound.</strong> Let <i>a</i>₁ ≤ <i>a</i>₂ ≤ <i>a</i>₃ and <i>b</i>₁ ≤ <i>b</i>₂ ≤ <i>b</i>₃ be the up and down frequencies in any common units, counting copies with multiplicity. There must exist a single gradient shift of length <i>L</i>, in frequency units, such that
+<div class="eq">|<i>a</i>₃ − <i>b</i>₃| ≤ <i>L</i> ≤ <i>a</i>₂ + <i>b</i>₂.</div>
+This condition requires no identification of individual up eigenvectors with individual down eigenvectors.</aside>
+
+<h3>Proof</h3>
+<p>Choose an orthonormal frame for the lifted metric at the identity of <i>G</i>. Write its directions as triples (<i>S</i><sub>α</sub>, <i>C</i><sub>α</sub>, <i>t</i><sub>α</sub>) of Hermitian spin and colour generators and a real electric coefficient. Stack the twelve derivatives acting on a copy vector <i>w</i> ∈ <i>W</i>.</p>
+<div class="eq"><i>D</i><sub>nα</sub> = <i>S</i><sub>α</sub> ⊗ <i>I</i>₃ + <i>I</i>₂ ⊗ <i>C</i><sub>α</sub> + <i>nt</i><sub>α</sub><i>I</i>₆,<br>
+<i>Aw</i> = (<i>D</i><sub>2α</sub><i>w</i>)<sub>α</sub>, &nbsp; <i>Bw</i> = (<i>D</i><sub>−1,α</sub><i>w</i>)<sub>α</sub>.</div>
+<p>We may compute each derivative on the cover, even when that individual direction fails to descend to the quotient. Its action on the row takes values in the full six-dimensional <i>V</i>. Projecting it back to <i>W</i> before computing the norm could discard gradient energy. The invariant volume lifts to Haar measure, so integrating the squared gradient of the matrix coefficient gives Σ<sub>α</sub>‖<i>D</i><sub>nα</sub><i>w</i>‖² by orthogonality <a class="cite" href="#ref3">[3]</a>. The coefficient depends conjugate-linearly on <i>w</i>. In a column of expansion coefficients the Hermitian squared-frequency matrices are transposed, preserving their eigenvalues. Thus the frequencies are the singular values of <i>A</i> and <i>B</i>. Subtracting the stacks cancels every spin and colour term.</p>
+<div class="eq"><i>A</i> − <i>B</i> = <i>LJ</i>, &nbsp; <i>L</i> = 3‖<i>t</i>‖, &nbsp; <i>Jw</i> = (<i>t</i><sub>α</sub><i>w</i>)<sub>α</sub>/‖<i>t</i>‖,<br>
+<i>J</i><sup>†</sup><i>J</i> = <i>I</i><sub>W</sub>.</div>
+<p>First take operator norms. The reverse triangle inequality gives |<i>a</i>₃ − <i>b</i>₃| ≤ ‖<i>A</i> − <i>B</i>‖ = <i>L</i>.</p>
+<p>Next take the plane of the two lightest right singular vectors of <i>A</i> and the corresponding plane of <i>B</i>. Their dimensions sum to four in a space of dimension three. Choose a unit vector <i>w</i> in their intersection. It can be a different linear combination of mass eigenvectors in each sector. On that vector</p>
+<div class="eq"><i>L</i> = ‖(<i>A</i> − <i>B</i>)<i>w</i>‖ ≤ ‖<i>Aw</i>‖ + ‖<i>Bw</i>‖ ≤ <i>a</i>₂ + <i>b</i>₂.</div>
+<p>This proves the bound. Arbitrary mixing of the two bases leaves the dimension argument intact.</p>
+
+<h3>The contradiction in the published units</h3>
+<p>Set κ = 1 so that frequencies are expressed in <i>X</i> units. The top and bottom require <i>L</i> ≥ 861,600 − 14,010 = <strong>847,590</strong>. Charm and strange require <i>L</i> ≤ 3,110 + 268 = <strong>3,378</strong>. The lower bound exceeds the upper by a factor of about 251.</p>
+<p>Allow each input to vary by three times its quoted uncertainty in the direction most favourable to the model. Even then the bounds are 848,700 − 14,280 = 834,420 and 3,260 + 277 = 3,537. This is a sensitivity check over a rectangular range. It assigns no joint confidence level.</p>
+
+
+
+<details>
+<summary>How much depends on this particular finite subgroup?</summary>
+<p>Consider any compact homogeneous space <i>G</i>/<i>H</i> with exactly three scalar copies at each of the two weights. For each (<i>S</i>, <i>C</i>, <i>u</i>) ∈ <i>H</i>, the matrix <i>S</i> ⊗ <i>C</i> must have eigenvalues <i>u</i><sup>−2</sup> and <i>u</i> each at least three times. If distinct, these six eigenvalues give determinant <i>u</i><sup>−3</sup> = 1, forcing the eigenvalues to coincide. Hence <i>u</i>³ = 1 throughout <i>H</i> and the fixed spaces are identical.</p>
+<p>The stabilizer is finite. Its Lie algebra has no electric component. An infinitesimal stabilizer would require at least three zeros among the six sums ±<i>s</i> + <i>c</i><sub>j</sub>, with Σ<i>c</i><sub>j</sub> = 0. For <i>s</i> ≠ 0 each colour must contribute one zero, leaving three signed copies of <i>s</i> that cannot sum to zero. For <i>s</i> = 0 at least two colour eigenvalues vanish, forcing the third to vanish too. Thus the Lie algebra is zero and compactness gives finiteness. The lifted-frame proof applies unchanged.</p>
+</details>
+</section>
+<section id="pairing"><div class="part"><span>06 &nbsp; / &nbsp; The exact pairing criterion</span><a href="#start">Contents ↑</a></div>
+<h2>Which pairs of spectra are possible?</h2>
+<p>Take two sticks whose lengths are one up frequency and one down frequency. How long can a third stick be if the three are to make a triangle? It must exceed their absolute difference and fall short of their sum. Now pair all six frequencies and insist that <em>one and the same third stick</em> work in all three triangles.</p>
+<p>The earlier bound can rule out some sets of numbers. This test decides every pair of positive triples for the invariant scalar Laplacian on this particular quotient. It takes at most six permutations.</p>
+<aside class="theorem"><div class="tag">The common triangle test</div>
+<p>On this <i>G</i>/<i>H</i>, fix a shift length <i>L</i> &gt; 0. There exists a <i>G</i>-invariant Riemannian metric with the two prescribed spectra at this shift length if and only if there is a permutation π for which</p>
+<div class="eq">|<i>a</i><sub>i</sub> − <i>b</i><sub>π(i)</sub>| &lt; <i>L</i> &lt; <i>a</i><sub>i</sub> + <i>b</i><sub>π(i)</sub> &nbsp; for <i>i</i> = 1, 2, 3.</div>
+<p>Thus three ordinary triangles must share one side. The permutation pairs <em>numbers</em>. It imposes no identification of the up and down eigenvectors, and it does not predict the weak mixing matrix.</p></aside>
+<p>For a fixed pairing, take the largest difference and the smallest sum. If the difference is smaller, the open interval between the two limits is exactly the allowed set of <i>L</i> for that pairing. Equal or reversed limits give no solution. On this question, allowing noncommuting squared-frequency matrices cannot enlarge the set of achievable spectra.</p>
+<figure class="plate" id="test">
+<figcaption><span class="tag">Figure 2 &nbsp; / &nbsp; A finite test</span><strong>Can three triangles share one side?</strong></figcaption>
+<p>For each assignment of the second triple to the first, the lower limit must be strictly smaller than the upper one. Try the control to see why testing only the listed order can miss a solution.</p>
+<div class="buttons js"><button id="preset0" type="button">Rounded up values</button><button id="preset1" type="button">1 TeV inputs</button><button id="preset2" type="button">Passing control</button></div>
+<form class="js" id="triples">
+<div class="instack"><span>First triple</span><input aria-label="First triple, value one" type="number" id="in0" step="any" value="1" required><input aria-label="First triple, value two" type="number" step="any" id="in1" value="506" required><input aria-label="First triple, value three" type="number" step="any" id="in2" value="140098" required></div>
+<div class="instack"><span>Second</span><input aria-label="Second triple, value one" type="number" id="in3" step="any" value="2.1951219512195124" required><input aria-label="Second triple, value two" type="number" id="in4" step="any" value="43.577235772357724" required><input aria-label="Second triple, value three" type="number" id="in5" step="any" value="2278.048780487805" required></div>
+<button type="submit" class="testBtn">Test these values</button></form>
+<div class="diagnosis" id="diagnosis" role="status">0 of 6 pairings pass. No common side exists.</div>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Order of second triple</th><th scope="col">Lower limit</th><th scope="col">Upper limit</th><th scope="col">Result</th></tr></thead>
+<tbody id="permute"><tr><th scope="row">1 · 2 · 3</th><td>137,819.9512</td><td>3.1951</td><td>Fail</td></tr><tr><th scope="row">1 · 3 · 2</th><td>140,054.4228</td><td>3.1951</td><td>Fail</td></tr><tr><th scope="row">2 · 1 · 3</th><td>137,819.9512</td><td>44.5772</td><td>Fail</td></tr><tr><th scope="row">2 · 3 · 1</th><td>140,095.8049</td><td>44.5772</td><td>Fail</td></tr><tr><th scope="row">3 · 1 · 2</th><td>140,054.4228</td><td>508.1951</td><td>Fail</td></tr><tr><th scope="row">3 · 2 · 1</th><td>140,095.8049</td><td>549.5772</td><td>Fail</td></tr></tbody></table></div>
+<p class="small">Indices refer to the input order. The first preset uses up units. The 1 TeV preset uses <i>X</i> units. The control uses (1, 2, 7) and (4, 9, 10). A valid pairing is (1, 10), (2, 9), (7, 4) with 9 &lt; <i>L</i> &lt; 11. The table rounds for display. A near tie at floating-point precision is marked for exact checking.</p>
+</figure>
+<details id="necessity"><summary>Proof I &nbsp; Why a pairing must exist, even when the bases differ</summary>
+<p>Use the derivative maps of the preceding section. Define <i>P</i> = <i>A</i><sup>†</sup><i>A</i>, <i>Q</i> = <i>B</i><sup>†</sup><i>B</i> and <i>X</i> = <i>J</i><sup>†</sup><i>A</i>. Here <i>X</i> denotes a matrix local to this proof. It is Hermitian because it is a real combination of the compressed Hermitian generators. Then</p>
+<div class="eq"><i>Q</i> = <i>P</i> + <i>L</i>²<i>I</i> − 2<i>LX</i>,<br>
+<i>P</i> − <i>X</i>² = <i>A</i><sup>†</sup>(<i>I</i> − <i>JJ</i><sup>†</sup>)<i>A</i> ≻ 0.</div>
+<p>The last inequality is strict. If <i>Aw</i> lay in the range of <i>J</i>, every linear combination of frame directions with zero electric component would annihilate <i>w</i>. The frame spans the full Lie algebra. A pure spin generator diag(1, −1)/2 is invertible on the doublet, forcing <i>w</i> = 0.</p>
+<p><strong>Each entry has a partner.</strong> For a unit eigenvector of <i>P</i> at <i>a</i>²,</p>
+<div class="eq">‖[<i>Q</i> − (<i>a</i>² + <i>L</i>²)<i>I</i>]<i>w</i>‖ = 2<i>L</i>‖<i>Xw</i>‖ &lt; 2<i>La</i>.</div>
+<p>In an eigenbasis of <i>Q</i>, squaring the left side gives a weighted average of [<i>b</i>ⱼ² − (<i>a</i>² + <i>L</i>²)]², with weights summing to one. At least one term must be smaller than 4<i>L</i>²<i>a</i>². This puts at least one <i>b</i>² strictly between (<i>a</i> − <i>L</i>)² and (<i>a</i> + <i>L</i>)². This is exactly the triangle condition. Interchange <i>A</i> and <i>B</i>, replacing <i>J</i> by −<i>J</i>, to get the converse coverage.</p>
+<p><strong>Two entries cannot compete for a single partner.</strong> First observe that √<i>P</i> − <i>X</i> ≻ 0. A unit eigenvector <i>v</i> with eigenvalue λ ≤ 0 would give ‖<i>Xv</i>‖² = ‖(√<i>P</i>)<i>v</i> − λ<i>v</i>‖² ≥ ⟨<i>v</i>, <i>Pv</i>⟩, contradicting strictness above. Consequently</p>
+<div class="eq"><i>Q</i> ≻ (√<i>P</i> − <i>LI</i>)².</div>
+<p>By the min–max principle, the ordered <i>b</i> values strictly exceed the ordered distances |<i>a</i><sub>i</sub> − <i>L</i>| term by term. The same statement holds with the two lists interchanged.</p>
+<p>Mark allowed pairs in a three-by-three table. Every row and column has a mark. The two maxima <i>a</i>₃ and <i>b</i>₃ make a valid pair. Each already has a partner, so each is strictly smaller than the opposite maximum plus <i>L</i>. Their sum also exceeds <i>L</i>. If there were no complete matching, two rows would have to share just one possible column, leaving an empty two-by-two block. This is the three-element case of Hall’s marriage theorem <a class="cite" href="#ref4">[4]</a>.</p>
+<p>The empty block cannot contain the largest pair (3, 3). It must therefore omit row 3 or column 3. Transpose the table if needed so that its empty block uses columns 1 and 2. Its two rows must both match <i>b</i>₃. For either row the smaller <i>b</i>₂ can fail only at the lower end, so <i>b</i>₂ ≤ |<i>a</i><sub>i</sub> − <i>L</i>| for both. With two distances at least <i>b</i>₂, the middle distance is at least <i>b</i>₂. The min–max bound above requires it to be strictly smaller. Ties cause no problem because the table counts repeated entries separately.</p>
+</details>
+<details id="sufficiency"><summary>Proof II &nbsp; How to construct a positive metric from any passing pairing</summary>
+<p>Relabel the down list by the passing permutation. Set aside a small isotropic inverse metric ε<i>I</i> with ε &gt; 0. Subtract its contributions from the squared side lengths.</p>
+<div class="eq"><i>u</i><sub>i</sub>² = <i>a</i><sub>i</sub>² − 73ε/12, &nbsp; <i>v</i><sub>i</sub>² = <i>b</i><sub>i</sub>² − 37ε/12,<br>
+ℓ² = <i>L</i>² − 9ε.</div>
+<p>For sufficiently small ε the three triangles remain strict by continuity. Use the positive roots. Draw a common base from (0, 0) to (ℓ, 0). The three tips have coordinates</p>
+<div class="eq"><i>x</i><sub>i</sub> = (<i>u</i><sub>i</sub>² + ℓ² − <i>v</i><sub>i</sub>²)/(2ℓ), &nbsp;
+<i>y</i><sub>i</sub> = √(<i>u</i><sub>i</sub>² − <i>x</i><sub>i</sub>²).</div>
+<p>Let <i>z̄</i> be the mean of a real triple <i>z</i>. With <i>T</i>₃ = diag(1, −1)/2 define a direction in spin, colour and electric phase by</p>
+<div class="eq"><i>Y</i>(<i>z</i>, <i>t</i>) = (2(2<i>t</i>/3 − <i>z̄</i>)<i>T</i>₃, &nbsp; diag(<i>z</i>) − <i>z̄I</i>₃, &nbsp; <i>t</i>/3).</div>
+<p>The retained spin row has eigenvalue −1/2. Direct addition gives rates <i>z</i><sub>i</sub> and <i>z</i><sub>i</sub> − <i>t</i> in the two charge sectors. Take <i>U</i> = <i>Y</i>(<i>x</i>, ℓ), <i>V</i> = <i>Y</i>(<i>y</i>, 0) and set</p>
+<div class="eq"><i>M</i> = ε<i>I</i>₁₂ + <i>UU</i><sup>T</sup> + <i>VV</i><sup>T</sup>.</div>
+<p>Both directions are fixed by the adjoint action of <i>H</i>. The ε term makes the metric positive in every direction. On each row the added squares are the squared distances to the two ends of the common base. Restoring the isotropic terms recovers the six requested values and the specified shift length exactly. This proves sufficiency for our chosen quotient.</p>
+</details>
+<h3>How close can the best metric get?</h3>
+<p>Keep the up spectrum fixed and allow every down frequency to move. Every up point must be closer than <i>b</i>₃ to the same <i>L</i>. A single interval must therefore cover the entire distance from <i>a</i>₁ to <i>a</i>₃. Likewise an interval of radius <i>b</i>₂ must cover at least two up points.</p>
+<div class="eq"><i>b</i>₃ &gt; (<i>a</i>₃ − <i>a</i>₁)/2,<br>
+<i>b</i>₂ &gt; min(<i>a</i>₂ − <i>a</i>₁, <i>a</i>₃ − <i>a</i>₂)/2.</div>
+<div class="scroll"><table><caption>Separate best limits in up units, using the rounded design triple</caption>
+<thead><tr><th scope="col">Down-type level</th><th scope="col">Infimum</th><th scope="col">Comparison</th><th scope="col">Ratio</th></tr></thead>
+<tbody><tr><th scope="row">Middle · strange</th><td>252.5</td><td>43.5772</td><td>5.79 ×</td></tr><tr><th scope="row">Highest · bottom</th><td>70,048.5</td><td>2,278.0488</td><td>30.75 ×</td></tr></tbody></table></div>
+<p>Each bound is sharp as a separate infimum. Centre <i>L</i> on the two extreme points for the highest level, or on the closest pair for the middle level. Pair each <i>a</i><sub>i</sub> with |<i>a</i><sub>i</sub> − <i>L</i>| + δ. All triangles are strict for sufficiently small δ &gt; 0, so Proof II supplies the metric. Letting δ decrease to zero approaches the bound. The two choices of centre differ. No positive metric attains either equality.</p>
+<p>The explicit up fit gave 70,302 for its largest down frequency. We now know why a more careful choice of geometry can improve that number by less than 254 units. Using the unrounded central values changes the infimum to 70,048.28. The discrepancy survives the rounding convention.</p>
+<details><summary>Could a separate conversion factor for the down family help?</summary>
+<p>Use <i>X</i> units for the up sector and multiply the three down inputs by ρ &gt; 0. The heavy difference and middle sum from the <a href="#obstruction">two-sector bound</a> require</p>
+<div class="eq">ρ ≥ (<i>X</i><sub>t</sub> − <i>X</i><sub>c</sub>)/(<i>X</i><sub>b</sub> + <i>X</i><sub>s</sub>) ≥ 845,440/14,557 &gt; 58.</div>
+<p>By the pairing criterion the two lightest up entries must have distinct down partners within <i>X</i><sub>u</sub> and <i>X</i><sub>c</sub> of the same <i>L</i>, respectively. The smallest possible separation of two down entries is ρ(<i>X</i><sub>s</sub> − <i>X</i><sub>d</sub>). Thus</p>
+<div class="eq">ρ &lt; (<i>X</i><sub>u</sub> + <i>X</i><sub>c</sub>)/(<i>X</i><sub>s</sub> − <i>X</i><sub>d</sub>) ≤ 3,266.57/244.9 &lt; 13.34.</div>
+<p>Both numerical bounds allow all six inputs to move by three quoted uncertainties. Even a second scale leaves incompatible requirements.</p></details>
+</section>
+
+<section id="scope"><div class="part"><span>07 &nbsp; / &nbsp; From waves to particles</span><a href="#start">Contents ↑</a></div>
+<h2>From scalar waves to particles</h2>
+<h3>What conservation requires</h3>
+<p>For a fixed charge, a free positive-frequency solution may contain any combination of the three eigenmodes, with time factors exp(−<i>iω</i><sub>j</sub><i>t</i>). A single stationary mode is allowed. A coherent sum can show interference. Neither the symmetry nor the wave equation fixes its three amplitudes. The labels coexist on each component of the wave. The frequencies need not all be occupied.</p>
+<p>The <a href="#pairing">pairing criterion</a> concerns the existence of spectra. A permutation that witnesses the criterion says nothing about a preferred transition between two particles or the strength of such a transition.</p>
+<p>In an interaction the complete initial and final states must account for charge, angular momentum, colour and four-momentum. A transition between different energies requires an exchange with other degrees of freedom. The free spectrum supplies no interaction amplitude. In particular, comparing two charge sectors above does not describe an isolated quark changing its charge.</p>
+
+<h3>What else the model permits</h3>
+<p>The full scalar spectrum contains modes below the lightest fitted up wave. For example, a neutral colour singlet of spin one with zero right spin projection survives both identifications, has no derivative along <i>Y</i>, and has ω² = 24/73. It supplies three independent components below the up frequency. This mode fails the spinorial sign required of the elementary matter fields in Article 4.6. Its low energy illustrates why selecting a joint angular pattern differs from selecting the lowest mass. A classification of matter alone cannot establish that no other physical field could use this mode.</p>
+<p>The scalar construction implements a global representation of rest-frame rotations and colour. It supplies no Lorentz-covariant fermion field, spin-statistics argument, chiral weak current, local colour dynamics or mechanism of confinement. Matching the square roots of Laplacian eigenvalues to running couplings at one scale also leaves their scale dependence unexplained.</p>
+
+<h3>Two ways around the bound that were tested</h3>
+<p><strong>More modes.</strong> On the nine-dimensional projective space ℝP⁹, radial excitations give a tower at fixed labels. A polynomial wave operator with up to six internal derivatives can interpolate both triples. In the rounded fit a fourth up-type frequency appears near 271,296 in up units. The tested charge transition preserves the radial profile, giving identity mixing. Choosing three observed modes from a tower needs an independent selection rule.</p>
+<p><strong>A different kinetic operator.</strong> On the same twelve-dimensional quotient, a fourth-order internal operator with two time derivatives can encode two independent Hermitian matrices. On the chosen copies the combination [(<i>n</i> + 1)<i>F</i><sub>u</sub> + (2 − <i>n</i>)<i>F</i><sub>d</sub>]/3 selects <i>F</i><sub>u</sub> at 2 and <i>F</i><sub>d</sub> at −1. Squaring this combination and adding a positive background permits a fit of the six frequencies and the relative mixing matrix. The matrices contain the desired spectral and mixing information. The example below includes a background term and admits lighter neutral modes. Article 4.4 develops a related construction with a different choice of background. These examples locate assumptions on which the obstruction depends.</p><details><summary>Check the two alternative calculations</summary>
+<h3>A tower of radial excitations</h3>
+<p>View ℝP⁹ as a unit sphere in ℂ² ⊕ ℂ³ with antipodes identified. Denote the positive round Laplacian by <i>R</i>. In a tower beginning with one linear factor from each block, the harmonic degrees are 2, 4, 6, 8, … . Their eigenvalues <i>r</i> = ℓ(ℓ + 8) begin at 20, 48, 84 and 128. This follows by applying the Euclidean Laplacian in polar coordinates to homogeneous harmonic polynomials. Multiplication by successive powers of the squared first-block radius and projection to harmonic parts builds the radial tower.</p>
+<p>For a desired triple of squared frequencies (<i>x</i>, <i>y</i>, <i>z</i>), form the interpolation polynomial</p>
+<div class="eq"><i>h</i> = (<i>y</i> − <i>x</i>)/28, &nbsp; <i>k</i> = [(<i>z</i> − <i>y</i>)/36 − <i>h</i>]/64,<br>
+<i>q</i>(<i>r</i>) = <i>x</i> + <i>h</i>(<i>r</i> − 20) + <i>k</i>(<i>r</i> − 20)(<i>r</i> − 48).</div>
+<p>The next up frequency is √<i>q</i><sub>u</sub>(128) ≈ 271,296.39. For the two sectors take signed phase weights (<i>Z</i>, <i>W</i>) = (1, 1) and (−1, 1) on the two blocks. Their electric weight is (3<i>Z</i> + <i>W</i>)/2. The first block’s conjugate doublet is equivalent to the doublet. If <i>Z</i>, <i>W</i> also denote the commuting phase derivatives with those eigenvalues, a single operator realizes the two polynomials.</p>
+<div class="eq"><i>K</i> = <i>R</i>/20 + [(<i>Z</i> + <i>W</i>)/2]² [<i>q</i><sub>u</sub>(<i>R</i>) − <i>R</i>/20]<br>
++ [(<i>Z</i> − <i>W</i>)/2]² [<i>q</i><sub>d</sub>(<i>R</i>) − <i>R</i>/20].</div>
+<p>For the stated inputs both brackets are nonnegative at <i>r</i> = 0, 20 and every <i>r</i> ≥ 48. These exhaust the possible eigenvalues on the projective space. A transition acting only on the angular factors leaves orthogonal radial profiles unmixed.</p>
+<h3>Two independent matrices on the original quotient</h3>
+<p>Normalize the separate spin and colour Laplacians to have eigenvalue 1 on their fundamental representations, and write <i>R</i> for their sum plus the circle Laplacian. Thus <i>R</i> = (2 + <i>n</i>²)<i>I</i> on the copies of interest. For any prescribed relative unitary matrix <i>V</i>, choose</p>
+<div class="eq"><i>F</i><sub>u</sub> = diag(√(<i>a</i><sub>i</sub>² − 1/4)),<br>
+<i>F</i><sub>d</sub> = <i>V</i> diag(√(<i>b</i><sub>i</sub>² − 1/16)) <i>V</i><sup>†</sup>.</div>
+<p>Here the inputs are in up units. Write <i>D</i>(<i>T</i>) for <i>i</i> times differentiation along <i>g</i> exp(<i>itT</i>). Let <i>N</i> denote the electric derivative and <i>S</i> the spin derivative for diag(1, −1). They act by <i>n</i> and −1 on the retained row. For a Hermitian matrix <i>F</i> with mean eigenvalue μ, the first-order expression <i>D</i><sub>colour</sub>((<i>F</i> − μ<i>I</i>)<sup>T</sup>) − μ<i>S</i> acts by <i>F</i> on the column of coefficients in the three-copy basis. Call this expression <i>R</i><sub>F</sub>. The transpose accounts for right action on rows. Set</p>
+<div class="eq"><i>P</i> = [(<i>N</i> − <i>S</i>)<i>R</i><sub>F(u)</sub> − (<i>N</i> + 2<i>S</i>)<i>R</i><sub>F(d)</sub>]/3,<br>
+<i>K</i> = (<i>R</i>/12)² + <i>P</i>².</div>
+<p>The directions commute with the subgroup identifications. Each product in <i>P</i> has commuting Hermitian factors, and the squared terms give a nonnegative form. On the up and down sectors the background contributes 1/4 and 1/16 respectively. The chosen matrices restore the desired frequencies after squaring. The relative unitary is supplied as input. Interpreting it as a measured mixing matrix would additionally require a specified weak current.</p>
+</details>
+</section>
+
+<section id="conclusion"><div class="part"><span>08 &nbsp; / &nbsp; What survives</span><a href="#start">Contents ↑</a></div>
+<h2>What the reconstruction establishes</h2>
+<p>A wave can change its internal gradient energy while retaining all six spin and colour components at fixed charge. The explicit metric shows how. The down-sector test then exposes a restriction that the successful up fit conceals. With three copies and a scalar Laplacian, the change in the electric derivative has the same norm on a direction shared by the two light planes as it does on the heaviest state. The two required norms are incompatible. On this quotient the <a href="#pairing">full criterion</a> reduces the inverse problem for both spectra to three strict triangles with one common side.</p>
+<p>What survives is the three-dimensional space of copies. Article 4.4 fits both spectra and their relative orientation by letting the electric derivative act differently on those copies. That extra freedom removes the common-side restriction. Article 4.6 asks which internal waves count as elementary matter, independently of their fitted energies. Both choices leave a separate experimental question. Could additional waves be produced, and how strongly would they interact?</p>
+<div class="trailpair"><b>Follow the argument</b>Try the <a href="Particle-Constraints.html#explorer">return test</a> with a colourless spin-½ wave. Then see <a href="Six-Quarks.html#quark-fit">which term lets the six-quark fit work</a>.</div>
+</section>
+<section id="sources"><div class="part"><span>A &nbsp; / &nbsp; Reproduction and references</span><a href="#start">Contents ↑</a></div>
+<h2>Reproduction and references</h2>
+<p>All numerical comparisons use the first column of Table 2 in <a class="cite" href="#ref1">[1]</a>. The target fixes the overall unit and two continuous shape parameters. The choice of group, finite identifications, wave law and electric weights precedes that fit. No down-type value enters the fitted inverse metric.</p>
+<details><summary>Reproduce the calculation with standard Python</summary>
+<p>The code below evaluates the up-calibrated metric, tests the six permutations directly and checks the limits. The permutation test uses rational arithmetic. A point exactly at an endpoint fails.</p>
+<pre><code>from fractions import Fraction as F
+from itertools import permutations
+from math import sqrt
+
+up = tuple(map(F, (&quot;6.15&quot;, &quot;3110&quot;, &quot;861600&quot;)))
+down = tuple(map(F, (&quot;13.5&quot;, &quot;268&quot;, &quot;14010&quot;)))
+a = (1, 506, 140098)
+b = tuple(x / up[0] for x in down)
+
+def intervals(a, b):
+    for v in permutations(b):
+        lo = max(abs(x-y) for x,y in zip(a,v))
+        hi = min(x+y for x,y in zip(a,v))
+        if lo &lt; hi:
+            yield v, lo, hi
+
+def predicted(a):
+    r = [sqrt(x*x-1) for x in a]
+    h = sum(r)/2
+    return sorted(sqrt(37/73+(x-h)**2) for x in r)
+
+print(predicted(a))
+print(predicted([x/up[0] for x in up]))
+print(&quot;Middle infimum&quot;, min(a[1]-a[0],a[2]-a[1])/2)
+print(&quot;Highest infimum&quot;, (a[2]-a[0])/2)
+assert not list(intervals(a,b))
+assert not list(intervals(up,down))
+print(list(intervals((1,2,7),(4,9,10))))
+assert ((10,9,4),9,11) in intervals((1,2,7),(4,9,10))</code></pre>
+</details>
+<ol>
+<li id="ref1">S. Antusch, K. Hinze and S. Saad. <a href="https://arxiv.org/pdf/2510.01312v2#page=14">Updated Running Quark and Lepton Parameters at Various Scales</a>. arXiv:2510.01312v2, Table 2, p. 13. Running Yukawa parameters in the modified minimal subtraction scheme at 1 TeV.</li>
+<li id="ref2">Particle Data Group. <a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-quark-masses.pdf">Quark Masses</a>, §§60.1–60.2. Confinement, mass conventions and scale dependence.</li>
+<li id="ref3">E. A. Lauret. <a href="https://arxiv.org/pdf/2007.07199#page=6">Diameter and Laplace eigenvalue estimates for compact homogeneous Riemannian manifolds</a>. §2, equations (2.15)–(2.20). The matrix coefficients here use the dual convention.</li>
+<li id="ref4">P. Hall. <a href="https://doi.org/10.1112/jlms/s1-10.37.26">On Representatives of Subsets</a>. Journal of the London Mathematical Society 10 (1935), 26–30. The matching step in Proof I uses the three-element case.</li>
+</ol>
+<p class="small">The quotient, inverse metric, paired-spectrum test and numerical comparisons form the model analysis in this article. The sources supply the comparison data, mathematical methods and physical conventions.</p>
+</section>
+<div class="stepfoot"><a href="index.html#start">← 4.0 &nbsp; Introduction</a><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints →</a></div><footer><span>Section 4 &nbsp; / &nbsp; Particle Reconstruction</span><a href="#start">Back to the argument ↑</a></footer><div class="sectionmenu" role="navigation" aria-label="Section 4 articles"><a href="index.html#start">4.0 &nbsp; Introduction</a><strong aria-current="page">4.1 &nbsp; Quark generations</strong><a href="Particle-Constraints.html#start">4.2 &nbsp; Constraints</a><a href="Lepton-Frequencies-and-Lengths.html#start">4.3 &nbsp; Leptons</a><a href="Six-Quarks.html#start">4.4 &nbsp; Six quarks</a><a href="Bosons-and-the-Higgs.html#start">4.5 &nbsp; Bosons</a><a href="Standard-Model-Reconstruction.html#start">4.6 &nbsp; Combined model</a></div></main>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const a=[1,506,140098],down=[13.5,268,14010].map(x=>x/6.15),r=a.map(x=>Math.sqrt(x*x-1)),half=(r[1]+r[2])/2;
+const nm=['Up','Charm','Top','Down','Strange','Bottom'];
+const f=(x,d=3)=> (x>=1e9||(x>0&&x<1e-3))?x.toExponential(5):x.toLocaleString('en-US',{maximumFractionDigits:d});
+const asPct=x=>(100*(Math.log10(x)+0.25)/5.65).toFixed(5)+'%';
+function chart(k){
+ const values=r.map(v=>Math.hypot(1,k*v)).concat(r.map(v=>Math.hypot(Math.sqrt(37/73),k*(v-half))).sort((x,y)=>x-y));
+ const marks=[1,10,100,1000,10000,100000].map((x,i)=>'<span style="left:'+asPct(x)+'">'+['1','10','100','1k','10k','100k'][i]+'</span>').join('');
+ const lines=[...a,...down].map((x,i)=>'<div class="plotrow '+(i>=3?'lower':'')+'"><span>'+nm[i]+'</span><div class="plotline" aria-hidden="true">'+marks+'<b style="left:'+asPct(Math.min(x,values[i]))+';right:calc(100% - '+asPct(Math.max(x,values[i]))+')"></b><i class="goal" style="left:'+asPct(x)+'"></i><i class="dot" style="left:'+asPct(values[i])+'"></i></div><span class="num">'+f(values[i],2)+'</span></div>').join('');
+ $('chart').innerHTML=lines+'<div class="plotrow axis"><span></span><div class="plotline">'+marks+'</div><span>Calculated</span></div>';
+ $('pct').textContent=Math.round(100*k)+'%';
+}
+const presets=[[...a,...down],[6.15,3110,861600,13.5,268,14010],[1,2,7,4,9,10]];
+const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+function test(){
+ const m=Array.from({length:6},(_,i)=>Number($('in'+i).value));
+ if(m.some(x=>!(x>0&&x<=1e100&&x>=1e-100))){
+  $('diagnosis').textContent='Enter six positive finite numbers between 10⁻¹⁰⁰ and 10¹⁰⁰.';$('permute').innerHTML='';return;
+ }
+ let count=0,first=0,uncertain=0;
+ const rows=perms.map(p=>{
+  const lo=Math.max(...p.map((j,i)=>Math.abs(m[i]-m[j+3])));
+  const hi=Math.min(...p.map((j,i)=>m[i]+m[j+3]));
+  const edge=Math.abs(hi-lo)<=32*Number.EPSILON*Math.max(...m);
+  const ok=!edge&&lo<hi;
+  if(ok&&count++===0)first=(lo+hi)/2;
+  if(edge)uncertain++;
+  const digits=+((Math.abs(hi-lo)<0.00001)?12:4);
+  return '<tr'+(ok?' class="ok"':'')+'><th scope="row">'+p.map(j=>j+1).join(' · ')+'</th><td>'+f(lo,digits)+'</td><td>'+f(hi,digits)+'</td><td>'+(edge?'Check tie':ok?'Pass':'Fail')+'</td></tr>';
+ }).join('');
+ $('permute').innerHTML=rows;
+ $('diagnosis').textContent=count?count+' of 6 pairings pass. One admissible L is '+first.toPrecision(16).replace(/(\.\d*?[1-9])0+$|\.0+$/,'$1')+'.':uncertain?'At least one pairing needs higher precision. A true equality fails the strict test.':'0 of 6 pairings pass. No common side exists.';
+}
+function fill(i){presets[i].forEach((v,j)=>$('in'+j).value=String(v));test();}
+$('gain').addEventListener('input',()=>chart(Number($('gain').value)/100));
+$('restore').addEventListener('click',()=>{$('gain').value=100;chart(1);});
+presets.forEach((_,i)=>$('preset'+i).addEventListener('click',()=>fill(i)));
+$('triples').addEventListener('submit',event=>{event.preventDefault();test();});
+$('triples').addEventListener('input',test);
+chart(1);fill(0);document.documentElement.classList.add('live');
+})();
+document.getElementById('print').addEventListener('click',()=>window.print());
+let closed=[];
+window.addEventListener('beforeprint',()=>{closed=[...document.querySelectorAll('details:not([open])')];closed.forEach(x=>x.open=true);});
+window.addEventListener('afterprint',()=>{closed.forEach(x=>x.open=false);closed=[];});
+</script></body></html>

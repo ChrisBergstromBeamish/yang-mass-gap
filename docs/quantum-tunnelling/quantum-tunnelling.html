@@ -1,111 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A first pass on quantum tunnelling: a particle's paths can reach a long way along the where and when, and further into the future. If the collapse finds the particle at the end of one, it can be on the far side of a barrier. The one thing to test, what our documents carry, and the calculation still to make.">
-<title>6.7 Quantum tunnelling</title>
-<style>
-:root{color-scheme:light dark;--ink:#192e38;--muted:#536873;--paper:#faf9f5;--panel:#ffffff;--line:#d9e1e2;--accent:#087969;--soft:#e7f3ee;--gold:#956320}
-@media (prefers-color-scheme:dark){:root{--ink:#e4ebe8;--muted:#9db0b4;--paper:#11181b;--panel:#172024;--line:#2a373c;--accent:#58c4ab;--soft:#16302b;--gold:#e0ad5a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 Georgia,'Times New Roman',serif}
-header,main,footer{max-width:780px;margin:auto;padding:0 28px}
-header{padding-top:48px;padding-bottom:8px}
-.eyebrow,.meta,footer,th{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.1;font-weight:500;letter-spacing:-.03em;margin:14px 0 18px}
-.lede{font-size:23px;line-height:1.45;margin:0 0 10px}
-.meta{font-size:13px;color:var(--muted);margin:0}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h2{font-size:26px;line-height:1.25;font-weight:500;margin:38px 0 12px}
-h2 .n{color:var(--accent);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.7em;font-weight:650;margin-right:.5em}
-p{margin:0 0 16px}
-ul,ol{margin:0 0 16px;padding-left:1.2em}
-li{margin:0 0 9px}
-.key{font-weight:700}
-.idea{background:var(--soft);border-left:4px solid var(--accent);padding:16px 20px 2px;margin:0 0 18px}
-.formula{background:var(--panel);border:1px solid var(--line);padding:12px 16px;margin:0 0 16px;overflow-x:auto;font-family:'Cambria Math',Georgia,serif}
-.tablewrap{overflow-x:auto;margin:0 0 18px}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--muted);font-weight:650}
-.notyet{color:var(--gold)}
-.stands{border-top:1px solid var(--line);margin-top:40px}
-footer{font-size:14px;color:var(--muted);padding-top:22px;padding-bottom:60px;border-top:1px solid var(--line);margin-top:34px}
-footer a{margin-right:18px;white-space:nowrap}
-</style>
-</head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quantum tunnelling · Dark Matter</title>
+<meta name="description" content="Tunnelling as a control for a wall experiment, including the phase delay."><link rel="canonical" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html#barrier">
+<style>:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.62 var(--serif);overflow-wrap:anywhere}h1,h2,h3,h4{font-weight:normal;text-wrap:balance;line-height:1.15;letter-spacing:-.022em}h1{font-size:clamp(38px,6.0vw,72px);margin:20px 0 16px;letter-spacing:-.043em}h2{font-size:clamp(28px,3.9vw,41px);margin:0 0 18px}h3{font-size:clamp(23px,3vw,29px);margin:32px 0 10px}h4{font:650 17px/1.4 var(--sans)}p,li{margin:0 0 1em}ol,ul{padding-left:1.3em}main li::marker{color:#984724}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--gold)}button,a,input,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #cb7328;outline-offset:4px}sub,sup{font-size:.74em;line-height:0}strong,b{font-weight:650}code,pre{font: .87em/1.55 ui-monospace,Consolas,monospace}
+.page{width:min(824px,90%);margin:auto}.rail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;font:600 14px/1.45 var(--sans)}.rail a{text-decoration:none}.mast{background:#123b43;color:white}.mast a{color:#e4f3ea}.mast a:hover{color:#ffe1ae}.rail .em{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#abdfd3}.rail .numbers{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.numbers a{min-width:30px;padding:5px;text-align:center;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}.numbers a:hover,.numbers a[aria-current]{background:#ffe2af;color:#153c42}.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+.lead{font-size:clamp(21px,2.34vw,25px);line-height:1.47;letter-spacing:-.013em;margin-top:32px}section{margin:42px 0 0;border-top:1px solid var(--line);padding-top:29px}section section{border:0;padding:0}section .seq{font:660 12px/1.2 var(--sans);display:block;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}.eq{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;overflow:auto;max-width:100%;background:#eef3ee;font-size:1.045em;line-height:1.72;text-align:center;padding:16px 18px;margin:20px 0 22px;border-radius:5px;font-variant-numeric:lining-nums;overflow-wrap:normal}.eq.key{font-size:1.55em}.eq math{font-size:1.12em}math[display=block]{margin:6px auto;overflow:auto;max-width:100%}
+aside,.note,.test{margin:25px 0;padding:20px 24px;background:#f8eedf;border-left:3px solid #b66c34;font:17px/1.62 var(--sans)}.test{border-color:#007565;background:#e3f2ec}aside p:last-child,details>:last-child,.demo>:last-child,.note>:last-child,.test>:last-child,figure p:last-child{margin-bottom:0}.refs{font:16px/1.62 var(--sans)}.refs h2,.demo h3{font-family:var(--serif)}.refs li{margin-bottom:13px}
+figure,.demo{background:white;border:1px solid var(--line);margin:27px 0;padding:clamp(15px,3vw,29px);border-radius:10px;box-shadow:0 4px 13px #17343d05;min-width:0}.demo{font:16px/1.56 var(--sans)}.demo h3:first-child{margin-top:0}.demo figcaption{font-size:16px;margin-bottom:15px}.demo figcaption strong{font-size:20px;color:var(--ink)}.demo h3{margin-top:.4em}.demo figure{padding:0;margin:8px 0;border:0}.demo p{margin:11px 0}.demo p.muted{font-size:14px}.demo [aria-live]{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid>*{min-width:0}.barbg{border-radius:5px;background:#e2ebe8;margin:10px 0;overflow:hidden}.barbg>div{height:15px;background:#087569}.barbg #halved{background:#ac502d}.readout{background:#e9f3ee;border-radius:5px;margin:12px 0 0;padding:12px 16px}.demo label{font-weight:550}.demo output{font-weight:650;color:#006257}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}input{accent-color:var(--accent)}input[type=range]{width:100%;margin:10px 0 5px;min-height:25px;cursor:pointer}button{background:#fcfdfa;border:1px solid #95afab;border-radius:6px;margin:2px 2px 2px 0;color:#15564f;padding:9px 14px;font:600 14px/1.38 var(--sans);cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}svg{max-width:100%;font-family:var(--sans);vertical-align:middle}.demo>svg{width:100%;height:auto;display:block;margin:12px auto}.demo svg text{font-family:var(--sans)}
+#sheet{display:block;width:100%;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}#sheet.dragging{cursor:grabbing}.sketch figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sketch figcaption span{flex:1 1 310px}
+details{border-top:1px solid #bdd2cb;border-bottom:1px solid #bdd2cb;padding:14px 0;margin:22px 0}details+details{border-top:0;margin-top:-22px}summary{font:620 16px/1.55 var(--sans);color:#006055;cursor:pointer}summary::marker{color:var(--gold)}details[open]>summary{margin-bottom:14px}details[open]{background:#fff;padding:16px 19px}details pre{max-height:27em;overflow:auto;background:#132f37;color:#e6f4f1;padding:16px;font-size:13px;border-radius:4px;tab-size:4}
+.table-wrap{max-width:100%;overflow-x:auto;margin:20px 0 26px}table{width:100%;border-collapse:collapse;font:15.5px/1.48 var(--sans);font-variant-numeric:tabular-nums;text-align:left;background:#fff}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}thead th{background:#e4f0ea;font-weight:640}tbody th{font-weight:550}caption{text-align:left;margin:0 0 10px}footer{margin-top:44px;padding:25px 0 40px;background:#e2eeea}footer .rail a{max-width:48%}.back{font:600 14px var(--sans);text-align:center;margin:10px 0}footer p{font:14px/1.5 var(--sans);color:var(--muted)}.repro{font:16px/1.55 var(--sans)}.repro h2{font-family:var(--serif)}
+.directory{display:grid;gap:0 33px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 30px}.directory>div{padding:17px 0;border-top:1px solid var(--line);font:15px/1.5 var(--sans);display:flex;gap:15px;align-items:flex-start}.directory>div>span{color:var(--gold);font-weight:650;padding-top:3px}.directory a{display:inline-block;text-decoration:none;font-size:21px;line-height:1.22;font-family:var(--serif)}.directory a:hover{text-decoration:underline}.directory p{margin:6px 0;color:#3a5961}.directory .jump{font:600 14px/1.45 var(--sans)}
+[hidden]{display:none!important}@media(max-width:740px){.rail{justify-content:center}.numbers a{min-width:24px;padding:5px 4px;font-size:12px}.cover{padding-top:31px}.grid,.directory{grid-template-columns:1fr}.grid{gap:7px}body{font-size:18px}th,td{padding:8px 9px}.demo,aside,.test,.note{font-size:15px}.eq{font-size:17px;padding:13px 9px}.mast .em{font-size:11px}.meta{font-size:13px}.demo svg{min-width:0}footer .rail{justify-content:space-between}footer .rail a{width:45%}}
+@media print{.mast,.tools,.toplinks,footer,.repro,button,input{display:none!important}body{background:white;color:#172d31;font-size:12pt}.page{width:100%}.cover{padding:5px 0}h1{font-size:32pt}h2{font-size:21pt;break-after:avoid}h3{break-after:avoid}figure,.eq,.note,.test,.demo,table{break-inside:avoid;box-shadow:none}section{margin-top:16pt;padding-top:12pt}a{color:inherit}.demo{font-size:10pt}.table-wrap{overflow:visible}.eq{white-space:normal}svg{max-height:19em}}
 
-<header>
-  <div class="eyebrow">Yang–Mills mass gap · Section 6: Dark Matter · Document 6.7</div>
-  <h1>Quantum tunnelling</h1>
-  <p class="lede">Here's the idea. A particle's paths can reach a long way along the where and when, and further into the future. If the collapse finds the particle at the end of one, it can be on the far side of a barrier. That would explain quantum tunnelling.</p>
-  <p class="meta">Working draft, first pass · 11 December 2026</p>
-</header>
 
-<main>
-
-<h2 id="premise"><span class="n">1</span>The idea</h2>
-<div class="idea">
-<p>Also, if the particle goes far away in the where and when, when it collapses, it will take a while and it will be further into the future. This would explain quantum tunnelling.</p>
-</div>
-<p>Take the picture of the <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">6.0 page</a>: a sheet, the where and when, with small spaces, the what, fixed at every point. A particle is a standing wave in one of those small spaces; light is the one exception (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">6.4</a>). In <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">6.6</a> the idea is that a particle takes all possible paths, and some of them run out along the sheet and come back.</p>
-<p>Here's how we read it. A path that reaches a long way along the sheet also reaches further along in the when. If the collapse finds the particle at the end of such a path, it's found where that end lies, over there and later in the when, and nowhere in between. That's tunnelling, on this reading.</p>
-<p>We read “it will take a while” as saying where the far end lies: later in the when. The collapse that finds the particle there acts at once, like every collapse.</p>
-
-<h2 id="target"><span class="n">2</span>The one thing to test</h2>
-<p>If the idea is right, the sum over paths has to give this: the odds that the collapse finds the particle on the far side of a barrier of width <i>d</i> fall by the same factor for each equal step of width.</p>
-<div class="formula">P(d + s) = K(s) · P(d), &nbsp; for every width d ≥ 0 and every step s &gt; 0, &nbsp; with 0 &lt; K(s) &lt; 1</div>
-<p>P(d) is the odds of finding the particle on the far side of width <i>d</i>. K(s) is the factor for a step <i>s</i>, the same whatever width you start from.</p>
-<p>The observation to test it against: tunnelling currents, the current across a thin barrier, measured for barriers of different widths. Those measurements aren't in our documents yet.</p>
-
-<h2 id="chain"><span class="n">3</span>What carries it so far, and what doesn't yet</h2>
-<ol>
-<li><span class="key">All possible paths.</span> <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-odds-paths/collapse-odds-paths.html">The odds of the Collapse</a> (index 32, a first pass) takes this as an anchor on observations, not as something derived, and marks it as brought in from outside, its observations provisional: every route an experiment opens adds a number with a size and a phase, and the numbers ending at one option add before anything is squared.</li>
-<li><span class="key">The odds of a place.</span> Index 32 gives an option's odds as its share of the wave, on chance premises it names, some not yet traced; what an option is as a place is still to be defined there. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html">Page 1.4</a> (a research article) gives the odds of finding a whole at a place as its share of the squared wave, from assumptions it states openly.</li>
-<li><span class="key">Paths out along the sheet and back:</span> the idea of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">6.6</a>. <span class="notyet">Nothing of it is calculated yet.</span></li>
-<li><span class="key">How fast the odds fall with reach.</span> That depends on each path's number, its size and its phase. Index 32 finds that nothing on file fixes the size yet, and that the phase is tied to a clock along the path only on a premise not yet traced. The wave's motion between collapses isn't carried yet either. <span class="notyet">So K(s) isn't on file, and neither is whether there's one factor for every width.</span></li>
-<li><span class="key">Later in the when.</span> In <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-collapse/object-collapse.html">The complete Collapse</a> (index 31, a first pass), a collapse acts over the whole time, past and future, at one moment (one of the things that just are), and every change it makes acts at once (an axiom there, with a proof it cites on a hypothesis it names). The odds of index 32 are for options at one moment. <span class="notyet">Its result for options over the whole time, past and future, is on hold.</span></li>
-<li><span class="key">The amount of energy</span> is the same before and after. Conservation is an axiom of the theory, and index 31 applies it to the collapse: every outcome keeps every conserved total. It marks that reading, outcome by outcome, as not yet traced.</li>
-<li><span class="key">The barrier.</span> <span class="notyet">We haven't said yet what a barrier is in our terms.</span></li>
-</ol>
-<p>Index 34, <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-fusion/collapse-fusion.html">Fusion</a> (a first pass), already works without a barrier factor: the chance of fusion at one collapse is the odds of the passing fusion options, and no potential energy and no force enter it.</p>
-
-<h2 id="overview"><span class="n">4</span>The picture</h2>
-<p>If the idea holds, tunnelling isn't an effect of its own. It's the sum over paths of 6.6, read at long reach. The idea there is that a path out along the sheet has low odds, so the collapse finds a particle at the end of one only now and then.</p>
-<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">6.4</a> reads light from the same paths: a whole unit of the wave's energy that shows up out on the sheet and no longer stands in any small space. Here what's found out on the sheet is the particle itself, still a standing wave in the what. Which of the two the collapse finds, and how often, is still to be calculated from the sum of 6.6.</p>
-
-<h2 id="derivations"><span class="n">5</span>The calculation still to make</h2>
-<p>All of it, in the general case: any particle, any number of bodies, any width, no place singled out.</p>
-<ol>
-<li>Build the sum of 6.6: every path out along the where and when and back, with its reach.</li>
-<li>Fix how big each path's number is, from the Geometry, Granularity and the Collapse, or from an observation. Index 32 names the observations that could fix it.</li>
-<li>Test P(d + s) / P(d) at every width. A pass: one factor per step, whatever the starting width, matching the measured currents. A fail: the ratio changes with the width.</li>
-<li>Say how much later in the when the far end of a reach lies, and on whose clock. Index 32 shows that a time spent depends on whose clock reads it.</li>
-<li>Work out which places on the far side keep the amount of energy the same as before (Section 3, item 6).</li>
-<li>Say what a barrier is in our terms, so the width <i>d</i> means something on the sheet.</li>
-</ol>
-
-<h2 id="example"><span class="n">6</span>A worked example</h2>
-<p>The worked example comes with the calculation. The toy of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">6.11</a> chooses one factor per extra half wave, so it shows how the sum is built and can't test Section 2.</p>
-
-<div class="stands">
-<h2>Where this stands</h2>
-<p><span class="key">Written up so far:</span> this first pass: the idea, our reading of it, the one thing to test, and what indexes 31 and 32 carry.</p>
-<p><span class="key">Not done yet:</span> the sum over paths of 6.6; how big each path's number is; whether the odds fall by one factor per step; how much later the far end lies; what a barrier is in our terms; the measured currents, in our documents.</p>
-</div>
-
-</main>
-
-<footer>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">6.6 All possible paths include the where and when</a>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">6.8 Black body radiation</a>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">6.0 Dark matter: overview</a>
-  <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap#readme">All documents</a>
-</footer>
-
-</body>
-</html>
+.directory>div>span{flex:0 0 auto;white-space:nowrap;min-width:2.1em}.directory>div>div{min-width:0}.desk .directory>div>span{min-width:2.5em}.table-wrap{overscroll-behavior-inline:contain}summary:focus-visible{border-radius:2px}
+</style></head><body><div class="mast" id="top"><nav class="page rail" aria-label="Dark matter series"><a href="../dark-matter-overview/dark-matter-overview.html" class="em">Dark Matter &nbsp; / &nbsp; All articles</a><div class="numbers"><a href="../dark-matter-overview/dark-matter-overview.html" aria-label="00 Guide" title="Guide">00</a><a href="../dark-matter/dark-matter.html" aria-label="01 Empty states" title="Empty states">01</a><a href="../dark-frequencies/dark-frequencies.html" aria-label="02 Frequency" title="Frequency">02</a><a href="../toy-example/toy-example.html" aria-label="03 Ring lab" title="Ring lab">03</a><a href="../what-a-photon-is/what-a-photon-is.html" aria-label="04 Photons" title="Photons">04</a><a href="../dark-matter-inertia/dark-matter-inertia.html" aria-label="05 Inertia" title="Inertia">05</a><a href="../dark-matter-source/dark-matter-source.html" aria-label="06 Curvature" title="Curvature">06</a><a href="../dark-matter-sits-still/dark-matter-sits-still.html" aria-label="07 Clumping" title="Clumping">07</a><a href="../bullet-cluster/bullet-cluster.html" aria-label="08 Cluster" title="Cluster">08</a><a href="../dark-matter-abundance/dark-matter-abundance.html" aria-label="09 Abundance" title="Abundance">09</a><a href="../dark-matter-admissible/dark-matter-admissible.html" aria-label="10 Mass gap" title="Mass gap">10</a></div></nav></div><main class="page"><header class="cover"><div class="eyebrow">Dark Matter · Reading note</div><h1>Quantum tunnelling</h1><p class="sub">Did a missing wave cross the wall?</p></header>
+ <p id="premise" class="lead">A finite barrier can transmit an ordinary wave. Change the width at fixed incident energy before interpreting a far-side count as evidence of a new channel.</p><div class="eq" id="target">For a thick rectangular barrier, T ∝ exp(−2κL).</div><p id="chain">Read the full argument in <a href="../what-a-photon-is/what-a-photon-is.html#barrier">Can a photon ride on a dark wave?</a></p>
+ <p id="overview">Tunnelling as a control for a wall experiment, including the phase delay.</p><p id="derivations"><a href="../what-a-photon-is/what-a-photon-is.html#barrier">Open the derivation →</a></p><p id="example"><a href="../what-a-photon-is/what-a-photon-is.html#wall">Compare with regeneration →</a></p></main><footer><div class="page"><nav class="rail" aria-label="Continue reading"><a href="../toy-example/toy-example.html">← Ring lab</a><a href="../dark-matter-inertia/dark-matter-inertia.html">Inertia →</a></nav><div class="back"><a href="../dark-matter-overview/dark-matter-overview.html#series">All articles</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></div></div></footer></body></html>

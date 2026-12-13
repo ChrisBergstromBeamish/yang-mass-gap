@@ -1,427 +1,504 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Dark matter as curvature with no what: a precise definition, one existence target, the minimum proof chain, thought experiments, and a checked Lean core.">
-<title>Dark matter: curvature with no “what”</title>
-<style>
-:root{color-scheme:light;--ink:#192e38;--muted:#536873;--paper:#faf9f5;--panel:#fff;--line:#d9e1e2;--accent:#087969;--soft:#e7f3ee;--gold:#956320;--code:#152c36;--codeink:#e8f0ed}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 Georgia,'Times New Roman',serif}a{color:var(--accent);text-underline-offset:3px}header,main,footer{max-width:980px;margin:auto;padding:0 36px}header{padding-top:55px;padding-bottom:30px;border-bottom:1px solid var(--line)}.eyebrow,.meta,nav,button,select,label,th,.tag,figcaption,.small,.stepno,summary{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}h1{font-size:clamp(36px,5.3vw,61px);line-height:1.08;font-weight:500;letter-spacing:-.035em;margin:18px 0}h1 span{display:block;font-size:.52em;letter-spacing:-.01em;color:var(--muted);margin-top:16px}.lede{max-width:730px;font-size:22px;line-height:1.5}.meta,.small{font-size:13px;color:var(--muted)}nav{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:13px;margin-top:25px}nav a{text-decoration:none}main>section{padding:42px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}h2{font-size:29px;line-height:1.25;font-weight:500;margin:0 0 22px}h3{font-size:22px;line-height:1.35;margin:30px 0 10px}p{margin:0 0 17px}strong{font-weight:700}.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--soft);padding:4px 9px;margin-right:8px}.tag.open{background:#f4ead6;color:#795519}.formula{font-family:'Cambria Math','STIX Two Math',Georgia,serif;background:var(--panel);border-left:3px solid var(--accent);padding:20px 25px;margin:22px 0;font-size:21px;line-height:1.6;overflow-wrap:anywhere}.formula.target{background:var(--soft);font-size:25px}.formula .small{display:block;margin-top:8px}.math{font-family:'Cambria Math','STIX Two Math',Georgia,serif}.symbols{display:grid;grid-template-columns:75px 1fr;gap:8px 18px;margin:20px 0}.symbols dt{font-weight:700}.symbols dd{margin:0}.note{padding:15px 20px;background:#f0f2ee;margin:20px 0}.chain{list-style:none;padding:0;margin:25px 0}.chain li{display:grid;grid-template-columns:34px 1fr;gap:15px;padding:17px 0;border-top:1px solid var(--line)}.chain p{margin:5px 0 0}.stepno{font-size:13px;color:var(--accent);padding-top:5px}.page{margin-top:35px}.page-label{font:12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}.overview-intro{font-size:20px}.thought{border-left:2px solid var(--gold);padding-left:21px;margin:25px 0}.thought h4{font-size:18px;margin:0 0 8px}.thought p{margin-bottom:0}figure{margin:25px 0;background:var(--panel);padding:24px;border:1px solid var(--line)}figcaption{font-size:13px;line-height:1.6;color:var(--muted);margin-top:15px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}button,select{font-size:14px;padding:9px 13px;border:1px solid #9fafb3;background:var(--paper);color:var(--ink);border-radius:5px;min-height:42px;cursor:pointer}button:hover{background:var(--soft)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8ac9b4;outline-offset:3px}.controls label{font-size:13px}.controls input{max-width:100%;accent-color:var(--accent)}.external{width:100%;height:90px;display:block}.external path,.trace{fill:none;stroke:var(--accent);stroke-width:2}.baseline{stroke:#c2cdce;stroke-width:1}.packet{fill:var(--accent)}.slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}.slot{min-width:0;text-align:center;background:var(--paper);padding:10px 3px}.slot svg{width:100%;height:56px;display:block}.slot b{font:14px system-ui,sans-serif}.slot small{font:10px/1.3 system-ui,sans-serif;color:var(--muted);display:block}.trace.second{stroke:var(--gold);stroke-dasharray:4 3}.readout{font:14px/1.5 system-ui,sans-serif;margin-top:17px;min-height:44px}.stage{padding:19px 20px;background:var(--soft);min-height:155px}.stage h4{font:600 17px system-ui,sans-serif;margin:0 0 10px}.stage p{margin:0}.steps{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.steps button[aria-pressed="true"]{background:var(--ink);color:white}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;font-weight:600;color:var(--muted)}td:first-child{font-weight:600}.open-text{color:var(--gold)}details{margin:20px 0;border:1px solid var(--line);background:var(--panel)}summary{padding:16px 20px;cursor:pointer;font-size:14px;font-weight:600}details>div{padding:0 20px 20px}pre{margin:0;white-space:pre;overflow-x:auto;background:var(--code);color:var(--codeink);padding:24px;font:12.5px/1.65 Consolas,'Courier New',monospace;tab-size:2}code{font-family:Consolas,'Courier New',monospace;font-size:.88em}.check-list{padding-left:24px}.check-list li{margin-bottom:10px}.result{border-top:2px solid var(--accent);padding-top:18px;margin-top:25px}.references{font-size:14px}.references li{margin-bottom:10px}footer{padding-top:25px;padding-bottom:40px;font-size:13px;color:var(--muted)}.print-note{display:none}.animate-change{animation:arrive .3s ease-out}@keyframes arrive{from{transform:translateY(8px)}to{transform:translateY(0)}}
-@media(max-width:620px){header,main,footer{padding-left:20px;padding-right:20px}header{padding-top:35px}body{font-size:16px}main>section{padding:30px 0}.formula,.formula.target{font-size:19px;padding:16px}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}figure{padding:15px}h2{font-size:25px}.symbols{grid-template-columns:55px 1fr}th,td{padding:9px 8px}pre{font-size:11px;padding:16px}.lede{font-size:20px}.stage{min-height:205px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.animate-change{animation:none}}
-@media print{@page{size:A4;margin:18mm}body{background:white;color:#172a32;font-size:10.5pt;line-height:1.45}header,main,footer{max-width:none;padding-left:0;padding-right:0}header{padding-top:0}h1{font-size:32pt}h2{font-size:19pt}h3{font-size:15pt}nav,.controls,.steps,.download{display:none}.page{break-before:page;margin-top:0}.page h3{margin-top:10px}main>section{padding:22px 0}#overview{border:0;padding-top:0}#derivations{break-before:page}.formula,.formula.target{font-size:14pt;margin:12px 0;padding:12px 15px}figure{padding:12px;margin:14px 0;break-inside:avoid}.slots{grid-template-columns:repeat(7,minmax(0,1fr))}.thought{margin:14px 0}.thought h4{font-size:12pt}.page-label{font-size:9pt}.overview-intro{font-size:12pt}p{margin-bottom:10px}h2,h3,h4{break-after:avoid}tr,li{break-inside:avoid}details:not([open])>div{display:block}pre{white-space:pre-wrap;overflow:visible;background:#f0f2ef;color:#172a32;font-size:7.5pt;line-height:1.3}.print-note{display:block}a{color:inherit}.stage{min-height:0}.readout{min-height:0}.references{font-size:9pt}}
-</style>
-</head>
-<body>
-<header>
-<div class="eyebrow">A theory of Geometry, Granularity and Collapse · Document 76</div>
-<h1>Dark matter<span>Curvature with no “what”</span></h1>
-<p class="lede">A whole may have a where and a when and still carry no standing wave in the what. We call any admitted whole like that, other than the vacuum, <strong>dark matter</strong>.</p>
-<p class="meta">Working draft · 10 December 2026 · Definition and proof map · Logical core checked in Lean</p>
-<nav aria-label="Contents"><a href="#premise">1 · Premise</a><a href="#target">2 · One test</a><a href="#chain">3 · Proof chain</a><a href="#overview">4 · Overview</a><a href="#derivations">5 · Derivations &amp; Lean</a><a href="#example">6 · Worked example</a></nav>
-</header>
-<main>
-<section id="premise">
-<h2>1. The premise, in words and mathematics</h2>
-<p>So, here’s the idea. Everything in this theory lives on a where, when, what geometry. A particle is a standing wave in the what. That’s what makes it a particle. Light is the one exception: it’s a particle with no standing wave in the what (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">document 6.4 of the Yang–Mills mass gap section</a>). <strong>Dark matter is different. It’s curvature in the where and when, with nothing in the what.</strong> And by nothing, we mean nothing: every internal wave is zero, and so is its rate, in all seven internal spaces, the whole time. The internal spaces are still there. Dark matter just doesn’t occupy any of them, and unlike light it can’t enter any (the idea of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">document 6.9</a>). That’s why it isn’t a particle.</p>
-<p>We use the seven-space catalogue from documents 12 and 29:</p>
-<div class="formula" aria-label="Geometry catalogue">𝒢 = M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub><span class="small">The plus signs list spaces. They do not assert that independently chosen states form a physical particle.</span></div>
-<p>Let <span class="math">A = {Q, S, C, F, I, G, E}</span>. A candidate <span class="math">z</span> records two things, from start to finish: its external part <span class="math">e<sub>z</sub>(T)</span> and its internal states <span class="math">s<sub>a</sub><sup>z</sup>(T) = (φ<sub>a</sub><sup>z</sup>(T), ∂<sub>τₐ</sub>φ<sub>a</sub><sup>z</sup>(T))</span>. Here <span class="math">T</span> labels the whole time; each internal state is read at its own internal time <span class="math">τₐ(T)</span>.</p>
-<div class="formula">EmptyWhat(z) ⇔ ∀ a ∈ A, ∀ T, s<sub>a</sub><sup>z</sup>(T) = (0, 0)<br>Dark(z) ⇔ z ∈ 𝒫 ∧ EmptyWhat(z)</div>
-<dl class="symbols"><dt>𝒫</dt><dd>The physical, non-vacuum wholes the theory already admits. To be a member, a whole has to meet the constraints that Geometry, Granularity and Collapse put on it from start to finish.</dd><dt>(0, 0)</dt><dd>A field that’s identically zero on that space, and an internal rate that’s identically zero too. It isn’t just a zero reading, or a node of an occupied wave.</dd><dt>Dark</dt><dd>The class defined above. Whether it exists, and how it relates to astronomical dark matter, are questions to calculate.</dd></dl>
-<p class="note"><strong>The scope is fixed for this proof:</strong> the chosen whole’s what stays empty from start to finish. A state that’s empty only for a while, during a transition, needs its own definition, based on an interval.</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Curvature with no “what” · Dark Matter</title>
+<meta name="description" content="What must stay empty, and which receivers would have to remain silent?"><link rel="canonical" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">
+<style>:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.62 var(--serif);overflow-wrap:anywhere}h1,h2,h3,h4{font-weight:normal;text-wrap:balance;line-height:1.15;letter-spacing:-.022em}h1{font-size:clamp(38px,6.0vw,72px);margin:20px 0 16px;letter-spacing:-.043em}h2{font-size:clamp(28px,3.9vw,41px);margin:0 0 18px}h3{font-size:clamp(23px,3vw,29px);margin:32px 0 10px}h4{font:650 17px/1.4 var(--sans)}p,li{margin:0 0 1em}ol,ul{padding-left:1.3em}main li::marker{color:#984724}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--gold)}button,a,input,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #cb7328;outline-offset:4px}sub,sup{font-size:.74em;line-height:0}strong,b{font-weight:650}code,pre{font: .87em/1.55 ui-monospace,Consolas,monospace}
+.page{width:min(824px,90%);margin:auto}.rail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;font:600 14px/1.45 var(--sans)}.rail a{text-decoration:none}.mast{background:#123b43;color:white}.mast a{color:#e4f3ea}.mast a:hover{color:#ffe1ae}.rail .em{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#abdfd3}.rail .numbers{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.numbers a{min-width:30px;padding:5px;text-align:center;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}.numbers a:hover,.numbers a[aria-current]{background:#ffe2af;color:#153c42}.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+.lead{font-size:clamp(21px,2.34vw,25px);line-height:1.47;letter-spacing:-.013em;margin-top:32px}section{margin:42px 0 0;border-top:1px solid var(--line);padding-top:29px}section section{border:0;padding:0}section .seq{font:660 12px/1.2 var(--sans);display:block;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}.eq{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;overflow:auto;max-width:100%;background:#eef3ee;font-size:1.045em;line-height:1.72;text-align:center;padding:16px 18px;margin:20px 0 22px;border-radius:5px;font-variant-numeric:lining-nums;overflow-wrap:normal}.eq.key{font-size:1.55em}.eq math{font-size:1.12em}math[display=block]{margin:6px auto;overflow:auto;max-width:100%}
+aside,.note,.test{margin:25px 0;padding:20px 24px;background:#f8eedf;border-left:3px solid #b66c34;font:17px/1.62 var(--sans)}.test{border-color:#007565;background:#e3f2ec}aside p:last-child,details>:last-child,.demo>:last-child,.note>:last-child,.test>:last-child,figure p:last-child{margin-bottom:0}.refs{font:16px/1.62 var(--sans)}.refs h2,.demo h3{font-family:var(--serif)}.refs li{margin-bottom:13px}
+figure,.demo{background:white;border:1px solid var(--line);margin:27px 0;padding:clamp(15px,3vw,29px);border-radius:10px;box-shadow:0 4px 13px #17343d05;min-width:0}.demo{font:16px/1.56 var(--sans)}.demo h3:first-child{margin-top:0}.demo figcaption{font-size:16px;margin-bottom:15px}.demo figcaption strong{font-size:20px;color:var(--ink)}.demo h3{margin-top:.4em}.demo figure{padding:0;margin:8px 0;border:0}.demo p{margin:11px 0}.demo p.muted{font-size:14px}.demo [aria-live]{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid>*{min-width:0}.barbg{border-radius:5px;background:#e2ebe8;margin:10px 0;overflow:hidden}.barbg>div{height:15px;background:#087569}.barbg #halved{background:#ac502d}.readout{background:#e9f3ee;border-radius:5px;margin:12px 0 0;padding:12px 16px}.demo label{font-weight:550}.demo output{font-weight:650;color:#006257}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}input{accent-color:var(--accent)}input[type=range]{width:100%;margin:10px 0 5px;min-height:25px;cursor:pointer}button{background:#fcfdfa;border:1px solid #95afab;border-radius:6px;margin:2px 2px 2px 0;color:#15564f;padding:9px 14px;font:600 14px/1.38 var(--sans);cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}svg{max-width:100%;font-family:var(--sans);vertical-align:middle}.demo>svg{width:100%;height:auto;display:block;margin:12px auto}.demo svg text{font-family:var(--sans)}
+#sheet{display:block;width:100%;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}#sheet.dragging{cursor:grabbing}.sketch figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sketch figcaption span{flex:1 1 310px}
+details{border-top:1px solid #bdd2cb;border-bottom:1px solid #bdd2cb;padding:14px 0;margin:22px 0}details+details{border-top:0;margin-top:-22px}summary{font:620 16px/1.55 var(--sans);color:#006055;cursor:pointer}summary::marker{color:var(--gold)}details[open]>summary{margin-bottom:14px}details[open]{background:#fff;padding:16px 19px}details pre{max-height:27em;overflow:auto;background:#132f37;color:#e6f4f1;padding:16px;font-size:13px;border-radius:4px;tab-size:4}
+.table-wrap{max-width:100%;overflow-x:auto;margin:20px 0 26px}table{width:100%;border-collapse:collapse;font:15.5px/1.48 var(--sans);font-variant-numeric:tabular-nums;text-align:left;background:#fff}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}thead th{background:#e4f0ea;font-weight:640}tbody th{font-weight:550}caption{text-align:left;margin:0 0 10px}footer{margin-top:44px;padding:25px 0 40px;background:#e2eeea}footer .rail a{max-width:48%}.back{font:600 14px var(--sans);text-align:center;margin:10px 0}footer p{font:14px/1.5 var(--sans);color:var(--muted)}.repro{font:16px/1.55 var(--sans)}.repro h2{font-family:var(--serif)}
+.directory{display:grid;gap:0 33px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 30px}.directory>div{padding:17px 0;border-top:1px solid var(--line);font:15px/1.5 var(--sans);display:flex;gap:15px;align-items:flex-start}.directory>div>span{color:var(--gold);font-weight:650;padding-top:3px}.directory a{display:inline-block;text-decoration:none;font-size:21px;line-height:1.22;font-family:var(--serif)}.directory a:hover{text-decoration:underline}.directory p{margin:6px 0;color:#3a5961}.directory .jump{font:600 14px/1.45 var(--sans)}
+[hidden]{display:none!important}@media(max-width:740px){.rail{justify-content:center}.numbers a{min-width:24px;padding:5px 4px;font-size:12px}.cover{padding-top:31px}.grid,.directory{grid-template-columns:1fr}.grid{gap:7px}body{font-size:18px}th,td{padding:8px 9px}.demo,aside,.test,.note{font-size:15px}.eq{font-size:17px;padding:13px 9px}.mast .em{font-size:11px}.meta{font-size:13px}.demo svg{min-width:0}footer .rail{justify-content:space-between}footer .rail a{width:45%}}
+@media print{.mast,.tools,.toplinks,footer,.repro,button,input{display:none!important}body{background:white;color:#172d31;font-size:12pt}.page{width:100%}.cover{padding:5px 0}h1{font-size:32pt}h2{font-size:21pt;break-after:avoid}h3{break-after:avoid}figure,.eq,.note,.test,.demo,table{break-inside:avoid;box-shadow:none}section{margin-top:16pt;padding-top:12pt}a{color:inherit}.demo{font-size:10pt}.table-wrap{overflow:visible}.eq{white-space:normal}svg{max-height:19em}}
+
+
+.directory>div>span{flex:0 0 auto;white-space:nowrap;min-width:2.1em}.directory>div>div{min-width:0}.desk .directory>div>span{min-width:2.5em}.table-wrap{overscroll-behavior-inline:contain}summary:focus-visible{border-radius:2px}
+</style></head><body><div class="mast" id="top"><nav class="page rail" aria-label="Dark matter series"><a href="../dark-matter-overview/dark-matter-overview.html" class="em">Dark Matter &nbsp; / &nbsp; All articles</a><div class="numbers"><a href="../dark-matter-overview/dark-matter-overview.html" aria-label="00 Guide" title="Guide">00</a><a href="../dark-matter/dark-matter.html" aria-current="page" aria-label="01 Empty states" title="Empty states">01</a><a href="../dark-frequencies/dark-frequencies.html" aria-label="02 Frequency" title="Frequency">02</a><a href="../toy-example/toy-example.html" aria-label="03 Ring lab" title="Ring lab">03</a><a href="../what-a-photon-is/what-a-photon-is.html" aria-label="04 Photons" title="Photons">04</a><a href="../dark-matter-inertia/dark-matter-inertia.html" aria-label="05 Inertia" title="Inertia">05</a><a href="../dark-matter-source/dark-matter-source.html" aria-label="06 Curvature" title="Curvature">06</a><a href="../dark-matter-sits-still/dark-matter-sits-still.html" aria-label="07 Clumping" title="Clumping">07</a><a href="../bullet-cluster/bullet-cluster.html" aria-label="08 Cluster" title="Cluster">08</a><a href="../dark-matter-abundance/dark-matter-abundance.html" aria-label="09 Abundance" title="Abundance">09</a><a href="../dark-matter-admissible/dark-matter-admissible.html" aria-label="10 Mass gap" title="Mass gap">10</a></div></nav></div><main class="page"><header class="cover"><div class="eyebrow">Dark Matter &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Research article</div><h1>Curvature with no “what”</h1><p class="sub">What must stay empty, and which receivers would have to remain silent?</p><div class="meta"><span>Geometry, Granularity and Collapse</span><span>12 December 2026</span><span>22–33 min</span></div></header><nav class="toplinks" aria-label="Page shortcuts"><a href="../dark-matter-overview/dark-matter-overview.html#series">All 11 articles ↓</a><a href="#transfer">Try the example ↓</a><a href="#run">Check the calculation ↓</a></nav><details class="contents"><summary>In this article</summary><ol><li><a href="#empty">What has to be empty?</a></li><li><a href="#existence">Is anything left?</a></li><li><a href="#records">What counts as a record?</a></li><li><a href="#invariant">Can the silence last?</a></li><li><a href="#transfer">A receiver with no direct connection</a></li><li><a href="#curvature">What would make the wave a source of curvature?</a></li><li><a href="#reading">Checks and further reading</a></li></ol></details><p class="lead">Can you see something that lets every photon through and takes no energy from the light? Put it in one arm of an interferometer and you may see it with a single photon.</p>
+<p>Give the light two routes of equal length. Bring them together again and put a counter at each exit. Use light of one colour and divide the wave equally between the routes. Adjust the mirrors so that every photon leaves by the first exit. At the second, the waves from the two routes arrive exactly out of step. One supplies a crest wherever the other supplies a trough.</p>
+<p>Now slip a clear plate into one route. Imagine a perfect plate, with no reflection or absorption. Make it just thick enough to delay the wave by half a turn. Every photon now leaves by the second exit. Take out the plate and they all go back to the first.</p>
+<p>The light has the same colour at the end of the experiment. The two counters together receive exactly as much energy as before. Yet a mark on the second counter tells us that something happened on the way. Anyone looking only for missing light would have missed the plate altogether.</p>
+<p>Suppose we replace the plate with a wave of the kind we think might account for dark matter. We expect its gravity to affect light. Allow for that effect. Could the wave also change the timing of one beam by some other means? Even a very small change could give us a way of seeing it.</p>
+<p>Our picture of curvature with no “what” starts with a different question. A wave has a place and a time. A wave of ordinary matter also has a pattern in the internal geometry at that place. We use the pattern to work out such things as charge and spin. Can we take away the entire matter pattern and still have something there to curve space and time?</p>
+<p>Think of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html">a photon on its way from one atom to another</a>. In our picture the photon travels without an internal matter pattern of its own. The second atom can still take up its energy. The equipment needed to make a record can belong to the receiver.</p>
+<p>So let’s first see what can survive when we empty the “what”. Then let’s see what it could do to a receiver. We’ll find a case in which the direct route to the receiver is missing and the receiver still gets the entire excitation.</p>
+
+<section id="empty">
+<h2>What has to be empty?</h2>
+<p>In <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html">Where, when and what</a> one joint wave can supply several readings. The earlier catalogue gave charge, spin, colour, flavour, inertia, gravitational coupling and electric coupling their own candidate spaces, labelled Q, S, C, F, I, G and E. We can still test that model. In the joint model we count the independent matter fields actually present. Inertia and the response to an applied field can be properties of the whole.</p>
+<p>Take one real standing profile with displacement <i>q</i>, positive angular frequency ω, inertia <i>M</i> and momentum <i>p</i> = <i>M</i> d<i>q</i>/dτ. For this free oscillator <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/03.html">The Complete State of a Standing Wave</a> gives</p>
+<div class="eq"><i>a</i> = √(<i>M</i>ω/2ℏ) [<i>q</i> + i<i>p</i>/(<i>M</i>ω)] &nbsp; · &nbsp; |<i>a</i>|² = <i>E</i>/(ℏω).</div>
+<p>At <i>q</i> = 0 the whole energy can be in the second term. Multiplication by i turns the pair through a right angle. It adds no internal space. With two circular components of opposite sense, equal energies can give a zero signed reading. The energies still add. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/05.html">The Meaning of Negative Energy</a> explains the signs and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html">Opposite Internal Rotations</a> derives an electric reading for a specified interaction.</p>
+<p>Let <i>s</i><sub>α</sub> be the complete physical data for matter field α, after imposing constraints. For a regular second-order field take its entire profile and its rate on the appropriate clock. Use independent initial data for a first-order equation. Compare with the chosen unexcited state, denoted 0. For a history <i>z</i> over a specified interval,</p>
+<div class="eq">EmptyWhat(<i>z</i>) &nbsp; ⇔ &nbsp; <i>s</i><sub>α</sub><sup>z</sup>(<i>T</i>) = 0 &nbsp; for every α and every <i>T</i>.</div>
+<p>We test the released wave during flight, leaving the emitting atom out of its share. For a claim about a whole life the interval must cover that life. In a free quantum description with defined matter occupation, require support in the matter vacuum. A vanishing mean field is insufficient. An interacting theory must specify the corresponding physical subspace.</p>
 </section>
-<section id="target">
-<h2>2. One formula to test</h2>
-<p>That said, giving it a name doesn’t make it real. <strong>So there’s one thing we have to show: the theory allows at least one whole that isn’t the vacuum and has nothing in the what.</strong></p>
-<div class="formula target" aria-label="There exists a physical non-vacuum whole z for which EmptyWhat z holds">∃ z ∈ 𝒫 : EmptyWhat(z)</div>
-<p>One worked example proves it. A proof that every whole has to carry something in the what rules it out.</p>
-<p>Existence comes first. Dark matter’s mass, interactions, abundance and cosmological behaviour are calculations for later, on a witness that passes this test.</p>
+
+<section id="existence">
+<h2>Is anything left?</h2>
+<p>Keep the external history <i>e</i> and put every matter field in its unexcited state. Call the proposed history <i>Z</i><sub>0</sub>(<i>e</i>) = (<i>e</i>, 0). Write <i>P</i> for the histories the theory admits as physical excitations above vacuum. The minimum existence test is exact.</p>
+<div class="eq">∃<i>z</i> ∈ <i>P</i> with EmptyWhat(<i>z</i>) &nbsp; ⇔ &nbsp; ∃<i>e</i> with <i>Z</i><sub>0</sub>(<i>e</i>) ∈ <i>P</i>.</div>
+<p><strong>Proof.</strong> Any witness on the left equals the zero section of its own external history, component by component. Conversely the whole on the right already has zero internal data. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L07-DarkMatter.html">L07</a> calls such a whole <i>Dark</i> for its catalogue. We retain that existence question and ask separately about ordinary records.</p>
+<p>Here is one way the proposal can fail. Suppose the only wave allowed is</p>
+<div class="eq">Ψ(<i>x</i>, <i>y</i>) = ∑<sub>j</sub> <i>c</i><sub>j</sub>(<i>x</i>) <i>Y</i><sub>j</sub>(<i>y</i>),</div>
+<p>where <i>x</i> is a spacetime event, <i>y</i> an internal coordinate and the <i>Y</i><sub>j</sub> form a complete internal basis. If every coefficient belongs to the matter sector, emptying it leaves Ψ = 0. Even an occupied constant profile counts. If this field determines the entire physical state and zero is vacuum, the test fails. A wave travelling independently in spacetime needs a degree of freedom that survives this calculation.</p>
+<p>Given such a possibility, evaluate every matter restriction ρ<sub>α</sub>(<i>e</i>) on the <em>same</em> proposed history. Each must vanish. For equations of the form</p>
+<div class="eq">φ̈<sub>α</sub> + <i>L</i><sub>α</sub>φ<sub>α</sub> = <i>F</i><sub>α</sub>(<i>e</i>, φ, φ̇), &nbsp; <i>L</i><sub>α</sub>0 = 0,</div>
+<p>substitution requires <i>F</i><sub>α</sub>(<i>e</i>, 0, 0) = 0. This also suffices for zero to solve those equations. Persistence from initial data requires uniqueness or a selection rule. Check that zero is allowed and that the registered cycles close. If an elementary packet needs total action ℏ and every matter share contributes zero, the surviving degrees of freedom must supply the full ℏ. Check the joint equations, conservation and any collapse conditions. Finally show that the resulting whole differs physically from vacuum. The equivalence supplies none of those inputs.</p>
 </section>
-<section id="chain">
-<h2>3. The minimum proof chain</h2>
-<ol class="chain">
-<li><span class="stepno">01</span><div><strong>Build the candidate.</strong><p>Pick an external part <span class="math">e*</span>. Then form, on paper, <span class="math">Z₀(e*) = (e*, 0)</span>: the same external part with all seven internal fields and rates zero. <span class="tag">Definition</span></p></div></li>
-<li><span class="stepno">02</span><div><strong>Keep the whole consistent.</strong><p>Check its actual restriction equations and how it evolves. Where <span class="math">sₐ(T) = Rₐ(e(T))</span>, we need <span class="math">Rₐ(e*(T)) = (0,0)</span> for every space and every time. The coupling has to keep these zero states at zero. <span class="tag open">Physical calculation</span></p></div></li>
-<li><span class="stepno">03</span><div><strong>Pass admission and stay non-vacuum.</strong><p>Check the external values, the internal values, the registered cycles, the joint domain, conservation, and whichever collapse conditions apply. Then show that the whole represents an excitation, by the theory’s existing vacuum criterion. <span class="tag open">Physical calculation</span></p></div></li>
-<li><span class="stepno">04</span><div><strong>Apply the definition.</strong><p>The same candidate is now in <span class="math">𝒫</span> and has <span class="math">EmptyWhat</span>. So it’s a witness to the one formula. <span class="tag">Logical implication checked</span></p></div></li>
-</ol>
-<p><strong>The next calculation is a specific one:</strong> take a proposed external excitation, evaluate its seven restrictions, and test whether its zero-internal candidate is admitted. The file below verifies the logic that connects those checks. The actual physical restrictions still have to be supplied.</p>
+
+<section id="records">
+<h2>What counts as a record?</h2>
+<p>A record is a change that an allowed measurement can distinguish, even if nobody reads it. Return to our counters. If the phase changes by θ in one arm, the amplitude at the second exit is (1 − e<sup>iθ</sup>)/2. Its probability is sin²(θ/2). Giving both arms the same phase changes neither count.</p>
+<p>Specify the probes, target preparations, energies and times. Compare the ordinary outcomes with and without the candidate at fixed gravitational background. Call it <strong>exactly dark for those probes</strong> if every outcome has the same probability in both experiments. Testing electromagnetic probes still leaves other matter interactions open. Gravity alone is a stronger proposal. Observations with finite sensitivity can bound a difference.</p>
+<p>For exact darkness include recoil, elastic phase shifts, scattering, radiation, indirect conversions and allowed encounters with several quanta. A calculation must sum the amplitudes of indistinguishable routes to each final state before squaring. Distinguishable records, including unobserved ones, count separately. A zero for one receiver can be a cancellation. A missing line in a <a href="../dark-frequencies/dark-frequencies.html">frequency list</a> can depend on the motion of the target.</p>
+<details>
+<summary>When do zero transition amplitudes imply identical ordinary outcomes?</summary>
+<p>Consider a closed model with candidate space <i>H</i>, ordinary space <i>B</i> including reference systems, joint unitary evolution <i>U</i><sub>t</sub> and ordinary reference evolution <i>V</i><sub>t</sub>, also unitary. Assume arbitrary pure preparations and tests within one coherent sector. For unit input <i>b</i> ∈ <i>B</i>, put <i>v</i> = <i>V</i><sub>t</sub><i>b</i>. The following map takes <i>x</i> ∈ <i>H</i> into <i>H</i> ⊗ <i>B</i>.</p>
+<div class="eq"><i>T</i><sub>b,t</sub><i>x</i> = [1 ⊗ (1 − |<i>v</i>⟩⟨<i>v</i>|)] <i>U</i><sub>t</sub>(<i>x</i> ⊗ <i>b</i>).</div>
+<p>For normalised <i>x</i>, its squared norm is the probability of finding the ordinary system outside the reference ray. Zero forces a product <i>x</i><sub>t,b</sub> ⊗ <i>V</i><sub>t</sub><i>b</i>. Test two orthogonal inputs and their normalised sum. Linearity and the independence of their outputs force the same remaining vector for both. Repeating on a basis gives the exact condition</p>
+<div class="eq"><i>U</i><sub>t</sub>(<i>x</i> ⊗ <i>b</i>) = <i>x</i><sub>t</sub> ⊗ <i>V</i><sub>t</sub><i>b</i> &nbsp; for all <i>b</i>.</div>
+<p>Conversely this gives identical ordinary statistics. If the evolutions compose in time, the condition for every time persists at any later start <i>s</i>. Every new input is some <i>V</i><sub>s</sub><i>b</i>, so apply the equation at <i>s</i> + <i>t</i>. With mixed backgrounds or restricted measurements use the accessible outcome probabilities directly. The pure reference test can then ask too much.</p>
+</details>
 </section>
-<section id="overview">
-<div class="page" id="overview-one">
-<div class="page-label">Overview · page 1 of 3</div>
-<h2>4. What would an empty “what” look like?</h2>
-<p class="overview-intro">The proposal starts with a simple separation. Whether a whole exists is one thing to test. What it carries inside is another.</p>
-<p>In the working geometry, the “where” and “when” locate the whole, from start to finish. The “what” comes from its internal spaces: charge, spin, colour, flavour, inertia, gravitational coupling and charge coupling. An ordinary occupied internal state carries a field and a rate of change. The dark class we’re proposing has both of those at zero in every internal space. So a blank internal panel means something precise.</p>
-<p>A blank panel doesn’t erase the external record from the candidate’s description. Whether that leftover external part can describe a real whole, one that isn’t the vacuum, is the main thing we have to prove. Document 12 treats a particle as one whole, and our candidate is described as one whole too, so its external part and its seven restrictions have to agree. The drawing below shows possible descriptions. The admission rules decide which ones exist.</p>
-<div class="thought"><h4>Thought experiment 1 · Neutral is still something</h4><p>Take two waves whose charge readings cancel. The net charge reads zero. Now take a what with nothing in it. That reads zero too. But they’re not the same. The first one has waves in it; they just cancel. The second has no wave at all. Zeroing a reading isn’t the same as emptying the space. One more thing: a wave can pass through zero for an instant while it’s still moving, so we check the rate too. And a wave that sits still at a value other than zero is occupied too.</p></div>
-<figure aria-labelledby="wave-caption">
-<div class="controls"><label for="mode">Internal content</label><select id="mode"><option value="occupied">One occupied component</option><option value="neutral">Neutral, but occupied</option><option value="empty" selected>Empty “what”</option></select><button id="play" type="button">Animate one cycle</button><label for="phase">Phase <input type="range" id="phase" min="0" max="100" value="0"></label></div>
-<p class="small">External part · candidate only</p>
-<svg class="external" viewBox="0 0 760 90" role="img" aria-label="A schematic external history remains drawn in each scenario"><line class="baseline" x1="25" x2="735" y1="55" y2="55"/><path id="external-wave" d="M 35 55 Q 55 25 75 55 Q 95 85 115 55"/><circle class="packet" id="external-dot" cx="75" cy="55" r="5"/></svg>
-<div class="slots" id="slots"></div>
-<p class="readout" id="wave-readout" aria-live="polite">All seven internal fields and rates are zero. The external drawing remains a candidate.</p>
-<figcaption id="wave-caption">The definition as a schematic, drawn in dimensionless coordinates. In the occupied examples, only the charge panel is drawn. The two traces are separate components, not two fields cancelled point by point. Changing the phase also shows why a field node at one instant doesn’t establish that the space is empty.</figcaption>
+
+<section id="invariant">
+<h2>Can the silence last?</h2>
+<p>In a linear model let <i>U</i>(<i>t</i>) evolve the full state space <i>V</i> and let <i>C</i><sub>j</sub> map it to amplitudes for a specified signal absent from the reference experiment. Include the receiver in the initial state. For fixed signal maps the states that stay silent form</p>
+<div class="eq"><i>D</i> = ⋂<sub>j, t ≥ 0</sub> ker[<i>C</i><sub>j</sub><i>U</i>(<i>t</i>)].</div>
+<p>Here the kernel means all the inputs a map sends to zero. Suppose <i>U</i>(0) is the identity and successive evolution times add. Then <i>D</i> is the largest invariant subspace inside the common kernel of the receivers. At time zero every receiver gives zero on it. Starting again at <i>s</i> just replaces <i>t</i> by <i>s</i> + <i>t</i>, so evolution keeps us inside <i>D</i>. Every invariant subspace silent at the start passes these same tests. Adding a receiver can only shrink <i>D</i>.</p>
+<p>In <i>n</i> dimensions with <i>U</i>(<i>t</i>) = exp(−i<i>Kt</i>), test <i>C</i><sub>j</sub><i>K</i><sup>m</sup><i>x</i> = 0 for <i>m</i> = 0 through <i>n</i> − 1. Differentiation at zero makes these necessary. The characteristic polynomial reduces every higher power to these, so the exponential series makes them sufficient.</p>
+<p>When the matter restrictions are linear maps of the instantaneous state we can add them as extra rows. If only the zero vector survives, that model has no excitation passing both tests. Otherwise take a surviving vector and check physical admission and nonvacuum status. A receiver omitted from the calculation could still see it.</p>
+</section>
+
+<section id="transfer">
+<h2>A receiver with no direct connection</h2>
+<p>Prepare one excitation in mode <i>d</i>. It can pass to an intermediate mode <i>b</i>, and <i>b</i> can pass it to receiver <i>r</i>. Allow both transfers to run backwards. In a frame rotating at their common frequency take real coupling rates δ and <i>g</i> in radians per second, with <i>g</i> &gt; 0. The three amplitudes obey</p>
+<div class="eq">i d<i>v</i>/d<i>t</i> = <i>Kv</i>, &nbsp; <i>K</i>(<i>d</i>, <i>b</i>, <i>r</i>) = (δ<i>b</i>, δ<i>d</i> + <i>gr</i>, <i>gb</i>), &nbsp; <i>v</i>(0) = (1, 0, 0).</div>
+<p>Read <i>Cv</i> = <i>r</i>. At the start <i>Cv</i> = <i>CKv</i> = 0. The next test gives <i>CK</i>²<i>v</i> = <i>g</i>δ. The receiver amplitude begins at order <i>t</i>² and its probability at order <i>t</i>⁴. A search for a direct transition alone would predict silence.</p>
+<p>Put Ω² = δ² + <i>g</i>². Multiplying three times gives <i>K</i>³ = Ω²<i>K</i>. Collect the odd and even powers of the exponential to get</p>
+<div class="eq"><i>U</i>(<i>t</i>) = 1 − i sin(Ω<i>t</i>) <i>K</i>/Ω + [cos(Ω<i>t</i>) − 1] <i>K</i>²/Ω²,<br>
+<i>P</i><sub>r</sub>(<i>t</i>) = 4δ²<i>g</i>² sin⁴(Ω<i>t</i>/2) / Ω⁴.</div>
+<figure class="demo" id="dm1-exchange">
+<h3>Where is the excitation when we look?</h3>
+<p><label for="dm1-rate">Coupling ratio δ/<i>g</i> &nbsp; <output id="dm1-ratio" for="dm1-rate">1.00</output></label>
+<input type="range" id="dm1-rate" min="0" max="2" step="0.01" value="1" style="width:100%"></p>
+<p><label for="dm1-time">Readout time in units of π/Ω &nbsp; <output id="dm1-moment" for="dm1-time">1.00</output></label>
+<input type="range" id="dm1-time" min="0" max="2" step="0.01" value="1" style="width:100%"></p>
+<div><button type="button" data-ratio="0">Disconnect the first mode</button> <button type="button" data-ratio="0.25">Try δ = g/4</button> <button type="button" data-ratio="1">Match the two rates</button></div>
+<svg viewBox="0 0 608 284" width="100%" role="img" aria-labelledby="dm1-graph-title dm1-graph-desc">
+<title id="dm1-graph-title">Probability of finding the excitation in each of three modes</title>
+<desc id="dm1-graph-desc">Initially all the excitation is in the first mode. With matching couplings it reaches the receiver at time π over Ω and returns to the first mode at twice that time.</desc>
+<rect x="72" y="32" width="512" height="190" fill="#f8faf9" stroke="#aabdbd"/>
+<path d="M72 127H584 M328 32V222" stroke="#b6c6c6" stroke-dasharray="3 5" fill="none"/>
+<g fill="currentColor" font-size="21" font-family="inherit">
+<g text-anchor="end"><text x="64" y="39">100%</text><text x="64" y="134">50%</text><text x="64" y="229">0%</text></g>
+<g text-anchor="middle"><text x="72" y="256">0</text><text x="328" y="256">π/Ω</text><text x="563" y="256">2π/Ω</text></g>
+</g>
+<g stroke-width="4" fill="none" stroke-linejoin="round">
+<polyline id="dm1-start" stroke="#3664a0" stroke-dasharray="14 6" points="72,32 80,32.91 88,35.63 96,40.09 104,46.19 112,53.77 120,62.67 128,72.68 136,83.57 144,95.12 152,107.06 160,119.16 168,131.19 176,142.92 184,154.16 192,164.73 200,174.5 208,183.36 216,191.23 224,198.07 232,203.9 240,208.73 248,212.62 256,215.65 264,217.93 272,219.55 280,220.65 288,221.34 296,221.72 304,221.91 312,221.98 320,222 328,222 336,222 344,221.98 352,221.91 360,221.72 368,221.34 376,220.65 384,219.55 392,217.93 400,215.65 408,212.62 416,208.73 424,203.9 432,198.07 440,191.23 448,183.36 456,174.5 464,164.73 472,154.16 480,142.92 488,131.19 496,119.16 504,107.06 512,95.12 520,83.57 528,72.68 536,62.67 544,53.77 552,46.19 560,40.09 568,35.63 576,32.91 584,32"/>
+<polyline id="dm1-middle" stroke="#167868" stroke-dasharray="3 7" stroke-linecap="round" points="72,222 80,221.09 88,218.38 96,213.99 104,208.09 112,200.89 120,192.68 128,183.77 136,174.5 144,165.23 152,156.32 160,148.11 168,140.91 176,135.01 184,130.62 192,127.91 200,127 208,127.91 216,130.62 224,135.01 232,140.91 240,148.11 248,156.32 256,165.23 264,174.5 272,183.77 280,192.68 288,200.89 296,208.09 304,213.99 312,218.38 320,221.09 328,222 336,221.09 344,218.38 352,213.99 360,208.09 368,200.89 376,192.68 384,183.77 392,174.5 400,165.23 408,156.32 416,148.11 424,140.91 432,135.01 440,130.62 448,127.91 456,127 464,127.91 472,130.62 480,135.01 488,140.91 496,148.11 504,156.32 512,165.23 520,174.5 528,183.77 536,192.68 544,200.89 552,208.09 560,213.99 568,218.38 576,221.09 584,222"/>
+<polyline id="dm1-end" stroke="#a94413" points="72,222 80,222 88,221.98 96,221.91 104,221.72 112,221.34 120,220.65 128,219.55 136,217.93 144,215.65 152,212.62 160,208.73 168,203.9 176,198.07 184,191.23 192,183.36 200,174.5 208,164.73 216,154.16 224,142.92 232,131.19 240,119.16 248,107.06 256,95.12 264,83.57 272,72.68 280,62.67 288,53.77 296,46.19 304,40.09 312,35.63 320,32.91 328,32 336,32.91 344,35.63 352,40.09 360,46.19 368,53.77 376,62.67 384,72.68 392,83.57 400,95.12 408,107.06 416,119.16 424,131.19 432,142.92 440,154.16 448,164.73 456,174.5 464,183.36 472,191.23 480,198.07 488,203.9 496,208.73 504,212.62 512,215.65 520,217.93 528,219.55 536,220.65 544,221.34 552,221.72 560,221.91 568,221.98 576,222 584,222"/>
+</g>
+<line id="dm1-cursor" x1="328" x2="328" y1="20" y2="231" stroke="#384553" stroke-width="1.8"/>
+<circle id="dm1-dot" cx="328" cy="32" r="7.5" stroke="white" stroke-width="2" fill="#a94413"/>
+</svg>
+<p><output id="dm1-result" aria-live="polite">First mode 0.00% · Intermediate 0.00% · Receiver 100.00%</output></p>
+<figcaption>Dashed blue is the first mode, dotted green the intermediate and solid copper the receiver. The vertical line marks the time of a single measurement on each freshly prepared system. The horizontal scale changes with Ω. Continuous monitoring would require another calculation.</figcaption>
 </figure>
-<p>Checking the rate clears up that last ambiguity. An oscillating field can pass through zero while its rate isn’t zero. Even a mode with zero energy that sits still at a nonzero value is occupied, by our definition. We test the state itself, the whole time.</p>
-</div>
-<div class="page" id="overview-two">
-<div class="page-label">Overview · page 2 of 3</div>
-<h3>Can the whole admit it?</h3>
-<p>Start with a proposed external excitation <span class="math">e*</span>. To have something to test, set every internal field and rate to zero. That gives us <span class="math">Z₀(e*)</span>. It’s a precise object we can put into the equations, without granting that it physically exists.</p>
-<p>The first check is consistency. If an internal state is the restriction <span class="math">Rₐ(e*)</span> of the whole’s external description, that restriction really has to vanish. And all seven restrictions have to vanish for the same external part. Seven separate examples, one per space, wouldn’t give that common witness. We call the set of external states that meet all seven zero conditions the <em>common zero fibre</em>.</p>
-<div class="thought"><h4>Thought experiment 2 · Remove the internal content</h4><p>Take a proposed particle and set its internal states to zero, the whole time. Put that candidate into every equation the whole has to satisfy from start to finish. If a coupling term makes a nonzero internal field, the candidate fails at that equation. If the equations keep zero at zero, go on to the admission rules. The experiment points to the exact calculation needed at each step.</p></div>
-<figure aria-labelledby="gate-caption">
-<div class="stage" id="stage" aria-live="polite"><h4>1 · Restrictions</h4><p>Do all seven actual restrictions of the same external history equal (0, 0)? This must be calculated from the theory.</p></div>
-<div class="steps" aria-label="Explore the four witness checks"><button type="button" data-step="0" aria-pressed="true">Restrictions</button><button type="button" data-step="1" aria-pressed="false">Evolution</button><button type="button" data-step="2" aria-pressed="false">Admission</button><button type="button" data-step="3" aria-pressed="false">Non-vacuum</button></div>
-<figcaption id="gate-caption">An animated walk through the witness checks. Picking a step explains what it has to show. It doesn’t mark that step as proved.</figcaption>
-</figure>
-<p>Next, Granularity checks whether the states are allowed and whether their registered cycles close. Zero action gives a unit phase for the usual whole-turn rule. That useful identity doesn’t prove admission on its own. The zero state has to be allowed, and the cycles assigned to it really have to have zero action. A domain that explicitly needs a nonzero winding has to be checked separately.</p>
-<p>Last, the candidate has to stay a physical excitation. A path in space drawn on a page doesn’t establish energy, inertia, or that it’s different from vacuum. Those readings belong to the theory. The planned “What is matter?” entry also assigns momentum and mass-related attributes to the internal account. That assignment has to be made consistent with any proposed external excitation. If the full rules force every empty-what candidate to be vacuum, this existence target is false. If one candidate passes, the target is proved.</p>
-</div>
-<div class="page" id="overview-three">
-<div class="page-label">Overview · page 3 of 3</div>
-<h3>What would a successful witness tell us?</h3>
-<p>A successful construction would establish a class of wholes with no occupied internal standing waves. The next step would be to calculate how that class behaves. Empty charge and charge-coupling states constrain the interactions that depend specifically on those states. To establish that the whole is electromagnetically dark, every allowed electromagnetic interaction has to be evaluated. The name alone gives no interaction law.</p>
-<p>The gravitational question is just as concrete. With <span class="math">K<sub>G</sub></span> empty, evaluate the theory’s complete source and response laws, including whatever energy the admitted whole carries. The result could keep a contribution through the external geometry. Or the admission rules might forbid an excitation like this. We have to calculate that result before we identify this class with the component inferred in astronomical dark-matter studies. Its speed, stability, abundance and clustering would then give more comparisons.</p>
-<div class="thought"><h4>Thought experiment 3 · Give light the same test</h4><p>Run the seven zero-state tests on the photon described in document 27. That document finds, conditionally, that the co-moving rest-energy stores vanish. Going from zero store energy to zero state needs its own conditions, including ruling out occupied zero-frequency modes. If, in the end, the photon passes the exact definition used here, it belongs to this dark class. We don’t add an exception after we see the answer.</p></div>
-<p>The one exception in the opening, light, is an exception to “every particle has a standing wave in the what”. It isn’t an exception to this page’s test. <span class="math">Dark(z)</span> asks for an admitted whole, not the vacuum, whose what is empty from start to finish; a state that’s empty only for a while needs its own definition, based on an interval. The photon’s seven zero-state certificates are still to calculate (the table below), and we don’t add an exception after we see the answer. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Document 6.9 of the Yang–Mills mass gap section</a> gives the idea that would tell light and dark matter apart: light can enter an internal space, and dark matter can’t enter any. That’s a sharper statement than the definition on this page, and it isn’t part of the checked definition yet.</p>
-<div class="table-wrap"><table><thead><tr><th>Candidate description</th><th>What the definition says</th><th>What’s still to calculate</th></tr></thead><tbody><tr><td>Neutral, occupied particle</td><td>A zero reading doesn’t establish EmptyWhat.</td><td>Its actual seven internal states.</td></tr><tr><td>Vacuum</td><td>Excluded by membership in 𝒫.</td><td>The theory’s exact vacuum criterion.</td></tr><tr><td>Photon</td><td>Apply exactly the same test.</td><td>All seven zero-state certificates.</td></tr><tr><td>Admitted non-vacuum whole, all states zero</td><td>Dark, by definition.</td><td>Mass, forces and cosmological role.</td></tr></tbody></table></div>
-<p>This gives the earlier mass-gap discussion a useful branch point. If a non-vacuum, empty-what whole exists, its energy floor can’t be inferred from occupied internal standing waves. It may still have a floor from another rule. If every physical excitation needs occupied internal content, the standing-wave route can go on: establish a positive admitted action, a uniform positive frequency bound, and a bound on the complete energy, including binding and coupling. This document pins down the precise question that comes before those calculations.</p>
-<p><strong>The research task is now small enough to start:</strong> pick one external candidate and compute its seven internal restrictions. A candidate that survives moves the proof forward. So does a specific obstruction.</p>
-</div>
-</section>
-<section id="derivations">
-<h2>5. Derivations and the minimum chain in Lean</h2>
-<h3>5.1 Reduce the existence target without changing it</h3>
-<p>Define the zero section <span class="math">Z₀(e)</span> as the candidate with external part <span class="math">e</span> and every internal state zero. Every empty-what candidate equals the zero section of its own external part. And the other way round, every zero section has an empty what. So:</p>
-<div class="formula">[∃ z ∈ 𝒫 : EmptyWhat(z)] ⇔ [∃ e : Z₀(e) ∈ 𝒫]</div>
-<p><strong>Proof.</strong> Start from a witness <span class="math">z</span> on the left and take <span class="math">e = e<sub>z</sub></span>. All the external and internal components are equal, so <span class="math">z = Z₀(e)</span>, and membership in <span class="math">𝒫</span> carries over. Start from a witness <span class="math">e</span> on the right and take <span class="math">z = Z₀(e)</span>. Its internal components vanish by construction. This shows the two targets are equivalent. It doesn’t say that either side has a witness.</p>
-<h3>5.2 Identify the common zero fibre</h3>
-<p>When the library supplies restrictions <span class="math">Rₐ : External → Stateₐ</span>, define:</p>
-<div class="formula">𝒵 = {p : ∀ a ∈ A, Rₐ(p) = (0, 0)}<br>RestrictionConsistent(z) ⇒ [EmptyWhat(z) ⇔ ∀ T, e<sub>z</sub>(T) ∈ 𝒵]</div>
-<p><strong>Proof.</strong> Substitute <span class="math">sₐ<sup>z</sup>(T) = Rₐ(e<sub>z</sub>(T))</span> into the definition of EmptyWhat, in each direction. No linearity is needed. If the actual restriction depends on everything from start to finish, instead of the external state at one instant, use all of that as its input. Don’t impose locality just to match this notation.</p>
-<h3>5.3 Check zero dynamics and zero cycles</h3>
-<p>For a homogeneous linear free wave equation with <span class="math">Lₐ0 = 0</span>, the identically zero field solves it. With a source term, substituting shows the condition to check:</p>
-<div class="formula">∂²<sub>τₐ</sub>φₐ + Lₐφₐ = Fₐ(e, φ, ∂φ)<br>φₐ ≡ 0 for every a ⇒ Fₐ(e, 0, 0) = 0 for every a</div>
-<p>This implication gives the necessary zero-source test for that displayed equation. With the same equation and <span class="math">Lₐ0 = 0</span>, if all those sources vanish, the all-zero candidate is a solution too. Tying it to evolution from initial data also uses the theory’s evolution rule and, where it applies, uniqueness. We don’t invent a full coupled equation here.</p>
-<div class="formula">J = 0 ⇒ exp(2πiJ / ℏ) = 1 <span class="small">ℏ is a fixed nonzero action unit. This evaluates the usual whole-turn phase at zero.</span></div>
-<p>For a state <span class="math">s₀</span>, block admission follows from three certificates: <span class="math">s₀</span> is an allowed value; every registered cycle at <span class="math">s₀</span> has zero action; and zero action closes. The Lean lemma proves that implication in the abstract. It doesn’t assign cycles, and it doesn’t prove the coupled differential equations of the seven physical spaces.</p>
-<h3>5.4 Assemble the physical certificate</h3>
-<p>Let <span class="math">X(e)</span> mean external admission, <span class="math">Iₐ(sₐ)</span> mean admission of the internal states from start to finish, <span class="math">Jnt(z)</span> include the restrictions, the evolution and every other joint requirement, and <span class="math">N(e)</span> certify non-vacuum status. The existing theory has to justify the bridge:</p>
-<div class="formula">X(e<sub>z</sub>) ∧ [∀ a, Iₐ(sₐ<sup>z</sup>)] ∧ Jnt(z) ∧ N(e<sub>z</sub>) ⇒ z ∈ 𝒫</div>
-<p>Given that bridge, a candidate <span class="math">e*</span> satisfying <span class="math">X(e*)</span>, <span class="math">N(e*)</span>, all <span class="math">Iₐ(0)</span>, and <span class="math">Jnt(Z₀(e*))</span> proves the target. These are explicit inputs to the conditional Lean theorem. They stay physical things to prove until they’re filled in with the library’s actual definitions.</p>
-<div class="table-wrap"><table><thead><tr><th>Statement</th><th>Status in this document</th><th>Lean name</th></tr></thead><tbody><tr><td>Field and rate definition</td><td>Checked equivalence</td><td><code>empty_iff_components_zero</code></td></tr><tr><td>Exact zero-section reduction</td><td>Checked equivalence</td><td><code>dark_exists_iff_zeroSection</code></td></tr><tr><td>Common zero fibre</td><td>Checked, given restriction consistency</td><td><code>empty_iff_commonZeroFibre</code></td></tr><tr><td>Zero block admission</td><td>Checked, given its three certificates</td><td><code>zero_block_admitted</code></td></tr><tr><td>Minimum construction chain</td><td>Checked conditional theorem</td><td><code>dark_from_zeroSection_checks</code></td></tr><tr><td>A physical dark whole</td><td class="open-text">Witness and admission bridge still required</td><td>No unconditional existence theorem claimed</td></tr></tbody></table></div>
-<p><strong>Validation:</strong> the embedded source compiles with Lean 4.37.0-rc1 using <code>import Std</code>. It contains no <code>sorry</code>, <code>admit</code>, or custom axiom declarations. This checks the stated abstract logic and the toy example. It isn’t compiled against the repository’s frozen physics definitions. The zero-section equivalence uses function extensionality, whose reported foundation includes Lean’s standard <code>Quot.sound</code>.</p>
-<p class="download"><button id="download-lean" type="button">Download checked Lean source</button> <span class="small">It’s embedded in this page, and also supplied as <code>DarkMatter.lean</code>.</span></p>
-<details><summary>Read the complete checked Lean source</summary><pre><code id="lean-source">import Std
-
-/-!
-# DarkMatter: the zero-internal-state route
-
-This file checks the logical proof interface, not a physical existence claim.
-`particle` must be supplied by the geometry/granularity/collapse theory and must
-mean an admitted, non-vacuum physical whole.  The name `Dark` follows this
-document&#x27;s definition; no electromagnetic or astronomical conclusion is built in.
-
-Internal state includes both the field and its time derivative.  The external
-history is retained when the internal state is set to zero.  No metric, energy,
-mass gap, or independent-product admission law is assumed.
--/
-
-namespace DarkMatter
-
-universe u v w x
-
-structure InternalState (V : Type u) where
-  field : V
-  rate : V
-
-def zeroState {V : Type u} (zero : V) : InternalState V := ⟨zero, zero⟩
-
-structure History (Time : Type u) (External : Type v) (Attr : Type w)
-    (Value : Attr → Type x) where
-  outside : Time → External
-  inside : (a : Attr) → Time → InternalState (Value a)
-
-variable {Time : Type u} {External : Type v} {Attr : Type w}
-variable {Value : Attr → Type x}
-
-local notation &quot;Hist&quot; =&gt; History Time External Attr Value
-
-def EmptyWhat (zero : (a : Attr) → Value a) (z : Hist) : Prop :=
-  ∀ a t, z.inside a t = zeroState (zero a)
-
-def Dark (particle : Hist → Prop) (zero : (a : Attr) → Value a)
-    (z : Hist) : Prop :=
-  particle z ∧ EmptyWhat zero z
-
-def zeroSection (zero : (a : Attr) → Value a) (e : Time → External) : Hist :=
-  ⟨e, fun a _ =&gt; zeroState (zero a)⟩
-
-theorem empty_iff_components_zero (zero : (a : Attr) → Value a) (z : Hist) :
-    EmptyWhat zero z ↔ ∀ a t,
-      (z.inside a t).field = zero a ∧ (z.inside a t).rate = zero a := by
-  constructor
-  · intro h a t
-    constructor
-    · exact congrArg InternalState.field (h a t)
-    · exact congrArg InternalState.rate (h a t)
-  · intro h a t
-    obtain ⟨hf, hr⟩ := h a t
-    cases hs : z.inside a t with
-    | mk f r =&gt;
-      simp only [hs] at hf hr
-      cases hf
-      cases hr
-      rfl
-
-theorem empty_zeroSection (zero : (a : Attr) → Value a) (e : Time → External) :
-    EmptyWhat zero (zeroSection zero e) := by
-  intro a t
-  rfl
-
-theorem empty_iff_projection_zero (zero : (a : Attr) → Value a) (z : Hist) :
-    EmptyWhat zero z ↔ z.inside = (fun a _ =&gt; zeroState (zero a)) := by
-  constructor
-  · intro h
-    exact funext (fun a =&gt; funext (h a))
-  · intro h a t
-    exact congrFun (congrFun h a) t
-
-theorem empty_iff_zeroSection (zero : (a : Attr) → Value a) (z : Hist) :
-    EmptyWhat zero z ↔ z = zeroSection zero z.outside := by
-  constructor
-  · intro h
-    have hi := (empty_iff_projection_zero zero z).mp h
-    cases z with
-    | mk e s =&gt;
-      change s = (fun a _ =&gt; zeroState (zero a)) at hi
-      cases hi
-      rfl
-  · intro h
-    intro a t
-    have hi := congrArg (fun q : Hist =&gt; q.inside a t) h
-    exact hi
-
-theorem zeroSection_injective (zero : (a : Attr) → Value a)
-    (e f : Time → External) (h : zeroSection zero e = zeroSection zero f) :
-    e = f :=
-  congrArg History.outside h
-
-/-- Exact reduction of the one existence target.  This does not assert a witness. -/
-theorem dark_exists_iff_zeroSection (particle : Hist → Prop)
-    (zero : (a : Attr) → Value a) :
-    (∃ z, Dark particle zero z) ↔ ∃ e, particle (zeroSection zero e) := by
-  constructor
-  · rintro ⟨z, hp, hz⟩
-    refine ⟨z.outside, ?_⟩
-    rw [← (empty_iff_zeroSection zero z).mp hz]
-    exact hp
-  · rintro ⟨e, hp⟩
-    exact ⟨zeroSection zero e, hp, empty_zeroSection zero e⟩
-
-def RestrictionConsistent
-    (rho : (a : Attr) → External → InternalState (Value a)) (z : Hist) : Prop :=
-  ∀ a t, z.inside a t = rho a (z.outside t)
-
-def CommonZeroFibre
-    (rho : (a : Attr) → External → InternalState (Value a))
-    (zero : (a : Attr) → Value a) (p : External) : Prop :=
-  ∀ a, rho a p = zeroState (zero a)
-
-/-- Along a consistent whole, emptiness is precisely the common zero-fibre test. -/
-theorem empty_iff_commonZeroFibre
-    (rho : (a : Attr) → External → InternalState (Value a))
-    (zero : (a : Attr) → Value a) (z : Hist)
-    (hc : RestrictionConsistent rho z) :
-    EmptyWhat zero z ↔ ∀ t, CommonZeroFibre rho zero (z.outside t) := by
-  constructor
-  · intro he t a
-    exact (hc a t).symm.trans (he a t)
-  · intro hf a t
-    exact (hc a t).trans (hf t a)
-
-theorem zeroSection_consistent_iff
-    (rho : (a : Attr) → External → InternalState (Value a))
-    (zero : (a : Attr) → Value a) (e : Time → External) :
-    RestrictionConsistent rho (zeroSection zero e) ↔
-      ∀ t, CommonZeroFibre rho zero (e t) := by
-  constructor
-  · intro h t a
-    exact (h a t).symm
-  · intro h a t
-    exact (h t a).symm
-
-/- The following admission interface separates independently checkable obligations.
-It must be proved to represent the intended physical whole, not adopted merely
-because the four checks happen to pass for a preferred candidate.  In particular,
-`joint` contains any remaining inter-block, conservation, or collapse constraints.
--/
-def WholeChecks
-    (externalAllowed : (Time → External) → Prop)
-    (internalAllowed : (a : Attr) → (Time → InternalState (Value a)) → Prop)
-    (joint : Hist → Prop) (z : Hist) : Prop :=
-  externalAllowed z.outside ∧ (∀ a, internalAllowed a (z.inside a)) ∧ joint z
-
-/-- Conditional construction: the physical admission bridge is an explicit input. -/
-theorem dark_from_zeroSection_checks
-    (particle : Hist → Prop)
-    (zero : (a : Attr) → Value a)
-    (externalAllowed nonvacuum : (Time → External) → Prop)
-    (internalAllowed : (a : Attr) → (Time → InternalState (Value a)) → Prop)
-    (joint : Hist → Prop)
-    (admission : ∀ z, WholeChecks externalAllowed internalAllowed joint z →
-      nonvacuum z.outside → particle z)
-    (e : Time → External)
-    (he : externalAllowed e)
-    (hn : nonvacuum e)
-    (hz : ∀ a, internalAllowed a (fun _ =&gt; zeroState (zero a)))
-    (hj : joint (zeroSection zero e)) :
-    ∃ z, Dark particle zero z := by
-  refine ⟨zeroSection zero e, ?_, empty_zeroSection zero e⟩
-  exact admission _ ⟨he, hz, hj⟩ hn
-
-/- A local granularity lemma.  Closure at zero alone is insufficient: the zero
-state must be allowed and its registered cycles must actually be zero. -/
-def BlockAdmitted {State : Type u} {Action : Type v}
-    (allowed : State → Prop) (cycles : State → Action → Prop)
-    (closes : Action → Prop) (s : State) : Prop :=
-  allowed s ∧ ∀ j, cycles s j → closes j
-
-theorem zero_block_admitted {State : Type u} {Action : Type v}
-    (allowed : State → Prop) (cycles : State → Action → Prop)
-    (closes : Action → Prop) (s0 : State) (j0 : Action)
-    (ha : allowed s0)
-    (hc : ∀ j, cycles s0 j → j = j0)
-    (hz : closes j0) :
-    BlockAdmitted allowed cycles closes s0 := by
-  refine ⟨ha, ?_⟩
-  intro j hj
-  rw [hc j hj]
-  exact hz
-
-/-!
-## Toy worked example: seven attributes, an explicit artificial admission rule
-
-This finite-attribute model checks the supplied contracts.  It is NOT a physical
-existence result.  External Bool is only a marker: false denotes toy vacuum and
-true denotes a toy non-vacuum state; it has no energy or mass interpretation.
-Time is Nat, each of seven internal fields and rates is Int, and every restriction
-map is zero.  Toy admission requires a constant external history and compatibility
-with those zero restrictions.  These artificial rules must not be substituted for
-the physical geometry/granularity/collapse admission rules.
--/
-namespace Toy
-
-abbrev ToyHistory := History Nat Bool (Fin 7) (fun _ =&gt; Int)
-
-def toyZero : (a : Fin 7) → Int := fun _ =&gt; 0
-
-def toyRho : (a : Fin 7) → Bool → InternalState Int :=
-  fun _ _ =&gt; zeroState 0
-
-def toyExternalAllowed (e : Nat → Bool) : Prop :=
-  ∀ t, e t = e 0
-
-def toyAdmitted (z : ToyHistory) : Prop :=
-  toyExternalAllowed z.outside ∧ RestrictionConsistent toyRho z
-
-def toyParticle (z : ToyHistory) : Prop :=
-  toyAdmitted z ∧ z.outside 0 = true
-
-def witness : ToyHistory := zeroSection toyZero (fun _ =&gt; true)
-
-/-- Exact classification under these explicitly artificial rules. -/
-theorem toy_dark_iff (z : ToyHistory) :
-    Dark toyParticle toyZero z ↔
-      (∀ t, z.outside t = true) ∧ EmptyWhat toyZero z := by
-  constructor
-  · rintro ⟨⟨⟨he, _⟩, hn⟩, hz⟩
-    refine ⟨?_, hz⟩
-    intro t
-    exact (he t).trans hn
-  · rintro ⟨he, hz⟩
-    refine ⟨⟨⟨?_, ?_⟩, he 0⟩, hz⟩
-    · intro t
-      exact (he t).trans (he 0).symm
-    · intro a t
-      exact hz a t
-
-theorem witness_dark : Dark toyParticle toyZero witness := by
-  apply (toy_dark_iff witness).mpr
-  constructor
-  · intro t
-    rfl
-  · exact empty_zeroSection toyZero (fun _ =&gt; true)
-
-/-- A witness in this toy model only, not a witness in the physical theory. -/
-theorem toy_dark_exists : ∃ z : ToyHistory, Dark toyParticle toyZero z :=
-  ⟨witness, witness_dark⟩
-
-end Toy
-
-end DarkMatter
-
-#print axioms DarkMatter.dark_exists_iff_zeroSection
-#print axioms DarkMatter.empty_iff_commonZeroFibre
-#print axioms DarkMatter.dark_from_zeroSection_checks
-#print axioms DarkMatter.zero_block_admitted
-#print axioms DarkMatter.Toy.witness_dark
-#print axioms DarkMatter.Toy.toy_dark_exists
-</code></pre></details>
-<p class="small">With the stated toolchain installed through elan, you can reproduce the check with <code>lean +leanprover/lean4:v4.37.0-rc1 DarkMatter.lean</code>. The final <code>#print axioms</code> commands show what the audited theorems depend on.</p>
-</section>
-<section id="example">
-<h2>6. Worked example: a complete toy witness</h2>
-<p>To show exactly how the chain runs, here’s a small model with its rules spelled out. The example shows the math and its Lean implementation. Its chosen rules aren’t the physical library.</p>
-<div class="formula">T ∈ ℕ, &nbsp; a ∈ Fin(7), &nbsp; e(T) ∈ {false, true}<br>sₐ(T) ∈ ℤ × ℤ, &nbsp; Rₐ(p) = (0,0)</div>
-<p>The external label <code>false</code> denotes vacuum; <code>true</code> denotes a non-vacuum external state in this toy. External admission needs the external state to stay the same the whole time: <span class="math">e(T) = e(0)</span>. Joint compatibility needs the internal states to equal their declared zero restrictions. That makes every admitted internal state identically zero, from start to finish. The toy particle predicate needs these two checks and <span class="math">e(0) = true</span>.</p>
-<ol class="check-list"><li><strong>Choose the seed:</strong> <span class="math">e*(T) = true</span> for every <span class="math">T</span>.</li><li><strong>Take its zero section:</strong> <span class="math">z* = Z₀(e*)</span>, so each of its seven state pairs is <span class="math">(0,0)</span>.</li><li><strong>Evaluate restrictions:</strong> <span class="math">Rₐ(e*(T)) = Rₐ(true) = (0,0) = sₐ<sup>z*</sup>(T)</span>. Every equality we need is reflexive.</li><li><strong>Evaluate admission:</strong> the external rule passes; every internal state is zero, the whole time; the restriction condition passes; <span class="math">e*(0) = true</span> proves non-vacuum status under the toy rule.</li><li><strong>Classify:</strong> <span class="math">Particle<sub>toy</sub>(z*) ∧ EmptyWhat(z*)</span>, so <span class="math">Dark<sub>toy</sub>(z*)</span>.</li></ol>
-<p>This construction also shows that the definition is logically consistent with a dark class that isn’t empty. The physical task is to swap the toy restrictions, dynamics, admission and vacuum rule for the actual ones, and run the same calculation again. Choosing constant-zero restrictions in the toy gives no evidence that the physical restrictions are constant zero.</p>
-<p class="result"><strong>Completion test for the physical proof:</strong> give one named external part, its seven actual zero-state certificates, its whole-admission certificate, and its non-vacuum certificate. Once those are supplied under the library’s definitions, the checked final implication gives a physical witness.</p>
-</section>
-<section id="sources" class="references">
-<h2>Source map</h2>
-<p>The definitions above, and what they leave to prove, follow the working documents read on 10 December 2026. These pages are sources for how the project states things now. Citing them doesn’t independently certify every physics claim in them.</p>
-<ol>
-<li><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse#readme">Project index</a>, including the planned “What is matter?” entry and the seven internal spaces.</li>
-<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-standing-waves/particle-standing-waves.html">12 · A particle described completely by standing waves</a>: one whole from start to finish, internal restrictions and whole admission.</li>
-<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-geometry/object-geometry.html">29 · The complete Geometry</a>: seven-space catalogue and the distinction between a list of spaces and their physical assembly.</li>
-<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-charge/space-charge.html">14 · Electric charge</a> and <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/space-spin/space-spin.html">16 · Spin</a>: zero reading versus zero state; occupied zero modes.</li>
-<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-granularity/object-granularity.html">30 · Granularity</a> and <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-collapse/object-collapse.html">31 · Collapse</a>: allowed values, registered cycles, whole options and selection.</li>
-<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/attr-amount-of-energy/attr-amount-of-energy.html">27 · Energy, with the photon as example</a>: conditional vanishing of co-moving rest-energy stores and the role of binding.</li>
-<li><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-minimum-step/collapse-minimum-step.html">36 · Minimum collapse step</a>: a different target, involving distinguishability, action and an energy cap.</li>
-</ol>
-</section>
-</main>
-<footer>Document 76 · Dark matter · Working definition and proof map. The existence target stays the same from the premise to the worked example.</footer>
 <script>
 (() => {
-  'use strict';
-  const slots=document.getElementById('slots');
-  const names=[['Q','Charge'],['S','Spin'],['C','Colour'],['F','Flavour'],['I','Inertia'],['G','Gravity coupling'],['E','Charge coupling']];
-  slots.innerHTML=names.map(([s,n])=>`<div class="slot"><b>K<sub>${s}</sub></b><svg viewBox="0 0 95 56" role="img" aria-label="${n} internal state"><line class="baseline" x1="3" x2="92" y1="28" y2="28"/><path class="trace first"/><path class="trace second"/></svg><small>${n}</small></div>`).join('');
-  const mode=document.getElementById('mode'),phase=document.getElementById('phase'),play=document.getElementById('play');
-  const readout=document.getElementById('wave-readout'),packet=document.getElementById('external-dot'),external=document.getElementById('external-wave');
-  let frame=0,start=null;
-  function line(amplitude,angle){return Array.from({length:60},(_,i)=>{const x=3+i*89/59,y=28-amplitude*Math.sin(Math.PI*(x-3)/89)*Math.cos(angle);return `${i?'L':'M'}${x.toFixed(2)},${y.toFixed(2)}`;}).join(' ');}
-  function draw(){
-    const f=Number(phase.value)/100,ang=f*Math.PI*2;
-    slots.querySelectorAll('.slot').forEach((el,i)=>{const active=i===0&&mode.value!=='empty';el.querySelector('.first').setAttribute('d',line(active?20:0,ang));el.querySelector('.second').setAttribute('d',line(active&&mode.value==='neutral'?15:0,ang+Math.PI/2));el.querySelector('.second').style.display=active&&mode.value==='neutral'?'block':'none';});
-    const cx=75+610*f;packet.setAttribute('cx',cx);external.setAttribute('d',`M ${cx-40} 55 Q ${cx-20} 25 ${cx} 55 Q ${cx+20} 85 ${cx+40} 55`);
-    readout.textContent=mode.value==='empty'?'All seven internal fields and rates are zero. The external drawing remains a candidate.':mode.value==='neutral'?'Two occupied components with stipulated equal-and-opposite charge readings. Zero net charge does not mean empty internal state.':'One occupied charge component. A zero crossing of the displayed field still has a nonzero internal rate.';
+  const box = document.getElementById('dm1-exchange')
+  const get = name => box.querySelector('#dm1-' + name)
+  const rate = get('rate'), time = get('time')
+  function draw() {
+    const a = Number(rate.value), u = Number(time.value), k = 1 + a*a
+    const values = t => {
+      const s = Math.sin(Math.PI*t), c = Math.cos(Math.PI*t)
+      return [((1+a*a*c)/k)**2, a*a*s*s/k, (a*(c-1)/k)**2]
+    }
+    get('ratio').textContent = a.toFixed(2)
+    get('moment').textContent = u.toFixed(2)
+    const here = values(u)
+    const curves = ['start', 'middle', 'end']
+    curves.forEach((key, i) => {
+      const points = Array.from({length:257}, (_, n) =>
+        (72 + 2*n) + ',' + (222 - 190*values(n/128)[i]).toFixed(3))
+      get(key).setAttribute('points', points.join(' '))
+    })
+    const x = 72 + 256*u
+    get('cursor').setAttribute('x1', x)
+    get('cursor').setAttribute('x2', x)
+    get('dot').setAttribute('cx', x)
+    get('dot').setAttribute('cy', 222 - 190*here[2])
+    const labels = ['First mode ', 'Intermediate ', 'Receiver ']
+    const reading = here.map((p, i) => labels[i] + (100*p).toFixed(2) + '%').join(' · ')
+    get('result').textContent = reading
+    get('graph-desc').textContent = 'At the marked time. ' + reading
   }
-  function stop(){cancelAnimationFrame(frame);frame=0;start=null;play.textContent='Animate one cycle';}
-  function tick(t){if(start===null)start=t;const f=Math.min(1,(t-start)/5000);phase.value=String(f*100);draw();if(f<1){frame=requestAnimationFrame(tick);}else stop();}
-  play.addEventListener('click',()=>{if(frame){stop();return;}if(matchMedia('(prefers-reduced-motion: reduce)').matches){phase.value=String((Number(phase.value)+25)%101);draw();return;}phase.value='0';start=null;play.textContent='Pause animation';frame=requestAnimationFrame(tick);});
-  mode.addEventListener('change',draw);phase.addEventListener('input',()=>{stop();draw();});draw();
-  const stages=[['1 · Restrictions','Do all seven actual restrictions of the same external history equal (0, 0)? This must be calculated from the theory.'],['2 · Evolution','Do the free and coupled equations preserve all seven zero states throughout this history? Substitute the candidate into the complete equations.'],['3 · Admission','Are the values and registered cycles allowed, and are the joint domain, conservation and applicable collapse requirements satisfied? Zero phase closure alone is insufficient.'],['4 · Non-vacuum','Does the admitted whole differ physically from vacuum under the existing theory? A drawn trajectory or an assigned name does not supply this certificate.']];
-  document.querySelectorAll('[data-step]').forEach(button=>button.addEventListener('click',()=>{const idx=Number(button.dataset.step),stage=document.getElementById('stage');stage.innerHTML=`<h4>${stages[idx][0]}</h4><p>${stages[idx][1]}</p>`;stage.classList.remove('animate-change');void stage.offsetWidth;stage.classList.add('animate-change');document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
-  document.getElementById('download-lean').addEventListener('click',()=>{const source=document.getElementById('lean-source').textContent;const url=URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='DarkMatter.lean';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-})();
+  rate.addEventListener('input', draw)
+  time.addEventListener('input', draw)
+  box.querySelectorAll('button[data-ratio]').forEach(button => {
+    button.addEventListener('click', () => {
+      rate.value = button.dataset.ratio
+      time.value = '1'
+      draw()
+    })
+  })
+  draw()
+})()
 </script>
-</body>
-</html>
+<div class="test"><p><strong>Try to disprove the model.</strong> Calibrate the two couplings separately. With δ = <i>g</i>, measure at π/(√2 <i>g</i>). The ideal receiver gets the excitation with certainty. At twice that time it gets nothing. With δ = <i>g</i>/4 the peak falls to 64/289, about 22.1%. A discrepancy beyond the independently measured losses and timing errors would challenge this transfer law.</p></div>
+<p>For an arbitrary starting state, silence requires <i>r</i> = 0, <i>gb</i> = 0 and <i>g</i>δ<i>d</i> + <i>g</i>²<i>r</i> = 0. Thus δ ≠ 0 leaves only the zero vector. At δ = 0 the entire <i>d</i> line stays silent. This could follow from a symmetry. If <i>d</i> reverses under an exchange while <i>b</i> and <i>r</i> stay fixed, exchange symmetry forbids δ. An additional receiver that reverses too could couple to <i>d</i>. The list of receivers matters even with perfect symmetry.</p>
+</section>
+
+<section id="curvature">
+<h2>What would make the wave a source of curvature?</h2>
+<p>Spacetime can be curved in the vacuum outside a star. We need to say what new source would produce the extra gravity. Take the <a href="../dark-matter-inertia/dark-matter-inertia.html">proposed massive wave</a> <i>X</i>, a real scalar singlet on our shared spacetime <i>M</i><sup>3,1</sup>. Give it no occupied internal matter profile and supply the law ω² = ω<sub>0</sub>² + <i>c</i>²|<i>k</i>|² with ω<sub>0</sub> &gt; 0. This adds a surviving field and a restoring term. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/04.html">The Schrödinger Equation from Real Waves</a> explains why the propagation speed also needs specifying.</p>
+<p>Suppose ordinary fields are even under <i>X</i> ↦ −<i>X</i>. If this ℤ₂ symmetry is exact and unbroken, the lightest odd excitation cannot decay to an all-even final state. Yet <i>X</i>²<i>H</i>†<i>H</i>, with <i>H</i> the Higgs field, respects the symmetry. It can mediate scattering and pair annihilation. To keep gravity as the sole link we must exclude such terms, including induced effects within the stated theory. One confirmed nongravitational signal from this component would rule out that strict version.</p>
+<p>Here is a sufficient condition. Hold gravity fixed and suppose the evolution really separates as <i>U</i><sub>X</sub> ⊗ <i>V</i><sub>ordinary</sub>. The ordinary output then follows its reference evolution for every input, including both arms of our interferometer. Establishing that separation for an admitted excitation remains open.</p>
+<p>Finally calculate the <a href="../dark-matter-sits-still/dark-matter-sits-still.html">gravitational source and response</a>. In the <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html">weak static overlap law</a> a normalised external profile <i>p</i> contributes density μ<i>p</i> if the source strength μ is positive. Emptying a possible internal tidal mode fixes no value for μ. We still need a population that survives, moves slowly enough to clump and has the <a href="../dark-matter-abundance/dark-matter-abundance.html">required abundance</a>. An empty “what” answers none of those questions by itself.</p>
+</section>
+
+<section id="reading" class="refs">
+<h2>Checks and further reading</h2>
+<p><code>Definition.lean</code> checks the existence reduction, the obstruction from complete matter data, the invariant-set argument, the time shift for a factorised reference, exchange protection and the rational matrix identities. The complex evolution and the physical assumptions are argued here. <code>definition.py</code> integrates the three complex equations independently and checks each amplitude and the total probability.</p>
+<ul>
+<li>V. Leong and colleagues, <a href="https://arxiv.org/abs/1604.08020">Time-resolved Scattering of a Single Photon by a Single Atom</a>. A receiver sensitive to the shape of the incoming wave. See also <a href="../what-a-photon-is/what-a-photon-is.html">the photon comparison</a>.</li>
+<li>MIT, <a href="https://ocw.mit.edu/courses/6-241j-dynamic-systems-and-control-spring-2011/resources/mit6_241js11_chap24/">Dynamic Systems and Control, chapter 24</a>. The finite-dimensional observability test.</li>
+<li>C. P. Burgess, M. Pospelov and T. ter Veldhuis, <a href="https://arxiv.org/abs/hep-ph/0011335">The Minimal Model of Nonbaryonic Dark Matter</a>. A singlet scalar with a Higgs interaction.</li>
+</ul>
+</section>
+<section class="repro" id="run"><h2>Repeat the calculation</h2><p>The source below is also in the accompanying checks folder. Python uses only the standard library. Run with assertions enabled. The examples test the stated equations and inputs. Physical admission and observational fits require separate evidence.</p><p>Lean checks the logic of admission, invariance, symmetry and selected finite algebra. The geometry still has to supply its actual restriction maps and dynamics.</p><details><summary>definition.py · view source</summary><p><code>python -X utf8 definition.py</code></p><pre tabindex="0"><code>"""Independent numerical check of the lossless three-mode receiver.
+
+Run with Python 3, using only the standard library. The integrator takes
+constant physical time steps in the original three complex equations.
+It uses neither the cubic identity nor the closed-form solution.
+"""
+
+from math import cos, hypot, pi, sin
+
+
+def derivative(v, delta, g):
+    d, b, r = v
+    return -1j * delta * b, -1j * (delta * d + g * r), -1j * g * b
+
+
+def advance(v, dt, delta, g):
+    """One classical fourth-order Runge–Kutta step."""
+    def displaced(k, amount):
+        return tuple(x + amount * y for x, y in zip(v, k))
+
+    a = derivative(v, delta, g)
+    b = derivative(displaced(a, dt / 2), delta, g)
+    c = derivative(displaced(b, dt / 2), delta, g)
+    d = derivative(displaced(c, dt), delta, g)
+    return tuple(x + dt * (w + 2*y + 2*z + u) / 6
+                 for x, w, y, z, u in zip(v, a, b, c, d))
+
+
+def solution(delta, g, t):
+    omega = hypot(delta, g)
+    f = (cos(omega*t) - 1) / omega**2
+    return 1 + f*delta**2, -1j*delta*sin(omega*t)/omega, f*delta*g
+
+
+def check(delta, g, steps=2048):
+    omega = hypot(delta, g)
+    dt = 2*pi / (omega*steps)
+    v = (1+0j, 0j, 0j)
+    error = 0.0
+    for j in range(steps + 1):
+        if j:
+            v = advance(v, dt, delta, g)
+        exact = solution(delta, g, j*dt)
+        error = max(error, *(abs(x-y) for x, y in zip(v, exact)))
+        assert abs(sum(abs(x)**2 for x in v) - 1) &lt; 1e-11
+        if j == steps//2:
+            measured = abs(v[2])**2
+            expected = 4 * (delta*g/(delta**2 + g**2))**2
+            assert abs(measured - expected) &lt; 1e-10
+    assert error &lt; 1e-10
+    print(f"delta/g = {delta/g:7.3f}   peak = {measured:12.8%}   "
+          f"max amplitude error = {error:.2e}")
+
+
+if __name__ == "__main__":
+    for ratio in (0, 0.01, 0.25, 1, -1, 1.5, 2):
+        check(ratio, 1.0)
+    check(2.0, 8.0)
+</code></pre></details><details><summary>Definition.lean · view source</summary><p><code>lean +leanprover/lean4:v4.37.0-rc1 -j1 Definition.lean</code></p><pre tabindex="0"><code>import Std
+
+/-!
+Curvature with no “what”
+
+Run with lean +leanprover/lean4:v4.37.0-rc1 -j1 Definition.lean
+
+The first part generalises the original zero-section test. E is an entire
+external history. A indexes independent matter sectors, not readouts.
+Q and P may be different types. Their zero values must be supplied.
+
+The second part concerns observations under an evolution law. The final
+part checks exact algebra for a three-mode model over the rationals.
+No physical field equations, existence of a hidden sector, exponential
+of an operator or sufficiency of an actual detector list are assumed as facts.
+-/
+
+namespace NoWhat
+
+section Admission
+
+structure History (E A T : Type) (Q P : A → Type) where
+  outside : E
+  inside : (a : A) → T → Q a × P a
+
+variable {E A T : Type} {Q P : A → Type}
+local notation "Hist" =&gt; History E A T Q P
+variable (blank : (a : A) → Q a × P a)
+
+def EmptyWhat (z : Hist) : Prop :=
+  ∀ a t, z.inside a t = blank a
+
+def zeroSection (e : E) : Hist :=
+  ⟨e, fun a _ =&gt; blank a⟩
+
+theorem empty_iff_components_zero (z : Hist) :
+    EmptyWhat blank z ↔ ∀ a t,
+      (z.inside a t).1 = (blank a).1 ∧ (z.inside a t).2 = (blank a).2 := by
+  constructor
+  · intro h a t
+    exact ⟨congrArg Prod.fst (h a t), congrArg Prod.snd (h a t)⟩
+  · intro h a t
+    exact Prod.ext (h a t).1 (h a t).2
+
+theorem empty_iff_zeroSection (z : Hist) :
+    EmptyWhat blank z ↔ z = zeroSection blank z.outside := by
+  constructor
+  · intro h
+    have hi : z.inside = (fun a _ =&gt; blank a) :=
+      funext (fun a =&gt; funext (h a))
+    cases z with
+    | mk e w =&gt;
+      change w = _ at hi
+      rw [hi]
+      rfl
+  · intro h a t
+    exact congrArg (fun y : Hist =&gt; y.inside a t) h
+
+/-- L07's 'Dark' means this predicate for its chosen catalogue. -/
+def Candidate (ok nonvac : Hist → Prop) (z : Hist) : Prop :=
+  ok z ∧ nonvac z ∧ EmptyWhat blank z
+
+theorem candidate_exists_iff_zeroSection (ok nonvac : Hist → Prop) :
+    (∃ z, Candidate blank ok nonvac z) ↔
+    ∃ e, ok (zeroSection blank e) ∧ nonvac (zeroSection blank e) := by
+  constructor
+  · rintro ⟨z, ho, hn, hz⟩
+    refine ⟨z.outside, ?_⟩
+    rw [← (empty_iff_zeroSection blank z).mp hz]
+    exact ⟨ho, hn⟩
+  · rintro ⟨e, ho, hn⟩
+    exact ⟨zeroSection blank e, ho, hn, fun _ _ =&gt; rfl⟩
+
+variable (rho : E → (a : A) → T → Q a × P a)
+
+def Consistent (z : Hist) : Prop :=
+  ∀ a t, z.inside a t = rho z.outside a t
+
+theorem empty_iff_commonZeroFibre (z : Hist) (hc : Consistent rho z) :
+    EmptyWhat blank z ↔ ∀ a t, rho z.outside a t = blank a := by
+  constructor
+  · exact fun h a t =&gt; (hc a t).symm.trans (h a t)
+  · exact fun h a t =&gt; (hc a t).trans (h a t)
+
+/-- Sufficient checks for one witness. The implication called bridge must
+be justified for the actual theory, including evolution and conservation. -/
+theorem candidate_from_checks (ok nonvac : Hist → Prop)
+    (ext : E → Prop) (insideOK : (a : A) → (T → Q a × P a) → Prop)
+    (joint : Hist → Prop)
+    (bridge : ∀ z : Hist, ext z.outside → (∀ a, insideOK a (z.inside a)) →
+      Consistent rho z → joint z → ok z)
+    (e : E) (he : ext e) (hi : ∀ a, insideOK a (fun _ =&gt; blank a))
+    (hr : ∀ a t, rho e a t = blank a)
+    (hj : joint (zeroSection blank e)) (hn : nonvac (zeroSection blank e)) :
+    ∃ z, Candidate blank ok nonvac z := by
+  refine ⟨zeroSection blank e, ?_, hn, fun _ _ =&gt; rfl⟩
+  exact bridge _ he hi (fun a t =&gt; (hr a t).symm) hj
+
+/-- The converse obstruction. If the full matter data already determine
+every admitted history and vacuum has blank data, no candidate is left. -/
+theorem impossible_if_complete (ok nonvac : Hist → Prop) (vac : Hist)
+    (hv : ok vac) (hv0 : EmptyWhat blank vac) (hn : ¬nonvac vac)
+    (complete : ∀ z w : Hist, ok z → ok w → z.inside = w.inside → z = w) :
+    ¬∃ z, Candidate blank ok nonvac z := by
+  rintro ⟨z, ho, hnv, hz⟩
+  have heq := complete z vac ho hv
+    (funext (fun a =&gt; funext (fun t =&gt; (hz a t).trans (hv0 a t).symm)))
+  exact hn (heq ▸ hnv)
+
+/-- Closure of cycles is only one local part of admission. -/
+theorem zero_block_admitted {S J : Type} (allowed : S → Prop)
+    (register : S → J → Prop) (closes : J → Prop) (s0 : S) (j0 : J)
+    (ha : allowed s0) (hr : ∀ j, register s0 j → j = j0) (hc : closes j0) :
+    allowed s0 ∧ ∀ j, register s0 j → closes j := by
+  refine ⟨ha, ?_⟩
+  intro j h
+  rw [hr j h]
+  exact hc
+
+end Admission
+
+section Tests
+
+structure Flow (T V : Type) where
+  now : T
+  after : T → T → T
+  run : T → V → V
+  start : ∀ x, run now x = x
+  compose : ∀ s t x, run t (run s x) = run (after s t) x
+
+variable {T V K R : Type}
+variable (U : Flow T V) (C : K → V → R) (zero : R)
+
+def Quiet (x : V) : Prop := ∀ k, C k x = zero
+def Silent (x : V) : Prop := ∀ t, Quiet C zero (U.run t x)
+
+theorem silent_now (x : V) (h : Silent U C zero x) :
+    Quiet C zero x := by
+  have hn := h U.now
+  rw [U.start] at hn
+  exact hn
+
+theorem silent_preserved (x : V) (h : Silent U C zero x) (s : T) :
+    Silent U C zero (U.run s x) := by
+  intro t
+  rw [U.compose]
+  exact h (U.after s t)
+
+theorem silent_greatest (D : V → Prop)
+    (quiet : ∀ x, D x → Quiet C zero x)
+    (inv : ∀ x, D x → ∀ t, D (U.run t x)) :
+    ∀ x, D x → Silent U C zero x :=
+  fun x hx t =&gt; quiet _ (inv x hx t)
+
+/-- Adding channels cannot make a previously visible state invisible. -/
+theorem more_tests {L : Type} (B : L → V → R) (keep : K → L)
+    (h : ∀ k, B (keep k) = C k) (x : V) :
+    Silent U B zero x → Silent U C zero x := by
+  intro hs t k
+  rw [← h k]
+  exact hs t (keep k)
+
+/-- For linear maps the silent set is closed under linear combinations.
+Mix represents a fixed combination of two vectors with any two coefficients. -/
+theorem closed_under_mix (mix : V → V → V) (combine : R → R → R)
+    (hU : ∀ t x y, U.run t (mix x y) = mix (U.run t x) (U.run t y))
+    (hC : ∀ k x y, C k (mix x y) = combine (C k x) (C k y))
+    (h0 : combine zero zero = zero) (x y : V)
+    (hx : Silent U C zero x) (hy : Silent U C zero y) :
+    Silent U C zero (mix x y) := by
+  intro t k
+  rw [hU, hC, hx t k, hy t k, h0]
+
+/-- An exchange-odd state is protected only against probes even under
+the exchange. State and result negations are given separately. -/
+theorem exchange_protection (swap neg : V → V) (opposite : R → R)
+    (fixed : ∀ r, opposite r = r → r = zero)
+    (commutes : ∀ t x, swap (U.run t x) = U.run t (swap x))
+    (negU : ∀ t x, U.run t (neg x) = neg (U.run t x))
+    (evenC : ∀ k x, C k (swap x) = C k x)
+    (negC : ∀ k x, C k (neg x) = opposite (C k x))
+    (x : V) (odd : swap x = neg x) : Silent U C zero x := by
+  intro t k
+  apply fixed
+  rw [← negC, ← negU, ← odd, ← commutes, evenC]
+
+end Tests
+
+section Reference
+
+/- The all-inputs test permits a particularly strong conclusion. Once the
+ordinary output is the specified background for every coherent preparation,
+the remaining state is independent of that preparation. The article proves
+that factorisation by linearity. Here we check the next step: persistence
+of factorisation, using an onto ordinary evolution. -/
+variable {T X B J : Type}
+variable (U : Flow T J) (V : T → B → B) (pair : X → B → J)
+
+def NoRecord (x : X) : Prop :=
+  ∀ t, ∃ y, ∀ b, U.run t (pair x b) = pair y (V t b)
+
+theorem noRecord_preserved
+    (background : ∀ s t b, V (U.after s t) b = V t (V s b))
+    (onto : ∀ s b, ∃ a, V s a = b)
+    (x : X) (hx : NoRecord U V pair x) (s : T) (y : X)
+    (hy : ∀ a, U.run s (pair x a) = pair y (V s a)) :
+    NoRecord U V pair y := by
+  intro t
+  obtain ⟨z, hz⟩ := hx (U.after s t)
+  refine ⟨z, ?_⟩
+  intro b
+  obtain ⟨a, rfl⟩ := onto s b
+  rw [← hy, U.compose, hz, background]
+
+end Reference
+
+namespace Receiver
+
+/- Coordinates are (difference, sum, receiver). The angular frequency
+common to all three modes has been removed. -/
+abbrev V := Rat × Rat × Rat
+
+def K (d g : Rat) (v : V) : V :=
+  (d * v.2.1, d * v.1 + g * v.2.2, g * v.2.1)
+
+def C (v : V) : Rat := v.2.2
+def initial : V := (1, 0, 0)
+
+theorem direct_and_indirect (d g : Rat) :
+    C initial = 0 ∧ C (K d g initial) = 0 ∧
+    C (K d g (K d g initial)) = g * d := by
+  simp only [C, K, initial]
+  grind
+
+theorem cubic (d g : Rat) (v : V) :
+    let w := K d g v
+    let s := d*d + g*g
+    K d g (K d g w) = (s*w.1, s*w.2.1, s*w.2.2) := by
+  simp only [K, Prod.mk.injEq]
+  grind
+
+theorem quiet_through_second_order (d g : Rat) (hg : g ≠ 0) (v : V) :
+    (C v = 0 ∧ C (K d g v) = 0 ∧ C (K d g (K d g v)) = 0) ↔
+    (v.2.2 = 0 ∧ v.2.1 = 0 ∧ (d = 0 ∨ v.1 = 0)) := by
+  simp only [C, K]
+  grind
+
+theorem protected_line (g x : Rat) : K 0 g (x, 0, 0) = (0, 0, 0) := by
+  simp only [K, Prod.mk.injEq]
+  grind
+
+end Receiver
+end NoWhat
+
+#print axioms NoWhat.empty_iff_components_zero
+#print axioms NoWhat.empty_iff_zeroSection
+#print axioms NoWhat.candidate_exists_iff_zeroSection
+#print axioms NoWhat.empty_iff_commonZeroFibre
+#print axioms NoWhat.candidate_from_checks
+#print axioms NoWhat.impossible_if_complete
+#print axioms NoWhat.zero_block_admitted
+#print axioms NoWhat.silent_now
+#print axioms NoWhat.silent_preserved
+#print axioms NoWhat.silent_greatest
+#print axioms NoWhat.more_tests
+#print axioms NoWhat.closed_under_mix
+#print axioms NoWhat.exchange_protection
+#print axioms NoWhat.noRecord_preserved
+#print axioms NoWhat.Receiver.direct_and_indirect
+#print axioms NoWhat.Receiver.cubic
+#print axioms NoWhat.Receiver.quiet_through_second_order
+#print axioms NoWhat.Receiver.protected_line
+</code></pre></details></section></main><footer><div class="page"><nav class="rail" aria-label="Continue reading"><a href="../dark-matter-overview/dark-matter-overview.html">← Guide</a><a href="../dark-frequencies/dark-frequencies.html">Frequency →</a></nav><div class="back"><a href="../dark-matter-overview/dark-matter-overview.html#series">All articles</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></div></div></footer></body></html>

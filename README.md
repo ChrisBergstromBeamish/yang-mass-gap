@@ -102,31 +102,31 @@ The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quar
 
 ## Section 6: Dark Matter
 
-6.0. **Dark matter: overview.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).
+6.0. **What crossed the Bullet Cluster?** The introductory guide. A guide to the geometry, from a silent receiver to a collision between two clusters of galaxies. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).
 
-6.1. **Dark matter: curvature with no “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html).
+6.1. **Curvature with no “what”** What must stay empty, and which receivers would have to remain silent? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html).
 
-6.2. **Dark matter is admissible under the Yang–Mills mass gap.** *Stub: to be written:* [the stub](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
+6.2. **Can a frequency be dark?** Change a spring without changing the note. Watch a detector begin to respond. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html).
 
-6.3. **All possible paths: a wave lives only in the spaces where it is a standing wave.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html).
+6.3. **The unit-ring experiment** Three journeys, three counters and a photon that can bounce without being absorbed. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html).
 
-6.4. **What a photon is, and why it’s special.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html).
+6.4. **Can a photon ride on a dark wave?** Two boxes and an opaque screen test whether missing light can come back. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html).
 
-6.5. **Three resonant frequencies.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html).
+6.5. **How can a wave with no “what” have mass?** Move every point together. What pulls it back, and what would a small push measure? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html).
 
-6.6. **All possible paths include the where and when.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html).
+6.5a. **Can a wave supply its own restoring force?** Companion to 6.5. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html).
 
-6.7. **Quantum tunnelling.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html).
+6.6. **Can curvature sustain itself?** A finite cloud, an empty cavity and the difference between a pull and a source. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html).
 
-6.8. **Black body radiation.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html).
+6.7. **When does a dark wave clump?** Follow a ripple, then ask how much of an isolated cloud must stay together. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html).
 
-6.9. **Dark matter: the frequencies that can’t enter any internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html).
+6.8. **Two circles in the Bullet Cluster** Weigh the gas and trace the bending of light in the same two patches of sky. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html).
 
-6.10. **A larger internal space.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html).
+6.9. **How much dark matter could there be?** Find the initial displacement that a chosen density requires, then put the fitted model to a new test. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html).
 
-6.11. **A simple toy example.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html).
+6.10. **Does a dark wave change the Yang–Mills gap?** Two coupled notes show why a barely audible excitation can matter to a spectral gap. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
 
-6.12. **How dark matter sits still and clumps.** *Working draft, first pass:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html).
+The calculations of Section 6 (the Python checks, the Lean files and their results): [references/dark-matter-checks/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/references/dark-matter-checks).
 
 ## Section 7: Tie it all together
 

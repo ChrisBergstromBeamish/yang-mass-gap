@@ -1,129 +1,278 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A toy you can check by hand: one line for the where, with a small ring at each point. It puts exact numbers on which waves can stand on a ring, how far a path reaches, how the odds fall, what leaves as light, and a frequency that can't stand on any ring.">
-<title>6.11 A simple toy example</title>
-<style>
-:root{color-scheme:light dark;--ink:#192e38;--muted:#536873;--paper:#faf9f5;--panel:#ffffff;--line:#d9e1e2;--accent:#087969;--soft:#e7f3ee;--gold:#956320}
-@media (prefers-color-scheme:dark){:root{--ink:#e4ebe8;--muted:#9db0b4;--paper:#11181b;--panel:#172024;--line:#2a373c;--accent:#58c4ab;--soft:#16302b;--gold:#e0ad5a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 Georgia,'Times New Roman',serif}
-header,main,footer{max-width:780px;margin:auto;padding:0 28px}
-header{padding-top:48px;padding-bottom:8px}
-.eyebrow,.meta,footer,th{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.1;font-weight:500;letter-spacing:-.03em;margin:14px 0 18px}
-.lede{font-size:23px;line-height:1.45;margin:0 0 10px}
-.meta{font-size:13px;color:var(--muted);margin:0}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h2{font-size:26px;line-height:1.25;font-weight:500;margin:38px 0 12px}
-h2 .n{color:var(--accent);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.7em;font-weight:650;margin-right:.5em}
-p{margin:0 0 16px}
-ul,ol{margin:0 0 16px;padding-left:1.2em}
-li{margin:0 0 9px}
-.key{font-weight:700}
-.idea{background:var(--soft);border-left:4px solid var(--accent);padding:16px 20px 2px;margin:0 0 18px}
-.formula{background:var(--panel);border:1px solid var(--line);padding:12px 16px;margin:0 0 16px;overflow-x:auto;font-family:'Cambria Math',Georgia,serif}
-.tablewrap{overflow-x:auto;margin:0 0 18px}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--muted);font-weight:650}
-.notyet{color:var(--gold)}
-.stands{border-top:1px solid var(--line);margin-top:40px}
-footer{font-size:14px;color:var(--muted);padding-top:22px;padding-bottom:60px;border-top:1px solid var(--line);margin-top:34px}
-footer a{margin-right:18px;white-space:nowrap}
-</style>
-</head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The unit-ring experiment · Dark Matter</title>
+<meta name="description" content="Three journeys, three counters and a photon that can bounce without being absorbed."><link rel="canonical" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">
+<style>:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.62 var(--serif);overflow-wrap:anywhere}h1,h2,h3,h4{font-weight:normal;text-wrap:balance;line-height:1.15;letter-spacing:-.022em}h1{font-size:clamp(38px,6.0vw,72px);margin:20px 0 16px;letter-spacing:-.043em}h2{font-size:clamp(28px,3.9vw,41px);margin:0 0 18px}h3{font-size:clamp(23px,3vw,29px);margin:32px 0 10px}h4{font:650 17px/1.4 var(--sans)}p,li{margin:0 0 1em}ol,ul{padding-left:1.3em}main li::marker{color:#984724}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--gold)}button,a,input,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #cb7328;outline-offset:4px}sub,sup{font-size:.74em;line-height:0}strong,b{font-weight:650}code,pre{font: .87em/1.55 ui-monospace,Consolas,monospace}
+.page{width:min(824px,90%);margin:auto}.rail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;font:600 14px/1.45 var(--sans)}.rail a{text-decoration:none}.mast{background:#123b43;color:white}.mast a{color:#e4f3ea}.mast a:hover{color:#ffe1ae}.rail .em{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#abdfd3}.rail .numbers{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.numbers a{min-width:30px;padding:5px;text-align:center;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}.numbers a:hover,.numbers a[aria-current]{background:#ffe2af;color:#153c42}.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+.lead{font-size:clamp(21px,2.34vw,25px);line-height:1.47;letter-spacing:-.013em;margin-top:32px}section{margin:42px 0 0;border-top:1px solid var(--line);padding-top:29px}section section{border:0;padding:0}section .seq{font:660 12px/1.2 var(--sans);display:block;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}.eq{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;overflow:auto;max-width:100%;background:#eef3ee;font-size:1.045em;line-height:1.72;text-align:center;padding:16px 18px;margin:20px 0 22px;border-radius:5px;font-variant-numeric:lining-nums;overflow-wrap:normal}.eq.key{font-size:1.55em}.eq math{font-size:1.12em}math[display=block]{margin:6px auto;overflow:auto;max-width:100%}
+aside,.note,.test{margin:25px 0;padding:20px 24px;background:#f8eedf;border-left:3px solid #b66c34;font:17px/1.62 var(--sans)}.test{border-color:#007565;background:#e3f2ec}aside p:last-child,details>:last-child,.demo>:last-child,.note>:last-child,.test>:last-child,figure p:last-child{margin-bottom:0}.refs{font:16px/1.62 var(--sans)}.refs h2,.demo h3{font-family:var(--serif)}.refs li{margin-bottom:13px}
+figure,.demo{background:white;border:1px solid var(--line);margin:27px 0;padding:clamp(15px,3vw,29px);border-radius:10px;box-shadow:0 4px 13px #17343d05;min-width:0}.demo{font:16px/1.56 var(--sans)}.demo h3:first-child{margin-top:0}.demo figcaption{font-size:16px;margin-bottom:15px}.demo figcaption strong{font-size:20px;color:var(--ink)}.demo h3{margin-top:.4em}.demo figure{padding:0;margin:8px 0;border:0}.demo p{margin:11px 0}.demo p.muted{font-size:14px}.demo [aria-live]{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid>*{min-width:0}.barbg{border-radius:5px;background:#e2ebe8;margin:10px 0;overflow:hidden}.barbg>div{height:15px;background:#087569}.barbg #halved{background:#ac502d}.readout{background:#e9f3ee;border-radius:5px;margin:12px 0 0;padding:12px 16px}.demo label{font-weight:550}.demo output{font-weight:650;color:#006257}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}input{accent-color:var(--accent)}input[type=range]{width:100%;margin:10px 0 5px;min-height:25px;cursor:pointer}button{background:#fcfdfa;border:1px solid #95afab;border-radius:6px;margin:2px 2px 2px 0;color:#15564f;padding:9px 14px;font:600 14px/1.38 var(--sans);cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}svg{max-width:100%;font-family:var(--sans);vertical-align:middle}.demo>svg{width:100%;height:auto;display:block;margin:12px auto}.demo svg text{font-family:var(--sans)}
+#sheet{display:block;width:100%;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}#sheet.dragging{cursor:grabbing}.sketch figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sketch figcaption span{flex:1 1 310px}
+details{border-top:1px solid #bdd2cb;border-bottom:1px solid #bdd2cb;padding:14px 0;margin:22px 0}details+details{border-top:0;margin-top:-22px}summary{font:620 16px/1.55 var(--sans);color:#006055;cursor:pointer}summary::marker{color:var(--gold)}details[open]>summary{margin-bottom:14px}details[open]{background:#fff;padding:16px 19px}details pre{max-height:27em;overflow:auto;background:#132f37;color:#e6f4f1;padding:16px;font-size:13px;border-radius:4px;tab-size:4}
+.table-wrap{max-width:100%;overflow-x:auto;margin:20px 0 26px}table{width:100%;border-collapse:collapse;font:15.5px/1.48 var(--sans);font-variant-numeric:tabular-nums;text-align:left;background:#fff}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}thead th{background:#e4f0ea;font-weight:640}tbody th{font-weight:550}caption{text-align:left;margin:0 0 10px}footer{margin-top:44px;padding:25px 0 40px;background:#e2eeea}footer .rail a{max-width:48%}.back{font:600 14px var(--sans);text-align:center;margin:10px 0}footer p{font:14px/1.5 var(--sans);color:var(--muted)}.repro{font:16px/1.55 var(--sans)}.repro h2{font-family:var(--serif)}
+.directory{display:grid;gap:0 33px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 30px}.directory>div{padding:17px 0;border-top:1px solid var(--line);font:15px/1.5 var(--sans);display:flex;gap:15px;align-items:flex-start}.directory>div>span{color:var(--gold);font-weight:650;padding-top:3px}.directory a{display:inline-block;text-decoration:none;font-size:21px;line-height:1.22;font-family:var(--serif)}.directory a:hover{text-decoration:underline}.directory p{margin:6px 0;color:#3a5961}.directory .jump{font:600 14px/1.45 var(--sans)}
+[hidden]{display:none!important}@media(max-width:740px){.rail{justify-content:center}.numbers a{min-width:24px;padding:5px 4px;font-size:12px}.cover{padding-top:31px}.grid,.directory{grid-template-columns:1fr}.grid{gap:7px}body{font-size:18px}th,td{padding:8px 9px}.demo,aside,.test,.note{font-size:15px}.eq{font-size:17px;padding:13px 9px}.mast .em{font-size:11px}.meta{font-size:13px}.demo svg{min-width:0}footer .rail{justify-content:space-between}footer .rail a{width:45%}}
+@media print{.mast,.tools,.toplinks,footer,.repro,button,input{display:none!important}body{background:white;color:#172d31;font-size:12pt}.page{width:100%}.cover{padding:5px 0}h1{font-size:32pt}h2{font-size:21pt;break-after:avoid}h3{break-after:avoid}figure,.eq,.note,.test,.demo,table{break-inside:avoid;box-shadow:none}section{margin-top:16pt;padding-top:12pt}a{color:inherit}.demo{font-size:10pt}.table-wrap{overflow:visible}.eq{white-space:normal}svg{max-height:19em}}
 
-<header>
-  <div class="eyebrow">Yang–Mills mass gap · Section 6: Dark Matter · Document 6.11</div>
-  <h1>A simple toy example</h1>
-  <p class="lede">Here's a toy you can check by hand: one line for the where, with a small ring at each point. It's a toy, not a proof, built from choices we made to keep the arithmetic simple.</p>
-  <p class="meta">Working draft, first pass · 11 December 2026</p>
-</header>
 
-<main>
+.directory>div>span{flex:0 0 auto;white-space:nowrap;min-width:2.1em}.directory>div>div{min-width:0}.desk .directory>div>span{min-width:2.5em}.table-wrap{overscroll-behavior-inline:contain}summary:focus-visible{border-radius:2px}
+</style></head><body><div class="mast" id="top"><nav class="page rail" aria-label="Dark matter series"><a href="../dark-matter-overview/dark-matter-overview.html" class="em">Dark Matter &nbsp; / &nbsp; All articles</a><div class="numbers"><a href="../dark-matter-overview/dark-matter-overview.html" aria-label="00 Guide" title="Guide">00</a><a href="../dark-matter/dark-matter.html" aria-label="01 Empty states" title="Empty states">01</a><a href="../dark-frequencies/dark-frequencies.html" aria-label="02 Frequency" title="Frequency">02</a><a href="../toy-example/toy-example.html" aria-current="page" aria-label="03 Ring lab" title="Ring lab">03</a><a href="../what-a-photon-is/what-a-photon-is.html" aria-label="04 Photons" title="Photons">04</a><a href="../dark-matter-inertia/dark-matter-inertia.html" aria-label="05 Inertia" title="Inertia">05</a><a href="../dark-matter-source/dark-matter-source.html" aria-label="06 Curvature" title="Curvature">06</a><a href="../dark-matter-sits-still/dark-matter-sits-still.html" aria-label="07 Clumping" title="Clumping">07</a><a href="../bullet-cluster/bullet-cluster.html" aria-label="08 Cluster" title="Cluster">08</a><a href="../dark-matter-abundance/dark-matter-abundance.html" aria-label="09 Abundance" title="Abundance">09</a><a href="../dark-matter-admissible/dark-matter-admissible.html" aria-label="10 Mass gap" title="Mass gap">10</a></div></nav></div><main class="page"><header class="cover"><div class="eyebrow">Dark Matter &nbsp; / &nbsp; 03 &nbsp; · &nbsp; Worked laboratory</div><h1>The unit-ring experiment</h1><p class="sub">Three journeys, three counters and a photon that can bounce without being absorbed.</p><div class="meta"><span>Geometry, Granularity and Collapse</span><span>12 December 2026</span><span>6–9 min</span></div></header><nav class="toplinks" aria-label="Page shortcuts"><a href="../dark-matter-overview/dark-matter-overview.html#series">All 11 articles ↓</a><a href="#mixer">Try the example ↓</a><a href="#run">Check the calculation ↓</a></nav><details class="contents"><summary>In this article</summary><ol><li><a href="#journeys">Build three paths</a></li><li><a href="#mixer">Send the returns to three counters</a></li><li><a href="#catch">Can the ring catch the pulse?</a></li></ol></details><p class="lead">A counter at the end of a track clicks 16 times on the first return of a pulse, four times on the second and once on the third. If we arrange for those three returns to meet, how many clicks will we get? The tempting answer is 21. The interesting question is which counter gets them.</p>
+<p>Use a line for space and a ring of circumference one at each point. Give a wave on the line and a wave on the ring the same speed, one distance unit per time unit. Set <i>h</i> = <i>c</i> = 1. These are deliberately large energy steps so that we can do the recoil by hand.</p>
 
-<h2 id="premise"><span class="n">1</span>The idea</h2>
-<div class="idea">
-<p>A simple toy example.</p>
-</div>
-<p>So, here's how we read it. Take the picture of the <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">overview (6.0)</a> and cut it down: the sheet of the where and when becomes one line, and the small spaces of the what become one ring at each point. Then put numbers on the ideas of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">6.3</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">6.4</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">6.6</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">6.9</a>.</p>
-
-<h2 id="target"><span class="n">2</span>The one thing to test</h2>
-<p>A toy meets no observation. It passes on arithmetic: every number follows by hand, in exact fractions, from the toy units, one stated choice, 64's balance and these two conditions:</p>
-<div class="formula">stands on the ring: &nbsp; S ÷ w is a whole number<br>comes back matching itself: &nbsp; 2r ÷ w is a whole number, so r = w/2, w, 3w/2, …</div>
-<p>S is the ring's size (how far round), w a wavelength, and r how far a path reaches along the line. A wave that isn't a standing wave on its ring <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html#standing-wave-axiom">interferes with itself and doesn't exist</a>.</p>
-
-<h2 id="chain"><span class="n">3</span>What carries it so far, and what doesn't yet</h2>
-<p>All of these are working drafts or first passes.</p>
-<ul>
-<li><span class="key">Which waves can stand.</span> The overview says a wave “has to come back matching itself, so only a whole number of waves goes round”. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html">1.1</a> derives whole wave labels from that, for its sample circle. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L03-Frequency.html">L03</a> gives, as a conditional theorem for a circle, the n-th wave's frequency: speed times n over radius.</li>
-<li><span class="key">The reach.</span> A whole number of half waves is the idea of 6.6. <span class="notyet">It isn't calculated yet.</span></li>
-<li><span class="key">The odds.</span> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html">1.4</a> gets them from the square of the wave's amplitude, on premises it states. <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-odds-paths/collapse-odds-paths.html">Index document 32</a> adds the numbers of the paths ending at one option before squaring, and holds the square as one candidate. It marks both as brought in from outside, the sum as an anchor on observations, provisional, and says how large each path's number is isn't understood yet. The toy's one choice sits in that gap.</li>
-<li><span class="key">Energy.</span> 1.1 writes a standing wave's energy as its frequency times its action, and gives whole units of action as our <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html#standing-wave-axiom">standing-wave axiom</a>, which index document 11 (a first pass) holds: a wave exists exactly when its action J is a whole number of ℏ. The axiom's proof from the Geometry is still to write.</li>
-<li><span class="key">Light.</span> <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-photon/particle-photon.html">Index document 64</a> finds that light holds no wave on any internal space, on premises it hasn't traced, and says what makes each amount of light whole isn't understood yet. Its section 3.9 balances the light a body gives out or takes in, on a hypothesis it names. Light as a unit that leaves a ring is the idea of 6.4.</li>
-<li><span class="key">Dark.</span> The overview and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">6.1</a> say dark matter is curvature in the where and when with nothing in the what. “Can't enter any internal space” is the idea of 6.9. <span class="notyet">It isn't in 6.1's checked definition yet.</span></li>
-</ul>
-
-<h2 id="overview"><span class="n">4</span>The picture</h2>
-<p>Here's the idea. A particle is a wave standing on a ring. Its paths run out along the line and back, and long ones are rare. A unit on the line with nothing on any ring is light, the one particle that isn't a wave standing on a ring (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">6.4</a>). A wave no ring can hold, give out or take in is dark. The toy shows how the pieces go together, not that they're true.</p>
-
-<h2 id="derivations"><span class="n">5</span>The calculation still to make</h2>
-<p>Each toy choice has to be replaced by the real one, in the general case:</p>
-<ol>
-<li><span class="key">The sizes.</span> The candidate geometry of 1.1 has seven internal spaces, and their exact geometry isn't selected yet.</li>
-<li><span class="key">The factor.</span> How a path's number changes with reach, from the Geometry, Granularity and the Collapse, or an observation document 32 names (6.6). Long reaches are rare only if that number falls. The calculation decides.</li>
-<li><span class="key">Where the collapse finds a wave that's out on a path</span> (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">6.7</a>).</li>
-<li><span class="key">Light.</span> Which frequencies a ring gives out and takes in, through 64's balance, and what makes the unit whole (6.4).</li>
-<li><span class="key">Dark.</span> Which frequencies no internal space can hold, give out or take in, across all seven (6.9).</li>
-</ol>
-
-<h2 id="example"><span class="n">6</span>The toy, with numbers</h2>
-<p>Once more: this is a toy. None of its choices is a claim about real internal spaces.</p>
-<p><span class="key">Toy units.</span> The ring's size is 1. Every wave has speed 1, on the ring and on the line, so its frequency (waves per unit time) is one over its wavelength. Every standing wave, and the light, holds one unit of action, taken so that energy equals frequency.</p>
-<p><span class="key">The standing waves.</span> The first rows of 6.3's table for size 1, plus one that can't stand on the ring.</p>
-<div class="tablewrap"><table>
-<thead><tr><th>Wavelength</th><th>Waves round the ring</th><th>Frequency</th><th>Can stand</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>1</td><td>1</td><td>yes</td></tr>
-<tr><td>1/2</td><td>2</td><td>2</td><td>yes</td></tr>
-<tr><td>1/3</td><td>3</td><td>3</td><td>yes</td></tr>
-<tr><td>2</td><td>1/2</td><td>1/2</td><td>no</td></tr>
-</tbody>
+<section id="journeys">
+<h2>Build three paths</h2>
+<p>Start with wavelength one. Take three alternative paths out and back to a common station. The reflectors are at distances 1/2, 1 and 3/2. Allow the same reflection phase on all three. The round trips last one, two and three time units, so a steady wave returns in the same phase on each. At distance 1/4 a pulse would still return. Its propagation phase would be half a turn behind the first.</p>
+<p>Choose the apparatus so that an extra half unit of outward reach multiplies the returning amplitude by ρ = 1/2. Take the first amplitude as our unit. The paths and attenuation are inputs to the exercise.</p>
+<div class="table-wrap"><table>
+<caption>Three returns, measured separately</caption>
+<thead><tr><th scope="col">Reach</th><th scope="col">Return time</th><th scope="col">Amplitude</th><th scope="col">Relative count</th></tr></thead>
+<tbody><tr><th scope="row">1/2</th><td>1</td><td>1</td><td>1</td></tr>
+<tr><th scope="row">1</th><td>2</td><td>1/2</td><td>1/4</td></tr>
+<tr><th scope="row">3/2</th><td>3</td><td>1/4</td><td>1/16</td></tr></tbody>
 </table></div>
-<p><span class="key">How far a path reaches.</span> Take the lowest wave, wavelength 1. By the idea of 6.6, a path that leaves the ring comes back matching itself only if its round trip is a whole number of waves, so it reaches out a whole number of half waves; 1/4 or 3/4 doesn't close.</p>
-<p><span class="key">The odds, under one choice.</span> Each extra half wave of reach multiplies a path's amplitude by 1/2. On the premises of 1.4 the odds go as the square, so each extra half wave multiplies them by 1/4.</p>
-<div class="tablewrap"><table>
-<thead><tr><th>Reach out</th><th>Round trip</th><th>Amplitude</th><th>Odds, beside the first</th></tr></thead>
-<tbody>
-<tr><td>1/2</td><td>1 wave</td><td>1</td><td>1</td></tr>
-<tr><td>1</td><td>2 waves</td><td>1/2</td><td>1/4</td></tr>
-<tr><td>3/2</td><td>3 waves</td><td>1/4</td><td>1/16</td></tr>
-</tbody>
-</table></div>
-<p>That's how the sum over paths is built: each allowed reach is one term with its own amplitude. The 1/2 only shows the build. It isn't the real factor.</p>
-<p><span class="key">A unit that leaves as light.</span> Say the ring drops from its second wave to its lowest, rest energy 2 to 1, and light leaves (the idea of 6.4). By 64's balance, in the ring's own frame, the light carries (2² − 1²)/(2 × 2) = 3/4; the other 1/4 goes into the ring's recoil. Frequency 3/4 makes 3/4 of a wave round the ring: not a standing wave there. From rest in its lowest wave, a ring takes in 3/2 to reach its second (2² = 1² + 2 × 1 × 3/2): not a standing wave there either. So light a ring gives out or takes in needn't be a standing wave on it.</p>
-<p><span class="key">A frequency that can't stand on any ring.</span> Take frequency 1/2, wavelength 2: half a wave round the ring, so it can't stand on it. By 64's balance, a ring at rest stepping between its waves n &gt; m ≥ 1 gives out or takes in 1/2 only if n² − n or m² + m is a square. Neither is: each lies strictly between neighbouring squares. So no ring at rest can hold, give out or take in this wave: by the idea of 6.9 it's dark, and would still curve the where and when. The toy has no curvature to show that.</p>
+<p>Send short pulses and time their arrivals. Out of 210 detections on these three paths, how many would we expect in each time slot? Then extend the table indefinitely. How far out does a detected pulse travel on average?</p>
+<details><summary>Check the counts and the mean reach</summary>
+<p>The three weights add to 21/16. Divide through to get 16/21, 4/21 and 1/21. The expected counts are 160, 40 and 10. This conditions on detection in the three slots. It leaves the total efficiency open.</p>
+<p>For infinitely many recorded routes indexed by <i>j</i> = 0, 1, 2, … with 0 ≤ ρ &lt; 1, the weight sum is 1/(1 − ρ²). The normalised probability is (1 − ρ²)ρ<sup>2j</sup>. Differentiate the geometric series in <i>u</i> = ρ² to get ∑(<i>j</i> + 1)<i>u</i><sup>j</sup> = 1/(1 − <i>u</i>)². Since the reach is (<i>j</i> + 1)/2, its mean is 1/[2(1 − ρ²)], or 2/3 here.</p>
+</details>
+</section>
 
-<div class="stands">
-<h2>Where this stands</h2>
-<p><span class="key">Written up so far:</span> this toy, in exact fractions.</p>
-<p><span class="key">Not done yet:</span> replacing each toy choice with the real one (section 5). The calculations of 6.3, 6.4, 6.6, 6.7 and 6.9 aren't written up yet.</p>
-</div>
+<section id="mixer">
+<h2>Send the returns to three counters</h2>
+<p>Now use a single coherent input split between the paths. Compensate the delays with storage on the shorter paths so all three pulses arrive together at separate inputs of a lossless mixer. Match their shapes and polarisation. Insert an adjustable phase step φ between successive inputs. With <i>q</i> = ρ exp(iφ), the amplitudes arriving at the mixer are proportional to (1, <i>q</i>, <i>q</i>²).</p>
+<p>Each input on its own sends a third of its intensity to each counter. The first counter adds all three amplitudes with the same sign. The other two apply successive phase steps of one third and two thirds of a turn. Before opening the answer, try to predict the first reading with all signs alike and then with the middle sign reversed.</p>
+<figure class="demo" id="ring-mixer">
+<h3>Where do the counts go?</h3>
+<p><label for="ring-gain">Amplitude retained per step ρ</label> &nbsp; <output id="ring-rho" for="ring-gain">0.50</output></p>
+<input id="ring-gain" type="range" min="0" max="1" step="0.01" value="0.5" style="width:100%">
+<p><label for="ring-step">Phase step φ</label> &nbsp; <output id="ring-deg" for="ring-step">0°</output></p>
+<input id="ring-step" type="range" min="0" max="360" step="1" value="0" style="width:100%">
+<p><label><input type="checkbox" id="ring-tag"> Keep a distinguishable record of each route</label></p>
+<div><button type="button" data-step="0">Original settings</button> <button type="button" data-step="180">Reverse the middle sign</button></div>
+<svg viewBox="0 0 460 145" role="img" aria-labelledby="ring-title ring-description" style="display:block;width:100%;margin:1em auto;max-width:560px">
+<title id="ring-title">Probabilities at the three counters</title>
+<desc id="ring-description">A receives 77.78%, B receives 11.11%, C receives 11.11%.</desc>
+<g fill="currentColor" font-family="inherit" font-size="17">
+<g text-anchor="middle"><text x="14" y="33">A</text><text x="14" y="78">B</text><text x="14" y="123">C</text></g>
+<g fill-opacity=".10"><rect x="36" y="13" width="324" height="26" rx="3"/><rect x="36" y="58" width="324" height="26" rx="3"/><rect x="36" y="103" width="324" height="26" rx="3"/></g>
+<rect id="ring-bar0" x="36" y="13" width="252" height="26" rx="3" fill="#287e84"/>
+<rect id="ring-bar1" x="36" y="58" width="36" height="26" rx="3" fill="#be6731"/>
+<rect id="ring-bar2" x="36" y="103" width="36" height="26" rx="3" fill="#8263ad"/>
+<g text-anchor="end"><text id="ring-p0" x="452" y="33">77.78%</text><text id="ring-p1" x="452" y="78">11.11%</text><text id="ring-p2" x="452" y="123">11.11%</text></g>
+</g></svg>
+<figcaption><output for="ring-gain ring-step ring-tag" id="ring-report" aria-live="polite">Of 63 detections, the expected counts are 49.00 at A, 7.00 at B and 7.00 at C.</output> Each full bar represents all the detections. Rounding can affect the displayed sum.</figcaption>
+</figure>
+<script>
+(() => {
+  const root = document.getElementById('ring-mixer')
+  const get = name => root.querySelector('#ring-' + name)
+  function update() {
+    const rho = Number(get('gain').value)
+    const degrees = Number(get('step').value)
+    const recorded = get('tag').checked
+    get('rho').textContent = rho.toFixed(2)
+    get('deg').textContent = degrees + '°'
+    const p = [0,1,2].map(index => {
+      const theta = (degrees + 120 * index) * Math.PI / 180
+      const re = 1 + rho * Math.cos(theta) + rho**2 * Math.cos(2 * theta)
+      const im = rho * Math.sin(theta) + rho**2 * Math.sin(2 * theta)
+      const weight = recorded ? 1/3 : (re**2 + im**2) / (3 * (1 + rho**2 + rho**4))
+      get('bar' + index).setAttribute('width', 324 * weight)
+      get('p' + index).textContent = (100 * weight).toFixed(2) + '%'
+      return weight
+    })
+    get('description').textContent = p.map((v,i) => 'ABC'[i] + ' receives ' + (100*v).toFixed(2) + '%').join(', ') + '.'
+    const counts = p.map(v => (63*v).toFixed(2))
+    get('report').textContent = 'Of 63 detections, the expected counts are ' + counts[0] + ' at A, ' + counts[1] + ' at B and ' + counts[2] + ' at C.'
+  }
+  root.querySelectorAll('input').forEach(input => input.addEventListener('input', update))
+  root.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+    get('gain').value = '0.50'
+    get('step').value = button.dataset.step
+    get('tag').checked = false
+    update()
+  }))
+  update()
+})()
+</script>
+<details><summary>Why 49 counts become 9, then 21</summary>
+<p>Set ζ = exp(2πi/3). For counters <i>k</i> = 0, 1, 2 the mixer gives</p>
+<div class="eq"><i>P</i><sub>k</sub> = |1 + <i>q</i>ζ<sup>k</sup> + <i>q</i>²ζ<sup>2k</sup>|² / [3(1 + ρ² + ρ⁴)].</div>
+<p>The factor three comes from equal splitting at the mixer. The other factor normalises the input. Summing over the three counters cancels every cross term because 1 + ζ + ζ² = 0. The probabilities add to one.</p>
+<p>At A the amplitude sum before normalisation is 7/4 in phase and 3/4 with alternating signs. Squaring and dividing by 63/16 gives 49/63 and 9/63. If a physical record distinguishes the paths, their final states are orthogonal. The cross terms vanish at each counter separately. Each receives 21/63 whatever the phase. Ignoring the record leaves that result unchanged.</p>
+</details>
+</section>
 
-</main>
+<section id="catch">
+<h2>Can the ring catch the pulse?</h2>
+<p>Give the ring rest energies 1, 2, 3, … . Let level 2 at rest drop to level 1 by emitting one photon. Then try the reverse transition starting with level 1 at rest. Should both photons have frequency one? Finally, send a photon of frequency 1/2 at a stationary ring in level 1. Can the photon bounce straight back while the ring stays in level 1?</p>
+<details><summary>Check recoil, then try scattering</summary>
+<p>Write <i>f</i> for the photon energy. Momentum conservation gives the ring recoil momentum of magnitude <i>f</i> in either single-photon transition. Emission requires (2 − <i>f</i>)² − <i>f</i>² = 1, giving 3/4. Absorption requires (1 + <i>f</i>)² − <i>f</i>² = 4, giving 3/2.</p>
+<p>For the bounce let the returning photon have energy <i>g</i>. The ring carries energy 3/2 − <i>g</i> and forward momentum 1/2 + <i>g</i>. Its rest energy remains one, so</p>
+<div class="eq">(3/2 − <i>g</i>)² − (1/2 + <i>g</i>)² = 1 &nbsp; ⇒ &nbsp; <i>g</i> = 1/4.</div>
+<p>The ring takes momentum 3/4 and kinetic energy 1/4 without changing its internal level. The <a href="https://pdg.lbl.gov/2025/reviews/rpp2024-rev-kinematics.pdf">energy and momentum balance</a> allows this channel. Its rate depends on how the wave interacts with the ring.</p>
+</details>
+<p><a href="../dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a> shows why 1/2 misses every one-photon absorption line of the stationary ring and how a moving ring can absorb it. A scattering experiment would ask a different question again. For an experiment where the phases themselves are adjustable, follow <a href="../what-a-photon-is/what-a-photon-is.html">the two paths through a light-conversion apparatus</a>.</p>
+</section>
+<section class="repro" id="run"><h2>Repeat the calculation</h2><p>The source below is also in the accompanying checks folder. Python uses only the standard library. Run with assertions enabled. The examples test the stated equations and inputs. Physical admission and observational fits require separate evidence.</p><details><summary>spectra.py · view source</summary><p><code>python -X utf8 spectra.py</code></p><pre tabindex="0"><code>"""Reproduce 'Can a frequency be dark?' and the unit-ring lab using Python 3.10+.
 
-<footer>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">6.10 A larger internal space</a>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">6.12 How dark matter sits still and clumps</a>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">6.0 Dark matter: overview</a>
-  <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap#readme">All documents</a>
-</footer>
+The calculations concern the stated models, not astronomical observations.
+Run with python spectra.py. No external files or third-party packages needed.
+"""
 
-</body>
-</html>
+from cmath import exp
+from fractions import Fraction as F
+from itertools import product
+from math import pi, sin
+
+
+def check(condition, explanation):
+    if not condition:
+        raise AssertionError(explanation)
+
+
+def determinant(rows):
+    (a, b, c), (d, e, f), (g, h, i) = rows
+    return a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+
+
+def rings():
+    lengths = (F(1), F(2), F(3, 2))
+    expected = {
+        F(1): (1, 2, F(3, 2)),
+        F(1, 2): (2, 4, 3),
+        F(2): (F(1, 2), 1, F(3, 4)),
+        F(3, 2): (F(2, 3), F(4, 3), 1),
+    }
+    for wavelength, row in expected.items():
+        check(tuple(L / wavelength for L in lengths) == row, "Ring table")
+    for n in range(1, 301):
+        for denominator in range(1, 12):
+            f = F(n, denominator)
+            common = all((f * L).denominator == 1 for L in lengths)
+            check(common == (f % 2 == 0), "Intersection of ring spectra")
+    # Equal trip weights. Compute the sum directly and compare with the formula.
+    for N, numerator in product(range(2, 31), range(-33, 34)):
+        x = F(numerator, 16)
+        a = sum(exp(2j * pi * r * x) for r in range(N)) / N
+        intensity = (1 if x.denominator == 1 else
+                     (sin(pi * N * x) / (N * sin(pi * x))) ** 2)
+        check(abs(abs(a) ** 2 - intensity) &lt; 1e-12, "Finite return sum")
+    for N, answer in [(10, F(0)), (11, F(1, 121))]:
+        check(F(sum((-1)**r for r in range(N)), N)**2 == answer, "Half turn")
+    print("Three ring lists, common frequencies and finite return sums passed.")
+
+
+def returns():
+    # Work in Z[zeta] with zeta**2 = -1-zeta.  Count all nine terms.
+    def average(k, n, tau):
+        counts = [0, 0, 0]
+        for r, s in product(range(3), repeat=2):
+            counts[(r * (k + tau) + s * (n + tau)) % 3] += 1
+        return F(counts[0] - counts[2], 9), F(counts[1] - counts[2], 9)
+
+    for k, n, tau in product(range(-6, 7), range(-9, 10), range(-2, 3)):
+        passes = (k + tau) % 3 == 0 and (n + tau) % 3 == 0
+        check(average(k, n, tau) == (int(passes), 0), "Nine return phases")
+    for n in (-1, 2, 5):
+        check(average(-1, n, 1) == (1, 0), "Admitted triplet")
+    for k in (-1, 1):
+        check(average(k, -3, 0) == (0, 0), "Ordinary scalar singlet")
+    for a, b, c in product(range(1, 9), repeat=3):
+        d = determinant(((1, 1, 1), (a, b, c), (a*a, b*b, c*c)))
+        check(d == (b - a) * (c - a) * (c - b), "Seam mismatch determinant")
+    print("Joint return projection, spin rows and three-frequency test passed.")
+
+
+def recoil():
+    def lines(n, m):
+        return F(n*n - m*m, 2*n), F(n*n - m*m, 2*m)
+
+    check(lines(2, 1) == (F(3, 4), F(3, 2)), "Recoil example")
+    for n in range(2, 121):
+        check((n-1)**2 &lt; n*n-n &lt; n*n, "Emission between adjacent squares")
+        for m in range(1, n):
+            check(m*m &lt; m*m+m &lt; (m+1)**2, "Absorption between adjacent squares")
+            out, inc = lines(n, m)
+            check((n-out)**2 - out**2 == m*m, "Emission four-momentum")
+            check((m+inc)**2 - inc**2 == n*n, "Absorption four-momentum")
+            check(F(1, 2) not in (out, inc), "Half-frequency line")
+    # In the lab, the photon travels right and the target travels left.
+    beta, gamma, f = F(4, 5), F(5, 3), F(1, 2)
+    check(gamma**2 * (1-beta**2) == 1, "Boost")
+    check(gamma * (1+beta) * f == lines(2, 1)[1], "Doppler shift")
+    check((gamma+f)**2 - (-gamma*beta+f)**2 == 4, "Moving-target invariant")
+    check((1+f+f)**2 - (f-f)**2 == 4, "Two opposed photons")
+    print("Recoil for 7,140 level pairs, boosted target and two photons passed.")
+
+
+def carts():
+    for tick in range(-100, 101):
+        d = F(tick, 100)
+        K = ((4+d, -1, 0), (-1, 4, -1), (0, -1, 4-d))
+        mode = (1, d, -1)
+        applied = tuple(sum(x * y for x, y in zip(row, mode)) for row in K)
+        check(applied == tuple(4*x for x in mode), "Fixed-frequency eigenvector")
+        # Both polynomials have degree &lt;=3. Four values identify them uniquely.
+        for lam in (0, 1, 2, 5):
+            shifted = [[K[i][j] - lam*(i == j) for j in range(3)] for i in range(3)]
+            expected = (4-lam)*((4-lam)**2 - 2 - d*d)
+            check(determinant(shifted) == expected, "Characteristic polynomial")
+        check(2 + d*d &lt; 16, "Positive squared frequencies")
+        norm2 = sum(x*x for x in mode)
+        central = mode[1]**2 / norm2
+        differential = (mode[0] - mode[2])**2 / (2 * norm2)
+        check(central + differential == 1, "Complementary sensor weights")
+        check(central == d*d / (2 + d*d), "Middle sensor projection")
+        check((central == 0) == (tick == 0), "Exact central null")
+        if abs(tick) == 50:
+            check(central == F(1, 9), "Half imbalance")
+        # A trajectory with y identically zero has y, y'' and y'''' all zero.
+        # The rows b, bK and bK^2 then annihilate both position and velocity.
+        b = (0, 1, 0)
+        bK = K[1]
+        bK2 = tuple(sum(bK[i]*K[i][j] for i in range(3)) for j in range(3))
+        check(determinant((b, bK, bK2)) == 2*d, "No other invisible trajectory")
+    print("Cart modes, stability, sensor weights and visibility passed at 201 settings.")
+
+
+def lab():
+    rho = F(1, 2)
+    weights = [rho**(2*j) for j in range(3)]
+    check([210*w/sum(weights) for w in weights] == [160, 40, 10], "Time bins")
+    # Compute a finite sum and include its analytically summed geometric tail.
+    u, N = rho**2, 25
+    partial = sum((1-u)*u**j * F(j+1, 2) for j in range(N))
+    tail = u**N * (N + 1/(1-u)) / 2
+    check(partial + tail == F(2, 3), "Mean outward reach")
+    # Three-port Fourier mixer. The column vectors are indexed by route.
+    zeta = exp(2j*pi/3)
+    mixer = [[zeta**(i*j) / 3**0.5 for j in range(3)] for i in range(3)]
+    for j, k in product(range(3), repeat=2):
+        overlap = sum(row[j].conjugate()*row[k] for row in mixer)
+        check(abs(overlap - (j == k)) &lt; 1e-12, "Unitary mixer")
+    for percent in range(101):
+        r = percent / 100
+        norm = 1 + r**2 + r**4
+        recorded = [sum(abs(row[j]*r**j)**2 for j in range(3))/norm for row in mixer]
+        check(all(abs(v-1/3) &lt; 1e-12 for v in recorded), "Recorded routes")
+        for degrees in range(361):
+            q = r * exp(1j*pi*degrees/180)
+            p = [abs(row[0]+q*row[1]+q*q*row[2])**2/norm for row in mixer]
+            check(abs(sum(p)-1) &lt; 1e-12, "Mixer conservation")
+            if percent == 50 and degrees in (0, 180):
+                counts = [49, 7, 7] if degrees == 0 else [9, 27, 27]
+                check(all(abs(63*v-n) &lt; 1e-12 for v, n in zip(p, counts)), "Mixer counts")
+    f, g = F(1, 2), F(1, 4)
+    E, p = 1 + f - g, f + g
+    check(E**2 - p**2 == 1 and E-1 == F(1, 4) and p == F(3, 4), "Backscatter")
+    print("Time bins, mean reach, 36,461 mixer settings, recorded paths and recoil passed.")
+
+
+if __name__ == "__main__":
+    rings()
+    returns()
+    recoil()
+    carts()
+    lab()
+</code></pre></details></section></main><footer><div class="page"><nav class="rail" aria-label="Continue reading"><a href="../dark-frequencies/dark-frequencies.html">← Frequency</a><a href="../what-a-photon-is/what-a-photon-is.html">Photons →</a></nav><div class="back"><a href="../dark-matter-overview/dark-matter-overview.html#series">All articles</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></div></div></footer></body></html>

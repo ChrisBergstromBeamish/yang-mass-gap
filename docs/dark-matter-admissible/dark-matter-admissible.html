@@ -1,45 +1,308 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dark matter is admissible under the Yang–Mills mass gap</title>
-<style>
-  :root {
-    --bg: #fbfaf7; --fg: #1f2328; --muted: #5b6470; --rule: #d9d6cf;
-    --card: #ffffff; --accent: #1d5c8f; --pending: #8a6d1f;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #15181c; --fg: #e6e3dc; --muted: #a3aab3; --rule: #343a42;
-      --card: #1c2026; --accent: #7fb6e6; --pending: #d9b65c;
-    }
-  }
-  html { background: var(--bg); }
-  body {
-    margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.25rem 4rem;
-    color: var(--fg); background: var(--bg);
-    font: 17px/1.6 Georgia, "Times New Roman", serif;
-  }
-  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .4rem; }
-  a { color: var(--accent); }
-  .sub { color: var(--muted); margin: 0 0 1.8rem; }
-  .draft { font: 13px/1.4 system-ui, sans-serif; color: var(--pending); border: 1px solid var(--pending);
-           border-radius: 6px; padding: .5rem .75rem; margin-bottom: 1.8rem; }
-  .tocome { font: 14px/1.5 system-ui, sans-serif; color: var(--pending); font-style: italic; }
-</style>
-</head>
-<body>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does a dark wave change the Yang–Mills gap? · Dark Matter</title>
+<meta name="description" content="Two coupled notes show why a barely audible excitation can matter to a spectral gap."><link rel="canonical" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">
+<style>:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.62 var(--serif);overflow-wrap:anywhere}h1,h2,h3,h4{font-weight:normal;text-wrap:balance;line-height:1.15;letter-spacing:-.022em}h1{font-size:clamp(38px,6.0vw,72px);margin:20px 0 16px;letter-spacing:-.043em}h2{font-size:clamp(28px,3.9vw,41px);margin:0 0 18px}h3{font-size:clamp(23px,3vw,29px);margin:32px 0 10px}h4{font:650 17px/1.4 var(--sans)}p,li{margin:0 0 1em}ol,ul{padding-left:1.3em}main li::marker{color:#984724}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--gold)}button,a,input,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #cb7328;outline-offset:4px}sub,sup{font-size:.74em;line-height:0}strong,b{font-weight:650}code,pre{font: .87em/1.55 ui-monospace,Consolas,monospace}
+.page{width:min(824px,90%);margin:auto}.rail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;font:600 14px/1.45 var(--sans)}.rail a{text-decoration:none}.mast{background:#123b43;color:white}.mast a{color:#e4f3ea}.mast a:hover{color:#ffe1ae}.rail .em{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#abdfd3}.rail .numbers{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.numbers a{min-width:30px;padding:5px;text-align:center;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}.numbers a:hover,.numbers a[aria-current]{background:#ffe2af;color:#153c42}.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+.lead{font-size:clamp(21px,2.34vw,25px);line-height:1.47;letter-spacing:-.013em;margin-top:32px}section{margin:42px 0 0;border-top:1px solid var(--line);padding-top:29px}section section{border:0;padding:0}section .seq{font:660 12px/1.2 var(--sans);display:block;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}.eq{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;overflow:auto;max-width:100%;background:#eef3ee;font-size:1.045em;line-height:1.72;text-align:center;padding:16px 18px;margin:20px 0 22px;border-radius:5px;font-variant-numeric:lining-nums;overflow-wrap:normal}.eq.key{font-size:1.55em}.eq math{font-size:1.12em}math[display=block]{margin:6px auto;overflow:auto;max-width:100%}
+aside,.note,.test{margin:25px 0;padding:20px 24px;background:#f8eedf;border-left:3px solid #b66c34;font:17px/1.62 var(--sans)}.test{border-color:#007565;background:#e3f2ec}aside p:last-child,details>:last-child,.demo>:last-child,.note>:last-child,.test>:last-child,figure p:last-child{margin-bottom:0}.refs{font:16px/1.62 var(--sans)}.refs h2,.demo h3{font-family:var(--serif)}.refs li{margin-bottom:13px}
+figure,.demo{background:white;border:1px solid var(--line);margin:27px 0;padding:clamp(15px,3vw,29px);border-radius:10px;box-shadow:0 4px 13px #17343d05;min-width:0}.demo{font:16px/1.56 var(--sans)}.demo h3:first-child{margin-top:0}.demo figcaption{font-size:16px;margin-bottom:15px}.demo figcaption strong{font-size:20px;color:var(--ink)}.demo h3{margin-top:.4em}.demo figure{padding:0;margin:8px 0;border:0}.demo p{margin:11px 0}.demo p.muted{font-size:14px}.demo [aria-live]{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid>*{min-width:0}.barbg{border-radius:5px;background:#e2ebe8;margin:10px 0;overflow:hidden}.barbg>div{height:15px;background:#087569}.barbg #halved{background:#ac502d}.readout{background:#e9f3ee;border-radius:5px;margin:12px 0 0;padding:12px 16px}.demo label{font-weight:550}.demo output{font-weight:650;color:#006257}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}input{accent-color:var(--accent)}input[type=range]{width:100%;margin:10px 0 5px;min-height:25px;cursor:pointer}button{background:#fcfdfa;border:1px solid #95afab;border-radius:6px;margin:2px 2px 2px 0;color:#15564f;padding:9px 14px;font:600 14px/1.38 var(--sans);cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}svg{max-width:100%;font-family:var(--sans);vertical-align:middle}.demo>svg{width:100%;height:auto;display:block;margin:12px auto}.demo svg text{font-family:var(--sans)}
+#sheet{display:block;width:100%;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}#sheet.dragging{cursor:grabbing}.sketch figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sketch figcaption span{flex:1 1 310px}
+details{border-top:1px solid #bdd2cb;border-bottom:1px solid #bdd2cb;padding:14px 0;margin:22px 0}details+details{border-top:0;margin-top:-22px}summary{font:620 16px/1.55 var(--sans);color:#006055;cursor:pointer}summary::marker{color:var(--gold)}details[open]>summary{margin-bottom:14px}details[open]{background:#fff;padding:16px 19px}details pre{max-height:27em;overflow:auto;background:#132f37;color:#e6f4f1;padding:16px;font-size:13px;border-radius:4px;tab-size:4}
+.table-wrap{max-width:100%;overflow-x:auto;margin:20px 0 26px}table{width:100%;border-collapse:collapse;font:15.5px/1.48 var(--sans);font-variant-numeric:tabular-nums;text-align:left;background:#fff}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}thead th{background:#e4f0ea;font-weight:640}tbody th{font-weight:550}caption{text-align:left;margin:0 0 10px}footer{margin-top:44px;padding:25px 0 40px;background:#e2eeea}footer .rail a{max-width:48%}.back{font:600 14px var(--sans);text-align:center;margin:10px 0}footer p{font:14px/1.5 var(--sans);color:var(--muted)}.repro{font:16px/1.55 var(--sans)}.repro h2{font-family:var(--serif)}
+.directory{display:grid;gap:0 33px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 30px}.directory>div{padding:17px 0;border-top:1px solid var(--line);font:15px/1.5 var(--sans);display:flex;gap:15px;align-items:flex-start}.directory>div>span{color:var(--gold);font-weight:650;padding-top:3px}.directory a{display:inline-block;text-decoration:none;font-size:21px;line-height:1.22;font-family:var(--serif)}.directory a:hover{text-decoration:underline}.directory p{margin:6px 0;color:#3a5961}.directory .jump{font:600 14px/1.45 var(--sans)}
+[hidden]{display:none!important}@media(max-width:740px){.rail{justify-content:center}.numbers a{min-width:24px;padding:5px 4px;font-size:12px}.cover{padding-top:31px}.grid,.directory{grid-template-columns:1fr}.grid{gap:7px}body{font-size:18px}th,td{padding:8px 9px}.demo,aside,.test,.note{font-size:15px}.eq{font-size:17px;padding:13px 9px}.mast .em{font-size:11px}.meta{font-size:13px}.demo svg{min-width:0}footer .rail{justify-content:space-between}footer .rail a{width:45%}}
+@media print{.mast,.tools,.toplinks,footer,.repro,button,input{display:none!important}body{background:white;color:#172d31;font-size:12pt}.page{width:100%}.cover{padding:5px 0}h1{font-size:32pt}h2{font-size:21pt;break-after:avoid}h3{break-after:avoid}figure,.eq,.note,.test,.demo,table{break-inside:avoid;box-shadow:none}section{margin-top:16pt;padding-top:12pt}a{color:inherit}.demo{font-size:10pt}.table-wrap{overflow:visible}.eq{white-space:normal}svg{max-height:19em}}
 
-<p class="draft">Stub, 10 December 2026: this document is still to be written.</p>
 
-<h1>Dark matter is admissible under the Yang–Mills mass gap</h1>
+.directory>div>span{flex:0 0 auto;white-space:nowrap;min-width:2.1em}.directory>div>div{min-width:0}.desk .directory>div>span{min-width:2.5em}.table-wrap{overscroll-behavior-inline:contain}summary:focus-visible{border-radius:2px}
+</style></head><body><div class="mast" id="top"><nav class="page rail" aria-label="Dark matter series"><a href="../dark-matter-overview/dark-matter-overview.html" class="em">Dark Matter &nbsp; / &nbsp; All articles</a><div class="numbers"><a href="../dark-matter-overview/dark-matter-overview.html" aria-label="00 Guide" title="Guide">00</a><a href="../dark-matter/dark-matter.html" aria-label="01 Empty states" title="Empty states">01</a><a href="../dark-frequencies/dark-frequencies.html" aria-label="02 Frequency" title="Frequency">02</a><a href="../toy-example/toy-example.html" aria-label="03 Ring lab" title="Ring lab">03</a><a href="../what-a-photon-is/what-a-photon-is.html" aria-label="04 Photons" title="Photons">04</a><a href="../dark-matter-inertia/dark-matter-inertia.html" aria-label="05 Inertia" title="Inertia">05</a><a href="../dark-matter-source/dark-matter-source.html" aria-label="06 Curvature" title="Curvature">06</a><a href="../dark-matter-sits-still/dark-matter-sits-still.html" aria-label="07 Clumping" title="Clumping">07</a><a href="../bullet-cluster/bullet-cluster.html" aria-label="08 Cluster" title="Cluster">08</a><a href="../dark-matter-abundance/dark-matter-abundance.html" aria-label="09 Abundance" title="Abundance">09</a><a href="../dark-matter-admissible/dark-matter-admissible.html" aria-current="page" aria-label="10 Mass gap" title="Mass gap">10</a></div></nav></div><main class="page"><header class="cover"><div class="eyebrow">Dark Matter &nbsp; / &nbsp; 10 &nbsp; · &nbsp; Research article</div><h1>Does a dark wave change the Yang–Mills gap?</h1><p class="sub">Two coupled notes show why a barely audible excitation can matter to a spectral gap.</p><div class="meta"><span>Geometry, Granularity and Collapse</span><span>12 December 2026</span><span>15–23 min</span></div></header><nav class="toplinks" aria-label="Page shortcuts"><a href="../dark-matter-overview/dark-matter-overview.html#series">All 11 articles ↓</a><a href="#mixer">Try the example ↓</a><a href="#run">Check the calculation ↓</a></nav><details class="contents"><summary>In this article</summary><ol><li><a href="#target">Write the target before adding a state</a></li><li><a href="#product">The case we can settle exactly</a></li><li><a href="#pairs">Why an even pair is the difficult case</a></li><li><a href="#faint">How a faint component takes over</a></li><li><a href="#bound">A route that allows an interaction</a></li><li><a href="#sources">Read alongside the proof</a></li></ol></details><p class="lead">Imagine two bells in a room. You are asked for the lowest note the brass bell can play. Somebody brings in a much deeper iron bell. Has the answer changed?</p>
+<p>If the two bells hang from separate supports and never disturb one another, the old answer is still right for the brass bell. Ask for the lowest note in the room and you will get a different answer. Hang both bells from the same flexible support and even the brass bell can acquire a faint trace of the deeper note.</p>
+<p>Now imagine a microphone that barely hears the iron bell. Turning down its sensitivity changes the recording. The available notes stay the same. This distinction settles an important question in the dark matter proposal. A failed attempt to hear a wave cannot remove that wave from the list of states whose energies must be checked.</p>
+<p>There is also a more encouraging possibility. Suppose one dark wave cannot mix with ordinary matter because it has the wrong symmetry. A pair can have the right symmetry. Then the first new note heard by the brass microphone might involve two dark waves. There is a calculation we can do to see just how weak that note could be and still matter.</p>
+<p>The Yang–Mills problem has a precisely specified “bell”. The proposed external geometry is a larger system. To decide whether we have a conflict we need to know which system we are discussing, what belongs to it, and which interactions we have turned on.</p>
+<aside class="test"><strong>Conclusion.</strong> A dark sector can coexist with a gap in a separate pure Yang–Mills theory. A dark state inside the target physical state space counts towards its gap. If the sectors interact, a proof for the separate system needs a new argument before it applies to the coupled one.</aside>
+<section id="target"><h2>Write the target before adding a state</h2>
+<p>The <a href="#clay">Jaffe–Witten problem</a> asks for the construction of nontrivial quantum Yang–Mills theory on ℝ⁴ for every compact simple gauge group, with the required field-theoretic properties and a positive mass gap. This includes the construction itself. A phenomenological model of the observed particles does not supply it.</p>
+<p>For a fixed candidate theory let T<sub>Y</sub> = H<sub>Y</sub> − E<sub>0</sub>I be its nonnegative self-adjoint excitation Hamiltonian. Write P<sub>Y</sub> for the projection onto its zero-energy subspace and q<sub>Y</sub> for the closed energy form. A gap above that subspace means that for some Δ<sub>Y</sub> &gt; 0,</p>
+<div class="eq">q<sub>Y</sub>[ψ] ≥ Δ<sub>Y</sub> ‖(I − P<sub>Y</sub>)ψ‖² &emsp; for every ψ in the form domain.</div>
+<p>By the spectral theorem this excludes spectrum in (0, Δ<sub>Y</sub>). The problem also requires the supremum of admissible gaps to be finite. With a unique vacuum this is the familiar infimum over normalised states perpendicular to it. There need be no equally spaced ladder and no normalisable state exactly at the threshold. For a proposed family of groups the positive constant may depend on the theory. This article assumes the indicated spectral objects whenever it uses them.</p>
+<p>An empty “what” is a statement about the proposed geometry. The <a href="../dark-matter/dark-matter.html">response test</a> is a statement about specified probes. Neither condition by itself says whether ψ belongs to this Hilbert space. Even a family of positive energies 1/n in fixed units would destroy a positive uniform lower bound if it belonged here.</p></section>
+<section id="product"><h2>The case we can settle exactly</h2>
+<p>Let a second nonnegative Hamiltonian T<sub>D</sub> have a normalised vacuum Ω<sub>D</sub>. Take the noninteracting sum defined by its positive forms. Use a fixed, nonfluctuating background for this comparison.</p>
+<div class="eq">T<sub>0</sub> = T<sub>Y</sub> ⊗ I + I ⊗ T<sub>D</sub>, &emsp; Vψ = ψ ⊗ Ω<sub>D</sub>.<br>T<sub>0</sub> Vψ = V T<sub>Y</sub>ψ.</div>
+<p>The equation on the operator domain follows by applying both terms. The projection I ⊗ |Ω<sub>D</sub>⟩⟨Ω<sub>D</sub>| commutes with the spectral evolution, so the embedded subspace and its orthogonal complement are invariant. Restricted to that subspace the spectrum is exactly the original one. No detector argument is needed.</p>
+<details><summary>Why the full gap is the smaller gap</summary>
+<p>Suppose both factors have a vacuum and nonempty excitation sectors. Split each into the kernel and its orthogonal complement. The four product subspaces have lower bounds 0, Δ<sub>Y</sub>, Δ<sub>D</sub> and Δ<sub>Y</sub> + Δ<sub>D</sub>. The vacuum–vacuum block is the full kernel. Orthogonality and the reducing property allow us to add the other three form bounds for any state, including an entangled one. This gives the lower bound min(Δ<sub>Y</sub>, Δ<sub>D</sub>).</p>
+<p>For the reverse inequality, take normalised excitations whose energies approach the smaller infimum and tensor each with a vacuum of the other factor. If one factor has no gap above its kernel the same sequence gives zero. We use Δ here for each exact infimum.</p></details>
+<p>For the free quantised version of the <a href="../dark-matter-inertia/dark-matter-inertia.html">massive external wave</a> in infinite flat space, the one-quantum energy is √(μ² + c²|<b>p</b>|²), μ = mc² = ℏω₀. Nonnegative free energies add. Narrow packets near zero momentum approach μ, so the dark gap in the full free field space is μ. In the even subspace the first nonvacuum threshold is 2μ. A coupled bound state could change that threshold. Both statements concern the specified free model, with no gravitational binding.</p></section>
+<section id="pairs"><h2>Why an even pair is the difficult case</h2>
+<p>Impose the proposed sign symmetry X ↦ −X. A probe O that is even under the symmetry has ⟨X|O|0⟩ = −⟨X|O|0⟩ = 0 when the vacuum is even. The same argument applied to ⟨XX|O|0⟩ gives no restriction. The candidate energy density is itself quadratic in X. Choosing a purely gravitational interaction removes an ordinary direct channel by hypothesis, yet it gives no symmetry proof that a gravitationally coupled theory splits into two independent factors.</p>
+<p>Examine one finite-dimensional possibility. Keep the vacuum at zero, set ℏ = 1, and take two normalised orthogonal even excitations |Y⟩ and |XX⟩. All entries are in a common energy unit. The uncoupled visible energy is 5 and the pair energy is 2. This pair level is a stand-in for one finite-volume state. It does not represent an entire two-body continuum.</p>
+<div class="eq"><math display="block"><mi>T</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>5</mn></mtd><mtd><mi>g</mi></mtd></mtr><mtr><mtd><mi>g</mi></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>)</mo></mrow><mo>,</mo><mspace width="1em"/><msub><mi>E</mi><mo>±</mo></msub><mo>=</mo><mfrac><mrow><mn>7</mn><mo>±</mo><msqrt><mrow><mn>9</mn><mo>+</mo><mn>4</mn><msup><mi>g</mi><mn>2</mn></msup></mrow></msqrt></mrow><mn>2</mn></mfrac></math></div>
+<p>Both excited energies are positive for g² &lt; 10, directly from the determinant and trace. The one-dimensional visible subspace already stops being invariant for every g ≠ 0. Those are distinct thresholds. At g² = 10 the designated excited space acquires a zero direction. A finite matrix with a newly enlarged kernel can still have a gap above that kernel. To make a genuinely gapless example take infinitely many orthogonal blocks with g² = 10 − 1/n. Their positive lower eigenvalues approach zero.</p></section>
+<section id="faint"><h2>How a faint component takes over</h2>
+<p>Prepare |Y⟩ and form its Euclidean-time correlation, C(t) = ⟨Y|exp(−tT)|Y⟩. This is a spectral diagnostic, not the decay of a ringing bell in laboratory time. At zero coupling it sees only the level at 5. For nonzero coupling the spectral weights follow from C(0) = 1 and −C′(0) = 5.</p>
+<div class="eq">C(t) = w e<sup>−E₋t</sup> + (1 − w)e<sup>−E₊t</sup>, &emsp; w = ½[1 − 3/√(9 + 4g²)].</div>
+<p>At g = 2 the energies are 1 and 6. The lower level carries only one fifth of the initial weight. It overtakes the upper one at t = ln(4)/5 ≈ 0.277. The logarithmic slope −d ln C/dt starts at 5 and tends to 1. Even a very small nonzero weight eventually exposes the lower energy.</p>
+<figure class="demo" id="mixer"><figcaption><strong>Which energy does the probe see?</strong> The blue line gives the logarithmic slope. The dashed line marks the lower excitation energy.</figcaption>
+<label>Mixing energy g <output id="gg">2.00</output><input type="range" id="g" min="0" max="3.16" value="2" step=".01"></label>
+<div class="tools"><button id="unc">Independent</button><button id="weak">Faint mixing</button><button id="strong">Worked case</button></div>
+<svg viewBox="0 0 560 225" role="img" aria-label="Logarithmic slope versus Euclidean time in inverse energy units. At the worked setting the slope approaches 1.">
+<g stroke="#c1cfca"><path d="M47 20V181H530M47 47H530M47 154H530" fill="none"/></g>
+<g font-size="13" fill="#28484b"><text x="24" y="26">6</text><text x="24" y="52">5</text><text x="24" y="158">1</text><text x="24" y="185">0</text><text x="44" y="200">0</text><text x="523" y="200">5</text><text x="199" y="215">Euclidean time</text></g>
+<path id="floor" stroke="#b34c28" stroke-dasharray="5 4" stroke-width="2" d="M47 154H530"/>
+<path id="trace" fill="none" stroke="#096678" stroke-width="3" d="M47 46.83 L56.66 59.18 L66.32 74.23 L75.98 90.9 L85.64 106.98 L95.3 120.8 L105 131.8 L115 139.5 L124 144.9 L144 150.66 L163 152.85 L192 153.87 L240 154.14 H530"/></svg>
+<div class="readout" id="mixreport" aria-live="polite">Lower level 1.0000 · weight 20.000% · crossover at 0.2773.</div>
+<script>(()=>{const e=id=>document.getElementById(id);function plot(){let g=+e('g').value,d=Math.hypot(3,2*g),lo=(10-g*g)*2/(7+d),hi=lo+d,w=(1-3/d)/2;e('gg').textContent=g.toFixed(2);const y=a=>181-161*a/6;e('floor').setAttribute('d','M47 '+y(lo)+'H530');let s='';for(let j=0;j<=250;j++){let t=5*j/250,z=(1-w)*Math.exp(-t*d);s+=(j?'L':'M')+(47+483*j/250)+' '+y((lo*w+hi*z)/(w+z))}e('trace').setAttribute('d',s);e('mixreport').textContent='Lower level '+lo.toFixed(4)+' · weight '+(100*w).toFixed(4)+'% · '+(g?'crossover at '+(Math.log((1-w)/w)/d).toFixed(4)+'.':'the probe sees only 5 at every time.')}e('g').oninput=plot;[['unc',0],['weak',.05],['strong',2]].forEach(([k,v])=>e(k).onclick=()=>{e('g').value=v;plot()});plot()})();</script></figure>
+<p>The limit is delicate. For every g ≠ 0 take t → ∞ first and then g → 0. The inferred lower energy tends to 2. Set g = 0 first and the answer from this particular probe is 5. Even an exact correlation for one operator need not cover the full spectrum.</p></section>
+<section id="bound"><h2>A route that allows an interaction</h2>
+<p>There is a useful intermediate result if one wants a gap in a larger theory. Assume the interacting vacuum space is the same as the reference kernel, all forms are closed on the stated common domain, the energy origin has been adjusted, and write q = q₀ + w<sub>int</sub>. Suppose that on the excited subspace</p>
+<div class="eq">w<sub>int</sub>[ψ] ≥ −η q₀[ψ], &emsp; 0 ≤ η &lt; 1.</div>
+<p>Adding q₀ gives a floor (1 − η)min(Δ<sub>Y</sub>, Δ<sub>D</sub>) whenever both starting gaps are positive. For our block, 2|gxy| ≤ |g| (5|x|² + 2|y|²)/√10 bounds the magnitude of the off-diagonal contribution even for complex coordinates. The inequality follows by squaring √5|x| − √2|y|. Thus η = |g|/√10 works up to but excluding the threshold. At g = 2 it gives a lower bound of about 0.735, below the exact 1 as required.</p>
+<p>A changed vacuum needs a corresponding new projection or comparison map. No constant η for the complete gravitational interaction has been obtained here. In particular a gas of freely propagating massless photons already precludes a positive gap for the full free product containing that gas. The pure Yang–Mills question remains separate.</p>
+<aside class="note"><strong>What this closes.</strong> We have a conditional coexistence theorem, a quantitative failure of the detector shortcut and a sufficient stability estimate. The construction and identification of the four-dimensional Yang–Mills theory remain open. No inference here establishes that a physical dark wave belongs to it or that a candidate population exists.</aside></section>
+<section id="sources" class="refs"><h2>Read alongside the proof</h2><ol>
+<li id="clay">A. Jaffe and E. Witten, <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6">Quantum Yang–Mills Theory</a>, page 6. The exact existence and spectral target.</li>
+<li>The project’s existing <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L07-DarkMatter.html">L07 sector comparison</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L04-Energy.html">L04 energy bound</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap-L06-YangMills.html">L06 identification</a>. The even pair, faint component and explicit block are the worked extension here.</li></ol></section>
+<section class="repro" id="run"><h2>Repeat the calculation</h2><p>The source below is also in the accompanying checks folder. Python uses only the standard library. Run with assertions enabled. The examples test the stated equations and inputs. Physical admission and observational fits require separate evidence.</p><p>Lean verifies finite algebra and conditional inequalities for the product and coupled block. The infinite-dimensional and continuum arguments are outside these checks.</p><details><summary>thresholds.py · view source</summary><p><code>python -X utf8 thresholds.py</code></p><pre tabindex="0"><code>"""Finite spectral examples in the mass-gap article. Standard library, Python 3."""
+from math import exp, log, sqrt, isclose
+from fractions import Fraction as F
 
-<p class="sub">Yang–Mills mass gap, section 6: Dark Matter. Document 6.2. <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap#readme">All documents</a></p>
+def near(x, y, tol=1e-10):
+    assert isclose(x,y,rel_tol=tol,abs_tol=tol), (x,y)
 
-<p class="tocome">To be written.</p>
+def levels(g):
+    d=sqrt(9+4*g*g)
+    hi=(7+d)/2
+    lo=(10-g*g)/hi
+    w=(hi-5)/d
+    return lo,hi,w
 
-<p class="tocome">The idea this document will build on is written up as a first pass in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">6.9 Dark matter: the frequencies that can’t enter any internal space</a>.</p>
+if not __debug__:
+    raise RuntimeError('Run without -O')
+for j in range(317):
+    g=j/100
+    lo,hi,w=levels(g)
+    near(lo*hi,10-g*g)
+    near(lo+hi,7)
+    near(w*lo+(1-w)*hi,5)
+    assert lo&gt;0 and 0&lt;=w&lt;1
+    assert lo&gt;=2*(1-g/sqrt(10))-1e-12
+    if w:
+        t=log((1-w)/w)/(hi-lo)
+        near(w*exp(-lo*t),(1-w)*exp(-hi*t))
+    last=6
+    for k in range(251):
+        t=k/50
+        low=w*exp(-lo*t)
+        high=(1-w)*exp(-hi*t)
+        slope=(lo*low+hi*high)/(low+high)
+        assert lo-1e-12&lt;=slope&lt;=last+1e-12
+        last=slope
+        if not j:near(slope,5)
+        z=(1-w)*exp(-(hi-lo)*t)
+        near(slope,(w*lo+z*hi)/(w+z))
+lo,hi,w=levels(2)
+near(lo,1);near(hi,6);near(w,.2)
+near(log((1-w)/w)/(hi-lo),log(4)/5)
+last=1
+for n in range(1,1001):
+    lo,hi,_=levels(sqrt(10-1/n))
+    assert 0&lt;lo&lt;last
+    near(lo,float(F(1,n))/hi);last=lo
+print('317 coupling settings, 79,567 slopes and 1,000 blocks checked.')
+print('g = 2. Energies 1 and 6. Lower weight 1/5. Crossover',log(4)/5)
+print('Bound',2*(1-2/sqrt(10)),' 1000th block lower energy',last)
 
-</body>
-</html>
+</code></pre></details><details><summary>Sectors.lean · view source</summary><p><code>lean +leanprover/lean4:v4.37.0-rc1 -j1 Sectors.lean</code></p><pre tabindex="0"><code>import Std
+
+/-!
+Exact algebra for the sector comparison and the even two-state example.
+
+    lean +leanprover/lean4:v4.37.0-rc1 -j1 Sectors.lean
+
+The scalars in this file are rational. The component norm and energy
+inequalities in the product estimate are hypotheses. The file does not
+construct an operator on an infinite dimensional space or prove any
+statement about the existence of Yang–Mills theory.
+-/
+
+namespace Sectors
+
+/- The three non-vacuum components are Y only, D only and Y with D.
+The n's are squared norms. The q's are values of quadratic forms. -/
+theorem product_floor (Y D nY nD nYD qY qD qYD : Rat)
+    (hy : 0 ≤ Y) (hd : 0 ≤ D)
+    (ny : 0 ≤ nY) (nd : 0 ≤ nD) (nb : 0 ≤ nYD)
+    (ey : Y*nY ≤ qY) (ed : D*nD ≤ qD) (eb : (Y+D)*nYD ≤ qYD) :
+    0 ≤ min Y D ∧ min Y D * (nY + nD + nYD) ≤ qY + qD + qYD := by
+  have my : min Y D ≤ Y := by grind
+  have md : min Y D ≤ D := by grind
+  have mb : min Y D ≤ Y+D := by grind
+  have h₁ := Rat.mul_le_mul_of_nonneg_right my ny
+  have h₂ := Rat.mul_le_mul_of_nonneg_right md nd
+  have h₃ := Rat.mul_le_mul_of_nonneg_right mb nb
+  constructor
+  · grind
+  grind
+
+/-- Combine a starting floor with a relative lower bound on the interaction. -/
+theorem comparison (gap η n q₀ w : Rat) (hη : η &lt; 1)
+    (href : gap*n ≤ q₀) (hint : -η*q₀ ≤ w) :
+    (1 - η)*gap*n ≤ q₀ + w := by
+  have h : 0 ≤ 1 - η := by grind
+  have hm := Rat.mul_le_mul_of_nonneg_left href h
+  grind
+
+namespace Block
+
+abbrev V := Rat × Rat
+
+def T (g : Rat) (v : V) : V :=
+  (5*v.1 + g*v.2, g*v.1 + 2*v.2)
+
+def dot (u v : V) : Rat := u.1*v.1 + u.2*v.2
+def Q (g x y : Rat) : Rat := dot (x,y) (T g (x,y))
+def det (g E : Rat) : Rat := (5-E)*(2-E) - g*g
+
+theorem characteristic (g E : Rat) :
+    det g E = E*E - 7*E + (10 - g*g) ∧
+    4 * det g E = (2*E - 7)*(2*E - 7) - (9 + 4*g*g) := by
+  unfold det
+  grind
+
+theorem visible_invariant_iff (g : Rat) :
+    (∀ x : Rat, (T g (x,0)).2 = 0) ↔ g = 0 := by
+  constructor
+  · intro h
+    have h₁ := h 1
+    simp only [T] at h₁
+    grind
+  · intro hg x
+    simp only [T]
+    grind
+
+private theorem square_nonneg (x : Rat) : 0 ≤ x*x := by
+  rcases Rat.le_total (a:=0) (b:=x) with h | h
+  · exact Rat.mul_nonneg h h
+  · have hn : 0 ≤ -x := by grind
+    have hnn := Rat.mul_nonneg hn hn
+    grind
+
+private theorem square_pos (x : Rat) (h : x ≠ 0) : 0 &lt; x*x := by
+  have h₀ := square_nonneg x
+  have hz := Rat.mul_eq_zero (a:=x) (b:=x)
+  grind
+
+theorem complete_square (g x y : Rat) :
+    5*Q g x y = (5*x + g*y)*(5*x + g*y) + (10 - g*g)*(y*y) := by
+  simp only [Q, dot, T]
+  grind
+
+/-- The positive-definite region. The trial vector (g,-5) tests necessity. -/
+theorem positive_iff (g : Rat) :
+    (∀ x y : Rat, (x ≠ 0 ∨ y ≠ 0) → 0 &lt; Q g x y) ↔ g*g &lt; 10 := by
+  constructor
+  · intro h
+    have hq := h g (-5) (Or.inr (by decide))
+    have hc := complete_square g g (-5)
+    grind
+  · intro hg x y hxy
+    have hc := complete_square g x y
+    by_cases hy : y = 0
+    · have hx : x ≠ 0 := by grind
+      have hp := square_pos x hx
+      subst y
+      simp only [Q, dot, T]
+      grind
+    · have hp := Rat.mul_pos (show 0 &lt; 10-g*g by grind) (square_pos y hy)
+      have hn := square_nonneg (5*x+g*y)
+      grind
+
+/-- A small determinant produces a trial direction with small energy
+relative to its norm, without solving for either irrational root. -/
+theorem trial_direction (g : Rat) :
+    Q g g (-5) = 5*(10 - g*g) ∧ dot (g,-5) (g,-5) = g*g + 25 := by
+  simp only [Q, dot, T]
+  grind
+
+/-- Rational version of the relative bound. For positive η, squaring
+the coefficient condition gives g² ≤ 10η² without a square root. -/
+theorem relative_bound (g η x y : Rat) (hη : 0 &lt; η) (hg : g*g ≤ 10*η*η) :
+    -η * Q 0 x y ≤ Q g x y - Q 0 x y := by
+  have hd : 0 ≤ 10*η*η - g*g := by grind
+  have h₁ := square_nonneg (5*η*x + g*y)
+  have h₂ := Rat.mul_nonneg hd (square_nonneg y)
+  apply Rat.le_of_mul_le_mul_left _ (Rat.mul_pos (show (0:Rat) &lt; 5 by decide) hη)
+  simp only [Q, dot, T]
+  grind
+
+theorem reference_floor (x y : Rat) : 2*(x*x+y*y) ≤ Q 0 x y := by
+  have hx := square_nonneg x
+  simp only [Q, dot, T]
+  grind
+
+theorem coupled_floor (g η x y : Rat) (hη : 0 &lt; η) (hl : η &lt; 1)
+    (hg : g*g ≤ 10*η*η) :
+    (1-η)*2*(x*x+y*y) ≤ Q g x y := by
+  have he := comparison 2 η (x*x+y*y) (Q 0 x y) (Q g x y - Q 0 x y)
+    hl (reference_floor x y) (relative_bound g η x y hη hg)
+  grind
+
+/-- A rational upper estimate 253/400 on 2/√10 gives a certified 0.735. -/
+theorem worked_bound (x y : Rat) :
+    (147/200:Rat)*(x*x+y*y) ≤ Q 2 x y := by
+  have h := coupled_floor 2 (253/400) x y (by grind) (by grind) (by grind)
+  have hc : (1-(253/400:Rat))*2 = 147/200 := by grind
+  rw [hc] at h
+  exact h
+
+/-- Exact optimum at g = 2. Equality holds on the line y = -2x. -/
+theorem sharp_floor (x y : Rat) :
+    x*x + y*y ≤ Q 2 x y ∧ (Q 2 x y = x*x + y*y ↔ y = -2*x) := by
+  have hn := square_nonneg (2*x+y)
+  have hz := Rat.mul_eq_zero (a:=2*x+y) (b:=2*x+y)
+  simp only [Q, dot, T]
+  grind
+
+def visible : V := (1,0)
+def low : V := (1,-2)
+def high : V := (2,1)
+
+theorem eigenpairs :
+    T 2 low = low ∧ T 2 high = (6*high.1,6*high.2) ∧
+    dot low high = 0 ∧ dot low low = 5 ∧ dot high high = 5 := by
+  decide +kernel
+
+/-- Squared overlaps divided by squared norms give the two weights. -/
+theorem spectral_weights :
+    dot visible low * dot visible low / dot low low = 1/5 ∧
+    dot visible high * dot visible high / dot high high = 4/5 ∧
+    visible = (low.1/5 + 2*high.1/5, low.2/5 + 2*high.2/5) := by
+  decide +kernel
+
+/-- The zeroth and first moments independently determine these weights. -/
+theorem weight_uniqueness (u v : Rat) (hn : u + v = 1) (he : u + 6*v = 5) :
+    u = 1/5 ∧ v = 4/5 := by
+  grind
+
+end Block
+end Sectors
+
+#print axioms Sectors.product_floor
+#print axioms Sectors.comparison
+#print axioms Sectors.Block.characteristic
+#print axioms Sectors.Block.visible_invariant_iff
+#print axioms Sectors.Block.complete_square
+#print axioms Sectors.Block.positive_iff
+#print axioms Sectors.Block.trial_direction
+#print axioms Sectors.Block.relative_bound
+#print axioms Sectors.Block.reference_floor
+#print axioms Sectors.Block.coupled_floor
+#print axioms Sectors.Block.worked_bound
+#print axioms Sectors.Block.sharp_floor
+#print axioms Sectors.Block.eigenpairs
+#print axioms Sectors.Block.spectral_weights
+#print axioms Sectors.Block.weight_uniqueness
+</code></pre></details></section></main><footer><div class="page"><nav class="rail" aria-label="Continue reading"><a href="../dark-matter-abundance/dark-matter-abundance.html">← Abundance</a><a href="../dark-matter-overview/dark-matter-overview.html">Guide →</a></nav><div class="back"><a href="../dark-matter-overview/dark-matter-overview.html#series">All articles</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></div></div></footer></body></html>

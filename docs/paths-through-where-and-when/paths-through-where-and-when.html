@@ -1,134 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="The idea: a particle takes all possible paths, and some of them go out along the where and when and come back, reaching a whole number of half waves. Adding those paths up would map the internal spaces to the where and when, and to gravity. What our documents carry so far, and the calculation still to make.">
-<title>6.6 All possible paths include the where and when</title>
-<style>
-:root{color-scheme:light dark;--ink:#192e38;--muted:#536873;--paper:#faf9f5;--panel:#ffffff;--line:#d9e1e2;--accent:#087969;--soft:#e7f3ee;--gold:#956320}
-@media (prefers-color-scheme:dark){:root{--ink:#e4ebe8;--muted:#9db0b4;--paper:#11181b;--panel:#172024;--line:#2a373c;--accent:#58c4ab;--soft:#16302b;--gold:#e0ad5a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 Georgia,'Times New Roman',serif}
-header,main,footer{max-width:780px;margin:auto;padding:0 28px}
-header{padding-top:48px;padding-bottom:8px}
-.eyebrow,.meta,footer,th{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.1;font-weight:500;letter-spacing:-.03em;margin:14px 0 18px}
-.lede{font-size:23px;line-height:1.45;margin:0 0 10px}
-.meta{font-size:13px;color:var(--muted);margin:0}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-h2{font-size:26px;line-height:1.25;font-weight:500;margin:38px 0 12px}
-h2 .n{color:var(--accent);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.7em;font-weight:650;margin-right:.5em}
-p{margin:0 0 16px}
-ul,ol{margin:0 0 16px;padding-left:1.2em}
-li{margin:0 0 9px}
-.key{font-weight:700}
-.idea{background:var(--soft);border-left:4px solid var(--accent);padding:16px 20px 2px;margin:0 0 18px}
-.formula{background:var(--panel);border:1px solid var(--line);padding:12px 16px;margin:0 0 16px;overflow-x:auto;font-family:'Cambria Math',Georgia,serif}
-.tablewrap{overflow-x:auto;margin:0 0 18px}
-table{border-collapse:collapse;width:100%;font-size:16px}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--muted);font-weight:650}
-.notyet{color:var(--gold)}
-.stands{border-top:1px solid var(--line);margin-top:40px}
-footer{font-size:14px;color:var(--muted);padding-top:22px;padding-bottom:60px;border-top:1px solid var(--line);margin-top:34px}
-footer a{margin-right:18px;white-space:nowrap}
-</style>
-</head>
-<body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A return through space and time · Dark Matter</title>
+<meta name="description" content="Time delays and the phase of a path through spacetime. The ring laboratory supplies the weights."><link rel="canonical" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html#echo">
+<style>:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.62 var(--serif);overflow-wrap:anywhere}h1,h2,h3,h4{font-weight:normal;text-wrap:balance;line-height:1.15;letter-spacing:-.022em}h1{font-size:clamp(38px,6.0vw,72px);margin:20px 0 16px;letter-spacing:-.043em}h2{font-size:clamp(28px,3.9vw,41px);margin:0 0 18px}h3{font-size:clamp(23px,3vw,29px);margin:32px 0 10px}h4{font:650 17px/1.4 var(--sans)}p,li{margin:0 0 1em}ol,ul{padding-left:1.3em}main li::marker{color:#984724}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--gold)}button,a,input,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #cb7328;outline-offset:4px}sub,sup{font-size:.74em;line-height:0}strong,b{font-weight:650}code,pre{font: .87em/1.55 ui-monospace,Consolas,monospace}
+.page{width:min(824px,90%);margin:auto}.rail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;font:600 14px/1.45 var(--sans)}.rail a{text-decoration:none}.mast{background:#123b43;color:white}.mast a{color:#e4f3ea}.mast a:hover{color:#ffe1ae}.rail .em{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#abdfd3}.rail .numbers{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.numbers a{min-width:30px;padding:5px;text-align:center;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}.numbers a:hover,.numbers a[aria-current]{background:#ffe2af;color:#153c42}.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+.lead{font-size:clamp(21px,2.34vw,25px);line-height:1.47;letter-spacing:-.013em;margin-top:32px}section{margin:42px 0 0;border-top:1px solid var(--line);padding-top:29px}section section{border:0;padding:0}section .seq{font:660 12px/1.2 var(--sans);display:block;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}.eq{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;overflow:auto;max-width:100%;background:#eef3ee;font-size:1.045em;line-height:1.72;text-align:center;padding:16px 18px;margin:20px 0 22px;border-radius:5px;font-variant-numeric:lining-nums;overflow-wrap:normal}.eq.key{font-size:1.55em}.eq math{font-size:1.12em}math[display=block]{margin:6px auto;overflow:auto;max-width:100%}
+aside,.note,.test{margin:25px 0;padding:20px 24px;background:#f8eedf;border-left:3px solid #b66c34;font:17px/1.62 var(--sans)}.test{border-color:#007565;background:#e3f2ec}aside p:last-child,details>:last-child,.demo>:last-child,.note>:last-child,.test>:last-child,figure p:last-child{margin-bottom:0}.refs{font:16px/1.62 var(--sans)}.refs h2,.demo h3{font-family:var(--serif)}.refs li{margin-bottom:13px}
+figure,.demo{background:white;border:1px solid var(--line);margin:27px 0;padding:clamp(15px,3vw,29px);border-radius:10px;box-shadow:0 4px 13px #17343d05;min-width:0}.demo{font:16px/1.56 var(--sans)}.demo h3:first-child{margin-top:0}.demo figcaption{font-size:16px;margin-bottom:15px}.demo figcaption strong{font-size:20px;color:var(--ink)}.demo h3{margin-top:.4em}.demo figure{padding:0;margin:8px 0;border:0}.demo p{margin:11px 0}.demo p.muted{font-size:14px}.demo [aria-live]{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid>*{min-width:0}.barbg{border-radius:5px;background:#e2ebe8;margin:10px 0;overflow:hidden}.barbg>div{height:15px;background:#087569}.barbg #halved{background:#ac502d}.readout{background:#e9f3ee;border-radius:5px;margin:12px 0 0;padding:12px 16px}.demo label{font-weight:550}.demo output{font-weight:650;color:#006257}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}input{accent-color:var(--accent)}input[type=range]{width:100%;margin:10px 0 5px;min-height:25px;cursor:pointer}button{background:#fcfdfa;border:1px solid #95afab;border-radius:6px;margin:2px 2px 2px 0;color:#15564f;padding:9px 14px;font:600 14px/1.38 var(--sans);cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}svg{max-width:100%;font-family:var(--sans);vertical-align:middle}.demo>svg{width:100%;height:auto;display:block;margin:12px auto}.demo svg text{font-family:var(--sans)}
+#sheet{display:block;width:100%;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}#sheet.dragging{cursor:grabbing}.sketch figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sketch figcaption span{flex:1 1 310px}
+details{border-top:1px solid #bdd2cb;border-bottom:1px solid #bdd2cb;padding:14px 0;margin:22px 0}details+details{border-top:0;margin-top:-22px}summary{font:620 16px/1.55 var(--sans);color:#006055;cursor:pointer}summary::marker{color:var(--gold)}details[open]>summary{margin-bottom:14px}details[open]{background:#fff;padding:16px 19px}details pre{max-height:27em;overflow:auto;background:#132f37;color:#e6f4f1;padding:16px;font-size:13px;border-radius:4px;tab-size:4}
+.table-wrap{max-width:100%;overflow-x:auto;margin:20px 0 26px}table{width:100%;border-collapse:collapse;font:15.5px/1.48 var(--sans);font-variant-numeric:tabular-nums;text-align:left;background:#fff}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}thead th{background:#e4f0ea;font-weight:640}tbody th{font-weight:550}caption{text-align:left;margin:0 0 10px}footer{margin-top:44px;padding:25px 0 40px;background:#e2eeea}footer .rail a{max-width:48%}.back{font:600 14px var(--sans);text-align:center;margin:10px 0}footer p{font:14px/1.5 var(--sans);color:var(--muted)}.repro{font:16px/1.55 var(--sans)}.repro h2{font-family:var(--serif)}
+.directory{display:grid;gap:0 33px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 30px}.directory>div{padding:17px 0;border-top:1px solid var(--line);font:15px/1.5 var(--sans);display:flex;gap:15px;align-items:flex-start}.directory>div>span{color:var(--gold);font-weight:650;padding-top:3px}.directory a{display:inline-block;text-decoration:none;font-size:21px;line-height:1.22;font-family:var(--serif)}.directory a:hover{text-decoration:underline}.directory p{margin:6px 0;color:#3a5961}.directory .jump{font:600 14px/1.45 var(--sans)}
+[hidden]{display:none!important}@media(max-width:740px){.rail{justify-content:center}.numbers a{min-width:24px;padding:5px 4px;font-size:12px}.cover{padding-top:31px}.grid,.directory{grid-template-columns:1fr}.grid{gap:7px}body{font-size:18px}th,td{padding:8px 9px}.demo,aside,.test,.note{font-size:15px}.eq{font-size:17px;padding:13px 9px}.mast .em{font-size:11px}.meta{font-size:13px}.demo svg{min-width:0}footer .rail{justify-content:space-between}footer .rail a{width:45%}}
+@media print{.mast,.tools,.toplinks,footer,.repro,button,input{display:none!important}body{background:white;color:#172d31;font-size:12pt}.page{width:100%}.cover{padding:5px 0}h1{font-size:32pt}h2{font-size:21pt;break-after:avoid}h3{break-after:avoid}figure,.eq,.note,.test,.demo,table{break-inside:avoid;box-shadow:none}section{margin-top:16pt;padding-top:12pt}a{color:inherit}.demo{font-size:10pt}.table-wrap{overflow:visible}.eq{white-space:normal}svg{max-height:19em}}
 
-<header>
-  <div class="eyebrow">Yang–Mills mass gap · Section 6: Dark Matter · Document 6.6</div>
-  <h1>All possible paths include the where and when</h1>
-  <p class="lede">Here's the idea. A particle takes every path, and some go out along the where and when and come back. We think that's how the what shows up there, and in gravity.</p>
-  <p class="meta">Working draft, first pass · 11 December 2026</p>
-</header>
 
-<main>
-
-<h2 id="premise"><span class="n">1</span>The idea</h2>
-<div class="idea">
-<p>Now, remember that all particles take all possible paths, and that could include the where and when. So, the spin particle could take a direction of .5, 1, 1.5, 2, 2.5, 3 etc. in the where and when. This is because it goes out and back.</p>
-<p>But there is a low probability that it will do that. But, you can use this logic to build the wave function for the where and when component of the internal space. This also maps the internal spaces to the where and when and also to gravity.</p>
-</div>
-<p>Three more things we've said belong here.</p>
-<div class="idea">
-<p><span class="key">10 December.</span> The internal spaces are fixed on a point on the where and when. So, I'm 99% sure each internal space is orthogonal to the where and when even if they're not orthogonal to each other.</p>
-<p><span class="key">11 December, where we are now.</span> The energy in the “what” has a projection onto the where and when. So the internal dimensions might not be orthogonal to the where and when even though they're orthogonal with each other.</p>
-<p><span class="key">And, the same day.</span> It needs to be exactly proportional to their energy.</p>
-</div>
-<p>Here's how we read it, on the <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">overview page's</a> picture: a sheet, the where and when, with a small space, the what, fixed at every point. A particle is a wave standing in a small space; light is the one exception (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">6.4</a>). A few paths go out along the sheet from the space's point and come back. The round trip is a whole number of waves, so the reach, the “direction” above, is a half wave, one wave, one and a half, and so on.</p>
-<p>Add those paths up at every place, and you get the where-and-when part of the wave function. What it puts on the sheet curves the where and when: that's gravity, and the “it” of the requirement. On the angle, the calculation decides.</p>
-
-<h2 id="target"><span class="n">2</span>The one thing to test</h2>
-<p><span class="key">The reach.</span> A path that goes out a distance r and comes back closes when the round trip is a whole number of waves, with λ one wave's length along the sheet:</p>
-<div class="formula">2r = nλ &nbsp;⇒&nbsp; r = nλ/2, &nbsp; n = 1, 2, 3, …</div>
-<p><span class="key">What shows on the sheet.</span> The gravitational amount μ in 1.4's source, ρ = μp, has to be exactly proportional to E, the energy of the wave in the what:</p>
-<div class="formula">μ / E = one number, the same for every wave, every internal space and every size</div>
-<p>The observations come through the pages that stand on this one: tunnelling currents (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">6.7</a>) and dark matter gathered around galaxies (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">6.12</a>).</p>
-
-<h2 id="chain"><span class="n">3</span>What carries it so far, and what doesn't yet</h2>
-<ul>
-<li><span class="key">All possible paths.</span> In <a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-odds-paths/collapse-odds-paths.html">the odds of the Collapse</a> (index document 32, a first pass), all possible paths isn't derived: it's an anchor on observations, brought in from outside, with its observations provisional. It carries this: each path an experiment opens adds a number with a size and a phase, and the numbers of paths ending at the same outcome add. Document 32 ties a path's phase to a clock along it, on a premise it marks untraced. It lists the size of a path's number, and the wave's motion between collapses, as not yet understood.</li>
-<li><span class="key">Closing.</span> For trips round a small space, document 32 carries the closing, checked in Lean, on two premises it marks untraced (<a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/attr-standing-waves/attr-standing-waves.html">index document 11</a>, a first pass, holds them as parts of the standing-wave axiom). One trip multiplies a path's number by e<sup>2πix</sup>; over N trips:
-<div class="formula">T(x, N) = Σ<sub>k&lt;N</sub> e<sup>2πikx</sup>: &nbsp; T(x, N) = N when x is whole; &nbsp; |T(x, N)| ≤ 1/|sin(πx)| for every N otherwise.</div>
-Whether an out-and-back path on the sheet is that kind of trip, with x the waves in its round trip, isn't calculated yet. If it is, whole x is the reach above.</li>
-<li><span class="key">The angle.</span> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html">Where, when and what</a> (1.1, a working draft) writes its candidate geometry as the where and when plus seven internal spaces, and says: “The plus signs list the spaces. They don't give a product metric.” It puts each small space over one event, and says an internal length isn't automatically an external distance. So being fixed at a point doesn't settle whether a space is orthogonal to the sheet: 1.1 leaves that open, which leaves room for the projection. λ along the sheet still has to be tied to the wave in its small space.</li>
-<li><span class="key">Gravity.</span> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html">Why the wave is squared</a> (1.4, a research article) takes the wave on the where and when, ψ, and the gravitational amount μ as given, and on its stated premises gets one force law. It says μ can be identified with E/c² only once that bridge is established in the theory. The idea would supply both: ψ from the paths, μ from what they put on the sheet.</li>
-<li class="notyet">Not carried yet: the reach, how fast the odds fall, ψ from the paths, and the exact proportion.</li>
-</ul>
-
-<h2 id="overview"><span class="n">4</span>The picture</h2>
-<figure style="margin:0 0 18px">
-<svg viewBox="0 0 640 220" width="100%" role="img" aria-label="One line of the sheet. A small loop stands on it at one point. From that point three paths go out along the line and come back, reaching a half wave, one wave and one and a half waves.">
-  <line x1="24" y1="150" x2="616" y2="150" style="stroke:var(--muted);stroke-width:1.5"/>
-  <circle cx="80" cy="122" r="28" style="fill:none;stroke:var(--gold);stroke-width:2.5"/>
-  <path d="M80,150 Q155,114 230,150 Q155,186 80,150" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
-  <path d="M80,150 Q230,78 380,150 Q230,222 80,150" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
-  <path d="M80,150 Q305,42 530,150 Q305,258 80,150" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
-  <circle cx="80" cy="150" r="4" style="fill:var(--ink)"/>
-  <circle cx="230" cy="150" r="3" style="fill:var(--ink)"/>
-  <circle cx="380" cy="150" r="3" style="fill:var(--ink)"/>
-  <circle cx="530" cy="150" r="3" style="fill:var(--ink)"/>
-  <text x="236" y="145" style="fill:var(--muted);font:13px system-ui,sans-serif">½ wave</text>
-  <text x="386" y="145" style="fill:var(--muted);font:13px system-ui,sans-serif">1 wave</text>
-  <text x="536" y="145" style="fill:var(--muted);font:13px system-ui,sans-serif">1½ waves</text>
-  <text x="24" y="80" style="fill:var(--muted);font:13px system-ui,sans-serif">a small space</text>
-  <text x="616" y="204" text-anchor="end" style="fill:var(--muted);font:13px system-ui,sans-serif">the where and when</text>
-</svg>
-<figcaption style="font-size:15px;color:var(--muted)">A path goes out from the small space's point (upper curve) and comes back (lower curve). A drawing, not a calculation.</figcaption>
-</figure>
-<p>If it holds, the section stands on it: light (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">6.4</a>), quantum tunnelling (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">6.7</a>), dark matter (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">6.9</a>), a larger internal space (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">6.10</a>), and how dark matter sits still (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">6.12</a>). Each is its own page's idea, not a result.</p>
-
-<h2 id="derivations"><span class="n">5</span>The calculation still to make</h2>
-<p>In the general case: any number of internal spaces, any sizes, any whole number of waves, no space or place singled out.</p>
-<ol>
-<li>Write the number each out-and-back path carries: its phase, from the clock along it, and its size, which isn't on file: it has to come from the Geometry, Granularity and the Collapse, or an observation document 32 names.</li>
-<li>Tie λ along the sheet to the wave in its small space. Pass: the reaches that add up are r = nλ/2. Fail: any other spacing, or none.</li>
-<li>Add the paths at every place on the sheet. That gives ψ, and how fast it falls with reach.</li>
-<li>Find what ψ puts on the sheet, with the angle of each small space left open. Pass: μ/E is one number for every wave, space and size. Fail: it changes with any of them.</li>
-</ol>
-<p>Where a step doesn't close, we'll say what isn't understood yet.</p>
-
-<h2 id="example"><span class="n">6</span>A worked example</h2>
-<p>The worked example comes with the calculation. The <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">toy page (6.11)</a> has a toy.</p>
-
-<div class="stands">
-<h2>Where this stands</h2>
-<p><span class="key">Written up so far:</span> the idea, the two tests, and what document 32, 1.1 and 1.4 carry, at their own strength.</p>
-<p><span class="key">Not done yet:</span> all of section 5; none of it is calculated.</p>
-</div>
-
-</main>
-
-<footer>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">6.5 Three resonant frequencies</a>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">6.7 Quantum tunnelling</a>
-  <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">6.0 Dark matter: overview</a>
-  <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap#readme">All documents</a>
-</footer>
-
-</body>
-</html>
+.directory>div>span{flex:0 0 auto;white-space:nowrap;min-width:2.1em}.directory>div>div{min-width:0}.desk .directory>div>span{min-width:2.5em}.table-wrap{overscroll-behavior-inline:contain}summary:focus-visible{border-radius:2px}
+</style></head><body><div class="mast" id="top"><nav class="page rail" aria-label="Dark matter series"><a href="../dark-matter-overview/dark-matter-overview.html" class="em">Dark Matter &nbsp; / &nbsp; All articles</a><div class="numbers"><a href="../dark-matter-overview/dark-matter-overview.html" aria-label="00 Guide" title="Guide">00</a><a href="../dark-matter/dark-matter.html" aria-label="01 Empty states" title="Empty states">01</a><a href="../dark-frequencies/dark-frequencies.html" aria-label="02 Frequency" title="Frequency">02</a><a href="../toy-example/toy-example.html" aria-label="03 Ring lab" title="Ring lab">03</a><a href="../what-a-photon-is/what-a-photon-is.html" aria-label="04 Photons" title="Photons">04</a><a href="../dark-matter-inertia/dark-matter-inertia.html" aria-label="05 Inertia" title="Inertia">05</a><a href="../dark-matter-source/dark-matter-source.html" aria-label="06 Curvature" title="Curvature">06</a><a href="../dark-matter-sits-still/dark-matter-sits-still.html" aria-label="07 Clumping" title="Clumping">07</a><a href="../bullet-cluster/bullet-cluster.html" aria-label="08 Cluster" title="Cluster">08</a><a href="../dark-matter-abundance/dark-matter-abundance.html" aria-label="09 Abundance" title="Abundance">09</a><a href="../dark-matter-admissible/dark-matter-admissible.html" aria-label="10 Mass gap" title="Mass gap">10</a></div></nav></div><main class="page"><header class="cover"><div class="eyebrow">Dark Matter · Reading note</div><h1>A return through space and time</h1><p class="sub">What comes back after a round trip?</p></header>
+ <p id="premise" class="lead">The elapsed time affects the phase. A reflector can also add a phase of its own. The half-wavelength rule is recovered for a zero net reflection phase.</p><div class="eq" id="target">2kL + φ = 2πn</div><p id="chain">Read the full argument in <a href="../what-a-photon-is/what-a-photon-is.html#echo">Can a photon ride on a dark wave?</a></p>
+ <p id="overview">Time delays and the phase of a path through spacetime. The ring laboratory supplies the weights.</p><p id="derivations"><a href="../what-a-photon-is/what-a-photon-is.html#echo">Open the derivation →</a></p><p id="example"><a href="../toy-example/toy-example.html#journeys">Calculate three return times →</a></p></main><footer><div class="page"><nav class="rail" aria-label="Continue reading"><a href="../toy-example/toy-example.html">← Ring lab</a><a href="../dark-matter-inertia/dark-matter-inertia.html">Inertia →</a></nav><div class="back"><a href="../dark-matter-overview/dark-matter-overview.html#series">All articles</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></div></div></footer></body></html>

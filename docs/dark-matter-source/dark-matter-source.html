@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Can curvature sustain itself? · Dark Matter</title>
+<meta name="description" content="A finite cloud, an empty cavity and the difference between a pull and a source."><link rel="canonical" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">
+<style>:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.62 var(--serif);overflow-wrap:anywhere}h1,h2,h3,h4{font-weight:normal;text-wrap:balance;line-height:1.15;letter-spacing:-.022em}h1{font-size:clamp(38px,6.0vw,72px);margin:20px 0 16px;letter-spacing:-.043em}h2{font-size:clamp(28px,3.9vw,41px);margin:0 0 18px}h3{font-size:clamp(23px,3vw,29px);margin:32px 0 10px}h4{font:650 17px/1.4 var(--sans)}p,li{margin:0 0 1em}ol,ul{padding-left:1.3em}main li::marker{color:#984724}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}a:hover{color:var(--gold)}button,a,input,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #cb7328;outline-offset:4px}sub,sup{font-size:.74em;line-height:0}strong,b{font-weight:650}code,pre{font: .87em/1.55 ui-monospace,Consolas,monospace}
+.page{width:min(824px,90%);margin:auto}.rail{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 0;font:600 14px/1.45 var(--sans)}.rail a{text-decoration:none}.mast{background:#123b43;color:white}.mast a{color:#e4f3ea}.mast a:hover{color:#ffe1ae}.rail .em{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#abdfd3}.rail .numbers{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.numbers a{min-width:30px;padding:5px;text-align:center;border-radius:4px;font-size:13px;font-variant-numeric:tabular-nums}.numbers a:hover,.numbers a[aria-current]{background:#ffe2af;color:#153c42}.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+.lead{font-size:clamp(21px,2.34vw,25px);line-height:1.47;letter-spacing:-.013em;margin-top:32px}section{margin:42px 0 0;border-top:1px solid var(--line);padding-top:29px}section section{border:0;padding:0}section .seq{font:660 12px/1.2 var(--sans);display:block;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}.eq{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;overflow:auto;max-width:100%;background:#eef3ee;font-size:1.045em;line-height:1.72;text-align:center;padding:16px 18px;margin:20px 0 22px;border-radius:5px;font-variant-numeric:lining-nums;overflow-wrap:normal}.eq.key{font-size:1.55em}.eq math{font-size:1.12em}math[display=block]{margin:6px auto;overflow:auto;max-width:100%}
+aside,.note,.test{margin:25px 0;padding:20px 24px;background:#f8eedf;border-left:3px solid #b66c34;font:17px/1.62 var(--sans)}.test{border-color:#007565;background:#e3f2ec}aside p:last-child,details>:last-child,.demo>:last-child,.note>:last-child,.test>:last-child,figure p:last-child{margin-bottom:0}.refs{font:16px/1.62 var(--sans)}.refs h2,.demo h3{font-family:var(--serif)}.refs li{margin-bottom:13px}
+figure,.demo{background:white;border:1px solid var(--line);margin:27px 0;padding:clamp(15px,3vw,29px);border-radius:10px;box-shadow:0 4px 13px #17343d05;min-width:0}.demo{font:16px/1.56 var(--sans)}.demo h3:first-child{margin-top:0}.demo figcaption{font-size:16px;margin-bottom:15px}.demo figcaption strong{font-size:20px;color:var(--ink)}.demo h3{margin-top:.4em}.demo figure{padding:0;margin:8px 0;border:0}.demo p{margin:11px 0}.demo p.muted{font-size:14px}.demo [aria-live]{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid>*{min-width:0}.barbg{border-radius:5px;background:#e2ebe8;margin:10px 0;overflow:hidden}.barbg>div{height:15px;background:#087569}.barbg #halved{background:#ac502d}.readout{background:#e9f3ee;border-radius:5px;margin:12px 0 0;padding:12px 16px}.demo label{font-weight:550}.demo output{font-weight:650;color:#006257}.tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0}input{accent-color:var(--accent)}input[type=range]{width:100%;margin:10px 0 5px;min-height:25px;cursor:pointer}button{background:#fcfdfa;border:1px solid #95afab;border-radius:6px;margin:2px 2px 2px 0;color:#15564f;padding:9px 14px;font:600 14px/1.38 var(--sans);cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:var(--accent)}svg{max-width:100%;font-family:var(--sans);vertical-align:middle}.demo>svg{width:100%;height:auto;display:block;margin:12px auto}.demo svg text{font-family:var(--sans)}
+#sheet{display:block;width:100%;aspect-ratio:16/9;touch-action:pan-y;cursor:grab}#sheet.dragging{cursor:grabbing}.sketch figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.sketch figcaption span{flex:1 1 310px}
+details{border-top:1px solid #bdd2cb;border-bottom:1px solid #bdd2cb;padding:14px 0;margin:22px 0}details+details{border-top:0;margin-top:-22px}summary{font:620 16px/1.55 var(--sans);color:#006055;cursor:pointer}summary::marker{color:var(--gold)}details[open]>summary{margin-bottom:14px}details[open]{background:#fff;padding:16px 19px}details pre{max-height:27em;overflow:auto;background:#132f37;color:#e6f4f1;padding:16px;font-size:13px;border-radius:4px;tab-size:4}
+.table-wrap{max-width:100%;overflow-x:auto;margin:20px 0 26px}table{width:100%;border-collapse:collapse;font:15.5px/1.48 var(--sans);font-variant-numeric:tabular-nums;text-align:left;background:#fff}th,td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}thead th{background:#e4f0ea;font-weight:640}tbody th{font-weight:550}caption{text-align:left;margin:0 0 10px}footer{margin-top:44px;padding:25px 0 40px;background:#e2eeea}footer .rail a{max-width:48%}.back{font:600 14px var(--sans);text-align:center;margin:10px 0}footer p{font:14px/1.5 var(--sans);color:var(--muted)}.repro{font:16px/1.55 var(--sans)}.repro h2{font-family:var(--serif)}
+.directory{display:grid;gap:0 33px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 30px}.directory>div{padding:17px 0;border-top:1px solid var(--line);font:15px/1.5 var(--sans);display:flex;gap:15px;align-items:flex-start}.directory>div>span{color:var(--gold);font-weight:650;padding-top:3px}.directory a{display:inline-block;text-decoration:none;font-size:21px;line-height:1.22;font-family:var(--serif)}.directory a:hover{text-decoration:underline}.directory p{margin:6px 0;color:#3a5961}.directory .jump{font:600 14px/1.45 var(--sans)}
+[hidden]{display:none!important}@media(max-width:740px){.rail{justify-content:center}.numbers a{min-width:24px;padding:5px 4px;font-size:12px}.cover{padding-top:31px}.grid,.directory{grid-template-columns:1fr}.grid{gap:7px}body{font-size:18px}th,td{padding:8px 9px}.demo,aside,.test,.note{font-size:15px}.eq{font-size:17px;padding:13px 9px}.mast .em{font-size:11px}.meta{font-size:13px}.demo svg{min-width:0}footer .rail{justify-content:space-between}footer .rail a{width:45%}}
+@media print{.mast,.tools,.toplinks,footer,.repro,button,input{display:none!important}body{background:white;color:#172d31;font-size:12pt}.page{width:100%}.cover{padding:5px 0}h1{font-size:32pt}h2{font-size:21pt;break-after:avoid}h3{break-after:avoid}figure,.eq,.note,.test,.demo,table{break-inside:avoid;box-shadow:none}section{margin-top:16pt;padding-top:12pt}a{color:inherit}.demo{font-size:10pt}.table-wrap{overflow:visible}.eq{white-space:normal}svg{max-height:19em}}
+
+
+.directory>div>span{flex:0 0 auto;white-space:nowrap;min-width:2.1em}.directory>div>div{min-width:0}.desk .directory>div>span{min-width:2.5em}.table-wrap{overscroll-behavior-inline:contain}summary:focus-visible{border-radius:2px}
+</style></head><body><div class="mast" id="top"><nav class="page rail" aria-label="Dark matter series"><a href="../dark-matter-overview/dark-matter-overview.html" class="em">Dark Matter &nbsp; / &nbsp; All articles</a><div class="numbers"><a href="../dark-matter-overview/dark-matter-overview.html" aria-label="00 Guide" title="Guide">00</a><a href="../dark-matter/dark-matter.html" aria-label="01 Empty states" title="Empty states">01</a><a href="../dark-frequencies/dark-frequencies.html" aria-label="02 Frequency" title="Frequency">02</a><a href="../toy-example/toy-example.html" aria-label="03 Ring lab" title="Ring lab">03</a><a href="../what-a-photon-is/what-a-photon-is.html" aria-label="04 Photons" title="Photons">04</a><a href="../dark-matter-inertia/dark-matter-inertia.html" aria-label="05 Inertia" title="Inertia">05</a><a href="../dark-matter-source/dark-matter-source.html" aria-current="page" aria-label="06 Curvature" title="Curvature">06</a><a href="../dark-matter-sits-still/dark-matter-sits-still.html" aria-label="07 Clumping" title="Clumping">07</a><a href="../bullet-cluster/bullet-cluster.html" aria-label="08 Cluster" title="Cluster">08</a><a href="../dark-matter-abundance/dark-matter-abundance.html" aria-label="09 Abundance" title="Abundance">09</a><a href="../dark-matter-admissible/dark-matter-admissible.html" aria-label="10 Mass gap" title="Mass gap">10</a></div></nav></div><main class="page"><header class="cover"><div class="eyebrow">Dark Matter &nbsp; / &nbsp; 06 &nbsp; · &nbsp; Research article</div><h1>Can curvature sustain itself?</h1><p class="sub">A finite cloud, an empty cavity and the difference between a pull and a source.</p><div class="meta"><span>Geometry, Granularity and Collapse</span><span>12 December 2026</span><span>13–21 min</span></div></header><nav class="toplinks" aria-label="Page shortcuts"><a href="../dark-matter-overview/dark-matter-overview.html#series">All 11 articles ↓</a><a href="#tide">Try the example ↓</a><a href="#run">Check the calculation ↓</a></nav><details class="contents"><summary>In this article</summary><ol><li><a href="#trace">Measure the change in three directions</a></li><li><a href="#cloud">A cloud with a quiet centre</a></li><li><a href="#alone">Can the static field make its own source?</a></li><li><a href="#dynamic">What has to survive when “what” is empty?</a></li><li><a href="#reading">Connections and checks</a></li></ol></details><p class="lead">A star goes round the sky as if something very heavy were pulling it. Could the bend in the geometry itself be the missing matter?</p>
+<p>Try to answer with three small test bodies. Put one at the middle of a perfectly symmetrical cloud. Put one a little to its left and one a little to its right. Release them together. The central body feels no pull. The others fall towards it. They reveal the presence of the cloud even though the body at the centre reports zero acceleration.</p>
+<p>Now put the same three bodies in an empty cavity at the centre of a spherical shell. In the static inverse-square model all three remain at rest. The field at the middle is again zero. The difference between the two situations only showed up when we asked what happened <em>near</em> the middle.</p>
+<p>There is a second trap. Put the test bodies far outside the cloud. Space can be empty where the bodies are and they can still move relative to one another. A body a little nearer the source drops faster. Two bodies directly beside one another fall along slightly converging lines. One direction stretches while the other two shrink. When summed over three perpendicular directions, the changes of acceleration in empty space cancel.</p>
+<p>A single pull, a difference of pulls, and the sum of those differences answer three separate questions. This gives the phrase “curvature with no what” a much sharper meaning. Does the <em>local sum</em> require a source after we have accounted for the ordinary matter? And can that source persist with every ordinary internal pattern empty?</p>
+<aside class="test"><strong>One measurement to aim for.</strong> Map the inward pull g(r) of a spherical system over a range of radii. What matters for the local source is the slope of r²g(r). A large pull can coexist with a slope of zero.</aside>
+<section id="trace"><h2>Measure the change in three directions</h2>
+<p>Use the weak, static field rule from <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html">Gravity from overlaps</a>. A point probe accelerates as <b>a</b> = −∇Φ. For a small separation ξ, its neighbour’s relative acceleration is ξ̈<sub>i</sub> = −T<sub>ij</sub> ξ<sub>j</sub> to first order, where T<sub>ij</sub> = ∂<sub>i</sub>∂<sub>j</sub>Φ. This tidal matrix is the weak-field quantity we will call curvature in this calculation. Its trace has units of inverse time squared.</p>
+<div class="eq">tr T = ∇²Φ = 4πGρ<sub>source</sub>, &emsp; ρ<sub>res</sub> = tr T/(4πG) − ρ<sub>ordinary</sub>.</div>
+<p>Subtract all sources already modelled, including gas and unlit ordinary material, using the same spatial averaging. For a spherical potential write g = dΦ/dr, positive for attraction. The radial and two transverse eigenvalues of T are g′, g/r and g/r. Thus</p>
+<div class="eq">4πGρ<sub>source</sub> = g′ + 2g/r = (r²g)′/r².</div>
+<p>For g = GM/r² the three terms are −2, +1, +1 in units of GM/r³. The trace vanishes outside the source. A nonzero tide alone cannot be the definition of dark matter. For an approximately flat circular-speed curve, g ≈ v²/r with v nearly constant. The same calculation instead yields ρ<sub>source</sub> ≈ v²/(4πGr²). This inference assumes circular equilibrium and spherical symmetry. The field equation is a premise in both examples. Changing it would change the inferred source.</p>
+<p>Ordinary detectors can register these relative displacements. An empty internal state gives the dark wave itself no such internal pointer. Its external trajectory can still change. This is exactly the distinction between a local record and a dynamical response in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html#dark">the gravity calculation</a>.</p></section>
+<section id="cloud"><h2>A cloud with a quiet centre</h2>
+<p>Choose a finite mass M and a scale b. Consider a potential which approaches the ordinary one at large distance and has no cusp at the centre. This is an illustrative source profile, often called the Plummer model. We have yet to ask whether a given wave can maintain this shape.</p>
+<div class="eq">Φ = −GM / √(r² + b²), &emsp; g = GMr / (r² + b²)<sup>3/2</sup>,<br>ρ = 3Mb² / [4π(r² + b²)<sup>5/2</sup>].</div>
+<p>Integrating the last expression over a ball gives M(&lt;r) = Mr³/(r²+b²)<sup>3/2</sup>. It tends to M. The central pull is zero, its radial slope is GM/b³ and all three eigenvalues there are equal. Near the centre every sufficiently small separation initially contracts.</p>
+<figure class="demo" id="tide"><figcaption><strong>Move the laboratory.</strong> Each bar shows one contribution to the trace, measured in units of GM/b³. A negative bar means relative stretching in that direction.</figcaption>
+<label>Distance from the centre, r/b <output id="rout">1.00</output><input id="rb" type="range" min="0" max="4" step="any" value="1"></label>
+<div class="tools"><button id="core">Centre</button><button id="peak">Strongest pull</button><button id="far">Four radii</button></div>
+<svg viewBox="0 0 565 211" role="img" aria-label="Three signed tidal contributions with a common zero line and their sum. The numerical values appear below.">
+<path d="M218 12V199" stroke="#748b86" stroke-width="1.4"/><g font-size="15" fill="#28484b"><text x="12" y="38">Radial</text><text x="12" y="84">Across</text><text x="12" y="130">Vertical</text><text x="12" y="180" font-weight="bold">Sum</text></g>
+<g fill="#12766b"><rect id="gr0" x="203.15" y="19" width="14.85" height="25" fill="#a44825"/><rect id="gr1" x="218" y="65" width="29.7" height="25"/><rect id="gr2" x="218" y="111" width="29.7" height="25"/><rect id="gr3" x="218" y="161" width="44.55" height="25" fill="#203f56"/></g>
+<g text-anchor="end" fill="#183d42" font-size="15"><text x="552" y="38" id="gn0">−0.1768</text><text x="552" y="84" id="gn1">0.3536</text><text x="552" y="130" id="gn2">0.3536</text><text x="552" y="180" id="gn3">0.5303</text></g></svg>
+<div class="readout" id="treport" aria-live="polite">Inward pull 0.3536 in units of GM/b². Local density 17.68% of its central value.</div>
+<script>(()=>{const e=id=>document.getElementById(id),r=e('rb');function plot(x){let d=1+x*x,q=d**(-2.5),a=[(1-2*x*x)*q,d*q,d*q,3*q];e('rout').textContent=x.toFixed(3);a.forEach((v,j)=>{let b=e('gr'+j);b.setAttribute('x',218+84*Math.min(0,v));b.setAttribute('width',84*Math.abs(v));if(!j)b.setAttribute('fill',v<0?'#a44825':'#12766b');e('gn'+j).textContent=(Math.abs(v)<.00005?0:v).toFixed(4).replace('-','−')});e('treport').textContent='Inward pull '+(x*d*q).toFixed(4)+' in units of GM/b². Local density '+(100*q).toFixed(2)+'% of its central value.'}r.addEventListener('input',()=>plot(+r.value));[['core',0],['peak',Math.SQRT1_2],['far',4]].forEach(([k,v])=>e(k).onclick=()=>{r.value=v;plot(v)});plot(+r.value)})();</script></figure>
+<p>The largest pull occurs at r/b = 1/√2, where the radial eigenvalue is exactly zero. Beyond that point the radial separation starts to stretch. The trace stays positive. This is how the nonsingular centre of the overlap argument and a genuine gravitational source can coexist.</p></section>
+<section id="alone"><h2>Can the static field make its own source?</h2>
+<p>Try the most economical option first. Remove the ordinary matter and add no new state. With ∇²Φ = 0 on all of three-dimensional space, Φ regular everywhere and Φ → 0 uniformly at infinity, the maximum principle on larger and larger balls gives Φ = 0. An imposed boundary field or a singularity changes the problem.</p>
+<p>A tempting repair is to let the energy in the pull supply the missing density. The dimensions suggest a constant multiple of |∇Φ|²/(Gc²). We can test <em>every</em> constant of proportionality in this class at once. This is an alternative source law, with either sign allowed. The original energy functional does not require it.</p>
+<div class="eq">∇²Φ = α |∇Φ|²/c², &emsp; U = exp(−αΦ/c²).</div>
+<p>For constant α ≠ 0 the chain rule gives</p>
+<div class="eq">∇²U = U [α²|∇Φ|²/c⁴ − α∇²Φ/c²] = 0.</div>
+<p>Now U approaches one at infinity. Apply the same maximum and minimum argument to U − 1. It vanishes, so Φ = 0 again. At α = 0 the first argument already applies. The transformation has dealt with a nonlinear proposal exactly.</p>
+<aside class="note"><strong>Scope of the obstruction.</strong> It applies to isolated regular static solutions on all of ℝ³ with this local source law and this boundary condition. Ordinary sources, time dependence, different topology, nonlocality and independent geometric degrees of freedom can change the conclusion. A nonzero cosmological background also requires its own boundary analysis.</aside>
+<p>There is a simpler local warning. In the cloud above |∇Φ|² vanishes at the centre, precisely where the source is largest. A probability proportional to the squared amplitude of a wave is perfectly compatible with that example. Identifying the amplitude with the magnitude of the pull would fail there.</p></section>
+<section id="dynamic"><h2>What has to survive when “what” is empty?</h2>
+<p>Keep one independent oscillating variable X in the external geometry, with its own displacement and rate. The <a href="../dark-matter-inertia/dark-matter-inertia.html">rest-frequency calculation</a> describes one such variable. At slow speeds and high occupation, let ψ carry its action in units of ℏ, with n = |ψ|². Choose a fixed unit-integral profile w, possibly the point limit. A concrete weak-field energy for this part of the model is</p>
+<div class="eq">E = ∫ [ℏ²|∇ψ|²/(2m) + mc²n] d³x<br>+ ∫ [|∇Φ|²/(8πG) + Φ(ρ<sub>b</sub> + m w ∗ n)] d³x.</div>
+<p>Here ρ<sub>b</sub> is the prescribed ordinary mass density, ∗ denotes spatial convolution and the field terms use vanishing surface contributions. We have made one shared coupling choice. Variation of Φ gives the active source. Variation of ψ* at fixed Φ gives the potential energy per action unit to which the wave responds.</p>
+<div class="eq">∇²Φ = 4πG(ρ<sub>b</sub> + m w ∗ n), &emsp; V<sub>X</sub> = m w̃ ∗ Φ, &emsp; w̃(x) = w(−x).</div>
+<p>The two appearances of w are fixed by a single term in the energy. At stationarity integration by parts leaves ½∫Φρ<sub>source</sub> d³x for the field and coupling together. Adding a second pair potential would count the binding twice. The evolution rule is iℏ∂<sub>t</sub>ψ = δE/δψ*. For the periodic ripple calculation one subtracts the mean source. The rest contribution is constant at fixed total action. Removing its uniform phase gives the evolution used in the <a href="../dark-matter-sits-still/dark-matter-sits-still.html">clumping test</a>.</p>
+<p>None of these variations requires a separate interaction in a charge, spin or colour space. Nor do they specify a quantum theory of the gravitational field. We have shown how to keep gravity with no occupied matter profile in a particular weak-field completion.</p>
+<aside class="test"><strong>The question for the geometry itself.</strong> Specify two allowed initial states with identical ordinary data and different external X data. Show what experiment distinguishes them, what sets their restoring cost, and how the common coupling follows. Until then X is an added physical degree of freedom. Calling it a geometric strain does not yet distinguish it from a minimally coupled scalar with the same dynamics.</aside></section>
+<section id="reading" class="refs"><h2>Connections and checks</h2><p>Compare the field variation and overlap integral with <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html#source">the gravitational energy law</a>. The exponential substitution, trial profile and central limit are derived on this page. The <a href="../bullet-cluster/bullet-cluster.html">Bullet Cluster calculation</a> must add an optical law because the motion of slow probes alone does not determine the bending of light.</p></section>
+<section class="repro" id="run"><h2>Repeat the calculation</h2><p>The source below is also in the accompanying checks folder. Python uses only the standard library. Run with assertions enabled. The examples test the stated equations and inputs. Physical admission and observational fits require separate evidence.</p><details><summary>source.py · view source</summary><p><code>python -X utf8 source.py</code></p><pre tabindex="0"><code>"""Numerical checks for the static source and tidal examples.
+
+Run python source.py with Python 3.9 or later. No external packages.
+For the radial examples set G = M = b = c = 1. The grid test below
+is an independent finite-dimensional check of the variational signs.
+Numerical examples do not prove the maximum principle or uniqueness.
+"""
+from math import cos, exp, fsum, hypot, isclose, log, pi, sin, sqrt
+
+
+def check(x, y, tol=3e-10):
+    if not isclose(x, y, rel_tol=tol, abs_tol=tol):
+        raise AssertionError(f"{x:.14g} differs from {y:.14g}")
+
+
+def integral(f, left, right, steps=2000):
+    h = (right-left)/steps
+    body = fsum((4 if j % 2 else 2)*f(left+h*j) for j in range(1, steps))
+    return h*(f(left)+body+f(right))/3
+
+
+def first(f, x, h=0.0004):
+    return (f(x-2*h)-8*f(x-h)+8*f(x+h)-f(x+2*h))/(12*h)
+
+
+def second(f, x, h=0.0015):
+    return (-f(x-2*h)+16*f(x-h)-30*f(x)+16*f(x+h)-f(x+2*h))/(12*h*h)
+
+
+def tides(potential, r):
+    # Cartesian Hessian at (r,0,0), so this also works right at the centre.
+    along = second(lambda x: potential(abs(x)), r)
+    across = second(lambda y: potential(hypot(r, y)), 0)
+    return along, across, along + 2*across
+
+
+def controls():
+    # Direct integration over a unit-mass shell of radius one.
+    for r in (0, 0.22, 0.6, 1.6, 4):
+        g = integral(lambda u: (r-u)/(1+r*r-2*r*u)**1.5, -1, 1, 4000)/2
+        check(g, 0 if r &lt; 1 else 1/(r*r))
+    for r in (0.8, 1, 1.7, 4):
+        a, b, s = tides(lambda x: -1/x, r)
+        check(a, -2/r**3, 3e-9)
+        check(b, 1/r**3, 3e-9)
+        check(s, 0, 3e-9)
+        # Phi = log(r) describes unit circular speed in the chosen units.
+        check(tides(log, r)[2], 1/r**2, 3e-9)
+    print("Shell, vacuum tides and flat rotation curve checked.")
+
+
+def plummer():
+    def phi(r):
+        return -1/hypot(1, r)
+
+    def g(r):
+        return r/(1+r*r)**1.5
+
+    def shell_mass(r):
+        return 3*r*r/(1+r*r)**2.5
+
+    peak = 1/sqrt(2)
+    for r in [j/100 for j in range(401)] + [peak]:
+        d = 1+r*r
+        a, b, total = tides(phi, r)
+        check(first(phi, r), g(r))
+        check(a, (1-2*r*r)/d**2.5, 3e-9)
+        check(b, d**(-1.5), 3e-9)
+        check(total, 3*d**(-2.5), 3e-9)
+        if g(r) &gt; g(peak) + 1e-14:
+            raise AssertionError("Wrong peak location")
+    check(first(g, peak), 0)
+    check(g(peak), 2/(3*sqrt(3)))
+    for r in (0, 0.01, peak, 1, 2, 4, 8):
+        check(integral(shell_mass, 0, r), r*r*g(r))
+    # Integrals to infinity use r = tan(t), after cancelling powers of cos(t).
+    mass = integral(lambda t: 3*sin(t)**2*cos(t), 0, pi/2)
+    coupling = integral(lambda t: -3*sin(t)**2*cos(t)**2, 0, pi/2)
+    field = integral(lambda t: 0.5*sin(t)**4, 0, pi/2)
+    check(mass, 1)
+    check(field+coupling, coupling/2)
+    check(field+coupling, -3*pi/32)
+    print("Plummer radii 0 to 4 and exact peak checked.")
+    print("At r = b, radial, transverse, and sum:", *(f"{x:.4f}" for x in tides(phi, 1)))
+    print(f"Inward pull = {g(1):.4f}, density = {100/2**2.5:.2f}% of central density.")
+    print(f"Mass = {mass:.9f}, field plus coupling = {field+coupling:.9f}.")
+
+
+def substitution():
+    # Test the chain rule even where the proposed source equation fails.
+    # A second profile maps to 1 + 1/r, harmonic only off its singularity.
+    for alpha in (-1.5, -0.3, 0.4, 1.7):
+        for r in (0.8, 1.3, 2.4):
+            for kind, phi in enumerate((lambda s: -1/hypot(1, s),
+                                         lambda s: -log(1+1/s)/alpha)):
+                def u(s):
+                    return exp(-alpha*phi(s))
+                lap = tides(u, r)[2]
+                rhs = u(r)*(alpha**2*first(phi, r)**2-alpha*tides(phi, r)[2])
+                check(lap, rhs, 2e-8)
+                if kind == 1:
+                    check(lap, 0, 2e-8)
+    print("Exponential substitution checked for both signs of the coefficient.")
+
+
+def variation():
+    """Unit grid with fixed zero endpoints and 4*pi*G = hbar = c = 1.
+
+    One spatial direction suffices to test the convolution adjoint. A skew
+    profile catches the error of applying the same kernel both ways.
+    """
+    size, m = 11, 1.3
+    js = range(size)
+    psi = [complex(cos(j), sin(0.4*j))/3 if 1 &lt; j &lt; size-2 else 0j for j in js]
+    rho_b = [0.06 if j == 3 else 0 for j in js]
+
+    def at(f, j):
+        return f[j] if 0 &lt;= j &lt; size else 0
+
+    def lap(f, j):
+        return at(f, j-1) + at(f, j+1) - 2*f[j]
+
+    def grad_cost(f):
+        return fsum(abs(at(f, i+1)-at(f, i))**2 for i in range(-1, size))
+
+    for weights in ({0: 1}, {-1: 0.1, 0: 0.3, 1: 0.6}):
+        def convolve(f, sign):
+            return [fsum(w*at(f, j-sign*l) for l, w in weights.items()) for j in js]
+
+        def source(wave):
+            dark = convolve([m*abs(z)**2 for z in wave], 1)
+            return [rho_b[i]+dark[i] for i in js]
+
+        def coupling(field, wave):
+            return fsum(a*b for a, b in zip(field, source(wave)))
+
+        def energy(field, wave):
+            return (grad_cost(wave)/(2*m) + m*fsum(abs(z)**2 for z in wave)
+                    + grad_cost(field)/2 + coupling(field, wave))
+
+        rho = source(psi)
+        check(fsum(rho)-fsum(rho_b), m*fsum(abs(z)**2 for z in psi))
+        # Dirichlet Green function for the second difference.
+        phi = [-fsum((1+min(i,j))*(size-max(i,j))*rho[j]/(size+1) for j in js)
+               for i in js]
+        check(grad_cost(phi)/2+coupling(phi, psi), coupling(phi, psi)/2)
+        response = convolve(phi, -1)
+        for i in js:
+            check(lap(phi, i), rho[i])
+
+            def perturbed(f, amount):
+                return [z+amount if j == i else z for j, z in enumerate(f)]
+
+            trial = [0.8*z for z in phi]
+            check(first(lambda h: energy(perturbed(trial, h), psi), 0),
+                  rho[i] - lap(trial, i))
+            derivative = -lap(psi, i)/(2*m) + m*(1 + response[i])*psi[i]
+            check(first(lambda h: energy(phi, perturbed(psi, h)), 0), 2*derivative.real)
+            check(first(lambda h: energy(phi, perturbed(psi, 1j*h)), 0), 2*derivative.imag)
+    print("Source, reversed response kernel and half-weight binding checked.")
+
+
+if __name__ == "__main__":
+    controls()
+    plummer()
+    substitution()
+    variation()
+</code></pre></details></section></main><footer><div class="page"><nav class="rail" aria-label="Continue reading"><a href="../dark-matter-inertia/dark-matter-inertia.html">← Inertia</a><a href="../dark-matter-sits-still/dark-matter-sits-still.html">Clumping →</a></nav><div class="back"><a href="../dark-matter-overview/dark-matter-overview.html#series">All articles</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></div></div></footer></body></html>

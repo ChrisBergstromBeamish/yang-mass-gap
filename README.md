@@ -131,8 +131,8 @@ The calculations of Section 6 (the Python checks, the Lean files and their resul
 ## Section 7: Tie it all together
 
 7.1. **Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/mass-gap/MassGap.html).
-   - Particles we cannot observe are not required to meet the Yang–Mills mass gap.
-   - All particles that we can observe need a quantity in the what internal space, with one exception: light ([6.4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html)).
+   - A dark sector can coexist with a gap in a separate pure Yang–Mills theory. A dark state inside the target physical state space counts towards its gap. If the sectors interact, a proof for the separate system needs a new argument before it applies to the coupled one ([6.10](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html)).
+   - All particles that we can observe need a quantity in the what internal space, with one exception: light. In our picture a photon in flight has no occupied internal matter pattern ([6.0](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html#light)), and it can still pass the test for entry into a receiver ([6.4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html#entry)).
    - As such, there is a minimum value for the Yang–Mills mass gap.
 
 The seven reference documents of 7.1 (each is also inside 7.1):

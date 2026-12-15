@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e2539">
+<title>What still acts outside the view? · Cosmology · Part IX</title><meta name="description" content="A photon our detector misses can still warm something nearby. The heat can tell us about the flash long after the light is gone.">
+<style>*{box-sizing:border-box}
+:root{--ink:#112e43;--deep:#0e2539;--tint:#1a3a50;--line:#ced8d6;--paper:#fdfbf6;--white:#fffcf6;--dim:#496071;--sea:#006a60;--accent:#95401b;--lt:#a5e9d8;--gold:#ffc492;--ice:#e9f3f0;--sand:#fbefdf;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:5rem}.chapter:focus,.open:focus,.reading:focus,.cover:focus,.status:focus,.catalog>[tabindex="-1"]:focus{outline:none}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.63 var(--ser);overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+a{color:var(--sea);text-underline-offset:.17em;text-decoration-thickness:1px}a:hover{color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cf7848;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1160px,calc(100% - 86px));margin-inline:auto}.measure{width:min(778px,calc(100% - 86px));margin-inline:auto}
+header{background:var(--deep);color:var(--white)}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #375468;gap:1em;padding:18px 0;font:600 14px/1.4 var(--sans);letter-spacing:.01em}
+.top a,.kicker a{color:var(--lt);text-decoration:none}.top a:hover,.kicker a:hover{text-decoration:underline}
+.top .brand{display:flex;align-items:center;gap:11px;color:#d9e7ea}.brand svg{flex-shrink:0}.top .toplinks{display:flex;gap:20px;align-items:center}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(36px,5vw,76px);align-items:center;padding:40px 0 44px}
+.kicker,.little,.parts,.which{font:700 12px/1.37 var(--sans);letter-spacing:.136em;text-transform:uppercase}
+.kicker{color:var(--gold)}.little{color:var(--sea)}.which{color:var(--accent)}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.032em;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(43px,4.45vw,64px);line-height:1.045;margin:19px 0}.cover h1{font-size:clamp(54px,5.7vw,82px)}
+h2{font-size:clamp(31px,3.2vw,43px)}h3{font-size:clamp(25px,2.45vw,31px)}h4{font:650 1em/1.37 var(--sans);letter-spacing:0}
+.deck{font-size:clamp(19px,1.55vw,23px);color:#e1ecf4;line-height:1.49;max-width:32em}.deck b,.deck strong{color:var(--lt)}
+.hero .start{display:inline-block;margin:24px 18px 0 0;padding:12px 20px;text-decoration:none;font:650 15px/1.4 var(--sans);border-radius:5px;background:var(--lt);color:#10283b}
+.hero .start:hover{background:var(--white)}.flat{font:600 14px/1.4 var(--sans);color:var(--gold);display:inline-block}
+.plate{min-width:0;position:relative}.plate svg{width:100%;display:block;font-family:var(--sans);max-height:250px}
+.widget{background:#15354c;border:1px solid #395569;border-radius:11px;padding:18px 24px 15px;box-shadow:0 14px 28px #05172822;color:#f6f5ee}
+.widget figcaption{font:15px/1.44 var(--sans);color:#dbedf2;border-top:1px solid #436376;padding-top:11px;min-height:56px}
+.parameters{margin:8px 0 11px}.control{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.32 var(--sans);align-items:center}
+.control output{font-variant-numeric:tabular-nums;color:var(--gold);font-size:17px;white-space:nowrap}
+input[type=range]{appearance:none;display:block;cursor:pointer;background:transparent;width:100%;height:29px;padding:0;margin:2px 0 0;border:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,#93decf var(--f,50%),#506f80 var(--f,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:3px solid var(--deep);outline:1px solid var(--lt);border-radius:50%;background:var(--lt);margin-top:-6px}
+input[type=range]::-moz-range-track{height:5px;background:#506f80}input[type=range]::-moz-range-thumb{background:var(--lt);border-radius:50%;border:3px solid var(--deep)}
+.pathbar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0e293108;z-index:9;font-family:var(--sans)}
+.paths{display:flex;justify-content:center;align-items:stretch;gap:12px;max-width:1050px;margin:auto;padding:0 16px}
+.paths a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;font-size:15px;font-weight:600;padding:15px 4px;line-height:1.24}
+.paths a:hover{background:var(--ice)}.paths span{display:block}.paths a[aria-current]{border-color:var(--sea);color:var(--sea)}.paths i{font:600 15px/1 var(--sans);width:30px;height:30px;border:1px solid #acc3be;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--sea)}
+.paths a[aria-current] i{background:var(--sea);color:white;border-color:var(--sea)}
+.pageBody{padding-top:48px}.reading h2,.open h2{margin-top:.35em;margin-bottom:.52em}
+.reading p,.reading ul,.reading ol,.open p,.reading aside,.reading hr{margin:1.05em 0}
+.reading h3,.reading h4,.open h3{margin-top:1.27em;margin-bottom:.5em}
+.reading h3+p,.reading h4+p{margin-top:.55em}
+.reading>p:first-of-type{font-size:1.15em;line-height:1.53}.pathmath>p:first-of-type{font-size:1em}
+strong{font-weight:650}
+.reading li,.open li{margin:.43em 0}li::marker{color:var(--sea)}ul,ol{padding-left:1.32em}
+.reading aside{background:var(--ice);border-left:4px solid #388a7d;padding:18px 22px}.reading aside p:first-child{margin-top:0}.reading aside p:last-child{margin-bottom:0}
+.eq{font:1.07em/1.66 "Cambria Math",Cambria,Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:1.2em 0;padding:.76em 1.06em;background:#eaf1f4;border-left:3px solid #58829b;border-radius:0 5px 5px 0}
+.eq strong,.eq b{color:#005c56}
+sub,sup{line-height:0;font-size:.74em}
+.scroll{margin:1.38em 0;overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;text-align:left;background:#fff;font:16px/1.44 var(--sans);font-variant-numeric:tabular-nums}
+td,th{padding:12px;border:1px solid #cad8d9;vertical-align:top;overflow-wrap:normal}
+th{font-weight:650;background:#e1eeeb;color:#0d4345}tbody tr:nth-child(even){background:#f4f8f8}
+caption{color:var(--dim);font-size:14px;margin-bottom:10px;text-align:left}
+.open{background:var(--sand);padding:24px 30px 26px;margin:2.3em 0 1.5em;border-top:3px solid #bb6b43}
+.open h2{font-size:1.55em}.open p{font-size:.95em}.open p:last-child{margin-bottom:0}
+.sources{padding:1.3em 0 1.6em;border-top:1px solid var(--line);font:15px/1.6 var(--sans);color:var(--dim)}
+.sources h2{font:650 18px/1.42 var(--sans);letter-spacing:0;color:var(--ink);margin-bottom:.7em}
+.sources li{margin-bottom:.6em}.footnav{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:28px 0 45px;border-top:1px solid var(--line)}
+.footnav a{text-decoration:none;font-size:1.1em;line-height:1.28}.footnav a:hover{text-decoration:underline}.footnav a:last-child{text-align:right}.footnav span{display:block;font:650 13px/1.5 var(--sans);color:var(--dim);margin-bottom:6px}
+.signoff{background:var(--deep);color:#c2dce6;padding:26px 0;font:14px/1.5 var(--sans)}.signoff .shell{display:flex;justify-content:space-between;gap:20px}.signoff a{color:var(--lt)}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.18em}
+.introline{padding:29px 0;border-bottom:1px solid var(--line);font:16px/1.58 var(--sans);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.introline strong{color:var(--sea)}
+.catalog{width:min(1030px,calc(100% - 86px));margin-inline:auto}.catalog>h2,.status>h2{margin-top:.26em;margin-bottom:.43em}.catalog>.little,.status>.little{padding-top:54px}
+.parts{display:flex;gap:12px;align-items:center;margin-top:42px;padding-bottom:14px;color:var(--sea);border-bottom:2px solid #115b5d}
+.entries{display:grid;grid-template-columns:1fr;gap:0}
+.entry{padding:27px 0 30px;display:grid;grid-template-columns:54px minmax(0,1.15fr) minmax(235px,.96fr);gap:23px;border-bottom:1px solid var(--line)}
+.num{font:normal 32px/1.12 var(--ser);letter-spacing:-.05em;color:var(--sea)}.entry h3{font-size:26px}.entry h3 a{color:var(--ink);text-decoration:none}.entry h3 a:hover{color:var(--sea);text-decoration:underline}
+.entry p{color:#395264;font-size:17px;line-height:1.48;margin-top:.63em;max-width:50ch}
+.routes{display:flex;flex-direction:column;gap:8px}.routes a{color:var(--dim);font:15px/1.39 var(--sans);display:flex;gap:10px;align-items:flex-start;text-decoration:none}.routes b{color:var(--sea);font-size:13px;margin-top:1px;width:14px;flex-shrink:0}
+.routes a:hover span{text-decoration:underline;color:var(--sea)}.routes a:last-child b{color:var(--accent)}
+.status{padding-bottom:42px}.status p{margin-bottom:1em}.status h3{margin:.9em 0 .5em}
+.tinyNav{font:600 15px/1.33 var(--sans);display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:1.2em}
+.status .check{display:grid;grid-template-columns:9em 1fr;gap:.8em;align-items:baseline;font:16px/1.52 var(--sans);padding:17px 0;border-top:1px solid var(--line)}
+.check b{color:var(--sea)}.check.bad b{color:var(--accent)}
+.sheetNo{display:none}.chapJump{display:flex;justify-content:space-between;gap:8px;font:600 15px/1.4 var(--sans);margin-top:2em}
+.chapJump a:last-child{margin-left:auto;text-align:right}.sameRoute{margin-top:1.5em;padding:16px 19px;font:600 15px/1.5 var(--sans);text-align:center;background:var(--ice);border-radius:5px}.sameRoute a{text-decoration:none}.sameRoute a:hover{text-decoration:underline}
+#toc,#findings{scroll-margin-top:0}.nojsNav{padding:12px;background:#f7ecdb;text-align:center;color:var(--ink);font:15px/1.5 var(--sans)}
+@media(max-width:1000px){.hero{gap:30px;grid-template-columns:1fr 1fr}.shell,.catalog{width:calc(100% - 54px)}.hero h1{font-size:45px}.widget{padding:16px}.control,.widget figcaption{font-size:14px}.entry{gap:16px;grid-template-columns:43px 1fr 1fr}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.hero h1{font-size:clamp(40px,7.2vw,53px)}.deck{font-size:21px}.plate{width:min(100%,510px);margin:auto}.paths{gap:5px}.paths a{font-size:14px;gap:6px}.introline{gap:12px;font-size:14px}.entry{grid-template-columns:42px 1fr}.entry .routes{grid-column:2}.top .toplinks{gap:12px}.measure{width:calc(100% - 54px)}}
+@media(max-width:580px){body{font-size:17.5px}.catalog,.shell,.measure{width:calc(100% - 36px)}.hero{gap:21px;padding:24px 0 27px}.hero h1{font-size:clamp(36px,9.2vw,45px);margin:.38em 0}.cover h1{font-size:clamp(40px,10.4vw,52px)}.deck{font-size:18px}.top{font-size:12px;padding:13px 0}.top .brand{gap:6px}.top .brand svg{width:22px}.top .toplinks{gap:11px}.desktop{display:none}.kicker,.little,.which,.parts{font-size:11px;letter-spacing:.1em}.widget{padding:12px 13px}.widget figcaption,.control{font-size:13.5px}.widget figcaption{min-height:auto}.control output{font-size:15px}.hero .start{margin:19px 13px 0 0;padding:10px 14px;font-size:14px}.flat{font-size:13px}.paths{gap:0;padding:0 3px}.paths a{flex-direction:column;font-size:12px;text-align:center;padding:10px 1px 9px;gap:5px}.paths i{width:25px;height:25px;font-size:13px}.pathbar{top:0}.pageBody{padding-top:32px}.reading>p:first-of-type{font-size:1.11em}.pathmath>p:first-of-type{font-size:1em}.reading h2,.status h2,.catalog h2{font-size:29px}.reading h3{font-size:24px}.eq{padding:12px 13px;font-size:1.025em}.open{padding:19px 17px;margin-top:25px}.open h2{font-size:25px}.scroll table{font-size:14px}td,th{padding:8px}.sources{font-size:14px}.introline{grid-template-columns:1fr;gap:9px;padding:20px 0}.catalog>.little,.status>.little{padding-top:33px}.parts{margin-top:25px}.entry{gap:13px;grid-template-columns:30px minmax(0,1fr);padding:23px 0}.entry h3{font-size:23px}.entry p{font-size:16px}.num{font-size:24px}.routes a{font-size:14px}.routes{gap:10px}.status .check{grid-template-columns:1fr;gap:.36em}.signoff{font-size:12px}.footnav{gap:20px}.footnav a{font-size:17px}.chapJump{font-size:14px}.signoff .shell{flex-wrap:wrap}}
+@media print{@page{margin:16mm}body{font-size:11.5pt;line-height:1.43;background:white;color:black}header,.hero,.deck,.kicker,.hero .kicker{background:white;color:black}.hero h1,.cover h1{font-size:27pt}.deck{font-size:13pt}.hero{display:block;padding:0}.shell,.catalog,.measure{width:100%;max-width:none}.reading[hidden],.printall article[hidden]{display:block!important}.readAll article{display:block!important}article+article,article:first-of-type{break-before:page}body:not(.printall) article:first-of-type{break-before:auto}.reading{margin-top:22px}.reading .little{display:block}
+.sameRoute,.widget,.cover .plate,.top,.pathbar,.signoff,.chapJump,.footnav,.flat,.start,.tinyNav,.hero .start{display:none!important}.entry,.eq,tr,.open,figure,aside{break-inside:avoid}h2,h3,h4{break-after:avoid}.introline,.entry,.status .check{font-size:10pt;gap:12px}.entry p,.routes a{font-size:10pt}.entry h3{font-size:15pt}.entry{padding:12px 0}.catalog>.little,.status>.little{padding-top:26px}.reading h2,.open h2{font-size:20pt}.reading h3{font-size:15pt}.reading,.pageBody{padding-top:6px}table,.sources{font-size:9.2pt}.scroll{overflow:visible}.sources a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;color:#434343;overflow-wrap:anywhere}.open,.eq{background:white;border:1px solid #b4c3c0}.open{padding:12px}.reading section{break-inside:auto}}
+</style></head><body>
+<noscript><div class="nojsNav">All paths appear below. Open in a browser with JavaScript for the sliders and reading tabs.</div></noscript>
+<main><article class="chapter" id="p80">
+<header><div class="shell top"><a class="brand" href="index.html#home"><svg width="31" height="24" viewBox="0 0 32 26" aria-hidden="true" fill="none"><path d="M1 5H31A15 15 0 0 1 1 5Z" stroke="#94dfd0" stroke-width="1.6"/><path d="M3 18L16 5L29 18M6 14H26" stroke="#ffbf86" stroke-width="1.3"/><circle cx="16" cy="5" r="2.6" fill="#fff"/></svg><span><span class="desktop">Geometry, Granularity and Collapse &nbsp; / &nbsp; </span>Part IX</span></a><nav class="toplinks" aria-label="Series navigation"><a href="79.html" aria-label="Previous article">← 79</a><a href="index.html#toc">Contents</a><a href="81.html" aria-label="Next article">81 →</a></nav></div>
+<div class="hero shell"><div><p class="kicker">Article 80 &nbsp; / &nbsp; Lasting evidence</p><h1>What still acts outside the view?</h1><p class="deck">A photon our detector misses can still warm something nearby. The heat can tell us about the flash long after the light is gone.</p></div><figure class="plate widget" data-figure="80" aria-labelledby="lbl80"><svg viewBox="0 0 460 222" aria-hidden="true" focusable="false"><text x="10" y="23" font-size="16" font-weight="500" fill="#cae0e9" text-anchor="start">Reading after the flash</text><text x="450" y="23" font-size="18" font-weight="650" fill="#fffaf1" text-anchor="end">±0.637 eV</text><path d="M230 40L230 177" stroke="#90adbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M20 139L440 139" stroke="#426177" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M188.8235294117647 43L188.8235294117647 172" stroke="#cae0e9" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><path d="M230 139L177.5 139" stroke="#ffc492" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="177.5" cy="139" r="6" fill="#ffc492" stroke="none" stroke-width="1.8"/><text x="445" y="144" font-size="15" font-weight="500" fill="#ffc492" text-anchor="end">Right warmed</text><path d="M20 75L440 75" stroke="#426177" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M271.1764705882353 43L271.1764705882353 172" stroke="#cae0e9" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><path d="M230 75L282.5 75" stroke="#99e4d5" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="282.5" cy="75" r="6" fill="#99e4d5" stroke="none" stroke-width="1.8"/><text x="15" y="80" font-size="15" font-weight="500" fill="#99e4d5" text-anchor="start">Left warmed</text><text x="230" y="206" font-size="16" font-weight="600" fill="#cae0e9" text-anchor="middle">Dashed marks at −0.50 and +0.50 eV</text></svg>
+<div class="parameters"><div class="control"><label id="lbl80" for="in80">Time since the flash in half-lives</label><output for="in80">2.00</output></div>
+<input aria-describedby="ex80" id="in80" type="range" min="0" max="6" step="0.05" value="2" style="--f:33.3333%" disabled></div>
+<figcaption aria-live="polite" id="ex80">Enough of the difference survives to tell which side warmed. The thermometer needs 19.61% of the deposit. After this delay 25.00% remains.</figcaption></figure></div></header>
+<nav class="pathbar" aria-label="Reading paths"><div class="paths"><a data-show="plain" href="#p80-plain"><i>A</i><span>In plain words</span></a><a data-show="physics" href="#p80-physics"><i>B</i><span>The physics</span></a><a data-show="math" href="#p80-math"><i>C</i><span>The math</span></a><a data-show="gap" href="#p80-gap"><i>?</i><span>Open question</span></a></div></nav>
+<div class="measure pageBody">
+<section class="reading pathplain" id="p80-plain" data-route="plain"><div class="little">A &nbsp; / &nbsp; In plain words</div><h2>The photon can warm a detector that never counts it</h2>
+<p>A photon can miss our test and still change matter. If we can read the change later, we get a second chance to learn what happened.</p>
+<p>Imagine two tiny pieces of metal, one on the left and one on the right. Each warms a little when it absorbs light. We’ve set the counter to report individual flashes only if they deliver at least 3.40 electron volts. A separate thermometer tells us how much heat the two pieces hold between them.</p>
+<h3>Which side did the light hit?</h3>
+<p>In both versions of the experiment a 5.10 electron volt photon hits a separate reference detector. It counts. A second photon brings 2.55 electron volts. In one version it hits the left piece. In the other it hits the right.</p>
+<p>What can we tell from our instruments? We have the same single count. We also see the same rise in the combined heat. If the pieces cool at the same rate, we can keep watching the thermometer for as long as we like and we still won’t know which side the second photon hit.</p>
+<p>Now give us the two temperatures separately. If the left piece is warmer, we know where to look. We can even work out how long we have to ask the question.</p>
+<p>Suppose each piece gives up half its extra heat every minute. After two minutes the warmer one still holds about 0.64 electron volts extra. After three minutes it holds about 0.32. An instrument that needs a difference of 0.50 can tell the two stories apart at two minutes. If we wait until the third minute for our first separate reading, we’ve missed our chance with that instrument.</p>
+<h3>Which clock starts when?</h3>
+<p>Suppose the smaller photon started with 10.2 electron volts a light-minute away. It spent one minute in flight. In the rule we’re testing, we count both that minute and the light-minute it travelled to work out how much energy arrives. Choose the scale so a quarter gets here. That gives our 2.55 electron volts.</p>
+<p>Two minutes after the hit, the original flash is three minutes old. Its starting point is still one light-minute away. A direct flash arriving now from three minutes ago would have to come from three light-minutes away. What connects us to the earlier flash is the heat still in the metal. Only the last two minutes count toward its cooling. The thermometer needs about a fifth of the deposited energy. After two minutes a quarter remains, and after three only an eighth. Applying the light’s energy rule to the whole three-minute journey would predict no usable signal in this example. The metal still holds enough to tell us which side warmed.</p>
+<h3>Where did the energy go?</h3>
+<p>The light brought 7.65 electron volts in either story. The counter included 5.10 and missed 2.55. As the metal cools, the surroundings take the heat. Changing the counter setting alone moves no heat at all. If we added up only the counted light, we’d be short by 2.55 electron volts before the metal even began to cool.</p>
+<p>Our model proposes that one collapse selects an outcome across the whole observable domain, all the way into the past and future. Even on that premise we still need something like the warmer piece of metal to tell which outcome occurred. The premise gives us no cooling time and no guarantee that a readable difference survives.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p80-physics">The physics →</a></nav><div class="sameRoute"><a href="81.html#p81-plain">Read on in plain words &nbsp; · &nbsp; Article 81 →</a></div></section>
+<section class="reading pathphysics" id="p80-physics" data-route="physics"><div class="little">B &nbsp; / &nbsp; The physics</div><h2>What survives depends on what we measure</h2>
+<p>A limit on direct registration leaves other interactions open. A photon delivering 2.55 eV falls below a 3.40 eV one-photon ionization threshold. An absorber can still convert its energy to heat. <a href="https://doi.org/10.1063/1.121984">Cabrera and colleagues</a> measured individual optical photons with tungsten sensors. The following example uses ideal heat flow and a chosen electronic threshold so we can isolate the information in each reading.</p>
+<p>Compare two possible histories. In each, a reference detector receives a 5.10 eV photon. One of two identical absorbers receives a 2.55 eV photon at a fixed time. Exchange left and right between the histories. Let the observer have every pulse above 3.40 eV and the entire time series of the excess thermal energy summed over the pair. Assume equal initial temperatures, equal thermal links to a common bath and no other accessible readings.</p>
+<p>All permitted data are invariant under the exchange. Here the observer has access to only part of the physical state. In particular, the thermal signal establishes that energy reached the pair even though the pulse counter missed it. The location remains undetermined. A later reading of the energy difference changes sign under exchange and resolves the location if the contrast exceeds the instrument floor. The inference uses the known alternatives. An unmonitored local heater could produce the same signal.</p>
+<h3>Follow the two parts of the path</h3>
+<p>At reception the direct photon has travelled r in time f = r/c in the laboratory frame. For the positive distance d² = L² + (r/c)² with lookback L, its arrival energy is ES(√2 f) = E/g. Choose E = 10.2 eV and g = 4. The counter needs 3.40/10.2 = 1/3 of the original energy, while the photon delivers 1/4. It falls short for that channel. The absorber can still take up the full 2.55 eV on arrival.</p>
+<p>Read the heat after a further delay t. The original emission now has L = f + t, so r &lt; cL. The earlier event can influence this reading through the deposit. With thermal half-life b the contrast has magnitude ES(√2 f) 2<sup>−t/b</sup>. A universal rule for the endpoints would assign ES(√[(f + t)² + f²]) instead. Varying the conductance changes b at fixed endpoints. This is a way to tell whether the stored trace needs a separate response.</p>
+<h3>How much does the collapse premise tell us?</h3>
+<p>In the <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html#s1">proposed model</a>, one collapse applies to the observable domain at every time from −∞ to +∞. An outcome specifies a whole history, including correlations between the earlier photon and the later apparatus. This says where the rule applies. To predict a reading we still need a law for how the two histories differ locally and a rate for the survival of that difference.</p>
+<p>In a sky survey the equivalent question is whether an earlier flash changed matter whose light reaches us today. For example, we could look for a change in the fraction of atoms ionized in a cloud. We would need the initial state, later illumination, recombination rate and a way to measure the fraction. Reconstructing the flash date would also require a clock. The cloud’s spectral shift alone does not tell us the time between the flash and the moment the cloud emitted the light we now receive. An excess of ions alone leaves several possible histories.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p80-plain">← In plain words</a><a href="#p80-math">The math →</a></nav><div class="sameRoute"><a href="81.html#p81-physics">Continue with the physics &nbsp; · &nbsp; Article 81 →</a></div></section>
+<section class="reading pathmath" id="p80-math" data-route="math"><div class="little">C &nbsp; / &nbsp; The math</div><h2>A sum hides the impact site and a difference can recover it</h2>
+<p>Two histories with identical permitted data cannot be distinguished by any function of those data. We can construct such a pair and calculate exactly when a further measurement separates them.</p>
+<h3>Fix the frame and the available readings</h3>
+<p>Use the laboratory frame throughout. At lookback L and spatial separation r let D² = r² + c²L² and d = D/c. For direct light arriving at the instant of absorption, L = r/c and qᵢ = EᵢS(√2 L) = Eᵢ/gᵢ, where qᵢ is arrival energy, Eᵢ emitted energy and gᵢ = 1 + zᵢ. Put Iᵢ = 1 for qᵢ ≥ 3.40 eV and zero otherwise. Assume perfect counting above threshold. Sum over all arrivals, including the ones we miss. The incoming energy divides exactly as</p>
+<div class="eq">Σ qᵢ = Σ Iᵢqᵢ + Σ(1 − Iᵢ)qᵢ<br>= 5.10 eV + 2.55 eV = 7.65 eV.</div>
+<p>The pulse list gives the 5.10 eV term. To recover the other 2.55 eV we need the known inputs or an independent measurement, here the rise in total heat. A separate reference detector absorbs the larger photon in both trials. The smaller photon deposits q = 2.55 eV in the left or right absorber at time zero. Assume complete thermalization, equal constant heat capacities C, conductance G &gt; 0 from each absorber to a fixed-temperature bath, no mutual heat flow and negligible readout loading. With xᵢ = C(Tᵢ − T<sub>bath</sub>), linear heat flow gives</p>
+<div class="eq">dxᵢ/dt = −G(Tᵢ − T<sub>bath</sub>) = −(G/C)xᵢ,<br>xᵢ(t) = xᵢ(0) 2<sup>−t/b</sup>, &nbsp; b = (C/G) ln 2.</div>
+<p>Here b is the time to lose half the excess energy. Set w = 2<sup>−t/b</sup>. The data include the complete above-threshold pulse list and the sum U = x<sub>L</sub> + x<sub>R</sub>. Consider adding a measurement of Δ = x<sub>L</sub> − x<sub>R</sub>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table><thead><tr><th>History</th><th>Initial energies</th><th>Counted pulse</th><th>U(t)</th><th>Δ(t)</th></tr></thead>
+<tbody><tr><td>Left hit</td><td>(q, 0)</td><td>5.10 eV</td><td>qw</td><td>+qw</td></tr>
+<tr><td>Right hit</td><td>(0, q)</td><td>5.10 eV</td><td>qw</td><td>−qw</td></tr></tbody></table></div>
+<p>The permitted readings coincide for every t ≥ 0. Any estimator given those readings must return the same answer for both histories, so it must fail on at least one if asked to identify the side with certainty. Unequal thermal time constants would break the equality even in U(t).</p>
+<h3>How long can the second channel help?</h3>
+<p>Let it return the sign of Δ if |Δ| ≥ δ and a blank otherwise. Take 0 &lt; δ ≤ q. Solving qw ≥ δ gives</p>
+<div class="eq">t ≤ b log₂(q/δ) ≈ 2.35 b &nbsp; for δ = 0.50 eV.</div>
+<p>There are two consistent ways to form the ratio for the thermometer. With the deposit q as input, compare the surviving fraction w with the required δ/q. With the original emitted photon energy E as input, compare both quantities relative to E.</p>
+<div class="eq">w ≥ δ/q ⇔ s<sub>heat</sub> = (q/E)w ≥ η<sub>heat</sub> = δ/E.</div>
+<p>At 2b with E = 10.2 eV the fractions are w = 0.25 against δ/q ≈ 0.1961, or s<sub>heat</sub> = 0.0625 against η<sub>heat</sub> ≈ 0.0490. Both tests pass. Mixing one numerator’s reference energy with the other’s would give a false failure.</p>
+<p>At 2b the signals are ±0.6375 eV. At 3b both ±0.31875 eV signals give blanks. Doubling sensitivity by halving δ buys exactly one more half-life. A stored earlier reading would be another channel. The model assumes a sharp floor and no noise.</p>
+<p>Integrating the heat current gives the bath q(1 − w). At 2b the pair and bath hold 0.6375 + 1.9125 = 2.55 eV extra. Include the reference detector and its surroundings to recover 7.65 eV. We’ve counted each deposit once. Any external work to run or reset a real instrument must enter separately.</p>
+<h3>Test a common law for flight and storage</h3>
+<p>Let f be the flight time of the lower-energy deposit. At the later reading the original event has coordinates (r/c,L) = (f,f + t) in time units. If the same decreasing S applied across the whole path with threshold δ and S(h) = δ/E, the radius test would give</p>
+<div class="eq">f² + (f + t)² ≤ h² &nbsp; ⇔ &nbsp; t ≤ √(h² − f²) − f</div>
+<p>for f ≤ h/√2. Test this against the thermal prediction. Use S(d) = √(1 − d²/H²) through H and zero beyond. Set f = b = 1 minute, E = 10.2 eV and H = √(32/15) minutes. Then S(√2 f) = 1/4, so q = 2.55 eV. At t = 2 minutes the endpoint distance in time units is √10 minutes, already beyond H. A universal endpoint rule predicts zero, while the heat equation gives 0.6375 eV. Both predictions used exactly the same energy at impact. A common response for different channels needs a physical justification.</p>
+<h3>How far can we carry the result?</h3>
+<p>For a cloud, let t measure the elapsed time in the cloud from the initial disturbance to the emission we sample. Let y be the difference in ionized fraction between two histories. Suppose subsequent conditions give the same linear relaxation law in both, with no new differential forcing. If dy/dt = −Γ(t)y and the observable difference must reach y<sub>min</sub> &gt; 0, separation of variables gives</p>
+<div class="eq">|y(t)| = |y(0)| exp[−∫₀<sup>t</sup> Γ(u) du],<br>|y(t)| ≥ y<sub>min</sub> ⇔ ∫₀<sup>t</sup> Γ(u) du ≤ ln(|y(0)|/y<sub>min</sub>).</div>
+<p>Even a starting contrast ten times the detection floor survives only through an integrated rate of ln 10 ≈ 2.30. This bound assumes a nonzero initial contrast and Γ ≥ 0. The proposed all-time domain of collapse supplies neither Γ nor the initial contrast. We need the actual conditions in the cloud to estimate them.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p80-physics">← The physics</a><a href="#p80-gap">Open question →</a></nav><div class="sameRoute"><a href="81.html#p81-math">Continue with the math &nbsp; · &nbsp; Article 81 →</a></div></section>
+<section class="open" id="p80-gap" data-route="gap"><div class="which">Open question &nbsp; / &nbsp; 80</div>
+<h2>How long does a particular trace remain readable?</h2>
+<p>Calibrate each absorber with known deposits, then randomize the illuminated side and conceal it from the analyst. Compare guesses from the summed signal with guesses from the difference at increasing delays. A reliable advantage from the sum alone would expose an asymmetry. The measured error rates would replace the ideal sharp deadline. A different redshift formula could change the predicted energy deposited in a cloud. Once that deposit is fixed, how long the cloud preserves the trace depends on the conditions in the cloud. Measure those separately.</p>
+</section>
+<section class="sources" id="p80-sources" data-route="gap">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/bf3aae595882a8a52ee9d6c9bbb64b6d5e579201/docs/cosmo-unregistered-amounts/SPEC.md">The project’s treatment of unregistered energy</a> asks which physical effects remain when direct registration fails.</li>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html#s1">Collapse across the whole history</a> states the model’s proposed domain and distinguishes the outcome from the local reading.</li>
+<li><a href="https://doi.org/10.1063/1.121984">Cabrera et al., Applied Physics Letters 73, 735–737 (1998)</a> demonstrate optical single-photon detection. The minute-long example and chosen thresholds here are illustrative.</li>
+</ul>
+</section>
+<nav class="footnav" aria-label="Continue reading"><a href="79.html"><span>← Article 79</span>Whose beginning is it?</a><a href="81.html"><span>Article 81 →</span>What happens when we add time to a sphere?</a></nav></div><footer class="signoff"><div class="shell"><span>Cosmology &nbsp; · &nbsp; Part IX &nbsp; · &nbsp; December 2026</span><button data-print="one">Print this article</button><a href="#p80" class="topLink">Back to top ↑</a></div></footer></article></main><script>
+/* Each figure has a static copy in the document. Input values use the units printed by each control. */
+const LAB={
+77:['Wavelength stretch',1,8,.05,4],
+78:['Recession speed as a fraction of c',0,.99,.01,.6],
+79:['Highest available photon energy',3.4,40.8,.1,10.2],
+80:['Time since the flash in half-lives',0,6,.05,2],
+81:['Lookback as a fraction of five years',0,1,.001,.8],
+82:['Time forward from the tip',.01,1,.001,.1],
+83:['Wavelength stretch',1,6.1,.05,2],
+84:['Radius of the region in units of cH',0,.7,.005,.5],
+85:['Temperature offset on each side',0,3,.01,1],
+86:['Share of the gas processed',0,100,.01,37.42],
+87:['DESI measurement',0,4,1,0],
+88:['Observation year',1000,1001,1,1000]};
+const mint='#99e4d5', gold='#ffc492',soft='#cae0e9', dim='#90adbf',ink='#102b41',white='#fffaf1',grid='#426177';
+const fixed=(v,k=2)=>Number(v).toFixed(k),pct=(v,k=1)=>fixed(v*100,k)+'%',sqrt=x=>Math.sqrt(Math.max(0,x));
+const val=(x,y,t,sz=15,col=soft,a='start',wt=500)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="'+wt+'" fill="'+col+'" text-anchor="'+a+'">'+t+'</text>';
+const path=(d,col=mint,w=2,dot='')=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+(dot?'stroke-dasharray="'+dot+'"':'')+'/>';
+const ln=(x,y,X,Y,col=grid,w=1,dot='')=>path('M'+x+' '+y+'L'+X+' '+Y,col,w,dot);
+const circle=(x,y,r,col,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="1.8"/>';
+const bar=(x,y,w,h,col=mint)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" rx="3" fill="'+col+'"/>';
+const series=(n,p)=>Array.from({length:n+1},(_,i)=>(i?'L':'M')+p(i/n).map(x=>fixed(x,3)).join(' ')).join('');
+const desc=(y,t,col=mint)=>val(230,y,t,16,col,'middle',600);
+const pair=(y,label,result,frac,col=mint)=>val(10,y,label,16,soft)+val(450,y,result,17,col,'end',650)+bar(10,y+12,440,11,grid)+bar(10,y+12,440*frac,11,col);
+const dotray=(a,b,r,col)=>ln(a-r,b,a+r,b,col,1.5)+ln(a,b-r,a,b+r,col,1.5)+circle(a,b,r*.4,col);
+function calc(n,v){
+ let svg='',value='',result='',key=0;
+ if(n===77){
+  const E=10.2/v;
+  svg=val(10,24,'Arrives · '+pct(1/v,2),16)+val(450,24,fixed(E)+' eV',21,white,'end',650);
+  for(let j=2;j<=3;j++){
+   let t=13.6/(j*j),y=72+(j-2)*69,yes=E>=t-1e-10,m=10+t*440/10.2;
+   svg+=val(10,y,'Level '+j+' needs '+fixed(t)+' eV · '+pct(t/10.2,2),16)+val(450,y,yes?'Enough energy':'Falls short',16,yes?mint:gold,'end',650);
+   svg+=bar(10,y+12,440,14,grid)+bar(10,y+12,440/v,14,yes?mint:gold)+ln(m,y+5,m,y+32,white,3)
+  }
+  svg+=desc(209,'Each bar spans the original 10.2 eV',dim);
+  value=fixed(v)+'×';key=E;result=E>=3.4-1e-10?'Both atoms have enough energy to release the electron.':E>=13.6/9-1e-10?'Only the atom prepared on level 3 can release its electron.':'Neither atom gets enough energy from this photon.';
+  result+=' The photon delivers '+pct(1/v,2)+' of its original energy. Levels 2 and 3 need 33.33% and 14.81% respectively.';
+ }
+ if(n===78){
+  let g=Math.sqrt((1+v)/(1-v));
+  for(let i=0;i<2;i++){
+   let f=i?g:1,c=i?gold:mint,y=60+92*i;
+   svg+=val(10,y-30,i?'At the receiver':'At the source',16,soft)+val(448,y-30,fixed(f)+' s between pulses',16,c,'end',620)+ln(10,y+8,449,y+8,grid);
+   for(let x=15;x<=447;x+=30*f)svg+=path('M'+(x-4)+' '+(y+8)+'l4 -23 4 23',c,2.7);
+  }
+  svg+=desc(211,'Same 14.4 seconds on each local clock',dim);
+  value=fixed(v)+'c';result='A one-second pulse spacing arrives as '+fixed(g)+' seconds. The wavelength stretches by the same factor. A 10.2 eV photon brings '+fixed(10.2/g,3)+' eV, or '+pct(1/g,2)+' of its original energy.';key=g;
+ }
+ if(n===79){
+  for(let i=0;i<2;i++){
+   let d=sqrt((1-(13.6/(2+i)**2/v)**2)/2),y=25+76*i,c=i?gold:mint;
+   svg+=val(10,y,'Level '+(i+2),16,c)+val(450,y,'Direct limit '+pct(d,2)+' of H',17,c,'end',650)+ln(10,y+27,450,y+27,grid,1);
+   for(let [a,b] of [[.1,.2],[.4,.5],[.60,.69]]){
+    let k=440/.72;
+    svg+=bar(10+a*k,y+19,(b-a)*k,16,grid)+bar(10+a*k,y+19,(Math.min(d,b)-a)*k,16,c)
+   }
+   let x=10+d*440/.72;
+   svg+=ln(x,y+11,x,y+44,white,2.5);
+   if(!i)key=d
+  }
+  svg+=val(10,172,'Today',14,dim)+val(450,172,'72% of H ago',14,dim,'end')+desc(209,'Colour shows usable parts of three windows',soft);
+  value=fixed(v,1)+' eV';result='Levels 2 and 3 need '+pct(3.4/v,2)+' and '+pct((13.6/9)/v,2)+' of this energy. White marks give the direct limits. The time-only limits are '+pct(sqrt(1-(3.4/v)**2),2)+' and '+pct(sqrt(1-(13.6/9/v)**2),2)+' of H. Reaching them would require lasting local evidence.';
+ }
+ if(n===80){
+  let q=2.55*Math.pow(.5,v),pass=q>=.5;
+  svg=val(10,23,'Reading after the flash',16)+val(450,23,'±'+fixed(q,3)+' eV',18,white,'end',650)+ln(230,40,230,177,dim,1);
+  for(let s of [-1,1]){let m=230+s*210*.5/2.55,y=s>0?75:139,c=s>0?mint:gold;
+   svg+=ln(20,y,440,y,grid)+ln(m,43,m,172,soft,1.5,'3 4')+ln(230,y,230+s*210*q/2.55,y,c,10)+circle(230+s*210*q/2.55,y,6,c)+val(s>0?15:445,y+5,s>0?'Left warmed':'Right warmed',15,c,s>0?'start':'end')
+  }
+  svg+=desc(206,'Dashed marks at −0.50 and +0.50 eV',soft);
+  value=fixed(v,2);key=q;result=pass?'Enough of the difference survives to tell which side warmed.':'Both changes are below the chosen threshold. The original heat still needs an energy account.';
+  result+=' The thermometer needs '+pct(.5/2.55,2)+' of the deposit. After this delay '+pct(q/2.55,2)+' remains.';
+ }
+ if(n===81||n===82){
+  let l=n===81?v:1-v,rad=sqrt(1-l*l),c=230,t=32,R=166,x=rad*R,y=t+l*R,k=R/Math.SQRT2;
+  svg='<path d="M64 32H396 A166 166 0 0 1 64 32Z" fill="#21445b"/>';
+  for(let j=1;j<7;j++){
+   let f=j/7,dx=R*sqrt(1-f*f);svg+=ln(c-dx,t+R*f,c+dx,t+R*f,grid,.8)
+  }
+  svg+=path('M64 32A166 166 0 0 0 396 32',mint,2.3)+ln(c,t,c,t+R,dim,1,'4 5')+ln(64,t,396,t,dim,1);
+  svg+=path('M64 198L230 32L396 198',gold,1.5,'5 5')+path('M'+(c-k)+' '+(t+k)+'L230 32L'+(c+k)+' '+(t+k),gold,2.2);
+  svg+=val(230,19,'Here, today',15,white,'middle')+ln(c-x,y,c+x,y,mint,4.3)+circle(c,t,4,white)+circle(c,t+R,4,mint);
+  for(let sign of [-1,1])svg+=circle(c+sign*R*l,y,5.5,l<=Math.SQRT1_2+1e-10?gold:ink,gold);
+  svg+=val(230,218,'Time tip',14,soft,'middle');
+  if(n===81){value=pct(l);result=(l===0?'Today. ':'Look back '+Number(fixed(5*l,3))+(l===.2?' year. ':' years. '))+(l===1?'The slice is now a point. ':'The green slice has a radius of '+Number(fixed(5*rad,3))+(fixed(5*rad,3)==='1.000'?' light-year. ':' light-years. '))+(l===0?'Only the centre can reach us instantly.':l<=Math.SQRT1_2+1e-10?'The gold dots fall within the slice.':'The gold dots lie outside it. We’d need evidence that survived here or along the way.');
+   const s=sqrt(1-2*(5*l/6.25)**2);
+   result+=' With H = 6.25 years, direct light delivers '+pct(s,2)+'. We need 60%. '+(s>0?'The largest passing threshold is '+fixed(10*s,3)+' eV for 10 eV sent and '+fixed(20*s,3)+' eV for 20 eV sent.':'No positive threshold passes.');key=rad}
+  else{value=pct(v);result='The slice widens at '+fixed(l/rad,2)+' times light speed. '+(l>rad?'Direct light would have to start beyond this slice.':'Direct light fits. Only the region between the gold dots has had time to reach us.')+' The largest radius allowed by both limits is '+pct(Math.min(l,rad),1)+' of the full radius.';key=l/rad}
+ }
+ if(n===83){
+  let cnt=0,sum=0,ys=[48,93,138];let row=0;
+  svg=val(10,20,'Energy sent',14,dim)+val(450,20,'Included',14,dim,'end');
+  for(let [e,num] of [[5.1,10],[10.2,1],[20.4,1]]){
+   const y=ys[row++],yes=e+1e-10>=3.4*v;
+   svg+=val(10,y+6,fixed(e,1)+' eV',16)+val(450,y+6,(yes?num:0)+' / '+num,16,yes?mint:soft,'end');
+   for(let j=0;j<num;j++)svg+=circle(120+24*j,y,7.5,yes?mint:ink,yes?mint:dim);
+   if(yes){cnt+=num;sum+=num*e}
+  }
+  svg+=ln(10,164,450,164,grid)+val(10,199,'Mean at emission',17,white)+val(450,199,cnt?fixed(sum/cnt)+' eV':'No photons',24,gold,'end',600);
+  value=fixed(v)+'×';result='The receiver needs 3.40 eV, or 66.67%, 33.33% and 16.67% of the three starting energies. Each delivers '+pct(1/v,2)+'. '+cnt+' of the twelve photons pass.';key=cnt?sum/cnt:0;
+ }
+ if(n===84){
+  let limit=Math.sqrt(5/18),e=5.1*sqrt(1-2*v*v),cx=230,cy=106;
+  for(let r of [40,80])svg+=circle(cx,cy,r,'none',grid);
+  svg+=circle(cx,cy,132*v,'#20475d',gold)+circle(cx,cy,132*limit,'none',mint)+dotray(cx,cy,7,white);
+  for(let i=0;i<21;i++){
+   const a=i*2.4001,d=Math.sqrt((i+1)/21)*v;
+   svg+=circle(cx+132*d*Math.cos(a),cy+132*d*Math.sin(a),3.2,d<=limit?mint:gold)
+  }
+  svg+=ln(298,91,334,63,mint,1)+val(339,66,'Reach',15,mint)+ln(230-132*v,cy,127,137,gold,1)+val(120,142,'Region',15,gold,'end')+desc(213,'5.10 eV sent   ·   '+fixed(e)+' eV at the worst case',soft);
+  value=fixed(v,3)+' cH';key=e;result=e>=3.4?'Even a signal at the far edge passes the 3.40 eV test, provided it was sent and can reach us.':'A source at the far edge sending only 5.10 eV falls below threshold.';
+  result+=' This beacon delivers '+pct(e/5.1,2)+' of what it sent. We need '+pct(3.4/5.1,2)+'.';
+  if(e>=3.4)result+=' If traces obey the same law, the whole map can be read from '+pct(v,2)+' to '+pct(sqrt(5/9-v*v),2)+' of H after the flashes.';
+ }
+
+
+ if(n===85){
+  let fit=firas(v/100),ys=fit.res,scale=Math.max(60,...ys.map(Math.abs))*1.1;
+  svg=val(12,17,'Residual from a single blackbody',15,soft)+val(450,17,'ppm of peak',14,dim,'end');
+  for(let i of [-1,0,1]){
+   let y=111-i*62;
+   svg+=ln(76,y,444,y,i?grid:dim,1,i?'3 4':'')+val(66,y+5,(i>0?'+':'')+fixed(i*scale,0),14,dim,'end')
+  }
+  svg+=path(series(42,f=>[76+368*f,111-62*ys[Math.round(f*42)]/scale]),mint,2.7);
+  svg+=val(76,204,'2.27',14,dim)+val(444,204,'21.33',14,dim,'end')+val(265,204,'Wavenumber (cm⁻¹)',14,soft,'middle');
+  value='±'+fixed(v,2)+'%';key=fit.rms;result='Two equal sky areas around 2.725 K. The best single temperature is '+fixed(fit.t,6)+' K. The weighted residual is '+fixed(fit.rms,2)+' parts per million of the peak.';
+ }
+ if(n===86){
+  const f=v/100,Y=.656894*f,d=4.33432e-18*f*(1-.656894)/(1-Y),target=.2458;
+  svg=pair(30,'Helium by mass, approximately',pct(Y,2),Y/.72);
+  let x=10+440*target/.72;
+  svg+=ln(x,36,x,65,gold,3)+val(x,86,'24.58% target',14,gold,'middle');
+  svg+=val(10,121,'Deuterium per hydrogen atom',15,white)+ln(19,155,441,155,grid,4);
+  for(let p of [22,16,10,4]){let x=19+(22-p)*422/18;svg+=ln(x,149,x,162,dim)+val(x,184,'10⁻'+({'22':'²²','16':'¹⁶','10':'¹⁰','4':'⁴'})[p],14,dim,'middle')}
+  for(let [q,col] of [[d,mint],[2.527e-5,gold]])if(q>0)svg+=circle(19+Math.max(0,22+Math.log10(q))*422/18,155,6,col);
+  svg+=val(230,215,'Model in green   ·   Target in gold',14,soft,'middle');
+  value=fixed(v,2)+'%';key=d;result='In the simplified fusion example the mixture has D/H = '+(d===0?'0':d.toExponential(2).replace('e-',' × 10⁻').replace(/(\d+)$/,s=>[...s].map(u=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+u]).join('')))+'. Matching helium near 37.42% processed still misses the deuterium target.';
+ }
+ if(n===87){
+  const [z,m,r]=[[.51,13.62,20.98],[.706,16.85,20.08],[.93,21.71,17.88],[1.317,27.79,13.82],[2.33,39.71,8.52]][v],g=1+z,a=g*g*g-g,b=g*g-1,q=m/r;
+  svg=pair(23,'Survey ratio',fixed(q,3),q/a)+pair(88,'Ruler moving with the source',fixed(b,3),b/a,gold)+pair(153,'Frozen spatial pattern',fixed(a,3),1,gold)+desc(211,'Same linear scale within each comparison',dim);
+  value='z = '+fixed(z,3);key=q;result='DESI DR1, transverse divided by radial. Even the smaller trial prediction is '+fixed(b/q,2)+' times this central value. The limiting energy ratio for this stretch is '+pct(1/g,2)+'. Its slope in the trial is too steep under either ruler assumption.';
+ }
+ if(n===88){
+  const a=v===1000?906:941,b=v===1000?902:906;
+  for(let [label,fresh,saved,y] of [['First receiver',a,906,30],['Second receiver',b,902,110]]){
+   svg+=val(12,y,label,16,white)+val(450,y,'First fresh year '+fresh,16,mint,'end',600)+ln(12,y+27,450,y+27,grid,2);
+   let px=12+438*(fresh-900)/60,x=12+438*(saved-900)/60;
+   svg+=circle(x,y+27,9,ink,gold)+circle(px,y+27,5,mint);
+   svg+=val(10,y+54,'900',13,dim)+val(450,y+54,'960',13,dim,'end');
+  }
+  svg+=desc(208,'Ring = oldest saved   ·   Dot = oldest fresh',soft);value=String(v);key=a;result='Fixed H of 100 years. The earliest fresh readings are from '+a+' and '+b+'. Saved evidence remains available from 906 and 902.';
+ }
+ return {svg,value,result,key}
+}
+function firas(delta){
+ const k=[2.27,2.72,3.18,3.63,4.08,4.54,4.99,5.45,5.9,6.35,6.81,7.26,7.71,8.17,8.62,9.08,9.53,9.98,10.44,10.89,11.34,11.8,12.25,12.71,13.16,13.61,14.07,14.52,14.97,15.43,15.88,16.34,16.79,17.24,17.7,18.15,18.61,19.06,19.51,19.97,20.42,20.87,21.33];
+ const w=[14,19,25,23,22,21,18,18,16,14,13,12,11,10,11,12,14,16,18,22,22,23,23,23,22,21,20,19,19,19,21,23,26,28,30,32,33,35,41,55,88,155,282].map(a=>1/(a*a));
+ const b=6.62607015e-34*29979245800/1.380649e-23,B=(x,T)=>x*x*x/Math.expm1(b*x/T);
+ const m=k.map(x=>.5*(B(x,2.725*(1+delta))+B(x,2.725*(1-delta))));
+ const loss=T=>k.reduce((s,x,i)=>s+w[i]*(m[i]-B(x,T))**2,0);
+ let lo=2.7,hi=2.8;
+ for(let j=0;j<80;j++){
+  let t=(2*lo+hi)/3,q=(lo+2*hi)/3;
+  if(loss(t)<loss(q))hi=q;else lo=t
+ }
+ const t=delta===0?2.725:(lo+hi)/2,peak=B(2.82143937*t/b,t),res=k.map((x,i)=>1e6*(m[i]-B(x,t))/peak);
+ return {t,res,rms:1e6*Math.sqrt(loss(t)/w.reduce((u,v)=>u+v,0))/peak}
+}
+
+(()=>{
+'use strict';
+const pages=[...document.querySelectorAll('article.chapter')],cover=document.querySelector('.cover');
+const $=id=>document.getElementById(id), q=(el,selector)=>[...el.querySelectorAll(selector)];
+const orig=document.title, sections=['plain','physics','math'];
+function render(el){
+ const slider=el.querySelector('input'),n=+el.dataset.figure;
+ const p=calc(n,+slider.value);
+ el.querySelector('svg').innerHTML=p.svg;el.querySelector('output').textContent=p.value;
+ el.querySelector('figcaption').textContent=p.result;slider.setAttribute('aria-valuetext',p.value);
+ slider.style.setProperty('--f',pct((+slider.value-slider.min)/(slider.max-slider.min)));
+}
+q(document,'.widget').forEach(el=>{
+ const s=el.querySelector('input');s.disabled=false;
+ s.addEventListener('input',()=>render(el));s.addEventListener('change',()=>render(el));render(el)
+});
+function go(scroll){
+ const id=location.hash.slice(1),target=$(id);
+ const page=target?.closest('article.chapter')||(!cover?pages[0]:null);
+ if(cover)cover.hidden=!!page;
+ pages.forEach(p=>{p.hidden=p!==page});
+ if(page){
+  let cur=target?.dataset.route||'plain';
+  const prev=page.dataset.last||'plain';
+  const path=sections.includes(cur)?cur:prev;
+  page.dataset.last=path;
+  q(page,'.reading').forEach(s=>s.hidden=s.dataset.route!==path);
+  q(page,'.paths a').forEach(a=>{if(a.dataset.show===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  document.title=page.querySelector('h1').textContent+' · Part IX'
+ }else document.title=orig;
+ if(scroll){
+  if(!target||target.matches('.cover,.chapter')) window.scrollTo(0,0);
+  else target.scrollIntoView({block:'start'});
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+ }
+}
+window.addEventListener('hashchange',()=>go(true));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();go(true)}
+});
+go(!!location.hash);
+q(document,'[data-print]').forEach(b=>b.addEventListener('click',()=>{
+ document.body.classList.toggle('printall',b.dataset.print==='all');
+ window.print()
+}));
+window.addEventListener('afterprint',()=>document.body.classList.remove('printall'));
+})();
+</script></body></html>

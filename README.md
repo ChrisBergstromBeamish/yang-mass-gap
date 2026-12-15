@@ -2,6 +2,39 @@
 
 The documents, section by section, in the order to read them. Those already written link to their pages; the others are stubs, to be written.
 
+## Where does the proof use three spatial coordinates?
+
+The wave has a value at every event. Imagine watching it pass a window. The energy at the window can rise and fall. To find the energy of the whole wave at noon, we add up what is everywhere **at noon**. We can repeat the calculation at one o’clock. Adding both answers would count the same freely evolving wave twice.
+
+| Where to look | What happens to time |
+| --- | --- |
+| [1.1 · Where, when and what](docs/where-when-what-geometry/where-when-what-geometry.html#overview-three) | The first density integral in the overview suppresses the common time. Written out, it is an integral of the spatial profile at a chosen time. |
+| [1.2 · The standing profile](docs/spin-paths-and-mass/spin-paths-and-mass.html#eq8) | The rest-frame ball in equations 8–10 is a spatial region at one time. The normalization belongs to that slice. |
+| [8.16 · The wave and its initial data](docs/yang-mills-bridge/length-to-mass.html#spacetime-math) | Projection integrates the internal coordinates. It leaves a field on spacetime. The spatial Fourier transform takes the field and its rate of change at one time. They determine its evolution. |
+| [8.16 · At one event](docs/yang-mills-bridge/length-to-mass.html#local-floor) | At X = (x, y, z, ct), the internal gradient energy bounds the energy density from below in terms of the local colour amplitude. The bound can vanish at a node. |
+| [9.2 · The complete wave](docs/three-objects/02-object-geometry.html#spacetime) and [9.10 · The grain](docs/three-objects/10-granularity-the-grain.html#colour-floor) | A complete free wave keeps its energy from one slice to the next. A minimum action for the whole wave alone says little about how much of it occupies the changing modes. |
+| [9.16 · What the observer receives](docs/three-objects/16-exists-and-observed.html#visibility) | Compare the share of the emitted energy the receiver needs with the share that arrives. [Test whether one falling curve fits a set of readings](docs/three-objects/16-exists-and-observed.html#ratio-test). |
+
+**What changes with the event?** In the free, electrically neutral scalar model with the stated symmetric metric and unit inertia, the colour part of the wave gives the local bound below. Subtract the colour average to get Φ_col. The norm squares that remainder and integrates only over the internal space.
+
+$$u(X) \geq \frac{3v^2}{2R_C^2}\,\lVert\Phi_{\rm col}(X,\cdot)\rVert^2.$$
+
+**What stays the same?** For a complete packet with action at least ℏ and spectral support above the lowest neutral colour frequency, the whole-wave energy satisfies
+
+$$E(t)=\int_{\mathbb R^3} u(\mathbf x,t)\,d^3x \geq \hbar\sqrt{3}\,v/R_C.$$
+
+[Section 8.16](docs/yang-mills-bridge/length-to-mass.html#spacetime-physics) gives the conditions that force this spectral restriction and a separate proof of the energy bound. The local inequality alone cannot supply a nonzero minimum at every event. The colour-independent sector can carry arbitrarily low frequencies. The construction of interacting four-dimensional Yang–Mills theory remains open.
+
+### How much energy has to reach the observer?
+
+**What we observe is only a subset of what exists.** A permitted wave might never be produced. A wave that forms can escape a particular detector. The mass gap concerns every physical excitation in the specified theory, including those that escape detection. [Section 9.16](docs/three-objects/16-exists-and-observed.html) separates the thresholds.
+
+A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that energy to a pair of hydrogen receivers. The first needs a third to free its electron. The second needs about 15%. Only the second can use this photon to free its electron. The preparation of the receiver changes the share it needs.
+
+- [The two fractions](docs/what-is-a-photon/what-is-a-photon.html#energy-ratios) are the required share η = ε / E and the arriving share s = E_received / E. Here E is the energy sent in the signal. The observer supplies part of the cost, leaving ε for the incoming photon.
+- [Find the limiting ratio](docs/three-objects/16-exists-and-observed.html#threshold-scan) by varying the receiver's threshold at a fixed location and time. In an ideal continuous scan of energy eligibility, the last passing setting gives η_edge = s. With real counts we need a calibrated response and repeated measurements.
+- [Hold the distance fixed](docs/dark-frequencies/dark-frequencies.html#fixed-distance) and change the motion of the emitter. A single distance law requires us to control these other influences. The four-dimensional colour calculation and the receiver experiment answer different questions.
+
 ## Section 1: Our Geometry
 
 1.0. **A particle takes all possible paths: a guide to the geometry.** *Summary:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html).
@@ -102,6 +135,8 @@ The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quar
 
 ## Section 6: Dark Matter
 
+**Which numbers can we borrow?** Galaxy images and the microwave sky constrain the theory. Converting them to a cluster mass or a cosmic density uses additional equations. [Section 6.8](docs/bullet-cluster/bullet-cluster.html) keeps the reconstructed mass conditional. [Section 6.9](docs/dark-matter-abundance/dark-matter-abundance.html) uses the Planck fit as an example and explains what needs a new calculation.
+
 6.0. **What crossed the Bullet Cluster?** The introductory guide. A guide to the geometry, from a silent receiver to a collision between two clusters of galaxies. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).
 
 6.1. **Curvature with no “what”** What must stay empty, and which receivers would have to remain silent? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html).
@@ -128,19 +163,57 @@ The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quar
 
 The calculations of Section 6 (the Python checks, the Lean files and their results): [references/dark-matter-checks/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/references/dark-matter-checks).
 
-## Section 7: The Yang–Mills mass gap
+## Section 7: Cosmology and the Big Bang
+
+**Our Big Bang need not be the day the universe began.** Imagine two receivers listening to the same beacons. In our example one can reach 66.67 years into the past and the other 69.93. An earlier history could leave both readings unchanged. What we observe is only a subset of what exists.
+
+We use “our Big Bang” for the proposed beginning of the history we can recover. Why would a physical beginning fall exactly at a limit we can move by changing a receiver? That coincidence could be very unlikely if the receiver’s limit were chosen independently and evenly across a wide range of dates. The model gives no odds for the first flash we actually detect. [See the example and its limits](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/79.html).
+
+7.0. **How far back can we see?** Twelve illustrated articles on light, the causal boundary and the proposed beginning of an observer’s history. Each article has a plain explanation, the physics, the mathematics and an open question. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html).
+
+7.1. **What can the observer catch?** The first atom needs a third of the photon’s starting energy. The second needs about 15%. If a quarter arrives, only the second can free its electron. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/77.html).
+
+7.2. **Does the redshift stretch clocks too?** If recession stretches the wave crests, it also stretches the time between flashes. Throwing away dim signals cannot do that on its own. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/78.html).
+
+7.3. **Whose beginning is it?** The first flash we can recover can be younger than the universe. What would make the two dates coincide? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/79.html).
+
+7.4. **What still acts outside the view?** A photon our detector misses can still warm something nearby. The heat can tell us about the flash long after the light is gone. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/80.html).
+
+7.5. **What happens when we add time to a sphere?** Give one year the same weight as one light-year. A sphere in four dimensions then gives us a smaller ball of space at each earlier date. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/81.html).
+
+7.6. **Can the view grow faster than light?** The first few slices widen faster than light. To measure the growth of our actual view, we have to draw it again at a later date. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/82.html).
+
+7.7. **Why does the earlier sample look hotter?** Keep the light source steady. As lower energies enter the sample, its average can fall even when the source stays at the same temperature. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/83.html).
+
+7.8. **When does the whole universe enter the view?** Try to recover every source on a list made independently. Even if we find them all, another source could be missing from both lists. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/84.html).
+
+7.9. **What does a distant thermometer see?** A molecule responds to the radiation around it. Changing our telescope cannot change the light that already reached the molecule. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/85.html).
+
+7.10. **Where do the light elements come from?** Selecting different light can change which atoms we count. Making the nuclei in the first place requires an actual physical process. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/86.html).
+
+7.11. **Do colours, rulers and clocks agree?** A successful explanation must give the right colours, the right time between flashes and the right apparent shape of the same ruler. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/87.html).
+
+7.12. **Can two histories agree where they overlap?** Two observers can see different amounts of the past and still agree on the signals they share. That agreement gives us a direct test. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/88.html).
+
+Read the open questions in two groups. [Redshift and curvature](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/Redshift-and-Curvature-Gaps.html) covers the paths, clocks and distances. [Other gaps](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/Other-Gaps.html) covers the assumptions and tests that remain beyond that calculation.
+
+[Overview and interactive examples](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/Big-Bang-and-Visibility.html) · [Inherited gaps removed or narrowed](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/Inherited-Gaps.html) · [Observation audit and open questions](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/Visibility-and-Open-Questions.html) · [Article plan](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/cosmology/Cosmology-Article-Plan.md) · [Reading guide](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/cosmology/Reading-Guide.md)
+
+The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/cosmology).
+
+## Section 8: The Yang–Mills mass gap
 
 **Standing colour waves and the mass gap.** The first five parts are a 15-minute guide for a high school physics teacher. Part six links to the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
 
-The free geometric model has a conditional sharp lower energy edge. Articles 7.22 to 7.25 prove information loss for specific observations and give examples of faithful descriptions. The underlying four-dimensional existence and mass gap problem remains open.
+[The spacetime calculation](docs/yang-mills-bridge/length-to-mass.html#spacetime-plain) follows the wave at each event and derives a sharp lower energy edge in the restricted free model. Articles 8.22 to 8.25 prove information loss for specific observations and give examples of faithful descriptions. The underlying four-dimensional existence and mass gap problem remains open.
 
 - The cover letter: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/Cover-Letter.html) ([one-page PDF](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/Cover-Letter.pdf)).
 - The technical articles: [the technical index](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html#articles).
 - The mathematical checks, code and run logs: [the verification page](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/verification.html).
-- 7.8, the supplement: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/supplement/The-Whole-Wave-and-the-Mass-Gap.html). The original 7.1 to 7.7 and their own introduction: [the earlier folder](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/earlier/index.html).
+- 8.8, the supplement: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/supplement/The-Whole-Wave-and-the-Mass-Gap.html). The original 8.1 to 8.7 and their own introduction: [the earlier folder](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/earlier/index.html).
 - The whole edition, with its checksums (SHA256SUMS): [docs/yang-mills-bridge/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/yang-mills-bridge).
 
-### Backup: the earlier Section 7
+### Backup: the earlier Section 8
 
 Kept in [backup/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup).
 
@@ -163,44 +236,44 @@ Its Lean proofs, in [backup/lean-proofs/](https://github.com/ChrisBergstromBeami
 
 Its closure work (Plan v4: the four-step document, the analogue theorem on the colour space, its Lean check and the correspondence with the textbook question; Plan v2's files kept, marked superseded): [backup/document-4-closure/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/document-4-closure).
 
-The first upload of 7.8 (the same files as the supplement above): [backup/docs/the-whole-wave-and-the-mass-gap/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/docs/the-whole-wave-and-the-mass-gap).
+The first upload of 8.8 (the same files as the supplement above): [backup/docs/the-whole-wave-and-the-mass-gap/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup/docs/the-whole-wave-and-the-mass-gap).
 
-## Section 8: Geometry, Granularity and Collapse
+## Section 9: Geometry, Granularity and Collapse
 
-**8.0. What changes when a particle becomes something else?** [Read the illustrated introduction and section guide](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html).
+**9.0. What changes when a particle becomes something else?** [Read the illustrated introduction and section guide](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html).
 
 This section revisits Part IV, items 28–43, using the particle reconstruction in Sections 4 and 5. In this model Collapse applies to the whole observable universe within the causal boundary over the full time domain. The articles distinguish that premise from the local times of observations and from the conditions still needed for a consistent history.
 
-8.1. **The three objects.** What changes when a neutron decays, and which of the three objects answers each question? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/01-objects-framework.html).
+9.1. **The three objects.** What changes when a neutron decays, and which of the three objects answers each question? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/01-objects-framework.html).
 
-8.2. **Geometry of the complete wave.** Fit a quark and a lepton on the same linked space. What became of the seven earlier spaces? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html).
+9.2. **Geometry of the complete wave.** Fit a quark and a lepton on the same linked space. What became of the seven earlier spaces? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html).
 
-8.3. **Granularity and the unit of action.** Two arrows can hide a difference. Which action belongs to the whole wave, and which details survive? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/03-object-granularity.html).
+9.3. **Granularity and the unit of action.** Two arrows can hide a difference. Which action belongs to the whole wave, and which details survive? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/03-object-granularity.html).
 
-8.4. **Collapse across the whole history.** Follow one result through the wave, the apparatus, the energy exchange and the past and future. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html).
+9.4. **Collapse across the whole history.** Follow one result through the wave, the apparatus, the energy exchange and the past and future. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html).
 
-8.5. **How the odds change.** When does removing a possibility raise all the remaining probabilities by the same factor? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/05-collapse-odds-paths.html).
+9.5. **How the odds change.** When does removing a possibility raise all the remaining probabilities by the same factor? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/05-collapse-odds-paths.html).
 
-8.6. **Decay and the outgoing particles.** Which combinations can leave as complete particles? A possible decay still needs a rate. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/06-collapse-decay.html).
+9.6. **Decay and the outgoing particles.** Which combinations can leave as complete particles? A possible decay still needs a rate. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/06-collapse-decay.html).
 
-8.7. **Fusion during an encounter.** Follow two waves into a shared arrangement and account for the energy that has to leave. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/07-collapse-fusion.html).
+9.7. **Fusion during an encounter.** Follow two waves into a shared arrangement and account for the energy that has to leave. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/07-collapse-fusion.html).
 
-8.8. **How a wave carries velocity.** Find the motion in the phase of a wave that has an entire past and future. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/08-collapse-velocity.html).
+9.8. **How a wave carries velocity.** Find the motion in the phase of a wave that has an entire past and future. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/08-collapse-velocity.html).
 
-8.9. **The minimum collapse step.** How far must a packet move in space and time before a proposed successor passes the overlap test? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/09-collapse-minimum-step.html).
+9.9. **The minimum collapse step.** How far must a packet move in space and time before a proposed successor passes the overlap test? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/09-collapse-minimum-step.html).
 
-8.10. **What the grain resolves.** A limit on distinguishing two histories changes which continuous approximations are justified. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/10-granularity-the-grain.html).
+9.10. **What the grain resolves.** When does a minimum action give a minimum energy for a complete colour wave? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/10-granularity-the-grain.html).
 
-8.11. **Baryon number and the colour singlet.** Test the whole-number rule on quarks, antiquarks and the several ways to make a colour singlet. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/11-geometry-baryon-constraints.html).
+9.11. **Baryon number and the colour singlet.** Test the whole-number rule on quarks, antiquarks and the several ways to make a colour singlet. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/11-geometry-baryon-constraints.html).
 
-8.12. **Units of distance and velocity.** Which scales follow from the equations and which have to be measured? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/12-units-distance-velocity.html).
+9.12. **Units of distance and velocity.** Which scales follow from the equations and which have to be measured? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/12-units-distance-velocity.html).
 
-8.13. **Granularity for a moving observer.** Compare the same step on two clocks, then let each observer look for a step of their own. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/13-relativity-granularity.html).
+9.13. **Granularity for a moving observer.** Compare the same step on two clocks, then let each observer look for a step of their own. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/13-relativity-granularity.html).
 
-8.14. **One collapse, several clocks.** How can a common event have different local clock readings? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/14-relativity-collapse.html).
+9.14. **One collapse, several clocks.** How can a common event have different local clock readings? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/14-relativity-collapse.html).
 
-8.15. **A grain in space and time.** Look for the shortest admissible step when a wave can move as well as change phase. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/15-relativity-grain.html).
+9.15. **A grain in space and time.** Look for the shortest admissible step when a wave can move as well as change phase. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/15-relativity-grain.html).
 
-8.16. **What exists and what we can observe.** An atom emits light now. A telescope receives it later. Which parts of the wave can we learn about? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html).
+9.16. **What exists and what we can observe.** An atom emits light now. A telescope receives it later. Which events pass the energy test, and which ones can send us light? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html).
 
 [Original articles and revisions](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/sources.html) · [Model choices and open tests](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/reviews.html) · [Reproducible calculations](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/three-objects/checks)

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e2539">
+<title>Does the redshift stretch clocks too? · Cosmology · Part IX</title><meta name="description" content="If recession stretches the wave crests, it also stretches the time between flashes. Missing a flash can fool our clock. The colour of the light gives us a second check.">
+<style>*{box-sizing:border-box}
+:root{--ink:#112e43;--deep:#0e2539;--tint:#1a3a50;--line:#ced8d6;--paper:#fdfbf6;--white:#fffcf6;--dim:#496071;--sea:#006a60;--accent:#95401b;--lt:#a5e9d8;--gold:#ffc492;--ice:#e9f3f0;--sand:#fbefdf;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:5rem}.chapter:focus,.open:focus,.reading:focus,.cover:focus,.status:focus,.catalog>[tabindex="-1"]:focus{outline:none}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.63 var(--ser);overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+a{color:var(--sea);text-underline-offset:.17em;text-decoration-thickness:1px}a:hover{color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cf7848;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1160px,calc(100% - 86px));margin-inline:auto}.measure{width:min(778px,calc(100% - 86px));margin-inline:auto}
+header{background:var(--deep);color:var(--white)}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #375468;gap:1em;padding:18px 0;font:600 14px/1.4 var(--sans);letter-spacing:.01em}
+.top a,.kicker a{color:var(--lt);text-decoration:none}.top a:hover,.kicker a:hover{text-decoration:underline}
+.top .brand{display:flex;align-items:center;gap:11px;color:#d9e7ea}.brand svg{flex-shrink:0}.top .toplinks{display:flex;gap:20px;align-items:center}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(36px,5vw,76px);align-items:center;padding:40px 0 44px}
+.kicker,.little,.parts,.which{font:700 12px/1.37 var(--sans);letter-spacing:.136em;text-transform:uppercase}
+.kicker{color:var(--gold)}.little{color:var(--sea)}.which{color:var(--accent)}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.032em;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(43px,4.45vw,64px);line-height:1.045;margin:19px 0}.cover h1{font-size:clamp(54px,5.7vw,82px)}
+h2{font-size:clamp(31px,3.2vw,43px)}h3{font-size:clamp(25px,2.45vw,31px)}h4{font:650 1em/1.37 var(--sans);letter-spacing:0}
+.deck{font-size:clamp(19px,1.55vw,23px);color:#e1ecf4;line-height:1.49;max-width:32em}.deck b,.deck strong{color:var(--lt)}
+.hero .start{display:inline-block;margin:24px 18px 0 0;padding:12px 20px;text-decoration:none;font:650 15px/1.4 var(--sans);border-radius:5px;background:var(--lt);color:#10283b}
+.hero .start:hover{background:var(--white)}.flat{font:600 14px/1.4 var(--sans);color:var(--gold);display:inline-block}
+.plate{min-width:0;position:relative}.plate svg{width:100%;display:block;font-family:var(--sans);max-height:250px}
+.widget{background:#15354c;border:1px solid #395569;border-radius:11px;padding:18px 24px 15px;box-shadow:0 14px 28px #05172822;color:#f6f5ee}
+.widget figcaption{font:15px/1.44 var(--sans);color:#dbedf2;border-top:1px solid #436376;padding-top:11px;min-height:56px}
+.parameters{margin:8px 0 11px}.control{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.32 var(--sans);align-items:center}
+.control output{font-variant-numeric:tabular-nums;color:var(--gold);font-size:17px;white-space:nowrap}
+input[type=range]{appearance:none;display:block;cursor:pointer;background:transparent;width:100%;height:29px;padding:0;margin:2px 0 0;border:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,#93decf var(--f,50%),#506f80 var(--f,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:3px solid var(--deep);outline:1px solid var(--lt);border-radius:50%;background:var(--lt);margin-top:-6px}
+input[type=range]::-moz-range-track{height:5px;background:#506f80}input[type=range]::-moz-range-thumb{background:var(--lt);border-radius:50%;border:3px solid var(--deep)}
+.pathbar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0e293108;z-index:9;font-family:var(--sans)}
+.paths{display:flex;justify-content:center;align-items:stretch;gap:12px;max-width:1050px;margin:auto;padding:0 16px}
+.paths a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;font-size:15px;font-weight:600;padding:15px 4px;line-height:1.24}
+.paths a:hover{background:var(--ice)}.paths span{display:block}.paths a[aria-current]{border-color:var(--sea);color:var(--sea)}.paths i{font:600 15px/1 var(--sans);width:30px;height:30px;border:1px solid #acc3be;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--sea)}
+.paths a[aria-current] i{background:var(--sea);color:white;border-color:var(--sea)}
+.pageBody{padding-top:48px}.reading h2,.open h2{margin-top:.35em;margin-bottom:.52em}
+.reading p,.reading ul,.reading ol,.open p,.reading aside,.reading hr{margin:1.05em 0}
+.reading h3,.reading h4,.open h3{margin-top:1.27em;margin-bottom:.5em}
+.reading h3+p,.reading h4+p{margin-top:.55em}
+.reading>p:first-of-type{font-size:1.15em;line-height:1.53}.pathmath>p:first-of-type{font-size:1em}
+strong{font-weight:650}
+.reading li,.open li{margin:.43em 0}li::marker{color:var(--sea)}ul,ol{padding-left:1.32em}
+.reading aside{background:var(--ice);border-left:4px solid #388a7d;padding:18px 22px}.reading aside p:first-child{margin-top:0}.reading aside p:last-child{margin-bottom:0}
+.eq{font:1.07em/1.66 "Cambria Math",Cambria,Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:1.2em 0;padding:.76em 1.06em;background:#eaf1f4;border-left:3px solid #58829b;border-radius:0 5px 5px 0}
+.eq strong,.eq b{color:#005c56}
+sub,sup{line-height:0;font-size:.74em}
+.scroll{margin:1.38em 0;overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;text-align:left;background:#fff;font:16px/1.44 var(--sans);font-variant-numeric:tabular-nums}
+td,th{padding:12px;border:1px solid #cad8d9;vertical-align:top;overflow-wrap:normal}
+th{font-weight:650;background:#e1eeeb;color:#0d4345}tbody tr:nth-child(even){background:#f4f8f8}
+caption{color:var(--dim);font-size:14px;margin-bottom:10px;text-align:left}
+.open{background:var(--sand);padding:24px 30px 26px;margin:2.3em 0 1.5em;border-top:3px solid #bb6b43}
+.open h2{font-size:1.55em}.open p{font-size:.95em}.open p:last-child{margin-bottom:0}
+.sources{padding:1.3em 0 1.6em;border-top:1px solid var(--line);font:15px/1.6 var(--sans);color:var(--dim)}
+.sources h2{font:650 18px/1.42 var(--sans);letter-spacing:0;color:var(--ink);margin-bottom:.7em}
+.sources li{margin-bottom:.6em}.footnav{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:28px 0 45px;border-top:1px solid var(--line)}
+.footnav a{text-decoration:none;font-size:1.1em;line-height:1.28}.footnav a:hover{text-decoration:underline}.footnav a:last-child{text-align:right}.footnav span{display:block;font:650 13px/1.5 var(--sans);color:var(--dim);margin-bottom:6px}
+.signoff{background:var(--deep);color:#c2dce6;padding:26px 0;font:14px/1.5 var(--sans)}.signoff .shell{display:flex;justify-content:space-between;gap:20px}.signoff a{color:var(--lt)}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.18em}
+.introline{padding:29px 0;border-bottom:1px solid var(--line);font:16px/1.58 var(--sans);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.introline strong{color:var(--sea)}
+.catalog{width:min(1030px,calc(100% - 86px));margin-inline:auto}.catalog>h2,.status>h2{margin-top:.26em;margin-bottom:.43em}.catalog>.little,.status>.little{padding-top:54px}
+.parts{display:flex;gap:12px;align-items:center;margin-top:42px;padding-bottom:14px;color:var(--sea);border-bottom:2px solid #115b5d}
+.entries{display:grid;grid-template-columns:1fr;gap:0}
+.entry{padding:27px 0 30px;display:grid;grid-template-columns:54px minmax(0,1.15fr) minmax(235px,.96fr);gap:23px;border-bottom:1px solid var(--line)}
+.num{font:normal 32px/1.12 var(--ser);letter-spacing:-.05em;color:var(--sea)}.entry h3{font-size:26px}.entry h3 a{color:var(--ink);text-decoration:none}.entry h3 a:hover{color:var(--sea);text-decoration:underline}
+.entry p{color:#395264;font-size:17px;line-height:1.48;margin-top:.63em;max-width:50ch}
+.routes{display:flex;flex-direction:column;gap:8px}.routes a{color:var(--dim);font:15px/1.39 var(--sans);display:flex;gap:10px;align-items:flex-start;text-decoration:none}.routes b{color:var(--sea);font-size:13px;margin-top:1px;width:14px;flex-shrink:0}
+.routes a:hover span{text-decoration:underline;color:var(--sea)}.routes a:last-child b{color:var(--accent)}
+.status{padding-bottom:42px}.status p{margin-bottom:1em}.status h3{margin:.9em 0 .5em}
+.tinyNav{font:600 15px/1.33 var(--sans);display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:1.2em}
+.status .check{display:grid;grid-template-columns:9em 1fr;gap:.8em;align-items:baseline;font:16px/1.52 var(--sans);padding:17px 0;border-top:1px solid var(--line)}
+.check b{color:var(--sea)}.check.bad b{color:var(--accent)}
+.sheetNo{display:none}.chapJump{display:flex;justify-content:space-between;gap:8px;font:600 15px/1.4 var(--sans);margin-top:2em}
+.chapJump a:last-child{margin-left:auto;text-align:right}.sameRoute{margin-top:1.5em;padding:16px 19px;font:600 15px/1.5 var(--sans);text-align:center;background:var(--ice);border-radius:5px}.sameRoute a{text-decoration:none}.sameRoute a:hover{text-decoration:underline}
+#toc,#findings{scroll-margin-top:0}.nojsNav{padding:12px;background:#f7ecdb;text-align:center;color:var(--ink);font:15px/1.5 var(--sans)}
+@media(max-width:1000px){.hero{gap:30px;grid-template-columns:1fr 1fr}.shell,.catalog{width:calc(100% - 54px)}.hero h1{font-size:45px}.widget{padding:16px}.control,.widget figcaption{font-size:14px}.entry{gap:16px;grid-template-columns:43px 1fr 1fr}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.hero h1{font-size:clamp(40px,7.2vw,53px)}.deck{font-size:21px}.plate{width:min(100%,510px);margin:auto}.paths{gap:5px}.paths a{font-size:14px;gap:6px}.introline{gap:12px;font-size:14px}.entry{grid-template-columns:42px 1fr}.entry .routes{grid-column:2}.top .toplinks{gap:12px}.measure{width:calc(100% - 54px)}}
+@media(max-width:580px){body{font-size:17.5px}.catalog,.shell,.measure{width:calc(100% - 36px)}.hero{gap:21px;padding:24px 0 27px}.hero h1{font-size:clamp(36px,9.2vw,45px);margin:.38em 0}.cover h1{font-size:clamp(40px,10.4vw,52px)}.deck{font-size:18px}.top{font-size:12px;padding:13px 0}.top .brand{gap:6px}.top .brand svg{width:22px}.top .toplinks{gap:11px}.desktop{display:none}.kicker,.little,.which,.parts{font-size:11px;letter-spacing:.1em}.widget{padding:12px 13px}.widget figcaption,.control{font-size:13.5px}.widget figcaption{min-height:auto}.control output{font-size:15px}.hero .start{margin:19px 13px 0 0;padding:10px 14px;font-size:14px}.flat{font-size:13px}.paths{gap:0;padding:0 3px}.paths a{flex-direction:column;font-size:12px;text-align:center;padding:10px 1px 9px;gap:5px}.paths i{width:25px;height:25px;font-size:13px}.pathbar{top:0}.pageBody{padding-top:32px}.reading>p:first-of-type{font-size:1.11em}.pathmath>p:first-of-type{font-size:1em}.reading h2,.status h2,.catalog h2{font-size:29px}.reading h3{font-size:24px}.eq{padding:12px 13px;font-size:1.025em}.open{padding:19px 17px;margin-top:25px}.open h2{font-size:25px}.scroll table{font-size:14px}td,th{padding:8px}.sources{font-size:14px}.introline{grid-template-columns:1fr;gap:9px;padding:20px 0}.catalog>.little,.status>.little{padding-top:33px}.parts{margin-top:25px}.entry{gap:13px;grid-template-columns:30px minmax(0,1fr);padding:23px 0}.entry h3{font-size:23px}.entry p{font-size:16px}.num{font-size:24px}.routes a{font-size:14px}.routes{gap:10px}.status .check{grid-template-columns:1fr;gap:.36em}.signoff{font-size:12px}.footnav{gap:20px}.footnav a{font-size:17px}.chapJump{font-size:14px}.signoff .shell{flex-wrap:wrap}}
+@media print{@page{margin:16mm}body{font-size:11.5pt;line-height:1.43;background:white;color:black}header,.hero,.deck,.kicker,.hero .kicker{background:white;color:black}.hero h1,.cover h1{font-size:27pt}.deck{font-size:13pt}.hero{display:block;padding:0}.shell,.catalog,.measure{width:100%;max-width:none}.reading[hidden],.printall article[hidden]{display:block!important}.readAll article{display:block!important}article+article,article:first-of-type{break-before:page}body:not(.printall) article:first-of-type{break-before:auto}.reading{margin-top:22px}.reading .little{display:block}
+.sameRoute,.widget,.cover .plate,.top,.pathbar,.signoff,.chapJump,.footnav,.flat,.start,.tinyNav,.hero .start{display:none!important}.entry,.eq,tr,.open,figure,aside{break-inside:avoid}h2,h3,h4{break-after:avoid}.introline,.entry,.status .check{font-size:10pt;gap:12px}.entry p,.routes a{font-size:10pt}.entry h3{font-size:15pt}.entry{padding:12px 0}.catalog>.little,.status>.little{padding-top:26px}.reading h2,.open h2{font-size:20pt}.reading h3{font-size:15pt}.reading,.pageBody{padding-top:6px}table,.sources{font-size:9.2pt}.scroll{overflow:visible}.sources a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;color:#434343;overflow-wrap:anywhere}.open,.eq{background:white;border:1px solid #b4c3c0}.open{padding:12px}.reading section{break-inside:auto}}
+</style></head><body>
+<noscript><div class="nojsNav">All paths appear below. Open in a browser with JavaScript for the sliders and reading tabs.</div></noscript>
+<main><article class="chapter" id="p78">
+<header><div class="shell top"><a class="brand" href="index.html#home"><svg width="31" height="24" viewBox="0 0 32 26" aria-hidden="true" fill="none"><path d="M1 5H31A15 15 0 0 1 1 5Z" stroke="#94dfd0" stroke-width="1.6"/><path d="M3 18L16 5L29 18M6 14H26" stroke="#ffbf86" stroke-width="1.3"/><circle cx="16" cy="5" r="2.6" fill="#fff"/></svg><span><span class="desktop">Geometry, Granularity and Collapse &nbsp; / &nbsp; </span>Part IX</span></a><nav class="toplinks" aria-label="Series navigation"><a href="77.html" aria-label="Previous article">← 77</a><a href="index.html#toc">Contents</a><a href="79.html" aria-label="Next article">79 →</a></nav></div>
+<div class="hero shell"><div><p class="kicker">Article 78 &nbsp; / &nbsp; Motion and timing</p><h1>Does the redshift stretch clocks too?</h1><p class="deck">If recession stretches the wave crests, it also stretches the time between flashes. Missing a flash can fool our clock. The colour of the light gives us a second check.</p></div><figure class="plate widget" data-figure="78" aria-labelledby="lbl78"><svg viewBox="0 0 460 222" aria-hidden="true" focusable="false"><text x="10" y="30" font-size="16" font-weight="500" fill="#cae0e9" text-anchor="start">At the source</text><text x="448" y="30" font-size="16" font-weight="620" fill="#99e4d5" text-anchor="end">1.00 s between pulses</text><path d="M10 68L449 68" stroke="#426177" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M11 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M41 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M71 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M101 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M131 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M161 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M191 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M221 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M251 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M281 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M311 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M341 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M371 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M401 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M431 68l4 -23 4 23" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="10" y="122" font-size="16" font-weight="500" fill="#cae0e9" text-anchor="start">At the receiver</text><text x="448" y="122" font-size="16" font-weight="620" fill="#ffc492" text-anchor="end">2.00 s between pulses</text><path d="M10 160L449 160" stroke="#426177" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M11 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M71 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M131 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M191 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M251 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M311 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M371 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M431 160l4 -23 4 23" stroke="#ffc492" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="230" y="211" font-size="16" font-weight="600" fill="#90adbf" text-anchor="middle">Same 14.4 seconds on each local clock</text></svg>
+<div class="parameters"><div class="control"><label id="lbl78" for="in78">Recession speed as a fraction of c</label><output for="in78">0.60c</output></div>
+<input aria-describedby="ex78" id="in78" type="range" min="0" max="0.99" step="0.01" value="0.6" style="--f:60.6061%" disabled></div>
+<figcaption aria-live="polite" id="ex78">A one-second pulse spacing arrives as 2.00 seconds. The wavelength stretches by the same factor. A 10.2 eV photon brings 5.100 eV, or 50.00% of its original energy.</figcaption></figure></div></header>
+<nav class="pathbar" aria-label="Reading paths"><div class="paths"><a data-show="plain" href="#p78-plain"><i>A</i><span>In plain words</span></a><a data-show="physics" href="#p78-physics"><i>B</i><span>The physics</span></a><a data-show="math" href="#p78-math"><i>C</i><span>The math</span></a><a data-show="gap" href="#p78-gap"><i>?</i><span>Open question</span></a></div></nav>
+<div class="measure pageBody">
+<section class="reading pathplain" id="p78-plain" data-route="plain"><div class="little">A &nbsp; / &nbsp; In plain words</div><h2>Twice the wavelength, twice the wait</h2>
+<p>Yes. When a source moves steadily away from us, its flashes arrive farther apart by the same factor that stretches the waves of light. A clock travelling with the source keeps ticking as usual.</p>
+<p>Imagine a lamp flashing once a second by its own clock. Inside each flash is a sharp green line at a wavelength of 500 nanometres. Send the lamp straight away from us at 60% of the speed of light. We see one flash every two seconds. The line arrives at 1,000 nanometres, in the infrared.</p>
+<h3>Where did the extra second come from?</h3>
+<p>By our clocks the moving lamp takes 1¼ seconds to produce the next flash. During that time it moves another ¾ of a light-second away. So the second flash spends an extra ¾ of a second travelling. Add the two times and we get two seconds between arrivals.</p>
+<p>Now imagine marking two successive crests of the light wave. The very same calculation works on that tiny time scale. Both the wave and the flashes tell us how far apart the signals arrive. A receiver that misses the infrared can lose the line altogether. Choosing which light to count can’t move a sharp green line into the infrared.</p>
+<p>Now keep the lamp still and let our counter miss every second flash. We’d still count one every two seconds. This time the line stays green. Number the flashes at the lamp and we can spot the missing ones too.</p>
+<h3>Can we tell how far away the lamp is?</h3>
+<p>Give two lamps the same speed and put one ten times farther away. Its first flash has farther to go. Once the signals reach us, both lamps still flash every two seconds. We need a reason for more distant lamps to have a different speed.</p>
+<p>To turn the colour into a distance, we try a rule that counts both how far away each flash started and how long ago it left. Straight light travels one light-year each year. Five years of flight and five light-years of separation contribute equally. Squaring both numbers, adding and taking the square root gives about 7.07 light-years. We use that combined distance to predict the fraction of energy that arrives. For a doubled wavelength it must be one half.</p>
+<p>We can check that prediction only if we can receive the light. A photon that starts with 10.2 electron volts still brings 5.1 after that stretch. A receiver needing 3.4 can catch it. At fourfold stretch the same receiver misses it, even though the light follows exactly the path that brings it here.</p>
+<p>Now do the opposite experiment. Put two lamps side by side at the instant they flash, one at rest and one moving away at 60% of light speed. Each sends light with the same starting energy by its own clock. Both flashes cover the same distance in the same time. We receive all that energy per photon from the first lamp and half from the second. Distance alone can’t tell us which one sent the light.</p>
+<p>Our first attempt predicts that doubling a nearby distance should roughly quadruple the redshift. We can estimate distances by watching bright spots of gas orbit the centres of galaxies. Use the <a href="https://arxiv.org/pdf/2001.09213#page=4">published orbit fits</a> and set the scale with one galaxy. Our prediction for a second one comes out barely half as large as its reported shift. This is a real warning about the trial rule.</p>
+<p><strong>What we can drop.</strong> We can compare the colours and the timing without borrowing anyone’s map of cosmic distances. For a distance test we still need a map. If our geometry changes how orbits look from here, we must work out the distances again from the gas observations. <a href="Inherited-Gaps.html#rulers">See the audit.</a></p>
+<p>The <a href="https://arxiv.org/pdf/1304.4256#page=2">distant system HFLS3</a> stretches wavelengths by about 7.34. Our rule can accommodate that number. So can a simple model of galaxies coasting steadily apart. They put the source at wildly different distances. There’s a way to tell them apart even without knowing the distance. Measure the same lines again in a few years. If our rule stays fixed and motion supplies all the shift, the lines should keep getting redder. Coasting gives no change.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p78-physics">The physics →</a></nav><div class="sameRoute"><a href="79.html#p79-plain">Read on in plain words &nbsp; · &nbsp; Article 79 →</a></div></section>
+<section class="reading pathphysics" id="p78-physics" data-route="physics"><div class="little">B &nbsp; / &nbsp; The physics</div><h2>One arrival time for each emission time</h2>
+<p>The spectral shift and pulse stretch agree when the same propagation carries the phase and the pulse envelope and the stretch is constant during the measurement. Label the source clock by τ. A smooth, increasing arrival time t(τ) stretches short intervals by g = dt/dτ. If successive wave crests retain their order and number, the received frequency is the emitted frequency divided by g. For a changing g, a finite pulse interval measures its average over that interval.</p>
+<p>Dispersion, multiple paths or a changing source can spoil a comparison between a line and a light curve. Even a filter can bias the centroid of a broad line by suppressing one wing. It can only retain frequencies already present. It cannot translate a set of isolated, monochromatic lines to new frequencies.</p>
+<h3>What the clocks establish</h3>
+<p>The <a href="https://arxiv.org/pdf/2406.05050#page=2">Dark Energy Survey</a> compared light curves of 1,504 Type Ia supernovae over roughly 0.1 to 1.2 in redshift. The underlying measurements are brightness through different filters at recorded times, paired with redshifts. Compare equivalent source wavelengths and allow for the population of explosions we could detect.</p>
+<p>The team tried different time scalings and found the least scatter near a stretch of 1 + z. That test leaves the exponent free. A second fit gave b = 1.003 ± 0.005 (statistical) ± 0.010 (systematic) in (1 + z)<sup>b</sup>. It used a reference built by dividing the times by 1 + z. The authors describe that result as a consistency check. Keep the timing evidence. Drop the claim that the precise exponent independently selects a cosmology.</p>
+<h3>Where does the clock drop out of the sample?</h3>
+<p>For a source event at distance r and lookback L in the receiver frame, put d² = L² + (r/c)². Our visibility rule asks for ES(d) ≥ ε, where E is emitted photon energy and ε is the energy needed on arrival. If S falls through ε/E at d = h, a direct ray with r = cL can qualify only up to L = h/√2. To measure one period we need two consecutive emissions. A receiver can register two pulses with others missing between them. Use identifiable pulses or an independent timing channel to check the sequence.</p>
+<p>The receiver and line set the required fraction η = ε/E. The velocity fixes the delivered fraction s = 1/g in a pure Doppler model. Equal d need not give equal s. Two sources passing through the same emission event with different radial velocities produce different shifts for the same rest-frame line. A single function s = S(d) needs an additional relation between motion and distance, or a defined correction for the velocities.</p>
+<p>The motion and the proposed response have to predict the same 1/g on that ray. A response differentiable as a function of all four separation coordinates at coincidence has zero initial slope if it depends only on their length. A linear nearby redshift would force us to relax that smoothness assumption or supply different transport physics.</p>
+<p>To test our proposed cause, take straight rays in a flat receiver frame and assign the entire stretch to radial recession. The square-root energy share would require recession speed to start quadratically with emission distance. No choice of scale gives a nonzero linear slope. Calibrating on NGC 5765b gives only 52% of the measured redshift of UGC 3789 at their <a href="https://arxiv.org/pdf/2001.09213#page=4">central distance estimates</a>.</p>
+<p>The disk fits infer angular-size distance from orbital dynamics, sky positions, spectral velocities and accelerations. They do not simply assign a distance from the galaxy’s redshift using an expansion law. The extra step here is identifying this distance with the emission radius of the flat trial. Retest that step if curvature, orbital dynamics or photon propagation changes. Account for local motions in either case.</p>
+<p>A separate calculation with freely coasting sources and a linear present velocity field gives a linear term at short distances. At z = 6.34 it puts the source over four times farther away and predicts zero drift. The fixed square-root law requires increasing recession speed and hence a positive drift. These are competing predictions for motion. Multiplying the two stretch factors would count the same observation twice.</p>
+<p>The difference matters for the observer’s history. A measured stretch fixes the energy available to an atom today. Converting that limit to an emission date requires the motion or transfer law along the path.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p78-plain">← In plain words</a><a href="#p78-math">The math →</a></nav><div class="sameRoute"><a href="79.html#p79-physics">Continue with the physics &nbsp; · &nbsp; Article 79 →</a></div></section>
+<section class="reading pathmath" id="p78-math" data-route="math"><div class="little">C &nbsp; / &nbsp; The math</div><h2>Derive the stretch, then test its distance dependence</h2>
+<p>Take a stationary observer in an inertial frame. A source recedes radially at v = βc with 0 ≤ β &lt; 1. During a source proper interval Δτ the coordinate time advances by γΔτ, with γ = (1 − β²)<sup>−1/2</sup>. The second ray travels βcγΔτ farther. For constant speed between emissions,</p>
+<div class="eq">Δt<sub>arr</sub> = γΔτ + βγΔτ<br>g = Δt<sub>arr</sub>/Δτ = √[(1 + β)/(1 − β)]<br>g = λ<sub>arr</sub>/λ<sub>em</sub> = 1 + z<br>β = (g² − 1)/(g² + 1).</div>
+<p>Apply the first line to one wave period in vacuum. Then ν<sub>arr</sub> = ν<sub>em</sub>/g and E<sub>arr</sub> = E/g for emitted photon energy E. At β = 0.6 we get g = 2. At β = 15/17 we get g = 4, so a 10.2 eV photon arrives with 2.55 eV and a one-second interval takes four seconds to receive.</p>
+<p>Let the lamp emit periodically, with proper period P. For constant stretch g, detections of pulses i and i + k are separated by kgP. A measured interval of 2P admits k = 2 with g = 1 as well as k = 1 with g = 2. An identified sharp line measures g independently of k.</p>
+<h3>Can the same distance give opposite decisions?</h3>
+<p>Choose two sources crossing the same event, emitting the same rest-frame energy E = 5.1 eV toward one stationary observer. Use a common threshold ε = 3.4 eV. The emission event and reception event fix the same D² = r² + c²L² for both rays. The required ratio η = ε/E = 2/3 is also the same.</p>
+<div class="eq">β = 0 &nbsp; ⇒ &nbsp; s = 1 &gt; η, &nbsp; E<sub>recv</sub> = 5.1 eV.<br>β = 0.6 &nbsp; ⇒ &nbsp; s = 1/2 &lt; η, &nbsp; E<sub>recv</sub> = 2.55 eV.</div>
+<p>This counterexample holds D and η fixed and varies the source velocity. The two distance laws below each restrict the allowed motion. Only within that restriction can we use a single distance curve for the received fraction.</p>
+<h3>Two laws with one calibration each</h3>
+<p>Let r be distance at emission and L = r/c the lookback. Our positive distance rule gives d² = D²/c² = L² + (r/c)² = 2L². Take H as a reference duration and x = L/H. Equate the trial share √(1 − d²/H²) to 1/g for direct rays. For 0 ≤ x &lt; 1/√2 this requires</p>
+<div class="eq">g = (1 − 2x²)<sup>−1/2</sup>, &nbsp; β = x²/(1 − x²)<br>z = x² + O(x⁴), &nbsp; dz/dr at r = 0 equals 0.</div>
+<h3>What else would give a linear shift nearby?</h3>
+<p>For a general normalized radial response S(0) = 1, the two constraints on a flat direct ray are g(r) = 1/S(√2 r/c) and E/g(r) ≥ ε. If S decreases through ε/E at h, the latter gives r ≤ ch/√2. Wherever we can track that line down to small positive r,</p>
+<div class="eq">dz/dr at 0⁺ = −(√2/c) S′(0⁺).</div>
+<p>Suppose the response extends smoothly to the full four-dimensional origin. On any line through it the response is even in signed distance, so its derivative there vanishes. A nonzero linear shift needs a nonzero one-sided radial slope, possible for a round law with a cusp at the origin. The round boundary alone allows either behaviour.</p>
+<p>For an independent comparison, suppose sources coast during the flight and their velocities at one observation date satisfy v = r<sub>now</sub>/T for a common time scale T. This is an added velocity field. We need no assumption about a physical beginning. Since r<sub>now</sub> = r + vL,</p>
+<div class="eq">β = L/(T − L), &nbsp; g = (1 − 2L/T)<sup>−1/2</sup><br>z = L/T + O((L/T)²), &nbsp; 0 ≤ L &lt; T/2.</div>
+<p>At this observation date the coasting prediction agrees on every direct ray with S(d) = √(1 − √2 d/T) for d &lt; T/√2. Its one-sided slope is −1/(√2 T), exactly what gives dz/dr = 1/(cT) at zero. Extending that formula to stored evidence would be an extra assumption.</p>
+<h3>Check two distances inferred from orbits</h3>
+<p>Take the <a href="https://arxiv.org/pdf/2001.09213#page=4">maser disk distances and systemic redshifts</a>. The redshifts use the microwave background frame. In this flat, radial comparison identify angular-size distance with r. The optical convention reports cz, a redshift in speed units. The physical velocity still needs a model. At NGC 5765b, r = 112.2 Mpc and cz = 8,525.7 km/s. Put Q = 1 − (1 + z)<sup>−2</sup>. The two calibrations give cH = r√(2/Q) = 679.4 Mpc and cT = 2r/Q = 4,114 Mpc.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
+<thead><tr><th>Check</th><th>Square root</th><th>Coasting</th></tr></thead>
+<tbody>
+<tr><td>Predicted cz at 51.5 Mpc</td><td>1,737 km/s</td><td>3,824 km/s</td></tr>
+<tr><td>Required r at z = 6.34</td><td>476 Mpc</td><td>2,019 Mpc</td></tr>
+</tbody>
+</table></div>
+<p>The disk fit for UGC 3789 gives cz = 3,319.9 km/s and an angular-size distance of 51.5 Mpc. Even taking its distance up to 56.0 Mpc, reducing the calibrator distance to 107.1 Mpc and raising its cz by 250 km/s gives only 2,325 km/s for the square-root trial. These are the favourable quoted distance limits and one illustrative allowance for local motion. A statistical fit would need the full sample, disk uncertainties and local velocities.</p>
+<p><strong>Scope of the comparison.</strong> The disk distances enter as estimates, with selection and fit assumptions documented in the <a href="https://doi.org/10.3847/2041-8213/aec384">erratum</a>. No published Hubble constant is used. If a proposed geometry changes the angle-to-distance conversion, predict the sky positions, velocities and accelerations together and refit. The zero initial slope above follows from our trial rule itself. Revising the distance estimates leaves that derivative unchanged.</p>
+<h3>Follow one distant source</h3>
+<p><a href="https://arxiv.org/pdf/1304.4256#page=2">HFLS3 has z = 6.3369 ± 0.0009</a>. The spectral lines determine the stretch. We need no external age or distance for this check. Using 6.34 gives β = 0.96355 if the shift is purely Doppler. This inferred speed supplies no independent measurement of the system’s bulk motion. The earlier combination g = exp(2L/H) and L ≤ H/√2 fails outright since z ≤ exp(√2) − 1 ≈ 3.1133. The new trial admits g = 7.34 at x = 0.70051. A photon still needs E ≥ 7.34ε to meet a receiver threshold ε.</p>
+<p>Assume now that the square-root law with fixed H holds at successive observation dates t₀ for the same source. Differentiate t₀ = t<sub>em</sub> + r(t<sub>em</sub>)/c. Then dL/dt₀ = β/(1 + β) = x². The predicted spectroscopic drift is</p>
+<div class="eq">c d ln g/dt₀ = (2c/H) x³g².</div>
+<p>With the single-galaxy calibration this is +5.01 m/s per year at z = 6.34. Coasting gives zero. At z = 3.57 the trial gives +1.86 m/s per year. For comparison, <a href="https://arxiv.org/pdf/2603.02318">ESPRESSO</a> reports −3.5 ± 3.6 m/s per year for an absorption forest centred near that redshift. Its uncertainty still allows both at two standard deviations.</p>
+<p>If H evolves, dx/dt₀ = (x² − x dH/dt₀)/H. The drift vanishes at x &gt; 0 only when dH/dt₀ = x. One common change in H cannot cancel it at two different positive redshifts.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p78-physics">← The physics</a><a href="#p78-gap">Open question →</a></nav><div class="sameRoute"><a href="79.html#p79-math">Continue with the math &nbsp; · &nbsp; Article 79 →</a></div></section>
+<section class="open" id="p78-gap" data-route="gap"><div class="which">Open question &nbsp; / &nbsp; 78</div>
+<h2>Which redshift law fits the clocks and distances?</h2>
+<p>A different law for motion or curvature could change the nearby slope and the predicted drift. Test it first with line shifts and arrival times on their own. For the distance test, justify the use of the fitted disk distances or fit the underlying orbit data again. Specify how clocks and light paths change, calibrate on nearby systems, then predict the shifts of other systems and the drift of their lines. If curvature changes the relation between distance and flight time, recompute that relation too. The test uses identified signals. A missing flash alone gives no redshift.</p>
+</section>
+<section class="sources" id="p78-sources" data-route="gap">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/bf3aae595882a8a52ee9d6c9bbb64b6d5e579201/docs/cosmo-shift/SPEC.md">Earlier shift argument</a>. Counting crests and separating a frequency shift from selection.</li>
+<li><a href="https://arxiv.org/pdf/2406.05050#page=2">White et al. · Dark Energy Survey</a>. The free time-scaling test and the role of the reference in the second fit.</li>
+<li><a href="https://arxiv.org/pdf/2001.09213#page=4">Pesce et al., Table 1</a> and <a href="https://doi.org/10.3847/2041-8213/aec384">erratum</a>. Maser distances, velocity convention and details of the disk fits.</li>
+<li><a href="https://arxiv.org/pdf/1304.4256#page=6">Riechers et al., Figure 1</a>. HFLS3 redshift from multiple molecular and atomic lines.</li>
+<li><a href="https://arxiv.org/abs/2603.02318">Trost et al.</a> Three epochs of absorption spectra and their drift uncertainty.</li>
+</ul>
+</section>
+<nav class="footnav" aria-label="Continue reading"><a href="77.html"><span>← Article 77</span>What can the observer catch?</a><a href="79.html"><span>Article 79 →</span>Whose beginning is it?</a></nav></div><footer class="signoff"><div class="shell"><span>Cosmology &nbsp; · &nbsp; Part IX &nbsp; · &nbsp; December 2026</span><button data-print="one">Print this article</button><a href="#p78" class="topLink">Back to top ↑</a></div></footer></article></main><script>
+/* Each figure has a static copy in the document. Input values use the units printed by each control. */
+const LAB={
+77:['Wavelength stretch',1,8,.05,4],
+78:['Recession speed as a fraction of c',0,.99,.01,.6],
+79:['Highest available photon energy',3.4,40.8,.1,10.2],
+80:['Time since the flash in half-lives',0,6,.05,2],
+81:['Lookback as a fraction of five years',0,1,.001,.8],
+82:['Time forward from the tip',.01,1,.001,.1],
+83:['Wavelength stretch',1,6.1,.05,2],
+84:['Radius of the region in units of cH',0,.7,.005,.5],
+85:['Temperature offset on each side',0,3,.01,1],
+86:['Share of the gas processed',0,100,.01,37.42],
+87:['DESI measurement',0,4,1,0],
+88:['Observation year',1000,1001,1,1000]};
+const mint='#99e4d5', gold='#ffc492',soft='#cae0e9', dim='#90adbf',ink='#102b41',white='#fffaf1',grid='#426177';
+const fixed=(v,k=2)=>Number(v).toFixed(k),pct=(v,k=1)=>fixed(v*100,k)+'%',sqrt=x=>Math.sqrt(Math.max(0,x));
+const val=(x,y,t,sz=15,col=soft,a='start',wt=500)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="'+wt+'" fill="'+col+'" text-anchor="'+a+'">'+t+'</text>';
+const path=(d,col=mint,w=2,dot='')=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+(dot?'stroke-dasharray="'+dot+'"':'')+'/>';
+const ln=(x,y,X,Y,col=grid,w=1,dot='')=>path('M'+x+' '+y+'L'+X+' '+Y,col,w,dot);
+const circle=(x,y,r,col,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="1.8"/>';
+const bar=(x,y,w,h,col=mint)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" rx="3" fill="'+col+'"/>';
+const series=(n,p)=>Array.from({length:n+1},(_,i)=>(i?'L':'M')+p(i/n).map(x=>fixed(x,3)).join(' ')).join('');
+const desc=(y,t,col=mint)=>val(230,y,t,16,col,'middle',600);
+const pair=(y,label,result,frac,col=mint)=>val(10,y,label,16,soft)+val(450,y,result,17,col,'end',650)+bar(10,y+12,440,11,grid)+bar(10,y+12,440*frac,11,col);
+const dotray=(a,b,r,col)=>ln(a-r,b,a+r,b,col,1.5)+ln(a,b-r,a,b+r,col,1.5)+circle(a,b,r*.4,col);
+function calc(n,v){
+ let svg='',value='',result='',key=0;
+ if(n===77){
+  const E=10.2/v;
+  svg=val(10,24,'Arrives · '+pct(1/v,2),16)+val(450,24,fixed(E)+' eV',21,white,'end',650);
+  for(let j=2;j<=3;j++){
+   let t=13.6/(j*j),y=72+(j-2)*69,yes=E>=t-1e-10,m=10+t*440/10.2;
+   svg+=val(10,y,'Level '+j+' needs '+fixed(t)+' eV · '+pct(t/10.2,2),16)+val(450,y,yes?'Enough energy':'Falls short',16,yes?mint:gold,'end',650);
+   svg+=bar(10,y+12,440,14,grid)+bar(10,y+12,440/v,14,yes?mint:gold)+ln(m,y+5,m,y+32,white,3)
+  }
+  svg+=desc(209,'Each bar spans the original 10.2 eV',dim);
+  value=fixed(v)+'×';key=E;result=E>=3.4-1e-10?'Both atoms have enough energy to release the electron.':E>=13.6/9-1e-10?'Only the atom prepared on level 3 can release its electron.':'Neither atom gets enough energy from this photon.';
+  result+=' The photon delivers '+pct(1/v,2)+' of its original energy. Levels 2 and 3 need 33.33% and 14.81% respectively.';
+ }
+ if(n===78){
+  let g=Math.sqrt((1+v)/(1-v));
+  for(let i=0;i<2;i++){
+   let f=i?g:1,c=i?gold:mint,y=60+92*i;
+   svg+=val(10,y-30,i?'At the receiver':'At the source',16,soft)+val(448,y-30,fixed(f)+' s between pulses',16,c,'end',620)+ln(10,y+8,449,y+8,grid);
+   for(let x=15;x<=447;x+=30*f)svg+=path('M'+(x-4)+' '+(y+8)+'l4 -23 4 23',c,2.7);
+  }
+  svg+=desc(211,'Same 14.4 seconds on each local clock',dim);
+  value=fixed(v)+'c';result='A one-second pulse spacing arrives as '+fixed(g)+' seconds. The wavelength stretches by the same factor. A 10.2 eV photon brings '+fixed(10.2/g,3)+' eV, or '+pct(1/g,2)+' of its original energy.';key=g;
+ }
+ if(n===79){
+  for(let i=0;i<2;i++){
+   let d=sqrt((1-(13.6/(2+i)**2/v)**2)/2),y=25+76*i,c=i?gold:mint;
+   svg+=val(10,y,'Level '+(i+2),16,c)+val(450,y,'Direct limit '+pct(d,2)+' of H',17,c,'end',650)+ln(10,y+27,450,y+27,grid,1);
+   for(let [a,b] of [[.1,.2],[.4,.5],[.60,.69]]){
+    let k=440/.72;
+    svg+=bar(10+a*k,y+19,(b-a)*k,16,grid)+bar(10+a*k,y+19,(Math.min(d,b)-a)*k,16,c)
+   }
+   let x=10+d*440/.72;
+   svg+=ln(x,y+11,x,y+44,white,2.5);
+   if(!i)key=d
+  }
+  svg+=val(10,172,'Today',14,dim)+val(450,172,'72% of H ago',14,dim,'end')+desc(209,'Colour shows usable parts of three windows',soft);
+  value=fixed(v,1)+' eV';result='Levels 2 and 3 need '+pct(3.4/v,2)+' and '+pct((13.6/9)/v,2)+' of this energy. White marks give the direct limits. The time-only limits are '+pct(sqrt(1-(3.4/v)**2),2)+' and '+pct(sqrt(1-(13.6/9/v)**2),2)+' of H. Reaching them would require lasting local evidence.';
+ }
+ if(n===80){
+  let q=2.55*Math.pow(.5,v),pass=q>=.5;
+  svg=val(10,23,'Reading after the flash',16)+val(450,23,'±'+fixed(q,3)+' eV',18,white,'end',650)+ln(230,40,230,177,dim,1);
+  for(let s of [-1,1]){let m=230+s*210*.5/2.55,y=s>0?75:139,c=s>0?mint:gold;
+   svg+=ln(20,y,440,y,grid)+ln(m,43,m,172,soft,1.5,'3 4')+ln(230,y,230+s*210*q/2.55,y,c,10)+circle(230+s*210*q/2.55,y,6,c)+val(s>0?15:445,y+5,s>0?'Left warmed':'Right warmed',15,c,s>0?'start':'end')
+  }
+  svg+=desc(206,'Dashed marks at −0.50 and +0.50 eV',soft);
+  value=fixed(v,2);key=q;result=pass?'Enough of the difference survives to tell which side warmed.':'Both changes are below the chosen threshold. The original heat still needs an energy account.';
+  result+=' The thermometer needs '+pct(.5/2.55,2)+' of the deposit. After this delay '+pct(q/2.55,2)+' remains.';
+ }
+ if(n===81||n===82){
+  let l=n===81?v:1-v,rad=sqrt(1-l*l),c=230,t=32,R=166,x=rad*R,y=t+l*R,k=R/Math.SQRT2;
+  svg='<path d="M64 32H396 A166 166 0 0 1 64 32Z" fill="#21445b"/>';
+  for(let j=1;j<7;j++){
+   let f=j/7,dx=R*sqrt(1-f*f);svg+=ln(c-dx,t+R*f,c+dx,t+R*f,grid,.8)
+  }
+  svg+=path('M64 32A166 166 0 0 0 396 32',mint,2.3)+ln(c,t,c,t+R,dim,1,'4 5')+ln(64,t,396,t,dim,1);
+  svg+=path('M64 198L230 32L396 198',gold,1.5,'5 5')+path('M'+(c-k)+' '+(t+k)+'L230 32L'+(c+k)+' '+(t+k),gold,2.2);
+  svg+=val(230,19,'Here, today',15,white,'middle')+ln(c-x,y,c+x,y,mint,4.3)+circle(c,t,4,white)+circle(c,t+R,4,mint);
+  for(let sign of [-1,1])svg+=circle(c+sign*R*l,y,5.5,l<=Math.SQRT1_2+1e-10?gold:ink,gold);
+  svg+=val(230,218,'Time tip',14,soft,'middle');
+  if(n===81){value=pct(l);result=(l===0?'Today. ':'Look back '+Number(fixed(5*l,3))+(l===.2?' year. ':' years. '))+(l===1?'The slice is now a point. ':'The green slice has a radius of '+Number(fixed(5*rad,3))+(fixed(5*rad,3)==='1.000'?' light-year. ':' light-years. '))+(l===0?'Only the centre can reach us instantly.':l<=Math.SQRT1_2+1e-10?'The gold dots fall within the slice.':'The gold dots lie outside it. We’d need evidence that survived here or along the way.');
+   const s=sqrt(1-2*(5*l/6.25)**2);
+   result+=' With H = 6.25 years, direct light delivers '+pct(s,2)+'. We need 60%. '+(s>0?'The largest passing threshold is '+fixed(10*s,3)+' eV for 10 eV sent and '+fixed(20*s,3)+' eV for 20 eV sent.':'No positive threshold passes.');key=rad}
+  else{value=pct(v);result='The slice widens at '+fixed(l/rad,2)+' times light speed. '+(l>rad?'Direct light would have to start beyond this slice.':'Direct light fits. Only the region between the gold dots has had time to reach us.')+' The largest radius allowed by both limits is '+pct(Math.min(l,rad),1)+' of the full radius.';key=l/rad}
+ }
+ if(n===83){
+  let cnt=0,sum=0,ys=[48,93,138];let row=0;
+  svg=val(10,20,'Energy sent',14,dim)+val(450,20,'Included',14,dim,'end');
+  for(let [e,num] of [[5.1,10],[10.2,1],[20.4,1]]){
+   const y=ys[row++],yes=e+1e-10>=3.4*v;
+   svg+=val(10,y+6,fixed(e,1)+' eV',16)+val(450,y+6,(yes?num:0)+' / '+num,16,yes?mint:soft,'end');
+   for(let j=0;j<num;j++)svg+=circle(120+24*j,y,7.5,yes?mint:ink,yes?mint:dim);
+   if(yes){cnt+=num;sum+=num*e}
+  }
+  svg+=ln(10,164,450,164,grid)+val(10,199,'Mean at emission',17,white)+val(450,199,cnt?fixed(sum/cnt)+' eV':'No photons',24,gold,'end',600);
+  value=fixed(v)+'×';result='The receiver needs 3.40 eV, or 66.67%, 33.33% and 16.67% of the three starting energies. Each delivers '+pct(1/v,2)+'. '+cnt+' of the twelve photons pass.';key=cnt?sum/cnt:0;
+ }
+ if(n===84){
+  let limit=Math.sqrt(5/18),e=5.1*sqrt(1-2*v*v),cx=230,cy=106;
+  for(let r of [40,80])svg+=circle(cx,cy,r,'none',grid);
+  svg+=circle(cx,cy,132*v,'#20475d',gold)+circle(cx,cy,132*limit,'none',mint)+dotray(cx,cy,7,white);
+  for(let i=0;i<21;i++){
+   const a=i*2.4001,d=Math.sqrt((i+1)/21)*v;
+   svg+=circle(cx+132*d*Math.cos(a),cy+132*d*Math.sin(a),3.2,d<=limit?mint:gold)
+  }
+  svg+=ln(298,91,334,63,mint,1)+val(339,66,'Reach',15,mint)+ln(230-132*v,cy,127,137,gold,1)+val(120,142,'Region',15,gold,'end')+desc(213,'5.10 eV sent   ·   '+fixed(e)+' eV at the worst case',soft);
+  value=fixed(v,3)+' cH';key=e;result=e>=3.4?'Even a signal at the far edge passes the 3.40 eV test, provided it was sent and can reach us.':'A source at the far edge sending only 5.10 eV falls below threshold.';
+  result+=' This beacon delivers '+pct(e/5.1,2)+' of what it sent. We need '+pct(3.4/5.1,2)+'.';
+  if(e>=3.4)result+=' If traces obey the same law, the whole map can be read from '+pct(v,2)+' to '+pct(sqrt(5/9-v*v),2)+' of H after the flashes.';
+ }
+
+
+ if(n===85){
+  let fit=firas(v/100),ys=fit.res,scale=Math.max(60,...ys.map(Math.abs))*1.1;
+  svg=val(12,17,'Residual from a single blackbody',15,soft)+val(450,17,'ppm of peak',14,dim,'end');
+  for(let i of [-1,0,1]){
+   let y=111-i*62;
+   svg+=ln(76,y,444,y,i?grid:dim,1,i?'3 4':'')+val(66,y+5,(i>0?'+':'')+fixed(i*scale,0),14,dim,'end')
+  }
+  svg+=path(series(42,f=>[76+368*f,111-62*ys[Math.round(f*42)]/scale]),mint,2.7);
+  svg+=val(76,204,'2.27',14,dim)+val(444,204,'21.33',14,dim,'end')+val(265,204,'Wavenumber (cm⁻¹)',14,soft,'middle');
+  value='±'+fixed(v,2)+'%';key=fit.rms;result='Two equal sky areas around 2.725 K. The best single temperature is '+fixed(fit.t,6)+' K. The weighted residual is '+fixed(fit.rms,2)+' parts per million of the peak.';
+ }
+ if(n===86){
+  const f=v/100,Y=.656894*f,d=4.33432e-18*f*(1-.656894)/(1-Y),target=.2458;
+  svg=pair(30,'Helium by mass, approximately',pct(Y,2),Y/.72);
+  let x=10+440*target/.72;
+  svg+=ln(x,36,x,65,gold,3)+val(x,86,'24.58% target',14,gold,'middle');
+  svg+=val(10,121,'Deuterium per hydrogen atom',15,white)+ln(19,155,441,155,grid,4);
+  for(let p of [22,16,10,4]){let x=19+(22-p)*422/18;svg+=ln(x,149,x,162,dim)+val(x,184,'10⁻'+({'22':'²²','16':'¹⁶','10':'¹⁰','4':'⁴'})[p],14,dim,'middle')}
+  for(let [q,col] of [[d,mint],[2.527e-5,gold]])if(q>0)svg+=circle(19+Math.max(0,22+Math.log10(q))*422/18,155,6,col);
+  svg+=val(230,215,'Model in green   ·   Target in gold',14,soft,'middle');
+  value=fixed(v,2)+'%';key=d;result='In the simplified fusion example the mixture has D/H = '+(d===0?'0':d.toExponential(2).replace('e-',' × 10⁻').replace(/(\d+)$/,s=>[...s].map(u=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+u]).join('')))+'. Matching helium near 37.42% processed still misses the deuterium target.';
+ }
+ if(n===87){
+  const [z,m,r]=[[.51,13.62,20.98],[.706,16.85,20.08],[.93,21.71,17.88],[1.317,27.79,13.82],[2.33,39.71,8.52]][v],g=1+z,a=g*g*g-g,b=g*g-1,q=m/r;
+  svg=pair(23,'Survey ratio',fixed(q,3),q/a)+pair(88,'Ruler moving with the source',fixed(b,3),b/a,gold)+pair(153,'Frozen spatial pattern',fixed(a,3),1,gold)+desc(211,'Same linear scale within each comparison',dim);
+  value='z = '+fixed(z,3);key=q;result='DESI DR1, transverse divided by radial. Even the smaller trial prediction is '+fixed(b/q,2)+' times this central value. The limiting energy ratio for this stretch is '+pct(1/g,2)+'. Its slope in the trial is too steep under either ruler assumption.';
+ }
+ if(n===88){
+  const a=v===1000?906:941,b=v===1000?902:906;
+  for(let [label,fresh,saved,y] of [['First receiver',a,906,30],['Second receiver',b,902,110]]){
+   svg+=val(12,y,label,16,white)+val(450,y,'First fresh year '+fresh,16,mint,'end',600)+ln(12,y+27,450,y+27,grid,2);
+   let px=12+438*(fresh-900)/60,x=12+438*(saved-900)/60;
+   svg+=circle(x,y+27,9,ink,gold)+circle(px,y+27,5,mint);
+   svg+=val(10,y+54,'900',13,dim)+val(450,y+54,'960',13,dim,'end');
+  }
+  svg+=desc(208,'Ring = oldest saved   ·   Dot = oldest fresh',soft);value=String(v);key=a;result='Fixed H of 100 years. The earliest fresh readings are from '+a+' and '+b+'. Saved evidence remains available from 906 and 902.';
+ }
+ return {svg,value,result,key}
+}
+function firas(delta){
+ const k=[2.27,2.72,3.18,3.63,4.08,4.54,4.99,5.45,5.9,6.35,6.81,7.26,7.71,8.17,8.62,9.08,9.53,9.98,10.44,10.89,11.34,11.8,12.25,12.71,13.16,13.61,14.07,14.52,14.97,15.43,15.88,16.34,16.79,17.24,17.7,18.15,18.61,19.06,19.51,19.97,20.42,20.87,21.33];
+ const w=[14,19,25,23,22,21,18,18,16,14,13,12,11,10,11,12,14,16,18,22,22,23,23,23,22,21,20,19,19,19,21,23,26,28,30,32,33,35,41,55,88,155,282].map(a=>1/(a*a));
+ const b=6.62607015e-34*29979245800/1.380649e-23,B=(x,T)=>x*x*x/Math.expm1(b*x/T);
+ const m=k.map(x=>.5*(B(x,2.725*(1+delta))+B(x,2.725*(1-delta))));
+ const loss=T=>k.reduce((s,x,i)=>s+w[i]*(m[i]-B(x,T))**2,0);
+ let lo=2.7,hi=2.8;
+ for(let j=0;j<80;j++){
+  let t=(2*lo+hi)/3,q=(lo+2*hi)/3;
+  if(loss(t)<loss(q))hi=q;else lo=t
+ }
+ const t=delta===0?2.725:(lo+hi)/2,peak=B(2.82143937*t/b,t),res=k.map((x,i)=>1e6*(m[i]-B(x,t))/peak);
+ return {t,res,rms:1e6*Math.sqrt(loss(t)/w.reduce((u,v)=>u+v,0))/peak}
+}
+
+(()=>{
+'use strict';
+const pages=[...document.querySelectorAll('article.chapter')],cover=document.querySelector('.cover');
+const $=id=>document.getElementById(id), q=(el,selector)=>[...el.querySelectorAll(selector)];
+const orig=document.title, sections=['plain','physics','math'];
+function render(el){
+ const slider=el.querySelector('input'),n=+el.dataset.figure;
+ const p=calc(n,+slider.value);
+ el.querySelector('svg').innerHTML=p.svg;el.querySelector('output').textContent=p.value;
+ el.querySelector('figcaption').textContent=p.result;slider.setAttribute('aria-valuetext',p.value);
+ slider.style.setProperty('--f',pct((+slider.value-slider.min)/(slider.max-slider.min)));
+}
+q(document,'.widget').forEach(el=>{
+ const s=el.querySelector('input');s.disabled=false;
+ s.addEventListener('input',()=>render(el));s.addEventListener('change',()=>render(el));render(el)
+});
+function go(scroll){
+ const id=location.hash.slice(1),target=$(id);
+ const page=target?.closest('article.chapter')||(!cover?pages[0]:null);
+ if(cover)cover.hidden=!!page;
+ pages.forEach(p=>{p.hidden=p!==page});
+ if(page){
+  let cur=target?.dataset.route||'plain';
+  const prev=page.dataset.last||'plain';
+  const path=sections.includes(cur)?cur:prev;
+  page.dataset.last=path;
+  q(page,'.reading').forEach(s=>s.hidden=s.dataset.route!==path);
+  q(page,'.paths a').forEach(a=>{if(a.dataset.show===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  document.title=page.querySelector('h1').textContent+' · Part IX'
+ }else document.title=orig;
+ if(scroll){
+  if(!target||target.matches('.cover,.chapter')) window.scrollTo(0,0);
+  else target.scrollIntoView({block:'start'});
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+ }
+}
+window.addEventListener('hashchange',()=>go(true));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();go(true)}
+});
+go(!!location.hash);
+q(document,'[data-print]').forEach(b=>b.addEventListener('click',()=>{
+ document.body.classList.toggle('printall',b.dataset.print==='all');
+ window.print()
+}));
+window.addEventListener('afterprint',()=>document.body.classList.remove('printall'));
+})();
+</script></body></html>

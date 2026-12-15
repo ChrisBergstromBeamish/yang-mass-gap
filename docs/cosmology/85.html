@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e2539">
+<title>What does a distant thermometer see? · Cosmology · Part IX</title><meta name="description" content="A molecule responds to the radiation around it. Changing our telescope cannot change the light that already reached the molecule.">
+<style>*{box-sizing:border-box}
+:root{--ink:#112e43;--deep:#0e2539;--tint:#1a3a50;--line:#ced8d6;--paper:#fdfbf6;--white:#fffcf6;--dim:#496071;--sea:#006a60;--accent:#95401b;--lt:#a5e9d8;--gold:#ffc492;--ice:#e9f3f0;--sand:#fbefdf;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:5rem}.chapter:focus,.open:focus,.reading:focus,.cover:focus,.status:focus,.catalog>[tabindex="-1"]:focus{outline:none}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.63 var(--ser);overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+a{color:var(--sea);text-underline-offset:.17em;text-decoration-thickness:1px}a:hover{color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cf7848;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1160px,calc(100% - 86px));margin-inline:auto}.measure{width:min(778px,calc(100% - 86px));margin-inline:auto}
+header{background:var(--deep);color:var(--white)}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #375468;gap:1em;padding:18px 0;font:600 14px/1.4 var(--sans);letter-spacing:.01em}
+.top a,.kicker a{color:var(--lt);text-decoration:none}.top a:hover,.kicker a:hover{text-decoration:underline}
+.top .brand{display:flex;align-items:center;gap:11px;color:#d9e7ea}.brand svg{flex-shrink:0}.top .toplinks{display:flex;gap:20px;align-items:center}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(36px,5vw,76px);align-items:center;padding:40px 0 44px}
+.kicker,.little,.parts,.which{font:700 12px/1.37 var(--sans);letter-spacing:.136em;text-transform:uppercase}
+.kicker{color:var(--gold)}.little{color:var(--sea)}.which{color:var(--accent)}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.032em;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(43px,4.45vw,64px);line-height:1.045;margin:19px 0}.cover h1{font-size:clamp(54px,5.7vw,82px)}
+h2{font-size:clamp(31px,3.2vw,43px)}h3{font-size:clamp(25px,2.45vw,31px)}h4{font:650 1em/1.37 var(--sans);letter-spacing:0}
+.deck{font-size:clamp(19px,1.55vw,23px);color:#e1ecf4;line-height:1.49;max-width:32em}.deck b,.deck strong{color:var(--lt)}
+.hero .start{display:inline-block;margin:24px 18px 0 0;padding:12px 20px;text-decoration:none;font:650 15px/1.4 var(--sans);border-radius:5px;background:var(--lt);color:#10283b}
+.hero .start:hover{background:var(--white)}.flat{font:600 14px/1.4 var(--sans);color:var(--gold);display:inline-block}
+.plate{min-width:0;position:relative}.plate svg{width:100%;display:block;font-family:var(--sans);max-height:250px}
+.widget{background:#15354c;border:1px solid #395569;border-radius:11px;padding:18px 24px 15px;box-shadow:0 14px 28px #05172822;color:#f6f5ee}
+.widget figcaption{font:15px/1.44 var(--sans);color:#dbedf2;border-top:1px solid #436376;padding-top:11px;min-height:56px}
+.parameters{margin:8px 0 11px}.control{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.32 var(--sans);align-items:center}
+.control output{font-variant-numeric:tabular-nums;color:var(--gold);font-size:17px;white-space:nowrap}
+input[type=range]{appearance:none;display:block;cursor:pointer;background:transparent;width:100%;height:29px;padding:0;margin:2px 0 0;border:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,#93decf var(--f,50%),#506f80 var(--f,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:3px solid var(--deep);outline:1px solid var(--lt);border-radius:50%;background:var(--lt);margin-top:-6px}
+input[type=range]::-moz-range-track{height:5px;background:#506f80}input[type=range]::-moz-range-thumb{background:var(--lt);border-radius:50%;border:3px solid var(--deep)}
+.pathbar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0e293108;z-index:9;font-family:var(--sans)}
+.paths{display:flex;justify-content:center;align-items:stretch;gap:12px;max-width:1050px;margin:auto;padding:0 16px}
+.paths a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;font-size:15px;font-weight:600;padding:15px 4px;line-height:1.24}
+.paths a:hover{background:var(--ice)}.paths span{display:block}.paths a[aria-current]{border-color:var(--sea);color:var(--sea)}.paths i{font:600 15px/1 var(--sans);width:30px;height:30px;border:1px solid #acc3be;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--sea)}
+.paths a[aria-current] i{background:var(--sea);color:white;border-color:var(--sea)}
+.pageBody{padding-top:48px}.reading h2,.open h2{margin-top:.35em;margin-bottom:.52em}
+.reading p,.reading ul,.reading ol,.open p,.reading aside,.reading hr{margin:1.05em 0}
+.reading h3,.reading h4,.open h3{margin-top:1.27em;margin-bottom:.5em}
+.reading h3+p,.reading h4+p{margin-top:.55em}
+.reading>p:first-of-type{font-size:1.15em;line-height:1.53}.pathmath>p:first-of-type{font-size:1em}
+strong{font-weight:650}
+.reading li,.open li{margin:.43em 0}li::marker{color:var(--sea)}ul,ol{padding-left:1.32em}
+.reading aside{background:var(--ice);border-left:4px solid #388a7d;padding:18px 22px}.reading aside p:first-child{margin-top:0}.reading aside p:last-child{margin-bottom:0}
+.eq{font:1.07em/1.66 "Cambria Math",Cambria,Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:1.2em 0;padding:.76em 1.06em;background:#eaf1f4;border-left:3px solid #58829b;border-radius:0 5px 5px 0}
+.eq strong,.eq b{color:#005c56}
+sub,sup{line-height:0;font-size:.74em}
+.scroll{margin:1.38em 0;overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;text-align:left;background:#fff;font:16px/1.44 var(--sans);font-variant-numeric:tabular-nums}
+td,th{padding:12px;border:1px solid #cad8d9;vertical-align:top;overflow-wrap:normal}
+th{font-weight:650;background:#e1eeeb;color:#0d4345}tbody tr:nth-child(even){background:#f4f8f8}
+caption{color:var(--dim);font-size:14px;margin-bottom:10px;text-align:left}
+.open{background:var(--sand);padding:24px 30px 26px;margin:2.3em 0 1.5em;border-top:3px solid #bb6b43}
+.open h2{font-size:1.55em}.open p{font-size:.95em}.open p:last-child{margin-bottom:0}
+.sources{padding:1.3em 0 1.6em;border-top:1px solid var(--line);font:15px/1.6 var(--sans);color:var(--dim)}
+.sources h2{font:650 18px/1.42 var(--sans);letter-spacing:0;color:var(--ink);margin-bottom:.7em}
+.sources li{margin-bottom:.6em}.footnav{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:28px 0 45px;border-top:1px solid var(--line)}
+.footnav a{text-decoration:none;font-size:1.1em;line-height:1.28}.footnav a:hover{text-decoration:underline}.footnav a:last-child{text-align:right}.footnav span{display:block;font:650 13px/1.5 var(--sans);color:var(--dim);margin-bottom:6px}
+.signoff{background:var(--deep);color:#c2dce6;padding:26px 0;font:14px/1.5 var(--sans)}.signoff .shell{display:flex;justify-content:space-between;gap:20px}.signoff a{color:var(--lt)}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.18em}
+.introline{padding:29px 0;border-bottom:1px solid var(--line);font:16px/1.58 var(--sans);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.introline strong{color:var(--sea)}
+.catalog{width:min(1030px,calc(100% - 86px));margin-inline:auto}.catalog>h2,.status>h2{margin-top:.26em;margin-bottom:.43em}.catalog>.little,.status>.little{padding-top:54px}
+.parts{display:flex;gap:12px;align-items:center;margin-top:42px;padding-bottom:14px;color:var(--sea);border-bottom:2px solid #115b5d}
+.entries{display:grid;grid-template-columns:1fr;gap:0}
+.entry{padding:27px 0 30px;display:grid;grid-template-columns:54px minmax(0,1.15fr) minmax(235px,.96fr);gap:23px;border-bottom:1px solid var(--line)}
+.num{font:normal 32px/1.12 var(--ser);letter-spacing:-.05em;color:var(--sea)}.entry h3{font-size:26px}.entry h3 a{color:var(--ink);text-decoration:none}.entry h3 a:hover{color:var(--sea);text-decoration:underline}
+.entry p{color:#395264;font-size:17px;line-height:1.48;margin-top:.63em;max-width:50ch}
+.routes{display:flex;flex-direction:column;gap:8px}.routes a{color:var(--dim);font:15px/1.39 var(--sans);display:flex;gap:10px;align-items:flex-start;text-decoration:none}.routes b{color:var(--sea);font-size:13px;margin-top:1px;width:14px;flex-shrink:0}
+.routes a:hover span{text-decoration:underline;color:var(--sea)}.routes a:last-child b{color:var(--accent)}
+.status{padding-bottom:42px}.status p{margin-bottom:1em}.status h3{margin:.9em 0 .5em}
+.tinyNav{font:600 15px/1.33 var(--sans);display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:1.2em}
+.status .check{display:grid;grid-template-columns:9em 1fr;gap:.8em;align-items:baseline;font:16px/1.52 var(--sans);padding:17px 0;border-top:1px solid var(--line)}
+.check b{color:var(--sea)}.check.bad b{color:var(--accent)}
+.sheetNo{display:none}.chapJump{display:flex;justify-content:space-between;gap:8px;font:600 15px/1.4 var(--sans);margin-top:2em}
+.chapJump a:last-child{margin-left:auto;text-align:right}.sameRoute{margin-top:1.5em;padding:16px 19px;font:600 15px/1.5 var(--sans);text-align:center;background:var(--ice);border-radius:5px}.sameRoute a{text-decoration:none}.sameRoute a:hover{text-decoration:underline}
+#toc,#findings{scroll-margin-top:0}.nojsNav{padding:12px;background:#f7ecdb;text-align:center;color:var(--ink);font:15px/1.5 var(--sans)}
+@media(max-width:1000px){.hero{gap:30px;grid-template-columns:1fr 1fr}.shell,.catalog{width:calc(100% - 54px)}.hero h1{font-size:45px}.widget{padding:16px}.control,.widget figcaption{font-size:14px}.entry{gap:16px;grid-template-columns:43px 1fr 1fr}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.hero h1{font-size:clamp(40px,7.2vw,53px)}.deck{font-size:21px}.plate{width:min(100%,510px);margin:auto}.paths{gap:5px}.paths a{font-size:14px;gap:6px}.introline{gap:12px;font-size:14px}.entry{grid-template-columns:42px 1fr}.entry .routes{grid-column:2}.top .toplinks{gap:12px}.measure{width:calc(100% - 54px)}}
+@media(max-width:580px){body{font-size:17.5px}.catalog,.shell,.measure{width:calc(100% - 36px)}.hero{gap:21px;padding:24px 0 27px}.hero h1{font-size:clamp(36px,9.2vw,45px);margin:.38em 0}.cover h1{font-size:clamp(40px,10.4vw,52px)}.deck{font-size:18px}.top{font-size:12px;padding:13px 0}.top .brand{gap:6px}.top .brand svg{width:22px}.top .toplinks{gap:11px}.desktop{display:none}.kicker,.little,.which,.parts{font-size:11px;letter-spacing:.1em}.widget{padding:12px 13px}.widget figcaption,.control{font-size:13.5px}.widget figcaption{min-height:auto}.control output{font-size:15px}.hero .start{margin:19px 13px 0 0;padding:10px 14px;font-size:14px}.flat{font-size:13px}.paths{gap:0;padding:0 3px}.paths a{flex-direction:column;font-size:12px;text-align:center;padding:10px 1px 9px;gap:5px}.paths i{width:25px;height:25px;font-size:13px}.pathbar{top:0}.pageBody{padding-top:32px}.reading>p:first-of-type{font-size:1.11em}.pathmath>p:first-of-type{font-size:1em}.reading h2,.status h2,.catalog h2{font-size:29px}.reading h3{font-size:24px}.eq{padding:12px 13px;font-size:1.025em}.open{padding:19px 17px;margin-top:25px}.open h2{font-size:25px}.scroll table{font-size:14px}td,th{padding:8px}.sources{font-size:14px}.introline{grid-template-columns:1fr;gap:9px;padding:20px 0}.catalog>.little,.status>.little{padding-top:33px}.parts{margin-top:25px}.entry{gap:13px;grid-template-columns:30px minmax(0,1fr);padding:23px 0}.entry h3{font-size:23px}.entry p{font-size:16px}.num{font-size:24px}.routes a{font-size:14px}.routes{gap:10px}.status .check{grid-template-columns:1fr;gap:.36em}.signoff{font-size:12px}.footnav{gap:20px}.footnav a{font-size:17px}.chapJump{font-size:14px}.signoff .shell{flex-wrap:wrap}}
+@media print{@page{margin:16mm}body{font-size:11.5pt;line-height:1.43;background:white;color:black}header,.hero,.deck,.kicker,.hero .kicker{background:white;color:black}.hero h1,.cover h1{font-size:27pt}.deck{font-size:13pt}.hero{display:block;padding:0}.shell,.catalog,.measure{width:100%;max-width:none}.reading[hidden],.printall article[hidden]{display:block!important}.readAll article{display:block!important}article+article,article:first-of-type{break-before:page}body:not(.printall) article:first-of-type{break-before:auto}.reading{margin-top:22px}.reading .little{display:block}
+.sameRoute,.widget,.cover .plate,.top,.pathbar,.signoff,.chapJump,.footnav,.flat,.start,.tinyNav,.hero .start{display:none!important}.entry,.eq,tr,.open,figure,aside{break-inside:avoid}h2,h3,h4{break-after:avoid}.introline,.entry,.status .check{font-size:10pt;gap:12px}.entry p,.routes a{font-size:10pt}.entry h3{font-size:15pt}.entry{padding:12px 0}.catalog>.little,.status>.little{padding-top:26px}.reading h2,.open h2{font-size:20pt}.reading h3{font-size:15pt}.reading,.pageBody{padding-top:6px}table,.sources{font-size:9.2pt}.scroll{overflow:visible}.sources a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;color:#434343;overflow-wrap:anywhere}.open,.eq{background:white;border:1px solid #b4c3c0}.open{padding:12px}.reading section{break-inside:auto}}
+</style></head><body>
+<noscript><div class="nojsNav">All paths appear below. Open in a browser with JavaScript for the sliders and reading tabs.</div></noscript>
+<main><article class="chapter" id="p85">
+<header><div class="shell top"><a class="brand" href="index.html#home"><svg width="31" height="24" viewBox="0 0 32 26" aria-hidden="true" fill="none"><path d="M1 5H31A15 15 0 0 1 1 5Z" stroke="#94dfd0" stroke-width="1.6"/><path d="M3 18L16 5L29 18M6 14H26" stroke="#ffbf86" stroke-width="1.3"/><circle cx="16" cy="5" r="2.6" fill="#fff"/></svg><span><span class="desktop">Geometry, Granularity and Collapse &nbsp; / &nbsp; </span>Part IX</span></a><nav class="toplinks" aria-label="Series navigation"><a href="84.html" aria-label="Previous article">← 84</a><a href="index.html#toc">Contents</a><a href="86.html" aria-label="Next article">86 →</a></nav></div>
+<div class="hero shell"><div><p class="kicker">Article 85 &nbsp; / &nbsp; Radiation at the source</p><h1>What does a distant thermometer see?</h1><p class="deck">A molecule responds to the radiation around it. Changing our telescope cannot change the light that already reached the molecule.</p></div><figure class="plate widget" data-figure="85" aria-labelledby="lbl85"><svg viewBox="0 0 460 222" aria-hidden="true" focusable="false"><text x="12" y="17" font-size="15" font-weight="500" fill="#cae0e9" text-anchor="start">Residual from a single blackbody</text><text x="450" y="17" font-size="14" font-weight="500" fill="#90adbf" text-anchor="end">ppm of peak</text><path d="M76 173L444 173" stroke="#426177" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><text x="66" y="178" font-size="14" font-weight="500" fill="#90adbf" text-anchor="end">-225</text><path d="M76 111L444 111" stroke="#90adbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="66" y="116" font-size="14" font-weight="500" fill="#90adbf" text-anchor="end">0</text><path d="M76 49L444 49" stroke="#426177" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><text x="66" y="54" font-size="14" font-weight="500" fill="#90adbf" text-anchor="end">+225</text><path d="M76.000 137.591L84.762 145.624L93.524 153.004L102.286 158.749L111.048 162.536L119.810 164.058L128.571 163.130L137.333 159.775L146.095 154.359L154.857 147.169L163.619 138.410L172.381 128.914L181.143 118.947L189.905 108.703L198.667 99.000L207.429 89.722L216.190 81.510L224.952 74.319L233.714 68.126L242.476 63.242L251.238 59.512L260.000 56.844L268.762 55.276L277.524 54.636L286.286 54.840L295.048 55.749L303.810 57.283L312.571 59.263L321.333 61.608L330.095 64.284L338.857 67.085L347.619 70.056L356.381 73.004L365.143 75.937L373.905 78.875L382.667 81.655L391.429 84.373L400.190 86.891L408.952 89.258L417.714 91.512L426.476 93.553L435.238 95.432L444.000 97.189" stroke="#99e4d5" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="76" y="204" font-size="14" font-weight="500" fill="#90adbf" text-anchor="start">2.27</text><text x="444" y="204" font-size="14" font-weight="500" fill="#90adbf" text-anchor="end">21.33</text><text x="265" y="204" font-size="14" font-weight="500" fill="#cae0e9" text-anchor="middle">Wavenumber (cm⁻¹)</text></svg>
+<div class="parameters"><div class="control"><label id="lbl85" for="in85">Temperature offset on each side</label><output for="in85">±1.00%</output></div>
+<input aria-describedby="ex85" id="in85" type="range" min="0" max="3" step="0.01" value="1" style="--f:33.3333%" disabled></div>
+<figcaption aria-live="polite" id="ex85">Two equal sky areas around 2.725 K. The best single temperature is 2.725324 K. The weighted residual is 131.42 parts per million of the peak.</figcaption></figure></div></header>
+<nav class="pathbar" aria-label="Reading paths"><div class="paths"><a data-show="plain" href="#p85-plain"><i>A</i><span>In plain words</span></a><a data-show="physics" href="#p85-physics"><i>B</i><span>The physics</span></a><a data-show="math" href="#p85-math"><i>C</i><span>The math</span></a><a data-show="gap" href="#p85-gap"><i>?</i><span>Open question</span></a></div></nav>
+<div class="measure pageBody">
+<section class="reading pathplain" id="p85-plain" data-route="plain"><div class="little">A &nbsp; / &nbsp; In plain words</div><h2>The water has its own view</h2>
+<p>A water molecule in a distant galaxy responds to light reaching it from every direction. The light we catch here is only a sample. A lamp we miss altogether can still change the water. So even if our earliest sample looks hotter, we still have to work out what lit up the water.</p>
+<p><strong><a href="Inherited-Gaps.html#sky">Inherited requirement removed.</a></strong> We can measure how deep the water’s shadow is without deciding how many years ago the galaxy made it. We also leave the temperature at the cloud free. The question is whether the light in our model can make that shadow.</p>
+<p>Picture two maps of the past. Centre the first on the water at the moment it absorbs light. Centre the second on us at the moment we see the shadow. On each map we count how far the light travelled and how long the journey took. To make the first map, include even the lamps that light the water from the side and send no light our way.</p>
+<p>Here’s what a change to our receiver can do. A photon near the water line carries about 2.30 thousandths of an electron volt at the cloud. By the time it reaches us it carries about 0.314 thousandths. Imagine a counter that needs 0.32 thousandths. It misses this part of the spectrum. Lower the requirement to 0.30 and we can start looking for the missing light. About 13.63% of the starting energy reaches us. One setting asks for about 13.89% and the other for 13.02%. The shadow was already there.</p>
+<h3>How can a shadow be deeper than the light behind it?</h3>
+<p>Look at <a href="https://www.nature.com/articles/s41586-021-04294-5">HFLS3</a>. At one microwave frequency, astronomers estimated 396 units of light from its dust above the surrounding sky. At the centre of a water absorption line, the signal fell by 818 of those same units. Cover all the dust with a perfectly black screen and the best estimates still leave <strong>422 units</strong> of shadow to explain.</p>
+<p>The surrounding sky itself can supply the extra light. The telescope filters out a smooth glow that fills its field. Water in front of a little patch of that glow can leave a visible hole. The water also gives off light of its own. The harder it glows, the brighter the background has to be to leave that deep a hole.</p>
+<p>In one calculation the background shines like a body at 20 kelvin. Nearby dust changes how the water molecules share energy among their states. This particular line then shines like a body at 17.4 kelvin. The difference makes a shadow. Allowing for uncertainties, the team inferred a background of <strong>16.4 to 30.2 kelvin</strong> at one standard deviation, assuming the same background in every direction and fitting the dust and water. They let the background temperature vary, so their estimate gives us a real check if we use those same conditions.</p>
+<h3>Could motion do it?</h3>
+<p>There is an interesting near miss. Suppose all the measured wavelength stretch comes from motion through a steady microwave glow like ours. The water would see about 20 kelvin straight ahead. Most of its sky would look much dimmer. At the water frequency, the average brightness would correspond to only 4.9 kelvin. We would have to calculate the water’s response to that lopsided sky afresh.</p>
+<p>We have another check here at home. If equal parts of our microwave sky arrived just 1% hotter and 1% cooler than average, the combined spectrum would miss the measured shape in our simplified test. A different rule for redshift could change which lamps light the water and how their light reaches us. Moving them on a map while leaving the light unchanged gives the same shadow and the same microwave spectrum.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p85-physics">The physics →</a></nav><div class="sameRoute"><a href="86.html#p86-plain">Read on in plain words &nbsp; · &nbsp; Article 86 →</a></div></section>
+<section class="reading pathphysics" id="p85-physics" data-route="physics"><div class="little">B &nbsp; / &nbsp; The physics</div><h2>The rays that excite the gas and the ray we receive</h2>
+<p>Selection can change a catalogue while leaving every transition rate in a remote cloud fixed. To predict a line we need the incident specific intensity in the cloud frame. For randomly oriented molecules, the radiative rates depend on its angular average across each line profile. The contrast in our image depends on the intensity along one direction.</p>
+<p><strong>Keep the spectrum. Recalculate the history.</strong> The <a href="https://arxiv.org/abs/2202.00693">published 12.8 billion years of lookback</a> comes from a cosmological conversion. The standard thermal history also predicts T = T₀(1 + z), about 20 K at this redshift. Neither enters our test as an input. Riechers and colleagues varied the background temperature when fitting the line. Their inferred interval is a separate result, conditional on their radiation and gas model.</p>
+<h3>Centre the energy test on the receiver in question</h3>
+<p>Build a model for all radiation incident on the cloud, including unresolved sources and sources missing from our catalogue. Apply the telescope’s response to the predicted image. For each leg of a path measure spatial separation r and lookback L in the chosen receiver frame. The model assigns an energy share S(d) at d² = L² + (r/c)². A flat direct ray requires r = cL and has S = 1/g. For light on its way to the water, use the local line profile at the shifted frequency. A molecule can absorb in a narrow band. A larger photon energy can move the photon out of resonance.</p>
+<p>For the beam leaving the cloud, a hypothetical photon counter here would ask whether ES(√2 L) ≥ ε, with E measured at the cloud. In the HFLS3 example neighbouring continuum photons arrive with about 0.314 meV each, so ideal floors of 0.30 and 0.32 meV give opposite decisions. The fraction s = 1/g on the outward ray is fixed by comparing the cloud and telescope frames. The test s ≥ ε/E describes those ideal counters. For light arriving at the molecule the excitation rate also depends on frequency matching and illumination from other directions. Actual absorption measurements compare intensities over a passband. A missing photon never triggers a counter.</p>
+<p>Assume collisionless propagation with conserved photon occupation number. A thermal surface at temperature T seen through a wavelength stretch g supplies a Planck spectrum at T/g. Different emitters can preserve the thermal spectrum if they have the same T/g. If they fill the sky with different T/g, averaging generally distorts the spectrum. Equal areas at ±1% give a weighted residual of 131 parts per million of peak brightness after fitting one temperature. <a href="https://arxiv.org/abs/astro-ph/9605054">FIRAS measured less than 50</a>. This comparison uses the calibrated sky spectrum after separating the dipole and Galactic emission. No redshift-to-age conversion enters. The simplified weights below give a diagnostic. A statistical exclusion would require the full measurement errors and foreground fit.</p>
+<h3>Two skies with the same forward brightness</h3>
+<p>At a stretch of 7.338, a 20 K isotropic background in the cloud frame and a suitably boosted 2.7255 K background give nearly identical brightness toward us before absorption. Their angle-averaged photon occupations at 557 GHz differ by a factor of about 83. A redshift measurement alone cannot choose between them. The boosted case assumes a specific relative motion between gas and radiation, which would need independent evidence.</p>
+<p>In the <a href="https://arxiv.org/pdf/2202.00693#page=2">published isotropic calculation for HFLS3</a>, pure radiative equilibrium with the background gives zero line contrast. Starburst dust at about 63 K supplies additional radiation. A strong transition at 108 micrometres removes molecules from the upper state of the 538-micrometre water line. Its excitation temperature drops below the background brightness temperature. This is a property of two level populations. The gas can have a different kinetic temperature. The team’s fitted range is 16.4–30.2 K at one standard deviation. Refit any physical size inferred from angular extent if the distance law changes.</p>
+<p>A different curvature or redshift law can change the frequencies and angular weights predicted at the cloud. For that new sky we must solve again for the populations, including dust geometry, collisions and repeated absorption of line photons. Transferring the published temperature interval directly to an anisotropic field would assume the very equivalence we need to test.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p85-plain">← In plain words</a><a href="#p85-math">The math →</a></nav><div class="sameRoute"><a href="86.html#p86-physics">Continue with the physics &nbsp; · &nbsp; Article 86 →</a></div></section>
+<section class="reading pathmath" id="p85-math" data-route="math"><div class="little">C &nbsp; / &nbsp; The math</div><h2>Fit the spectrum, then calculate the shadow</h2>
+<h3>What survives a change in the distance law?</h3>
+<p>Use the <a href="https://arxiv.org/pdf/2202.00693#page=8">fitted line and continuum</a> for HFLS3. The peak after continuum subtraction is −818 ± 145 μJy. The continuum above the surrounding sky is 396 ± 15 μJy. The identified water transition gives</p>
+<div class="eq">g = ν₀ / ν<sub>obs</sub> = 556.9359877 / 75.8948 ≈ 7.3383<br>|ΔF<sub>peak</sub>| / F<sub>d</sub> ≈ 818 / 396 ≈ 2.07.</div>
+<p>Neither ratio contains a distance or age. The second uses central values from a joint spectral fit. For a full test use the profile and its uncertainties. We impose neither a standard lookback time nor T = gT₀. The <a href="https://arxiv.org/pdf/2202.00693#page=3">16.4–30.2 K interval</a> constrains a particular family of radiation fields. A different field must predict the spectrum through its own excitation and propagation equations.</p>
+<h3>Which propagation assumption enters the calculation?</h3>
+<p>A threshold alone leaves both observables undetermined. We can calculate them for explicit trial fields. Let h<sub>P</sub> be Planck’s constant. For thermal radiation, define the occupation n and spectral radiance B by</p>
+<div class="eq">n(ν,T) = 1/[exp(h<sub>P</sub>ν/k<sub>B</sub>T) − 1]<br>B<sub>ν</sub>(T) = (2h<sub>P</sub>ν³/c²) n(ν,T).</div>
+<p>If the ray preserves I<sub>ν</sub>/ν³, the received radiance is g<sup>−3</sup>B<sub>gν</sub>(T) = B<sub>ν</sub>(T/g). This is a transport assumption. A change to photon occupation along the path requires a new radiance calculation. The energy stretch is already included. For a sky tiled by blackbodies with frequency-independent area weights, put U = T/g. An exact blackbody at T<sub>*</sub> would require ⟨U⟩ = T<sub>*</sub> from the low-frequency slope in ν², and ⟨U⁴⟩ = T<sub>*</sub>⁴ from integrating over frequency. Strict convexity forces U constant almost everywhere. This statement concerns the rays included in that average. It assumes weights summing to one, a finite fourth moment and exact equality at all frequencies. A fit in a finite set of channels does not establish those conditions.</p>
+<p>Let W(ν,Ω) be a telescope’s sensitivity by frequency and direction. A component ΔI with WΔI = 0 adds nothing to its integrated reading ∫W I dν dΩ. The same source can still illuminate the water on a different path. The convexity result above cannot constrain every source that exists.</p>
+<h3>Which frequencies can our receiver sample?</h3>
+<p>Use the <a href="https://arxiv.org/pdf/2202.00693#page=8">HFLS3 water line</a> at ν₀ ≈ 556.936 GHz and g ≈ 7.338. On the cloud-to-observer leg put d² = L² + (r/c)² with lookback L and separation r in our frame. A neighbouring continuum photon at the line frequency would have E = h<sub>P</sub>ν₀ ≈ 2.3033 meV. Here 1 meV is 0.001 eV. For straight light r = cL. If S(d) = √(1 − d²/H²) with reference duration H,</p>
+<div class="eq">S(√2 L) = 1/g &nbsp; ⇒ &nbsp; L/H = √[(1 − g<sup>−2</sup>)/2] ≈ 0.70051.<br>ES(√2 L) = E/g ≈ 0.3139 meV.</div>
+<p>Before assigning a distance, compare the two required fractions η = ε/E with the delivered fraction from the measured stretch.</p>
+<div class="eq">0.30/2.3033 ≈ 0.1302 &lt; 1/7.338 ≈ 0.1363 &lt; 0.32/2.3033 ≈ 0.1389.</div>
+<p>In an ideal threshold scan the limiting ratio here would be 0.1363. A plot against D would need independent distances to test whether other sources trace one curve.</p>
+<p>An ideal single-photon threshold ε ≤ E would give h/H = √[1 − (ε/E)²]. For ε = 0.30 and 0.32 meV, h/(√2 H) is respectively 0.7011 and 0.7002. Only the first direct limit includes the trial shell. The energy comparison needs just the observed g. Its placement in L/H requires the extra calibration. The interferometer measured a flux deficit. Its response cannot be inferred from these illustrative thresholds.</p>
+<p>For light incident on the water, centre a new map at the cloud. Its local radiative rate samples an integral of the form ∫φ(ν)⟨I<sub>ν</sub>⟩ dν, where φ is a normalized absorption profile and the brackets average directions there. Neither ideal floor at our telescope appears in that integral.</p>
+<h3>How much spread could we see?</h3>
+<p>Take two equal areas and the 2.725 K reference used in the <a href="https://lambda.gsfc.nasa.gov/data/cobe/firas/monopole_spec/firas_monopole_spec_v1.txt">NASA spectrum table</a>. For every frequency predict</p>
+<div class="eq">M<sub>ν</sub> = [B<sub>ν</sub>(T₀(1 + δ)) + B<sub>ν</sub>(T₀(1 − δ))]/2.</div>
+<p>At all 43 tabulated frequencies, fit T by minimizing Σw<sub>i</sub>r<sub>i</sub>² with r<sub>i</sub> = M<sub>i</sub> − B<sub>i</sub>(T) and w<sub>i</sub> = 1/σ<sub>i</sub>² from column four. Divide √(Σw<sub>i</sub>r<sub>i</sub>²/Σw<sub>i</sub>) by the peak of the fitted B<sub>ν</sub>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table><thead><tr><th>Spread on each side</th><th>Fitted T</th><th>RMS, parts per million</th></tr></thead><tbody>
+<tr><td>0.5%</td><td>2.725081 K</td><td>32.9</td></tr>
+<tr><td>1%</td><td>2.725324 K</td><td>131.4</td></tr>
+<tr><td>2%</td><td>2.726297 K</td><td>524.8</td></tr>
+</tbody></table></div>
+<p>For 1%, the residual goes from −177 parts per million at 5.45 cm<sup>−1</sup> to +200 at 13.61 cm<sup>−1</sup>. The published residuals give 49.3 with the same weights. <a href="https://arxiv.org/abs/astro-ph/9605054">FIRAS reported less than 50</a>. This comparison neglects channel covariance and foreground refitting. An independent check on the scale uses the <a href="https://arxiv.org/abs/astro-ph/0404067">small-spread result</a> y ≈ δ²/2 after a temperature shift. At 1% it gives 5 × 10<sup>−5</sup>, above the published 95% limit of 1.5 × 10<sup>−5</sup> if no other distortion compensates it.</p>
+<h3>What motion does to the average</h3>
+<p>As a separate trial, let all of g = 7.338 arise from radial recession relative to a 2.72548 K isotropic field in our frame. Then β = (g² − 1)/(g² + 1) and γ = (g + 1/g)/2. With μ the cosine of the sky angle from forward in the gas frame, the <a href="https://pdg.lbl.gov/2017/reviews/rpp2017-rev-cosmic-microwave-background.pdf#page=3">directional temperature</a> is T(μ) = T₀/[γ(1 − βμ)]. At ν₀ = 556.936 GHz put x = h<sub>P</sub>ν₀/(k<sub>B</sub>T₀).</p>
+<div class="eq">⟨n⟩ = ½ ∫<sub>−1</sub><sup>1</sup> n(ν₀,T(μ)) dμ<br>= ln[(1 − e<sup>−xg</sup>)/(1 − e<sup>−x/g</sup>)] / (2βγx) = 0.00432.</div>
+<p>Thus T(1) ≈ 20 K, yet h<sub>P</sub>ν₀/[k<sub>B</sub> ln(1 + 1/⟨n⟩)] = 4.90 K. An isotropic 20 K field gives n = 0.356. These values precede local dust and gas transfer.</p>
+<h3>A conditional water profile</h3>
+<p>Use the <a href="https://arxiv.org/pdf/2202.00693#page=8">two ionized carbon components</a> as a velocity estimate independent of the water line. Give them equal weight. Their redshifts 6.3335 and 6.3427 give a midpoint stretch of 7.3381 and ν<sub>obs</sub> = 75.8965 GHz. Their centres lie about ±188 km/s from it. Approximate the covering fraction by a Gaussian with their combined velocity variance. The full width at half maximum is</p>
+<div class="eq">W = √[(243² + 760²)/2 + 8 ln(2) × 188²] ≈ 717 km/s.</div>
+<p>Now take the published 20 K isotropic solution with dust pumping. Its upper and lower populations of 14.6% and 68.0% have equal statistical weights. Hence T<sub>ex</sub> = 26.73 K / ln(68.0/14.6) ≈ 17.4 K. Use the measured dust excess F<sub>d</sub> = 396 μJy and approximate the absorber’s solid angle by the dust Gaussian area Ω = π(0.617″)(0.37″)/(4 ln 2) = 6.08 × 10<sup>−12</sup> sr.</p>
+<p>For a uniform foreground slab with optical depth 21.1 on covered rays and full central coverage, subtract the continuum from the transferred intensity I<sub>in</sub>e<sup>−τ</sup> + B<sub>ν₀</sub>(T<sub>ex</sub>)(1 − e<sup>−τ</sup>). With v measured from the midpoint,</p>
+<div class="eq">ΔF(v) = −e<sup>−4 ln(2)(v/W)²</sup>(1 − e<sup>−τ</sup>)<br>× [F<sub>d</sub> + Ωg<sup>−3</sup>(B<sub>ν₀</sub>(20 K) − B<sub>ν₀</sub>(17.4 K))].</div>
+<p>The bracket gives 396 + 322 = 718 μJy. The observed peak was −818 ± 145 μJy at 75.8948 GHz, width 507 ± 111 km/s. The trial gets close in depth and runs wide. The area is a proxy and the excitation and opacity come from a solution fitted to this system. This checks the transfer calculation. An independent prediction still needs the field and the gas distribution.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p85-physics">← The physics</a><a href="#p85-gap">Open question →</a></nav><div class="sameRoute"><a href="86.html#p86-math">Continue with the math &nbsp; · &nbsp; Article 86 →</a></div></section>
+<section class="open" id="p85-gap" data-route="gap"><div class="which">Open question &nbsp; / &nbsp; 85</div>
+<h2>Can one source model illuminate both skies?</h2>
+<p>Use other bands to constrain source temperatures, motions and covering fractions. Include a range of unresolved backgrounds allowed by those measurements. Start from measured angles and frequencies. Recompute any sizes and paths under the proposed geometry, then propagate the radiation to us and to the water. Fit the dust continuum and other transitions while withholding the 538-micrometre line. Its depth and width, together with the microwave residuals here, can then test the same model without choosing a separate background to match the shadow.</p>
+</section>
+<section class="sources" id="p85-sources" data-route="gap">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#thermal">Our thermal cavity calculation</a> gives the equilibrium spectrum used on each ray.</li>
+<li><a href="https://arxiv.org/abs/astro-ph/9605054">Fixsen and colleagues, COBE/FIRAS</a> report the distortion limits. <a href="https://lambda.gsfc.nasa.gov/product/cobe/firas_monopole_spect.html">NASA’s release notes</a> explain the table’s reference temperature.</li>
+<li><a href="https://arxiv.org/abs/astro-ph/0404067">Chluba and Sunyaev</a> derive the distortion from mixing blackbodies.</li>
+<li><a href="https://arxiv.org/pdf/2202.00693">Riechers and colleagues, HFLS3</a> give the populations on page 2, line and angular measurements on page 8, and model assumptions on pages 9–10.</li>
+</ul>
+</section>
+<nav class="footnav" aria-label="Continue reading"><a href="84.html"><span>← Article 84</span>When does the whole universe enter the view?</a><a href="86.html"><span>Article 86 →</span>Where do the light elements come from?</a></nav></div><footer class="signoff"><div class="shell"><span>Cosmology &nbsp; · &nbsp; Part IX &nbsp; · &nbsp; December 2026</span><button data-print="one">Print this article</button><a href="#p85" class="topLink">Back to top ↑</a></div></footer></article></main><script>
+/* Each figure has a static copy in the document. Input values use the units printed by each control. */
+const LAB={
+77:['Wavelength stretch',1,8,.05,4],
+78:['Recession speed as a fraction of c',0,.99,.01,.6],
+79:['Highest available photon energy',3.4,40.8,.1,10.2],
+80:['Time since the flash in half-lives',0,6,.05,2],
+81:['Lookback as a fraction of five years',0,1,.001,.8],
+82:['Time forward from the tip',.01,1,.001,.1],
+83:['Wavelength stretch',1,6.1,.05,2],
+84:['Radius of the region in units of cH',0,.7,.005,.5],
+85:['Temperature offset on each side',0,3,.01,1],
+86:['Share of the gas processed',0,100,.01,37.42],
+87:['DESI measurement',0,4,1,0],
+88:['Observation year',1000,1001,1,1000]};
+const mint='#99e4d5', gold='#ffc492',soft='#cae0e9', dim='#90adbf',ink='#102b41',white='#fffaf1',grid='#426177';
+const fixed=(v,k=2)=>Number(v).toFixed(k),pct=(v,k=1)=>fixed(v*100,k)+'%',sqrt=x=>Math.sqrt(Math.max(0,x));
+const val=(x,y,t,sz=15,col=soft,a='start',wt=500)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="'+wt+'" fill="'+col+'" text-anchor="'+a+'">'+t+'</text>';
+const path=(d,col=mint,w=2,dot='')=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+(dot?'stroke-dasharray="'+dot+'"':'')+'/>';
+const ln=(x,y,X,Y,col=grid,w=1,dot='')=>path('M'+x+' '+y+'L'+X+' '+Y,col,w,dot);
+const circle=(x,y,r,col,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="1.8"/>';
+const bar=(x,y,w,h,col=mint)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" rx="3" fill="'+col+'"/>';
+const series=(n,p)=>Array.from({length:n+1},(_,i)=>(i?'L':'M')+p(i/n).map(x=>fixed(x,3)).join(' ')).join('');
+const desc=(y,t,col=mint)=>val(230,y,t,16,col,'middle',600);
+const pair=(y,label,result,frac,col=mint)=>val(10,y,label,16,soft)+val(450,y,result,17,col,'end',650)+bar(10,y+12,440,11,grid)+bar(10,y+12,440*frac,11,col);
+const dotray=(a,b,r,col)=>ln(a-r,b,a+r,b,col,1.5)+ln(a,b-r,a,b+r,col,1.5)+circle(a,b,r*.4,col);
+function calc(n,v){
+ let svg='',value='',result='',key=0;
+ if(n===77){
+  const E=10.2/v;
+  svg=val(10,24,'Arrives · '+pct(1/v,2),16)+val(450,24,fixed(E)+' eV',21,white,'end',650);
+  for(let j=2;j<=3;j++){
+   let t=13.6/(j*j),y=72+(j-2)*69,yes=E>=t-1e-10,m=10+t*440/10.2;
+   svg+=val(10,y,'Level '+j+' needs '+fixed(t)+' eV · '+pct(t/10.2,2),16)+val(450,y,yes?'Enough energy':'Falls short',16,yes?mint:gold,'end',650);
+   svg+=bar(10,y+12,440,14,grid)+bar(10,y+12,440/v,14,yes?mint:gold)+ln(m,y+5,m,y+32,white,3)
+  }
+  svg+=desc(209,'Each bar spans the original 10.2 eV',dim);
+  value=fixed(v)+'×';key=E;result=E>=3.4-1e-10?'Both atoms have enough energy to release the electron.':E>=13.6/9-1e-10?'Only the atom prepared on level 3 can release its electron.':'Neither atom gets enough energy from this photon.';
+  result+=' The photon delivers '+pct(1/v,2)+' of its original energy. Levels 2 and 3 need 33.33% and 14.81% respectively.';
+ }
+ if(n===78){
+  let g=Math.sqrt((1+v)/(1-v));
+  for(let i=0;i<2;i++){
+   let f=i?g:1,c=i?gold:mint,y=60+92*i;
+   svg+=val(10,y-30,i?'At the receiver':'At the source',16,soft)+val(448,y-30,fixed(f)+' s between pulses',16,c,'end',620)+ln(10,y+8,449,y+8,grid);
+   for(let x=15;x<=447;x+=30*f)svg+=path('M'+(x-4)+' '+(y+8)+'l4 -23 4 23',c,2.7);
+  }
+  svg+=desc(211,'Same 14.4 seconds on each local clock',dim);
+  value=fixed(v)+'c';result='A one-second pulse spacing arrives as '+fixed(g)+' seconds. The wavelength stretches by the same factor. A 10.2 eV photon brings '+fixed(10.2/g,3)+' eV, or '+pct(1/g,2)+' of its original energy.';key=g;
+ }
+ if(n===79){
+  for(let i=0;i<2;i++){
+   let d=sqrt((1-(13.6/(2+i)**2/v)**2)/2),y=25+76*i,c=i?gold:mint;
+   svg+=val(10,y,'Level '+(i+2),16,c)+val(450,y,'Direct limit '+pct(d,2)+' of H',17,c,'end',650)+ln(10,y+27,450,y+27,grid,1);
+   for(let [a,b] of [[.1,.2],[.4,.5],[.60,.69]]){
+    let k=440/.72;
+    svg+=bar(10+a*k,y+19,(b-a)*k,16,grid)+bar(10+a*k,y+19,(Math.min(d,b)-a)*k,16,c)
+   }
+   let x=10+d*440/.72;
+   svg+=ln(x,y+11,x,y+44,white,2.5);
+   if(!i)key=d
+  }
+  svg+=val(10,172,'Today',14,dim)+val(450,172,'72% of H ago',14,dim,'end')+desc(209,'Colour shows usable parts of three windows',soft);
+  value=fixed(v,1)+' eV';result='Levels 2 and 3 need '+pct(3.4/v,2)+' and '+pct((13.6/9)/v,2)+' of this energy. White marks give the direct limits. The time-only limits are '+pct(sqrt(1-(3.4/v)**2),2)+' and '+pct(sqrt(1-(13.6/9/v)**2),2)+' of H. Reaching them would require lasting local evidence.';
+ }
+ if(n===80){
+  let q=2.55*Math.pow(.5,v),pass=q>=.5;
+  svg=val(10,23,'Reading after the flash',16)+val(450,23,'±'+fixed(q,3)+' eV',18,white,'end',650)+ln(230,40,230,177,dim,1);
+  for(let s of [-1,1]){let m=230+s*210*.5/2.55,y=s>0?75:139,c=s>0?mint:gold;
+   svg+=ln(20,y,440,y,grid)+ln(m,43,m,172,soft,1.5,'3 4')+ln(230,y,230+s*210*q/2.55,y,c,10)+circle(230+s*210*q/2.55,y,6,c)+val(s>0?15:445,y+5,s>0?'Left warmed':'Right warmed',15,c,s>0?'start':'end')
+  }
+  svg+=desc(206,'Dashed marks at −0.50 and +0.50 eV',soft);
+  value=fixed(v,2);key=q;result=pass?'Enough of the difference survives to tell which side warmed.':'Both changes are below the chosen threshold. The original heat still needs an energy account.';
+  result+=' The thermometer needs '+pct(.5/2.55,2)+' of the deposit. After this delay '+pct(q/2.55,2)+' remains.';
+ }
+ if(n===81||n===82){
+  let l=n===81?v:1-v,rad=sqrt(1-l*l),c=230,t=32,R=166,x=rad*R,y=t+l*R,k=R/Math.SQRT2;
+  svg='<path d="M64 32H396 A166 166 0 0 1 64 32Z" fill="#21445b"/>';
+  for(let j=1;j<7;j++){
+   let f=j/7,dx=R*sqrt(1-f*f);svg+=ln(c-dx,t+R*f,c+dx,t+R*f,grid,.8)
+  }
+  svg+=path('M64 32A166 166 0 0 0 396 32',mint,2.3)+ln(c,t,c,t+R,dim,1,'4 5')+ln(64,t,396,t,dim,1);
+  svg+=path('M64 198L230 32L396 198',gold,1.5,'5 5')+path('M'+(c-k)+' '+(t+k)+'L230 32L'+(c+k)+' '+(t+k),gold,2.2);
+  svg+=val(230,19,'Here, today',15,white,'middle')+ln(c-x,y,c+x,y,mint,4.3)+circle(c,t,4,white)+circle(c,t+R,4,mint);
+  for(let sign of [-1,1])svg+=circle(c+sign*R*l,y,5.5,l<=Math.SQRT1_2+1e-10?gold:ink,gold);
+  svg+=val(230,218,'Time tip',14,soft,'middle');
+  if(n===81){value=pct(l);result=(l===0?'Today. ':'Look back '+Number(fixed(5*l,3))+(l===.2?' year. ':' years. '))+(l===1?'The slice is now a point. ':'The green slice has a radius of '+Number(fixed(5*rad,3))+(fixed(5*rad,3)==='1.000'?' light-year. ':' light-years. '))+(l===0?'Only the centre can reach us instantly.':l<=Math.SQRT1_2+1e-10?'The gold dots fall within the slice.':'The gold dots lie outside it. We’d need evidence that survived here or along the way.');
+   const s=sqrt(1-2*(5*l/6.25)**2);
+   result+=' With H = 6.25 years, direct light delivers '+pct(s,2)+'. We need 60%. '+(s>0?'The largest passing threshold is '+fixed(10*s,3)+' eV for 10 eV sent and '+fixed(20*s,3)+' eV for 20 eV sent.':'No positive threshold passes.');key=rad}
+  else{value=pct(v);result='The slice widens at '+fixed(l/rad,2)+' times light speed. '+(l>rad?'Direct light would have to start beyond this slice.':'Direct light fits. Only the region between the gold dots has had time to reach us.')+' The largest radius allowed by both limits is '+pct(Math.min(l,rad),1)+' of the full radius.';key=l/rad}
+ }
+ if(n===83){
+  let cnt=0,sum=0,ys=[48,93,138];let row=0;
+  svg=val(10,20,'Energy sent',14,dim)+val(450,20,'Included',14,dim,'end');
+  for(let [e,num] of [[5.1,10],[10.2,1],[20.4,1]]){
+   const y=ys[row++],yes=e+1e-10>=3.4*v;
+   svg+=val(10,y+6,fixed(e,1)+' eV',16)+val(450,y+6,(yes?num:0)+' / '+num,16,yes?mint:soft,'end');
+   for(let j=0;j<num;j++)svg+=circle(120+24*j,y,7.5,yes?mint:ink,yes?mint:dim);
+   if(yes){cnt+=num;sum+=num*e}
+  }
+  svg+=ln(10,164,450,164,grid)+val(10,199,'Mean at emission',17,white)+val(450,199,cnt?fixed(sum/cnt)+' eV':'No photons',24,gold,'end',600);
+  value=fixed(v)+'×';result='The receiver needs 3.40 eV, or 66.67%, 33.33% and 16.67% of the three starting energies. Each delivers '+pct(1/v,2)+'. '+cnt+' of the twelve photons pass.';key=cnt?sum/cnt:0;
+ }
+ if(n===84){
+  let limit=Math.sqrt(5/18),e=5.1*sqrt(1-2*v*v),cx=230,cy=106;
+  for(let r of [40,80])svg+=circle(cx,cy,r,'none',grid);
+  svg+=circle(cx,cy,132*v,'#20475d',gold)+circle(cx,cy,132*limit,'none',mint)+dotray(cx,cy,7,white);
+  for(let i=0;i<21;i++){
+   const a=i*2.4001,d=Math.sqrt((i+1)/21)*v;
+   svg+=circle(cx+132*d*Math.cos(a),cy+132*d*Math.sin(a),3.2,d<=limit?mint:gold)
+  }
+  svg+=ln(298,91,334,63,mint,1)+val(339,66,'Reach',15,mint)+ln(230-132*v,cy,127,137,gold,1)+val(120,142,'Region',15,gold,'end')+desc(213,'5.10 eV sent   ·   '+fixed(e)+' eV at the worst case',soft);
+  value=fixed(v,3)+' cH';key=e;result=e>=3.4?'Even a signal at the far edge passes the 3.40 eV test, provided it was sent and can reach us.':'A source at the far edge sending only 5.10 eV falls below threshold.';
+  result+=' This beacon delivers '+pct(e/5.1,2)+' of what it sent. We need '+pct(3.4/5.1,2)+'.';
+  if(e>=3.4)result+=' If traces obey the same law, the whole map can be read from '+pct(v,2)+' to '+pct(sqrt(5/9-v*v),2)+' of H after the flashes.';
+ }
+
+
+ if(n===85){
+  let fit=firas(v/100),ys=fit.res,scale=Math.max(60,...ys.map(Math.abs))*1.1;
+  svg=val(12,17,'Residual from a single blackbody',15,soft)+val(450,17,'ppm of peak',14,dim,'end');
+  for(let i of [-1,0,1]){
+   let y=111-i*62;
+   svg+=ln(76,y,444,y,i?grid:dim,1,i?'3 4':'')+val(66,y+5,(i>0?'+':'')+fixed(i*scale,0),14,dim,'end')
+  }
+  svg+=path(series(42,f=>[76+368*f,111-62*ys[Math.round(f*42)]/scale]),mint,2.7);
+  svg+=val(76,204,'2.27',14,dim)+val(444,204,'21.33',14,dim,'end')+val(265,204,'Wavenumber (cm⁻¹)',14,soft,'middle');
+  value='±'+fixed(v,2)+'%';key=fit.rms;result='Two equal sky areas around 2.725 K. The best single temperature is '+fixed(fit.t,6)+' K. The weighted residual is '+fixed(fit.rms,2)+' parts per million of the peak.';
+ }
+ if(n===86){
+  const f=v/100,Y=.656894*f,d=4.33432e-18*f*(1-.656894)/(1-Y),target=.2458;
+  svg=pair(30,'Helium by mass, approximately',pct(Y,2),Y/.72);
+  let x=10+440*target/.72;
+  svg+=ln(x,36,x,65,gold,3)+val(x,86,'24.58% target',14,gold,'middle');
+  svg+=val(10,121,'Deuterium per hydrogen atom',15,white)+ln(19,155,441,155,grid,4);
+  for(let p of [22,16,10,4]){let x=19+(22-p)*422/18;svg+=ln(x,149,x,162,dim)+val(x,184,'10⁻'+({'22':'²²','16':'¹⁶','10':'¹⁰','4':'⁴'})[p],14,dim,'middle')}
+  for(let [q,col] of [[d,mint],[2.527e-5,gold]])if(q>0)svg+=circle(19+Math.max(0,22+Math.log10(q))*422/18,155,6,col);
+  svg+=val(230,215,'Model in green   ·   Target in gold',14,soft,'middle');
+  value=fixed(v,2)+'%';key=d;result='In the simplified fusion example the mixture has D/H = '+(d===0?'0':d.toExponential(2).replace('e-',' × 10⁻').replace(/(\d+)$/,s=>[...s].map(u=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+u]).join('')))+'. Matching helium near 37.42% processed still misses the deuterium target.';
+ }
+ if(n===87){
+  const [z,m,r]=[[.51,13.62,20.98],[.706,16.85,20.08],[.93,21.71,17.88],[1.317,27.79,13.82],[2.33,39.71,8.52]][v],g=1+z,a=g*g*g-g,b=g*g-1,q=m/r;
+  svg=pair(23,'Survey ratio',fixed(q,3),q/a)+pair(88,'Ruler moving with the source',fixed(b,3),b/a,gold)+pair(153,'Frozen spatial pattern',fixed(a,3),1,gold)+desc(211,'Same linear scale within each comparison',dim);
+  value='z = '+fixed(z,3);key=q;result='DESI DR1, transverse divided by radial. Even the smaller trial prediction is '+fixed(b/q,2)+' times this central value. The limiting energy ratio for this stretch is '+pct(1/g,2)+'. Its slope in the trial is too steep under either ruler assumption.';
+ }
+ if(n===88){
+  const a=v===1000?906:941,b=v===1000?902:906;
+  for(let [label,fresh,saved,y] of [['First receiver',a,906,30],['Second receiver',b,902,110]]){
+   svg+=val(12,y,label,16,white)+val(450,y,'First fresh year '+fresh,16,mint,'end',600)+ln(12,y+27,450,y+27,grid,2);
+   let px=12+438*(fresh-900)/60,x=12+438*(saved-900)/60;
+   svg+=circle(x,y+27,9,ink,gold)+circle(px,y+27,5,mint);
+   svg+=val(10,y+54,'900',13,dim)+val(450,y+54,'960',13,dim,'end');
+  }
+  svg+=desc(208,'Ring = oldest saved   ·   Dot = oldest fresh',soft);value=String(v);key=a;result='Fixed H of 100 years. The earliest fresh readings are from '+a+' and '+b+'. Saved evidence remains available from 906 and 902.';
+ }
+ return {svg,value,result,key}
+}
+function firas(delta){
+ const k=[2.27,2.72,3.18,3.63,4.08,4.54,4.99,5.45,5.9,6.35,6.81,7.26,7.71,8.17,8.62,9.08,9.53,9.98,10.44,10.89,11.34,11.8,12.25,12.71,13.16,13.61,14.07,14.52,14.97,15.43,15.88,16.34,16.79,17.24,17.7,18.15,18.61,19.06,19.51,19.97,20.42,20.87,21.33];
+ const w=[14,19,25,23,22,21,18,18,16,14,13,12,11,10,11,12,14,16,18,22,22,23,23,23,22,21,20,19,19,19,21,23,26,28,30,32,33,35,41,55,88,155,282].map(a=>1/(a*a));
+ const b=6.62607015e-34*29979245800/1.380649e-23,B=(x,T)=>x*x*x/Math.expm1(b*x/T);
+ const m=k.map(x=>.5*(B(x,2.725*(1+delta))+B(x,2.725*(1-delta))));
+ const loss=T=>k.reduce((s,x,i)=>s+w[i]*(m[i]-B(x,T))**2,0);
+ let lo=2.7,hi=2.8;
+ for(let j=0;j<80;j++){
+  let t=(2*lo+hi)/3,q=(lo+2*hi)/3;
+  if(loss(t)<loss(q))hi=q;else lo=t
+ }
+ const t=delta===0?2.725:(lo+hi)/2,peak=B(2.82143937*t/b,t),res=k.map((x,i)=>1e6*(m[i]-B(x,t))/peak);
+ return {t,res,rms:1e6*Math.sqrt(loss(t)/w.reduce((u,v)=>u+v,0))/peak}
+}
+
+(()=>{
+'use strict';
+const pages=[...document.querySelectorAll('article.chapter')],cover=document.querySelector('.cover');
+const $=id=>document.getElementById(id), q=(el,selector)=>[...el.querySelectorAll(selector)];
+const orig=document.title, sections=['plain','physics','math'];
+function render(el){
+ const slider=el.querySelector('input'),n=+el.dataset.figure;
+ const p=calc(n,+slider.value);
+ el.querySelector('svg').innerHTML=p.svg;el.querySelector('output').textContent=p.value;
+ el.querySelector('figcaption').textContent=p.result;slider.setAttribute('aria-valuetext',p.value);
+ slider.style.setProperty('--f',pct((+slider.value-slider.min)/(slider.max-slider.min)));
+}
+q(document,'.widget').forEach(el=>{
+ const s=el.querySelector('input');s.disabled=false;
+ s.addEventListener('input',()=>render(el));s.addEventListener('change',()=>render(el));render(el)
+});
+function go(scroll){
+ const id=location.hash.slice(1),target=$(id);
+ const page=target?.closest('article.chapter')||(!cover?pages[0]:null);
+ if(cover)cover.hidden=!!page;
+ pages.forEach(p=>{p.hidden=p!==page});
+ if(page){
+  let cur=target?.dataset.route||'plain';
+  const prev=page.dataset.last||'plain';
+  const path=sections.includes(cur)?cur:prev;
+  page.dataset.last=path;
+  q(page,'.reading').forEach(s=>s.hidden=s.dataset.route!==path);
+  q(page,'.paths a').forEach(a=>{if(a.dataset.show===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  document.title=page.querySelector('h1').textContent+' · Part IX'
+ }else document.title=orig;
+ if(scroll){
+  if(!target||target.matches('.cover,.chapter')) window.scrollTo(0,0);
+  else target.scrollIntoView({block:'start'});
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+ }
+}
+window.addEventListener('hashchange',()=>go(true));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();go(true)}
+});
+go(!!location.hash);
+q(document,'[data-print]').forEach(b=>b.addEventListener('click',()=>{
+ document.body.classList.toggle('printall',b.dataset.print==='all');
+ window.print()
+}));
+window.addEventListener('afterprint',()=>document.body.classList.remove('printall'));
+})();
+</script></body></html>

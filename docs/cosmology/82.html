@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e2539">
+<title>Can the view grow faster than light? · Cosmology · Part IX</title><meta name="description" content="The first few slices widen faster than light. To measure the growth of our actual view, we have to draw it again at a later date.">
+<style>*{box-sizing:border-box}
+:root{--ink:#112e43;--deep:#0e2539;--tint:#1a3a50;--line:#ced8d6;--paper:#fdfbf6;--white:#fffcf6;--dim:#496071;--sea:#006a60;--accent:#95401b;--lt:#a5e9d8;--gold:#ffc492;--ice:#e9f3f0;--sand:#fbefdf;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:5rem}.chapter:focus,.open:focus,.reading:focus,.cover:focus,.status:focus,.catalog>[tabindex="-1"]:focus{outline:none}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.63 var(--ser);overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+a{color:var(--sea);text-underline-offset:.17em;text-decoration-thickness:1px}a:hover{color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cf7848;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1160px,calc(100% - 86px));margin-inline:auto}.measure{width:min(778px,calc(100% - 86px));margin-inline:auto}
+header{background:var(--deep);color:var(--white)}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #375468;gap:1em;padding:18px 0;font:600 14px/1.4 var(--sans);letter-spacing:.01em}
+.top a,.kicker a{color:var(--lt);text-decoration:none}.top a:hover,.kicker a:hover{text-decoration:underline}
+.top .brand{display:flex;align-items:center;gap:11px;color:#d9e7ea}.brand svg{flex-shrink:0}.top .toplinks{display:flex;gap:20px;align-items:center}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(36px,5vw,76px);align-items:center;padding:40px 0 44px}
+.kicker,.little,.parts,.which{font:700 12px/1.37 var(--sans);letter-spacing:.136em;text-transform:uppercase}
+.kicker{color:var(--gold)}.little{color:var(--sea)}.which{color:var(--accent)}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.032em;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(43px,4.45vw,64px);line-height:1.045;margin:19px 0}.cover h1{font-size:clamp(54px,5.7vw,82px)}
+h2{font-size:clamp(31px,3.2vw,43px)}h3{font-size:clamp(25px,2.45vw,31px)}h4{font:650 1em/1.37 var(--sans);letter-spacing:0}
+.deck{font-size:clamp(19px,1.55vw,23px);color:#e1ecf4;line-height:1.49;max-width:32em}.deck b,.deck strong{color:var(--lt)}
+.hero .start{display:inline-block;margin:24px 18px 0 0;padding:12px 20px;text-decoration:none;font:650 15px/1.4 var(--sans);border-radius:5px;background:var(--lt);color:#10283b}
+.hero .start:hover{background:var(--white)}.flat{font:600 14px/1.4 var(--sans);color:var(--gold);display:inline-block}
+.plate{min-width:0;position:relative}.plate svg{width:100%;display:block;font-family:var(--sans);max-height:250px}
+.widget{background:#15354c;border:1px solid #395569;border-radius:11px;padding:18px 24px 15px;box-shadow:0 14px 28px #05172822;color:#f6f5ee}
+.widget figcaption{font:15px/1.44 var(--sans);color:#dbedf2;border-top:1px solid #436376;padding-top:11px;min-height:56px}
+.parameters{margin:8px 0 11px}.control{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.32 var(--sans);align-items:center}
+.control output{font-variant-numeric:tabular-nums;color:var(--gold);font-size:17px;white-space:nowrap}
+input[type=range]{appearance:none;display:block;cursor:pointer;background:transparent;width:100%;height:29px;padding:0;margin:2px 0 0;border:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,#93decf var(--f,50%),#506f80 var(--f,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:3px solid var(--deep);outline:1px solid var(--lt);border-radius:50%;background:var(--lt);margin-top:-6px}
+input[type=range]::-moz-range-track{height:5px;background:#506f80}input[type=range]::-moz-range-thumb{background:var(--lt);border-radius:50%;border:3px solid var(--deep)}
+.pathbar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0e293108;z-index:9;font-family:var(--sans)}
+.paths{display:flex;justify-content:center;align-items:stretch;gap:12px;max-width:1050px;margin:auto;padding:0 16px}
+.paths a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;font-size:15px;font-weight:600;padding:15px 4px;line-height:1.24}
+.paths a:hover{background:var(--ice)}.paths span{display:block}.paths a[aria-current]{border-color:var(--sea);color:var(--sea)}.paths i{font:600 15px/1 var(--sans);width:30px;height:30px;border:1px solid #acc3be;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--sea)}
+.paths a[aria-current] i{background:var(--sea);color:white;border-color:var(--sea)}
+.pageBody{padding-top:48px}.reading h2,.open h2{margin-top:.35em;margin-bottom:.52em}
+.reading p,.reading ul,.reading ol,.open p,.reading aside,.reading hr{margin:1.05em 0}
+.reading h3,.reading h4,.open h3{margin-top:1.27em;margin-bottom:.5em}
+.reading h3+p,.reading h4+p{margin-top:.55em}
+.reading>p:first-of-type{font-size:1.15em;line-height:1.53}.pathmath>p:first-of-type{font-size:1em}
+strong{font-weight:650}
+.reading li,.open li{margin:.43em 0}li::marker{color:var(--sea)}ul,ol{padding-left:1.32em}
+.reading aside{background:var(--ice);border-left:4px solid #388a7d;padding:18px 22px}.reading aside p:first-child{margin-top:0}.reading aside p:last-child{margin-bottom:0}
+.eq{font:1.07em/1.66 "Cambria Math",Cambria,Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:1.2em 0;padding:.76em 1.06em;background:#eaf1f4;border-left:3px solid #58829b;border-radius:0 5px 5px 0}
+.eq strong,.eq b{color:#005c56}
+sub,sup{line-height:0;font-size:.74em}
+.scroll{margin:1.38em 0;overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;text-align:left;background:#fff;font:16px/1.44 var(--sans);font-variant-numeric:tabular-nums}
+td,th{padding:12px;border:1px solid #cad8d9;vertical-align:top;overflow-wrap:normal}
+th{font-weight:650;background:#e1eeeb;color:#0d4345}tbody tr:nth-child(even){background:#f4f8f8}
+caption{color:var(--dim);font-size:14px;margin-bottom:10px;text-align:left}
+.open{background:var(--sand);padding:24px 30px 26px;margin:2.3em 0 1.5em;border-top:3px solid #bb6b43}
+.open h2{font-size:1.55em}.open p{font-size:.95em}.open p:last-child{margin-bottom:0}
+.sources{padding:1.3em 0 1.6em;border-top:1px solid var(--line);font:15px/1.6 var(--sans);color:var(--dim)}
+.sources h2{font:650 18px/1.42 var(--sans);letter-spacing:0;color:var(--ink);margin-bottom:.7em}
+.sources li{margin-bottom:.6em}.footnav{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:28px 0 45px;border-top:1px solid var(--line)}
+.footnav a{text-decoration:none;font-size:1.1em;line-height:1.28}.footnav a:hover{text-decoration:underline}.footnav a:last-child{text-align:right}.footnav span{display:block;font:650 13px/1.5 var(--sans);color:var(--dim);margin-bottom:6px}
+.signoff{background:var(--deep);color:#c2dce6;padding:26px 0;font:14px/1.5 var(--sans)}.signoff .shell{display:flex;justify-content:space-between;gap:20px}.signoff a{color:var(--lt)}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.18em}
+.introline{padding:29px 0;border-bottom:1px solid var(--line);font:16px/1.58 var(--sans);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.introline strong{color:var(--sea)}
+.catalog{width:min(1030px,calc(100% - 86px));margin-inline:auto}.catalog>h2,.status>h2{margin-top:.26em;margin-bottom:.43em}.catalog>.little,.status>.little{padding-top:54px}
+.parts{display:flex;gap:12px;align-items:center;margin-top:42px;padding-bottom:14px;color:var(--sea);border-bottom:2px solid #115b5d}
+.entries{display:grid;grid-template-columns:1fr;gap:0}
+.entry{padding:27px 0 30px;display:grid;grid-template-columns:54px minmax(0,1.15fr) minmax(235px,.96fr);gap:23px;border-bottom:1px solid var(--line)}
+.num{font:normal 32px/1.12 var(--ser);letter-spacing:-.05em;color:var(--sea)}.entry h3{font-size:26px}.entry h3 a{color:var(--ink);text-decoration:none}.entry h3 a:hover{color:var(--sea);text-decoration:underline}
+.entry p{color:#395264;font-size:17px;line-height:1.48;margin-top:.63em;max-width:50ch}
+.routes{display:flex;flex-direction:column;gap:8px}.routes a{color:var(--dim);font:15px/1.39 var(--sans);display:flex;gap:10px;align-items:flex-start;text-decoration:none}.routes b{color:var(--sea);font-size:13px;margin-top:1px;width:14px;flex-shrink:0}
+.routes a:hover span{text-decoration:underline;color:var(--sea)}.routes a:last-child b{color:var(--accent)}
+.status{padding-bottom:42px}.status p{margin-bottom:1em}.status h3{margin:.9em 0 .5em}
+.tinyNav{font:600 15px/1.33 var(--sans);display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:1.2em}
+.status .check{display:grid;grid-template-columns:9em 1fr;gap:.8em;align-items:baseline;font:16px/1.52 var(--sans);padding:17px 0;border-top:1px solid var(--line)}
+.check b{color:var(--sea)}.check.bad b{color:var(--accent)}
+.sheetNo{display:none}.chapJump{display:flex;justify-content:space-between;gap:8px;font:600 15px/1.4 var(--sans);margin-top:2em}
+.chapJump a:last-child{margin-left:auto;text-align:right}.sameRoute{margin-top:1.5em;padding:16px 19px;font:600 15px/1.5 var(--sans);text-align:center;background:var(--ice);border-radius:5px}.sameRoute a{text-decoration:none}.sameRoute a:hover{text-decoration:underline}
+#toc,#findings{scroll-margin-top:0}.nojsNav{padding:12px;background:#f7ecdb;text-align:center;color:var(--ink);font:15px/1.5 var(--sans)}
+@media(max-width:1000px){.hero{gap:30px;grid-template-columns:1fr 1fr}.shell,.catalog{width:calc(100% - 54px)}.hero h1{font-size:45px}.widget{padding:16px}.control,.widget figcaption{font-size:14px}.entry{gap:16px;grid-template-columns:43px 1fr 1fr}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.hero h1{font-size:clamp(40px,7.2vw,53px)}.deck{font-size:21px}.plate{width:min(100%,510px);margin:auto}.paths{gap:5px}.paths a{font-size:14px;gap:6px}.introline{gap:12px;font-size:14px}.entry{grid-template-columns:42px 1fr}.entry .routes{grid-column:2}.top .toplinks{gap:12px}.measure{width:calc(100% - 54px)}}
+@media(max-width:580px){body{font-size:17.5px}.catalog,.shell,.measure{width:calc(100% - 36px)}.hero{gap:21px;padding:24px 0 27px}.hero h1{font-size:clamp(36px,9.2vw,45px);margin:.38em 0}.cover h1{font-size:clamp(40px,10.4vw,52px)}.deck{font-size:18px}.top{font-size:12px;padding:13px 0}.top .brand{gap:6px}.top .brand svg{width:22px}.top .toplinks{gap:11px}.desktop{display:none}.kicker,.little,.which,.parts{font-size:11px;letter-spacing:.1em}.widget{padding:12px 13px}.widget figcaption,.control{font-size:13.5px}.widget figcaption{min-height:auto}.control output{font-size:15px}.hero .start{margin:19px 13px 0 0;padding:10px 14px;font-size:14px}.flat{font-size:13px}.paths{gap:0;padding:0 3px}.paths a{flex-direction:column;font-size:12px;text-align:center;padding:10px 1px 9px;gap:5px}.paths i{width:25px;height:25px;font-size:13px}.pathbar{top:0}.pageBody{padding-top:32px}.reading>p:first-of-type{font-size:1.11em}.pathmath>p:first-of-type{font-size:1em}.reading h2,.status h2,.catalog h2{font-size:29px}.reading h3{font-size:24px}.eq{padding:12px 13px;font-size:1.025em}.open{padding:19px 17px;margin-top:25px}.open h2{font-size:25px}.scroll table{font-size:14px}td,th{padding:8px}.sources{font-size:14px}.introline{grid-template-columns:1fr;gap:9px;padding:20px 0}.catalog>.little,.status>.little{padding-top:33px}.parts{margin-top:25px}.entry{gap:13px;grid-template-columns:30px minmax(0,1fr);padding:23px 0}.entry h3{font-size:23px}.entry p{font-size:16px}.num{font-size:24px}.routes a{font-size:14px}.routes{gap:10px}.status .check{grid-template-columns:1fr;gap:.36em}.signoff{font-size:12px}.footnav{gap:20px}.footnav a{font-size:17px}.chapJump{font-size:14px}.signoff .shell{flex-wrap:wrap}}
+@media print{@page{margin:16mm}body{font-size:11.5pt;line-height:1.43;background:white;color:black}header,.hero,.deck,.kicker,.hero .kicker{background:white;color:black}.hero h1,.cover h1{font-size:27pt}.deck{font-size:13pt}.hero{display:block;padding:0}.shell,.catalog,.measure{width:100%;max-width:none}.reading[hidden],.printall article[hidden]{display:block!important}.readAll article{display:block!important}article+article,article:first-of-type{break-before:page}body:not(.printall) article:first-of-type{break-before:auto}.reading{margin-top:22px}.reading .little{display:block}
+.sameRoute,.widget,.cover .plate,.top,.pathbar,.signoff,.chapJump,.footnav,.flat,.start,.tinyNav,.hero .start{display:none!important}.entry,.eq,tr,.open,figure,aside{break-inside:avoid}h2,h3,h4{break-after:avoid}.introline,.entry,.status .check{font-size:10pt;gap:12px}.entry p,.routes a{font-size:10pt}.entry h3{font-size:15pt}.entry{padding:12px 0}.catalog>.little,.status>.little{padding-top:26px}.reading h2,.open h2{font-size:20pt}.reading h3{font-size:15pt}.reading,.pageBody{padding-top:6px}table,.sources{font-size:9.2pt}.scroll{overflow:visible}.sources a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;color:#434343;overflow-wrap:anywhere}.open,.eq{background:white;border:1px solid #b4c3c0}.open{padding:12px}.reading section{break-inside:auto}}
+</style></head><body>
+<noscript><div class="nojsNav">All paths appear below. Open in a browser with JavaScript for the sliders and reading tabs.</div></noscript>
+<main><article class="chapter" id="p82">
+<header><div class="shell top"><a class="brand" href="index.html#home"><svg width="31" height="24" viewBox="0 0 32 26" aria-hidden="true" fill="none"><path d="M1 5H31A15 15 0 0 1 1 5Z" stroke="#94dfd0" stroke-width="1.6"/><path d="M3 18L16 5L29 18M6 14H26" stroke="#ffbf86" stroke-width="1.3"/><circle cx="16" cy="5" r="2.6" fill="#fff"/></svg><span><span class="desktop">Geometry, Granularity and Collapse &nbsp; / &nbsp; </span>Part IX</span></a><nav class="toplinks" aria-label="Series navigation"><a href="81.html" aria-label="Previous article">← 81</a><a href="index.html#toc">Contents</a><a href="83.html" aria-label="Next article">83 →</a></nav></div>
+<div class="hero shell"><div><p class="kicker">Article 82 &nbsp; / &nbsp; Two ways to measure growth</p><h1>Can the view grow faster than light?</h1><p class="deck">The first few slices widen faster than light. To measure the growth of our actual view, we have to draw it again at a later date.</p></div><figure class="plate widget" data-figure="82" aria-labelledby="lbl82"><svg viewBox="0 0 460 222" aria-hidden="true" focusable="false"><path d="M64 32H396 A166 166 0 0 1 64 32Z" fill="#21445b"/><path d="M65.70260911060936 55.71428571428571L394.2973908893906 55.71428571428571" stroke="#426177" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M70.91973531501495 79.42857142857142L389.0802646849851 79.42857142857142" stroke="#426177" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M80.01768811772828 103.14285714285714L379.9823118822717 103.14285714285714" stroke="#426177" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M93.77180009638388 126.85714285714285L366.2281999036161 126.85714285714285" stroke="#426177" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M113.82420077085497 150.57142857142856L346.175799229145 150.57142857142856" stroke="#426177" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M144.49692689613966 174.28571428571428L315.50307310386034 174.28571428571428" stroke="#426177" stroke-width="0.8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M64 32A166 166 0 0 0 396 32" stroke="#99e4d5" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M230 32L230 198" stroke="#90adbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><path d="M64 32L396 32" stroke="#90adbf" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M64 198L230 32L396 198" stroke="#ffc492" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M112.62027432303312 149.37972567696687L230 32L347.37972567696687 149.37972567696687" stroke="#ffc492" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="230" y="19" font-size="15" font-weight="500" fill="#fffaf1" text-anchor="middle">Here, today</text><path d="M157.64227753722483 181.4L302.3577224627752 181.4" stroke="#99e4d5" stroke-width="4.3" fill="none" stroke-linecap="round" stroke-linejoin="round" /><circle cx="230" cy="32" r="4" fill="#fffaf1" stroke="none" stroke-width="1.8"/><circle cx="230" cy="198" r="4" fill="#99e4d5" stroke="none" stroke-width="1.8"/><circle cx="80.6" cy="181.4" r="5.5" fill="#102b41" stroke="#ffc492" stroke-width="1.8"/><circle cx="379.4" cy="181.4" r="5.5" fill="#102b41" stroke="#ffc492" stroke-width="1.8"/><text x="230" y="218" font-size="14" font-weight="500" fill="#cae0e9" text-anchor="middle">Time tip</text></svg>
+<div class="parameters"><div class="control"><label id="lbl82" for="in82">Time forward from the tip</label><output for="in82">10.0%</output></div>
+<input aria-describedby="ex82" id="in82" type="range" min="0.01" max="1" step="0.001" value="0.1" style="--f:9.0909%" disabled></div>
+<figcaption aria-live="polite" id="ex82">The slice widens at 2.06 times light speed. Direct light would have to start beyond this slice. The largest radius allowed by both limits is 43.6% of the full radius.</figcaption></figure></div></header>
+<nav class="pathbar" aria-label="Reading paths"><div class="paths"><a data-show="plain" href="#p82-plain"><i>A</i><span>In plain words</span></a><a data-show="physics" href="#p82-physics"><i>B</i><span>The physics</span></a><a data-show="math" href="#p82-math"><i>C</i><span>The math</span></a><a data-show="gap" href="#p82-gap"><i>?</i><span>Open question</span></a></div></nav>
+<div class="measure pageBody">
+<section class="reading pathplain" id="p82-plain" data-route="plain"><div class="little">A &nbsp; / &nbsp; In plain words</div><h2>The first slices widen faster than light</h2>
+<p>Yes. In the round model, the radius grows faster than light through the first 29.3% of the history we draw. We can draw that whole history in one sitting. To find out whether a telescope will see further next year, we need a second calculation. Neither calculation measures how fast two galaxies move apart.</p>
+<h3>Turn the pages of one history</h3>
+<p>Imagine we’ve drawn a map for each year, all from today’s point of view. Each map shows where a flash of a particular starting energy could pass our receiver’s energy test. On the map for one date, square the years back and the distance away in light-years. The sum has to fit inside the limit our receiver sets. For easy arithmetic, let this history go back 100 years.</p>
+<p>The first map is a single point. That is where this energy test starts to admit events. The universe could have an earlier history. Turn one page. The next map already has a radius of 14.1 light-years. Light travels one light-year in a year. How did the edge get there so quickly?</p>
+<p>Try cutting a thin slice off an orange. A very shallow cut exposes a surprisingly wide circle. The next cut widens it a little less. The maps are cuts through our four-dimensional ball, and the first cut starts at the very tip. Nothing travels from one rim to the next.</p>
+<p>There’s another surprise. On that second page, a direct flash arriving today would have to start 99 light-years away. The map reaches only 14.1. <strong>All the rapid widening happens before direct light of this energy can enter the picture.</strong> To learn about events on those pages we’d need some surviving evidence, such as a change in matter that we can read later.</p>
+<p>Keep turning the pages. About 29.3 years from the tip, both the map’s radius and the light’s travel distance are 70.7 light-years. Go to the page for yesterday and the map looks enormous. Yet a message sent yesterday has had only one day to get here. If we keep just the part that had time to reach us, that part is shrinking by a light-year per year.</p>
+<h3>Now wait a year</h3>
+<p>Today’s direct limit is 70.71 light-years. If we keep the receiver and the way light reaches us unchanged, next year’s limit is still 70.71 light-years. The earliest date allowed for a fresh flash moves forward one year. The oldest flash we actually catch depends on which stars shine and which signals get through. We can still have last year’s picture.</p>
+<p>Suppose our receiver needs 60% of a photon’s starting energy. Give it light with twice the starting energy and raise its requirement by the same factor. It still needs 60%. If the same fraction reaches us at each distance, both maps stay exactly the same size.</p>
+<p>Suppose instead we improve the receiver enough to need about 57.8%. In our trial calculation that extends the 100-year history to 102 years. Our direct limit becomes 72.12 light-years. That adds 1.41 light-years to our reach in a year. To see anything new we also need flashes to catch. Those photons were already on their way. We changed which ones we could use.</p>
+<h3>Can the same maps show cooling?</h3>
+<p>Yes, in a second example. Lay out identical lamps evenly. Each flash contains ten weak photons, one stronger one and one stronger still. Suppose each flash leaves a trace we can read today, one entry for every photon that meets our test. Direct light from these early pages could never give us that whole picture.</p>
+<p>For easy numbers, take the time scale of this example to be 100 years. Compare the maps for 95 and 70 years ago. The outer radius grows from 26.4 to 69.4 light-years. That’s 43 light-years in 25 years, or <strong>1.72 times the speed of light</strong>. The average starting energy of the photons we can identify falls by <strong>33.4%</strong> over those same pages.</p>
+<p>At first the map widens and the average stays put. Only the strongest colour qualifies. The average falls once weaker colours enter. The lamps never change. <a href="83.html#p83-plain">Follow the colours in Article 83.</a></p><nav class="chapJump" aria-label="Other reading paths"><a href="#p82-physics">The physics →</a></nav><div class="sameRoute"><a href="83.html#p83-plain">Read on in plain words &nbsp; · &nbsp; Article 83 →</a></div></section>
+<section class="reading pathphysics" id="p82-physics" data-route="physics"><div class="little">B &nbsp; / &nbsp; The physics</div><h2>Two rates answer two different questions</h2>
+<p>The reconstructed radius can have an arbitrarily large slope near the earliest slice. The direct limit can stay fixed as the years pass. The sample of fresh detections can grow or shrink within that limit, even with a fixed population of sources. We can calculate both rates on one clock by keeping track of which date we change.</p>
+<h3>Vary the emission date</h3>
+<p>Fix the observation date, emitted energy and receiver. In the <a href="81.html">round construction</a>, suppose a photon emitted with energy E has an available fraction S(d) decreasing through ε/E at d = h. Here ε is the required arrival energy and d² = L² + (r/c)² for spatial separation r. Passing the receiver test ES(d) ≥ ε means d ≤ h. For lookback L, the slice radius R and the time separation cL in length units form the legs of a right triangle with hypotenuse ch.</p>
+<p>Move the emission date forward. The slope of R with respect to that date is c times the ratio cL/R. It exceeds c precisely when cL &gt; R. A direct photon would have to originate at r = cL in our flat propagation model. Its whole emission shell is then outside the admitted ball. The slope falls to c exactly where that shell first fits. The interval of faster growth occupies 29.3% of h.</p>
+<p>For any process limited by c, intersect the energy slice with r ≤ cL. The resulting outer radius peaks at ch/√2. As the emission date approaches us from that crossing, the energy slice continues to widen but the causal radius cL contracts. Direct light occupies only its surface.</p>
+<p>The early slices can describe potential evidence carried by slower processes or preserved in matter. Any such claim needs a transfer law for that evidence. The slope on its own predicts neither a flux of early photons nor a speed for matter.</p>
+<h3>Can rapid widening and apparent cooling coincide?</h3>
+<p>In the square-root trial S(d) = √(1 − d²/H²) for d &lt; H, let H be a fixed duration. Use a uniform population emitting 5.1, 10.2 and 20.4 eV photons in the ratio 10 to 1 to 1. Set ε = 3.4 eV. Assume that each eligible emission within the causal ball leaves a distinguishable trace with the same energy response and uniform recovery. Count each emission once.</p>
+<p>As L/H falls from 0.95 to 0.70 at a fixed observation date, the outer radius grows at an average 1.72c. The <a href="83.html#p83-physics">volume-weighted mean emission energy</a> falls from 20.40 to 13.59 eV over 0.25 H. It stays at 20.40 eV at first because no other line has entered. The earliest permitted slice bounds evidence in this channel. It leaves the physical origin open. A rate in years still needs an independent value of H.</p>
+<h3>Vary the reception date</h3>
+<p>Now let the observer age at rest in the same frame. Each observation has its own past light cone and possibly its own h. The cone meets the energy boundary at a direct emission distance of ch/√2. The actual sample also needs sources along the paths. A sparse sample can change abruptly even with a fixed limit.</p>
+<p>For the allowed distance to grow faster than c, h must increase by more than √2 seconds per second. The required ratio η = ε/E can fall because ε falls or because a more energetic line becomes available. If both energies scale together, η stays fixed. Under a common transfer law, changes in this ratio and changes in the available share are distinct ways to move the boundary. For a fixed line and receiver only the latter remains. A premise that collapse applies at every time supplies no value for this rate.</p>
+<p>All these distances refer to where a signal was emitted in the chosen frame. Inferring the current distance of a moving source takes a further model of its motion.</p>
+<p><strong>Inherited comparison removed.</strong> An expansion history inferred in another cosmology supplies no target speed for this visibility boundary. A physical explanation of the observed shifts and pulse intervals is still needed. Test those predictions separately from the rate at which our reach changes. <a href="Inherited-Gaps.html#history">Compare the two clocks.</a></p><nav class="chapJump" aria-label="Other reading paths"><a href="#p82-plain">← In plain words</a><a href="#p82-math">The math →</a></nav><div class="sameRoute"><a href="83.html#p83-physics">Continue with the physics &nbsp; · &nbsp; Article 83 →</a></div></section>
+<section class="reading pathmath" id="p82-math" data-route="math"><div class="little">C &nbsp; / &nbsp; The math</div><h2>Differentiate once along the slices and once along the observer’s clock</h2>
+<p>Take flat direct propagation r = cL, lookback L = t₀ − t<sub>em</sub> and a receiver needing ε &gt; 0. Assume the share S(d,t₀) decreases through ε/E at h &gt; 0 for emitted energy E. Then ES(d,t₀) ≥ ε is equivalent to d² = L² + (r/c)² ≤ h², with d the positive four-dimensional separation in time units. For one observation at t₀ the <a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/bf3aae595882a8a52ee9d6c9bbb64b6d5e579201/docs/cosmo-closure/derive/PART_A_RECOVERY.md#L101-L103">round slice law</a> is R²/c² = h² − L². Write u = h − L for elapsed time from the tip in this reconstruction. Holding h and t₀ fixed gives</p>
+<div class="eq">R = c√(2hu − u²)<br>(1/c) dR/du = (h − u)/√(2hu − u²).</div>
+<p>For 0 &lt; u ≤ h both sides of the speed comparison are nonnegative. The slope exceeds c exactly when</p>
+<div class="eq">(h − u)² &gt; 2hu − u² ⇔ 2(h − u)² &gt; h²<br>⇔ 0 &lt; u/h &lt; 1 − 1/√2 ≈ 0.292893.</div>
+<p>The derivative diverges as u approaches zero from above. At equality R = c(h − u) = cL. For smaller u the direct shell lies outside R. With h = 100 years, R at u = 1 year is √199 light-years. The direct shell first meets R at u = 29.289 years.</p>
+<h3>Intersect the two bounds</h3>
+<p>For the same reconstruction, let C denote the largest radius consistent with both the energy test and propagation at speed at most c. Take u<sub>×</sub> = h(1 − 1/√2). Since L = h − u, the sign of R − cL gives</p>
+<div class="eq">C(u) = min{R(u), c(h − u)}<br>= R(u) &nbsp; for 0 ≤ u ≤ u<sub>×</sub><br>= c(h − u) &nbsp; for u<sub>×</sub> ≤ u ≤ h.</div>
+<p>Thus C peaks at ch/√2. Its slope jumps from +c to −c at the crossing. A photon arriving without a delay occupies the second branch only. The first requires slower or stored evidence governed by the same S. If a trace decays differently, we have to recompute its admissible radius.</p>
+<h3>Two changes over the same interval</h3>
+<p>Fix t₀. Use S(d) = √(1 − d²/H²) for d &lt; H and zero beyond. Set ε = 3.4 eV, Eᵢ = (5.1, 10.2, 20.4) eV and nᵢ = (10, 1, 1) per common unit volume. Write x = L/H and bᵢ = h(Eᵢ)/H. For the largest eligible radius C, the most energetic line sets the outer edge.</p>
+<div class="eq">bᵢ² = 1 − (ε/Eᵢ)², &nbsp; b₃² = 35/36<br>C/(cH) = min{x, √(b₃² − x²)} &nbsp; for 0 ≤ x ≤ b₃.</div>
+<p>Over 0.95 ≥ x ≥ 0.70, x exceeds b₃/√2 ≈ 0.6972. Thus C is on the widening branch. Its slope with respect to emission time exceeds c throughout. No direct ray of these energies arrives today from those slices. The volume comparison assumes every eligible emission inside C leaves a trace recoverable under the same response.</p>
+<div class="eq">C/(cH) &nbsp; 0.26405 → 0.69442<br>ΔC/Δt<sub>em</sub> ≈ c(0.69442 − 0.26405)/0.25 ≈ 1.72c.</div>
+<p>Each energy contributes in proportion to its eligible volume. On this branch omit the common factor 4π(cH)³/3 and put [y]<sub>+</sub> = max(y, 0).</p>
+<div class="eq">wᵢ = nᵢ [bᵢ² − x²]<sub>+</sub><sup>3/2</sup><br>μ = Σᵢ wᵢ Eᵢ / Σᵢ wᵢ &nbsp; when Σᵢ wᵢ &gt; 0.</div>
+<p>Only line 3 contributes until x falls below b₂ ≈ 0.9428. Then μ decreases, reaching 13.59 eV at x = 0.70 from 20.40 eV at x = 0.95, a 33.4% drop. At x = b₃ the volume vanishes and μ is undefined. Neither the mathematical tip nor the first recovered signal fixes when physical events began. <a href="83.html#p83-math">Article 83 gives the weights and rate.</a></p>
+<h3>How far back can a later observation reach?</h3>
+<p>Keep the receiver at the spatial origin. At each t₀ substitute r = cL into L² + (r/c)² ≤ h(t₀)². Denote the largest permitted direct emission distance by X and its corresponding emission date by t<sub>first</sub>. Dots denote derivatives with respect to t₀.</p>
+<div class="eq">X = ch/√2 &nbsp; and &nbsp; t<sub>first</sub> = t₀ − h/√2<br>Ẋ/c = ḣ/√2 &nbsp; and &nbsp; dt<sub>first</sub>/dt₀ = 1 − ḣ/√2.</div>
+<p>For any nonempty set of genuine fresh detections in this channel let Y(t₀) be the largest detected emission distance, or its supremum. Then Y(t₀) ≤ X(t₀). That inequality places no corresponding order on the rates. For example, if X stays at 70.71 light-years and the farthest detection shifts from 50 to 60 light-years in one year, the sample gains ten light-years while X gains none.</p>
+<p>For the limit itself, Ẋ &gt; c precisely when the earliest allowed direct date moves backwards. With constant h the distance stays fixed and that date advances at unit rate. For a finite change the same test holds for the average speed using Δh/Δt₀.</p>
+<h3>What can change h?</h3>
+<p>Assume the same available fraction S(d,t₀) applies to all the energies compared, where d is the positive distance in time units. Let η(t₀) = ε(t₀)/E(t₀) be the required fraction. For positive differentiable energies, logarithmic differentiation gives</p>
+<div class="eq">(1/η) dη/dt₀ = (1/ε) dε/dt₀ − (1/E) dE/dt₀.</div>
+<p>Equal fractional changes cancel. At a smooth crossing S(h,t₀) = η with ∂S/∂d &lt; 0, differentiation gives</p>
+<div class="eq">ḣ = (dη/dt₀ − ∂S/∂t₀) / (∂S/∂d) &nbsp; at d = h.</div>
+<p>Direct rays suffice if flight times are independently calibrated. Write F(L,t₀) = S(√2 L,t₀) = 1/(1 + z). Since ∂F/∂L = √2 ∂S/∂d, the direct-ray formula is</p>
+<div class="eq">Ẋ/c = (dη/dt₀ − ∂F/∂t₀) / (∂F/∂L) &nbsp; at L = X/c.</div>
+<p>The partial time derivative holds L fixed. Spectral drift supplies the change in redshift per unit of the observer’s time. It does not supply the derivative with respect to flight time. Computing L from the same redshift curve being tested would build its slope into the result. If the measured fraction also depends on the line or preparation, the change in S must include those effects. In that case rescaling both energies could change h even with η fixed. For a source whose flight time changes, the measured dF/dt₀ includes the extra term (∂F/∂L)(dL/dt₀).</p>
+<p>For the trial S = √(1 − d²/H²) inside the reference duration H(t₀), take 0 &lt; η &lt; 1. Then</p>
+<div class="eq">h = H√(1 − η²)<br>ḣ = (dH/dt₀)√(1 − η²) − Hη (dη/dt₀)/√(1 − η²).</div>
+<p>Even setting dH/dt₀ = 1 by hand at fixed η gives Ẋ &lt; c/√2. Instead hold H at 125 years and lower η from 0.60000 to √[1 − (102/125)²] ≈ 0.57805 over one year. The depth rises from 100 to 102 years. The mean rate of direct reach is √2 c. This example prescribes a receiver change. The reference duration has no measured cosmological value here.</p><nav class="chapJump" aria-label="Other reading paths"><a href="#p82-physics">← The physics</a><a href="#p82-gap">Open question →</a></nav><div class="sameRoute"><a href="83.html#p83-math">Continue with the math &nbsp; · &nbsp; Article 83 →</a></div></section>
+<section class="open" id="p82-gap" data-route="gap"><div class="which">Open question &nbsp; / &nbsp; 82</div>
+<h2>Does the energy fraction change at a fixed lookback?</h2>
+<p>A different redshift law could change the predicted rate. With flat paths, a fixed line and a fixed receiver, each time-independent curve gives its own constant limit. Predicting growth requires time dependence somewhere in the model. If curvature changes the light paths, recalculate the intersection with those paths. Use a stable receiver. Include known sources that disappear from the sample as well as new detections. Compare the same emitted line in independently dated samples at the same flight time, and use nearby flight times to estimate the slope of the energy fraction. <a href="https://arxiv.org/abs/0802.1532">Repeated spectra of the same object</a> can constrain redshift drift, but its flight time can change too. Correct for that change before using the drift to predict how the limit moves.</p>
+<p><a href="Redshift-and-Curvature-Gaps.html">Which assumptions set the boundary and the speed we infer?</a></p>
+</section>
+<section class="sources" id="p82-sources" data-route="gap">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/bf3aae595882a8a52ee9d6c9bbb64b6d5e579201/docs/cosmo-closure/derive/PART_A_RECOVERY.md#L101-L103">The original radius and its derivative</a> give the slice calculation at one observation date.</li>
+<li><a href="https://arxiv.org/abs/0802.1532">Liske et al., Cosmic dynamics in the era of Extremely Large Telescopes (2008)</a> study the feasibility of measuring redshift drift with repeated spectroscopy.</li>
+</ul>
+</section>
+<nav class="footnav" aria-label="Continue reading"><a href="81.html"><span>← Article 81</span>What happens when we add time to a sphere?</a><a href="83.html"><span>Article 83 →</span>Why does the earlier sample look hotter?</a></nav></div><footer class="signoff"><div class="shell"><span>Cosmology &nbsp; · &nbsp; Part IX &nbsp; · &nbsp; December 2026</span><button data-print="one">Print this article</button><a href="#p82" class="topLink">Back to top ↑</a></div></footer></article></main><script>
+/* Each figure has a static copy in the document. Input values use the units printed by each control. */
+const LAB={
+77:['Wavelength stretch',1,8,.05,4],
+78:['Recession speed as a fraction of c',0,.99,.01,.6],
+79:['Highest available photon energy',3.4,40.8,.1,10.2],
+80:['Time since the flash in half-lives',0,6,.05,2],
+81:['Lookback as a fraction of five years',0,1,.001,.8],
+82:['Time forward from the tip',.01,1,.001,.1],
+83:['Wavelength stretch',1,6.1,.05,2],
+84:['Radius of the region in units of cH',0,.7,.005,.5],
+85:['Temperature offset on each side',0,3,.01,1],
+86:['Share of the gas processed',0,100,.01,37.42],
+87:['DESI measurement',0,4,1,0],
+88:['Observation year',1000,1001,1,1000]};
+const mint='#99e4d5', gold='#ffc492',soft='#cae0e9', dim='#90adbf',ink='#102b41',white='#fffaf1',grid='#426177';
+const fixed=(v,k=2)=>Number(v).toFixed(k),pct=(v,k=1)=>fixed(v*100,k)+'%',sqrt=x=>Math.sqrt(Math.max(0,x));
+const val=(x,y,t,sz=15,col=soft,a='start',wt=500)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="'+wt+'" fill="'+col+'" text-anchor="'+a+'">'+t+'</text>';
+const path=(d,col=mint,w=2,dot='')=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round" '+(dot?'stroke-dasharray="'+dot+'"':'')+'/>';
+const ln=(x,y,X,Y,col=grid,w=1,dot='')=>path('M'+x+' '+y+'L'+X+' '+Y,col,w,dot);
+const circle=(x,y,r,col,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="'+stroke+'" stroke-width="1.8"/>';
+const bar=(x,y,w,h,col=mint)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" rx="3" fill="'+col+'"/>';
+const series=(n,p)=>Array.from({length:n+1},(_,i)=>(i?'L':'M')+p(i/n).map(x=>fixed(x,3)).join(' ')).join('');
+const desc=(y,t,col=mint)=>val(230,y,t,16,col,'middle',600);
+const pair=(y,label,result,frac,col=mint)=>val(10,y,label,16,soft)+val(450,y,result,17,col,'end',650)+bar(10,y+12,440,11,grid)+bar(10,y+12,440*frac,11,col);
+const dotray=(a,b,r,col)=>ln(a-r,b,a+r,b,col,1.5)+ln(a,b-r,a,b+r,col,1.5)+circle(a,b,r*.4,col);
+function calc(n,v){
+ let svg='',value='',result='',key=0;
+ if(n===77){
+  const E=10.2/v;
+  svg=val(10,24,'Arrives · '+pct(1/v,2),16)+val(450,24,fixed(E)+' eV',21,white,'end',650);
+  for(let j=2;j<=3;j++){
+   let t=13.6/(j*j),y=72+(j-2)*69,yes=E>=t-1e-10,m=10+t*440/10.2;
+   svg+=val(10,y,'Level '+j+' needs '+fixed(t)+' eV · '+pct(t/10.2,2),16)+val(450,y,yes?'Enough energy':'Falls short',16,yes?mint:gold,'end',650);
+   svg+=bar(10,y+12,440,14,grid)+bar(10,y+12,440/v,14,yes?mint:gold)+ln(m,y+5,m,y+32,white,3)
+  }
+  svg+=desc(209,'Each bar spans the original 10.2 eV',dim);
+  value=fixed(v)+'×';key=E;result=E>=3.4-1e-10?'Both atoms have enough energy to release the electron.':E>=13.6/9-1e-10?'Only the atom prepared on level 3 can release its electron.':'Neither atom gets enough energy from this photon.';
+  result+=' The photon delivers '+pct(1/v,2)+' of its original energy. Levels 2 and 3 need 33.33% and 14.81% respectively.';
+ }
+ if(n===78){
+  let g=Math.sqrt((1+v)/(1-v));
+  for(let i=0;i<2;i++){
+   let f=i?g:1,c=i?gold:mint,y=60+92*i;
+   svg+=val(10,y-30,i?'At the receiver':'At the source',16,soft)+val(448,y-30,fixed(f)+' s between pulses',16,c,'end',620)+ln(10,y+8,449,y+8,grid);
+   for(let x=15;x<=447;x+=30*f)svg+=path('M'+(x-4)+' '+(y+8)+'l4 -23 4 23',c,2.7);
+  }
+  svg+=desc(211,'Same 14.4 seconds on each local clock',dim);
+  value=fixed(v)+'c';result='A one-second pulse spacing arrives as '+fixed(g)+' seconds. The wavelength stretches by the same factor. A 10.2 eV photon brings '+fixed(10.2/g,3)+' eV, or '+pct(1/g,2)+' of its original energy.';key=g;
+ }
+ if(n===79){
+  for(let i=0;i<2;i++){
+   let d=sqrt((1-(13.6/(2+i)**2/v)**2)/2),y=25+76*i,c=i?gold:mint;
+   svg+=val(10,y,'Level '+(i+2),16,c)+val(450,y,'Direct limit '+pct(d,2)+' of H',17,c,'end',650)+ln(10,y+27,450,y+27,grid,1);
+   for(let [a,b] of [[.1,.2],[.4,.5],[.60,.69]]){
+    let k=440/.72;
+    svg+=bar(10+a*k,y+19,(b-a)*k,16,grid)+bar(10+a*k,y+19,(Math.min(d,b)-a)*k,16,c)
+   }
+   let x=10+d*440/.72;
+   svg+=ln(x,y+11,x,y+44,white,2.5);
+   if(!i)key=d
+  }
+  svg+=val(10,172,'Today',14,dim)+val(450,172,'72% of H ago',14,dim,'end')+desc(209,'Colour shows usable parts of three windows',soft);
+  value=fixed(v,1)+' eV';result='Levels 2 and 3 need '+pct(3.4/v,2)+' and '+pct((13.6/9)/v,2)+' of this energy. White marks give the direct limits. The time-only limits are '+pct(sqrt(1-(3.4/v)**2),2)+' and '+pct(sqrt(1-(13.6/9/v)**2),2)+' of H. Reaching them would require lasting local evidence.';
+ }
+ if(n===80){
+  let q=2.55*Math.pow(.5,v),pass=q>=.5;
+  svg=val(10,23,'Reading after the flash',16)+val(450,23,'±'+fixed(q,3)+' eV',18,white,'end',650)+ln(230,40,230,177,dim,1);
+  for(let s of [-1,1]){let m=230+s*210*.5/2.55,y=s>0?75:139,c=s>0?mint:gold;
+   svg+=ln(20,y,440,y,grid)+ln(m,43,m,172,soft,1.5,'3 4')+ln(230,y,230+s*210*q/2.55,y,c,10)+circle(230+s*210*q/2.55,y,6,c)+val(s>0?15:445,y+5,s>0?'Left warmed':'Right warmed',15,c,s>0?'start':'end')
+  }
+  svg+=desc(206,'Dashed marks at −0.50 and +0.50 eV',soft);
+  value=fixed(v,2);key=q;result=pass?'Enough of the difference survives to tell which side warmed.':'Both changes are below the chosen threshold. The original heat still needs an energy account.';
+  result+=' The thermometer needs '+pct(.5/2.55,2)+' of the deposit. After this delay '+pct(q/2.55,2)+' remains.';
+ }
+ if(n===81||n===82){
+  let l=n===81?v:1-v,rad=sqrt(1-l*l),c=230,t=32,R=166,x=rad*R,y=t+l*R,k=R/Math.SQRT2;
+  svg='<path d="M64 32H396 A166 166 0 0 1 64 32Z" fill="#21445b"/>';
+  for(let j=1;j<7;j++){
+   let f=j/7,dx=R*sqrt(1-f*f);svg+=ln(c-dx,t+R*f,c+dx,t+R*f,grid,.8)
+  }
+  svg+=path('M64 32A166 166 0 0 0 396 32',mint,2.3)+ln(c,t,c,t+R,dim,1,'4 5')+ln(64,t,396,t,dim,1);
+  svg+=path('M64 198L230 32L396 198',gold,1.5,'5 5')+path('M'+(c-k)+' '+(t+k)+'L230 32L'+(c+k)+' '+(t+k),gold,2.2);
+  svg+=val(230,19,'Here, today',15,white,'middle')+ln(c-x,y,c+x,y,mint,4.3)+circle(c,t,4,white)+circle(c,t+R,4,mint);
+  for(let sign of [-1,1])svg+=circle(c+sign*R*l,y,5.5,l<=Math.SQRT1_2+1e-10?gold:ink,gold);
+  svg+=val(230,218,'Time tip',14,soft,'middle');
+  if(n===81){value=pct(l);result=(l===0?'Today. ':'Look back '+Number(fixed(5*l,3))+(l===.2?' year. ':' years. '))+(l===1?'The slice is now a point. ':'The green slice has a radius of '+Number(fixed(5*rad,3))+(fixed(5*rad,3)==='1.000'?' light-year. ':' light-years. '))+(l===0?'Only the centre can reach us instantly.':l<=Math.SQRT1_2+1e-10?'The gold dots fall within the slice.':'The gold dots lie outside it. We’d need evidence that survived here or along the way.');
+   const s=sqrt(1-2*(5*l/6.25)**2);
+   result+=' With H = 6.25 years, direct light delivers '+pct(s,2)+'. We need 60%. '+(s>0?'The largest passing threshold is '+fixed(10*s,3)+' eV for 10 eV sent and '+fixed(20*s,3)+' eV for 20 eV sent.':'No positive threshold passes.');key=rad}
+  else{value=pct(v);result='The slice widens at '+fixed(l/rad,2)+' times light speed. '+(l>rad?'Direct light would have to start beyond this slice.':'Direct light fits. Only the region between the gold dots has had time to reach us.')+' The largest radius allowed by both limits is '+pct(Math.min(l,rad),1)+' of the full radius.';key=l/rad}
+ }
+ if(n===83){
+  let cnt=0,sum=0,ys=[48,93,138];let row=0;
+  svg=val(10,20,'Energy sent',14,dim)+val(450,20,'Included',14,dim,'end');
+  for(let [e,num] of [[5.1,10],[10.2,1],[20.4,1]]){
+   const y=ys[row++],yes=e+1e-10>=3.4*v;
+   svg+=val(10,y+6,fixed(e,1)+' eV',16)+val(450,y+6,(yes?num:0)+' / '+num,16,yes?mint:soft,'end');
+   for(let j=0;j<num;j++)svg+=circle(120+24*j,y,7.5,yes?mint:ink,yes?mint:dim);
+   if(yes){cnt+=num;sum+=num*e}
+  }
+  svg+=ln(10,164,450,164,grid)+val(10,199,'Mean at emission',17,white)+val(450,199,cnt?fixed(sum/cnt)+' eV':'No photons',24,gold,'end',600);
+  value=fixed(v)+'×';result='The receiver needs 3.40 eV, or 66.67%, 33.33% and 16.67% of the three starting energies. Each delivers '+pct(1/v,2)+'. '+cnt+' of the twelve photons pass.';key=cnt?sum/cnt:0;
+ }
+ if(n===84){
+  let limit=Math.sqrt(5/18),e=5.1*sqrt(1-2*v*v),cx=230,cy=106;
+  for(let r of [40,80])svg+=circle(cx,cy,r,'none',grid);
+  svg+=circle(cx,cy,132*v,'#20475d',gold)+circle(cx,cy,132*limit,'none',mint)+dotray(cx,cy,7,white);
+  for(let i=0;i<21;i++){
+   const a=i*2.4001,d=Math.sqrt((i+1)/21)*v;
+   svg+=circle(cx+132*d*Math.cos(a),cy+132*d*Math.sin(a),3.2,d<=limit?mint:gold)
+  }
+  svg+=ln(298,91,334,63,mint,1)+val(339,66,'Reach',15,mint)+ln(230-132*v,cy,127,137,gold,1)+val(120,142,'Region',15,gold,'end')+desc(213,'5.10 eV sent   ·   '+fixed(e)+' eV at the worst case',soft);
+  value=fixed(v,3)+' cH';key=e;result=e>=3.4?'Even a signal at the far edge passes the 3.40 eV test, provided it was sent and can reach us.':'A source at the far edge sending only 5.10 eV falls below threshold.';
+  result+=' This beacon delivers '+pct(e/5.1,2)+' of what it sent. We need '+pct(3.4/5.1,2)+'.';
+  if(e>=3.4)result+=' If traces obey the same law, the whole map can be read from '+pct(v,2)+' to '+pct(sqrt(5/9-v*v),2)+' of H after the flashes.';
+ }
+
+
+ if(n===85){
+  let fit=firas(v/100),ys=fit.res,scale=Math.max(60,...ys.map(Math.abs))*1.1;
+  svg=val(12,17,'Residual from a single blackbody',15,soft)+val(450,17,'ppm of peak',14,dim,'end');
+  for(let i of [-1,0,1]){
+   let y=111-i*62;
+   svg+=ln(76,y,444,y,i?grid:dim,1,i?'3 4':'')+val(66,y+5,(i>0?'+':'')+fixed(i*scale,0),14,dim,'end')
+  }
+  svg+=path(series(42,f=>[76+368*f,111-62*ys[Math.round(f*42)]/scale]),mint,2.7);
+  svg+=val(76,204,'2.27',14,dim)+val(444,204,'21.33',14,dim,'end')+val(265,204,'Wavenumber (cm⁻¹)',14,soft,'middle');
+  value='±'+fixed(v,2)+'%';key=fit.rms;result='Two equal sky areas around 2.725 K. The best single temperature is '+fixed(fit.t,6)+' K. The weighted residual is '+fixed(fit.rms,2)+' parts per million of the peak.';
+ }
+ if(n===86){
+  const f=v/100,Y=.656894*f,d=4.33432e-18*f*(1-.656894)/(1-Y),target=.2458;
+  svg=pair(30,'Helium by mass, approximately',pct(Y,2),Y/.72);
+  let x=10+440*target/.72;
+  svg+=ln(x,36,x,65,gold,3)+val(x,86,'24.58% target',14,gold,'middle');
+  svg+=val(10,121,'Deuterium per hydrogen atom',15,white)+ln(19,155,441,155,grid,4);
+  for(let p of [22,16,10,4]){let x=19+(22-p)*422/18;svg+=ln(x,149,x,162,dim)+val(x,184,'10⁻'+({'22':'²²','16':'¹⁶','10':'¹⁰','4':'⁴'})[p],14,dim,'middle')}
+  for(let [q,col] of [[d,mint],[2.527e-5,gold]])if(q>0)svg+=circle(19+Math.max(0,22+Math.log10(q))*422/18,155,6,col);
+  svg+=val(230,215,'Model in green   ·   Target in gold',14,soft,'middle');
+  value=fixed(v,2)+'%';key=d;result='In the simplified fusion example the mixture has D/H = '+(d===0?'0':d.toExponential(2).replace('e-',' × 10⁻').replace(/(\d+)$/,s=>[...s].map(u=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+u]).join('')))+'. Matching helium near 37.42% processed still misses the deuterium target.';
+ }
+ if(n===87){
+  const [z,m,r]=[[.51,13.62,20.98],[.706,16.85,20.08],[.93,21.71,17.88],[1.317,27.79,13.82],[2.33,39.71,8.52]][v],g=1+z,a=g*g*g-g,b=g*g-1,q=m/r;
+  svg=pair(23,'Survey ratio',fixed(q,3),q/a)+pair(88,'Ruler moving with the source',fixed(b,3),b/a,gold)+pair(153,'Frozen spatial pattern',fixed(a,3),1,gold)+desc(211,'Same linear scale within each comparison',dim);
+  value='z = '+fixed(z,3);key=q;result='DESI DR1, transverse divided by radial. Even the smaller trial prediction is '+fixed(b/q,2)+' times this central value. The limiting energy ratio for this stretch is '+pct(1/g,2)+'. Its slope in the trial is too steep under either ruler assumption.';
+ }
+ if(n===88){
+  const a=v===1000?906:941,b=v===1000?902:906;
+  for(let [label,fresh,saved,y] of [['First receiver',a,906,30],['Second receiver',b,902,110]]){
+   svg+=val(12,y,label,16,white)+val(450,y,'First fresh year '+fresh,16,mint,'end',600)+ln(12,y+27,450,y+27,grid,2);
+   let px=12+438*(fresh-900)/60,x=12+438*(saved-900)/60;
+   svg+=circle(x,y+27,9,ink,gold)+circle(px,y+27,5,mint);
+   svg+=val(10,y+54,'900',13,dim)+val(450,y+54,'960',13,dim,'end');
+  }
+  svg+=desc(208,'Ring = oldest saved   ·   Dot = oldest fresh',soft);value=String(v);key=a;result='Fixed H of 100 years. The earliest fresh readings are from '+a+' and '+b+'. Saved evidence remains available from 906 and 902.';
+ }
+ return {svg,value,result,key}
+}
+function firas(delta){
+ const k=[2.27,2.72,3.18,3.63,4.08,4.54,4.99,5.45,5.9,6.35,6.81,7.26,7.71,8.17,8.62,9.08,9.53,9.98,10.44,10.89,11.34,11.8,12.25,12.71,13.16,13.61,14.07,14.52,14.97,15.43,15.88,16.34,16.79,17.24,17.7,18.15,18.61,19.06,19.51,19.97,20.42,20.87,21.33];
+ const w=[14,19,25,23,22,21,18,18,16,14,13,12,11,10,11,12,14,16,18,22,22,23,23,23,22,21,20,19,19,19,21,23,26,28,30,32,33,35,41,55,88,155,282].map(a=>1/(a*a));
+ const b=6.62607015e-34*29979245800/1.380649e-23,B=(x,T)=>x*x*x/Math.expm1(b*x/T);
+ const m=k.map(x=>.5*(B(x,2.725*(1+delta))+B(x,2.725*(1-delta))));
+ const loss=T=>k.reduce((s,x,i)=>s+w[i]*(m[i]-B(x,T))**2,0);
+ let lo=2.7,hi=2.8;
+ for(let j=0;j<80;j++){
+  let t=(2*lo+hi)/3,q=(lo+2*hi)/3;
+  if(loss(t)<loss(q))hi=q;else lo=t
+ }
+ const t=delta===0?2.725:(lo+hi)/2,peak=B(2.82143937*t/b,t),res=k.map((x,i)=>1e6*(m[i]-B(x,t))/peak);
+ return {t,res,rms:1e6*Math.sqrt(loss(t)/w.reduce((u,v)=>u+v,0))/peak}
+}
+
+(()=>{
+'use strict';
+const pages=[...document.querySelectorAll('article.chapter')],cover=document.querySelector('.cover');
+const $=id=>document.getElementById(id), q=(el,selector)=>[...el.querySelectorAll(selector)];
+const orig=document.title, sections=['plain','physics','math'];
+function render(el){
+ const slider=el.querySelector('input'),n=+el.dataset.figure;
+ const p=calc(n,+slider.value);
+ el.querySelector('svg').innerHTML=p.svg;el.querySelector('output').textContent=p.value;
+ el.querySelector('figcaption').textContent=p.result;slider.setAttribute('aria-valuetext',p.value);
+ slider.style.setProperty('--f',pct((+slider.value-slider.min)/(slider.max-slider.min)));
+}
+q(document,'.widget').forEach(el=>{
+ const s=el.querySelector('input');s.disabled=false;
+ s.addEventListener('input',()=>render(el));s.addEventListener('change',()=>render(el));render(el)
+});
+function go(scroll){
+ const id=location.hash.slice(1),target=$(id);
+ const page=target?.closest('article.chapter')||(!cover?pages[0]:null);
+ if(cover)cover.hidden=!!page;
+ pages.forEach(p=>{p.hidden=p!==page});
+ if(page){
+  let cur=target?.dataset.route||'plain';
+  const prev=page.dataset.last||'plain';
+  const path=sections.includes(cur)?cur:prev;
+  page.dataset.last=path;
+  q(page,'.reading').forEach(s=>s.hidden=s.dataset.route!==path);
+  q(page,'.paths a').forEach(a=>{if(a.dataset.show===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  document.title=page.querySelector('h1').textContent+' · Part IX'
+ }else document.title=orig;
+ if(scroll){
+  if(!target||target.matches('.cover,.chapter')) window.scrollTo(0,0);
+  else target.scrollIntoView({block:'start'});
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+ }
+}
+window.addEventListener('hashchange',()=>go(true));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();go(true)}
+});
+go(!!location.hash);
+q(document,'[data-print]').forEach(b=>b.addEventListener('click',()=>{
+ document.body.classList.toggle('printall',b.dataset.print==='all');
+ window.print()
+}));
+window.addEventListener('afterprint',()=>document.body.classList.remove('printall'));
+})();
+</script></body></html>

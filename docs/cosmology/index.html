@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0e2539">
+<title>How far back can we see? · Cosmology · Part IX</title><meta name="description" content="Twelve illustrated articles on light, the causal boundary and the proposed beginning of an observer’s history.">
+<style>*{box-sizing:border-box}
+:root{--ink:#112e43;--deep:#0e2539;--tint:#1a3a50;--line:#ced8d6;--paper:#fdfbf6;--white:#fffcf6;--dim:#496071;--sea:#006a60;--accent:#95401b;--lt:#a5e9d8;--gold:#ffc492;--ice:#e9f3f0;--sand:#fbefdf;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:5rem}.chapter:focus,.open:focus,.reading:focus,.cover:focus,.status:focus,.catalog>[tabindex="-1"]:focus{outline:none}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.63 var(--ser);overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+a{color:var(--sea);text-underline-offset:.17em;text-decoration-thickness:1px}a:hover{color:var(--accent)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cf7848;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1160px,calc(100% - 86px));margin-inline:auto}.measure{width:min(778px,calc(100% - 86px));margin-inline:auto}
+header{background:var(--deep);color:var(--white)}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #375468;gap:1em;padding:18px 0;font:600 14px/1.4 var(--sans);letter-spacing:.01em}
+.top a,.kicker a{color:var(--lt);text-decoration:none}.top a:hover,.kicker a:hover{text-decoration:underline}
+.top .brand{display:flex;align-items:center;gap:11px;color:#d9e7ea}.brand svg{flex-shrink:0}.top .toplinks{display:flex;gap:20px;align-items:center}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(36px,5vw,76px);align-items:center;padding:40px 0 44px}
+.kicker,.little,.parts,.which{font:700 12px/1.37 var(--sans);letter-spacing:.136em;text-transform:uppercase}
+.kicker{color:var(--gold)}.little{color:var(--sea)}.which{color:var(--accent)}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.032em;line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(43px,4.45vw,64px);line-height:1.045;margin:19px 0}.cover h1{font-size:clamp(54px,5.7vw,82px)}
+h2{font-size:clamp(31px,3.2vw,43px)}h3{font-size:clamp(25px,2.45vw,31px)}h4{font:650 1em/1.37 var(--sans);letter-spacing:0}
+.deck{font-size:clamp(19px,1.55vw,23px);color:#e1ecf4;line-height:1.49;max-width:32em}.deck b,.deck strong{color:var(--lt)}
+.hero .start{display:inline-block;margin:24px 18px 0 0;padding:12px 20px;text-decoration:none;font:650 15px/1.4 var(--sans);border-radius:5px;background:var(--lt);color:#10283b}
+.hero .start:hover{background:var(--white)}.flat{font:600 14px/1.4 var(--sans);color:var(--gold);display:inline-block}
+.plate{min-width:0;position:relative}.plate svg{width:100%;display:block;font-family:var(--sans);max-height:250px}
+.widget{background:#15354c;border:1px solid #395569;border-radius:11px;padding:18px 24px 15px;box-shadow:0 14px 28px #05172822;color:#f6f5ee}
+.widget figcaption{font:15px/1.44 var(--sans);color:#dbedf2;border-top:1px solid #436376;padding-top:11px;min-height:56px}
+.parameters{margin:8px 0 11px}.control{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.32 var(--sans);align-items:center}
+.control output{font-variant-numeric:tabular-nums;color:var(--gold);font-size:17px;white-space:nowrap}
+input[type=range]{appearance:none;display:block;cursor:pointer;background:transparent;width:100%;height:29px;padding:0;margin:2px 0 0;border:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,#93decf var(--f,50%),#506f80 var(--f,50%))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:3px solid var(--deep);outline:1px solid var(--lt);border-radius:50%;background:var(--lt);margin-top:-6px}
+input[type=range]::-moz-range-track{height:5px;background:#506f80}input[type=range]::-moz-range-thumb{background:var(--lt);border-radius:50%;border:3px solid var(--deep)}
+.pathbar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0e293108;z-index:9;font-family:var(--sans)}
+.paths{display:flex;justify-content:center;align-items:stretch;gap:12px;max-width:1050px;margin:auto;padding:0 16px}
+.paths a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent;font-size:15px;font-weight:600;padding:15px 4px;line-height:1.24}
+.paths a:hover{background:var(--ice)}.paths span{display:block}.paths a[aria-current]{border-color:var(--sea);color:var(--sea)}.paths i{font:600 15px/1 var(--sans);width:30px;height:30px;border:1px solid #acc3be;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--sea)}
+.paths a[aria-current] i{background:var(--sea);color:white;border-color:var(--sea)}
+.pageBody{padding-top:48px}.reading h2,.open h2{margin-top:.35em;margin-bottom:.52em}
+.reading p,.reading ul,.reading ol,.open p,.reading aside,.reading hr{margin:1.05em 0}
+.reading h3,.reading h4,.open h3{margin-top:1.27em;margin-bottom:.5em}
+.reading h3+p,.reading h4+p{margin-top:.55em}
+.reading>p:first-of-type{font-size:1.15em;line-height:1.53}.pathmath>p:first-of-type{font-size:1em}
+strong{font-weight:650}
+.reading li,.open li{margin:.43em 0}li::marker{color:var(--sea)}ul,ol{padding-left:1.32em}
+.reading aside{background:var(--ice);border-left:4px solid #388a7d;padding:18px 22px}.reading aside p:first-child{margin-top:0}.reading aside p:last-child{margin-bottom:0}
+.eq{font:1.07em/1.66 "Cambria Math",Cambria,Georgia,serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin:1.2em 0;padding:.76em 1.06em;background:#eaf1f4;border-left:3px solid #58829b;border-radius:0 5px 5px 0}
+.eq strong,.eq b{color:#005c56}
+sub,sup{line-height:0;font-size:.74em}
+.scroll{margin:1.38em 0;overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;text-align:left;background:#fff;font:16px/1.44 var(--sans);font-variant-numeric:tabular-nums}
+td,th{padding:12px;border:1px solid #cad8d9;vertical-align:top;overflow-wrap:normal}
+th{font-weight:650;background:#e1eeeb;color:#0d4345}tbody tr:nth-child(even){background:#f4f8f8}
+caption{color:var(--dim);font-size:14px;margin-bottom:10px;text-align:left}
+.open{background:var(--sand);padding:24px 30px 26px;margin:2.3em 0 1.5em;border-top:3px solid #bb6b43}
+.open h2{font-size:1.55em}.open p{font-size:.95em}.open p:last-child{margin-bottom:0}
+.sources{padding:1.3em 0 1.6em;border-top:1px solid var(--line);font:15px/1.6 var(--sans);color:var(--dim)}
+.sources h2{font:650 18px/1.42 var(--sans);letter-spacing:0;color:var(--ink);margin-bottom:.7em}
+.sources li{margin-bottom:.6em}.footnav{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:28px 0 45px;border-top:1px solid var(--line)}
+.footnav a{text-decoration:none;font-size:1.1em;line-height:1.28}.footnav a:hover{text-decoration:underline}.footnav a:last-child{text-align:right}.footnav span{display:block;font:650 13px/1.5 var(--sans);color:var(--dim);margin-bottom:6px}
+.signoff{background:var(--deep);color:#c2dce6;padding:26px 0;font:14px/1.5 var(--sans)}.signoff .shell{display:flex;justify-content:space-between;gap:20px}.signoff a{color:var(--lt)}button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.18em}
+.introline{padding:29px 0;border-bottom:1px solid var(--line);font:16px/1.58 var(--sans);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.introline strong{color:var(--sea)}
+.catalog{width:min(1030px,calc(100% - 86px));margin-inline:auto}.catalog>h2,.status>h2{margin-top:.26em;margin-bottom:.43em}.catalog>.little,.status>.little{padding-top:54px}
+.parts{display:flex;gap:12px;align-items:center;margin-top:42px;padding-bottom:14px;color:var(--sea);border-bottom:2px solid #115b5d}
+.entries{display:grid;grid-template-columns:1fr;gap:0}
+.entry{padding:27px 0 30px;display:grid;grid-template-columns:54px minmax(0,1.15fr) minmax(235px,.96fr);gap:23px;border-bottom:1px solid var(--line)}
+.num{font:normal 32px/1.12 var(--ser);letter-spacing:-.05em;color:var(--sea)}.entry h3{font-size:26px}.entry h3 a{color:var(--ink);text-decoration:none}.entry h3 a:hover{color:var(--sea);text-decoration:underline}
+.entry p{color:#395264;font-size:17px;line-height:1.48;margin-top:.63em;max-width:50ch}
+.routes{display:flex;flex-direction:column;gap:8px}.routes a{color:var(--dim);font:15px/1.39 var(--sans);display:flex;gap:10px;align-items:flex-start;text-decoration:none}.routes b{color:var(--sea);font-size:13px;margin-top:1px;width:14px;flex-shrink:0}
+.routes a:hover span{text-decoration:underline;color:var(--sea)}.routes a:last-child b{color:var(--accent)}
+.status{padding-bottom:42px}.status p{margin-bottom:1em}.status h3{margin:.9em 0 .5em}
+.tinyNav{font:600 15px/1.33 var(--sans);display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:1.2em}
+.status .check{display:grid;grid-template-columns:9em 1fr;gap:.8em;align-items:baseline;font:16px/1.52 var(--sans);padding:17px 0;border-top:1px solid var(--line)}
+.check b{color:var(--sea)}.check.bad b{color:var(--accent)}
+.sheetNo{display:none}.chapJump{display:flex;justify-content:space-between;gap:8px;font:600 15px/1.4 var(--sans);margin-top:2em}
+.chapJump a:last-child{margin-left:auto;text-align:right}.sameRoute{margin-top:1.5em;padding:16px 19px;font:600 15px/1.5 var(--sans);text-align:center;background:var(--ice);border-radius:5px}.sameRoute a{text-decoration:none}.sameRoute a:hover{text-decoration:underline}
+#toc,#findings{scroll-margin-top:0}.nojsNav{padding:12px;background:#f7ecdb;text-align:center;color:var(--ink);font:15px/1.5 var(--sans)}
+@media(max-width:1000px){.hero{gap:30px;grid-template-columns:1fr 1fr}.shell,.catalog{width:calc(100% - 54px)}.hero h1{font-size:45px}.widget{padding:16px}.control,.widget figcaption{font-size:14px}.entry{gap:16px;grid-template-columns:43px 1fr 1fr}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:26px;padding:30px 0}.hero h1{font-size:clamp(40px,7.2vw,53px)}.deck{font-size:21px}.plate{width:min(100%,510px);margin:auto}.paths{gap:5px}.paths a{font-size:14px;gap:6px}.introline{gap:12px;font-size:14px}.entry{grid-template-columns:42px 1fr}.entry .routes{grid-column:2}.top .toplinks{gap:12px}.measure{width:calc(100% - 54px)}}
+@media(max-width:580px){body{font-size:17.5px}.catalog,.shell,.measure{width:calc(100% - 36px)}.hero{gap:21px;padding:24px 0 27px}.hero h1{font-size:clamp(36px,9.2vw,45px);margin:.38em 0}.cover h1{font-size:clamp(40px,10.4vw,52px)}.deck{font-size:18px}.top{font-size:12px;padding:13px 0}.top .brand{gap:6px}.top .brand svg{width:22px}.top .toplinks{gap:11px}.desktop{display:none}.kicker,.little,.which,.parts{font-size:11px;letter-spacing:.1em}.widget{padding:12px 13px}.widget figcaption,.control{font-size:13.5px}.widget figcaption{min-height:auto}.control output{font-size:15px}.hero .start{margin:19px 13px 0 0;padding:10px 14px;font-size:14px}.flat{font-size:13px}.paths{gap:0;padding:0 3px}.paths a{flex-direction:column;font-size:12px;text-align:center;padding:10px 1px 9px;gap:5px}.paths i{width:25px;height:25px;font-size:13px}.pathbar{top:0}.pageBody{padding-top:32px}.reading>p:first-of-type{font-size:1.11em}.pathmath>p:first-of-type{font-size:1em}.reading h2,.status h2,.catalog h2{font-size:29px}.reading h3{font-size:24px}.eq{padding:12px 13px;font-size:1.025em}.open{padding:19px 17px;margin-top:25px}.open h2{font-size:25px}.scroll table{font-size:14px}td,th{padding:8px}.sources{font-size:14px}.introline{grid-template-columns:1fr;gap:9px;padding:20px 0}.catalog>.little,.status>.little{padding-top:33px}.parts{margin-top:25px}.entry{gap:13px;grid-template-columns:30px minmax(0,1fr);padding:23px 0}.entry h3{font-size:23px}.entry p{font-size:16px}.num{font-size:24px}.routes a{font-size:14px}.routes{gap:10px}.status .check{grid-template-columns:1fr;gap:.36em}.signoff{font-size:12px}.footnav{gap:20px}.footnav a{font-size:17px}.chapJump{font-size:14px}.signoff .shell{flex-wrap:wrap}}
+@media print{@page{margin:16mm}body{font-size:11.5pt;line-height:1.43;background:white;color:black}header,.hero,.deck,.kicker,.hero .kicker{background:white;color:black}.hero h1,.cover h1{font-size:27pt}.deck{font-size:13pt}.hero{display:block;padding:0}.shell,.catalog,.measure{width:100%;max-width:none}.reading[hidden],.printall article[hidden]{display:block!important}.readAll article{display:block!important}article+article,article:first-of-type{break-before:page}body:not(.printall) article:first-of-type{break-before:auto}.reading{margin-top:22px}.reading .little{display:block}
+.sameRoute,.widget,.cover .plate,.top,.pathbar,.signoff,.chapJump,.footnav,.flat,.start,.tinyNav,.hero .start{display:none!important}.entry,.eq,tr,.open,figure,aside{break-inside:avoid}h2,h3,h4{break-after:avoid}.introline,.entry,.status .check{font-size:10pt;gap:12px}.entry p,.routes a{font-size:10pt}.entry h3{font-size:15pt}.entry{padding:12px 0}.catalog>.little,.status>.little{padding-top:26px}.reading h2,.open h2{font-size:20pt}.reading h3{font-size:15pt}.reading,.pageBody{padding-top:6px}table,.sources{font-size:9.2pt}.scroll{overflow:visible}.sources a[href^="https"]::after{content:" (" attr(href) ")";font-size:8pt;color:#434343;overflow-wrap:anywhere}.open,.eq{background:white;border:1px solid #b4c3c0}.open{padding:12px}.reading section{break-inside:auto}}
+</style></head><body>
+<noscript><div class="nojsNav">All paths appear below. Open in a browser with JavaScript for the sliders and reading tabs.</div></noscript>
+<main><div class="cover" id="home"><header><div class="shell top"><a class="brand" href="index.html#home"><svg width="31" height="24" viewBox="0 0 32 26" aria-hidden="true" fill="none"><path d="M1 5H31A15 15 0 0 1 1 5Z" stroke="#94dfd0" stroke-width="1.6"/><path d="M3 18L16 5L29 18M6 14H26" stroke="#ffbf86" stroke-width="1.3"/><circle cx="16" cy="5" r="2.6" fill="#fff"/></svg><span><span class="desktop">Geometry, Granularity and Collapse &nbsp; / &nbsp; </span>Part IX</span></a><nav class="toplinks" aria-label="Series navigation"><a href="#toc">Outline</a><a href="#findings">Findings</a></nav></div><div class="hero shell">
+<div>
+<div class="kicker">Part IX &nbsp; / &nbsp; Cosmology</div>
+<h1>How far back<br>can we see?</h1>
+<p class="deck"><strong>Our Big Bang need not be the beginning of the universe.</strong> It marks the proposed start of the history we can recover.</p>
+<p class="deck" style="margin-top:.78em">Change one atom in a detector and an earlier flash can come into view. The flash happened either way. What we observe is only a subset of what exists.</p>
+<a class="start" href="77.html">Start with the atom &nbsp; →</a><a class="flat" href="#findings">What did we find?</a>
+</div>
+<figure class="plate">
+<svg viewBox="0 0 490 345" role="img" aria-label="A photon needs more energy to stay observable farther back. The outlines show the time and space limits of two channels under a round response." style="max-height:385px">
+<defs><linearGradient id="fillCap" x2="0%" y2="100%"><stop stop-color="#284866"/><stop offset="1" stop-color="#132f45"/></linearGradient></defs>
+<path d="M35 53H455A210 210 0 0 1 35 53Z" fill="url(#fillCap)"/>
+<path d="M36.05 74.0h417.89" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M39.24 95.0h411.51" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M44.67 116.0h400.65" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M52.53 137.0h384.94" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M63.13 158.0h363.73" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M77.00 179.0h336.00" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M95.03 200.0h299.94" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M119.00 221.0h252.00" stroke="#abc9d6" stroke-width="1" opacity=".29"/><path d="M153.46 242.0h183.07" stroke="#abc9d6" stroke-width="1" opacity=".29"/>
+<path d="M35 53 A210 210 0 0 0 455 53" stroke="#9ce2d3" fill="none" stroke-width="3.2"/>
+<path d="M105 53 A140 140 0 0 0 385 53" stroke="#ffc492" fill="none" stroke-width="3.1"/>
+<path d="M35 53H455M245 53V263" stroke="#9cb4c0" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
+<path d="M96.51 201.49L245 53L393.49 201.49" fill="none" stroke="#fdf6e7" stroke-width="2"/>
+<path d="M96.51 201.49L58 240M393.49 201.49L432 240" stroke="#b8c2ce" stroke-width="1.2" stroke-dasharray="4 6" fill="none"/>
+<g fill="#9ce2d3"><circle cx="96.51" cy="201.49" r="5.7"/><circle cx="393.49" cy="201.49" r="5.7"/></g>
+<g fill="#ffc492"><circle cx="146" cy="152" r="5.7"/><circle cx="344" cy="152" r="5.7"/></g>
+<circle cx="245" cy="53" r="6" fill="#fff6e1"/>
+<g font-size="17" fill="#f9f6ef" text-anchor="middle"><text x="245" y="29">Here, today</text><text fill="#ffc492" x="245" y="176">First limit</text><text fill="#b1f3e4" x="245" y="243">Further back</text></g>
+<path d="M72 299h32" stroke="#fff6e1" stroke-width="2"/><path d="M257 299h32" stroke="#9ce2d3" stroke-width="3"/>
+<g font-size="16" fill="#d0e0e8"><text x="116" y="304">Light arriving</text><text x="301" y="304">Wider reach</text></g>
+</svg>
+<figcaption style="font:14px/1.5 var(--sans);text-align:center;color:#c2d8e4">A slice through two possible histories. The dots mark the limit for direct light in each. The deeper tips require a lasting record.</figcaption>
+</figure>
+</div></header>
+<div class="catalog">
+<div class="introline">
+<div><strong>A &nbsp; In plain words</strong><br>Start with an experiment and follow what changes.</div>
+<div><strong>B &nbsp; The physics</strong><br>Follow the signal from its source to the observer.</div>
+<div><strong>C &nbsp; The math</strong><br>Check the assumptions, equations and numbers.</div>
+</div>
+<p><strong>Start with two questions.</strong> Could a message from that place and time reach us today? Could our receiver use it? A flash four light-years away needs four years to get here. For the energy test we count both the four years and the four light-years. <a href="81.html#p81-plain">See where the two limits meet.</a></p>
+<p>Take a photon that starts with 10.2 eV. One atom needs a third of that energy and the other needs about 15%. A quarter gets here. Only the second atom has enough. We can repeat the comparison at many distances and <a href="81.html#p81-math">measure the largest fraction that passes</a>.</p>
+<p>With a 100-year reference scale, our trial puts the direct limits for that light at 66.67 and 69.93 years back. Now add a flash 80 years ago. If neither can catch it and it leaves no other usable trace, both lists stay the same. <a href="79.html">Whose beginning did we find?</a></p>
+<div id="toc" class="little">Articles 77–88 &nbsp; / &nbsp; Reading guide</div>
+<h2>Where would you like to start?</h2>
+<p>Each title opens a complete article. Choose a line of its outline to go straight to that part. The question mark takes you to the open problem.</p>
+<nav class="tinyNav" aria-label="Parts of the series"><a href="#first">I &nbsp; The observer</a><a href="#second">II &nbsp; The growing view</a><a href="#third">III &nbsp; Tests against the sky</a></nav>
+<h3 id="first" class="parts">I. What can one observer see?</h3>
+<div class="entry"><span class="num">77</span><div><h3><a href="77.html">What can the observer catch?</a></h3><p>The first atom needs a third of the photon’s starting energy. The second needs about 15%. If a quarter arrives, only the second can free its electron.</p></div><div class="routes"><a href="77.html#p77-plain"><b>A</b><span>Send the same light to two atoms.</span></a><a href="77.html#p77-physics"><b>B</b><span>Separate energy already stored from the cost of ionization.</span></a><a href="77.html#p77-math"><b>C</b><span>Test which observer energy belongs in the ratio.</span></a><a href="77.html#p77-gap"><b>?</b><span>A threshold can rule a process out. What else determines how often it happens?</span></a></div></div>
+<div class="entry"><span class="num">78</span><div><h3><a href="78.html">Does the redshift stretch clocks too?</a></h3><p>If recession stretches the wave crests, it also stretches the time between flashes. Throwing away dim signals cannot do that on its own.</p></div><div class="routes"><a href="78.html#p78-plain"><b>A</b><span>Watch two flashes from a receding source.</span></a><a href="78.html#p78-physics"><b>B</b><span>Compare two lamps at one event with different speeds.</span></a><a href="78.html#p78-math"><b>C</b><span>Find the nearby redshift slope for two possible distance laws.</span></a><a href="78.html#p78-gap"><b>?</b><span>What independently determines how the source moves?</span></a></div></div>
+<div class="entry"><span class="num">79</span><div><h3><a href="79.html">Whose beginning is it?</a></h3><p>The first flash we can recover can be younger than the universe. What would make the two dates coincide?</p></div><div class="routes"><a href="79.html#p79-plain"><b>A</b><span>Compare the earliest flashes two observers can catch.</span></a><a href="79.html#p79-physics"><b>B</b><span>Ask if the oldest available flash actually reaches threshold.</span></a><a href="79.html#p79-math"><b>C</b><span>Find the edge with a finite cap, an unbounded tail and disjoint windows.</span></a><a href="79.html#p79-gap"><b>?</b><span>Does a last signal in one channel imply a last signal of any kind?</span></a></div></div>
+<div class="entry"><span class="num">80</span><div><h3><a href="80.html">What still acts outside the view?</a></h3><p>A photon our detector misses can still warm something nearby. The heat can tell us about the flash long after the light is gone.</p></div><div class="routes"><a href="80.html#p80-plain"><b>A</b><span>Follow a missed photon to one of two absorbers.</span></a><a href="80.html#p80-physics"><b>B</b><span>Compare the heat we can read with the light originally sent.</span></a><a href="80.html#p80-math"><b>C</b><span>Test a single distance rule against the predicted heat left after storage.</span></a><a href="80.html#p80-gap"><b>?</b><span>What measurable effect, if any, survives the original signal?</span></a></div></div>
+<h3 id="second" class="parts">II. How the view opens up</h3>
+<div class="entry"><span class="num">81</span><div><h3><a href="81.html">What happens when we add time to a sphere?</a></h3><p>Give one year the same weight as one light-year. A sphere in four dimensions then gives us a smaller ball of space at each earlier date.</p></div><div class="routes"><a href="81.html#p81-plain"><b>A</b><span>Find the radius four years back in a five-light-year sphere.</span></a><a href="81.html#p81-physics"><b>B</b><span>Measure the largest energy ratio that passes at each distance.</span></a><a href="81.html#p81-math"><b>C</b><span>Derive the fourth term, then find where the light ray crosses the boundary.</span></a><a href="81.html#p81-gap"><b>?</b><span>Do the energy ratios give one curve?</span></a></div></div>
+<div class="entry"><span class="num">82</span><div><h3><a href="82.html">Can the view grow faster than light?</a></h3><p>The first few slices widen faster than light. To measure the growth of our actual view, we have to draw it again at a later date.</p></div><div class="routes"><a href="82.html#p82-plain"><b>A</b><span>Move forward from the tip and watch a slice widen.</span></a><a href="82.html#p82-physics"><b>B</b><span>Separate the date of a slice from the date of observation.</span></a><a href="82.html#p82-math"><b>C</b><span>Separate changes in the required ratio from changes in transmission.</span></a><a href="82.html#p82-gap"><b>?</b><span>What changes the depth of the view as the observer ages?</span></a></div></div>
+<div class="entry"><span class="num">83</span><div><h3><a href="83.html">Why does the earlier sample look hotter?</a></h3><p>Keep the light source steady. As lower energies enter the sample, its average can fall even when the source stays at the same temperature.</p></div><div class="routes"><a href="83.html#p83-plain"><b>A</b><span>Count twelve photons from an unchanged source.</span></a><a href="83.html#p83-physics"><b>B</b><span>Separate a selected mean, a source mixture and a physical temperature.</span></a><a href="83.html#p83-math"><b>C</b><span>Test when one cutoff works across the spectrum and recover a temperature.</span></a><a href="83.html#p83-gap"><b>?</b><span>Does the measured spectrum support the same explanation?</span></a></div></div>
+<div class="entry"><span class="num">84</span><div><h3><a href="84.html">When does the whole universe enter the view?</a></h3><p>Try to recover every source on a list made independently. Even if we find them all, another source could be missing from both lists.</p></div><div class="routes"><a href="84.html#p84-plain"><b>A</b><span>Find how long the whole map stays readable with fading records.</span></a><a href="84.html#p84-physics"><b>B</b><span>Find which beacon asks for too much of the energy it sends.</span></a><a href="84.html#p84-math"><b>C</b><span>Derive a coverage condition and apply it to a region of radius 0.50 cH.</span></a><a href="84.html#p84-gap"><b>?</b><span>How would we establish that the real inventory is complete?</span></a></div></div>
+<h3 id="third" class="parts">III. Tests against the sky</h3>
+<div class="entry"><span class="num">85</span><div><h3><a href="85.html">What does a distant thermometer see?</a></h3><p>A molecule responds to the radiation around it. Changing our telescope cannot change the light that already reached the molecule.</p></div><div class="routes"><a href="85.html#p85-plain"><b>A</b><span>Draw the past as seen here and at a distant cloud.</span></a><a href="85.html#p85-physics"><b>B</b><span>Compare two counter settings with the light near a water line.</span></a><a href="85.html#p85-math"><b>C</b><span>Test a spectrum and the excitation needed to reproduce a remote measurement.</span></a><a href="85.html#p85-gap"><b>?</b><span>Can a fixed population reproduce both the microwave sky and a distant absorption line?</span></a></div></div>
+<div class="entry"><span class="num">86</span><div><h3><a href="86.html">Where do the light elements come from?</a></h3><p>Selecting different light can change which atoms we count. Making the nuclei in the first place requires an actual physical process.</p></div><div class="routes"><a href="86.html#p86-plain"><b>A</b><span>Trace hydrogen, deuterium and helium back to their formation.</span></a><a href="86.html#p86-physics"><b>B</b><span>Find which clouds survive the energy cut and which nuclei survive the burn.</span></a><a href="86.html#p86-math"><b>C</b><span>Check the abundances against a shared inventory and the required reactions.</span></a><a href="86.html#p86-gap"><b>?</b><span>Which local environments could produce and preserve the measured amounts?</span></a></div></div>
+<div class="entry"><span class="num">87</span><div><h3><a href="87.html">Do colours, rulers and clocks agree?</a></h3><p>A successful explanation must give the right colours, the right time between flashes and the right apparent shape of the same ruler.</p></div><div class="routes"><a href="87.html#p87-plain"><b>A</b><span>Compare two colours that stay visible to both observers.</span></a><a href="87.html#p87-physics"><b>B</b><span>Put a clock and an acoustic ruler on the same distance law.</span></a><a href="87.html#p87-math"><b>C</b><span>Use a ruler to test the slope of the limiting energy ratio.</span></a><a href="87.html#p87-gap"><b>?</b><span>Does the survey fit carry over to this geometry?</span></a></div></div>
+<div class="entry"><span class="num">88</span><div><h3><a href="88.html">Can two histories agree where they overlap?</a></h3><p>Two observers can see different amounts of the past and still agree on the signals they share. That agreement gives us a direct test.</p></div><div class="routes"><a href="88.html#p88-plain"><b>A</b><span>Change the receiver, then compare a flash and a memory of the same age.</span></a><a href="88.html#p88-physics"><b>B</b><span>Scale both energies together and check whether the same signals pass.</span></a><a href="88.html#p88-math"><b>C</b><span>Compare shared signals and repeat the calculation one year later.</span></a><a href="88.html#p88-gap"><b>?</b><span>What could be learned about the earlier history by adding a new channel?</span></a></div></div>
+</div>
+<section id="findings" class="status measure">
+<p class="little">What the twelve articles establish</p>
+<h2>What changes when we see more?</h2>
+<p>A light source sends the same twelve photons in every trial. At first only the two most energetic can free an electron. Their average starting energy is 15.3 eV. Let all twelve through and it falls to 6.8 eV. Nothing had to cool at the source. <a href="83.html">Try the experiment.</a></p>
+<div class="check"><b>How much of a coincidence?</b><span>Fix a possible creation date. Choose a receiver limit uniformly over 1,000 years, independently of that date. The chance of landing within six months of it is at most one in a thousand. But the universe could have begun within the receiver’s reach. A surviving signal from that moment could then be our first evidence. We have no measured odds for that event. <a href="79.html#p79-math">Separate the dates.</a></span></div>
+<div class="check"><b>Does distance decide it?</b><span>No. The source energy E and the receiver’s remaining cost ε fix the required fraction η = ε/E. The signal delivers s = E<sub>recv</sub>/E. We need s ≥ η. At a continuous energy boundary s = η. <a href="78.html#p78-math">Two sources at the same event</a> can deliver different s if they move differently.</span></div>
+<div class="check"><b>What the distance curve measures</b><span>At fixed distance D, raise a calibrated threshold until it just equals the arriving energy. Divide by E. Repeat with twice E. If the limiting ratio depends only on D under matched conditions, both measurements give the same answer. <a href="81.html#p81-gap">Test the shared curve.</a></span></div>
+<div class="check"><b>Proved for a specified receiver</b><span>A lower energy threshold can extend the view. Under the same falling energy share, the more sensitive receiver can recover every signal the other one registers. Actual sources, paths and competing losses determine whether it gains an earlier date. <a href="79.html#p79-math">Check the conditions.</a></span></div>
+<div class="check"><b>The four-dimensional causal boundary</b><span>In the observer’s frame, combine separation r and lookback L as D² = r² + c²L². Suppose the matched measurements give a common curve s = S(D/c) that falls through η at D = ch. A signal limited by light speed must fit inside both r ≤ cL and r ≤ c√(h² − L²). Straight light reaches h/√2, about 70.7% of the time-only limit. Reaching h would require a local record obeying the same rule. <a href="81.html#p81-math">Derive the fourth term.</a></span></div>
+<div class="check"><b>Given a population</b><span>Revealing lower energies can make a fixed population appear cooler. Seeing every source requires at least one usable message from each. <a href="84.html">See a region that passes.</a></span></div>
+<div class="check"><b>Can both changes happen together?</b><span>Yes, in a worked example with uniform sources and readable traces. Between two slices of one reconstructed history the outer radius grows at an average of 1.72 times the speed of light. The average starting energy of the selected signals falls by 33.4%. The sources stay unchanged. We still have to show that the traces survive. <a href="82.html">Follow the radius</a> and <a href="83.html">check the sample.</a></span></div>
+<div class="check"><b>Distance test · reduced</b><span>We can drop the survey’s chosen map of distances. At redshift 0.510 the smaller of our two ruler predictions is 1.280. The fitted survey ratio is 0.649. That difference still calls for a test using angles and redshift differences. <a href="87.html#p87-math">Check the assumptions.</a></span></div>
+<div class="check bad"><b>Temperature test</b><span>Changing our sample cannot determine the radiation a distant molecule absorbs. A trial microwave sky split into two equal areas 1% above and below its mean also leaves too much spectral distortion in a simple comparison. <a href="85.html#p85-math">Inspect the residuals.</a></span></div>
+<div class="check bad"><b>Element test</b><span>In a trial with conditions like the centre of the Sun, mixing burned and fresh hydrogen can match the helium fraction. Even the undiluted product contains far too little deuterium. <a href="86.html#p86-math">Calculate both yields.</a></span></div>
+<h3>Which requirements can we drop?</h3><p>We can read a wavelength without assigning the source a cosmic age. We can compare images without accepting a mass map in advance. <a href="Inherited-Gaps.html">See the inherited gaps we removed or narrowed.</a></p><h3>What did we miss?</h3><p>A flash has to reach us, pass the energy test and leave evidence we can identify. Count the known flashes that went missing as carefully as the ones we caught. <a href="Visibility-and-Open-Questions.html">See the revised priorities and which ones a different redshift law could address.</a></p><h3>What would move this forward?</h3>
+<p>Use an independent distance to set the scale. Predict the shift at a second source. Then check the timing and galaxy pairs. <a href="78.html">Article 78</a> explains why the nearby maser comparison survives. <a href="87.html">Article 87</a> separates the survey fit from its input measurements.</p>
+<p>The last article returns to the two observers. It asks whether their measurements agree in the part of the past they share, even when their first visible dates differ. <a href="88.html">Repeat the experiment a year later.</a></p>
+<aside class="open"><div class="which">Which questions remain?</div><p><a href="Redshift-and-Curvature-Gaps.html">Redshift and curvature</a> asks what the paths of the light tell us. <a href="Other-Gaps.html">Other gaps</a> asks what else the explanation must establish. The sky gives us a way to test both, even while the origin of the universe remains open.</p></aside>
+<nav class="tinyNav"><a href="#toc">↑ Back to the outline</a><a href="77.html">Read from the beginning →</a></nav>
+</section>
+<footer class="signoff"><div class="shell"><span>Geometry, Granularity and Collapse &nbsp; · &nbsp; December 2026</span><button data-print="one">Print the outline</button><a href="#home">Back to top ↑</a></div></footer></div></main><script>
+
+(()=>{
+'use strict';
+const pages=[...document.querySelectorAll('article.chapter')],cover=document.querySelector('.cover');
+const $=id=>document.getElementById(id), q=(el,selector)=>[...el.querySelectorAll(selector)];
+const orig=document.title, sections=['plain','physics','math'];
+function render(el){
+ const slider=el.querySelector('input'),n=+el.dataset.figure;
+ const p=calc(n,+slider.value);
+ el.querySelector('svg').innerHTML=p.svg;el.querySelector('output').textContent=p.value;
+ el.querySelector('figcaption').textContent=p.result;slider.setAttribute('aria-valuetext',p.value);
+ slider.style.setProperty('--f',pct((+slider.value-slider.min)/(slider.max-slider.min)));
+}
+q(document,'.widget').forEach(el=>{
+ const s=el.querySelector('input');s.disabled=false;
+ s.addEventListener('input',()=>render(el));s.addEventListener('change',()=>render(el));render(el)
+});
+function go(scroll){
+ const id=location.hash.slice(1),target=$(id);
+ const page=target?.closest('article.chapter')||(!cover?pages[0]:null);
+ if(cover)cover.hidden=!!page;
+ pages.forEach(p=>{p.hidden=p!==page});
+ if(page){
+  let cur=target?.dataset.route||'plain';
+  const prev=page.dataset.last||'plain';
+  const path=sections.includes(cur)?cur:prev;
+  page.dataset.last=path;
+  q(page,'.reading').forEach(s=>s.hidden=s.dataset.route!==path);
+  q(page,'.paths a').forEach(a=>{if(a.dataset.show===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  document.title=page.querySelector('h1').textContent+' · Part IX'
+ }else document.title=orig;
+ if(scroll){
+  if(!target||target.matches('.cover,.chapter')) window.scrollTo(0,0);
+  else target.scrollIntoView({block:'start'});
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+ }
+}
+window.addEventListener('hashchange',()=>go(true));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();go(true)}
+});
+go(!!location.hash);
+q(document,'[data-print]').forEach(b=>b.addEventListener('click',()=>{
+ document.body.classList.toggle('printall',b.dataset.print==='all');
+ window.print()
+}));
+window.addEventListener('afterprint',()=>document.body.classList.remove('printall'));
+})();
+</script></body></html>

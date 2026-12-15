@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fit a quark and a lepton on the same linked space. What became of the seven earlier spaces?"><title>Geometry of the complete wave · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.2 &nbsp; / &nbsp; 15 min read</div><h1>Geometry of the complete wave</h1><p class="desc">Fit a quark and a lepton on the same linked space. What became of the seven earlier spaces?</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>What the original nine terms counted</a><a href="#s2"><b>02</b>Build one wave on the linked space</a><a href="#s3"><b>03</b>From a pattern to a frequency</a><a href="#s4"><b>04</b>Which clock reads that frequency?</a><a href="#s5"><b>05</b>What could distinguish the geometries?</a></nav><p class="lead">Turn the electric angle through a third of a circle. A down quark’s wave has yet to come back to its starting value. Turn colour at the same time and the two changes can cancel exactly. What counts as a complete trip depends on how the internal spaces meet.</p>
+
+<p>The earlier construction gave every attribute a space of its own. The particle reconstruction puts three of those attributes in one wave problem. How many independent waves can have the same charge, spin and colour? To find out, we can start with all the patterns on the three spaces and use the returns to filter them.</p>
+
+<aside><strong>Scope of the model.</strong> We assume that collapse applies to the entire observable universe inside the observer’s causal boundary for all time, from −∞ to +∞, past and future. A wave at one event is a restriction of a candidate history. The local calculations below test that restriction. They cannot decide which entire history satisfies the collapse law.</aside>
+
+<h2 id="s1">What the original nine terms counted</h2>
+
+<div class="eq">𝒢 = M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub></div>
+
+<p>Read the plus signs as a list. The first two entries give the place and time of an event. Each remaining entry describes a possible carrier, the set of points on which a wave is defined. A point of the old charge interval took one number to locate. The wave there had two real values. Those two counts answer different questions.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Attribute</th><th>Earlier carrier and wave</th><th>Role in the reconstruction</th></tr></thead>
+<tbody>
+<tr><td>Charge K<sub>Q</sub></td><td>Interval [0, L<sub>Q</sub>], two real components held at zero at both ends. Their oriented rotation carried the sign.</td><td>An electric circle carries the signed integer weight n. The colour return constrains n.</td></tr>
+<tr><td>Spin K<sub>S</sub></td><td>SU(2) ≃ S³, one complex value with a prescribed phase along a circle in S³. The round spectrum used odd degrees ℓ and eigenvalues ℓ(ℓ + 2).</td><td>SU(2) still describes physical rotations. The right spin row now enters a joint return. A spinor changes sign at 2π and returns at 4π.</td></tr>
+<tr><td>Colour K<sub>C</sub></td><td>One real value on a marked circle, reversing sign on a lap. The allowed harmonics were half integers.</td><td>SU(3) has eight directions. Its centre links colour to both other factors. A single marked circle cannot supply all eight derivatives.</td></tr>
+<tr><td>Flavour K<sub>F</sub></td><td>A real wave on [0, L<sub>F</sub>] with fixed ends, like the charge interval with one component.</td><td>Independent copies at the same charge can mix. Their mass eigenvectors and the weak transition between bases distinguish flavours.</td></tr>
+<tr><td>Inertia K<sub>I</sub></td><td>A periodic real wave of zero mean on an oriented circle, with frequencies n v<sub>I</sub>/a<sub>I</sub> for positive n.</td><td>For a closed massive whole use m = E<sub>rest</sub>/C², including binding once. A separate oscillator would need an independently measurable contribution.</td></tr>
+<tr><td>Gravity K<sub>G</sub></td><td>A periodic, real, zero-mean wave on a receiver circle. A supplied tide 𝒯 changes its squared frequencies by the positive factor F<sub>G</sub> = 1 + λ<sub>G</sub> eᵀ𝒯e along a chosen unit direction e.</td><td>A tidal response is a possible extra measurement. Free fall and the external source still require their own laws.</td></tr>
+<tr><td>Electric response K<sub>E</sub></td><td>Another real, zero-mean receiver circle with periodic modes of frequency n c<sub>E</sub>/R<sub>E</sub>.</td><td>The electric current acts on charged states. Testing an additional response requires independent calibration of the charge and coupling. A neutral body can still polarize.</td></tr>
+</tbody>
+</table></div>
+
+<p>Adding the old carrier dimensions gives four external and nine internal. The seven waves took seven real values and one complex value in total. The earlier count of 26 combined four external coordinates with 22 real <em>values</em>. Neither count defines a common metric. In particular, the old list supplied no rule for identifying points in different spaces.</p>
+
+<h3>Can we just close the old interval into a circle?</h3>
+
+<p>Try the first fixed-end mode. Extend sin(πξ/L) by odd reflection to a circle of circumference 2L. With θ = πξ/L it becomes</p>
+
+<div class="eq">sin θ = (e<sup>iθ</sup> − e<sup>−iθ</sup>)/(2i).</div>
+
+<p>The result contains both electric weights ±1. A definite down-type weight needs just one of them. Moreover, for the same colour triplet only one sign passes the electric return below. The extension has preserved the zeros and lost the proposed identification with a single charge. A map from the old two-component data would have to explain how the sign of their rotation selects a weight, how colour enters and which observables survive. We have no such map for the seven carriers together.</p>
+
+<h2 id="s2">Build one wave on the linked space</h2>
+
+<p>Use a spin matrix S, a colour matrix U and an electric angle θ at each event. Begin with the product G and identify g with gh for each h in the finite group H. With ζ = exp(2πi/3), the two generating returns are</p>
+
+<div class="eq">X = G/H = (SU(2)<sub>spin</sub> × SU(3)<sub>colour</sub> × U(1)<sub>charge</sub>)/H</div>
+<div class="eq">h₁ = (diag(ζ, ζ⁻¹), ζI₃, 1)<br>h₂ = (I₂, ζI₃, ζ), H = ⟨h₁, h₂⟩.</div>
+
+<p>The returns commute and each has order three. Spin records the power of h₁ and the electric angle records the power of h₂, giving nine distinct endpoints on the covering group for one point of X. This finite identification leaves <strong>3 + 8 + 1 = 12 internal directions</strong>. Only four independent generators commute simultaneously. Counting commuting angles alone would miss most derivatives.</p>
+
+<p>Choose one complex scalar F and one complex one-form β. A scalar gives a value. A one-form gives a linear reading of a small displacement. Under a return we must transform both the coefficient and the direction that β reads. Take F unchanged on both returns. Take β unchanged on h₂ and multiplied by ζ⁻¹ on h₁. This is a twisted field, whose local descriptions differ by a specified phase.</p>
+
+<p>Write the electric factor as exp(−inθ), with n = 3Q/e and e the positive charge unit. Let τ be the colour centre exponent, equal to 1 for a triplet, −1 for an antitriplet and 0 for a singlet. Let k be twice the right spin projection and p the exponent contributed by a one-form’s direction. The return tests are</p>
+
+<div class="eq">h₂ n + τ ≡ 0<br>h₁ k + τ ≡ 0 for F, k + p + τ ≡ 1 for β (mod 3).</div>
+
+<p>Checking the generators suffices for their products. A trip involving spin and charge alone can end at h₁h₂⁻¹. A trip involving all three factors can end at h₁h₂. Repeating either trip adds no coordinate. A return in space says nothing yet about a common period in time.</p>
+
+<h3>Recover the three quark waves</h3>
+
+<p>Take the wave at g and average its values at the nine equivalent endpoints. An unchanged scalar survives intact. A component returning with a nontrivial third root of unity cancels, since 1 + ζ + ζ² = 0. For a triplet scalar, the multiplier of a row with labels k and n is</p>
+
+<div class="eq">P(k,n) = (1/9) (Σ<sub>r=0…2</sub> ζ<sup>−r(k+1)</sup>)(Σ<sub>s=0…2</sub> ζ<sup>−s(n+1)</sup>).</div>
+
+<p>At spin ½ the two rows have k = ±1. Evaluate the product at n = −1. The second sum is three because the electric third-turn contributes ζ and the colour centre contributes ζ⁻¹. The first sum gives three at k = −1 and zero at k = +1. Thus P(−1, −1) = 1 and P(+1, −1) = 0. Every colour row has the same multiplier. Changing n to +1 would remove all of them.</p>
+
+<p>The surviving weights n = −1 + 3r, for integer r, still form an infinite family. The weak partner rule multiplies by T = exp(−3iθ), raising n by three. On the colour–charge circuit generated by diag(1, 1, −2)/3 and one third of an electric turn, the lower winding counts are (r, r, r − 1). Each upper count is one greater. Minimizing m² + (m + 1)² allows only m = −1 or 0 on every component. Thus r = 0, giving charges −e/3 and 2e/3. The minimization is an extra selection rule.</p>
+
+<p>For a unit physical spin–colour vector η in ℂ² ⊗ ℂ³, let e₋ denote the surviving spin row and e<sub>a</sub> a colour basis vector. The <a href="../particle-reconstruction/Six-Quarks.html#quark-count">three normalized scalar profiles</a> are</p>
+
+<div class="eq">F<sub>a,η</sub><sup>(n)</sup>(gH) = √6 e<sup>−inθ</sup> (e₋ ⊗ e<sub>a</sub>)† (S⁻¹ ⊗ U⁻¹)η, a = 1, 2, 3.</div>
+
+<p>With invariant volume normalized to one, matrix coefficient orthogonality gives squared norm 1/6 before the factor √6. The centre acts alike on all three rows. Each row carries both physical spins and all three physical colours through η. That gives three copies and 18 complex amplitudes per charge. Changing a physical colour leaves the copy index alone.</p>
+
+<h3>Change the field to recover leptons</h3>
+
+<p>A singlet scalar would need k ≡ 0, impossible at spin ½. Even giving it the phase ζ⁻¹ keeps only k = +1. For β, first consider the four directions left after requiring colour invariance and zero response along pure colour displacements. The field then descends, with its twist, to</p>
+
+<div class="eq">Y = SU(3) ∖ X ≃ (SU(2)/⟨diag(ζ, ζ⁻¹)⟩) × (U(1)/⟨ζ⟩).</div>
+
+<p>These four internal directions differ from the four coordinates of spacetime. Write f₊ and f₋ for the rows of S⁻¹ξ with physical spinor ξ, and σ₁, σ₂, σ₃ for the spin covectors. In the order σ₃, dθ, σ₁ − iσ₂, σ₁ + iσ₂ the exponents p are 0, 0, 2, −2. Substituting k = ±1 gives <a href="../particle-reconstruction/Lepton-Frequencies-and-Lengths.html#forms">three surviving patterns</a>, each with the common electric factor.</p>
+
+<div class="eq">f₊σ₃, f₊dθ, f₋(σ₁ − iσ₂).</div>
+
+<p>Keeping colour invariance but allowing colour displacements leaves eleven such patterns. In the <a href="../particle-reconstruction/Standard-Model-Reconstruction.html#directions">joint minimum calculation</a>, each of the eight extra colour covectors adds 3/6 to the mean squared spin–colour response of 1/9. The colour–charge test also excludes the physical octet. The two tests together recover the four-direction restriction. Minimizing physical rotation over all axes selects spin ½ within spinorial matter.</p>
+
+<p>The singlet pairs (−3, 0) and (0, 3) tie. The chosen chiral fields and anomaly cancellation enter the choice of the negative lepton orientation. Conjugation also reverses the twist. Each selected charge carries three spin doublets, or six complex amplitudes. Even at n = 0 the dθ direction can be occupied. A zero charge reading does not imply an empty wave.</p>
+
+<h2 id="s3">From a pattern to a frequency</h2>
+
+<p>The old general form still asks the right questions. Supply a carrier, a measure, real or complex values, allowed profiles with their boundary conditions, an action, an energy and any turn to be measured. A state needs the field and its rate, or their canonical equivalents. At a displacement zero a mode can hold all its energy as motion. A complex mode Φ(y) exp(−iωt) has stationary intensity. Combining opposite angular phases at one frequency can give fixed nodes. Closure alone guarantees neither nodes nor a standing pattern.</p>
+
+<p>For a quadratic action with positive kinetic coefficient M and nonnegative Hermitian form q, take a complete orthonormal set of modes u<sub>j</sub>. Require q(u<sub>j</sub>, ψ) = λ<sub>j</sub>⟨u<sub>j</sub>, ψ⟩ for every allowed ψ and convergence in the energy norm. With speed v and size R, the frequency is ω<sub>j</sub> = v√λ<sub>j</sub>/R. On a fixed background each real positive-frequency oscillator has displacement x<sub>j</sub> and momentum p<sub>j</sub> = Mẋ<sub>j</sub>. Its canonical normalization gives</p>
+
+<div class="eq">b<sub>j</sub> = (√(Mω<sub>j</sub>) x<sub>j</sub> + i p<sub>j</sub>/√(Mω<sub>j</sub>))/√2<br>
+I<sub>j</sub> = |b<sub>j</sub>|² = E<sub>j</sub>/ω<sub>j</sub>, I = Σ I<sub>j</sub>, E = Σ ω<sub>j</sub>I<sub>j</sub> ≥ ω<sub>min</sub>I.</div>
+
+<p>Equality puts every occupied mode at the minimum frequency. Free phase evolution preserves each share and every convergent weighted total. A genuinely complex second-order mode starts with two real canonical pairs. After a positive-frequency reduction count the normalized coefficient once. Zero modes require separate treatment. A changing tide or a coupling can transfer energy and alter the shares.</p>
+
+<p>The earlier whole-turn rule exp(2πiJ/ℏ) = 1 gives J ∈ ℏℤ for the specified turn J. Identifying a packet’s action with one unit ℏ needs an admission rule. It allows fractional shares among modes. The linked returns constrain angular labels and do not quantize the amplitude. Linear free solutions add, while a fixed-action set generally fails that test.</p>
+
+<h3>Test one proposed energy law</h3>
+
+<p>For a scalar product metric with equal reference radii R and generators normalized by 2 tr(T<sub>a</sub>T<sub>b</sub>) = δ<sub>ab</sub>, keep the full derivative before taking its norm. Spin, colour and charge then give</p>
+
+<div class="eq">(ωR/v)² = ¾ + 4/3 + n² = 37/12 at n = −1, 73/12 at n = 2.</div>
+
+<p>All three copies at either charge remain tied. Even a general invariant metric in the scalar test fails the two fitted quark spectra together. On Y the restricted Hodge equation likewise leaves two lepton frequencies equal. Fitted energy matrices can split these levels. For orthonormal quark mass bases U<sub>u</sub> and U<sub>d</sub> identified by T, the overlap becomes U<sub>u</sub>†U<sub>d</sub>. This gives a concrete comparison once the measure, transport and bases are supplied. Their numerical mixing and the energies are inputs.</p>
+
+<h2 id="s4">Which clock reads that frequency?</h2>
+
+<p>An event has coordinates (T, x) in ℝ × ℝ³. An internal tangent projects to zero displacement there. Each observer measures time and distance with a clock rate f and rulers h. The external profile and density locate a whole by its density centre once a measure is chosen. A local volume weight √det h then belongs to the spatial measure. The projection fixes no angle between spaces.</p>
+
+<p>Normalize f to approach one at infinite distance. Where f is real and positive and the balance C² d log f = w holds at fixed T, the work per unit rest amount w integrates along any smooth path in that region to</p>
+
+<div class="eq">W/C² = ∫<sub>P</sub><sup>Q</sup> w/C² = log(f<sub>Q</sub>/f<sub>P</sub>), Γ = exp(−W/C²) = f<sub>P</sub>/f<sub>Q</sub>.</div>
+
+<p>The ratios multiply along a chain. In a static arrangement with fm constant, m<sub>Q</sub>/m<sub>P</sub> = Γ. For a freely moving observer the model gives γ<sub>Q</sub> = γ<sub>P</sub>Γ. The platform’s longitudinal ruler factor against that observer is γ<sub>Q</sub>, with transverse lengths unchanged. For smooth positive definite h the static metric −C²f² dT² + h has one time direction and R<sub>00</sub> = C²f Δ<sub>h</sub>f. Its purely spatial curvature is that of h.</p>
+
+<p>If a wave keeps its whole’s clock, the rate against T is f on a platform and f/γ in motion. In the held case converting both ω and E by f preserves I. The phase rate of a moving clock differs from the boosted energy of its centre. The general choice of an internal clock remains a physical premise.</p>
+
+<p>Comparing observers at one place does not fix the full rulers between places. For an asymmetric arrangement, an area across the force still leaves its division into directional lengths open. The moving-source calculations also distinguish energy alone from an expression containing E + p·v at first order in the source strength. They leave the general time-dependent metric unresolved. The observer’s causal boundary is defined by that observer’s length surface. The positive-clock calculation cannot locate it by setting f to zero.</p>
+
+<h2 id="s5">What could distinguish the geometries?</h2>
+
+<p>Changing v and R by the same factor preserves their ratio. Changing wave amplitude by a factor a and M by 1/a² preserves the quadratic energy and action. By contrast, shifting all λ<sub>j</sub> by a positive constant preserves the modes and their order but changes the frequency ratio of two unequal modes. A comparison of two identified modes on one clock could distinguish those laws.</p>
+
+<p>To test an extra space, find two preparations identical in the retained readings but different in the proposed response. That would establish missing information. Locating it on another manifold requires further evidence. A full account still has to specify the couplings, transport the external wave through changing backgrounds and check conservation and admission over the whole history. The reconstructed matter waves alone settle none of those choices.</p>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-geometry/object-geometry.html">Part IV · 29 · Published draft</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/object-geometry">Source files at d60a87e</a><h2>Related articles</h2><a href="../where-when-what-geometry/where-when-what-geometry.html">1.1 · Where, when and what</a><a href="../colour-and-the-strong-interaction/colour-and-the-strong-interaction.html">2.4 · Colour</a><a href="../particle-reconstruction/Particle-Reconstruction.html">4.1 · Linked geometry</a><a href="../particle-reconstruction/Lepton-Frequencies-and-Lengths.html">4.3 · Lepton frequencies</a><a href="../particle-reconstruction/Six-Quarks.html">4.4 · Quark generations</a><a href="../particle-reconstruction/Bosons-and-the-Higgs.html">4.5 · Boson fields</a><a href="../particle-reconstruction/Standard-Model-Reconstruction.html">4.6 · Matter reconstruction</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old29">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="01-objects-framework.html"><span>← Previous</span>8.1 · The three objects</a><a href="03-object-granularity.html"><span>Next →</span>8.3 · Granularity and the unit of action</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

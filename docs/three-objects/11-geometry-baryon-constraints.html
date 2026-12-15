@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test the whole-number rule on quarks, antiquarks and the several ways to make a colour singlet."><title>Baryon number and the colour singlet · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.11 &nbsp; / &nbsp; 12 min read</div><h1>Baryon number and the colour singlet</h1><p class="desc">Test the whole-number rule on quarks, antiquarks and the several ways to make a colour singlet.</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>Why do the thirds add up?</a><a href="#s2"><b>02</b>What the centre misses</a><a href="#s3"><b>03</b>Where the sign survives</a><a href="#s4"><b>04</b>Check the answer against flavour</a><a href="#s5"><b>05</b>Which changes can occur?</a></nav><p class="lead">A neutron, a neutral pion and an antineutron all have zero electric charge. All three look the same under a change of colour axes. Yet their baryon numbers are +1, 0 and −1. Which part of a standing wave can tell them apart?</p>
+<p>In its simplest description the neutron has two down quarks and one up quark. Replace each with its antiquark to get an antineutron. The electric charges still cancel. The net number of quarks has changed from +3 to −3. A test for multiples of three misses that change entirely.</p>
+<h2 id="s1">Why do the thirds add up?</h2>
+<p>Use the usual quark assignments. A quark contributes ⅓ to baryon number <i>B</i> and an antiquark contributes −⅓. Count a complete nucleus once, with one unit for each nucleon. Leptons, photons and gluons contribute zero. Write <i>x</i> = Q/e for electric charge in units of the positive proton charge.</p>
+<p>Let <i>U</i> count up, charm and top quarks together, subtracting their antiquarks. Let <i>D</i> do the same for down, strange and bottom. The two groups have charges +⅔ and −⅓ per quark. Add the charges and baryon numbers separately.</p>
+<div class="eq">3x = 2U − D  3B = U + D<br>x + B = U  2B − x = D</div>
+<p>Since <i>U</i> is an integer, <i>x</i> is an integer exactly when <i>B</i> is. The proton and the positive pion both have <i>x</i> = 1. For the proton, <i>U</i> = 2 and <i>D</i> = 1 give <i>B</i> = 1. For the pion, <i>U</i> = 1 and <i>D</i> = −1 give <i>B</i> = 0. Adding a quark and its antiquark changes neither sum.</p>
+<h3>Two linked returns</h3>
+<p>Section 4 gives the divisibility test a geometric meaning. On one closed path, the electric angle advances by a third of a turn while the colour frame moves to the centre element ζ times the identity, with ζ = exp(2πi/3). On a second path an internal spin rotation accompanies the colour change. The scalar quark profile must return on both paths.</p>
+<div class="eq">n + τ ≡ 0 (mod 3)  k + τ ≡ 0 (mod 3)</div>
+<p>The electric weight is <i>n</i> = 3x. A physical colour-centre rotation supplies ζ<sup>τ</sup>. The wave’s right pullback uses the inverse ζ<sup>−τ</sup>, with the same reversal for the accompanying electric or spin phase. Its exponent modulo three is called <em>triality</em>. A triplet quark has τ = 1 and its conjugate has τ = −1. The integer <i>k</i> labels a row of the internal spin wave. The measured spin projection can point either way at the same <i>k</i>.</p>
+<p>For a triplet, both −1 and 2 pass the electric test. So does 5. The model uses the additional minimum for paired harmonics in Article 4.6 to select −1 and 2. With spin ½ the only rows are −1 and +1, so the spin return picks <i>k</i> = −1. Conjugation reverses all three signs.</p>
+<p>Each constituent has its own internal argument in the joint wave of Article 5.1. Each must pass both returns with all other arguments held fixed. A different operation rotates every physical colour index together. A freely isolated hadron must be invariant under this common rotation. We take that singlet condition from strong-interaction physics.</p>
+<h2 id="s2">What the centre misses</h2>
+<p>Let <i>N</i> and <i>A</i> count quarks and antiquarks. Under the common centre rotation, their phases multiply. A singlet must satisfy</p>
+<div class="eq">ζ<sup>N − A</sup> = 1 ⇒ N − A = 3m ⇒ B = m, m ∈ ℤ</div>
+<p>Summing the electric return over the same constituents gives 3x + N − A ≡ 0 modulo three. So the singlet has integer electric charge too. A single quark can pass both linked returns and still fail the isolation test. Searches for free fractional charge test isolation within their reach. The return equations alone cannot explain confinement.</p>
+<p>Two quarks alone fail. A quark and an antiquark pass the centre test. To see what remains to check, arrange the pair’s nine colour amplitudes in a matrix <i>C</i>. A common SU(3) colour rotation <i>V</i> sends it to VCV<sup>†</sup>. The centre leaves every matrix unchanged. Invariance under diagonal colour phases removes the off-diagonal entries. Rotations mixing two axes then force their diagonal entries to agree. Only a multiple of the identity survives.</p>
+<div class="eq">3 ⊗ 3̄ = 1 ⊕ 8  p<sub>1</sub> = |tr C|<sup>2</sup>/3</div>
+<p>For a normalized pair, <i>p</i><sub>1</sub> is the squared projection onto the normalized identity. Red with antired gives ⅓. Equal amplitudes 1/√3 for the three matching colours give 1. Opposite amplitudes 1/√2 and −1/√2 for red and green give zero. That last pair lies entirely in the octet. All three have <i>B</i> = 0.</p>
+<p>For three quarks the alternating sum of the six orders of red, green and blue, divided by √6, transforms by det <i>V</i> = 1. This gives the baryon singlet. More constituents allow several independent singlets.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table class="many">
+<caption>Colour possibilities before constraints from spin, motion and exchange</caption>
+<thead><tr><th scope="col">Content</th><th scope="col">Q/e</th><th scope="col">B</th><th scope="col">Singlets</th></tr></thead>
+<tbody>
+<tr><td>u d</td><td>⅓</td><td>⅔</td><td>0</td></tr>
+<tr><td>u d̄</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>u u d</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>c c ū d̄</td><td>1</td><td>0</td><td>2</td></tr>
+<tr><td>u u d c c̄</td><td>1</td><td>1</td><td>3</td></tr>
+</tbody>
+</table></div>
+<p>Consider the four constituents assigned to T<sub>cc</sub><sup>+</sup>. Pair each charm quark with a light antiquark. Each pair can be a singlet or an octet. A total singlet occurs once from two singlets and once from two octets. Swapping the two antiquark partners gives another way to describe the same two-dimensional space. The normalized singlet pairings overlap by ⅓, since three of their nine matching colour assignments coincide.</p>
+<p>For the five constituents assigned to P<sub>c</sub>(4312)<sup>+</sup>, the three-quark product contains a singlet, two octets and a decuplet. The remaining pair supplies a singlet and an octet. Matching them gives 1 + 2 = 3 singlets. The charm and anticharm cancel in every net count, so the totals alone also admit <i>uud</i>. A colour dimension counts an independent amplitude. To predict a bound particle we still need the dynamics.</p>
+<h2 id="s3">Where the sign survives</h2>
+<p>There is a simple test for any proposed reading <i>R</i> of a whole wave. Whenever two waves give the same <i>R</i>, do they give the same <i>B</i>? If so we can assign that common value to the reading. One counterexample rules out the assignment. The three neutral particles at the start rule out electric charge and singlet status, even taken together.</p>
+<p>There is another restriction. A continuous integer reading on a connected family of free waves is constant. To distinguish the three integers we need a restriction on the admitted waves or a discontinuous reading.</p>
+<p>Keep the individual spin rows of the selected scalar profiles. Each quark contributes −1 and each antiquark +1 to their sum. With the proton fixing the sign and unit, we obtain a candidate reading on these products.</p>
+<div class="eq">B<sub>rows</sub> = −(k<sub>1</sub> + ⋯ + k<sub>N + A</sub>)/3 = (N − A)/3</div>
+<p>The neutron gives +1, either light quark–antiquark component of the neutral pion gives 0, and the antineutron gives −1. The sum survives changes of colour basis, mixing among the three quark copies, and adding a quark–antiquark pair. This argument depends on the selected rows. For example, a spin-5/2 triplet row with <i>k</i> = 5 passes the same return as −1 but gives a different sum. Leptons use a directional field. Extending the reading to the complete interacting wave still requires identifying the relevant sectors and showing how interactions act on them.</p>
+<aside><p><strong>Why a single winding failed.</strong> A spin wave with one right weight <i>k</i> requires <i>j</i> ≥ |<i>k</i>|/2. Identifying that weight with <i>B</i> would require spin at least 2 for helium-4, whose ground state has spin zero. Even the positive packet action in units of ℏ cannot supply a negative antibaryon value. With independent constituent arguments a full physical turn instead gives the sign (−1)<sup>N + A</sup> = (−1)<sup>3B</sup> = (−1)<sup>B</sup> for a hadron. Each spin-½ constituent contributes a minus sign and orbital motion contributes a plus. This explains the spin parity while leaving the magnitude of the coupled spin free to depend on the state.</p></aside>
+<h2 id="s4">Check the answer against flavour</h2>
+<p>Let <i>I</i><sub>3</sub> be the position in a light-flavour isospin multiplet and let <i>H</i><sub>f</sub> = S + C + B′ + T collect strangeness, charm, bottomness and topness. The generalized Gell-Mann–Nishijima relation gives a second way to read the hadron assignments.</p>
+<div class="eq">2(x − I<sub>3</sub>) = B + H<sub>f</sub></div>
+<p>All 41 entries of the earlier comparison satisfy the equation with their assigned labels. None has nonzero topness, so that sample cannot determine its coefficient. The neutron and antiproton both have <i>I</i><sub>3</sub> = −½ and <i>H</i><sub>f</sub> = 0. Their charges 0 and −1 recover +1 and −1 respectively. An independent charge shift by <i>d</i> would change the mismatch by 2<i>d</i>. For a match at integer charge, 2<i>I</i><sub>3</sub> + <i>B</i> + <i>H</i><sub>f</sub> must be even. Neighbours in a multiplet differ by two in this sum, so one member tests the parity of all.</p>
+<p>Keep weak isospin separate. A strange quark has <i>I</i><sub>3</sub> = 0 and hadronic hypercharge <i>B</i> + <i>H</i><sub>f</sub> = −⅔. Its left-handed weak doublet uses <i>T</i><sub>3</sub> = −½ and <i>Y</i> = ⅙ in the convention x = T<sub>3</sub> + Y. Each calculation gives −⅓. Inserting the weak projection into the hadron equation would give −⅚.</p>
+<h2 id="s5">Which changes can occur?</h2>
+<p>In the weak decay Λ<sup>0</sup> → p π<sup>−</sup>, strangeness rises from −1 to 0. The total isospin projection changes from 0 to ½ − 1 = −½. Subtract the hadron equation before the decay from the one after it.</p>
+<div class="eq">ΔB = 2Δx − 2ΔI<sub>3</sub> − ΔH<sub>f</sub> = 0 − 2(−½) − 1 = 0</div>
+<p>Strong and electromagnetic reactions preserve each net quark flavour. Weak reactions can change flavour. For a mixed final state count the participants directly. Neutron beta decay gives one proton, one electron and one electron antineutrino, carrying 1 + 0 + 0. In proton–neutron capture the deuteron carries both units and the photon carries none.</p>
+<h3>One test for each outcome</h3>
+<p>In this model each collapse acts on the entire observable universe inside the observer’s causal boundary for all time, from −∞ to +∞. Both the original and the revised history have a past and a future. The conservation axiom separately requires equal baryon totals on corresponding closed accounts across the update and equal incoming and outgoing totals at each closed event. Include any transfer across a chosen subsystem boundary. The extent of collapse alone gives no equality between these totals.</p>
+<p>There is a useful test when an interaction or one possible outcome is represented by a linear map <i>K</i>. Let <i>P</i><sub>b</sub> project onto all joint waves with baryon number <i>b</i>, including any recipients of transfers. For an input with a definite value, the selection rule is</p>
+<div class="eq">P<sub>c</sub> K P<sub>b</sub> = 0 whenever c ≠ b.</div>
+<p>The right projection chooses the initial value. The left one looks for any amplitude in a different sector. A down quark becoming an up quark retains its right row while transferring one negative unit of charge elsewhere. Creating a quark with its antiquark adds zero to the row sum. Both operations pass this test. A general collapse law still has to show the same balance for every allowed outcome.</p>
+<p>For a finite set of modes with coefficients <i>a</i><sub>r</sub> and fixed weights <i>b</i><sub>r</sub>, consider the candidate total</p>
+<div class="eq">M = Σ<sub>r</sub> b<sub>r</sub> |a<sub>r</sub>|<sup>2</sup>.</div>
+<p>Free phase changes preserve each squared magnitude. If every allowed change preserves <i>M</i>, summing the successive differences gives zero on any finite sequence. The converse follows by taking one step. Applying this result to baryon number requires an additive wave reading. An average of zero over equally likely outcomes +1 and −1 would fail the event test for an input of zero. The finite argument also leaves convergence of any proposed infinite sum to be shown.</p>
+<h3>A decisive test</h3>
+<p>Both ends of a hypothetical free neutron to antineutron transition pass the singlet and integer tests. The transition has ΔB = −2. A proton decaying to a positron and a neutral pion would give ΔB = −1. Either verified closed process would contradict exact conservation. With that axiom and the measured mass ordering, a free proton at rest has no ordinary decay channel. A product carrying nonzero baryon number already requires at least the proton’s entire rest energy, leaving nothing for recoil or another particle of positive energy.</p>
+<aside class="warm"><p><strong>Where the theories differ.</strong> The Standard Model with three generations allows nonperturbative electroweak transitions in which baryon and lepton numbers change together by multiples of three. The exact conservation axiom here excludes those changes too. Searches for the two channels above test different changes. A null result can limit a channel’s rate within experimental reach. It cannot establish the universal axiom.</p></aside>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/geometry-baryon-constraints/geometry-baryon-constraints.html">Part IV · 38 · Published draft</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/geometry-baryon-constraints">Source files at d60a87e</a><a href="https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Baryon-Number-Constraints/">Earlier baryon analysis</a><a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-model.pdf#page=2">PDG · Quark Model</a><a href="https://arxiv.org/abs/hep-ph/0212099">Ringwald · anomalous processes</a><h2>Related articles</h2><a href="../colour-and-the-strong-interaction/colour-and-the-strong-interaction.html">2.4 · Colour</a><a href="../geometry-of-i/08.html">3.8 · Antimatter</a><a href="../particle-reconstruction/Six-Quarks.html">4.4 · Quark generations</a><a href="../particle-reconstruction/Standard-Model-Reconstruction.html">4.6 · Matter reconstruction</a><a href="../from-quarks-to-new-particles/Combining-Quarks.html">5.1 · Combining quarks</a><a href="../from-quarks-to-new-particles/Exotic-Hadrons.html">5.6 · Four and five constituents</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old38">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="10-granularity-the-grain.html"><span>← Previous</span>8.10 · What the grain resolves</a><a href="12-units-distance-velocity.html"><span>Next →</span>8.12 · Units of distance and velocity</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

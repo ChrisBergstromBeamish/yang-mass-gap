@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="When does removing a possibility raise all the remaining probabilities by the same factor?"><title>How the odds change · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.5 &nbsp; / &nbsp; 12 min read</div><h1>How the odds change</h1><p class="desc">When does removing a possibility raise all the remaining probabilities by the same factor?</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>What counts as a face?</a><a href="#s2"><b>02</b>Which paths do we add?</a><a href="#s3"><b>03</b>When do the chances double?</a><a href="#s4"><b>04</b>Can repeated circuits select the faces?</a><a href="#s5"><b>05</b>What do the rulers change?</a><a href="#s6"><b>06</b>Can the rest of the history bias a local result?</a></nav><p class="lead">Imagine a loaded die. Its four faces come up 10%, 20%, 30% and 40% of the time. If Granularity rules out half the faces, do the chances of the others double? It depends which half goes. A particle gives us a second puzzle. Closing one path to a detector can make it click more often.</p>
+<h2 id="s1">What counts as a face?</h2>
+<p>In this model Collapse applies to the entire observable universe within its causal boundary at all times from −∞ to +∞. We can ask a much smaller question of that complete history. Which detector registered the particle? Here “odds” means the probability of each answer across repetitions of the preparation.</p>
+<p>Each face has to represent a distinct possible record. First check the complete waves that Granularity admits, including the internal returns, exchange symmetry and colour conditions. Then check what the apparatus can distinguish and where the energy, momentum and other conserved quantities go in every supported result. If a proposed detector cannot afford one of those results, the proposed experiment fails. Dropping the expensive result and sharing out its chance would describe a different experiment.</p>
+<h3>Two ways of pairing four colours</h3>
+<p>Take the four constituents ccūd̄ of the T<sub>cc</sub><sup>+</sup> candidate. Label their colours i, j, k, l. A match between colour and anticolour gives δ = 1 and a mismatch gives zero. The two normalized pairings are</p>
+<div class="eq">A = δ<sub>ik</sub>δ<sub>jl</sub>/3   B = δ<sub>il</sub>δ<sub>jk</sub>/3.</div>
+<p>Each has nine matches. Three coincide, so their overlap is ⅓. Prepare the colour direction A. Squared projections onto A and B give 1 and 1/9. Dividing both by 10/9 would turn a certain answer to “Is it A?” into 90%.</p>
+<p>Keep A and subtract its component from B. The perpendicular direction is O = (3B − A)/√8. Now try the symmetric combination S = √(3/8)(A + B). Substitution gives S = √(2/3) A + O/√3.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table class="many"><thead><tr><th scope="col">Tests on S</th><th scope="col">First</th><th scope="col">Second</th><th scope="col">Sum</th></tr></thead><tbody>
+<tr><th scope="row">A and B</th><td>⅔</td><td>⅔</td><td>4/3</td></tr>
+<tr><th scope="row">A and O</th><td>⅔</td><td>⅓</td><td>1</td></tr>
+</tbody></table></div>
+<p>These are colour calculations. To build a physical state with symmetric charm motion, pair S with charm spin zero and the antisymmetric direction √3(A − B)/2 with spin one. A measurement still needs a coupling to distinguish complete states. Neither row gives decay fractions.</p>
+<h2 id="s2">Which paths do we add?</h2>
+<p>In the decay to D⁰D⁰π⁺ either identical D⁰ can pair with the pion. For the same unmarked final state add the two amplitudes f(p₁,p₂,k) and f(p₂,p₁,k) before squaring, where p₁, p₂ and k are the three momenta. Distinct orthogonal final states contribute separate weights even if the instrument confuses them. For record i with orthogonal modes j, write</p>
+<div class="eq">b<sub>ij</sub> = ∑<sub>γ→ij</sub> a<sub>γ</sub> e<sup>iφ<sub>γ</sub></sup>   q<sub>i</sub> = ∑<sub>j</sub> |b<sub>ij</sub>|².</div>
+<p>One record can preserve relative phases among its modes. Counting paths loses them. Even the size of each contribution needs a law. In one proposed walk a step continuing straight contributes cos α and a reversal contributes −i sin α, with α = E₀Δt/ℏ. Starting right, the three steps RLR and LRR reach the same place facing right. Each contributes −sin²α cos α. Together they give 4 sin⁴α cos²α, twice the weight if a marker distinguishes them.</p>
+<p>Equal weight per route, per unit physical volume or per unit proper time can give different answers. The combined amplitude cannot identify its separate terms. To compare sizes, open two routes ending at distinct matched ports. If neither contribution changes, the count ratio reads their squared size ratio. With one route open at a time, compare absolute rates at matched exposure and efficiency. The sole occupied port has conditional probability one whatever the size.</p>
+<h3>Why the square?</h3>
+<p>Give three matched ideal detectors a unit amplitude vector. Assume exactly one clicks, empty ports stay silent and the probability F(u) depends only on that port’s amplitude length √u. Use an independently calibrated lossless rotation. Leave length √(1 − u − v) untouched and split √(u + v) into √u and √v. Subtract the two probability sums for any nonnegative u, v with u + v ≤ 1.</p>
+<div class="eq">F(u + v) = F(u) + F(v)   F(1) = 1.</div>
+<p>Equal subdivisions give F(m/n) = m/n. Nonnegativity makes F nondecreasing, so rational bounds give F(u) = u for every real share. Thus P<sub>i</sub> = q<sub>i</sub>/∑q for these ports with positive total. This supplies the needed additive response without assuming every imaginable partition is an experiment. Applying it to all records remains a physical hypothesis. Normalized fourth powers also sum to one, yet splitting one of two equal beams equally would raise the untouched detector’s share from ½ to ⅔.</p>
+<h2 id="s3">When do the chances double?</h2>
+<p>Start with a reference distribution P. Suppose Granularity admits a set K of whole outcomes before the draw, leaving their weights intact. Write s = ∑<sub>K</sub> P = 1 − ρ, where ρ is the excluded share. For s positive the new distribution is</p>
+<div class="eq">Q<sub>i</sub> = P<sub>i</sub>/s on K   Q<sub>i</sub> = 0 elsewhere.</div>
+<p>Only occupied, admitted outcomes have positive probability. Zero surviving weight gives no distribution. Our die loses faces one and two and keeps 7/10, giving 3/7 and 4/7. Lose one and four instead and the chances double. <strong>Doubling requires exactly half the original weight.</strong> For any fixed number of excluded faces between one and all but one, every choice removes the same share exactly when all faces are equally likely. Swap any two faces across the cut and subtract the two sums.</p>
+<p>The precise test for this rule is Q<sub>i</sub>P<sub>j</sub> = Q<sub>j</sub>P<sub>i</sub> for all retained pairs, with Q normalized and zero outside K. Sum over j in K to get sQ<sub>i</sub> = P<sub>i</sub>. Substitution proves the converse. Equivalently all retained weights may change by one common positive factor. This includes zeros and works for any route sizes if the retained contributions stay fixed.</p>
+<h3>Take away just one path</h3>
+<p>If every path ends at a different record, removing paths removes whole outcomes. When paths meet, removing amplitude r from b changes the weight by |r|² − 2 Re(b* r). A positive weight left untouched fixes the common factor at one. Another weight that changes and ends positive therefore defeats every choice of K. Even without interference, weights (2, 1) can become (1, 1). With interference, +½ and −½ cancel. Block one arm and the dark port receives ¼ of the incident beam. In a balanced device the other port gets ¼ and the blocker takes ½.</p>
+<p>Expanding the square gives pairs of paths and no independent triple term for fixed contributions. A measured dip need not reach zero. Partially distinguishable paths also give pair terms. Perfect two-path cancellation requires equal lengths and opposite directions in the full state space.</p>
+<aside><p><strong>A zero that disappears.</strong> In units where i∂<sub>t</sub>ψ = −∇²ψ/2, launch two free packets with initial profiles exp(−|𝐫|²/2) exp(±2ix). Their sum has a nonvanishing Gaussian factor times cos[2x/(1 + it)]. Its squared cosine magnitude is cos²u + sinh²(tu), with u = 2x/(1 + t²). Both terms vanish only at t = 0 on the planes x = (2n + 1)π/4. One packet alone has no zeros. This example has no open region of zero amplitude in spacetime. Universal wave overlap would require a further argument.</p></aside>
+<div class="tool"><span class="tag">Try the calculation</span><h3>Remove a complete alternative</h3><p>Take four disjoint outcomes with weights 1, 2, 3 and 4. Choose which outcomes remain possible, keeping the surviving weights unchanged.</p><div class="buttons"><label><input class="choice" type="checkbox" id="keep1" checked> A · 1</label><label><input class="choice" type="checkbox" id="keep2" checked> B · 2</label><label><input class="choice" type="checkbox" id="keep3" > C · 3</label><label><input class="choice" type="checkbox" id="keep4" > D · 4</label></div><div class="results" aria-live="polite"><div>A<strong id="w1">33.333%</strong></div><div>B<strong id="w2">66.667%</strong></div><div>C<strong id="w3">0%</strong></div><div>D<strong id="w4">0%</strong></div></div><div class="live" role="status" id="factor">Each surviving probability is multiplied by 10/3.</div><p class="help">This is conditioning on whole outcomes. If one path to A vanishes, first recalculate its coherent amplitude. If no outcome survives, the denominator is zero.</p><noscript>The initial numbers are shown. Enable JavaScript in a browser to change the inputs.</noscript></div>
+<h2 id="s4">Can repeated circuits select the faces?</h2>
+<p>Try a phase advance of x turns per circuit. Sum N copies of the wave.</p>
+<div class="eq">T<sub>N</sub>(x) = ∑<sub>n=0</sub><sup>N−1</sup> e<sup>2πinx</sup>.</div>
+<p>Integer x gives N. Otherwise the geometric sum has magnitude at most 1/|sin πx|. Divide by N and the limit keeps just the whole turns. For finitely many options with positive passing weight, squaring these averages and normalizing gives the common factor even at different circuit rates. Raw sums give the same limit for equal counts. Unequal counts multiply passing weight ratios by (N<sub>i</sub>/N<sub>j</sub>)². A return condition alone cannot choose the averaging law or guarantee a standing pattern.</p>
+<h2 id="s5">What do the rulers change?</h2>
+<p>For a stable harmonic mode the action E/ω equals |b|². In terms of the dimensionless amplitude α = b/√ℏ this is ℏ|α|². A norm-preserving map into reference cells gives action shares p<sub>i</sub>. A candidate geometric law holds those samples fixed and weights them by physical volume ratios w<sub>i</sub> from the whole spatial metric, including other bodies.</p>
+<div class="eq">dV = √det(h) d³x   P<sub>i</sub> = p<sub>i</sub>w<sub>i</sub>/S for i in K   S = ∑<sub>K</sub> p<sub>j</sub>w<sub>j</sub>.</div>
+<p>If the action already uses physical volume, count it once. Replacing ψ by ψ/√w as dV grows by w preserves every cell weight. With fixed reference samples an occupied cell gains probability exactly when w′<sub>i</sub>/w<sub>i</sub> exceeds S′/S. All probabilities stay fixed exactly when the ratios agree across occupied cells. With one occupied cell this is automatic.</p>
+<div class="eq">ΔP<sub>i</sub> = p<sub>i</sub>(w′<sub>i</sub>S − w<sub>i</sub>S′)/(SS′).</div>
+<p>At fixed local speed v, crossing a greater physical length takes more local time, dτ = dℓ/v. A reference clock reads dt = dτ/f. Their normalized dwell times agree exactly for equal clock rates f across occupied cells. Recovering volume shares from local time requires equal dwell time per unit volume. A candidate phase ωτ can also shift interference. Beware counting raw circuits over one reference interval. At equal local frequency N scales as f. With w = 1/f this changes weights from p/f to pf and reverses the preference for equal p.</p>
+<h2 id="s6">Can the rest of the history bias a local result?</h2>
+<p>Consider a finite candidate law for exclusive complete records. For each local result i let r<sub>ih</sub> be normalized conditional weights for distinguishable completions h. Let C<sub>i</sub> be their sum over completions compatible with the global constraints. If the reference local weights are q<sub>i</sub>, summing admitted joint weights gives</p>
+<div class="eq">P(i) = q<sub>i</sub>C<sub>i</sub> / ∑<sub>j</sub> q<sub>j</sub>C<sub>j</sub>.</div>
+<p>Two equal local weights with compatible fractions 1 and ½ give ⅔ and ⅓. Preserving all ideal odds requires the same positive compatible fraction for every occupied result. A law that already includes compatibility must count it only once. Extending this calculation to all time needs a measure on complete records. Coherent routes must still be added first.</p>
+<h3>A shift too small to see</h3>
+<p>Give waves A and B spherical Gaussian energy profiles of standard deviation σ = 1 nm and energy E = 10<sup>−13</sup> J each. Put their centres at 0 and 10 nm. Give B two equal reference weights at 9 and 11 nm. Try shifting A by a signed distance D. Use this candidate static clock law with w = 1/f, the error function erf and distances in metres.</p>
+<div class="eq">Φ(r) = erf[r/(√2 σ)]/r</div>
+<div class="eq">f(y)² = 1 − (2GE/c⁴)[Φ(|y − D|) + Φ(|y − 10 nm|)].</div>
+<p>For near and far positions a and b, P<sub>a</sub> = f(b)/[f(a) + f(b)]. Moving A right changes its distances from (9, 11) to (8, 10) nm. Use G = 6.67430 × 10<sup>−11</sup> in SI units and c = 299792458 m/s. A calculator can round both clocks to one. Multiply the difference f(b) − f(a) by their sum to cancel B’s equal contributions before rounding.</p>
+<div class="eq">P<sub>a</sub> − ½ = (GE/c⁴)[Φ(a − D) − Φ(b − D)]/[f(a) + f(b)]².</div>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Shift of A</th><th scope="col">P₉ − ½</th><th scope="col">Change in P₉</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>4.17309 × 10<sup>−51</sup></td><td>0</td></tr>
+<tr><th scope="row">+1 nm</th><td>5.16420 × 10<sup>−51</sup></td><td>+9.91109 × 10<sup>−52</sup></td></tr>
+<tr><th scope="row">−1 nm</th><td>3.44280 × 10<sup>−51</sup></td><td>−7.30291 × 10<sup>−52</sup></td></tr>
+</tbody></table></div>
+<h3>Can we balance the two shifts?</h3>
+<p>Here is a consistency test. Assume freely chosen settings at spacelike separation, the same initial profiles and two exhaustive results at B on every run. Let A choose between no shift and a recorded random shift. If right and left are equally likely, B’s average change before learning A’s result is +1.30409 × 10<sup>−52</sup>. However small, a dependence on A’s choice violates no-signalling.</p>
+<p>Can we fix it by changing the odds at A? Cancellation requires a rightward probability of 7.30291/(9.91109 + 7.30291) ≈ 0.42424. Let B choose a second analyser sampling 8 and 12 nm instead. The same calculation now gives changes of +2.12380 and −1.54485 in units of 10<sup>−51</sup>. Cancellation requires 0.42109. If A’s shift frequencies followed B’s choice, the dependence would run the other way.</p>
+<p><strong>No single mixing probability works for both analysers.</strong> This rules out that combination of static weighting, fixed samples and freely switchable shifts. Whether an apparatus could realize those assumptions remains open. A complete history law must preserve the local statistics under distant choices, including timing and missed detections, even when the conditional odds change.</p>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-odds-paths/collapse-odds-paths.html">Part IV · 32 · Published draft</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/collapse-odds-paths">Source files at d60a87e</a><h2>Related articles</h2><a href="../all-possible-paths/all-possible-paths.html">1.0 · All possible paths</a><a href="../why-the-wave-is-squared/why-the-wave-is-squared.html">1.4 · Why the wave is squared</a><a href="../gravity-from-overlaps/gravity-from-overlaps.html">1.5 · Gravity from overlaps</a><a href="../from-quarks-to-new-particles/Exotic-Hadrons.html">5.6 · Four and five constituents</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old32">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="04-object-collapse.html"><span>← Previous</span>8.4 · Collapse across the whole history</a><a href="06-collapse-decay.html"><span>Next →</span>8.6 · Decay and the outgoing particles</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(function(){
+const el=id=>document.getElementById(id), val=id=>+el(id).value, put=(id,v)=>{el(id).textContent=v},pct=x=>+(100*x).toFixed(3)+'%',bar=(id,x)=>{el(id).style.width=(x*100)+'%'};
+function render(){
+{
+let w=[1,2,3,4].map(k=>el('keep'+k).checked?k:0),s=w.reduce((x,y)=>x+y,0);
+w.forEach((v,i)=>put('w'+(i+1),s?pct(v/s):'—'));
+put('factor',s?'Each surviving probability is multiplied by 10/'+s+'.':'No possible result. The conditional probabilities are undefined.');
+el('factor').classList.toggle('stop',!s);
+}
+}
+document.querySelectorAll('.tool input').forEach(e=>e.addEventListener('input',render));
+document.querySelectorAll('button[data-set]').forEach(b=>b.addEventListener('click',()=>{el(b.dataset.set).value=b.dataset.val;render()}));
+render();
+})();
+</script></body></html>

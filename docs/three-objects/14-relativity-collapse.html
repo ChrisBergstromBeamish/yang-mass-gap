@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How can a common event have different local clock readings?"><title>One collapse, several clocks · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.14 &nbsp; / &nbsp; 13 min read</div><h1>One collapse, several clocks</h1><p class="desc">How can a common event have different local clock readings?</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>One outcome, two places</a><a href="#s2"><b>02</b>Which reading at the other end?</a><a href="#s3"><b>03</b>Read the same sequence on different clocks</a><a href="#s4"><b>04</b>Can a joint wave set the interval?</a><a href="#s5"><b>05</b>Which action is shared?</a><a href="#s6"><b>06</b>How could the laboratories test the proposal?</a></nav><p class="lead">Two laboratories each make a mark. A flash leaves the first lab as its pen touches the paper. The second pen has already made its mark when the flash arrives. Could both marks belong to one collapse? To answer, we need to know what joins the marks and what each clock measures.</p>
+
+<h2 id="s1">One outcome, two places</h2>
+<p>In this model every collapse acts on the entire observable universe within the causal boundary, at all times from −∞ to +∞. Choose an observer P. Let B<sub>P</sub>(t) be the region inside that boundary at time t. A possible outcome λ takes one complete history to another.</p>
+<div class="eq">𝒟<sub>P</sub> = {(t,x) ∣ −∞ &lt; t &lt; +∞, x ∈ B<sub>P</sub>(t)}<br>H⁺<sub>P,λ</sub> = 𝒞<sub>a,T★,λ</sub>(H⁻<sub>P</sub>) on 𝒟<sub>P</sub></div>
+<p>The interaction a can trigger the selection at the reading T★ of a laboratory clock. Both histories have a past and a future. The variable t runs through both. T★ could be the moment the first pen touches the paper. The extent of the history leaves the delay of the second pen open.</p>
+<p>The <strong>shared tick proposal</strong> adds two claims. First, each collapse picks one site on each participating worldline, the path of a clock through space and time. All observers identify the same sites. Second, successive selections form one ordered sequence of <em>joint</em> configurations. Call the interval between consecutive selections a tick. A clock may have a site at every tick even if its apparatus records only every tenth one. Two particles could change on alternate ticks.</p>
+<p>Pairwise limits on timing cannot establish that sequence. Suppose events at A and B must be at least one second apart, and likewise for B and C. Put B’s events at 0 and 2.1 seconds, A’s at 1 and C’s at 1.1. Both limits hold. A and C are only a tenth of a second apart.</p>
+<aside><p><strong>What “at once” adds.</strong> One label can join two marks made hours apart. A law that singles out distant sites as physically simultaneous goes further. It must tell us which sites to pair, including on worldlines where no instrument responds. We can work out the consequences of such a law before we know whether it holds.</p></aside>
+
+<h2 id="s2">Which reading at the other end?</h2>
+<p>Hold the labs at x = 0 and x = L in a flat region. Use clocks synchronized by light of speed C in their common rest frame. Suppose the two marks occur at T = 0 in this frame. In a frame moving along the line at velocity u, the difference between the assigned times of the second and first marks is</p>
+<div class="eq">ΔT′ = γ<sub>u</sub>(ΔT − uΔx/C²) = −γ<sub>u</sub>uL/C², γ<sub>u</sub> = 1/√(1 − u²/C²).</div>
+<p>For L/C = 3 μs and u = 3C/5 the second mark comes 2.25 μs earlier in the moving coordinates. Reversing u reverses the order. The two observers can still agree on the identity of each mark and on the 3 μs between the second mark and the flash arriving there, measured entirely on the second lab’s clock.</p>
+<p>Keep the second mark fixed. Which instant on the first lab’s clock counts as simultaneous with it in the moving frame? Setting ΔT′ to zero gives T<sub>first</sub> = −uL/C². As u varies, those readings fill the open interval from −L/C to L/C. Its width exceeds a proposed minimum gap μ exactly when L &gt; Cμ/2. A shift from the centre of at least μ requires L &gt; Cμ. Even at great separation we can choose a nonzero shift as small as we please.</p>
+<p>Thus the relativity of simultaneity leaves the proposed pairing undetermined. Calling the sites one collapse does not turn them into one spacetime point. Literal shared simultaneity would select an additional physical relation. The coordinate transformation still applies to the selected sites.</p>
+
+<h2 id="s3">Read the same sequence on different clocks</h2>
+<p>Suppose the proposal supplies moments T<sub>k</sub> and T<sub>k+1</sub> in reference units and corresponding sites on each clock. Take T to agree with the platform time in the flat example. More generally, use the model’s platform rate f<sub>j</sub> relative to T. Clock j moves past its local platform at speed v<sub>j</sub>. The moving clock law gives</p>
+<div class="eq">φ<sub>j</sub> = f<sub>j</sub>√(1 − v<sub>j</sub>²/C²), Δτ<sub>j</sub> = ∫<sub>Tₖ</sub><sup>Tₖ₊₁</sup> φ<sub>j</sub>(T) dT.</div>
+<p>At constant rates a tick of length s in reference units reads φ<sub>j</sub>s on clock j. The ratio of any two readings is the ratio of the rates. A moving clock at 3C/5 reads four fifths of the platform duration. If a process aboard it takes four seconds, the platform assigns five seconds. These are intervals along specified paths. Rate measurements leave the initial settings of the clocks free.</p>
+<h3>Could the waves tell us which tick we saw?</h3>
+<p>Follow a free mode of angular frequency ω in its own rest frame. If its complex coefficient after the step must agree exactly with the prediction using one reference duration s, its two phase advances must differ by whole turns.</p>
+<div class="eq">ω(Δτ<sub>j</sub> − φ<sub>j</sub>s) ∈ 2πℤ for every occupied ω.</div>
+<p>Two positive frequencies with irrational ratio have no common period. They force Δτ<sub>j</sub> = φ<sub>j</sub>s. A common period P instead leaves an ambiguity of whole periods. If we can compare only relative phases within the packet, subtract one mode’s equation from the others. The test now uses frequency differences. Two distinct frequencies then always leave a period 2π/|ω₁ − ω₂|. A single frequency supplies no such clock reading.</p>
+
+<h2 id="s4">Can a joint wave set the interval?</h2>
+<p>Test a proposal for a finite collection of packets. Follow each packet in its own frame, taking a pure time step there. Keep the clock rates fixed. Let Q<sub>j</sub> be its positive action, and p<sub>jr</sub> the fraction in mode r, with the fractions summing to one. Its normalized overlap with the translated copy is</p>
+<div class="eq">A<sub>j</sub>(s) = ∑<sub>r</sub> p<sub>jr</sub> exp(−iω<sub>jr</sub>φ<sub>j</sub>s).</div>
+<p>Put the packets in separate orthogonal slots of a direct sum. The inner products add and the normalization is the total action. For a tensor product of independent states the inner products multiply. These operations ask different questions of the same modes.</p>
+<div class="eq">A<sub>+</sub>(s) = ∑<sub>j</sub> Q<sub>j</sub>A<sub>j</sub>(s) / ∑<sub>j</sub> Q<sub>j</sub>, A<sub>×</sub>(s) = ∏<sub>j</sub> A<sub>j</sub>(s).</div>
+<p>At zero threshold the NEAREST proposal selects the first positive zero for pure time steps if that zero exists and extends to a permitted history. For the product, one factor must vanish. An entangled wave needs its own joint inner product. For the sum, contributions can cancel even when every factor has magnitude one.</p>
+<p>The separation of the labs enters neither formula explicitly. Placing a packet elsewhere multiplies each free mode by a phase which cancels in that mode’s action. If amplitudes share a mode and add coherently, the cross term in |b + c|² can depend on placement. Clock rates can also change with position. If spatial steps are admitted, the displacement in the proposed minimum of ‖Δx‖ + C|ΔT| measures how far the configuration moves. A joint frame for relatively moving members and a choice among tied minima still need specifying.</p>
+
+<h3>Try an electron and a muon</h3>
+<p>In the lepton reconstruction the electron and negative muon are orthogonal mixtures of three lowest directional patterns. Both have spin ½, no colour and electric weight −3. The mass fit distinguishes their rest frequencies. Use one sharp mode and one action ℏ for each, neglecting interactions, momentum spread and muon decay over the comparison. Let the electron rest on the platform and the muon move at 3C/5. Set both platform rates to one.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table class="many">
+<thead><tr><th scope="col">Particle</th><th scope="col">Rest energy</th><th scope="col">Rate φ</th><th scope="col">Phase rate along its path</th></tr></thead>
+<tbody>
+<tr><td>Electron</td><td>0.51099895 MeV</td><td>1</td><td>a = E<sub>e</sub>/ℏ ≈ 7.76344 × 10<sup>20</sup> rad/s</td></tr>
+<tr><td>Muon</td><td>105.65838 MeV</td><td>4/5</td><td>b = 4E<sub>μ</sub>/(5ℏ) ≈ 1.28419 × 10<sup>23</sup> rad/s</td></tr>
+</tbody>
+</table></div>
+<p>Factor the mean phase out of the sum. The remaining cosine first vanishes when the two phases differ by half a turn.</p>
+<div class="eq">A<sub>+</sub>(s) = exp[−i(a + b)s/2] cos[(b − a)s/2]<br>s = π/(b − a) ≈ 2.46125 × 10<sup>−23</sup> s, Δτ<sub>μ</sub> ≈ 1.96900 × 10<sup>−23</sup> s.</div>
+<p>The product gives exp[−i(a + b)s], of magnitude one forever. Even the direct sum loses its zero if the two action shares differ. With shares p and 1 − p the smallest magnitude is |2p − 1|. The calculation tests a choice of comparison. It supplies neither a detector sensitive to the relative phase of these slots nor the spectrum of the whole causal domain.</p>
+
+<h3>How early could any zero come?</h3>
+<p>In the direct sum give each converted frequency Ω = φ<sub>j</sub>ω<sub>jr</sub> weight Q<sub>j</sub>p<sub>jr</sub>/∑ Q<sub>j</sub>. Let m be the mean and σ the standard deviation. At a zero both sine and cosine average to zero, even after subtracting a common phase. Use the following bounds.</p>
+<div class="eq">cos x ≥ 1 − 2(x + sin x)/π (x ≥ 0)<br>cos y ≥ π/4 − y²/π (y real)</div>
+<p>Subtract the right side in each line. In the first, differentiation gives minima at 0 and π on the first turn. Each further turn adds four. In the second, the derivative 2y/π − sin y changes from negative to positive at π/2 on the positive axis. Use symmetry for negative y.</p>
+<p>Average the first at x = Ωs for nonnegative frequencies. Average the second at y = (Ω − m)s. For finite positive m and σ this gives</p>
+<div class="eq">s ≥ max{π/(2m), π/(2σ)}.</div>
+<p>Our two equal shares give σ = (b − a)/2, attaining the second bound. Doubling all frequencies halves the interval with every action unchanged. These bounds apply between registrations only if successive configurations must pass this test. The free phases can turn continuously in between.</p>
+
+<h2 id="s5">Which action is shared?</h2>
+<p>Write w<sub>j</sub> for the mean of φ<sub>j</sub>ω<sub>jr</sub> in packet j. The direct sum has phase energy G = ∑ Q<sub>j</sub>w<sub>j</sub>. Rewriting that same phase evolution using a clock of constant rate φ divides G by φ. The action accumulated over the interval is unchanged.</p>
+<div class="eq">(G/φ)(φs) = Gs.</div>
+<p>This is a change of time units. In the example the muon contributes 4E<sub>μ</sub>/5 to G. Its energy measured by the platform is 5E<sub>μ</sub>/4. Along its path the spatial phase also advances, giving E<sub>lab</sub> − p<sub>lab</sub>v = E<sub>μ</sub>/γ. Confusing these two rates would miscount the energy in a conservation test.</p>
+<p>Now assume Q<sub>j</sub> = n<sub>j</sub>ℏ. The product’s mean rate is ∑ w<sub>j</sub>. Requiring the same G with a joint action n<sub>×</sub>ℏ forces</p>
+<div class="eq">n<sub>×</sub> = ∑ n<sub>j</sub>w<sub>j</sub> / ∑ w<sub>j</sub>.</div>
+<p>For the two leptons this gives one unit against the direct sum’s two. Requiring a whole number for every choice of positive rates forces all n<sub>j</sub> equal. Otherwise varying the weights continuously sweeps an interval. One particular choice can still work. Equal weights on one and three give two. Conservation alone has yet to select a joint comparison or a sequence.</p>
+
+<h2 id="s6">How could the laboratories test the proposal?</h2>
+<p>Start by matching the records. We propose that where two observers’ causal domains overlap, readings of the same physical record agree after converting units and identifying events. Also require the selected history to preserve specified earlier observations and faithful copies. For any such record R in common units this means</p>
+<div class="eq">R(H⁺<sub>P,λ</sub>) = R(H⁺<sub>Q,λ</sub>) = R(H⁻<sub>P</sub>) = R(H⁻<sub>Q</sub>).</div>
+<p>A copy at the second lab can have a later date than the original. Apply the test separately to each. Agreement leaves the unrecorded earlier wave open.</p>
+<p>In the flat example the second pen leads the arriving flash by L/C if the marks are simultaneous in the lab frame. A response triggered by that flash cannot precede it. Requiring each mark to wait for light from the other would imply 2L/C ≤ 0. A common preparation could also produce an early mark. We need an independent way to identify the proposed onset.</p>
+<p>For a timing test, calibrate the delays of both pens and repeat with the source and receiver exchanged. If all apparent lags m<sub>ij</sub> in common units come from fixed clock offsets d<sub>i</sub>, they obey</p>
+<div class="eq">m<sub>ij</sub> = d<sub>j</sub> − d<sub>i</sub>, m<sub>ij</sub> + m<sub>jk</sub> = m<sub>ik</sub>.</div>
+<p>Conversely, if this holds for all ordered triples, take d<sub>i</sub> = m<sub>ri</sub> from one reference r. A round trip with a positive delay in both directions fails this test. The earlier energy argument against delayed action assumed only bodies and light could store energy, a potential fixed by present positions and an unpredictable change producing differential acceleration. Allowing another store reopens the balance.</p>
+<aside><p><strong>What would settle the question?</strong> A reproducible gap shorter than a specified joint minimum would challenge the timing rule once the sites, spectra and permitted steps were independently fixed. Agreement of offsets alone cannot establish shared simultaneity. A complete proposal must also match the histories on every overlap and test whether a remote choice changes the local distribution of marks, missed marks or arrival times before a signal can arrive.</p></aside>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/relativity-collapse/SPEC.md">Part IV · 41 · Specification</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/relativity-collapse">Source files at d60a87e</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/objects-framework/derive/DERIVE-SHARED-TICK-2.md">Matching event times</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/objects-framework/derive/DERIVE-TICK-LENGTH.md">Shared tick</a><h2>Related articles</h2><a href="../where-when-what-geometry/where-when-what-geometry.html">1.1 · Where, when and what</a><a href="../why-the-wave-is-squared/why-the-wave-is-squared.html">1.4 · Why the wave is squared</a><a href="../particle-reconstruction/Lepton-Frequencies-and-Lengths.html">4.3 · Lepton frequencies</a><a href="../from-quarks-to-new-particles/Same-Quarks-Different-Particles.html">5.2 · Spin correlations</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old41">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="13-relativity-granularity.html"><span>← Previous</span>8.13 · Granularity for a moving observer</a><a href="15-relativity-grain.html"><span>Next →</span>8.15 · A grain in space and time</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

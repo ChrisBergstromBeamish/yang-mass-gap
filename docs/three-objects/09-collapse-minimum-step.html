@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How far must a packet move in space and time before a proposed successor passes the overlap test?"><title>The minimum collapse step · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.9 &nbsp; / &nbsp; 15 min read</div><h1>The minimum collapse step</h1><p class="desc">How far must a packet move in space and time before a proposed successor passes the overlap test?</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>What counts as a step?</a><a href="#s2"><b>02</b>Two ways of comparing the wave</a><a href="#s3"><b>03</b>A lower bound from the phase change</a><a href="#s4"><b>04</b>One reconstructed electron, three minima</a><a href="#s5"><b>05</b>Which minimum can a history use?</a><a href="#s6"><b>06</b>What another observer reads</a><a href="#s7"><b>07</b>What would set a common scale?</a></nav><p class="lead">Take one electron wave and wait until a phase-sensitive instrument can tell it apart from its earlier self. Now let the instrument compare the wave at a different position as well. How much sooner can it succeed? In the example below, the shortest comparison uses no delay at all. Requiring the two positions to be connected by a signal changes the answer again.</p>
+
+<h2 id="s1">What counts as a step?</h2>
+<p>In this model each collapse covers the entire observable universe within the causal boundary, at every time from −∞ to +∞. An alternative specifies a history on that domain, including its internal waves and records. To compare successive alternatives, hold fixed whatever the record and conservation laws require. Pick one observer and follow one packet that changes. The previous wave serves as a reference. Counting its energy again would count the particle twice.</p>
+<p>Suppose the two configurations of this packet differ only by a translation <i>s</i> = (<i>x</i>, <i>t</i>). Here <i>t</i> is a displacement along the time coordinate within the histories. It need not measure how long a collapse takes. On the observer’s own clock and rulers use the combined length</p>
+<div class="eq">d(s) = ‖x‖ + C|t|.</div>
+<p>The speed C converts a duration into a length. We can ask for a lower bound on every passing comparison, the shortest comparison the packet allows, or the step a whole history actually takes. Each question needs more information than the preceding one.</p>
+
+<h2 id="s2">Two ways of comparing the wave</h2>
+<p>On a common set of free modes normalize each complex coefficient <i>b</i><sub>j</sub> so that <i>a</i><sub>j</sub> = |<i>b</i><sub>j</sub>|² is its action. Write ω<sub>j</sub> ≥ 0 for angular frequency and <i>k</i><sub>j</sub> for wave vector. Sums include integrals for continuous spectra. Assume finite positive total action and energy.</p>
+<div class="eq">Q = Σ a<sub>j</sub>, E = Σ ω<sub>j</sub>a<sub>j</sub>, w<sub>j</sub> = a<sub>j</sub>/Q.</div>
+<p>The proposed comparison multiplies each old coefficient by a phase. Taking the inner product with the old wave and dividing by Q gives the coherent overlap. A step passes the proposed test at threshold η when</p>
+<div class="eq">θ<sub>j</sub> = k<sub>j</sub>·x − ω<sub>j</sub>t, A(s) = Σ w<sub>j</sub> e<sup>iθⱼ</sup>, |A(s)| ≤ η &lt; 1, η ≥ 0.</div>
+<p>A common phase disappears from |A|. Relative phases can cancel. Where the same comparison has a realization by normalized scalar profiles ψ and ψ<sub>s</sub> with a common measure, occupied overlap instead counts the magnitudes before summing.</p>
+<div class="eq">|A| = |∫ ψ̄ ψ<sub>s</sub> dμ| ≤ ∫ |ψ| |ψ<sub>s</sub>| dμ = B ≤ 1.</div>
+<p>Thus B ≤ η suffices for the coherent test. The tests agree at every threshold precisely when the product has one phase wherever nonzero, up to sets of measure zero. To see why, rotate the integral to the positive real axis. Equality requires the nonnegative difference between each magnitude and its rotated real part to integrate to zero. Two disjoint unit profiles with equal shares give an extreme example. Reversing the sign of one gives A = 0 and B = 1.</p>
+<aside><p><strong>Where the integral lives.</strong> The collapse domain specifies which histories enter the comparison. The mode normalization uses the packet’s action. A wave with unit spatial norm at every time has squared norm 2T on a time window [−T,T] with measure dt. Taking T to infinity cannot give it unit norm over history. A detector window, a slice or a genuinely integrable event profile must be specified separately.</p></aside>
+
+<h2 id="s3">A lower bound from the phase change</h2>
+<p>Assume C‖<i>k</i><sub>j</sub>‖ ≤ ω<sub>j</sub> on the occupied modes. This condition concerns dispersion. The size of the causal domain alone cannot establish it. Each phase then satisfies |θ<sub>j</sub>| ≤ ω<sub>j</sub>d/C. For a passing step, the set of nonzero phases has positive weight. Since a nonzero arc is longer than its chord,</p>
+<div class="eq">1 − η ≤ |1 − A| ≤ Σ w<sub>j</sub>|1 − e<sup>iθⱼ</sup>| &lt; Σ w<sub>j</sub>|θ<sub>j</sub>| ≤ Ed/(QC).</div>
+<p>The strict bound uses only the first frequency moment. A class of complete packets with calibrated Q = nℏ, n ≥ 1, E ≤ E<sub>cap,O</sub> and η ≤ η<sub>max,O</sub> &lt; 1 therefore obeys</p>
+<div class="eq">d &gt; ℓ<sub>O</sub> = (1 − η<sub>max,O</sub>)ℏC/E<sub>cap,O</sub>, √(‖x‖² + C²t²) &gt; ℓ<sub>O</sub>/√2.</div>
+<p>Only Q ≥ ℏ is needed here. The standing-wave admission law, its identification with total packet action and the calibration supply that premise for the sectors to which they apply. No integer restriction on individual shares enters.</p>
+
+<h3>How much can the bound improve?</h3>
+<p>We can sharpen the combined bound by measuring the loss of the real part. Put M = max<sub>u &gt; 0</sub> (1 − cos u)/u. Differentiation gives a unique maximum on (0,π) at tan(u/2) = u. The tangent starts with slope ½ and curves upward to infinity. Beyond π the ratio is at most 2/π, already below its maximum.</p>
+<div class="eq">u<sub>★</sub> ≈ 2.331122, M ≈ 0.724611.</div>
+<div class="eq">1 − η ≤ 1 − Re A = Σ w<sub>j</sub>(1 − cos θ<sub>j</sub>) ≤ M Ed/(QC).</div>
+<div class="eq"><strong>d ≥ (1 − η)QC/(ME)</strong>, 1/M ≈ 1.380050.</div>
+<p>This coefficient is best possible if the modes can be chosen freely under the dispersion inequality. Give two opposite wave vectors equal shares totalling r = (1 − η)/(1 − cos u<sub>★</sub>). Set their frequency to ω = E/(rQ) and magnitude to ω/C. Place the remaining share at zero frequency and wave vector. At t = 0 shift along the pair by Cu<sub>★</sub>/ω. The phases are ±u<sub>★</sub> and zero, so A = 1 − r(1 − cos u<sub>★</sub>) = η and equality holds. If positive frequencies are required, give the stationary component a small positive frequency and lower the pair’s frequency to keep E fixed. The bound is approached in the limit. A particular particle can have a larger minimum.</p>
+
+<h3>Waiting in one place</h3>
+<p>At x = 0 the same argument needs no wave-vector condition. It strengthens the earlier five-quarters estimate.</p>
+<div class="eq">|t| ≥ (1 − η)Q/(ME) &gt; (5/4)(1 − η)Q/E.</div>
+<p>If the occupied frequencies span a band of width Δω &gt; 0, rotate away its midpoint. Until the phase arc spans π, every real part is at least cos(Δω|t|/2). Hence |t| ≥ 2 arccos(η)/Δω. Equality requires equal action at the two endpoints. A single frequency never passes by waiting. Article 30 treats a band and an energy cap together. A restricted spectrum can delay the first passage or prevent it altogether.</p>
+
+<h2 id="s4">One reconstructed electron, three minima</h2>
+<p>Keep one spin state of the fitted electron profile β<sub>1</sub> from the three lowest charged-lepton patterns. Its electric weight is −3 in thirds of the elementary charge. The mass fit supplies E<sub>0</sub> = m<sub>e</sub>C² ≈ 0.510999 MeV. The positive continuum branch in <i>The Schrödinger test</i> supplies the additional law ℏω(p) = √(E<sub>0</sub>² + C²p²). Use its scalar momentum representation with p = ℏk. We normalize over one spatial period without imposing physical walls.</p>
+<div class="eq">ω<sub>0</sub> = E<sub>0</sub>/ℏ ≈ 7.76344 × 10<sup>20</sup> s<sup>−1</sup>, L = C/ω<sub>0</sub> ≈ 0.386159 pm.</div>
+<p>Share one ℏ equally between p = 0 and p = 3m<sub>e</sub>C/4. Both terms have the same internal mass label. Their frequencies are ω<sub>0</sub> and 5ω<sub>0</sub>/4. The packet energy is 9E<sub>0</sub>/8. Adding the two phases gives</p>
+<div class="eq">|A(x,t)| = |cos((3x − Ct)/(8L))|.</div>
+<p>Choose η = 0 to test exact cancellation. The first zero requires |3x − Ct| = 4πL. The least d depends on which translations the comparison permits.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Allowed translations</th><th>One minimizing step</th><th>Least d</th></tr></thead>
+<tbody>
+<tr><td>All</td><td>x = 4πL/3, t = 0</td><td>4πL/3 ≈ 1.618 pm</td></tr>
+<tr><td>Future cone, |x| ≤ Ct</td><td>x = −πL, Ct = πL</td><td>2πL ≈ 2.426 pm</td></tr>
+<tr><td>Delay only</td><td>x = 0, Ct = 4πL</td><td>4πL ≈ 4.853 pm</td></tr>
+</tbody>
+</table></div>
+<p>Indeed |3x − Ct| ≤ 3d in general, ≤ 2d in the future cone and ≤ d at rest. Each row attains its bound. The cone condition is an extra restriction on the comparison. Requiring strictly subluminal motion would exclude the second row’s endpoint and leave an unattained infimum. The delay alone is about 1.619 × 10<sup>−20</sup> s. These are comparison scales for the chosen preparation.</p>
+<p>We can even check the occupied overlap at the first zero. In the scalar representation, average over a full spatial period using phase z = 3x/(4L). The initial and shifted magnitudes are √2|cos(z/2)| and √2|sin(z/2)|. Their product averages to 2/π. A detector that measures the full spinor density would require its own response calculation.</p>
+
+<h2 id="s5">Which minimum can a history use?</h2>
+<p>The pairing is continuous by dominated convergence and A(0) = 1. Even without a frequency bound, one fixed packet excludes a neighborhood of zero. If any step passes, intersect the closed passing set with the closed ball out to that step. Compactness in four coordinates gives a positive attained minimum. This proof also works after imposing closed history constraints on the translations, provided some step remains.</p>
+<p>Applying this bound to successive collapses requires the further premise that each successor passes for its previous packet. The axiom <strong>NEAREST</strong> selects a least passing step. If the choices are independent and each stage has passing steps, choosing a minimum at each stage is possible. Every choice minimizes exactly when each stage has only one passing length. Global history constraints can couple those choices. One must show that a minimizer extends to an allowed history or explicitly restrict the minimization to steps that do.</p>
+<p>The distinction matters even for two independent packets. If their joint overlap factorizes, two magnitudes of 0.7 give 0.49 together. A threshold of 0.5 admits the joint change although neither member passes alone. A test on a whole history cannot silently become a test on every particle.</p>
+<p>Even forbidding an intermediate passing configuration is weaker. For a pairing |cos Θ| with additive Θ, two passing phases have a difference whose absolute cosine is at least 1 − 2η². This exceeds η for η &lt; ½. Thus no passing step splits into two passing steps, although the electron’s third zero is three times as far along the same ray as its first. At η = ½ the phases π/3 and 2π/3 and their difference all pass.</p>
+
+<h2 id="s6">What another observer reads</h2>
+<p>Between stationary platforms integrate the holding acceleration from reader to source, W = ∫ <b>f</b>·d<b>r</b>. Write Γ = exp(−W/C²). In the model’s change of clock units, t becomes Γt, while frequencies, energies and the comparison speed divide by Γ. The shares, phases, d and the interval σ² = ‖x‖² − C²t² stay fixed. Holding C numerically fixed gives agreement for every step only for W = 0.</p>
+<p>For relative motion at one place put β = |v|/C, γ = 1/√(1 − β²) and K = γ(1 + β). The boost mixes the parallel displacement and Ct, leaving transverse coordinates alone. The triangle inequality applied to the boost and its inverse gives</p>
+<div class="eq">d/K ≤ d′ ≤ Kd.</div>
+<p>A pure delay reaches the upper end, a lightlike step along the motion the lower. For σ² ≠ 0 a boost can remove either space or time and attain the smallest reading √|σ²|. A packet with collinear wave vectors and a passing delay t also passes with a transverse shift of length C|t|. Its interval is zero and its boosted lengths approach zero. Each observer’s own class can still have a positive bound because energy and class membership change.</p>
+<p>In the model’s separate comparison with transported instruments, substitute γ = exp(|W|/C²), giving K = γ + √(γ² − 1). Factors multiply along a chain. Agreement on every step in all comparisons requires and follows from W = 0 and no relative motion between each pair.</p>
+<p>Finite W gives a finite positive conversion, including at a boundary defined by a finite value of W. A prescription that sends the source clock rate to zero instead makes the converted delay diverge for a fixed reader. A formal continuation to imaginary clock rates preserves the algebraic products Et and Ct but supplies no real clock reading there.</p>
+
+<h3>Do the shares travel with the phases?</h3>
+<p>Assume the mode’s energy and momentum <b>P</b> transform together, as do its frequency and wave vector. For ω &gt; 0 with C‖<i>k</i>‖ ≤ ω, divide the transformed energy by the transformed frequency.</p>
+<div class="eq">a′ − a = −v·(<b>P</b> − ak)/(ω − v·k).</div>
+<p>The denominator stays positive for every subluminal reader exactly under this dispersion condition. Every reader keeps that action exactly when <b>P</b> = ak. A continuous total action restricted to integers times one ℏ is constant on the connected velocity ball. Individual shares need more. In a finite list, group terms by V = C²k/ω. The distinct denominators in the sum force Σ(<b>P</b> − ak)/ω = 0 within each group, by partial fractions along a generic velocity direction. Singleton groups therefore keep their action. Opposite departures in a shared interior group can cancel. At ‖V‖ = C, nonnegative energy for every reader forces each departure inward or zero, leaving only zero.</p>
+<p>Continuous spectra admit another cancellation. In velocity coordinates take (<b>P</b> − ak)/ω = (∂₂h, −∂₁h, 0) for a smooth h supported strictly inside the velocity ball. Scale it small enough to keep C‖<b>P</b>‖ ≤ aω on a positive background. This field has zero divergence. Its integral against the gradient of −C² log(1 − v·V/C²) vanishes by parts, so the total stays fixed while individual shares vary.</p>
+<p>With unchanged shares and corresponding allowed sets, the bound by K transfers to the two minima. It does not identify their minimizers. Boost the electron example along x at C/3. The differences become γ(Δω − vΔk) = 0 and γ(Δk − vΔω/C²) = 1/(√2 L). No pure delay now passes. The shortest unrestricted shift is π√2 L, while the boosted image of the previous shortest shift has length 4π√2 L/3. Selecting the same event for every reader requires a rule for whose ranking applies.</p>
+
+<h2 id="s7">What would set a common scale?</h2>
+<p>Multiplying all frequencies and wave vectors by λ leaves Q fixed, multiplies E by λ and divides every corresponding step by λ. Scaling just the wave vectors shrinks a spatial step at fixed E if the dispersion condition is dropped. Even in a finite region an unbounded spectrum allows equal shares in two arbitrarily distant frequencies and hence arbitrarily short delays. Conversely a finite top frequency gives a band bound. These statements about the whole spectrum assume freedom to prepare such pairs.</p>
+<p>A uniform density bound ε<sub>max</sub> on the same positive phase energy and a uniform slice volume bound V<sub>max</sub> would give E ≤ ε<sub>max</sub>V<sub>max</sub>. Extending the result across all epochs requires uniform control there too. Conservation of a complete history alone supplies neither a packet cap nor a threshold.</p>
+<p>A separate route uses an integrable, nonnegative, unit-norm translated profile g with square-integrable derivatives in coordinates X = (x,Ct). Integrating its directional derivative along the translation and applying Cauchy–Schwarz gives</p>
+<div class="eq">2(1 − B) = ‖g − g<sub>s</sub>‖² ≤ ΔXᵀ H ΔX, H<sub>ab</sub> = ∫ ∂<sub>a</sub>g ∂<sub>b</sub>g d⁴X.</div>
+<p>If B ≤ η and H ≤ Λ²I, then d ≥ √(2(1 − η))/Λ. This requires a specified profile and consistent boundary treatment. It measures separation independently of the action argument.</p>
+<aside><p><strong>Decisive test.</strong> Fix the modes, the threshold and the allowed displacements independently. Verify that the observed change really translates the old coefficients. A shorter step than the corresponding bound would then challenge the comparison law. A reset that changes the coefficients, or a detector that reads only populations, asks a different question. Neither the elapsed time of a collapse nor the rate of an apparatus follows from the bound.</p></aside>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-minimum-step/collapse-minimum-step.html">Part IV · 36 · Published draft</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/collapse-minimum-step">Source files at d60a87e</a><a href="https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Minimum-Collapse-Step/">Earlier step argument</a><a href="https://physics.nist.gov/cgi-bin/cuu/Value?mec2mev">NIST · electron rest energy</a><h2>Related articles</h2><a href="../the-schrodinger-test/the-schrodinger-test.html">1.3 · The Schrödinger test</a><a href="../granularity/granularity.html">1.6 · Granularity</a><a href="../particle-reconstruction/Lepton-Frequencies-and-Lengths.html">4.3 · Lepton frequencies</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old36">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="08-collapse-velocity.html"><span>← Previous</span>8.8 · How a wave carries velocity</a><a href="10-granularity-the-grain.html"><span>Next →</span>8.10 · What the grain resolves</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

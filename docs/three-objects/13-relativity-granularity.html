@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare the same step on two clocks, then let each observer look for a step of their own."><title>Granularity for a moving observer · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.13 &nbsp; / &nbsp; 13 min read</div><h1>Granularity for a moving observer</h1><p class="desc">Compare the same step on two clocks, then let each observer look for a step of their own.</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>Give the wave two frequencies</a><a href="#s2"><b>02</b>Two places to put the second mark</a><a href="#s3"><b>03</b>What can register within a given time?</a><a href="#s4"><b>04</b>Whose clock sets the window?</a><a href="#s5"><b>05</b>Where does a signal cease to register?</a></nav><p class="lead">In its own frame a wave takes 0.638 picoseconds to become distinguishable from its starting state. A reader moving past at 60 per cent of the speed of light gets two answers, 0.797 picoseconds and 0.510 picoseconds. Both comparisons start at the same event. Where does each one end?</p>
+
+<h2 id="s1">Give the wave two frequencies</h2>
+<p>Take the neutral lepton in the particle reconstruction. Its electric winding is zero and it carries no colour. For either spin projection, the linked returns and the lowest allowed angular motion leave three independent directions. The fitted mass operator picks three mixtures of them. Use the first two mass modes, ν<sub>1</sub> and ν<sub>2</sub>, with the same spin projection.</p>
+<p>In frame B give both modes zero ordinary momentum. Share one unit of action ℏ = h/(2π) equally between them. This is an ideal spatially uniform preparation. A physical source would have to preserve coherence between the two energies. An ordinary flavour tag generally gives different weights and includes the third mode.</p>
+<p>Compare the wave with its initial state. At time t each mode contributes half its phase factor to the normalized overlap A. For rest energies E<sub>j</sub> and angular frequencies ω<sub>j</sub> = E<sub>j</sub>/ℏ,</p>
+<div class="eq">A<sub>B</sub>(0,t) = (e<sup>−iω₁t</sup> + e<sup>−iω₂t</sup>)/2<br>
+|A<sub>B</sub>(0,t)| = |cos[(ω<sub>2</sub> − ω<sub>1</sub>)t/2]|.</div>
+<p>Use exact cancellation as the test. The interference term 2 Re(e<sup>iα</sup>A) then vanishes for every relative phase α. The first zero comes when the faster mode gains half a turn. Take the reconstruction’s illustrative normal ordering, with a chosen lightest energy and a fitted difference of squared energies.</p>
+<div class="eq">E<sub>1</sub> = 10 meV, E<sub>2</sub>² − E<sub>1</sub>² = 75.37 meV²<br>
+E<sub>2</sub> ≈ 13.2427 meV, τ = h/[2(E<sub>2</sub> − E<sub>1</sub>)] ≈ 0.63768 ps.</div>
+<p>This is a comparison of two rest phases. Adding the same amount to both squared energies preserves the oscillation input and changes τ. A single mass mode would keep |A| = 1 forever.</p>
+
+<h2 id="s2">Two places to put the second mark</h2>
+<p>Let B move at velocity v past reader O. Work in one inertial region, with C the local speed of light, β = ‖v‖/C and γ = 1/√(1 − β²). Start the clocks together at the common origin. The local Lorentz transformation gives these pairs of position and time.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Comparison</th><th scope="col">Second mark in B</th><th scope="col">Second mark in O</th></tr></thead>
+<tbody>
+<tr><td>Follow B’s clock</td><td>(0, τ)</td><td>(γvτ, γτ)</td></tr>
+<tr><td>Stay beside O’s clock</td><td>(−vτ, τ)</td><td>(0, τ/γ)</td></tr>
+</tbody>
+</table></div>
+<p>The first row converts the same pair of events for any wave. The second works here because each mode in B has the same phase at every place at a given time. At O’s fixed position, B’s time is γt′, so A<sub>O</sub>(0,t′) = A<sub>B</sub>(0,γt′) when the action shares are preserved. The first zero arrives at τ/γ. The reciprocal factor also occurs in longitudinal length contraction.</p>
+<p>At 0.60 C, γ = 1.25. O assigns 0.79710 ps and a separation of 143.38 μm to the original events. At O’s own position the zero occurs at 0.51015 ps. A comparison allowed only along the particle’s path excludes the second answer.</p>
+<div class="tool"><span class="tag">Try the calculation</span><h3>Change the observer, keep the preparation</h3><p>The body has two equally weighted modes with zero spatial wave vectors and different frequencies in its own frame. Its first zero occurs at proper time τ. Now move the reader.</p><div class="controls"><label for="speed">Relative speed v/C</label><output id="speedOut" for="speed">0.60</output></div><input id="speed" type="range" min="0" max="99" step="1" value="60"><div class="buttons"><button type="button" data-set="speed" data-val="0">At rest</button><button type="button" data-set="speed" data-val="60">0.60 C</button><button type="button" data-set="speed" data-val="80">0.80 C</button></div><div class="results" aria-live="polite"><div>Same two events<strong id="world">1.250 τ</strong></div><div>Reader’s fixed place<strong id="local">0.800 τ</strong></div><div>Distance between events<strong id="length">0.750 Cτ</strong></div></div><p class="help">The fixed-place comparison uses an ideal spatially uniform packet. A momentum spread changes that comparison. The distance belongs to the original events as seen by this reader.</p><noscript>The initial numbers are shown. Enable JavaScript in a browser to change the inputs.</noscript></div>
+
+<h3>What survives the change of frame?</h3>
+<p>For a general free packet use action shares w<sub>j</sub> summing to one. Angle brackets denote their weighted mean, including integrals for continuous spectra. In the proposed phase description,</p>
+<div class="eq">θ<sub>j</sub> = k<sub>j</sub>·x − ω<sub>j</sub>t, A = ⟨e<sup>iθ</sup>⟩<br>
+E = Q⟨ω⟩, P = Q⟨k⟩, S = Et − P·x = −Q⟨θ⟩.</div>
+<p>Translation preserves the action Q, energy E and momentum P in a given frame. Transform each wave vector and frequency together with the step. Each phase stays fixed. With unchanged mode actions, so do A, S and the phase variance when finite. The spacetime interval is invariant independently. For the first row with P = 0 in B,</p>
+<div class="eq">E′ = γE, P′ = γEv/C²<br>
+E′t′ = γ²Eτ, E′t′ − P′·x′ = Eτ.</div>
+<p>The spatial term accounts for the entire excess. The mode assumption holds when each mode of action a has energy aω and momentum ak transforming as a four-vector with the same boost as (ω,k). Conservation of the total alone allows compensating changes in individual shares, as the minimum-step calculation showed.</p>
+<p>Suppose only ⟨k⟩ = 0 in B. Now ω′<sub>j</sub> = γ(ω<sub>j</sub> + v·k<sub>j</sub>). Under C‖k<sub>j</sub>‖ ≤ ω<sub>j</sub> these frequencies remain nonnegative. Their mean is γ⟨ω⟩, so the lower bound π/(2⟨ω⟩) on a delay to zero divides by γ. The actual first zero can behave quite differently. Opposite wave vectors with one frequency never cancel by waiting in B. A boost along them splits their frequencies and equal shares can then cancel.</p>
+
+<h2 id="s3">What can register within a given time?</h2>
+<p>In this model every collapse covers the entire observable universe within the observer’s causal boundary, over all times from −∞ to +∞. A proposed registration compares a configuration with its predecessor. The interval between the compared events on O’s clock is its window. Write T<sub>O</sub> for the supremum of these intervals. The extent of the history fixes neither that number nor the duration of an experiment.</p>
+<p>First require a zero at one place within the window. For u ≥ 0 the elementary inequality cos u ≥ 1 − 2(u + sin u)/π gives the bound. Average it at u = ω|t|. At a zero the mean cosine and sine both vanish. With Q ≥ ℏ,</p>
+<div class="eq">E|t| ≥ πQ/2 ≥ h/4<br>
+E ≤ E<sub>cap</sub> ⇒ |t| ≥ h/(4E<sub>cap</sub>)<br>
+|t| ≤ T<sub>O</sub> ⇒ E ≥ ε<sub>O</sub> = h/(4T<sub>O</sub>).</div>
+<p>Thus an energy cap bounds the delay and a time window bounds the energy. The ratio E<sub>cap</sub>/ε<sub>O</sub> measures the window in units of the delay bound. Equal shares at 0 and π/T<sub>O</sub> attain the energy bound for Q = ℏ if both modes and the endpoint are admitted. In a positive spectrum reaching down towards zero it can be an infimum.</p>
+<p>For the neutrino pair set T<sub>B</sub> = τ. The general floor gives 1.62137 meV, yet the packet carries 11.62137 meV. Remove the common phase at ω<sub>1</sub> before applying the inequality. The stronger statement is (E − Qω<sub>1</sub>)τ ≥ πQ/2. The pair attains equality. Its extra 10 meV contributes to energy while leaving the cancellation time unchanged.</p>
+
+<h3>How much cancellation is enough?</h3>
+<p>Allow |A| ≤ η ≤ η<sub>max</sub> &lt; 1. For unrestricted nonnegative frequencies the sharp constant in E|t| ≥ κ(η)Q comes from the two-mode optimization in <i>Granularity and the unit of action</i>. With p the smaller share,</p>
+<div class="eq">κ(η) = min<sub>(1−η)/2 ≤ p ≤ ½</sub> 2p arcsin √[(1 − η²)/(4p(1 − p))]<br>
+κ(0) = π/2, ε<sub>O</sub> = κ(η<sub>max</sub>)ℏ/T<sub>O</sub>.</div>
+<p>The earlier estimates bound κ between (1 − η)/M and π(1 − η)/2, with M = max<sub>u &gt; 0</sub> (1 − cos u)/u ≈ 0.72461. The lower estimate exceeds 5(1 − η)/4. The upper uses phase separation π and beats equal shares for 0 &lt; η &lt; 1. As η tends to one the floor vanishes. An unlimited window also loses the floor when frequencies can scale freely. Multiplying them by λ preserves Q, multiplies E by λ and divides every passing delay by λ.</p>
+<aside><strong>The position matters.</strong> At zero overlap, allowing ‖x‖ ≤ C|t| while bounding time alone gives h/(8T<sub>O</sub>) under the dispersion condition. Allow arbitrary positions and a purely spatial shift can pass at zero delay. <i>A grain in space and time</i> explains why these tests differ.</aside>
+
+<h2 id="s4">Whose clock sets the window?</h2>
+<p>Let stationary clocks at O and P run at positive rates f<sub>O</sub> and f<sub>P</sub> against reference A. Under the model’s clock conversion P assigns O’s window and energy floor the values</p>
+<div class="eq">T<sub>O→P</sub> = (f<sub>P</sub>/f<sub>O</sub>)T<sub>O</sub>, ε<sub>O→P</sub> = (f<sub>O</sub>/f<sub>P</sub>)ε<sub>O</sub>.</div>
+<p>A reader passing O locally assigns γ times O’s energy to a threshold treated as a rest energy. For the same events the invariant action includes the spatial term above. To compare what two detectors themselves register, set φ = f/γ, the rate of each detector’s clock against A. Hold κ and the rates fixed.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">What fixes the window?</th><th scope="col">Local duration</th><th scope="col">Local energy floor</th></tr></thead>
+<tbody>
+<tr><td>Same events separated by t on A</td><td>φt</td><td>κℏγ/(ft)</td></tr>
+<tr><td>Identical calibrated detector periods</td><td>T★</td><td>κℏ/T★</td></tr>
+<tr><td>Light travel time d from each receiver’s registration edge, timed by A</td><td>φd</td><td>κℏ/(φd)</td></tr>
+</tbody>
+</table></div>
+<p>In the first row φε is common. In the second ε is common. For unequal rates both cannot hold at a positive floor. The third proposal needs a self-consistent edge. It gives a common φε exactly for equal d and a common ε exactly for equal φd. Following each packet back to its own last collapse supplies no general upper bound on that gap.</p>
+
+<h3>If the events form one sequence</h3>
+<p>Suppose the compared events belong to a common sequence with successive intervals t<sub>k</sub> on A. O reads a stretch of whole ticks as Σ<sub>k</sub> φ<sub>O</sub>(k)t<sub>k</sub>, using each tick’s mean clock rate. For constant φ and 0 &lt; t<sub>min</sub> ≤ t<sub>k</sub> ≤ t<sub>max</sub>, the first sum reaching T★ overshoots by less than φt<sub>max</sub>. Exact agreement requires φ = T★/Σ t<sub>k</sub>. A fixed sequence allows only countably many such rates because the starting index and number of ticks specify each sum.</p>
+<p>Comparing consecutive joint configurations uses one tick. Take exact cancellation with no spatial displacement. If a member must also cancel individually at that tick, its registration requires</p>
+<div class="eq">E<sub>O</sub> ≥ ε<sub>O</sub>(k) = h/[4φ<sub>O</sub>(k)t<sub>k</sub>]<br>
+ε<sup>A</sup>(k) = φ<sub>O</sub>(k)ε<sub>O</sub>(k) = h/(4t<sub>k</sub>).</div>
+<p>Here ε<sup>A</sup> expresses the bound per reference tick. Take the supremum of local durations only over ticks where O registers. For a finite product of independent overlaps the earliest member zero sets the first joint zero, t<sub>k</sub> = min<sub>j</sub>(τ<sub>j</sub>/φ<sub>j</sub>) at constant rates. Only members cancelling then pass individually. If every member counts whenever the joint wave cancels, even a member of arbitrarily low energy can count.</p>
+<p>Let b be the smaller of the mean and standard deviation of angular frequency, both finite. The mean bound above and the phase variance bound Var(ωτ) ≥ π²/4 at cancellation give τ ≥ π/(2b). The next article derives both bounds for a joint wave.</p>
+<div class="eq">Product with equal action numbers ε<sup>A</sup>(k) ≤ ℏ max<sub>j</sub>(φ<sub>j</sub>b<sub>j</sub>)<br>
+Mixture weighted by action ε<sup>A</sup>(k) ≤ ℏb<sub>joint</sub>.</div>
+<p>For the direct-sum mixture compute b<sub>joint</sub> after scaling each frequency by its member’s clock rate. A joint zero need never occur. These formulas assume a first zero exists and sets the tick.</p>
+
+<h2 id="s5">Where does a signal cease to register?</h2>
+<p>Suppose propagation multiplies all frequencies and the energy E<sub>0</sub> of a signal by s &gt; 0, preserving mode actions. Its first passing delay t<sub>q</sub> becomes t<sub>q</sub>/s. If any passing delay through T<sub>P</sub> suffices, the exact test is</p>
+<div class="eq">t<sub>q</sub>/s ≤ T<sub>P</sub> ⇔ E<sub>0</sub>s ≥ E<sub>0</sub>t<sub>q</sub>/T<sub>P</sub> ≥ ε<sub>P</sub>.</div>
+<p>Testing the floor alone suffices only at the optimal product. A specified tick also requires a match at that instant. For a stationary sender of rate σ and a ray arriving along unit direction n, use s = σc<sub>P</sub>/φ<sub>P</sub> with c<sub>P</sub> = 1 − v<sub>P</sub>·n/C. A common stretch t then requires</p>
+<div class="eq">E<sub>0</sub>σc<sub>P</sub> ≥ κℏ/t.</div>
+<p>Stationary receivers share this limiting sender rate at each energy. Motion changes the direction factor. With identical local windows instead, receivers with equal direction factors share a limiting rate exactly for equal φ. In the model this means zero net work integral ∫ <b>f</b>·d<b>r</b> between their clocks, including changes of motion.</p>
+<p>For head-on light γ(1 + β) grows without bound as β approaches one. A cap on emitted energy must name the sender’s frame. A massive packet can use its rest frame. A single light ray has none.</p>
+<p>A detector limit leaves the ray’s path and fractional redshift intact. General relativity’s causal horizons concern which signals can arrive. A frequency-dependent registration edge answers a separate question and never sets the model’s causal boundary. A compulsory shared tick would add a timing rule beyond the usual quantum description of an apparatus and its coupling.</p>
+
+<h3>A test with matched detectors</h3>
+<p>Pound and Rebka’s iron-57 experiment found a gravitational shift 1.05 ± 0.10 times the prediction. It located a resonance peak. The proposed test needs the <em>lowest</em> registrable energy. Compare identical detectors at different rates, controlling source spectra, direction, losses and ordinary detector noise. Does the local cutoff stay constant or scale as γ/f? The second outcome would challenge local position invariance if the cutoff were an intrinsic detector property.</p>
+<p>The product rule suggests a further test. Change a distant member’s spectrum and look for a change in registration times before light could connect the changes. A consistent proposal must also explain how it prevents controllable signalling. No such effect or universal cutoff is established here. A single registration of energy E gives only T<sub>O</sub> ≥ κℏ/E. Conservation has yet to select a window.</p>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/relativity-granularity/SPEC.md">Part IV · 40 · Specification</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/relativity-granularity">Source files at d60a87e</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/object-granularity/derive/DERIVE-WINDOW-T.md">Time windows</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/object-granularity/derive/DERIVE-EPSILON-FLOOR.md">Registration floor</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/object-granularity/derive/DERIVE-FOUR-DISTANCE.md">Comparing intervals</a><a href="https://doi.org/10.1103/PhysRevLett.4.337">Pound &amp; Rebka · gravitational frequency shift</a><h2>Related articles</h2><a href="../the-schrodinger-test/the-schrodinger-test.html">1.3 · The Schrödinger test</a><a href="../granularity/granularity.html">1.6 · Granularity</a><a href="../particle-reconstruction/Lepton-Frequencies-and-Lengths.html">4.3 · Lepton frequencies</a><a href="../particle-reconstruction/Standard-Model-Reconstruction.html">4.6 · Matter reconstruction</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old40">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="12-units-distance-velocity.html"><span>← Previous</span>8.12 · Units of distance and velocity</a><a href="14-relativity-collapse.html"><span>Next →</span>8.14 · One collapse, several clocks</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(function(){
+const el=id=>document.getElementById(id), val=id=>+el(id).value, put=(id,v)=>{el(id).textContent=v},pct=x=>+(100*x).toFixed(3)+'%',bar=(id,x)=>{el(id).style.width=(x*100)+'%'};
+function render(){
+{
+let b=val('speed')/100,g=1/Math.sqrt(1-b*b);
+put('speedOut',b.toFixed(2));put('world',g.toFixed(3)+' τ');put('local',(1/g).toFixed(3)+' τ');put('length',(b*g).toFixed(3)+' Cτ');
+}
+}
+document.querySelectorAll('.tool input').forEach(e=>e.addEventListener('input',render));
+document.querySelectorAll('button[data-set]').forEach(b=>b.addEventListener('click',()=>{el(b.dataset.set).value=b.dataset.val;render()}));
+render();
+})();
+</script></body></html>

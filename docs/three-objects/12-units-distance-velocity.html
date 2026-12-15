@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Which scales follow from the equations and which have to be measured?"><title>Units of distance and velocity · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.12 &nbsp; / &nbsp; 12 min read</div><h1>Units of distance and velocity</h1><p class="desc">Which scales follow from the equations and which have to be measured?</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>How many readings set the scale?</a><a href="#s2"><b>02</b>Reconstruct the electron’s length</a><a href="#s3"><b>03</b>What would fix an internal speed?</a><a href="#s4"><b>04</b>Does a unit give a least step?</a><a href="#s5"><b>05</b>Will two kinds of clock keep their ratio?</a></nav><p class="lead">During one full turn of an electron’s phase at rest, light travels about 2.43 picometres. Have we measured a path that long inside the electron? We can get the number from a single mass measurement. Let’s try to reconstruct the path.</p>
+
+<h2 id="s1">How many readings set the scale?</h2>
+<p>Imagine that overnight every length doubles, including your ruler. Every duration doubles, including the tick of your clock. Every energy halves. In the morning your desk still measures the same number of rulers. Light crosses it in the same number of ticks. Even the product of an energy and a time, called an action, stays the same.</p>
+<p>Let L, T and E denote positive reference scales of length, time and energy. Fix an action s and a speed C. The model takes the action unit s = ℏ = h/(2π) from Planck’s constant h and identifies C with the locally measured speed of light. Solving the two equations leaves one free choice.</p>
+<div class="eq">ET = s, L/T = C<br>(L, T, E) = (L, L/C, sC/L).</div>
+<p>We can still change (L, T, E) to (dL, dT, E/d) for any d &gt; 0. Every ratio of quantities that scale alike survives, however many comparisons we collect. This argument requires that the rescaled description remains admissible. An independently calibrated instrument held fixed through the change would already supply extra information.</p>
+<p>We can test any proposed third reading. Let a, b and c be the powers of length, time and energy in its dimensions. If the calibration supplies a fixed positive dimensionless factor φ, the reading is</p>
+<div class="eq">y = φ L<sup>a</sup>T<sup>b</sup>E<sup>c</sup> = φ s<sup>c</sup>C<sup>c−b</sup>L<sup>a+b−c</sup>.</div>
+<p>A positive y fixes exactly one positive L if a + b − c ≠ 0. If the exponent vanishes, the reading tests the other inputs while leaving L free. A second speed fails this test. A frequency passes it. Once all three units are fixed, a fourth reading can test a calibration or determine an unknown coefficient.</p>
+
+<h3>Register one vibration</h3>
+<p>Identify the particle, its mode, what the instrument reads and the numerical factor relating that reading to a unit. For a pure mode the energy route requires a known action. Each row shows a different way of finishing the calibration.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Reading</th><th scope="col">Calibration</th><th scope="col">Length unit</th></tr></thead>
+<tbody>
+<tr><td>Length</td><td>y = φL</td><td>y/φ</td></tr>
+<tr><td>Period</td><td>y = φT</td><td>Cy/φ</td></tr>
+<tr><td>Energy</td><td>y = φE</td><td>φsC/y</td></tr>
+</tbody>
+</table></div>
+<p>Any three positive readings of action, speed and the selected quantity give exactly one triple. Vary any one reading while keeping the other two fixed. The solution still exists and must change. This proves independence and the need for each member of this particular set. The SI uses the same dimensional choices through h, the speed of light and the caesium-133 reference frequency.</p>
+<aside><p><strong>Where the argument starts.</strong> Suppose a sound derivation fixes a size and every chain of prerequisites ends. Repeat it after rescaling. If the conclusion fails, at least one prerequisite fails. Follow the failures back to an input. If all inputs except observations survive the rescaling, that input must be an observation. A convention can equally well assign a number to a unit. Connecting it to a prepared vibration still takes a physical calibration.</p></aside>
+
+<h2 id="s2">Reconstruct the electron’s length</h2>
+<p>The particle reconstruction uses three independent spin-½ patterns with the same electric weight −3 and no colour. The fitted electron is one mixture. Its measured rest energy E<sub>e</sub> ≈ 510998.95069 eV sets the time phase exp(−iE<sub>e</sub>t/ℏ). Choose one radian as the reference turn. With the energy row at φ = 1,</p>
+<div class="eq">ω<sub>e</sub> = E<sub>e</sub>/ℏ ≈ 7.76344 × 10<sup>20</sup> rad/s<br>T = 1/ω<sub>e</sub> ≈ 1.28809 × 10<sup>−21</sup> s<br>L = CT ≈ 0.386159 pm, 2πL ≈ 2.42631 pm.</div>
+<p>The full cycle uses φ = 2π in the period row and gives the same L. The two lengths are the reduced and ordinary Compton lengths. The electron’s ordinary spatial momentum is zero in this calculation. Its rest phase alone supplies no observable tick against which we could time an internal journey.</p>
+
+<h3>Try to fit the electric circle</h3>
+<p>A full electric turn from θ = 0 to 2π takes the factor exp(3iθ) through three cycles. On a circle of radius R<sub>E</sub>, the spacing along the circuit is 2πR<sub>E</sub>/3. If this direction alone accounted for the frequency at speed v, we would infer R<sub>E</sub> = 3v/ω<sub>e</sub>. But the same wave also responds to spin rotations.</p>
+<p>Test a specific wave equation from the lepton reconstruction. Use a round spin factor of scale R<sub>S</sub>, a separate electric circle and one speed v. Apply the Hodge equation to the three directional patterns with no colour response. On this product metric the spin terms in squared wave number are 3/(4R<sub>S</sub>²) twice and 9/(4R<sub>S</sub>²) once. An electric weight n adds n²/R<sub>E</sub>² to each. Multiplying by v² gives squared angular frequency. Compare the lower charged level with its neutral counterpart of angular frequency ω<sub>N</sub>.</p>
+<div class="eq">ω<sub>N</sub>² = 3v²/(4R<sub>S</sub>²)<br>ω<sub>e</sub>² = ω<sub>N</sub>² + 9v²/R<sub>E</sub>².</div>
+<p>At fixed v this branch requires R<sub>E</sub> &gt; 3v/ω<sub>e</sub> for finite spin scale. Every larger electric radius admits a positive spin scale. Now subtract the neutral equation and solve both.</p>
+<div class="eq">R<sub>S</sub>/v = √3/(2ω<sub>N</sub>), R<sub>E</sub>/v = 3/√(ω<sub>e</sub>² − ω<sub>N</sub>²).</div>
+<p>These are times. For illustration, choose ℏω<sub>N</sub> = 10 meV and v = C. The candidate scales are 17.09 μm and 1.15848 pm per radian respectively. The neutral energy is a trial value. Mixing gives no unique neutral mass partner to the electron.</p>
+<p>There is a stronger objection to using this pair as a standard. The repeated lower level would give two charged leptons equal masses. In the directional fit the squared-energy matrix at electric weight n is instead</p>
+<div class="eq">K<sub>n</sub> = N + (n²/9)(D − N).</div>
+<p>Here D contains the three squared charged energies on its diagonal and N is the neutral squared-energy matrix in the same basis. Substitution gives D at −3 and N at zero. The fit supplies different responses to one electric gradient. Both matrices already carry energy squared. Recovering their input spectra cannot independently calibrate a radius.</p>
+
+<h2 id="s3">What would fix an internal speed?</h2>
+<p>Keep the outside rulers fixed this time. Multiply every internal radius and v by d. The charged and neutral frequencies in the Hodge calculation stay fixed. All angular windings and every time phase remain unchanged. The seven earlier internal spaces each allowed this change wherever only speed divided by size entered. A common rescaling suffices here.</p>
+<p>For a known mode law ω = αv/r, an independent size r and frequency ω on the same mode give v = rω/α. For positive harmonic m, a fixed-end interval of length r has α = mπ and a periodic circle of radius r has α = m. Applying either formula to a joint wave requires the other directional contributions to be known. No such independent internal measurement appears in the reconstruction. Even a bound v ≤ C allows every smaller positive value after rescaling.</p>
+<p>One could impose a wave law with the same propagation speed in every ordinary and internal direction. Testing its highest derivative terms one direction at a time would then give v = C in each, provided their rulers were already identified. A single equation with separate speed coefficients has no such implication.</p>
+
+<h2 id="s4">Does a unit give a least step?</h2>
+<p>For signed velocity V the reading β = V/C is zero in the frame that sees the body stopped. Light travelling in the positive direction reads 1. For a massive mode of definite momentum the local moving-clock and energy laws give γ = 1/√(1 − β²) and H = γE<sub>rest</sub>. Its energy is finite at every |β| &lt; 1 and diverges at the limit. This argument bounds motion through ordinary space.</p>
+<p>In this model collapse acts on the entire observable universe within the causal boundary at all times from −∞ to +∞. Preserving every phase at every time under the internal rescaling shows why this domain alone cannot distinguish the speeds. A displacement Δt along a history counts as a length C|Δt| on the observer’s rulers. It says nothing about how long collapse takes.</p>
+<p>The packet test in <i>The minimum collapse step</i> requires a further comparison. For a translated packet of positive action Q and phase energy H, require coherent overlap at most η &lt; 1 and modes satisfying C‖k‖ ≤ ω. The bound from the phase change gives</p>
+<div class="eq">‖Δx‖ + C|Δt| &gt; (1 − η)QC/H.</div>
+<p>A positive action minimum, finite energy cap and threshold bounded away from one would give a common positive bound. Choosing a unit supplies none of these. On a circle supporting translations, replace C by the internal speed v under the corresponding dispersion condition. The separate length and time bounds then have ratio v. For modes travelling one way with ω = vk the phases depend only on Δx − vΔt, so even the least passing steps on the two axes have that ratio when they exist. Opposite directions can spoil it. Equal shares at k and −k with one frequency cancel after a shift π/(2|k|) and never cancel by waiting.</p>
+
+<h2 id="s5">Will two kinds of clock keep their ratio?</h2>
+<p>Compare stationary platforms with clock rate f &gt; 0 relative to a reference A, with f(A) = 1. In the model a local energy H on the platform becomes fH in A’s units, and a local duration Δτ becomes Δτ/f. Their product is unchanged. Given the duration rule, preserving any one nonzero product forces the energy factor f. If local rulers assign length √g(u,u) per coordinate unit along u, light covers Cf/√g(u,u) coordinate units per unit of A’s time. The local speed remains C. A moving reference clock passing the platform at speed |V| ticks at f/γ against A. Its centre’s energy has the separate factor γ in the platform frame.</p>
+<p>Choose clock type j as the reference, with constant local rest mass by convention. At a fixed time hold a probe of kind k at rest. Let μ<sub>k</sub> be its positive local rest mass and w<sub>k</sub> the holding force per unit mass. For a small displacement, equate the change in the probe’s energy to the holder’s work in A’s units.</p>
+<div class="eq">C²∇(fμ<sub>k</sub>) = fμ<sub>k</sub>w<sub>k</sub>.</div>
+<p>Divide by fμ<sub>k</sub> and subtract the equation for type j. The common clock factor drops out. For ρ = μ<sub>k</sub>/μ<sub>j</sub> the result along any smooth path of positive rates is</p>
+<div class="eq">ln[ρ(B)/ρ(A)] = ∫<sub>A</sub><sup>B</sup> (w<sub>k</sub> − w<sub>j</sub>)·dr / C².</div>
+<p>Suppose each clock ticks with a pure mode of fixed action J carrying a fixed share p of its rest energy. Then ω = pμC²/J. Their frequency ratio is a constant times ρ, so it stays the same between A and B exactly when the integral vanishes. Equal holding forces per unit mass everywhere are necessary and sufficient for agreement throughout a connected open region. Cancellation along one path only checks its ends.</p>
+<p>Indeed, choose any smooth positive ρ. Multiplying μ<sub>j</sub> by ρ and adding C²∇ ln ρ to w<sub>j</sub> solves the same balance. Scaling mode energy and frequency together keeps its action. Both constant and varying ratios solve these equations. If ρ depends on relative positions, a common translation leaves the energy unchanged and the arrangement can take the opposite force. An actual coupling remains to be established.</p>
+<p>Time vibration k against instrument j and put d = ρ(A)/ρ(B). Its period fixes the local reference triple at B as (dL, dT, E/d). Converting its time and energy back to A gives dT/f(B) and f(B)E/d. The local numbers agree precisely for d = 1. The converted time and energy agree precisely for d = f(B). Under the law ω = αv/r with fixed α, the internal size ratio r(B)/r(A) is d times v(B)/v(A).</p>
+<p>The earlier gravitational receiver gives a possible test. Its proposed frequency is proportional to √(1 + λh<sub>e</sub>), where h<sub>e</sub> is the tide projected along its axis. With fixed baseline frequency and positive radicand, it drifts against an unaffected clock exactly when λh<sub>e</sub> changes. The coupling λ is unknown, and the static balance gives no general law of change in time.</p>
+
+<h3>A ruler at the source</h3>
+<p>Even with calibrated clocks, a distant ruler presents one more problem. In flat space a transverse rod centred at distance D and spanning angle θ has length 2D tan(θ/2). With no losses, an isotropic point source there of known luminosity P gives flux F = P/(4πD²). Without that calibration, doubling D and the rod length while quadrupling P leaves both observations unchanged. A general reconstruction needs the spreading of rays, the source’s rulers and the conversion of its clock. Until then an inferred astronomical radius carries the assumptions of the distance model that supplied it.</p>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/units-distance-velocity/units-distance-velocity.html">Part IV · 39 · Published draft</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/units-distance-velocity">Source files at d60a87e</a><a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Fundamental-Units-of-Distance-and-Velocity/">Earlier units article</a><h2>Related articles</h2><a href="../spin-paths-and-mass/spin-paths-and-mass.html">1.2 · Spin, paths and mass</a><a href="../the-schrodinger-test/the-schrodinger-test.html">1.3 · The Schrödinger test</a><a href="../particle-reconstruction/Lepton-Frequencies-and-Lengths.html">4.3 · Lepton frequencies</a><a href="../particle-reconstruction/Standard-Model-Reconstruction.html">4.6 · Matter reconstruction</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old39">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="11-geometry-baryon-constraints.html"><span>← Previous</span>8.11 · Baryon number and the colour singlet</a><a href="13-relativity-granularity.html"><span>Next →</span>8.13 · Granularity for a moving observer</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

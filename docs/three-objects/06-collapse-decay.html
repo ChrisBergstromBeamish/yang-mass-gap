@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Which combinations can leave as complete particles? A possible decay still needs a rate."><title>Decay and the outgoing particles · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.6 &nbsp; / &nbsp; 14 min read</div><h1>Decay and the outgoing particles</h1><p class="desc">Which combinations can leave as complete particles? A possible decay still needs a rate.</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>Same quarks, different energy</a><a href="#s2"><b>02</b>When do the pieces make two particles?</a><a href="#s3"><b>03</b>What fraction of the wave can split?</a><a href="#s4"><b>04</b>Follow the survivor through a second opportunity</a><a href="#s5"><b>05</b>How long does the parent live?</a><a href="#s6"><b>06</b>Which observations can tell the difference?</a></nav><p class="lead">A proton and its short-lived relative, the Δ⁺, have the same three valence quarks. Yet the Δ⁺ can leave a proton and a neutral pion flying apart. Where does the energy for the pion come from? How long does the parent last?</p>
+
+<p>In this model a decay is the first collapse that leaves the parent as two or more complete, separated particles. We call them daughters. Geometry supplies possible waves. Granularity restricts the complete outcomes. We still need the wave that reaches each outcome and the times when a split can occur.</p>
+
+<aside><strong>Scope of Collapse.</strong> Each collapse applies to the entire observable universe within the causal boundary for all time, from −∞ to +∞. A single outcome specifies a whole history. We read the parent’s age and the daughter tracks within that history. The number of opportunities for decay on the parent’s clock is a separate question.</aside>
+
+<h2 id="s1">Same quarks, different energy</h2>
+
+<p>Put the two up quarks first and the down quark last. At spin projection +½, use the order ↑↑↓, ↑↓↑, ↓↑↑. The ground-state spin assignments of Section 5 give two perpendicular rows.</p>
+
+<div class="eq">Proton (2, −1, −1)/√6  Δ⁺ (1, 1, 1)/√3</div>
+
+<p>The rows have total spin ½ and 3/2 respectively. Lowering the aligned three-spin state once gives the symmetric row. Its dot product with the proton row vanishes because 2 − 1 − 1 = 0. Changing the relative signs and sizes leaves the electric winding intact. With n = 3Q/e, the three quarks give 2 + 2 − 1 = 3 in either row. The pion adds a quark and an antiquark with zero net flavour. The spin calculation alone gives no energy for that pair.</p>
+
+<p>Use the Particle Data Group inputs in Article 5.2, in MeV of rest energy. The proton and neutral pion values are rounded. The nominal 1232 MeV is a guide from the Breit–Wigner description of a broad resonance across charge states. For free daughters at large separation the nominal energy release is</p>
+
+<div class="eq">1232 − 938.272 − 134.977 = 158.751 MeV.</div>
+
+<p>So about 159 MeV can go into motion. Even using a pole energy near 1210 MeV leaves about 137 MeV. An isolated ground-state proton would fall short of the same threshold by 134.977 MeV. This excludes one channel. Proving stability requires checking every split.</p>
+
+<h2 id="s2">When do the pieces make two particles?</h2>
+
+<p>Give each piece of the outgoing wave a place in ordinary space at a common comparison time. Suppose Geometry tells us, symmetrically, which pairs are far enough apart. Join every pair that is still too close. If A touches B and B touches C, all three belong together even when A and C are far apart.</p>
+
+<p>Every piece belongs to exactly one connected group. Any division into mutually separated groups must keep both ends of each link together, hence every chain. The connected groups are therefore the finest such division. With k groups, each nonempty proper union is apart from the rest, giving 2<sup>k</sup> − 2 choices of a side. A split requires k ≥ 2.</p>
+
+<p>For compact packets the smallest ruler distance between their supports is one possible test. Two intervals of radius a whose centres are distance d apart have gap max(0, d − 2a). Waves with long tails need another criterion. For example, a specified interaction cannot trigger again if the integral of its future overlap rate falls short of the action still required. This excludes one interaction. Whether a single separation distance exists remains open. A detector may resolve two tracks long after their common vertex.</p>
+
+<h3>Each daughter must carry a complete wave</h3>
+
+<p>In the proposed separate-output test, each outgoing particle must pass its own return tests even when the daughters remain entangled, with a place, motion and all relevant internal readings. Spatial separation by itself does not prove that independent return condition. Different particles may both carry spin. In neutron decay the proton, electron and antineutrino each have a spin assignment. Giving all the spin content to just one daughter would miss this possibility.</p>
+
+<p>The earlier description gave each internal space a landing place. The present geometry links three spin directions, eight colour directions and an electric angle. A proposed scalar quark wave of colour triality τ must satisfy n + τ ≡ 0 modulo three on the colour–charge return. For an up quark, 2 + 1 passes. A colour singlet with n = 2 fails. A third turn can be cancelled inside a complete wave. A distant particle cannot supply that cancellation if each daughter must return on its own.</p>
+
+<p>Cutting a coordinate out of a wave is different from producing another complete wave. On the round spin sphere in Hopf coordinates, an eigenmode independent of the base angle η would obey</p>
+
+<div class="eq">sec²η ∂²F/∂α² + csc²η ∂²F/∂β² = λF.</div>
+
+<p>The functions 1, sec²η and csc²η are linearly independent. Hence both second derivatives vanish and periodicity makes F constant. Other charts and product geometries can admit separate nonconstant modes. We must justify any ban on splitting coordinates independently of that example.</p>
+
+<h3>Keep the totals on every outcome</h3>
+
+<p>Apply the model’s conservation premises to the actual incoming wave, in one observer’s units, including every participant. Sum each additive reading over the pieces in each group, then over groups. That counts electric charge, signed baryon number and momentum exactly once. Energy also includes interactions between groups.</p>
+
+<div class="eq">E<sub>in</sub> = Σ<sub>i</sub> E<sub>i</sub> + Σ<sub>J, |J| ≥ 2</sub> B<sub>J</sub></div>
+
+<p>E<sub>i</sub> includes motion and all terms internal to group i. B<sub>J</sub> collects terms touching precisely the groups in J. For free daughters with no residual exchange the second sum vanishes. A parent at zero momentum can then give two daughters opposite recoil. An angular momentum check must include their orbital motion. A local charge transfer still needs a current to explain where the charge went.</p>
+
+<p>Binding can change the verdict. The earlier decay study uses about 0.782 MeV available for free neutron beta decay and about 2.225 MeV of deuteron binding. The corresponding deuteron channel to two protons, an electron and an antineutrino falls short by about 1.44 MeV. The whole nucleus sets the energy budget.</p>
+
+<h2 id="s3">What fraction of the wave can split?</h2>
+
+<p>Let K contain the complete outcomes that pass Granularity, conserve the totals and satisfy any least-step restriction. Write T for the splits in K. Use the response of Article 8.5 with nonnegative coordinate weights a<sub>i</sub> and positive physical volume factors v<sub>i</sub>. For a positive denominator the conditional chance of splitting is</p>
+
+<div class="eq">p = Σ<sub>i ∈ T</sub> a<sub>i</sub>v<sub>i</sub> / Σ<sub>i ∈ K</sub> a<sub>i</sub>v<sub>i</sub>.</div>
+
+<p>Add coherent contributions to the same result before squaring. For continuous positions integrate the squared joint wave over the complete, separated configurations with the physical measure. Include each channel’s population and each volume factor once. Two pieces can each land left or right with equal chances while always landing together, or always apart. Their separate distributions leave the split chance undetermined.</p>
+
+<p>An empty split set gives p = 0. To infer emptiness from p = 0 we need an extra premise, for example positive weight on every eligible split in a finite list. A wave present throughout ordinary space can still vanish in a particular internal channel or joint arrangement. Likewise p &lt; 1 needs a surviving option of positive weight after filtering. The spin analyser in Article 8.4 has two possible signs, each with one packet, so that experiment has p = 0.</p>
+
+<p>Let p₀ use the same weights with every v set to one. Write 1<sub>T</sub> for the indicator of a split. Taking averages with the reference probabilities gives</p>
+
+<div class="eq">p − p₀ = Cov₀(1<sub>T</sub>, v) / E₀[v].</div>
+
+<p>This follows by subtracting E₀[1<sub>T</sub>] from E₀[1<sub>T</sub> v]/E₀[v]. The split chance rises when the split options have above-average volume factors. A common stretch cancels. Positive factors preserve the zeros for fixed weights and options. Changing the wave or the separation test can change those zeros too.</p>
+
+<h2 id="s4">Follow the survivor through a second opportunity</h2>
+
+<p>Take three mutually exclusive outcomes. Suppose all three meet the return and balance tests. The labels recall the Δ⁺. The numbers illustrate the calculation and have no status as Δ⁺ measurements.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table class="many"><thead><tr><th scope="col">Outcome</th><th scope="col">a</th><th scope="col">v</th><th scope="col">av</th><th scope="col">Chance</th></tr></thead><tbody>
+<tr><th scope="row">W · One parent</th><td>12</td><td>1</td><td>12</td><td>3/5</td></tr>
+<tr><th scope="row">A · Proton and π⁰</th><td>3</td><td>2</td><td>6</td><td>3/10</td></tr>
+<tr><th scope="row">B · Neutron and π⁺</th><td>1</td><td>2</td><td>2</td><td>1/10</td></tr>
+</tbody></table></div>
+
+<p>Both splits carry charge +e and baryon number one. The reference split chance is 4/16 = ¼. With the displayed volumes it becomes 8/20 = ⅖. Of those that split, 6/8 = ¾ take channel A. Now suppose the parent survived.</p>
+
+<p><strong>Keep the magnitudes.</strong> If only the phases of these three outcome coefficients change, the same labels, measure and tests give p = ⅖ again. Survival through two opportunities is (⅗)² = 9/25.</p>
+
+<p><strong>Keep only the surviving component.</strong> Start the next interval with W alone. Turning its phase cannot restore either daughter amplitude. With unchanged tests the second split chance is zero. Survival through two opportunities remains ⅗.</p>
+
+<p><strong>Rebuild the outgoing wave.</strong> As one possible motion after that projection, rotate W towards a normalized combination of the two daughter modes. Use orthonormal modes with the physical measure already included, angular rate g and elapsed time d.</p>
+
+<div class="eq">W ↦ cos(gd) W + sin(gd) (√3 A + B)/2</div>
+<div class="eq">p(d) = sin²(gd), P(A | split) = ¾ when p(d) &gt; 0.</div>
+
+<p>Choosing sin²(gd) = ⅖ recovers the table. At small d the ratio p(d)/d approaches zero like g²d. Offering more frequent chances can slow decay if every survival resets the wave. A band of daughter frequencies can rebuild it differently. The geometry has yet to give that coupling, the update and the interval for the Δ⁺.</p>
+
+<h2 id="s5">How long does the parent live?</h2>
+
+<p>Start the parent clock at preparation. For each complete history let U be the age of its first split, or ∞ if none occurs. Suppose the opportunities are ordered, with finitely many in any finite interval, and earlier survival records remain consistent. Assume each survivor reaches the next opportunity. Let p<sub>k</sub> be the split chance at opportunity k among parents that reached it intact. The fraction S<sub>k</sub> still intact satisfies</p>
+
+<div class="eq">S₀ = 1, S<sub>k</sub> = S<sub>k−1</sub>(1 − p<sub>k</sub>), S<sub>n</sub> = ∏<sub>k=1</sub><sup>n</sup> (1 − p<sub>k</sub>).</div>
+
+<p>No independence is needed. A single phase reused unchanged at every opportunity could select exactly the same survivors each time. For distinct preparations compute survival within each and average the resulting curves. At age u use S(u) = Pr(U &gt; u), counting only opportunities through that age. Stability against decay means every reachable split chance vanishes. A long measured lifetime or a null search in one channel cannot establish exact stability.</p>
+
+<p>Assume p &gt; 0 stays constant even given the schedule. Write q = 1 − p. Summing q<sup>n</sup> from n = 0 gives a mean count 1/p. For d, r positive write u = (n + x)d with 0 ≤ x &lt; 1.</p>
+
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Opportunities</th><th scope="col">Survival at u</th><th scope="col">Mean lifetime</th></tr></thead><tbody>
+<tr><th scope="row">At d, 2d, 3d, …</th><td>q<sup>n</sup></td><td>d/p</td></tr>
+<tr><th scope="row">First delay uniform on [0,d], then every d</th><td>q<sup>n</sup>(1 − px)</td><td>d(1/p − ½)</td></tr>
+<tr><th scope="row">Poisson count of mean ru</th><td>exp(−rpu)</td><td>1/(rp)</td></tr>
+</tbody></table></div>
+
+<p>The first curve is a staircase. For p &lt; 1 it meets the exponential of rate −ln(q)/d at every step. The second averages over n or n + 1 chances. For the third, summing exp(−ru)(ruq)<sup>k</sup>/k! over k gives exp(−rpu). Independent Poisson starts on several internal sectors give a total rate Σ<sub>a</sub> r<sub>a</sub>p<sub>a</sub>. Coincident starts need a joint outcome.</p>
+
+<p>A wave’s oscillation frequency gives no schedule by itself. Even a trigger accumulating a steady overlap W₀ to action s takes d = s/W₀ only if it starts empty and stays ready. A finite upper bound on W₀ would impose a minimum delay. An exact Poisson clock allows arbitrarily short waits.</p>
+
+<h2 id="s6">Which observations can tell the difference?</h2>
+
+<h3>Measure both age and channel</h3>
+
+<p>For disjoint channels f, let p<sub>f,k</sub> be their shares per opportunity, summing to p<sub>k</sub>. The chance that the first split occurs at k in f is S<sub>k−1</sub>p<sub>f,k</sub>. Summing over k gives the eventual probability. Summing over channels gives 1 − S<sub>∞</sub>. Among splits at k the fraction is p<sub>f,k</sub>/p<sub>k</sub> whenever such splits occur. Constant shares give p<sub>f</sub>/p. If the table repeats, the chance of a first split into A at the second opportunity is (⅗)(3/10) = 9/50.</p>
+
+<p>Compare corrected daughter counts in successive equal bins of parent age. Exponential survival predicts a constant ratio of successive totals. The channel fractions can still vary. Assigning all early splits to A and all late ones to B can match the same integrated fractions as a fixed mixture. Neutron storage counts survivors, while a beam experiment counting decay protons also tests which losses yield that tag.</p>
+
+<h3>Compare clocks independently</h3>
+
+<p>MuLan counted positrons after stopping positive muons. Its 2013 analysis gives a fitted mean of 2.1969803 ± 0.0000021 (statistical) ± 0.0000007 (systematic) μs. In the Poisson example its reciprocal fixes rp. Doubling r and halving p gives the same curve. A measured mean alone cannot identify either number.</p>
+
+<p>Using the proposed clock conversion, let f be the local platform clock rate relative to reference time t and γ the motion factor relative to that platform. Along a specified path,</p>
+
+<div class="eq">u(t) = ∫₀ᵗ (f/γ) dt′, S<sub>ref</sub>(t) = S<sub>path</sub>(u(t)).</div>
+
+<p>For f = 1 and constant γ, every lifetime quantile stretches by γ. Compare matched stationary parents at two heights after removing the independently measured clock factors. A residual difference would test the local wave, its available outcomes and its timing together. The volume calculation predicts no universal sign for this difference.</p>
+
+<h3>Check the phase before using a width</h3>
+
+<p>Article 5.3 considers a coherent signal with envelope exp(−u/(2τ)) and a single carrier frequency. Its squared magnitude gives exponential survival with mean τ. Its Fourier power has full energy width ℏ/τ at half maximum. Reverse the signal’s sign at u = 2τ ln 2. At the central frequency the two halves of the integral now cancel exactly. The peak has become a zero with survival unchanged. A width comparison needs the signal and detector response for the same transition.</p>
+
+<aside><strong>Lifetime is a reading of the history.</strong> Once the first complete split is identified, the parent’s clock supplies U. An extra label with no effect on that history disappears when we sum over it. Collapse supplies the split without a separate decay force or a new internal space for lifetime. Predicting a lifetime still requires the complete daughter waves, their physical separation, the change after survival and the times of the opportunities.</aside>
+</article><div class="refs"><h2>Original work and comparisons</h2><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/collapse-decay/SPEC.md">Part IV · 33 · Specification and decay draft</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/collapse-decay">Source files at d60a87e</a><a href="https://chrisbergstrombeamish.github.io/general-relativity/Decay/">Earlier decay article</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/collapse-decay/codex_draft/CODEX_REPLY.md">Later draft</a><a href="https://doi.org/10.1103/PhysRevD.87.052003">MuLan · Eq. 22</a><h2>Related articles</h2><a href="../spin-and-the-weak-interaction/spin-and-the-weak-interaction.html">2.3 · Spin and the weak interaction</a><a href="../from-quarks-to-new-particles/Combining-Quarks.html">5.1 · Combining quarks</a><a href="../from-quarks-to-new-particles/Same-Quarks-Different-Particles.html">5.2 · Spin correlations</a><a href="../from-quarks-to-new-particles/Reconstructing-a-Resonance.html">5.3 · Resonances</a><a href="../from-quarks-to-new-particles/The-Spin-Partner-Test.html">5.8 · The spin partner</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old33">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="05-collapse-odds-paths.html"><span>← Previous</span>8.5 · How the odds change</a><a href="07-collapse-fusion.html"><span>Next →</span>8.7 · Fusion during an encounter</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>

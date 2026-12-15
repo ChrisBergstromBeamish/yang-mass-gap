@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Two arrows can hide a difference. Which action belongs to the whole wave, and which details survive?"><title>Granularity and the unit of action · Section 8</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#faf9f3;--ink:#143338;--dim:#465e60;--teal:#00645b;--deep:#103a3f;--sep:#c8d6cf;--light:#e8f1eb;--sand:#f8eddd;--rust:#914710;--gold:#dfa05e;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ser:Georgia,"Times New Roman","DejaVu Serif",serif}
+html{scroll-padding-top:1.5rem}
+body{color:var(--ink);background:var(--bg);margin:0;font:19px/1.58 var(--ser);overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,h4,p,figure{margin:.8em 0}p,li{max-width:75ch}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.028em;text-wrap:balance;break-after:avoid}
+h1{font-size:clamp(2.55rem,5.4vw,4.28rem);max-width:24ch;margin:.53em 0 .24em}
+h2{font-size:clamp(1.8rem,3.6vw,2.48rem);margin-top:1.35em;padding-top:.72em;border-top:1px solid var(--sep)}
+h3{font-size:1.48rem;margin:1.32em 0 .5em}h4{font-weight:bold;font-size:1.15rem}
+p.lead,.lead{font-size:clamp(1.23rem,2.1vw,1.47rem);line-height:1.42;letter-spacing:-.011em;max-width:64ch}
+sub,sup{font-size:.73em;line-height:0}
+main,.wrap,footer{width:min(100% - 60px,905px);margin-inline:auto}
+.wide main,.wide .wrap,.wide footer{width:min(100% - 60px,1100px)}
+header{background:var(--deep);color:#fffcf3;border-bottom:4px solid var(--gold);padding:20px 0 35px}
+header a{color:#eef6e9;text-decoration-color:#81ada2}header a:hover{color:#ffd49d}
+.mast,.pair,.footnav,.buttons,.controls,.across{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.05rem}
+.mast{font:600 .86rem/1.36 var(--sans);border-bottom:1px solid #507073;padding-bottom:16px;margin-bottom:2rem}
+.mast .right{display:flex;gap:.6em 1.1em;flex-wrap:wrap}
+.tag,.eyebrow,.unit,.pill{font:720 .75rem/1.42 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:#f5be7b}.tag,.unit{color:var(--rust)}
+header .desc{color:#daeee6;font:1.12rem/1.5 var(--sans);max-width:64ch;margin:1em 0 0}
+main{padding-top:1.25rem}
+.article>p.lead{margin-top:.5em}
+.local,.crumb,.extra,.footnav,.meta,footer,figcaption,summary,.tool,table,aside,.refs,.indexrow,.how,.grids,.tasks,.topnote{font-family:var(--sans)}
+.local{display:flex;gap:.45em 1.1em;flex-wrap:wrap;padding:.9em 0;border-block:1px solid var(--sep);font-size:.9rem;margin-bottom:1.55rem}
+.local a{font-weight:600;text-decoration:none}
+.local a:hover{text-decoration:underline}
+.local b{font-size:.82em;color:var(--rust);margin-right:.38em}
+.eq,blockquote{margin:1.1em 0;background:#edf0ea;border-left:3px solid #779b95;padding:.82em 1em;font:1.065em/1.66 Georgia,"DejaVu Serif","Cambria Math",serif;overflow-wrap:anywhere}
+aside{border-left:4px solid var(--teal);background:var(--light);padding:1rem 1.28rem;font-size:1rem;line-height:1.57;margin:1.4em 0}
+aside strong,aside b{color:var(--teal)}
+aside p:first-child{margin-top:0}aside p:last-child{margin-bottom:0}
+aside.warm{background:var(--sand);border-color:var(--rust)}aside.warm b,aside.warm strong{color:var(--rust)}
+ul,ol{padding-left:1.35em}li{padding-left:.16em;margin-bottom:.5em}li::marker{color:var(--teal)}
+code{font: .89em ui-monospace,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.944rem;line-height:1.5;margin:1.35rem 0}
+caption{text-align:left;margin-bottom:.55em;font-weight:620;color:var(--dim)}td,th{text-align:left;vertical-align:top;padding:.68em .66em;border-bottom:1px solid var(--sep)}
+th{background:var(--light);color:#095e53;font-size:.94em}tbody td:first-child{font-weight:620}
+tbody tr:last-child td{border-bottom:2px solid var(--sep)}
+tr,.eq,.tool,.footnav,figure{break-inside:avoid}
+.tablewrap{max-width:100%;overflow-x:auto}
+.meta,.extra,.crumb,figcaption,.refs,footer,.topnote{font-size:.92rem;line-height:1.55;color:var(--dim)}
+.refs{margin-top:2rem;padding-top:1.35rem;border-top:2px solid var(--sep)}
+.refs h2{font:600 1rem/1.3 var(--sans);border:0;margin:.6rem 0;padding:0;letter-spacing:0}
+.refs p{max-width:none}
+.refs a{display:inline-block;margin:0 1.2em .5em 0}
+footer{margin-top:2.1rem;padding:1.25rem 0 3.5rem;border-top:3px solid var(--teal)}
+.footnav{align-items:flex-start}.footnav a{flex:1;min-width:140px;font-weight:640}
+.footnav a:last-child{text-align:right}.footnav span{display:block;color:var(--dim);font-size:.82em;font-weight:480;margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:2.5rem}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{font-size:clamp(2.7rem,5.1vw,4.44rem);margin:.35em 0}
+.hero p{font-size:1.32rem;line-height:1.45;color:#e5f0e9;max-width:38ch;margin:.8em 0}
+.hero .small{font:500 .9rem/1.55 var(--sans);color:#b6d2ca;max-width:55ch}
+.plain{max-width:850px;margin-inline:auto}
+.indexrow{display:grid;grid-template-columns:52px minmax(210px,.9fr) minmax(240px,1.27fr) 60px;gap:1rem;align-items:baseline;padding:1.03rem 0;border-bottom:1px solid var(--sep);line-height:1.44}
+.indexrow .question{font-size:.96rem;color:var(--dim)}
+.indexrow a{font:1.28rem/1.25 var(--ser);font-weight:500}
+.mins{white-space:nowrap;text-align:right;font-size:.8rem;color:var(--dim)}
+.grids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.6rem 0}
+.grids>div{border-top:3px solid var(--teal);padding-top:.9rem}
+.grids>div h3{font:1.6rem/1.2 var(--ser);margin:.35em 0}
+.grids p{font-size:1rem;line-height:1.54}
+.tool{margin:1.8rem 0;background:#fffefa;border:1px solid #c1d2cb;border-radius:9px;padding:1.35rem 1.5rem;font-size:1rem;line-height:1.55}
+.tool h3{font:1.56rem/1.2 var(--ser);margin:.3em 0}.tool p{max-width:none}
+.tool label{font-weight:600}
+.controls{margin-top:.9rem}output,.reading{font-weight:670;color:var(--teal);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;min-height:34px;margin:0;display:block;accent-color:var(--teal)}
+.buttons{justify-content:flex-start;gap:.44rem .55rem;margin:.5rem 0}
+button{color:#095950;background:var(--light);border:1px solid #b0c8bf;padding:.6em .9em;border-radius:6px;min-height:40px;font:600 .92rem/1.3 var(--sans);cursor:pointer}
+button:hover{background:#dbeae3;border-color:#1f746d}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:1rem;margin:1.1rem 0 .7rem}
+.results>div{border-top:1px solid var(--sep);padding-top:.58em;font-size:.88rem;color:var(--dim)}
+.results strong{display:block;font-size:1.42rem;color:var(--teal);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tool .help{font-size:.91rem;line-height:1.5;color:var(--dim)}
+.live{padding:.7rem 1rem;background:var(--light);color:var(--teal);font-weight:650;margin-top:1rem}.stop{background:var(--sand);color:var(--rust)}
+.meter{height:10px;background:#f0d5b8;border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.plot{max-width:500px;width:100%;height:auto;margin:auto;display:block}
+.notehead{font:600 1em/1.25 var(--sans);color:var(--dim)}
+.ahead{display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:center;margin:.9rem 0}
+details{border-block-start:1px solid var(--sep);padding:.85em 0}
+summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:.6rem}.hero svg{max-height:275px}.grids{grid-template-columns:1fr;gap:.6rem}.indexrow{grid-template-columns:41px minmax(0,1fr) auto;gap:.38rem .7rem}.indexrow .question{grid-column:2/4;grid-row:2}.indexrow .mins{grid-column:3;grid-row:1}.indexrow a{font-size:1.18rem}.grids p{margin:.55em 0}.grids>div{padding-top:.48em}.hero p{font-size:1.15rem}}
+@media(max-width:580px){body{font-size:17px}header{padding:17px 0 26px}.mast{font-size:.8rem;margin-bottom:1.25rem}.mast .right{gap:.5rem .9rem}main,.wrap,footer,.wide main,.wide .wrap,.wide footer{width:calc(100% - 38px)}h1{font-size:clamp(2.1rem,9.6vw,3rem)}h2{font-size:1.82rem}.tool{padding:1rem}.local{font-size:.84rem}.eq{padding:.65em .72em}.article table,table{font-size:.82rem}th,td{padding:.55em .41em}table.many{min-width:540px}.tool .results{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}aside{padding:.85rem 1rem}.hero .small{font-size:.86rem}.indexrow{grid-template-columns:34px minmax(0,1fr) auto}.results strong{font-size:1.18rem}}
+@media print{@page{size:A4;margin:16mm}header,body{background:white;color:black}header{padding:0 0 10px}body{font-size:11pt}.mast,.local,button,input,.buttons,footer,.hero svg,.ahead,.jump{display:none}main,.wrap,.wide main,.wide .wrap,.plain{width:100%;max-width:none}.hero,.grids{display:block}header .desc,.hero p,.hero .small,.eyebrow,.tag,.reading{color:var(--ink)}h1,.hero h1{font-size:28pt}h2{font-size:19pt;margin-top:.8em}h3{font-size:14pt}.lead,p.lead{font-size:13pt}.eq{font-size:11pt}table,.article table,.meta,.tool,aside,.refs,.extra{font-size:9pt}.tool,aside{padding:.65em}a{color:inherit}.tablewrap{overflow:visible}.indexrow{break-inside:avoid}.tool,.eq,aside,.meter,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}p{orphans:3;widows:3}}
+details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
+summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
+details li{margin-bottom:.45em}
+</style></head><body id="top" class="">
+<header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">8.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 8.3 &nbsp; / &nbsp; 21 min read</div><h1>Granularity and the unit of action</h1><p class="desc">Two arrows can hide a difference. Which action belongs to the whole wave, and which details survive?</p></div></header>
+<main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>Which turns must close?</a><a href="#s2"><b>02</b>Where the action unit enters</a><a href="#s3"><b>03</b>Fit the tensor to the reconstructed wave</a><a href="#s4"><b>04</b>What survives in a record?</a><a href="#s5"><b>05</b>When is a displacement distinguishable?</a><a href="#s6"><b>06</b>Extension · The sharp time bound with an energy cap</a></nav><p class="lead">Take a charm quark and its antiquark. Keep their colour singlet and spatial profile fixed. In half the trials the first spin points up and the second down. In the other half the arrows reverse. Can we tell which spin pattern we prepared? One sign makes all the difference.</p>
+<div class="eq">c(φ) = (↑↓ + e<sup>iφ</sup> ↓↑) / √2</div>
+<p>At φ = 0 this is the spin-one pattern of the J/ψ at projection zero. At φ = π it is the spin-zero pattern of the η<sub>c</sub>. Both give the arrow counts above. A joint spin test can distinguish them perfectly. With squared-amplitude response its spin-zero probability is |1 − e<sup>iφ</sup>|²/4. The comparison holds the action scale fixed. A source able to sweep the phase between physical resonances would have to account for their energy difference.</p>
+<p>We need three pieces of information. <strong>Which waves fit?</strong> The geometry supplies return rules. <strong>How much action does a complete wave carry?</strong> A phase condition on its allowed arrangements supplies whole sectors. <strong>Which differences can we recover?</strong> The apparatus and its records decide. The third question has different answers for the two tests of the same pair.</p>
+<aside><strong>Scope of the proposal.</strong> Each collapse concerns the entire observable universe inside the observer’s causal boundary, over all times from −∞ to +∞. Each candidate is a complete history there. The laboratory calculations below test restrictions of such histories. A finite experiment supplies neither the rest of the history nor a proof that a consistent extension exists.</aside>
+
+<h2 id="s1">Which turns must close?</h2>
+<p>For an ordinary trip with action 2πJ, the proposed return law e<sup>2πiJ/s★</sup> = 1 gives J ∈ s★ℤ. Two unequal admitted readings then differ by at least s★. The force of this rule depends on which trips the geometry permits, which phase the field must recover and what J measures. A separate turn of a component tests that component only if it is itself a permitted comparison.</p>
+<p>Outside we use M<sup>3,1</sup>. Inside, the reconstructed matter wave takes arguments in a space with three spin coordinates, eight colour coordinates and an electric angle. Two simultaneous third turns identify points.</p>
+<div class="eq">X = [SU(2) × SU(3) × U(1)] / H<br>
+ζ = e<sup>2πi/3</sup>, &nbsp; D = diag(ζ, ζ<sup>−1</sup>)<br>
+H = ⟨(D, ζI<sub>3</sub>, 1), (I<sub>2</sub>, ζI<sub>3</sub>, ζ)⟩</div>
+<p>Use signed right-path turns w with phase e<sup>−2πiw</sup>. Write n = 3q/e for electric winding and k for the right spin weight. Colour triality τ is 1 for a triplet, −1 for its conjugate and 0 for a singlet. A one-form also carries the rotation of its direction, giving t = k + p<sub>dir</sub>. All congruences below are modulo three.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th>Field</th><th>Two returns</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Scalar quark profile</td><td>k + τ ≡ 0<br>n + τ ≡ 0</td><td>k = −1, τ = 1 permits n = −1, 2, 5. A neutral triplet fails.</td></tr>
+<tr><td>Lepton one-form</td><td>t + τ ≡ 1<br>n + τ ≡ 0</td><td>t = 1, τ = 0 permits n = −3 and 0. Even a neutral profile can contain dθ.</td></tr>
+</tbody>
+</table></div>
+<p>Conjugation reverses the twist. For the up profile the simultaneous path with turns (k + n − h<sub>8</sub>)/3, h<sub>8</sub> = (1,1,−2), gives (0,0,1). Two components stay constant on that path while the mode oscillates in time. Demanding an independent whole turn on each third of a linked trip would also lose the cancellation (2 + 1)/3 = 1. Conversely, checking just one combined route could miss a failed generator.</p>
+<p>These examples settle part of the old choice between testing spaces separately and testing them jointly. The two generators specify the linked tests here. Lifting the electric angle to the real line gives commuting deck transformations of order three and infinite order, hence π<sub>1</sub>(X) ≅ ℤ<sub>3</sub> × ℤ. Flat phase assignments on the finite generator can differ even with identical curvature. We must retain the field’s return rule.</p>
+<p>Return alone allows the higher quark pair (2,5). The angular minimum selects (−1,2) among these triplet pairs. A directional antitriplet can pass the returns yet sit 2/9 above its minimum in a dimensionless score. The three surviving quark rows per charge, and the three lepton directions, each span mixtures. A dynamical operator must still select mass eigenvectors and frequencies.</p>
+<p>Earlier work also proposed separate spaces for flavour, inertia and the two couplings. Restoring any of them requires an independent carrier, return law, action pairing and distinguishing record. Gauge fields and the Higgs likewise need their own physical mode constraints and normalization.</p>
+
+<h2 id="s2">Where the action unit enters</h2>
+<p>Freeze the background. For a real harmonic mode of inertia M, displacement x, momentum P and positive frequency ω, use the canonical coefficient b. Multiplication gives the following identities in an orthonormal family of free modes.</p>
+<div class="eq">b = (√(Mω) x + iP/√(Mω)) / √2<br>
+|b|² = E<sub>mode</sub>/ω = ∮ P dx / (2π)<br>
+Q = Σ |b<sub>j</sub>|², &nbsp; E = Σ ω<sub>j</sub>|b<sub>j</sub>|²</div>
+<p>Q is positive wave action. The full circulation is 2πQ for one oscillator, whose Lagrangian integrates to zero over that cycle. Opposite electric contributions can cancel at positive Q. Scaling the wave by λ multiplies Q by |λ|² while preserving its linear equation and internal returns. Even perfect closure of the profile leaves the size of the packet free.</p>
+<p>Write b = √Q e<sup>−iχ</sup>c with c†c = 1 and a = −ic†dc. The canonical one-form and its derivative are</p>
+<div class="eq">Θ = −Im(b†db) = Q(dχ − a)<br>
+−dΘ = −dQ ∧ dχ + dQ ∧ a + Q da.</div>
+<p>Hold Q positive and fixed. Removing the common phase for this comparison leaves an antisymmetric tensor 𝒢<sub>Q</sub> = Q da on the rays of the coefficient space. For variations u,v its value is 2Q Im⟨∂<sub>u</sub>c, ∂<sub>v</sub>c⟩. Relative phases against a coherent reference stay in the larger system. For any two orthonormal allowed modes A,B the complete projective line has the same period.</p>
+<div class="eq">c = √(1 − p) A + e<sup>iφ</sup>√p B<br>
+a = p dφ, &nbsp; 𝒢<sub>Q</sub> = Q dp ∧ dφ, &nbsp; ∫<sub>line</sub> 𝒢<sub>Q</sub> = 2πQ</div>
+<p>Near p = 1 use (p − 1)dφ instead. The difference is dφ. <strong>C-LIFT</strong> requires the action-scaled transition e<sup>iQφ/s★</sup> to be single-valued. This holds exactly when Q/s★ is an integer. Conversely the corresponding integer power of the original phase bundle gives the required patching. <strong>C-DOMAIN</strong> specifies the complete admitted families, including their full projective lines. <strong>CAL</strong> sets s★ = ℏ by calibration.</p>
+<div class="eq">𝒜 = {b in the allowed packet family with Q = Nℏ, N = 1, 2, …} ∪ {0}</div>
+<p>The empty state has no orientation. For an elementary packet the full period is h. The cap 0 ≤ p ≤ ¼ has area h/4 and comparison phase −i in the d + iQa/ℏ convention. Using the opposite filling changes the area by h and leaves that phase intact. A half-unit packet would give opposite phases. Requiring each share to carry a full unit would exclude both arrow patterns at the start.</p>
+<p>One frequency gives E = Nℏω. For a held clock dτ = f dt with f positive, both E and ω acquire the same factor f. The ratio survives. In the round spin model ω<sub>ℓ</sub> = Ω√[ℓ(ℓ + 2)] for positive odd ℓ. The lowest free energy is √3 ℏΩ on the elementary doublet. Moving a share p into ℓ = 3 raises it by p(√15 − √3)ℏΩ, arbitrarily little. The minimum alone supplies no relaxation mechanism, and a cycle of action h supplies no universal duration.</p>
+
+<h2 id="s3">Fit the tensor to the reconstructed wave</h2>
+<p>Write the candidate profiles as columns of U in canonical action coordinates. For b = Uz the pairing is Q = z†Kz with K = U†U. Keep the cross terms, remove the kernel and use K<sup>1/2</sup>z on its support. Two normalized four-quark colour pairings with overlap ⅓ give eigenvalues 4/3 and 2/3. Their orthonormal combinations are √(3/8)(A + B) and √3(A − B)/2. Summing the two original squared projections on A gives 10/9. Those pairings describe overlapping alternatives.</p>
+<p>Moving profiles require db = U dz + (dU)z. In an orthonormal frame iḃ = Wb with W Hermitian preserves Q because 2 Re(−ib†Wb) = 0. A changing geometry or an exchange with another system requires its own conservation calculation.</p>
+
+<h3>One quark</h3>
+<p>Fix the right profile. Two spin projections times three colours give six coefficients, hence ten real directions of normalized rays in ℂP<sup>5</sup>. The separable rays have six. To calculate the tensor on internal displacements, choose the active orbit c = e<sup>inθ</sup>(S ⊗ V)c<sub>0</sub> with c<sub>0</sub> = e<sub>2</sub> ⊗ e<sub>1</sub>. This action is dual to the right-path convention above. The first identification multiplies the vector by ζ<sup>−1</sup>ζ, the second by ζ<sup>n+1</sup>. Both equal one on either selected quark row.</p>
+<div class="eq">∂<sub>i</sub>c = iT<sub>i</sub>c<sub>0</sub>, &nbsp; 𝒢<sub>ij</sub> = (Q/i) ⟨c<sub>0</sub>, [T<sub>i</sub>,T<sub>j</sub>] c<sub>0</sub>⟩</div>
+<p>In the half-Pauli and half-Gell-Mann bases the independent nonzero entries are −Q/2 on spin (1,2) and Q/2 on colour (1,2) and (4,5). This pullback has rank six. The electric variation lies in its kernel yet ∮Θ = −2πnQ on a full electric turn. The vector exists globally on X, so the pulled-back curvature is exact there. The periods above belong to the space of rays.</p>
+
+<h3>Which scale belongs to a joint wave?</h3>
+<p>Call the coefficient of the joint form κ. For c = u ⊗ v, the phase connection is a<sub>u</sub> + a<sub>v</sub>. Vary either factor around its own projective line while fixing the other. Each integral gives 2πκ. If both elementary comparisons are available and calibrated, κ = Q<sub>1</sub> = Q<sub>2</sub> = ℏ. Adding the two particles’ actions here would double both responses. More generally a closed form has equal periods on lines deformable into one another within its domain. Unequal calibrations on such lines would rule out this extension.</p>
+
+<h3>Three identical charm quarks</h3>
+<p>Consider the candidate ccc ground multiplet on X³ with two relative position vectors. Use the alternating colour determinant, symmetric ground motion and identical flavour. Exchange then leaves the four symmetric spin states of spin 3/2. Suppose the canonical positive pairing restricted to this single multiplet is invariant under rotations. Its matrix commutes with J<sub>z</sub>, so it is diagonal in the four distinct projections. Commutation with the raising operator equates consecutive entries. Thus K = ZI with Z positive. Absorb √Z into the coefficients.</p>
+<p>Now compare two allowed families in this restricted model. Rotating three aligned spins gives c = u ⊗ u ⊗ u and triples the connection. The line through the following orthogonal states varies freely within the same exchange symmetry.</p>
+<div class="eq">A = ↑↑↑, &nbsp; B = (↓↑↑ + ↑↓↑ + ↑↑↓)/√3<br>
+∫<sub>aligned sphere</sub> 𝒢 = 6πκ, &nbsp; ∫<sub>line AB</sub> 𝒢 = 2πκ</div>
+<p>Testing only the aligned sphere would permit κ = ℏ/3. Admitting the whole second line excludes it. The ratio three survives any invariant normalization on this one multiplet. Establishing a bound particle, deriving Z from its interacting action and showing which comparisons are physically accessible are separate tasks.</p>
+
+<h3>What do the 198 arrangements count?</h3>
+<p>Take six flavour labels including top for this formal count. Use the selected spin-½ profiles, a colour singlet and symmetric ground motion with zero orbital angular momentum. In the spin catalogue we count a baryon once and recover the antibaryon by conjugation.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table class="many"><thead><tr><th>Content</th><th>Spin per flavour choice</th><th>Multiplets</th><th>Spin projections</th></tr></thead><tbody>
+<tr><td>Quark and antiquark</td><td>0, 1</td><td>36 × 2 = 72</td><td>36 × 4 = 144</td></tr>
+<tr><td>Three equal flavours</td><td>3/2</td><td>6 × 1 = 6</td><td>6 × 4 = 24</td></tr>
+<tr><td>Two equal flavours</td><td>½, 3/2</td><td>30 × 2 = 60</td><td>30 × 6 = 180</td></tr>
+<tr><td>Three distinct flavours</td><td>½ twice, 3/2</td><td>20 × 3 = 60</td><td>20 × 8 = 160</td></tr>
+<tr><td>Total</td><td>Each spin J has 2J + 1 projections</td><td>198</td><td>508</td></tr></tbody></table></div>
+<p>The antisymmetric colour wave of three quarks leaves identical flavours symmetric in spin under these assumptions. Three identical flavours therefore allow only spin 3/2. Two identical flavours have to pair to spin one. With three different flavours, either pair spin is possible. These counts give candidate spaces for the action calculation. They tell us neither the number of ℏ units in a packet nor which of the candidates bind, survive or leave a detectable trace.</p>
+<h2 id="s4">What survives in a record?</h2>
+<p>Let Π contain all lawful experiments in a declared observer context. Write S<sub>Π</sub>(𝓗) for the family of distributions of persistent records from history 𝓗, including timing, recoil and failure. Histories with identical signatures form one class for that observer. Enlarging Π can only split or preserve those classes. Coarser access to distant times changes the available records. It leaves the underlying cycles of X intact.</p>
+<p>Return to the arrow pair and mark its two orthogonal alternatives with normalized states r<sub>0</sub>, r<sub>1</sub> of overlap γ. The joint area remains κ dp ∧ dφ. Each spin separately loses φ, as does the marker. Under quadratic readout the marker state is the mixture with weights 1 − p and p. Subtracting the states at p and p′ gives a traceless matrix with determinant −(p − p′)²(1 − |γ|²) on the marker plane. Its positive eigenvalue gives the best possible binary contrast if that measurement is available.</p>
+<div class="eq">contrast = |p − p′| √(1 − |γ|²)<br>
+|p − p′| = |∫<sub>full phase band</sub> 𝒢| / (2πκ)</div>
+<p>Moving from ¼ to ¾ at |γ| = 0.6 gives a 40 percentage point change. Changing only φ gives zero marker contrast even when a joint test separates the waves perfectly. Equality of record laws defines the operational quotient. The area calculation alone supplies no sampling law.</p>
+
+<h3>Which options reach collapse?</h3>
+<p>An option couples one event label to a proposed complete outcome. Check every whole throughout its history, including linked returns, exchange, common colour invariance where required and action admission on the specified families. A region groups options by where they leave a record. For a finite experiment defined with a prior admission filter F and nonnegative weights w, the conditional rule gives</p>
+<div class="eq">P(R) = Σ<sub>o in R</sub> F(o)w(o) / Σ<sub>o</sub> F(o)w(o).</div>
+<p>The denominator must be positive. For F equal to zero or one, only admitted options with positive weight survive. All regional odds stay unchanged exactly when every occupied region passes the same fraction of its weight. A supported detector outcome with nowhere to put its recoil invalidates that proposed experiment. Dropping it afterwards would change the probability model. Identifying weights with physical volumes needs a calibrated measure and response.</p>
+
+<h2 id="s5">When is a displacement distinguishable?</h2>
+<p>Translating a free wave changes its phases while preserving every diagonal action reading. A successor test therefore adds information. Take normalized action shares p<sub>j</sub> and free phase transport on one observer’s rulers and clock. Allow a sum or a probability integral. The proposed test bounds the largest interference over a free relative phase.</p>
+<div class="eq">A(x,t) = Σ p<sub>j</sub> exp[i(k<sub>j</sub>·x − ω<sub>j</sub>t)]<br>
+|A(x,t)| ≤ η, &nbsp; 0 ≤ η &lt; 1</div>
+<p>This threshold is a pairwise test. It need not define an equivalence relation. Grounding it in a record or requiring it between successive collapse configurations is an extra premise. Applying it against every earlier and later instant would fail by continuity at zero and, on a discrete free spectrum, by recurrence.</p>
+<p>Since A(0,0) = 1 and A is continuous, each fixed packet excludes a neighbourhood of zero. Only finitely many mutually separated translates fit in a bounded region. If the passing set is nonempty, closedness and compact bounded balls give a least step. Selecting it, the earlier NEAREST rule, requires an additional law. A single frequency has |A(0,t)| = 1 forever.</p>
+<p>For nonnegative frequencies and finite positive energy the triangle inequality and |1 − e<sup>iu</sup>| ≤ |u| give the time bound below. For the combined bound also require C‖k<sub>j</sub>‖ ≤ ω<sub>j</sub>. Strictness follows because at least one phase must change and the chord is then shorter than the swept arc.</p>
+<div class="eq">|t| &gt; (1 − η)Q/E &nbsp; when x = 0<br>
+‖x‖ + C|t| &gt; (1 − η)QC/E</div>
+<p>With Q ≥ ℏ, E ≤ E<sub>cap</sub> and η ≤ η<sub>max</sub> &lt; 1, substitution gives common bounds for this class. A null interval can still have positive combined length. Changing observers requires transforming clocks, rulers, phases and the class. Under a held time conversion t′ = Γt the same phases require ω′ = ω/Γ and the same action requires E′ = E/Γ.</p>
+<p>For scalar Laplace modes on a closed internal space with isotropic wave law ω = d<sub>a</sub>√λ/r<sub>a</sub>, a symmetry flow with maximum dimensionless speed M and mode index m gives |m| ≤ M√λ by bounding the directional derivative by M times the gradient in norm. The distance bound uses r<sub>a</sub>M|Δs|, an upper bound on the path length in flow parameter Δs. For the pure flow displacement, r<sub>a</sub>M|Δs| &gt; (1 − η)Qd<sub>a</sub>/E. This by itself does not bound the length of every particular orbit from below. Actual first crossings depend on the wave. A one-way circle translates rigidly, whereas opposite equal-frequency modes can separate in space and never in time. Linked paths require their joint operator and metric.</p>
+<p>Even a capped packet can have an infinite tail. On a spectrum with finitely many modes below each cutoff, the action share above frequency L is at most E<sub>cap</sub>/(ℏL). A uniformly small tail and compactness of the finite-dimensional part give finite packing at any fixed threshold. A finite list of occupied bands would follow from a separate minimum action per occupied band. The complete-packet rule leaves that stronger premise open.</p>
+
+<h2 id="s6">Extension · The sharp time bound with an energy cap</h2>
+<p>Suppose frequencies lie between ω<sub>0</sub> and ω<sub>0</sub> + W, with W positive. Let B = E<sub>cap</sub>/ℏ − ω<sub>0</sub> be positive. Since Q ≥ ℏ and E ≤ E<sub>cap</sub>, the mean excess frequency E/Q − ω<sub>0</sub> is at most B. How soon can any permitted mixture reach |A(0,t)| ≤ η? The following calculation gives a lower bound for every such packet and the exact minimum when the required pair of modes and shares is admissible.</p>
+<p>With only the band constraint, rotate the arc of phases to its midpoint. Until W|t| = π its mean real part is at least cos(W|t|/2). Hence |t| ≥ 2 arccos(η)/W, with equality only for equal shares at both ends. When B &lt; W/2 that mixture costs too much energy.</p>
+<h3>Choose the optimal pair</h3>
+<p>For 0 &lt; η &lt; 1 put the smaller share p at the higher frequency. The first phase separation θ giving the target follows by squaring |1 − p + p e<sup>iθ</sup>|. Define p★ by the second equation.</p>
+<div class="eq">θ(p) = 2 arcsin √[(1 − η²)/(4p(1 − p))], &nbsp; (1 − η)/2 ≤ p ≤ ½<br>
+θ(p★) cot[θ(p★)/2] = (1 − 2p★)/(1 − p★)</div>
+<p>The left side increases from zero as p increases and the right decreases to zero. There is one crossing. Differentiating pθ(p) gives this same condition at its minimum. Set</p>
+<div class="eq">p = min{½, max{p★, B/W}}<br>
+T = θ(p) max{1/W, p/B}.</div>
+<p>The pair at ω<sub>0</sub> and ω<sub>0</sub> + min{W, B/p} with Q = ℏ attains T. At η = ½ the crossing is p★ ≈ 0.271443. For B = 0.3W, shares 0.7 and 0.3 at the band ends give WT ≈ 2.474646.</p>
+<h3>Why more modes cannot beat it</h3>
+<p>The midpoint argument covers p = ½, including every B/W ≥ ½. For the rest of this proof take p &lt; ½ and write θ = θ(p), α = arg(1 − p + pe<sup>iθ</sup>) and m = [cos α − cos(θ − α)]/θ &gt; 0. Compare the cosine with the straight line through its two endpoint values.</p>
+<div class="eq">g(x) = cos(x − α) − cos α + mx, &nbsp; g(0) = g(θ) = 0<br>
+g′(x) = m − sin(x − α)</div>
+<p>Substitution gives g′(θ) ≤ 0 exactly when θ cot(θ/2) ≥ (1 − 2p)/(1 − p), true for p ≥ p★. Since 0 &lt; α &lt; θ/2, the derivative starts positive and changes from positive to negative once before θ. Thus g ≥ 0 on [0,θ]. At p★ the derivative returns to zero at θ, a minimum. Each further period raises g by 2πm, so g ≥ 0 for every x ≥ 0 in this case.</p>
+<p>For a proposed earlier delay take x = (ω − ω<sub>0</sub>)|t|. Removing the common phase and conjugating if necessary gives |A| = |⟨e<sup>ix</sup>⟩|. If p &gt; p★ then x ≤ W|t| &lt; θ. At p★ the global inequality applies. In both cases the mean of x is at most B|t| &lt; pθ. Projecting the mean phase along α now gives</p>
+<div class="eq">|A(0,t)| ≥ ⟨cos(x − α)⟩ ≥ cos α − m⟨x⟩ &gt; cos α − mpθ = η.</div>
+<p>This excludes every earlier delay. Taking η down to zero gives T = π/min{W, 2B}. Without a band ceiling the same proof gives (E/Q − ω<sub>0</sub>)|t| ≥ p★θ(p★). For a pure-time registration window T<sub>O</sub> this becomes E ≥ ℏ[ω<sub>0</sub> + p★θ(p★)/T<sub>O</sub>], with p★θ(p★) = π/2 at zero overlap.</p>
+<aside><strong>Feasibility still matters.</strong> A discrete spectrum can miss the optimizing pair, a positive-frequency model can exclude the zero mode, and a proposed detector can fail to record the crossing. The observer’s cap, registration window and threshold still need physical values. A lower bound on a possible successor cannot establish a universal clock or choose a complete history.</aside>
+<div class="tool"><span class="tag">Try the calculation</span><h3>Which limit sets the first crossing?</h3><p>Fix a frequency band of width W. Move the ceiling on mean excess frequency B and the overlap threshold η. The time shown is in units of 1/W.</p><div class="controls"><label for="eta">Allowed overlap η</label><output id="etaOut" for="eta">0.50</output></div><input id="eta" type="range" min="0" max="90" step="1" value="50"><div class="controls"><label for="bw">Ratio B/W</label><output id="bwOut" for="bw">0.30</output></div><input id="bw" type="range" min="1" max="75" step="1" value="30"><div class="results" aria-live="polite"><div>High-mode share<strong id="hiw">30%</strong></div><div>Frequency gap / W<strong id="freqsep">1.0000</strong></div><div>Earliest Wt<strong id="time">2.474646</strong></div></div><div class="live" id="which">Both the band and the energy cap bind.</div><p class="help">The formula allows a continuous choice of frequencies. On a discrete spectrum, first check whether this pair exists.</p><noscript>The initial numbers are shown. Enable JavaScript in a browser to change the inputs.</noscript></div></article><div class="refs"><h2>Original work and comparisons</h2><a href="https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-granularity/object-granularity.html">Part IV · 30 · Published draft</a><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/tree/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/docs/object-granularity">Source files at d60a87e</a><a href="https://arxiv.org/abs/gr-qc/9706069">Ashtekar &amp; Schilling · ray geometry</a><h2>Related articles</h2><a href="../granularity/granularity.html">1.6 · Granularity</a><a href="../particle-reconstruction/Standard-Model-Reconstruction.html">4.6 · Matter reconstruction</a><a href="../from-quarks-to-new-particles/Same-Quarks-Different-Particles.html">5.2 · Spin correlations</a><a href="../from-quarks-to-new-particles/Exotic-Hadrons.html">5.6 · Four and five constituents</a><a href="../from-quarks-to-new-particles/Internal-Excitations.html">5.7 · Internal excitations</a><a href="../yang-mills-bridge/index.html">7 · The mass gap</a><a href="Standing-Waves.html">Standing-wave catalogue</a><a href="Internal-Spaces-Map.html">Internal spaces by particle</a><p><a href="sources.html#old30">What changed in this chapter</a><a href="reviews.html">Model choices and open tests</a></p></div></main>
+<footer><nav class="footnav"><a href="02-object-geometry.html"><span>← Previous</span>8.2 · Geometry of the complete wave</a><a href="04-object-collapse.html"><span>Next →</span>8.4 · Collapse across the whole history</a></nav><div class="across"><span>Section 8 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+(function(){
+const el=id=>document.getElementById(id), val=id=>+el(id).value, put=(id,v)=>{el(id).textContent=v},pct=x=>+(100*x).toFixed(3)+'%',bar=(id,x)=>{el(id).style.width=(x*100)+'%'};
+function render(){
+{
+let e=val('eta')/100,b=val('bw')/100,l=(1-e)/2,h=.5;
+function theta(p){return 2*Math.asin(Math.sqrt(Math.min(1,(1-e*e)/(4*p*(1-p)))))}
+if(e>0)for(let i=0;i<65;i++){let p=(l+h)/2,t=theta(p);if(t/Math.tan(t/2)<(1-2*p)/(1-p))l=p;else h=p}
+let star=(l+h)/2,p=Math.min(.5,Math.max(star,b)),g=Math.min(1,b/p);
+put('etaOut',e.toFixed(2));put('bwOut',b.toFixed(2));put('hiw',pct(p));put('freqsep',g.toFixed(4));put('time',(theta(p)/g).toFixed(6));put('which',b<star?'The energy cap limits the frequency gap.':b>.5?'Only the band limits this comparison.':'Both the band and the energy cap bind.');
+}
+}
+document.querySelectorAll('.tool input').forEach(e=>e.addEventListener('input',render));
+document.querySelectorAll('button[data-set]').forEach(b=>b.addEventListener('click',()=>{el(b.dataset.set).value=b.dataset.val;render()}));
+render();
+})();
+</script></body></html>

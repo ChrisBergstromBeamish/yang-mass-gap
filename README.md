@@ -161,6 +161,8 @@ The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quar
 
 6.10. **Does a dark wave change the Yang–Mills gap?** Two coupled notes show why a barely audible excitation can matter to a spectral gap. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html).
 
+More in this section: [Waves that fit](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html) · [Three resonant frequencies](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html) · [A return through space and time](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html) · [Quantum tunnelling](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html) · [Black body radiation](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html) · [A larger internal space](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html)
+
 The calculations of Section 6 (the Python checks, the Lean files and their results): [references/dark-matter-checks/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/references/dark-matter-checks).
 
 ## Section 7: Cosmology and the Big Bang
@@ -252,6 +254,8 @@ This section revisits Part IV, items 28–43, using the particle reconstruction 
 9.16. **What exists and what we can observe.** An atom emits light now. A telescope receives it later. Which events pass the energy test, and which ones can send us light? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html).
 
 [Original articles and revisions](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/sources.html) · [Model choices and open tests](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/reviews.html) · [Reproducible calculations](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/three-objects/checks)
+
+More in this section: [Internal spaces and permitted standing waves](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Internal-Spaces-Map.html) · [Standing waves by internal space](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Standing-Waves.html)
 
 ---
 

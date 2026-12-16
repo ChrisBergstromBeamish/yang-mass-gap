@@ -20,8 +20,190 @@ pre{overflow:auto;max-height:540px;font:13px/1.55 Consolas,monospace;background:
 .s23rail>div>a:hover>b,.s23rail>div>a:focus-visible>b,.s23rail>div>a[aria-current]>b{color:#754922}
 @media(max-width:700px){.s23rail>div{gap:2px 4px;font-size:12px;padding:5px 4px}.s23rail>div>a{padding:4px}}@media print{.s23rail{display:none!important}}
 </style>
-</head>
-<body>
+<!--ymg:start-->
+<style class="ymg-style">
+.ymg-page { --ymg-width: 1020px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+</style>
+<!--ymg:end--></head>
+<body><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i" aria-current="true">The Geometry of i</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Section 3: The Geometry of i">
+<h2 class="ymg-heading"><a class="ymg-sectionlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html">Section 3: The Geometry of i</a></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">3.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html">Why Nature Uses Imaginary Numbers</a></li>
+<li class="ymg-item"><span class="ymg-number">3.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/02.html">The Geometry of a Quarter Turn</a></li>
+<li class="ymg-item"><span class="ymg-number">3.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/03.html">The Complete State of a Standing Wave</a></li>
+<li class="ymg-item"><span class="ymg-number">3.4</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/04.html">The Schrödinger Equation from Real Waves</a></li>
+<li class="ymg-item"><span class="ymg-number">3.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/05.html">The Meaning of Negative Energy</a></li>
+<li class="ymg-item"><span class="ymg-number">3.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html">Matter and Antimatter — Opposite Internal Rotations</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">3.7</span><span class="ymg-title">Annihilation and Pair Production</span></li>
+<li class="ymg-item"><span class="ymg-number">3.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html">The Antimatter Test</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end-->
 <div role="navigation" class="s23rail" aria-label="Sections 2 and 3"><div><a href="../../docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><b>2.1</b> Internal spaces</a><a href="../../docs/geometry-of-i/01.html"><b>3.1</b> Geometry of <i>i</i></a><a href="../../docs/geometry-of-i/02.html"><b>3.2</b> Quarter turn</a><a href="../../docs/geometry-of-i/03.html"><b>3.3</b> State</a><a href="../../docs/geometry-of-i/04.html"><b>3.4</b> Schrödinger</a><a href="../../docs/geometry-of-i/05.html"><b>3.5</b> Energy</a><a href="../../docs/geometry-of-i/06.html"><b>3.6</b> Conjugation</a><a aria-current="page" href="../../docs/geometry-of-i/07.html"><b>3.7</b> Pairs</a><a href="../../docs/geometry-of-i/08.html"><b>3.8</b> Test</a></div></div>
 <main><header id="top"><div class="top"><span>Geometry, Granularity and Collapse</span><a href="#all-articles">All eight articles ↓</a></div>
 <div class="intro"><div><div class="tag">III &nbsp; / &nbsp; The Geometry of <i style="text-transform:lowercase">i</i> &nbsp; · &nbsp; 07</div><h1>Annihilation and Pair Production</h1><p class="lead">Two photons arrive with the expected energy. Can we tell whether their polarisations were settled when they left?</p></div><svg class="emblem" viewBox="0 0 260 210" aria-hidden="true"><circle cx="130" cy="105" r="96" stroke="#ccdad5" fill="none" stroke-width="1"/><circle cx="130" cy="105" r="90" stroke="#e3e8e2" fill="none" stroke-width="1"/><path d="M12.00 105.00 L12.84 106.88 L13.69 108.72 L14.53 110.50 L15.37 112.18 L16.21 113.73 L17.06 115.12 L17.90 116.33 L18.74 117.33 L19.59 118.11 L20.43 118.65 L21.27 118.94 L22.11 118.99 L22.96 118.78 L23.80 118.31 L24.64 117.61 L25.49 116.68 L26.33 115.54 L27.17 114.21 L28.01 112.71 L28.86 111.07 L29.70 109.33 L30.54 107.50 L31.39 105.63 L32.23 103.75 L33.07 101.88 L33.91 100.08 L34.76 98.37 L35.60 96.77 L36.44 95.33 L37.29 94.05 L38.13 92.98 L38.97 92.13 L39.81 91.50 L40.66 91.13 L41.50 91.00 L42.34 91.13 L43.19 91.50 L44.03 92.13 L44.87 92.98 L45.71 94.05 L46.56 95.33 L47.40 96.77 L48.24 98.37 L49.09 100.08 L49.93 101.88 L50.77 103.75 L51.61 105.63 L52.46 107.50 L53.30 109.33 L54.14 111.07 L54.99 112.71 L55.83 114.21 L56.67 115.54 L57.51 116.68 L58.36 117.61 L59.20 118.31 L60.04 118.78 L60.89 118.99 L61.73 118.94 L62.57 118.65 L63.41 118.11 L64.26 117.33 L65.10 116.33 L65.94 115.12 L66.79 113.73 L67.63 112.18 L68.47 110.50 L69.31 108.72 L70.16 106.88 L71.00 105.00 L71.84 103.12 L72.69 101.28 L73.53 99.50 L74.37 97.82 L75.21 96.27 L76.06 94.88 L76.90 93.67 L77.74 92.67 L78.59 91.89 L79.43 91.35 L80.27 91.06 L81.11 91.01 L81.96 91.22 L82.80 91.69 L83.64 92.39 L84.49 93.32 L85.33 94.46 L86.17 95.79 L87.01 97.29 L87.86 98.93 L88.70 100.67 L89.54 102.50 L90.39 104.37 L91.23 106.25 L92.07 108.12 L92.91 109.92 L93.76 111.63 L94.60 113.23 L95.44 114.67 L96.29 115.95 L97.13 117.02 L97.97 117.87 L98.81 118.50 L99.66 118.87 L100.50 119.00 L101.34 118.87 L102.19 118.50 L103.03 117.87 L103.87 117.02 L104.71 115.95 L105.56 114.67 L106.40 113.23 L107.24 111.63 L108.09 109.92 L108.93 108.12 L109.77 106.25 L110.61 104.37 L111.46 102.50 L112.30 100.67 L113.14 98.93 L113.99 97.29 L114.83 95.79 L115.67 94.46 L116.51 93.32 L117.36 92.39 L118.20 91.69 L119.04 91.22 L119.89 91.01 L120.73 91.06 L121.57 91.35 L122.41 91.89 L123.26 92.67 L124.10 93.67 L124.94 94.88 L125.79 96.27 L126.63 97.82 L127.47 99.50 L128.31 101.28 L129.16 103.12 L130.00 105.00" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 105.00 L130.84 103.12 L131.69 101.28 L132.53 99.50 L133.37 97.82 L134.21 96.27 L135.06 94.88 L135.90 93.67 L136.74 92.67 L137.59 91.89 L138.43 91.35 L139.27 91.06 L140.11 91.01 L140.96 91.22 L141.80 91.69 L142.64 92.39 L143.49 93.32 L144.33 94.46 L145.17 95.79 L146.01 97.29 L146.86 98.93 L147.70 100.67 L148.54 102.50 L149.39 104.37 L150.23 106.25 L151.07 108.12 L151.91 109.92 L152.76 111.63 L153.60 113.23 L154.44 114.67 L155.29 115.95 L156.13 117.02 L156.97 117.87 L157.81 118.50 L158.66 118.87 L159.50 119.00 L160.34 118.87 L161.19 118.50 L162.03 117.87 L162.87 117.02 L163.71 115.95 L164.56 114.67 L165.40 113.23 L166.24 111.63 L167.09 109.92 L167.93 108.12 L168.77 106.25 L169.61 104.37 L170.46 102.50 L171.30 100.67 L172.14 98.93 L172.99 97.29 L173.83 95.79 L174.67 94.46 L175.51 93.32 L176.36 92.39 L177.20 91.69 L178.04 91.22 L178.89 91.01 L179.73 91.06 L180.57 91.35 L181.41 91.89 L182.26 92.67 L183.10 93.67 L183.94 94.88 L184.79 96.27 L185.63 97.82 L186.47 99.50 L187.31 101.28 L188.16 103.12 L189.00 105.00 L189.84 106.88 L190.69 108.72 L191.53 110.50 L192.37 112.18 L193.21 113.73 L194.06 115.12 L194.90 116.33 L195.74 117.33 L196.59 118.11 L197.43 118.65 L198.27 118.94 L199.11 118.99 L199.96 118.78 L200.80 118.31 L201.64 117.61 L202.49 116.68 L203.33 115.54 L204.17 114.21 L205.01 112.71 L205.86 111.07 L206.70 109.33 L207.54 107.50 L208.39 105.63 L209.23 103.75 L210.07 101.88 L210.91 100.08 L211.76 98.37 L212.60 96.77 L213.44 95.33 L214.29 94.05 L215.13 92.98 L215.97 92.13 L216.81 91.50 L217.66 91.13 L218.50 91.00 L219.34 91.13 L220.19 91.50 L221.03 92.13 L221.87 92.98 L222.71 94.05 L223.56 95.33 L224.40 96.77 L225.24 98.37 L226.09 100.08 L226.93 101.88 L227.77 103.75 L228.61 105.63 L229.46 107.50 L230.30 109.33 L231.14 111.07 L231.99 112.71 L232.83 114.21 L233.67 115.54 L234.51 116.68 L235.36 117.61 L236.20 118.31 L237.04 118.78 L237.89 118.99 L238.73 118.94 L239.57 118.65 L240.41 118.11 L241.26 117.33 L242.10 116.33 L242.94 115.12 L243.79 113.73 L244.63 112.18 L245.47 110.50 L246.31 108.72 L247.16 106.88 L248.00 105.00" fill="none" stroke="#00675e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M130 19V75l-6 -8m6 8 6 -8M130 191V135l-6 8m6 -8 6 8" fill="none" stroke="#233f52" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="130" cy="105" r="15" stroke="#233f52" fill="none" stroke-width="1.5"/><circle cx="130" cy="105" r="3" stroke="#233f52" fill="#233f52" stroke-width="1"/></svg></div>
@@ -439,4 +621,10 @@ end GeometryOfI.Pairs
 <li id="ref10">G. Baur and colleagues. <a href="https://arxiv.org/abs/hep-ph/0112211">Coherent γγ and γA interactions in very peripheral collisions at relativistic ion colliders</a>. Two-photon production of charged fermions and the fourth power of the electric charge.</li>
 </ol>
 </section></article>
-<div class="core"><div class="pager"><a href="../../docs/geometry-of-i/06.html"><span>← Previous</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="../../docs/geometry-of-i/08.html"><span>Next →</span>The Antimatter Test</a></div><div id="all-articles" class="series"><p class="above">Section III &nbsp; / &nbsp; All eight articles</p><nav><a href="../../docs/geometry-of-i/01.html"><span>01</span>Why Nature Uses Imaginary Numbers</a><a href="../../docs/geometry-of-i/02.html"><span>02</span>The Geometry of a Quarter Turn</a><a href="../../docs/geometry-of-i/03.html"><span>03</span>The Complete State of a Standing Wave</a><a href="../../docs/geometry-of-i/04.html"><span>04</span>The Schrödinger Equation from Real Waves</a><a href="../../docs/geometry-of-i/05.html"><span>05</span>The Meaning of Negative Energy</a><a href="../../docs/geometry-of-i/06.html"><span>06</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="../../docs/geometry-of-i/07.html" aria-current="page"><span>07</span>Annihilation and Pair Production</a><a href="../../docs/geometry-of-i/08.html"><span>08</span>The Antimatter Test</a></nav></div></div><footer><span>The Geometry of <i>i</i> &nbsp;·&nbsp; 07 / 08</span><a href="#top">Back to the beginning ↑</a></footer></main></body></html>
+<div class="core"><div class="pager"><a href="../../docs/geometry-of-i/06.html"><span>← Previous</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="../../docs/geometry-of-i/08.html"><span>Next →</span>The Antimatter Test</a></div><div id="all-articles" class="series"><p class="above">Section III &nbsp; / &nbsp; All eight articles</p><nav><a href="../../docs/geometry-of-i/01.html"><span>01</span>Why Nature Uses Imaginary Numbers</a><a href="../../docs/geometry-of-i/02.html"><span>02</span>The Geometry of a Quarter Turn</a><a href="../../docs/geometry-of-i/03.html"><span>03</span>The Complete State of a Standing Wave</a><a href="../../docs/geometry-of-i/04.html"><span>04</span>The Schrödinger Equation from Real Waves</a><a href="../../docs/geometry-of-i/05.html"><span>05</span>The Meaning of Negative Energy</a><a href="../../docs/geometry-of-i/06.html"><span>06</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="../../docs/geometry-of-i/07.html" aria-current="page"><span>07</span>Annihilation and Pair Production</a><a href="../../docs/geometry-of-i/08.html"><span>08</span>The Antimatter Test</a></nav></div></div><footer><span>The Geometry of <i>i</i> &nbsp;·&nbsp; 07 / 08</span><a href="#top">Back to the beginning ↑</a></footer></main><!--ymg:start-->
+</div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+<!--ymg:end--></body></html>

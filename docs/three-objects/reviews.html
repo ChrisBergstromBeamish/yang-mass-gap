@@ -93,7 +93,210 @@ summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
 details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
 summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
 details li{margin-bottom:.45em}
-</style></head><body id="top" class="">
+</style><!--ymg:start-->
+<style class="ymg-style">
+.ymg-page { --ymg-width: 905px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story > header { background: white; color: var(--ymg-text); border-bottom: 1px solid var(--ymg-line) }
+  .ymg-story > header .wrap { width: 100% }
+  .ymg-story header .mast { border-color: var(--ymg-line) }
+  .ymg-story header :is(.desc,.hero p,.hero .small) { color: var(--ymg-text) }
+  .ymg-story header .desc { font: 400 1.15em/1.35 var(--ymg-serif) }
+  .ymg-story :is(header .mast,.local,.footnav) a { color: var(--ymg-link); text-decoration: underline }
+}
+</style>
+<!--ymg:end--></head><body id="top" class=""><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse" aria-current="true">Granularity and Collapse</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Section 9: Geometry, Granularity and Collapse">
+<h2 class="ymg-heading"><a class="ymg-sectionlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html">Section 9: Geometry, Granularity and Collapse</a></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">9.0</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html">What changes when a particle becomes something else?</a></li>
+<li class="ymg-item"><span class="ymg-number">9.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/01-objects-framework.html">The three objects</a></li>
+<li class="ymg-item"><span class="ymg-number">9.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html">Geometry of the complete wave</a></li>
+<li class="ymg-item"><span class="ymg-number">9.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/03-object-granularity.html">Granularity and the unit of action</a></li>
+<li class="ymg-item"><span class="ymg-number">9.4</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html">Collapse across the whole history</a></li>
+<li class="ymg-item"><span class="ymg-number">9.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/05-collapse-odds-paths.html">How the odds change</a></li>
+<li class="ymg-item"><span class="ymg-number">9.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/06-collapse-decay.html">Decay and the outgoing particles</a></li>
+<li class="ymg-item"><span class="ymg-number">9.7</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/07-collapse-fusion.html">Fusion during an encounter</a></li>
+<li class="ymg-item"><span class="ymg-number">9.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/08-collapse-velocity.html">How a wave carries velocity</a></li>
+<li class="ymg-item"><span class="ymg-number">9.9</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/09-collapse-minimum-step.html">The minimum collapse step</a></li>
+<li class="ymg-item"><span class="ymg-number">9.10</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/10-granularity-the-grain.html">What the grain resolves</a></li>
+<li class="ymg-item"><span class="ymg-number">9.11</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/11-geometry-baryon-constraints.html">Baryon number and the colour singlet</a></li>
+<li class="ymg-item"><span class="ymg-number">9.12</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/12-units-distance-velocity.html">Units of distance and velocity</a></li>
+<li class="ymg-item"><span class="ymg-number">9.13</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/13-relativity-granularity.html">Granularity for a moving observer</a></li>
+<li class="ymg-item"><span class="ymg-number">9.14</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/14-relativity-collapse.html">One collapse, several clocks</a></li>
+<li class="ymg-item"><span class="ymg-number">9.15</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/15-relativity-grain.html">A grain in space and time</a></li>
+<li class="ymg-item"><span class="ymg-number">9.16</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html">What exists and what we can observe</a></li>
+<li class="ymg-item"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/sources.html">Original articles and revisions</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">More</span><span class="ymg-title">Model choices and open tests</span></li>
+<li class="ymg-item"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Internal-Spaces-Map.html">Internal spaces and permitted standing waves</a></li>
+<li class="ymg-item"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Standing-Waves.html">Standing waves by internal space</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end-->
 <header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">9.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a></span></div><div class="eyebrow">Section 9 &nbsp; / &nbsp; Research notes</div><h1>Model choices and open tests</h1></div></header>
 <main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>Seven choices for review</a><a href="#s2"><b>02</b>What would count as completing the objects?</a></nav><p class="lead">We can accept the scope of collapse as a premise and still ask whether a proposed outcome is possible. That distinction matters most when an earlier observation, a later result and the wave between them have to agree.</p>
 <aside><strong>Fixed in this edition.</strong> A collapse concerns everything in the observable universe inside the causal boundary, at all times T ∈ ℝ, including the past and future. The wave contains external motion, internal configurations and relative phases. In this model the complete history is specified without sending a signal across it. An observer still needs a physical interaction to obtain a reading. The scope of collapse includes events that this observer never records.</aside>
@@ -131,4 +334,10 @@ details li{margin-bottom:.45em}
 <h2 id="register">The earlier list of 38 questions</h2>
 <p>This is a reading guide to the 7 December working list. It records where each issue enters the new section, including issues that belong to other parts of the theory. The numbers in the first column are the original list numbers. A link means that the question has a relevant calculation or a stated limit there. It does not mean the question is closed.</p><p><a href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/d60a87ed114e92301022cd25c5e8f2a8bf6d8814/library/FUNDAMENTAL_GAPS_v0.1.md">The earlier working list, 7 December 2026</a></p><div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Original question</th><th>Where it stands</th><th>Read</th></tr></thead><tbody><tr><td>1 · Independent returns</td><td>The scalar and one-form tests specify which linked turns close for reconstructed matter. The earlier separate tests on five additional or disputed carriers need a map before reuse.</td><td><a href="01-objects-framework.html">9.1</a>, <a href="02-object-geometry.html">9.2</a>, <a href="03-object-granularity.html">9.3</a></td></tr><tr><td>2 · Forms of the spaces</td><td>Spin, colour and charge are specified for this reconstruction. The physical identification of each older trial space is still conditional.</td><td><a href="02-object-geometry.html">9.2</a></td></tr><tr><td>3 · Overlap and electric force</td><td>A normalized overlap, a density integral and a force kernel have different units. A universal electric force law still needs its coupling.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="07-collapse-fusion.html">9.7</a>, <a href="16-exists-and-observed.html">9.16</a></td></tr><tr><td>4 · Direct observation</td><td>Test independent emission, transport and differentiated reception. A component that fails can still be inferred through its role in a larger wave. For four-dimensional visibility, calibrate the energy transfer and compare different emission distances at the same lookback. Direct rays alone cannot identify the relative weights.</td><td><a href="16-exists-and-observed.html#visibility">9.16</a></td></tr><tr><td>5 · What an outcome keeps</td><td>The spin apparatus has explicit recipients for both outcomes. Check every proposed new interaction separately.</td><td><a href="04-object-collapse.html">9.4</a>, <a href="06-collapse-decay.html">9.6</a></td></tr><tr><td>6 · Momentum and frame changes</td><td>Separate centre motion, applied recoil and momentum stored in the rest of the system. Relativistic translations require a declared dispersion.</td><td><a href="04-object-collapse.html">9.4</a>, <a href="08-collapse-velocity.html">9.8</a></td></tr><tr><td>7 · Internal clock</td><td>A free frequency needs a reference clock. Matching several clock constructions is a test on the common dynamics.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="12-units-distance-velocity.html">9.12</a>, <a href="13-relativity-granularity.html">9.13</a></td></tr><tr><td>8 · Turns and trips</td><td>A prescribed field return and the action-scaled phase comparison carry separate information. Following a closed path alone leaves amplitude free.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="03-object-granularity.html">9.3</a>, <a href="05-collapse-odds-paths.html">9.5</a></td></tr><tr><td>9 · One wave on several spaces</td><td>The joint wave keeps cross terms and correlations. No equivalence of every earlier carrier with a direction of the new product is assumed.</td><td><a href="01-objects-framework.html">9.1</a>, <a href="02-object-geometry.html">9.2</a>, <a href="03-object-granularity.html">9.3</a></td></tr><tr><td>10 · The scale of a grain</td><td>The threshold and a frequency or energy cap give conditional lower steps. An independent window or cap must come from the preparation or dynamics.</td><td><a href="03-object-granularity.html">9.3</a>, <a href="09-collapse-minimum-step.html">9.9</a>, <a href="13-relativity-granularity.html">9.13</a></td></tr><tr><td>11 · Offset and acceleration</td><td>Selection can shift a distribution without changing any participant’s velocity. A force needs an evolution law and a balance.</td><td><a href="05-collapse-odds-paths.html">9.5</a>, <a href="08-collapse-velocity.html">9.8</a></td></tr><tr><td>12 · Energy stores</td><td>The oscillator and radiative recoil are two explicit receivers. Their availability in a general interaction needs checking.</td><td><a href="04-object-collapse.html">9.4</a>, <a href="07-collapse-fusion.html">9.7</a></td></tr><tr><td>13 · The quark and the third</td><td>Linked returns and the colour centre restrict the charge residues. Absolute charge assignment and baryon conservation have additional inputs.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="11-geometry-baryon-constraints.html">9.11</a></td></tr><tr><td>14 · Rest energy and sources</td><td>Internal angular spectra need a calibrated energy map. The coupling of each kind of energy to geometry remains a separate task.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="12-units-distance-velocity.html">9.12</a></td></tr><tr><td>15 · Phase between events</td><td>The free translation calculation fixes a tested phase convention. Coupled evolution in a changing geometry is still conditional.</td><td><a href="03-object-granularity.html">9.3</a>, <a href="08-collapse-velocity.html">9.8</a></td></tr><tr><td>16 · Registration during overlap</td><td>A lawful joint response must specify which components make one outcome. Overlap alone does not select an interaction.</td><td><a href="01-objects-framework.html">9.1</a>, <a href="04-object-collapse.html">9.4</a>, <a href="07-collapse-fusion.html">9.7</a></td></tr><tr><td>17 · Probability premises</td><td>Matched ports and lossless mixing give the square law in their domain. The complete-history weights and physical spatial measure must be matched.</td><td><a href="05-collapse-odds-paths.html">9.5</a>, <a href="16-exists-and-observed.html">9.16</a></td></tr><tr><td>18 · Independent outgoing particles</td><td>A separate outgoing package needs its own admission test. A decomposition into labelled basis vectors is insufficient.</td><td><a href="03-object-granularity.html">9.3</a>, <a href="06-collapse-decay.html">9.6</a>, <a href="07-collapse-fusion.html">9.7</a></td></tr><tr><td>19 · Flavour and generations</td><td>The reconstructed copies and allowable mixing organize the states. Selecting a physical mass matrix from geometry is additional work.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="11-geometry-baryon-constraints.html">9.11</a></td></tr><tr><td>20 · Antiparticle reversal</td><td>Reverse the linked charge, colour and field data consistently. A sign on one coordinate alone does not settle the physical identification.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="11-geometry-baryon-constraints.html">9.11</a></td></tr><tr><td>21 · Rulers away from spherical symmetry</td><td>Compare local readings using a specified positive ruler form. The construction of a general background remains outside this section.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="15-relativity-grain.html">9.15</a></td></tr><tr><td>22 · What counts as an option</td><td>Use distinct final responses of the complete apparatus. A colour pairing or a path by itself need not define a response.</td><td><a href="04-object-collapse.html">9.4</a>, <a href="05-collapse-odds-paths.html">9.5</a></td></tr><tr><td>23 · Carriers of momentum</td><td>An explicit recoil and a translating packet are worked examples. Any further momentum in interactions needs to be accounted for. The wider orbital tests remain separate.</td><td><a href="04-object-collapse.html">9.4</a>, <a href="08-collapse-velocity.html">9.8</a></td></tr><tr><td>24 · One rate for several clocks</td><td>Agreement requires a common conversion law. The ratio of two different clock types supplies a way to test it.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="12-units-distance-velocity.html">9.12</a>, <a href="14-relativity-collapse.html">9.14</a></td></tr><tr><td>25 · Spin, winding and angular momentum</td><td>Keep the right return separate from the left physical rotation. Include the apparatus when a spin changes.</td><td><a href="03-object-granularity.html">9.3</a>, <a href="04-object-collapse.html">9.4</a></td></tr><tr><td>26 · Time-varying backgrounds and the old Z surface</td><td>Constant-clock examples cease to settle the problem when the rulers change. Continuation through a zero of the clock requires a separate construction.</td><td><a href="08-collapse-velocity.html">9.8</a>, <a href="15-relativity-grain.html">9.15</a>, <a href="16-exists-and-observed.html">9.16</a></td></tr><tr><td>27 · Decay rates</td><td>Counting allowed outcomes leaves the time dependence and reset unspecified. Alternative survival laws give different second readings.</td><td><a href="06-collapse-decay.html">9.6</a></td></tr><tr><td>28 · Weak interactions</td><td>Allowed partners and conservation constrain the products. The full transition strengths are outside the reconstructed counting argument.</td><td><a href="06-collapse-decay.html">9.6</a>, <a href="11-geometry-baryon-constraints.html">9.11</a></td></tr><tr><td>29 · Formalization</td><td>Analytical and executable checks are supplied at their stated scope. Extending the formal mathematics library and proving all new results in Lean remain separate work.</td><td><a href="03-object-granularity.html">9.3</a>, <a href="09-collapse-minimum-step.html">9.9</a></td></tr><tr><td>30 · One light quantum</td><td>A photon can excite a receiver despite empty internal matter data. Quantization of the field, permitted energy caps and independent emission require their own assumptions.</td><td><a href="03-object-granularity.html">9.3</a>, <a href="16-exists-and-observed.html">9.16</a></td></tr><tr><td>31 · Direction of time in free motion</td><td>A wave history on the full real line admits comparisons in either direction. An irreversible choice or direction needs further conditions.</td><td><a href="08-collapse-velocity.html">9.8</a>, <a href="14-relativity-collapse.html">9.14</a></td></tr><tr><td>32 · Exclusion</td><td>Exchange symmetry restricts the reconstructed states. The origin of the exchange law is a distinct question.</td><td><a href="10-granularity-the-grain.html">9.10</a>, <a href="11-geometry-baryon-constraints.html">9.11</a></td></tr><tr><td>33 · Distances within a particle</td><td>Distances between constituent positions and the size of an internal group direction play different roles. An identification requires a metric and a physical scale.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="07-collapse-fusion.html">9.7</a></td></tr><tr><td>34 · Least step across places</td><td>Transform a specified step first. Minimizing again in a new frame can select a different step. A common selection needs an agreed test.</td><td><a href="09-collapse-minimum-step.html">9.9</a>, <a href="13-relativity-granularity.html">9.13</a>, <a href="15-relativity-grain.html">9.15</a></td></tr><tr><td>35 · Attaching one event to its participants</td><td>The worked apparatus supplies one finite attachment. Compatibility of arbitrarily many overlapping observations remains to be proved.</td><td><a href="04-object-collapse.html">9.4</a>, <a href="14-relativity-collapse.html">9.14</a></td></tr><tr><td>36 · Topology of the external space</td><td>The examples use declared external charts. The linked internal quotient does not determine global spatial topology.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="15-relativity-grain.html">9.15</a></td></tr><tr><td>37 · Rulers at a centre</td><td>A finite positive clock and regular rulers are assumptions of local examples. The central limit needs an actual source profile.</td><td><a href="02-object-geometry.html">9.2</a>, <a href="16-exists-and-observed.html">9.16</a></td></tr><tr><td>38 · Premises beneath earlier derivations</td><td>The revised articles identify the admission rule, calibrated scale, comparison, timing, response and history assumptions. The source map keeps the earlier proof obligations accessible.</td><td><a href="01-objects-framework.html">9.1</a>, <a href="03-object-granularity.html">9.3</a>, <a href="04-object-collapse.html">9.4</a></td></tr></tbody></table></div></article></main>
 <footer><nav class="footnav"><a href="16-exists-and-observed.html"><span>← Previous</span>9.16 · Observations</a><a href="sources.html"><span>Next →</span>Sources and revisions</a></nav><div class="across"><span>Section 9 &nbsp; · &nbsp; Research edition &nbsp; · &nbsp; December 2026</span><a href="#top">Back to top ↑</a></div></footer>
-</body></html>
+<!--ymg:start-->
+</div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+<!--ymg:end--></body></html>

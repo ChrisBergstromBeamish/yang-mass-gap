@@ -20,8 +20,190 @@ pre{overflow:auto;max-height:540px;font:13px/1.55 Consolas,monospace;background:
 .s23rail>div>a:hover>b,.s23rail>div>a:focus-visible>b,.s23rail>div>a[aria-current]>b{color:#754922}
 @media(max-width:700px){.s23rail>div{gap:2px 4px;font-size:12px;padding:5px 4px}.s23rail>div>a{padding:4px}}@media print{.s23rail{display:none!important}}
 </style>
-</head>
-<body>
+<!--ymg:start-->
+<style class="ymg-style">
+.ymg-page { --ymg-width: 1020px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+</style>
+<!--ymg:end--></head>
+<body><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i" aria-current="true">The Geometry of i</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Section 3: The Geometry of i">
+<h2 class="ymg-heading"><a class="ymg-sectionlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html">Section 3: The Geometry of i</a></h2>
+<ol class="ymg-articles">
+<li class="ymg-item" aria-current="page"><span class="ymg-number">3.1</span><span class="ymg-title">Why Nature Uses Imaginary Numbers</span></li>
+<li class="ymg-item"><span class="ymg-number">3.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/02.html">The Geometry of a Quarter Turn</a></li>
+<li class="ymg-item"><span class="ymg-number">3.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/03.html">The Complete State of a Standing Wave</a></li>
+<li class="ymg-item"><span class="ymg-number">3.4</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/04.html">The Schrödinger Equation from Real Waves</a></li>
+<li class="ymg-item"><span class="ymg-number">3.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/05.html">The Meaning of Negative Energy</a></li>
+<li class="ymg-item"><span class="ymg-number">3.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html">Matter and Antimatter — Opposite Internal Rotations</a></li>
+<li class="ymg-item"><span class="ymg-number">3.7</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/07.html">Annihilation and Pair Production</a></li>
+<li class="ymg-item"><span class="ymg-number">3.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html">The Antimatter Test</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end-->
 <div role="navigation" class="s23rail" aria-label="Sections 2 and 3"><div><a href="../../docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><b>2.1</b> Internal spaces</a><a aria-current="page" href="../../docs/geometry-of-i/01.html"><b>3.1</b> Geometry of <i>i</i></a><a href="../../docs/geometry-of-i/02.html"><b>3.2</b> Quarter turn</a><a href="../../docs/geometry-of-i/03.html"><b>3.3</b> State</a><a href="../../docs/geometry-of-i/04.html"><b>3.4</b> Schrödinger</a><a href="../../docs/geometry-of-i/05.html"><b>3.5</b> Energy</a><a href="../../docs/geometry-of-i/06.html"><b>3.6</b> Conjugation</a><a href="../../docs/geometry-of-i/07.html"><b>3.7</b> Pairs</a><a href="../../docs/geometry-of-i/08.html"><b>3.8</b> Test</a></div></div>
 <main><header id="top"><div class="top"><span>Geometry, Granularity and Collapse</span><a href="#all-articles">All eight articles ↓</a></div>
 <div class="intro"><div><div class="tag">III &nbsp; / &nbsp; The Geometry of <i style="text-transform:lowercase">i</i> &nbsp; · &nbsp; 01</div><h1>Why Nature Uses Imaginary Numbers</h1><p class="lead">A string is perfectly straight in two photographs. In one it is at rest. In the other it is moving as fast as it can. A single missing number makes all the difference.</p></div><svg class="emblem" viewBox="0 0 260 210" aria-hidden="true"><circle cx="130" cy="105" r="96" stroke="#ccdad5" fill="none" stroke-width="1"/><circle cx="130" cy="105" r="90" stroke="#e3e8e2" fill="none" stroke-width="1"/><path d="M15 105H245M130 0V210" fill="none" stroke="#afc6be" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M216.00 105.00L220.00 105.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M214.35 121.78L218.27 122.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M209.45 137.91L213.15 139.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M201.51 152.78L204.83 155.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M190.81 165.81L193.64 168.64" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.78 176.51L180.00 179.83" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M162.91 184.45L164.44 188.15" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M146.78 189.35L147.56 193.27" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 191.00L130.00 195.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M113.22 189.35L112.44 193.27" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M97.09 184.45L95.56 188.15" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.22 176.51L80.00 179.83" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M69.19 165.81L66.36 168.64" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.49 152.78L55.17 155.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.55 137.91L46.85 139.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.65 121.78L41.73 122.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M44.00 105.00L40.00 105.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M45.65 88.22L41.73 87.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M50.55 72.09L46.85 70.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M58.49 57.22L55.17 55.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M69.19 44.19L66.36 41.36" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M82.22 33.49L80.00 30.17" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M97.09 25.55L95.56 21.85" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M113.22 20.65L112.44 16.73" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M130.00 19.00L130.00 15.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M146.78 20.65L147.56 16.73" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M162.91 25.55L164.44 21.85" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M177.78 33.49L180.00 30.17" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M190.81 44.19L193.64 41.36" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M201.51 57.22L204.83 55.00" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M209.45 72.09L213.15 70.56" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M214.35 88.22L218.27 87.44" fill="none" stroke="#adc2bf" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="130" cy="105" r="60" stroke="#00675e" fill="none" stroke-width="2"/><path d="M130 105L172.43 62.57V105" fill="none" stroke="#00675e" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M172.43 62.57 L172.94 62.61 L173.46 62.74 L173.97 62.95 L174.49 63.25 L175.00 63.63 L175.52 64.10 L176.03 64.65 L176.54 65.28 L177.06 65.98 L177.57 66.77 L178.09 67.64 L178.60 68.58 L179.12 69.59 L179.63 70.67 L180.14 71.83 L180.66 73.05 L181.17 74.33 L181.69 75.68 L182.20 77.08 L182.72 78.55 L183.23 80.06 L183.74 81.63 L184.26 83.24 L184.77 84.89 L185.29 86.59 L185.80 88.32 L186.32 90.09 L186.83 91.89 L187.34 93.71 L187.86 95.56 L188.37 97.42 L188.89 99.30 L189.40 101.20 L189.92 103.10 L190.43 105.00 L190.94 106.90 L191.46 108.80 L191.97 110.70 L192.49 112.58 L193.00 114.44 L193.52 116.29 L194.03 118.11 L194.54 119.91 L195.06 121.68 L195.57 123.41 L196.09 125.11 L196.60 126.76 L197.12 128.37 L197.63 129.94 L198.14 131.45 L198.66 132.92 L199.17 134.32 L199.69 135.67 L200.20 136.95 L200.72 138.17 L201.23 139.33 L201.74 140.41 L202.26 141.42 L202.77 142.36 L203.29 143.23 L203.80 144.02 L204.32 144.72 L204.83 145.35 L205.34 145.90 L205.86 146.37 L206.37 146.75 L206.89 147.05 L207.40 147.26 L207.92 147.39 L208.43 147.43 L208.94 147.39 L209.46 147.26 L209.97 147.05 L210.49 146.75 L211.00 146.37 L211.52 145.90 L212.03 145.35 L212.54 144.72 L213.06 144.02 L213.57 143.23 L214.09 142.36 L214.60 141.42 L215.12 140.41 L215.63 139.33 L216.14 138.17 L216.66 136.95 L217.17 135.67 L217.69 134.32 L218.20 132.92 L218.72 131.45 L219.23 129.94 L219.74 128.37 L220.26 126.76 L220.77 125.11 L221.29 123.41 L221.80 121.68 L222.32 119.91 L222.83 118.11 L223.34 116.29 L223.86 114.44 L224.37 112.58 L224.89 110.70 L225.40 108.80 L225.92 106.90 L226.43 105.00 L226.94 103.10 L227.46 101.20 L227.97 99.30 L228.49 97.42 L229.00 95.56 L229.52 93.71 L230.03 91.89 L230.54 90.09 L231.06 88.32 L231.57 86.59 L232.09 84.89 L232.60 83.24 L233.12 81.63 L233.63 80.06 L234.14 78.55 L234.66 77.08 L235.17 75.68 L235.69 74.33 L236.20 73.05 L236.72 71.83 L237.23 70.67 L237.74 69.59 L238.26 68.58 L238.77 67.64 L239.29 66.77 L239.80 65.98 L240.32 65.28 L240.83 64.65 L241.34 64.10 L241.86 63.63 L242.37 63.25 L242.89 62.95 L243.40 62.74 L243.92 62.61 L244.43 62.57" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="172.43" cy="62.57" r="4" stroke="#a84e29" fill="#a84e29" stroke-width="2"/><circle cx="130" cy="105" r="4" stroke="#233f52" fill="#233f52" stroke-width="1"/></svg></div>
@@ -348,4 +530,10 @@ function draw(){
 document.querySelectorAll('[data-notes]').forEach(b=>b.addEventListener('click',()=>{freq=b.dataset.notes.split(',').map(Number);draw()}));
 document.querySelectorAll('[data-delay]').forEach(b=>b.addEventListener('click',()=>{slider.value=b.dataset.delay;draw()}));
 slider.addEventListener('input',draw);draw()
-})();</script></body></html>
+})();</script><!--ymg:start-->
+</div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+<!--ymg:end--></body></html>

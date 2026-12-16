@@ -2,8 +2,189 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gravity from overlaps · Geometry, Granularity and Collapse</title>
 <meta name="description" content="Move two transparent spheres through one another to see where the inverse square comes from, why the net pull vanishes at the centre and what the geometry requires of a force carrier.">
 <style>*{box-sizing:border-box}html{--ink:#193440;--sub:#4a626d;--paper:#faf9f5;--teal:#03665e;--line:#c8d6d5;--soft:#e9f2ef;--rust:#a94e1f;--ui:system-ui,-apple-system,sans-serif}body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.6 Georgia,serif}main{max-width:930px;margin:0 auto;padding:48px 26px}header,article>*,footer{max-width:724px;margin-inline:auto}header{border-top:3px solid var(--ink);padding:16px 0 12px}header div,.row,.labtop,.legend,.keyline,.buttons,nav{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}.tag,header div,.badge,.small,.row,.stats,.legend,.keyline,.buttons,nav,.lab p,.key span,.contrast,table,summary,.refs,footer{font:15px/1.55 var(--ui)}header div,.tag,.key span{font-size:12px;text-transform:uppercase;letter-spacing:.115em;color:var(--teal);font-weight:700}header div span:last-child{color:var(--sub)}h1,h2,h3{font-weight:500;letter-spacing:-.022em;text-wrap:balance;line-height:1.15}h1{font-size:clamp(43px,7.5vw,73px);margin:27px 0 18px}header>p{font-size:clamp(21px,3.5vw,26px);line-height:1.4;margin:0 0 22px;color:#345460}p{margin:0 auto 15px;text-wrap:pretty}a{color:var(--teal);text-underline-offset:3px}nav{justify-content:flex-start;font-size:14px;font-weight:600;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:9px}h2{border-top:1px solid var(--line);padding-top:22px;font-size:clamp(28px,4.6vw,39px);margin:50px auto 20px}h2 span{display:block;font:650 13px var(--ui);color:var(--rust);letter-spacing:.08em;margin-bottom:11px}h3{font-size:25px;margin:30px auto 13px}h2,.lab{scroll-margin-top:16px}.call{padding:15px 18px;background:var(--soft);border-left:3px solid var(--teal);margin-block:21px}math{font-family:'Cambria Math','STIX Two Math',math;font-size:1.02em}math[display=block]{padding:3px 0;margin:8px auto;width:max-content;text-align:center}.eq,.scroll{overflow-x:auto;overscroll-behavior-inline:contain;max-width:100%}article>.eq{max-width:724px}.eq{margin-block:16px;padding:4px;font-size:1.07em}.key{padding:20px 22px;background:var(--ink);color:white;border-radius:8px;margin-block:20px}.key span{color:#abdfd4}.key .eq{font-size:1.45em}.key p{margin:0}.contrast{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-block:20px}.contrast div{padding:16px;background:#f5eae1;border-radius:5px}.contrast div+div{background:var(--soft)}.contrast p{margin:7px 0 0}.scroll{margin-block:20px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;background:var(--soft)}td:first-child{font-weight:600}#example~.scroll:first-of-type table{font-variant-numeric:tabular-nums}details{background:white;border:1px solid var(--line);border-radius:6px;padding:15px 18px;margin-block:21px;font-size:17px}summary{cursor:pointer;font-weight:600;color:var(--teal)}details[open] summary{margin-bottom:14px}details p:last-child{margin:0}.refs{color:var(--sub)}footer{border-top:1px solid var(--line);padding:18px 0;margin-top:32px}footer a{float:right}.lab{background:white;border:1px solid var(--line);max-width:818px;margin:32px auto 44px;border-radius:13px;padding:clamp(15px,3.3vw,29px);box-shadow:0 10px 25px #28474208}.labtop h3{margin:6px 0 10px;font-size:28px}.badge{font-size:12px;background:var(--soft);padding:5px 10px;border-radius:16px}.keyline,.legend{font-size:13px;font-weight:600;justify-content:center;color:var(--teal)}.keyline span:first-child{color:#226483}.keyline span:nth-child(2),.legend span+span{color:#9f4f24}.lab svg{display:block;width:100%;height:auto;max-width:690px;margin:9px auto}.row{font-weight:600;margin:10px 0 0}output{font-variant-numeric:tabular-nums;color:var(--rust)}input{cursor:pointer;accent-color:var(--rust);width:100%;margin:0;min-height:38px}.buttons{justify-content:center;gap:7px}button{font:600 13px var(--ui);color:var(--ink);border:1px solid #b8cecb;border-radius:6px;background:#f9fbfb;padding:9px 12px;cursor:pointer}button:hover{border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 8px;border-block:1px solid var(--line);padding:12px 0;font-variant-numeric:tabular-nums;text-align:center;font-size:13px;color:var(--sub)}.stats strong{display:block;color:var(--ink);font-size:clamp(18px,3.3vw,26px)}.lab .notice{background:var(--soft);border-radius:5px;margin:17px 0 10px;padding:11px 13px}.lab .small{color:var(--sub);font-size:13px;margin:0}.intro{color:var(--sub)}@media(max-width:620px){body{font-size:17px}main{padding:22px 15px}.contrast{grid-template-columns:1fr}.lab{padding:14px 11px}.lab .badge{display:none}.stats{font-size:12px}.stats strong{font-size:17px}.row{font-size:14px}.lab text{font-size:22px}.lab .keyline,.lab .legend{gap:4px 10px;font-size:12px}button{padding:8px}.eq{font-size:1em}h2{margin-top:39px}.labtop h3{font-size:24px}th,td{padding:8px;font-size:14px}header div{font-size:10px}nav{gap:8px 14px}}@media print{main{padding:0}body{background:white;font-size:11pt}.buttons,nav,input,footer,.badge{display:none}.key{color:var(--ink);background:var(--soft)}.key span{color:var(--teal)}.lab{break-inside:avoid;box-shadow:none;padding:12px}.lab svg{max-width:500px}.eq,table{break-inside:avoid}h2,h3{break-after:avoid}h2{margin-top:22px}.eq{overflow:visible}}
-</style></head>
-<body><main><header id="top"><div><span>Geometry, Granularity and Collapse</span><span>Gravity · 12 December 2026</span></div>
+</style><!--ymg:start-->
+<style class="ymg-style">
+.ymg-page { --ymg-width: 818px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+</style>
+<!--ymg:end--></head>
+<body><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry" aria-current="true">Our Geometry</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Section 1: Our Geometry">
+<h2 class="ymg-heading"><a class="ymg-sectionlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">Section 1: Our Geometry</a></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">1.0</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">A particle takes all possible paths</a></li>
+<li class="ymg-item"><span class="ymg-number">1.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html">Where, when and what</a></li>
+<li class="ymg-item"><span class="ymg-number">1.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-paths-and-mass/spin-paths-and-mass.html">Spin, paths and mass</a></li>
+<li class="ymg-item"><span class="ymg-number">1.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-schrodinger-test/the-schrodinger-test.html">The Schrödinger test</a></li>
+<li class="ymg-item"><span class="ymg-number">1.4</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html">Why the wave is squared</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">1.5</span><span class="ymg-title">Gravity from overlaps</span></li>
+<li class="ymg-item"><span class="ymg-number">1.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/granularity/granularity.html">Granularity</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end--><main><header id="top"><div><span>Geometry, Granularity and Collapse</span><span>Gravity · 12 December 2026</span></div>
 <h1>Gravity from overlaps</h1><p>Why does gravity grow stronger as two bodies approach, then fall to zero when their centres coincide?</p>
 <nav aria-label="In this article"><a href="#experiment">Move the spheres</a><a href="#motion">All paths</a><a href="#overlap">The force law</a><a href="#limits">At the centre</a><a href="#carriers">Force carriers</a><a href="#dark">Dark matter</a></nav></header>
 <article><p>Imagine two transparent balls of mist, each weighing a kilogram. We give them an extraordinary property. They can pass through one another without the slightest friction. For the moment the only interaction between them is gravity, and we hold their shapes fixed.</p>
@@ -188,4 +369,10 @@ $('move').addEventListener('input',draw);
 for(const [k,v] of Object.entries(preset))$(k).addEventListener('click',()=>{$('move').value=v;draw()});
 draw();
 })();
-</script></body></html>
+</script><!--ymg:start-->
+</div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+<!--ymg:end--></body></html>

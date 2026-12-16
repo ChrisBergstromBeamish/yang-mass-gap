@@ -4,7 +4,205 @@
 @media(max-width:690px){.shell{padding:0 18px;margin-top:14px}body{font-size:18px}.heads{display:block;padding:24px 0}.art{width:58%;max-width:232px;margin:13px auto 0;display:block}nav{grid-template-columns:1fr}.ridge,.part,.tag,footer{font-size:10.5px;gap:8px}.inputs{gap:14px;grid-template-columns:1fr}section,.pager,details{margin-top:34px}table{font-size:14px}td,th{padding:9px 5px}figure{padding:14px 13px}.eq{font-size:1em;padding:11px 8px}.metric,.inputs label{font-size:14px}.entry{grid-template-columns:43px 1fr}.part a{font-size:13px}.ridgemid{display:none}.pager{align-items:flex-start;flex-wrap:wrap}}
 @media print{@page{margin:16mm}.shell{margin:0 auto;padding:0;max-width:100%}body{background:white;font-size:11.3pt;line-height:1.43}h1{font-size:29pt}h2{font-size:20pt}h3{font-size:16pt}h2,h3,.part,caption{break-after:avoid}.deck{font-size:14pt}.part a,nav,.pager,.ridge a,button,input,footer,details{display:none}article+article{break-before:page;margin-top:0}section{margin-top:22px;padding-top:10px}p{widows:3;orphans:3}table,.entry,figure,aside,.eq,.heads,.readings{break-inside:avoid}table{font-size:10pt}a{color:inherit;text-decoration:none}.eq,figure,.bar,.track,aside,thead,.readings{print-color-adjust:exact}figcaption,.small{font-size:9.6pt}.art{width:25%}.heads{padding:14px 0}.input{margin:6px 0}.entry{padding:8px 0}}
 
-button[aria-pressed=true]{background:#00685e;color:white}.heads .tag{margin:0 0 6px}.article .heads{align-items:flex-start}.article .deck{margin-bottom:0}.eq b{font-weight:600} .summary .heads{padding-bottom:26px} .article nav{border-top-color:#b7c9c4} .article .heads h1{font-size:clamp(36px,5vw,53px)}.article .part{line-height:1.4}.summary .art{overflow:visible}</style></head><body><main class="shell"><article id="finite" class="article"><header><div class="ridge"><span>Section 8 &nbsp; / &nbsp; Yang–Mills</span><span class="ridgemid">Geometry, Granularity &amp; Collapse</span><a href="index.html">Summary ↑</a></div><div class="heads"><div><div class="tag">8.13 &nbsp;·&nbsp; Finite Wilson theory</div><h1>A gap on a finite grid</h1><p class="deck">The two-route cost gives a direct comparison of complete field arrangements. We can prove a positive threshold and see exactly where the estimate weakens.</p></div></div></header><nav aria-label="Bridge articles"><a href="index.html"><b>8.0</b>Can a standing wave explain the mass gap?</a><a href="dimensions.html"><b>8.9</b>What information does the wave carry?</a><a href="frequencies.html"><b>8.10</b>The four lowest candidates</a><a href="bands.html"><b>8.11</b>The missing low notes</a><a href="comparison.html"><b>8.12</b>When is colour really empty?</a><a href="prize.html"><b>8.14</b>What must survive in four dimensions?</a></nav><section id="finite-1"><div class="part"><span>01 &nbsp; / &nbsp; Finite Wilson theory</span><a href="#finite">Top ↑</a></div><h2>The two comparisons on the same field</h2>
+button[aria-pressed=true]{background:#00685e;color:white}.heads .tag{margin:0 0 6px}.article .heads{align-items:flex-start}.article .deck{margin-bottom:0}.eq b{font-weight:600} .summary .heads{padding-bottom:26px} .article nav{border-top-color:#b7c9c4} .article .heads h1{font-size:clamp(36px,5vw,53px)}.article .part{line-height:1.4}.summary .art{overflow:visible}</style><!--ymg:start-->
+<style class="ymg-style">
+.ymg-page { --ymg-width: 1030px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story :is(.sectionmenu,.ridge,.part,.entry) a,
+  .ymg-story :is(header,article) > nav a { color: var(--ymg-link); text-decoration: underline }
+  .ymg-story :is(.ridge,.part) { font-family: var(--ymg-sans) }
+}
+</style>
+<!--ymg:end--></head><body><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap" aria-current="true">The Mass Gap</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Section 8: The Yang–Mills mass gap">
+<h2 class="ymg-heading"><a class="ymg-sectionlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html">Section 8: The Yang–Mills mass gap</a></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">Guide</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html">Standing colour waves and the mass gap</a></li>
+<li class="ymg-item"><span class="ymg-number">Letter</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/Cover-Letter.html">The cover letter</a></li>
+<li class="ymg-item"><span class="ymg-number">8.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/supplement/The-Whole-Wave-and-the-Mass-Gap.html">The whole wave and the mass gap</a></li>
+<li class="ymg-item"><span class="ymg-number">8.9</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/dimensions.html">What information does the wave carry?</a></li>
+<li class="ymg-item"><span class="ymg-number">8.10</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/frequencies.html">The four lowest frequency candidates</a></li>
+<li class="ymg-item"><span class="ymg-number">8.11</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/bands.html">Excluding a band of low frequencies</a></li>
+<li class="ymg-item"><span class="ymg-number">8.12</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/comparison.html">When is the entire colour pattern empty?</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">8.13</span><span class="ymg-title">A finite-grid energy estimate</span></li>
+<li class="ymg-item"><span class="ymg-number">8.14</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/prize.html">What must survive the continuum limit?</a></li>
+<li class="ymg-item"><span class="ymg-number">8.15–8.20</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/length-to-mass.html">From a colour length to a four-dimensional mass</a></li>
+<li class="ymg-item"><span class="ymg-number">8.21</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/standing-colour.html">Standing patterns of the full colour field</a></li>
+<li class="ymg-item"><span class="ymg-number">8.22a</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/seven-directions.html">Seven directions a single reading can miss</a></li>
+<li class="ymg-item"><span class="ymg-number">8.22b</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/what-survives.html">When can we recover the standing wave?</a></li>
+<li class="ymg-item"><span class="ymg-number">8.23a</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/colour-transport.html">What comparison along every path can miss</a></li>
+<li class="ymg-item"><span class="ymg-number">8.23b</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/colour-metric.html">Same triplet, different lowest note</a></li>
+<li class="ymg-item"><span class="ymg-number">8.24</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/hidden-wave.html">A wave invisible to every colour difference</a></li>
+<li class="ymg-item"><span class="ymg-number">8.25</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/original-problem.html">What would count as a solution of the original problem?</a></li>
+<li class="ymg-item"><span class="ymg-number">Files</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/verification.html">Verification files and their limits</a></li>
+<li class="ymg-item"><span class="ymg-number">Files</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/checks.html">The first harmonic checks</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end--><main class="shell"><article id="finite" class="article"><header><div class="ridge"><span>Section 8 &nbsp; / &nbsp; Yang–Mills</span><span class="ridgemid">Geometry, Granularity &amp; Collapse</span><a href="index.html">Summary ↑</a></div><div class="heads"><div><div class="tag">8.13 &nbsp;·&nbsp; Finite Wilson theory</div><h1>A gap on a finite grid</h1><p class="deck">The two-route cost gives a direct comparison of complete field arrangements. We can prove a positive threshold and see exactly where the estimate weakens.</p></div></div></header><nav aria-label="Bridge articles"><a href="index.html"><b>8.0</b>Can a standing wave explain the mass gap?</a><a href="dimensions.html"><b>8.9</b>What information does the wave carry?</a><a href="frequencies.html"><b>8.10</b>The four lowest candidates</a><a href="bands.html"><b>8.11</b>The missing low notes</a><a href="comparison.html"><b>8.12</b>When is colour really empty?</a><a href="prize.html"><b>8.14</b>What must survive in four dimensions?</a></nav><section id="finite-1"><div class="part"><span>01 &nbsp; / &nbsp; Finite Wilson theory</span><a href="#finite">Top ↑</a></div><h2>The two comparisons on the same field</h2>
 <p>On a finite Wilson lattice we can go one step further. Compare the value of a wave on two independently sampled fields. Now compare it on two successive fields separated by one Euclidean time step. The first comparison measures the excitation. The second knows how the field evolves. Their ratio measures how much of the excitation the evolution can change.</p>
 <p>Use the SU(3) action of Article 2.4 with no quarks. Work on a finite periodic spatial lattice with at least one nontrivial circuit. Fix the spatial resolution, Euclidean time step δt &gt; 0 and Wilson coupling β &gt; 0. The three-dimensional lattice labels a slice. A pair of adjacent slices lies at fourth coordinates ct<sub>E</sub> and c(t<sub>E</sub> + δt). Here t<sub>E</sub> measures Euclidean time. X and Y below denote entire link configurations on those slices. For a spatial link configuration X put s(U) = Re tr(U)/3 and S(X) = ∑<sub>p</sub> s(X<sub>p</sub>) over spatial elementary squares. Suppress overall constant factors. With dX the product Haar probability, a symmetric one-step kernel before projecting onto gauge-invariant functions is</p>
 <div class="eq">T(X,Y) = exp{β [S(X)/2 + S(Y)/2 + ∑<sub>e</sub> s(X<sub>e</sub>Y<sub>e</sub><sup>−1</sup>)]}.</div>
@@ -25,4 +223,10 @@ button[aria-pressed=true]{background:#00685e;color:white}.heads .tag{margin:0 0 
 <p><strong>This is a finite-lattice result.</strong> Both the norm and the comparison cost used the same correlated vacuum. No energy was assigned independently to each route through the field.</p>
 </section><section id="finite-3"><div class="part"><span>03 &nbsp; / &nbsp; Finite Wilson theory</span><a href="#finite">Top ↑</a></div><h2>Why the estimate runs out</h2>
 <p>For N spatial plaquettes plus spatial links, |s| ≤ 1 gives the valid choices l = exp(−βN), u = exp(βN). Hence θ = exp(−4βN) works. Already at fixed step and coupling its guarantee tends to zero as the box grows. The actual gap might behave very differently. This bound paid for the worst pair of entire fields, including changes arbitrarily far from the preparation.</p>
-<p>A useful comparison would integrate over those distant changes while keeping a fixed physical preparation and time. The next article gives the exact test a replacement estimate has to pass. A positive result for each finite grid alone cannot pass it.</p></section><div class="pager"><a href="comparison.html">← 8.12 &nbsp; When is colour really empty?</a><a href="prize.html">8.14 &nbsp; What must survive in four dimensions? →</a></div></article><footer><span>Research draft &nbsp;·&nbsp; 13 December 2026</span><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap">Yang–Mills project ↗</a></footer></main></body></html>
+<p>A useful comparison would integrate over those distant changes while keeping a fixed physical preparation and time. The next article gives the exact test a replacement estimate has to pass. A positive result for each finite grid alone cannot pass it.</p></section><div class="pager"><a href="comparison.html">← 8.12 &nbsp; When is colour really empty?</a><a href="prize.html">8.14 &nbsp; What must survive in four dimensions? →</a></div></article><footer><span>Research draft &nbsp;·&nbsp; 13 December 2026</span><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap">Yang–Mills project ↗</a></footer></main><!--ymg:start-->
+</div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+<!--ymg:end--></body></html>

@@ -20,8 +20,190 @@ pre{overflow:auto;max-height:540px;font:13px/1.55 Consolas,monospace;background:
 .s23rail>div>a:hover>b,.s23rail>div>a:focus-visible>b,.s23rail>div>a[aria-current]>b{color:#754922}
 @media(max-width:700px){.s23rail>div{gap:2px 4px;font-size:12px;padding:5px 4px}.s23rail>div>a{padding:4px}}@media print{.s23rail{display:none!important}}
 </style>
-</head>
-<body>
+<!--ymg:start-->
+<style class="ymg-style">
+.ymg-page { --ymg-width: 1020px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+</style>
+<!--ymg:end--></head>
+<body><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i" aria-current="true">The Geometry of i</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Section 3: The Geometry of i">
+<h2 class="ymg-heading"><a class="ymg-sectionlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html">Section 3: The Geometry of i</a></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">3.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html">Why Nature Uses Imaginary Numbers</a></li>
+<li class="ymg-item"><span class="ymg-number">3.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/02.html">The Geometry of a Quarter Turn</a></li>
+<li class="ymg-item"><span class="ymg-number">3.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/03.html">The Complete State of a Standing Wave</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">3.4</span><span class="ymg-title">The Schrödinger Equation from Real Waves</span></li>
+<li class="ymg-item"><span class="ymg-number">3.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/05.html">The Meaning of Negative Energy</a></li>
+<li class="ymg-item"><span class="ymg-number">3.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html">Matter and Antimatter — Opposite Internal Rotations</a></li>
+<li class="ymg-item"><span class="ymg-number">3.7</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/07.html">Annihilation and Pair Production</a></li>
+<li class="ymg-item"><span class="ymg-number">3.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html">The Antimatter Test</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end-->
 <div role="navigation" class="s23rail" aria-label="Sections 2 and 3"><div><a href="../../docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><b>2.1</b> Internal spaces</a><a href="../../docs/geometry-of-i/01.html"><b>3.1</b> Geometry of <i>i</i></a><a href="../../docs/geometry-of-i/02.html"><b>3.2</b> Quarter turn</a><a href="../../docs/geometry-of-i/03.html"><b>3.3</b> State</a><a aria-current="page" href="../../docs/geometry-of-i/04.html"><b>3.4</b> Schrödinger</a><a href="../../docs/geometry-of-i/05.html"><b>3.5</b> Energy</a><a href="../../docs/geometry-of-i/06.html"><b>3.6</b> Conjugation</a><a href="../../docs/geometry-of-i/07.html"><b>3.7</b> Pairs</a><a href="../../docs/geometry-of-i/08.html"><b>3.8</b> Test</a></div></div>
 <main><header id="top"><div class="top"><span>Geometry, Granularity and Collapse</span><a href="#all-articles">All eight articles ↓</a></div>
 <div class="intro"><div><div class="tag">III &nbsp; / &nbsp; The Geometry of <i style="text-transform:lowercase">i</i> &nbsp; · &nbsp; 04</div><h1>The Schrödinger Equation from Real Waves</h1><p class="lead">If we double the number of ripples, will the pattern beat four times as fast?</p></div><svg class="emblem" viewBox="0 0 260 210" aria-hidden="true"><circle cx="130" cy="105" r="96" stroke="#ccdad5" fill="none" stroke-width="1"/><circle cx="130" cy="105" r="90" stroke="#e3e8e2" fill="none" stroke-width="1"/><path d="M12 105H248" fill="none" stroke="#afc6be" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 103.92 L21.20 102.86 L22.80 101.81 L24.40 100.78 L26.00 99.79 L27.60 98.85 L29.20 97.95 L30.80 97.10 L32.40 96.33 L34.00 95.62 L35.60 94.99 L37.20 94.43 L38.80 93.97 L40.40 93.59 L42.00 93.30 L43.60 93.11 L45.20 93.01 L46.80 93.01 L48.40 93.11 L50.00 93.30 L51.60 93.59 L53.20 93.97 L54.80 94.43 L56.40 94.99 L58.00 95.62 L59.60 96.33 L61.20 97.10 L62.80 97.95 L64.40 98.85 L66.00 99.79 L67.60 100.78 L69.20 101.81 L70.80 102.86 L72.40 103.92 L74.00 105.00 L75.60 106.08 L77.20 107.14 L78.80 108.19 L80.40 109.22 L82.00 110.21 L83.60 111.15 L85.20 112.05 L86.80 112.90 L88.40 113.67 L90.00 114.38 L91.60 115.01 L93.20 115.57 L94.80 116.03 L96.40 116.41 L98.00 116.70 L99.60 116.89 L101.20 116.99 L102.80 116.99 L104.40 116.89 L106.00 116.70 L107.60 116.41 L109.20 116.03 L110.80 115.57 L112.40 115.01 L114.00 114.38 L115.60 113.67 L117.20 112.90 L118.80 112.05 L120.40 111.15 L122.00 110.21 L123.60 109.22 L125.20 108.19 L126.80 107.14 L128.40 106.08 L130.00 105.00 L131.60 103.92 L133.20 102.86 L134.80 101.81 L136.40 100.78 L138.00 99.79 L139.60 98.85 L141.20 97.95 L142.80 97.10 L144.40 96.33 L146.00 95.62 L147.60 94.99 L149.20 94.43 L150.80 93.97 L152.40 93.59 L154.00 93.30 L155.60 93.11 L157.20 93.01 L158.80 93.01 L160.40 93.11 L162.00 93.30 L163.60 93.59 L165.20 93.97 L166.80 94.43 L168.40 94.99 L170.00 95.62 L171.60 96.33 L173.20 97.10 L174.80 97.95 L176.40 98.85 L178.00 99.79 L179.60 100.78 L181.20 101.81 L182.80 102.86 L184.40 103.92 L186.00 105.00 L187.60 106.08 L189.20 107.14 L190.80 108.19 L192.40 109.22 L194.00 110.21 L195.60 111.15 L197.20 112.05 L198.80 112.90 L200.40 113.67 L202.00 114.38 L203.60 115.01 L205.20 115.57 L206.80 116.03 L208.40 116.41 L210.00 116.70 L211.60 116.89 L213.20 116.99 L214.80 116.99 L216.40 116.89 L218.00 116.70 L219.60 116.41 L221.20 116.03 L222.80 115.57 L224.40 115.01 L226.00 114.38 L227.60 113.67 L229.20 112.90 L230.80 112.05 L232.40 111.15 L234.00 110.21 L235.60 109.22 L237.20 108.19 L238.80 107.14 L240.40 106.08 L242.00 105.00" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 106.08 L21.20 107.14 L22.80 108.19 L24.40 109.22 L26.00 110.21 L27.60 111.15 L29.20 112.05 L30.80 112.90 L32.40 113.67 L34.00 114.38 L35.60 115.01 L37.20 115.57 L38.80 116.03 L40.40 116.41 L42.00 116.70 L43.60 116.89 L45.20 116.99 L46.80 116.99 L48.40 116.89 L50.00 116.70 L51.60 116.41 L53.20 116.03 L54.80 115.57 L56.40 115.01 L58.00 114.38 L59.60 113.67 L61.20 112.90 L62.80 112.05 L64.40 111.15 L66.00 110.21 L67.60 109.22 L69.20 108.19 L70.80 107.14 L72.40 106.08 L74.00 105.00 L75.60 103.92 L77.20 102.86 L78.80 101.81 L80.40 100.78 L82.00 99.79 L83.60 98.85 L85.20 97.95 L86.80 97.10 L88.40 96.33 L90.00 95.62 L91.60 94.99 L93.20 94.43 L94.80 93.97 L96.40 93.59 L98.00 93.30 L99.60 93.11 L101.20 93.01 L102.80 93.01 L104.40 93.11 L106.00 93.30 L107.60 93.59 L109.20 93.97 L110.80 94.43 L112.40 94.99 L114.00 95.62 L115.60 96.33 L117.20 97.10 L118.80 97.95 L120.40 98.85 L122.00 99.79 L123.60 100.78 L125.20 101.81 L126.80 102.86 L128.40 103.92 L130.00 105.00 L131.60 106.08 L133.20 107.14 L134.80 108.19 L136.40 109.22 L138.00 110.21 L139.60 111.15 L141.20 112.05 L142.80 112.90 L144.40 113.67 L146.00 114.38 L147.60 115.01 L149.20 115.57 L150.80 116.03 L152.40 116.41 L154.00 116.70 L155.60 116.89 L157.20 116.99 L158.80 116.99 L160.40 116.89 L162.00 116.70 L163.60 116.41 L165.20 116.03 L166.80 115.57 L168.40 115.01 L170.00 114.38 L171.60 113.67 L173.20 112.90 L174.80 112.05 L176.40 111.15 L178.00 110.21 L179.60 109.22 L181.20 108.19 L182.80 107.14 L184.40 106.08 L186.00 105.00 L187.60 103.92 L189.20 102.86 L190.80 101.81 L192.40 100.78 L194.00 99.79 L195.60 98.85 L197.20 97.95 L198.80 97.10 L200.40 96.33 L202.00 95.62 L203.60 94.99 L205.20 94.43 L206.80 93.97 L208.40 93.59 L210.00 93.30 L211.60 93.11 L213.20 93.01 L214.80 93.01 L216.40 93.11 L218.00 93.30 L219.60 93.59 L221.20 93.97 L222.80 94.43 L224.40 94.99 L226.00 95.62 L227.60 96.33 L229.20 97.10 L230.80 97.95 L232.40 98.85 L234.00 99.79 L235.60 100.78 L237.20 101.81 L238.80 102.86 L240.40 103.92 L242.00 105.00" fill="none" stroke="#00675e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 102.85 L21.20 100.71 L22.80 98.62 L24.40 96.57 L26.00 94.59 L27.60 92.69 L29.20 90.89 L30.80 89.21 L32.40 87.65 L34.00 86.24 L35.60 84.97 L37.20 83.87 L38.80 82.93 L40.40 82.17 L42.00 81.60 L43.60 81.22 L45.20 81.02 L46.80 81.02 L48.40 81.22 L50.00 81.60 L51.60 82.17 L53.20 82.93 L54.80 83.87 L56.40 84.97 L58.00 86.24 L59.60 87.65 L61.20 89.21 L62.80 90.89 L64.40 92.69 L66.00 94.59 L67.60 96.57 L69.20 98.62 L70.80 100.71 L72.40 102.85 L74.00 105.00 L75.60 107.15 L77.20 109.29 L78.80 111.38 L80.40 113.43 L82.00 115.41 L83.60 117.31 L85.20 119.11 L86.80 120.79 L88.40 122.35 L90.00 123.76 L91.60 125.03 L93.20 126.13 L94.80 127.07 L96.40 127.83 L98.00 128.40 L99.60 128.78 L101.20 128.98 L102.80 128.98 L104.40 128.78 L106.00 128.40 L107.60 127.83 L109.20 127.07 L110.80 126.13 L112.40 125.03 L114.00 123.76 L115.60 122.35 L117.20 120.79 L118.80 119.11 L120.40 117.31 L122.00 115.41 L123.60 113.43 L125.20 111.38 L126.80 109.29 L128.40 107.15 L130.00 105.00 L131.60 102.85 L133.20 100.71 L134.80 98.62 L136.40 96.57 L138.00 94.59 L139.60 92.69 L141.20 90.89 L142.80 89.21 L144.40 87.65 L146.00 86.24 L147.60 84.97 L149.20 83.87 L150.80 82.93 L152.40 82.17 L154.00 81.60 L155.60 81.22 L157.20 81.02 L158.80 81.02 L160.40 81.22 L162.00 81.60 L163.60 82.17 L165.20 82.93 L166.80 83.87 L168.40 84.97 L170.00 86.24 L171.60 87.65 L173.20 89.21 L174.80 90.89 L176.40 92.69 L178.00 94.59 L179.60 96.57 L181.20 98.62 L182.80 100.71 L184.40 102.85 L186.00 105.00 L187.60 107.15 L189.20 109.29 L190.80 111.38 L192.40 113.43 L194.00 115.41 L195.60 117.31 L197.20 119.11 L198.80 120.79 L200.40 122.35 L202.00 123.76 L203.60 125.03 L205.20 126.13 L206.80 127.07 L208.40 127.83 L210.00 128.40 L211.60 128.78 L213.20 128.98 L214.80 128.98 L216.40 128.78 L218.00 128.40 L219.60 127.83 L221.20 127.07 L222.80 126.13 L224.40 125.03 L226.00 123.76 L227.60 122.35 L229.20 120.79 L230.80 119.11 L232.40 117.31 L234.00 115.41 L235.60 113.43 L237.20 111.38 L238.80 109.29 L240.40 107.15 L242.00 105.00" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 107.15 L21.20 109.29 L22.80 111.38 L24.40 113.43 L26.00 115.41 L27.60 117.31 L29.20 119.11 L30.80 120.79 L32.40 122.35 L34.00 123.76 L35.60 125.03 L37.20 126.13 L38.80 127.07 L40.40 127.83 L42.00 128.40 L43.60 128.78 L45.20 128.98 L46.80 128.98 L48.40 128.78 L50.00 128.40 L51.60 127.83 L53.20 127.07 L54.80 126.13 L56.40 125.03 L58.00 123.76 L59.60 122.35 L61.20 120.79 L62.80 119.11 L64.40 117.31 L66.00 115.41 L67.60 113.43 L69.20 111.38 L70.80 109.29 L72.40 107.15 L74.00 105.00 L75.60 102.85 L77.20 100.71 L78.80 98.62 L80.40 96.57 L82.00 94.59 L83.60 92.69 L85.20 90.89 L86.80 89.21 L88.40 87.65 L90.00 86.24 L91.60 84.97 L93.20 83.87 L94.80 82.93 L96.40 82.17 L98.00 81.60 L99.60 81.22 L101.20 81.02 L102.80 81.02 L104.40 81.22 L106.00 81.60 L107.60 82.17 L109.20 82.93 L110.80 83.87 L112.40 84.97 L114.00 86.24 L115.60 87.65 L117.20 89.21 L118.80 90.89 L120.40 92.69 L122.00 94.59 L123.60 96.57 L125.20 98.62 L126.80 100.71 L128.40 102.85 L130.00 105.00 L131.60 107.15 L133.20 109.29 L134.80 111.38 L136.40 113.43 L138.00 115.41 L139.60 117.31 L141.20 119.11 L142.80 120.79 L144.40 122.35 L146.00 123.76 L147.60 125.03 L149.20 126.13 L150.80 127.07 L152.40 127.83 L154.00 128.40 L155.60 128.78 L157.20 128.98 L158.80 128.98 L160.40 128.78 L162.00 128.40 L163.60 127.83 L165.20 127.07 L166.80 126.13 L168.40 125.03 L170.00 123.76 L171.60 122.35 L173.20 120.79 L174.80 119.11 L176.40 117.31 L178.00 115.41 L179.60 113.43 L181.20 111.38 L182.80 109.29 L184.40 107.15 L186.00 105.00 L187.60 102.85 L189.20 100.71 L190.80 98.62 L192.40 96.57 L194.00 94.59 L195.60 92.69 L197.20 90.89 L198.80 89.21 L200.40 87.65 L202.00 86.24 L203.60 84.97 L205.20 83.87 L206.80 82.93 L208.40 82.17 L210.00 81.60 L211.60 81.22 L213.20 81.02 L214.80 81.02 L216.40 81.22 L218.00 81.60 L219.60 82.17 L221.20 82.93 L222.80 83.87 L224.40 84.97 L226.00 86.24 L227.60 87.65 L229.20 89.21 L230.80 90.89 L232.40 92.69 L234.00 94.59 L235.60 96.57 L237.20 98.62 L238.80 100.71 L240.40 102.85 L242.00 105.00" fill="none" stroke="#00675e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 101.77 L21.20 98.57 L22.80 95.42 L24.40 92.35 L26.00 89.38 L27.60 86.54 L29.20 83.84 L30.80 81.31 L32.40 78.98 L34.00 76.85 L35.60 74.96 L37.20 73.30 L38.80 71.90 L40.40 70.76 L42.00 69.90 L43.60 69.33 L45.20 69.04 L46.80 69.04 L48.40 69.33 L50.00 69.90 L51.60 70.76 L53.20 71.90 L54.80 73.30 L56.40 74.96 L58.00 76.85 L59.60 78.98 L61.20 81.31 L62.80 83.84 L64.40 86.54 L66.00 89.38 L67.60 92.35 L69.20 95.42 L70.80 98.57 L72.40 101.77 L74.00 105.00 L75.60 108.23 L77.20 111.43 L78.80 114.58 L80.40 117.65 L82.00 120.62 L83.60 123.46 L85.20 126.16 L86.80 128.69 L88.40 131.02 L90.00 133.15 L91.60 135.04 L93.20 136.70 L94.80 138.10 L96.40 139.24 L98.00 140.10 L99.60 140.67 L101.20 140.96 L102.80 140.96 L104.40 140.67 L106.00 140.10 L107.60 139.24 L109.20 138.10 L110.80 136.70 L112.40 135.04 L114.00 133.15 L115.60 131.02 L117.20 128.69 L118.80 126.16 L120.40 123.46 L122.00 120.62 L123.60 117.65 L125.20 114.58 L126.80 111.43 L128.40 108.23 L130.00 105.00 L131.60 101.77 L133.20 98.57 L134.80 95.42 L136.40 92.35 L138.00 89.38 L139.60 86.54 L141.20 83.84 L142.80 81.31 L144.40 78.98 L146.00 76.85 L147.60 74.96 L149.20 73.30 L150.80 71.90 L152.40 70.76 L154.00 69.90 L155.60 69.33 L157.20 69.04 L158.80 69.04 L160.40 69.33 L162.00 69.90 L163.60 70.76 L165.20 71.90 L166.80 73.30 L168.40 74.96 L170.00 76.85 L171.60 78.98 L173.20 81.31 L174.80 83.84 L176.40 86.54 L178.00 89.38 L179.60 92.35 L181.20 95.42 L182.80 98.57 L184.40 101.77 L186.00 105.00 L187.60 108.23 L189.20 111.43 L190.80 114.58 L192.40 117.65 L194.00 120.62 L195.60 123.46 L197.20 126.16 L198.80 128.69 L200.40 131.02 L202.00 133.15 L203.60 135.04 L205.20 136.70 L206.80 138.10 L208.40 139.24 L210.00 140.10 L211.60 140.67 L213.20 140.96 L214.80 140.96 L216.40 140.67 L218.00 140.10 L219.60 139.24 L221.20 138.10 L222.80 136.70 L224.40 135.04 L226.00 133.15 L227.60 131.02 L229.20 128.69 L230.80 126.16 L232.40 123.46 L234.00 120.62 L235.60 117.65 L237.20 114.58 L238.80 111.43 L240.40 108.23 L242.00 105.00" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 108.23 L21.20 111.43 L22.80 114.58 L24.40 117.65 L26.00 120.62 L27.60 123.46 L29.20 126.16 L30.80 128.69 L32.40 131.02 L34.00 133.15 L35.60 135.04 L37.20 136.70 L38.80 138.10 L40.40 139.24 L42.00 140.10 L43.60 140.67 L45.20 140.96 L46.80 140.96 L48.40 140.67 L50.00 140.10 L51.60 139.24 L53.20 138.10 L54.80 136.70 L56.40 135.04 L58.00 133.15 L59.60 131.02 L61.20 128.69 L62.80 126.16 L64.40 123.46 L66.00 120.62 L67.60 117.65 L69.20 114.58 L70.80 111.43 L72.40 108.23 L74.00 105.00 L75.60 101.77 L77.20 98.57 L78.80 95.42 L80.40 92.35 L82.00 89.38 L83.60 86.54 L85.20 83.84 L86.80 81.31 L88.40 78.98 L90.00 76.85 L91.60 74.96 L93.20 73.30 L94.80 71.90 L96.40 70.76 L98.00 69.90 L99.60 69.33 L101.20 69.04 L102.80 69.04 L104.40 69.33 L106.00 69.90 L107.60 70.76 L109.20 71.90 L110.80 73.30 L112.40 74.96 L114.00 76.85 L115.60 78.98 L117.20 81.31 L118.80 83.84 L120.40 86.54 L122.00 89.38 L123.60 92.35 L125.20 95.42 L126.80 98.57 L128.40 101.77 L130.00 105.00 L131.60 108.23 L133.20 111.43 L134.80 114.58 L136.40 117.65 L138.00 120.62 L139.60 123.46 L141.20 126.16 L142.80 128.69 L144.40 131.02 L146.00 133.15 L147.60 135.04 L149.20 136.70 L150.80 138.10 L152.40 139.24 L154.00 140.10 L155.60 140.67 L157.20 140.96 L158.80 140.96 L160.40 140.67 L162.00 140.10 L163.60 139.24 L165.20 138.10 L166.80 136.70 L168.40 135.04 L170.00 133.15 L171.60 131.02 L173.20 128.69 L174.80 126.16 L176.40 123.46 L178.00 120.62 L179.60 117.65 L181.20 114.58 L182.80 111.43 L184.40 108.23 L186.00 105.00 L187.60 101.77 L189.20 98.57 L190.80 95.42 L192.40 92.35 L194.00 89.38 L195.60 86.54 L197.20 83.84 L198.80 81.31 L200.40 78.98 L202.00 76.85 L203.60 74.96 L205.20 73.30 L206.80 71.90 L208.40 70.76 L210.00 69.90 L211.60 69.33 L213.20 69.04 L214.80 69.04 L216.40 69.33 L218.00 69.90 L219.60 70.76 L221.20 71.90 L222.80 73.30 L224.40 74.96 L226.00 76.85 L227.60 78.98 L229.20 81.31 L230.80 83.84 L232.40 86.54 L234.00 89.38 L235.60 92.35 L237.20 95.42 L238.80 98.57 L240.40 101.77 L242.00 105.00" fill="none" stroke="#00675e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 100.70 L21.20 96.43 L22.80 92.23 L24.40 88.13 L26.00 84.17 L27.60 80.38 L29.20 76.79 L30.80 73.42 L32.40 70.31 L34.00 67.47 L35.60 64.94 L37.20 62.73 L38.80 60.86 L40.40 59.35 L42.00 58.20 L43.60 57.43 L45.20 57.05 L46.80 57.05 L48.40 57.43 L50.00 58.20 L51.60 59.35 L53.20 60.86 L54.80 62.73 L56.40 64.94 L58.00 67.47 L59.60 70.31 L61.20 73.42 L62.80 76.79 L64.40 80.38 L66.00 84.17 L67.60 88.13 L69.20 92.23 L70.80 96.43 L72.40 100.70 L74.00 105.00 L75.60 109.30 L77.20 113.57 L78.80 117.77 L80.40 121.87 L82.00 125.83 L83.60 129.62 L85.20 133.21 L86.80 136.58 L88.40 139.69 L90.00 142.53 L91.60 145.06 L93.20 147.27 L94.80 149.14 L96.40 150.65 L98.00 151.80 L99.60 152.57 L101.20 152.95 L102.80 152.95 L104.40 152.57 L106.00 151.80 L107.60 150.65 L109.20 149.14 L110.80 147.27 L112.40 145.06 L114.00 142.53 L115.60 139.69 L117.20 136.58 L118.80 133.21 L120.40 129.62 L122.00 125.83 L123.60 121.87 L125.20 117.77 L126.80 113.57 L128.40 109.30 L130.00 105.00 L131.60 100.70 L133.20 96.43 L134.80 92.23 L136.40 88.13 L138.00 84.17 L139.60 80.38 L141.20 76.79 L142.80 73.42 L144.40 70.31 L146.00 67.47 L147.60 64.94 L149.20 62.73 L150.80 60.86 L152.40 59.35 L154.00 58.20 L155.60 57.43 L157.20 57.05 L158.80 57.05 L160.40 57.43 L162.00 58.20 L163.60 59.35 L165.20 60.86 L166.80 62.73 L168.40 64.94 L170.00 67.47 L171.60 70.31 L173.20 73.42 L174.80 76.79 L176.40 80.38 L178.00 84.17 L179.60 88.13 L181.20 92.23 L182.80 96.43 L184.40 100.70 L186.00 105.00 L187.60 109.30 L189.20 113.57 L190.80 117.77 L192.40 121.87 L194.00 125.83 L195.60 129.62 L197.20 133.21 L198.80 136.58 L200.40 139.69 L202.00 142.53 L203.60 145.06 L205.20 147.27 L206.80 149.14 L208.40 150.65 L210.00 151.80 L211.60 152.57 L213.20 152.95 L214.80 152.95 L216.40 152.57 L218.00 151.80 L219.60 150.65 L221.20 149.14 L222.80 147.27 L224.40 145.06 L226.00 142.53 L227.60 139.69 L229.20 136.58 L230.80 133.21 L232.40 129.62 L234.00 125.83 L235.60 121.87 L237.20 117.77 L238.80 113.57 L240.40 109.30 L242.00 105.00" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 109.30 L21.20 113.57 L22.80 117.77 L24.40 121.87 L26.00 125.83 L27.60 129.62 L29.20 133.21 L30.80 136.58 L32.40 139.69 L34.00 142.53 L35.60 145.06 L37.20 147.27 L38.80 149.14 L40.40 150.65 L42.00 151.80 L43.60 152.57 L45.20 152.95 L46.80 152.95 L48.40 152.57 L50.00 151.80 L51.60 150.65 L53.20 149.14 L54.80 147.27 L56.40 145.06 L58.00 142.53 L59.60 139.69 L61.20 136.58 L62.80 133.21 L64.40 129.62 L66.00 125.83 L67.60 121.87 L69.20 117.77 L70.80 113.57 L72.40 109.30 L74.00 105.00 L75.60 100.70 L77.20 96.43 L78.80 92.23 L80.40 88.13 L82.00 84.17 L83.60 80.38 L85.20 76.79 L86.80 73.42 L88.40 70.31 L90.00 67.47 L91.60 64.94 L93.20 62.73 L94.80 60.86 L96.40 59.35 L98.00 58.20 L99.60 57.43 L101.20 57.05 L102.80 57.05 L104.40 57.43 L106.00 58.20 L107.60 59.35 L109.20 60.86 L110.80 62.73 L112.40 64.94 L114.00 67.47 L115.60 70.31 L117.20 73.42 L118.80 76.79 L120.40 80.38 L122.00 84.17 L123.60 88.13 L125.20 92.23 L126.80 96.43 L128.40 100.70 L130.00 105.00 L131.60 109.30 L133.20 113.57 L134.80 117.77 L136.40 121.87 L138.00 125.83 L139.60 129.62 L141.20 133.21 L142.80 136.58 L144.40 139.69 L146.00 142.53 L147.60 145.06 L149.20 147.27 L150.80 149.14 L152.40 150.65 L154.00 151.80 L155.60 152.57 L157.20 152.95 L158.80 152.95 L160.40 152.57 L162.00 151.80 L163.60 150.65 L165.20 149.14 L166.80 147.27 L168.40 145.06 L170.00 142.53 L171.60 139.69 L173.20 136.58 L174.80 133.21 L176.40 129.62 L178.00 125.83 L179.60 121.87 L181.20 117.77 L182.80 113.57 L184.40 109.30 L186.00 105.00 L187.60 100.70 L189.20 96.43 L190.80 92.23 L192.40 88.13 L194.00 84.17 L195.60 80.38 L197.20 76.79 L198.80 73.42 L200.40 70.31 L202.00 67.47 L203.60 64.94 L205.20 62.73 L206.80 60.86 L208.40 59.35 L210.00 58.20 L211.60 57.43 L213.20 57.05 L214.80 57.05 L216.40 57.43 L218.00 58.20 L219.60 59.35 L221.20 60.86 L222.80 62.73 L224.40 64.94 L226.00 67.47 L227.60 70.31 L229.20 73.42 L230.80 76.79 L232.40 80.38 L234.00 84.17 L235.60 88.13 L237.20 92.23 L238.80 96.43 L240.40 100.70 L242.00 105.00" fill="none" stroke="#00675e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 99.62 L21.20 94.29 L22.80 89.04 L24.40 83.92 L26.00 78.97 L27.60 74.23 L29.20 69.73 L30.80 65.52 L32.40 61.63 L34.00 58.09 L35.60 54.93 L37.20 52.16 L38.80 49.83 L40.40 47.94 L42.00 46.50 L43.60 45.54 L45.20 45.06 L46.80 45.06 L48.40 45.54 L50.00 46.50 L51.60 47.94 L53.20 49.83 L54.80 52.16 L56.40 54.93 L58.00 58.09 L59.60 61.63 L61.20 65.52 L62.80 69.73 L64.40 74.23 L66.00 78.97 L67.60 83.92 L69.20 89.04 L70.80 94.29 L72.40 99.62 L74.00 105.00 L75.60 110.38 L77.20 115.71 L78.80 120.96 L80.40 126.08 L82.00 131.03 L83.60 135.77 L85.20 140.27 L86.80 144.48 L88.40 148.37 L90.00 151.91 L91.60 155.07 L93.20 157.84 L94.80 160.17 L96.40 162.06 L98.00 163.50 L99.60 164.46 L101.20 164.94 L102.80 164.94 L104.40 164.46 L106.00 163.50 L107.60 162.06 L109.20 160.17 L110.80 157.84 L112.40 155.07 L114.00 151.91 L115.60 148.37 L117.20 144.48 L118.80 140.27 L120.40 135.77 L122.00 131.03 L123.60 126.08 L125.20 120.96 L126.80 115.71 L128.40 110.38 L130.00 105.00 L131.60 99.62 L133.20 94.29 L134.80 89.04 L136.40 83.92 L138.00 78.97 L139.60 74.23 L141.20 69.73 L142.80 65.52 L144.40 61.63 L146.00 58.09 L147.60 54.93 L149.20 52.16 L150.80 49.83 L152.40 47.94 L154.00 46.50 L155.60 45.54 L157.20 45.06 L158.80 45.06 L160.40 45.54 L162.00 46.50 L163.60 47.94 L165.20 49.83 L166.80 52.16 L168.40 54.93 L170.00 58.09 L171.60 61.63 L173.20 65.52 L174.80 69.73 L176.40 74.23 L178.00 78.97 L179.60 83.92 L181.20 89.04 L182.80 94.29 L184.40 99.62 L186.00 105.00 L187.60 110.38 L189.20 115.71 L190.80 120.96 L192.40 126.08 L194.00 131.03 L195.60 135.77 L197.20 140.27 L198.80 144.48 L200.40 148.37 L202.00 151.91 L203.60 155.07 L205.20 157.84 L206.80 160.17 L208.40 162.06 L210.00 163.50 L211.60 164.46 L213.20 164.94 L214.80 164.94 L216.40 164.46 L218.00 163.50 L219.60 162.06 L221.20 160.17 L222.80 157.84 L224.40 155.07 L226.00 151.91 L227.60 148.37 L229.20 144.48 L230.80 140.27 L232.40 135.77 L234.00 131.03 L235.60 126.08 L237.20 120.96 L238.80 115.71 L240.40 110.38 L242.00 105.00" fill="none" stroke="#a84e29" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.00 105.00 L19.60 110.38 L21.20 115.71 L22.80 120.96 L24.40 126.08 L26.00 131.03 L27.60 135.77 L29.20 140.27 L30.80 144.48 L32.40 148.37 L34.00 151.91 L35.60 155.07 L37.20 157.84 L38.80 160.17 L40.40 162.06 L42.00 163.50 L43.60 164.46 L45.20 164.94 L46.80 164.94 L48.40 164.46 L50.00 163.50 L51.60 162.06 L53.20 160.17 L54.80 157.84 L56.40 155.07 L58.00 151.91 L59.60 148.37 L61.20 144.48 L62.80 140.27 L64.40 135.77 L66.00 131.03 L67.60 126.08 L69.20 120.96 L70.80 115.71 L72.40 110.38 L74.00 105.00 L75.60 99.62 L77.20 94.29 L78.80 89.04 L80.40 83.92 L82.00 78.97 L83.60 74.23 L85.20 69.73 L86.80 65.52 L88.40 61.63 L90.00 58.09 L91.60 54.93 L93.20 52.16 L94.80 49.83 L96.40 47.94 L98.00 46.50 L99.60 45.54 L101.20 45.06 L102.80 45.06 L104.40 45.54 L106.00 46.50 L107.60 47.94 L109.20 49.83 L110.80 52.16 L112.40 54.93 L114.00 58.09 L115.60 61.63 L117.20 65.52 L118.80 69.73 L120.40 74.23 L122.00 78.97 L123.60 83.92 L125.20 89.04 L126.80 94.29 L128.40 99.62 L130.00 105.00 L131.60 110.38 L133.20 115.71 L134.80 120.96 L136.40 126.08 L138.00 131.03 L139.60 135.77 L141.20 140.27 L142.80 144.48 L144.40 148.37 L146.00 151.91 L147.60 155.07 L149.20 157.84 L150.80 160.17 L152.40 162.06 L154.00 163.50 L155.60 164.46 L157.20 164.94 L158.80 164.94 L160.40 164.46 L162.00 163.50 L163.60 162.06 L165.20 160.17 L166.80 157.84 L168.40 155.07 L170.00 151.91 L171.60 148.37 L173.20 144.48 L174.80 140.27 L176.40 135.77 L178.00 131.03 L179.60 126.08 L181.20 120.96 L182.80 115.71 L184.40 110.38 L186.00 105.00 L187.60 99.62 L189.20 94.29 L190.80 89.04 L192.40 83.92 L194.00 78.97 L195.60 74.23 L197.20 69.73 L198.80 65.52 L200.40 61.63 L202.00 58.09 L203.60 54.93 L205.20 52.16 L206.80 49.83 L208.40 47.94 L210.00 46.50 L211.60 45.54 L213.20 45.06 L214.80 45.06 L216.40 45.54 L218.00 46.50 L219.60 47.94 L221.20 49.83 L222.80 52.16 L224.40 54.93 L226.00 58.09 L227.60 61.63 L229.20 65.52 L230.80 69.73 L232.40 74.23 L234.00 78.97 L235.60 83.92 L237.20 89.04 L238.80 94.29 L240.40 99.62 L242.00 105.00" fill="none" stroke="#00675e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="18" cy="105" r="4" stroke="#233f52" fill="#233f52" stroke-width="1"/><circle cx="130" cy="105" r="4" stroke="#233f52" fill="#233f52" stroke-width="1"/><circle cx="242" cy="105" r="4" stroke="#233f52" fill="#233f52" stroke-width="1"/></svg></div>
@@ -329,4 +511,10 @@ end RealWaveEnvelope
 <li id="ref5">Steven Kenneth Kauffmann, <a href="https://arxiv.org/abs/1101.0168">The Schroedinger-equation presentation of any oscillatory classical linear system that is homogeneous and conservative</a>, arXiv 1101.0168. The normal-mode construction and the positive square root of the coupling matrix for stable systems.</li>
 </ol>
 </section></article>
-<div class="core"><div class="pager"><a href="../../docs/geometry-of-i/03.html"><span>← Previous</span>The Complete State of a Standing Wave</a><a href="../../docs/geometry-of-i/05.html"><span>Next →</span>The Meaning of Negative Energy</a></div><div id="all-articles" class="series"><p class="above">Section III &nbsp; / &nbsp; All eight articles</p><nav><a href="../../docs/geometry-of-i/01.html"><span>01</span>Why Nature Uses Imaginary Numbers</a><a href="../../docs/geometry-of-i/02.html"><span>02</span>The Geometry of a Quarter Turn</a><a href="../../docs/geometry-of-i/03.html"><span>03</span>The Complete State of a Standing Wave</a><a href="../../docs/geometry-of-i/04.html" aria-current="page"><span>04</span>The Schrödinger Equation from Real Waves</a><a href="../../docs/geometry-of-i/05.html"><span>05</span>The Meaning of Negative Energy</a><a href="../../docs/geometry-of-i/06.html"><span>06</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="../../docs/geometry-of-i/07.html"><span>07</span>Annihilation and Pair Production</a><a href="../../docs/geometry-of-i/08.html"><span>08</span>The Antimatter Test</a></nav></div></div><footer><span>The Geometry of <i>i</i> &nbsp;·&nbsp; 04 / 08</span><a href="#top">Back to the beginning ↑</a></footer></main></body></html>
+<div class="core"><div class="pager"><a href="../../docs/geometry-of-i/03.html"><span>← Previous</span>The Complete State of a Standing Wave</a><a href="../../docs/geometry-of-i/05.html"><span>Next →</span>The Meaning of Negative Energy</a></div><div id="all-articles" class="series"><p class="above">Section III &nbsp; / &nbsp; All eight articles</p><nav><a href="../../docs/geometry-of-i/01.html"><span>01</span>Why Nature Uses Imaginary Numbers</a><a href="../../docs/geometry-of-i/02.html"><span>02</span>The Geometry of a Quarter Turn</a><a href="../../docs/geometry-of-i/03.html"><span>03</span>The Complete State of a Standing Wave</a><a href="../../docs/geometry-of-i/04.html" aria-current="page"><span>04</span>The Schrödinger Equation from Real Waves</a><a href="../../docs/geometry-of-i/05.html"><span>05</span>The Meaning of Negative Energy</a><a href="../../docs/geometry-of-i/06.html"><span>06</span>Matter and Antimatter — Opposite Internal Rotations</a><a href="../../docs/geometry-of-i/07.html"><span>07</span>Annihilation and Pair Production</a><a href="../../docs/geometry-of-i/08.html"><span>08</span>The Antimatter Test</a></nav></div></div><footer><span>The Geometry of <i>i</i> &nbsp;·&nbsp; 04 / 08</span><a href="#top">Back to the beginning ↑</a></footer></main><!--ymg:start-->
+</div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+<!--ymg:end--></body></html>

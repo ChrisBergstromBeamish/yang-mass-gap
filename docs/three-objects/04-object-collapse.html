@@ -93,7 +93,210 @@ summary{color:var(--teal);cursor:pointer;font-size:1rem;font-weight:620}
 details{margin:1em 0 2.4em 0;border-bottom:1px solid var(--sep);font:1rem/1.55 var(--sans);overflow-wrap:anywhere}
 summary{color:var(--teal);font-weight:600;cursor:pointer;padding:.55em 0}
 details li{margin-bottom:.45em}
-</style></head><body id="top" class="">
+</style><!--ymg:start-->
+<style class="ymg-style">
+.ymg-page { --ymg-width: 905px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story > header { background: white; color: var(--ymg-text); border-bottom: 1px solid var(--ymg-line) }
+  .ymg-story > header .wrap { width: 100% }
+  .ymg-story header .mast { border-color: var(--ymg-line) }
+  .ymg-story header :is(.desc,.hero p,.hero .small) { color: var(--ymg-text) }
+  .ymg-story header .desc { font: 400 1.15em/1.35 var(--ymg-serif) }
+  .ymg-story :is(header .mast,.local,.footnav) a { color: var(--ymg-link); text-decoration: underline }
+}
+</style>
+<!--ymg:end--></head><body id="top" class=""><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse" aria-current="true">Granularity and Collapse</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Section 9: Geometry, Granularity and Collapse">
+<h2 class="ymg-heading"><a class="ymg-sectionlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html">Section 9: Geometry, Granularity and Collapse</a></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">9.0</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html">What changes when a particle becomes something else?</a></li>
+<li class="ymg-item"><span class="ymg-number">9.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/01-objects-framework.html">The three objects</a></li>
+<li class="ymg-item"><span class="ymg-number">9.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html">Geometry of the complete wave</a></li>
+<li class="ymg-item"><span class="ymg-number">9.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/03-object-granularity.html">Granularity and the unit of action</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">9.4</span><span class="ymg-title">Collapse across the whole history</span></li>
+<li class="ymg-item"><span class="ymg-number">9.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/05-collapse-odds-paths.html">How the odds change</a></li>
+<li class="ymg-item"><span class="ymg-number">9.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/06-collapse-decay.html">Decay and the outgoing particles</a></li>
+<li class="ymg-item"><span class="ymg-number">9.7</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/07-collapse-fusion.html">Fusion during an encounter</a></li>
+<li class="ymg-item"><span class="ymg-number">9.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/08-collapse-velocity.html">How a wave carries velocity</a></li>
+<li class="ymg-item"><span class="ymg-number">9.9</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/09-collapse-minimum-step.html">The minimum collapse step</a></li>
+<li class="ymg-item"><span class="ymg-number">9.10</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/10-granularity-the-grain.html">What the grain resolves</a></li>
+<li class="ymg-item"><span class="ymg-number">9.11</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/11-geometry-baryon-constraints.html">Baryon number and the colour singlet</a></li>
+<li class="ymg-item"><span class="ymg-number">9.12</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/12-units-distance-velocity.html">Units of distance and velocity</a></li>
+<li class="ymg-item"><span class="ymg-number">9.13</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/13-relativity-granularity.html">Granularity for a moving observer</a></li>
+<li class="ymg-item"><span class="ymg-number">9.14</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/14-relativity-collapse.html">One collapse, several clocks</a></li>
+<li class="ymg-item"><span class="ymg-number">9.15</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/15-relativity-grain.html">A grain in space and time</a></li>
+<li class="ymg-item"><span class="ymg-number">9.16</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html">What exists and what we can observe</a></li>
+<li class="ymg-item"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/sources.html">Original articles and revisions</a></li>
+<li class="ymg-item"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/reviews.html">Model choices and open tests</a></li>
+<li class="ymg-item"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Internal-Spaces-Map.html">Internal spaces and permitted standing waves</a></li>
+<li class="ymg-item"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Standing-Waves.html">Standing waves by internal space</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end-->
 <header><div class="wrap"><div class="mast"><span>Geometry, Granularity &amp; Collapse</span><span class="right"><a href="index.html">9.0  Guide</a><a href="index.html#chapters">16 articles</a><a href="sources.html">Sources</a><a href="reviews.html">Open questions</a></span></div><div class="eyebrow">Section 9.4 &nbsp; / &nbsp; 22 min read</div><h1>Collapse across the whole history</h1><p class="desc">Follow one result through the wave, the apparatus, the energy exchange and the past and future.</p></div></header>
 <main><article class="article"><nav class="local" aria-label="In this article"><a href="#s1"><b>01</b>One label for two complete histories</a><a href="#s2"><b>02</b>Which questions can the apparatus ask?</a><a href="#s3"><b>03</b>From allowed waves to odds</a><a href="#s4"><b>04</b>Who receives each change?</a><a href="#s5"><b>05</b>Can the C1 spin analyser afford either answer?</a><a href="#s6"><b>06</b>Write a joint mark, then reverse it</a><a href="#s7"><b>07</b>Which distant odds can change?</a><a href="#s8"><b>08</b>What survives the next step?</a></nav><p class="lead">A spin analyser points up. Its support takes angular momentum, a small store of energy changes, and a pointer settles into a well. Those are things we can check in the room. This model makes a much larger claim. The same collapse acts on the entire observable universe inside the causal boundary at every time, from −∞ to +∞, past and future. How can one test a claim that large with one pointer?</p>
 
@@ -223,4 +426,10 @@ document.querySelectorAll('.tool input').forEach(e=>e.addEventListener('input',r
 document.querySelectorAll('button[data-set]').forEach(b=>b.addEventListener('click',()=>{el(b.dataset.set).value=b.dataset.val;render()}));
 render();
 })();
-</script></body></html>
+</script><!--ymg:start-->
+</div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+<!--ymg:end--></body></html>

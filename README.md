@@ -37,9 +37,9 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 
 ## Section 1: Our Geometry
 
-1.0. **A particle takes all possible paths: a guide to the geometry.** *Summary:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html).
+1.0. **A particle takes all possible paths: a guide to the geometry.** *Written by Chris:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html).
 
-1.1. **Where, when and what.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
+1.1. **Where, when and what.** *Written by Chris:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
 
 1.2. **Spin, paths and mass: how much of a particle is here?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-paths-and-mass/spin-paths-and-mass.html). Verification code: [verify_wave_models.py](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/standing-waves-and-schrodinger/verify_wave_models.py).
 
@@ -50,6 +50,13 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 1.5. **Gravity from overlaps: why does gravity grow stronger as two bodies approach, then fall to zero when their centres coincide?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html).
 
 1.6. **Granularity: which differences can a detector resolve?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/granularity/granularity.html).
+
+### Backup: the earlier 1.0 and 1.1
+
+Kept in [backup/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/backup).
+
+- **A particle takes all possible paths: a guide to the geometry.** *Summary:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/all-possible-paths/all-possible-paths.html).
+- **Where, when and what.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/where-when-what-geometry/where-when-what-geometry.html).
 
 ## Section 2: Internal Spaces
 

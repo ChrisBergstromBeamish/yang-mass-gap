@@ -56,6 +56,27 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
 @media(max-width:600px){.art{display:none}}
 @media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
 @media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
 </style></head><body>
 <div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
 <nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry" aria-current="true">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li></ul></nav>
@@ -210,7 +231,2596 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
 </ol>
 </section>
 <!--/article-->
+<!--added--><section class="added">
+<h2>The Logical Chain</h2>
+<p><strong>Empirical Fact (Step 1):</strong> Experiment shows that a quantum particle's amplitude sums over all possible paths, each carrying a phase.</p>
+<p><strong>Geometric Constraint (Step 2):</strong> Compact internal spaces and loop lengths restrict which cycles and wavelengths can close cleanly.</p>
+<p><strong>Direct Geometric Consequence (Step 3):</strong> Some paths are more common, and this gives rise to the interference pattern.</p>
+<p><strong>Direct Geometric Consequence Self-Interference Filter (Step 4):</strong> Paths that do not lock into a stationary wave pattern end up out of step across cycles and cancel themselves out through self-interference.</p>
+<p><strong>Result (Step 5):</strong> Only standing waves in the internal "what" space avoid self-cancellation and survive as what we observe.</p>
+<h2>The Math</h2>
+<p>The lean proof chain is in <a href="#appendix-a">Appendix A</a>, derivations are given in <a href="#appendix-b">Appendix B</a> the lean proof proofs are in <a href="#appendix-c">Appendix C</a>.</p>
+</section><!--/added-->
 <footer><p class="byline">Written by Chris</p></footer>
+<!--appendices-->
+<section class="appendix" id="appendix-a"><h2>Appendix A: The Lean proof chain</h2>
+<table class="chain"><thead><tr><th>ID</th><th>Link</th><th>Lean declaration</th></tr></thead><tbody>
+<tr><td><code>D01.LC-1.1</code></td><td><a href="#lean-D01_LC1_1_PathAmplitudes">PathAmplitudes</a></td><td><a href="#lean-D01_LC1_1_PathAmplitudes"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>1.</span><span class="seg">contribution</span></code></a><br><a href="#lean-D01_LC1_1_PathAmplitudes"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>1.</span><span class="seg">all_<wbr>paths</span></code></a></td></tr>
+<tr><td><code>D01.LC-1.2</code></td><td><a href="#lean-D01_LC1_2_LoopClosure">LoopClosure</a></td><td><a href="#lean-D01_LC1_2_LoopClosure"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>2.</span><span class="seg">phase</span></code></a><br><a href="#lean-D01_LC1_2_LoopClosure"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>2.</span><span class="seg">Closes</span></code></a><br><a href="#lean-D01_LC1_2_LoopClosure"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>2.</span><span class="seg">seam_<wbr>iff</span></code></a><br><a href="#lean-D01_LC1_2_LoopClosure"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>2.</span><span class="seg">compact_<wbr>loop</span></code></a><br><a href="#lean-D01_LC1_2_LoopClosure"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>2.</span><span class="seg">closes_<wbr>iff</span></code></a></td></tr>
+<tr><td><code>D01.LC-1.3</code></td><td><a href="#lean-D01_LC1_3_Interference">Interference</a></td><td><a href="#lean-D01_LC1_3_Interference"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>3.</span><span class="seg">total</span></code></a><br><a href="#lean-D01_LC1_3_Interference"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>3.</span><span class="seg">Paths.</span><span class="seg">lap_<wbr>cluster</span></code></a></td></tr>
+<tr><td><code>D01.LC-1.4</code></td><td><a href="#lean-D01_LC1_4_CycleFilter">CycleFilter</a></td><td><a href="#lean-D01_LC1_4_CycleFilter"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>4.</span><span class="seg">mean</span></code></a><br><a href="#lean-D01_LC1_4_CycleFilter"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>4.</span><span class="seg">mean_<wbr>one</span></code></a></td></tr>
+<tr><td><code>D01.LC-1.5</code></td><td><a href="#lean-D01_LC1_5_StandingSurvival">StandingSurvival</a></td><td><a href="#lean-D01_LC1_5_StandingSurvival"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>5.</span><span class="seg">Pair</span></code></a><br><a href="#lean-D01_LC1_5_StandingSurvival"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>5.</span><span class="seg">balanced</span></code></a><br><a href="#lean-D01_LC1_5_StandingSurvival"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>5.</span><span class="seg">sw_<wbr>survival</span></code></a><br><a href="#lean-D01_LC1_5_StandingSurvival"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>5.</span><span class="seg">Readout.</span><span class="seg">Seen</span></code></a><br><a href="#lean-D01_LC1_5_StandingSurvival"><code><span class="seg">D01.</span><span class="seg">LC1_<wbr>5.</span><span class="seg">Readout.</span><span class="seg">seen_<wbr>iff</span></code></a></td></tr>
+<tr><td><code>D01.LC-2.1</code></td><td><a href="#lean-D01_LC2_1_StandingImport">StandingImport</a></td><td><a href="#lean-D01_LC2_1_StandingImport"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>1.</span><span class="seg">field</span></code></a><br><a href="#lean-D01_LC2_1_StandingImport"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>1.</span><span class="seg">Standing</span></code></a><br><a href="#lean-D01_LC2_1_StandingImport"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>1.</span><span class="seg">import_<wbr>sw_<wbr>survival</span></code></a></td></tr>
+<tr><td><code>D01.LC-2.2</code></td><td><a href="#lean-D01_LC2_2_ModeConfinement">ModeConfinement</a></td><td><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">k</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">omega</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">harmonic</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">standing</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">WaveLaw</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">omega_<wbr>pos</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">standing_<wbr>law</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">quantized</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">fundamental_<wbr>bound</span></code></a><br><a href="#lean-D01_LC2_2_ModeConfinement"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>2.</span><span class="seg">periodic_<wbr>state</span></code></a></td></tr>
+<tr><td><code>D01.LC-2.3</code></td><td><a href="#lean-D01_LC2_3_ModeEnergy">ModeEnergy</a></td><td><a href="#lean-D01_LC2_3_ModeEnergy"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>3.</span><span class="seg">energy</span></code></a><br><a href="#lean-D01_LC2_3_ModeEnergy"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>3.</span><span class="seg">Result</span></code></a><br><a href="#lean-D01_LC2_3_ModeEnergy"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>3.</span><span class="seg">mode_<wbr>energy</span></code></a><br><a href="#lean-D01_LC2_3_ModeEnergy"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>3.</span><span class="seg">Dispersion.</span><span class="seg">wave</span></code></a><br><a href="#lean-D01_LC2_3_ModeEnergy"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>3.</span><span class="seg">Dispersion.</span><span class="seg">Free</span></code></a><br><a href="#lean-D01_LC2_3_ModeEnergy"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>3.</span><span class="seg">Dispersion.</span><span class="seg">dispersion</span></code></a><br><a href="#lean-D01_LC2_3_ModeEnergy"><code><span class="seg">D01.</span><span class="seg">LC2_<wbr>3.</span><span class="seg">Dispersion.</span><span class="seg">calibrated_<wbr>energy</span></code></a></td></tr>
+</tbody></table>
+<details class="lean" id="lean-D01_Chain" open><summary><code>D01_Chain.lean</code> <a href="lean/D01_Chain.lean">download</a></summary><pre><code>import D01_LC2_3_ModeEnergy
+
+/-! D01 · Standing-wave survival and mode energy -/
+
+/-!
+# D01.LC-1 and D01.LC-2
+
+Main declarations
+* D01.Chain.full_chain uses an untwisted loop, the direction-exchanging return
+  of D01.LC1_5.Readout, a nonzero coherent readout and the scalar product wave law.
+* D01.Chain.localized_chain also requires a normalized compactly supported
+  density for the ordinary position.
+* D01.LC1_5.compact_counterexample and D01.LC2_3.rest_plane_wave_does_not_decay
+  show why these extra physical inputs matter.
+* D01.Chain.witness rules out a vacuous selection with no admissible state.
+
+The directional labels are internal. Complex linearity, the phase versus
+length law, the readout, c and the energy calibration ℏ are model inputs.
+No claim of literal occupation of continuous paths is used.
+-/
+
+noncomputable section
+namespace D01.Chain
+open D01.LC1_2 D01.LC1_5 D01.LC2_1 D01.LC2_2 D01.LC1_5.Readout
+
+/-- D01.LC-1.1 through D01.LC-2.3 on a periodic loop. -/
+def Result (L w c ℏ : ℝ) (u : Pair) : Prop :=
+  CompactSpace (AddCircle L) ∧
+  (∃ n : ℕ, 0 &lt; n ∧ L = n*w ∧ omega c w = harmonic c L n) ∧
+  (∀ (m : ℕ) (r : Fin m → ℝ) (n : Fin m → ℕ) (s : ℝ),
+    (∀ j, 0 ≤ r j) →
+    ‖D01.LC1_3.total r (fun j =&gt; phase w (s + n j * L))‖ = ∑ j, r j) ∧
+  (∀ q : ℕ, 0 &lt; q → D01.LC1_4.mean (phase w L) q = 1) ∧
+  (u ≠ 0 ∧ balanced u ∧ Standing u) ∧
+  (∀ t, Function.Periodic (fun s =&gt; field u (k w) (omega c w) s t) L) ∧
+  WaveLaw c (standing c w) ∧
+  (0 &lt; harmonic c L 1 ∧ harmonic c L 1 ≤ omega c w) ∧
+  (∀ p ω, D01.LC2_3.Dispersion.Free c (D01.LC2_3.Dispersion.wave w p ω) ↔
+    ω^2 = (omega c w)^2 + c^2*p^2) ∧
+  (∀ p ω, 0 ≤ ω → D01.LC2_3.Dispersion.Free c (D01.LC2_3.Dispersion.wave w p ω) →
+    ℏ*ω = D01.LC2_3.energy c ℏ (omega c w) p) ∧
+  D01.LC2_3.Result c ℏ (omega c w)
+
+theorem full_chain {L w c ℏ : ℝ} {v u : Pair}
+    (hL : 0 &lt; L) (hw : 0 &lt; w) (hc : 0 &lt; c) (hh : 0 &lt; ℏ)
+    (cl : Closes L w) (measured : Seen (phase w L) v u) :
+    Result L w c ℏ u := by
+  have obs := (seen_iff _ _ _).mp measured
+  obtain ⟨n, hn, fit⟩ := (closes_iff hL hw).mp cl
+  have hz := (seam_iff hL hw).mpr ⟨n, hn, fit⟩
+  refine ⟨compact_loop hL, ⟨n, hn, fit, quantized hL hw fit⟩,
+    fun _ r j s hr =&gt; D01.LC1_3.Paths.lap_cluster hL hw cl s j r hr,
+    fun q hq =&gt; ?_, ⟨obs.1, import_sw_survival hL hw cl obs⟩,
+    periodic_state hL hw cl obs c, standing_law c w,
+    fundamental_bound hc hL hw fit, D01.LC2_3.Dispersion.dispersion c w,
+    fun _ _ hω h =&gt; D01.LC2_3.Dispersion.calibrated_energy h hω ℏ,
+    D01.LC2_3.mode_energy hc hh (omega_pos hc hw)⟩
+  rw [hz]
+  exact D01.LC1_4.mean_one q hq
+
+theorem witness {L w c ℏ : ℝ}
+    (hL : 0 &lt; L) (hw : 0 &lt; w) (hc : 0 &lt; c) (hh : 0 &lt; ℏ)
+    (fit : Fits L w) :
+    Seen (phase w L) (1,1) (1,1) ∧ Result L w c ℏ (1,1) := by
+  have h := (seen_iff _ _ _).mpr (survives_even hL hw fit)
+  exact ⟨h, full_chain hL hw hc hh ((closes_iff hL hw).mpr fit) h⟩
+
+/-- A single-valued nonzero phase field along a closed internal path
+    supplies the circumference condition used by the loop theorem. -/
+theorem from_internal_loop {K : Type*} {L w c ℏ : ℝ} {v u : Pair}
+    (hL : 0 &lt; L) (hw : 0 &lt; w) (hc : 0 &lt; c) (hh : 0 &lt; ℏ)
+    (γ : ℝ → K) (F : K → ℂ) (loop : γ L = γ 0) {a : ℂ} (ha : a ≠ 0)
+    (law : ∀ s, F (γ s) = a * phase w s)
+    (measured : Seen (phase w L) v u) :
+    Result L w c ℏ u :=
+  full_chain hL hw hc hh ((closes_iff hL hw).mpr (along_loop hL hw γ F loop ha law)) measured
+
+open MeasureTheory
+
+/-- Support of the rest-energy distribution comes from its prepared density. -/
+theorem localized_chain {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [T2Space X]
+    {μ : Measure X} {S : Set X} {ρ : X → ℝ}
+    {L w c ℏ : ℝ} {v u : Pair}
+    (hL : 0 &lt; L) (hw : 0 &lt; w) (hc : 0 &lt; c) (hh : 0 &lt; ℏ)
+    (cl : Closes L w) (measured : Seen (phase w L) v u)
+    (hS : IsCompact S) (hp : ∀ x, 0 ≤ ρ x) (hi : Integrable ρ μ)
+    (hn : (∫ x, ρ x ∂μ) = 1) (hs : ∀ x, x ∉ S → ρ x = 0) :
+    Result L w c ℏ u ∧ D01.LC2_3.Local.Result μ S ρ c ℏ (omega c w) :=
+  ⟨full_chain hL hw hc hh cl measured,
+    D01.LC2_3.Local.localized_rest_energy hc hh (omega_pos hc hw) hS hp hi hn hs⟩
+
+end D01.Chain
+end
+</code></pre></details>
+</section>
+<section class="appendix" id="appendix-b"><h2>Appendix B: Derivations</h2><p class="stub">To be written.</p></section>
+<section class="appendix" id="appendix-c"><h2>Appendix C: The Lean proofs</h2>
+<p class="toolchain"><a href="lean/lean-toolchain"><code>lean-toolchain</code></a> <code>leanprover/lean4:v4.37.0-rc1</code>&nbsp;· <a href="lean/lakefile.toml"><code>lakefile.toml</code></a> <code>name = "mathlib"</code> <code>rev = "v4.37.0-rc1"</code></p>
+<p class="leanfiles"><a href="lean/LC1-LC2-Lean.zip"><code>LC1-LC2-Lean.zip</code></a>&nbsp;· <a href="lean/StandingWaveAppendix.lean"><code>StandingWaveAppendix.lean</code></a>&nbsp;· <a href="lean/D01_LC1_1_PathAmplitudes.lean"><code>D01_LC1_1_PathAmplitudes.lean</code></a>&nbsp;· <a href="lean/D01_LC1_2_LoopClosure.lean"><code>D01_LC1_2_LoopClosure.lean</code></a>&nbsp;· <a href="lean/D01_LC1_3_Interference.lean"><code>D01_LC1_3_Interference.lean</code></a>&nbsp;· <a href="lean/D01_LC1_4_CycleFilter.lean"><code>D01_LC1_4_CycleFilter.lean</code></a>&nbsp;· <a href="lean/D01_LC1_5_StandingSurvival.lean"><code>D01_LC1_5_StandingSurvival.lean</code></a>&nbsp;· <a href="lean/D01_LC2_1_StandingImport.lean"><code>D01_LC2_1_StandingImport.lean</code></a>&nbsp;· <a href="lean/D01_LC2_2_ModeConfinement.lean"><code>D01_LC2_2_ModeConfinement.lean</code></a>&nbsp;· <a href="lean/D01_LC2_3_ModeEnergy.lean"><code>D01_LC2_3_ModeEnergy.lean</code></a>&nbsp;· <a href="lean/D01_Chain.lean"><code>D01_Chain.lean</code></a>&nbsp;· <a href="lean/lean-toolchain"><code>lean-toolchain</code></a>&nbsp;· <a href="lean/lake-manifest.json"><code>lake-manifest.json</code></a>&nbsp;· <a href="lean/lakefile.toml"><code>lakefile.toml</code></a></p>
+<details class="lean" id="lean-StandingWaveAppendix"><summary><code>StandingWaveAppendix.lean</code> <a href="lean/StandingWaveAppendix.lean">download</a></summary><pre><code>import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Analysis.Complex.Exponential
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Algebra.BigOperators.Pi
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.Calculus.Deriv.Shift
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# Appendix. The free Schrödinger equation from an internal standing wave
+Tested with Lean 4.37.0-rc1 and Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8.
+Run lake env lean StandingWaveAppendix.lean in that Mathlib environment.
+
+Read StandingAppendix.WavePaths.Chain and WavePaths.chart_chain first.
+The single statement connects the assumed wave law, its exact finite
+solutions, their sum over histories, the slow limit and the final PDE.
+
+PhaseTests treats visibility as a measurement supplied from outside Lean.
+PathWeights checks coherent readout with equal and unequal amplitudes.
+WavePaths.one_step and all_histories start from linear maps on finite states.
+VaryingSteps.weight_ne_zero_iff characterizes allowed histories.
+CellPaths.detector proves an analogous finite resolution identity on a
+possibly infinite-dimensional state space whenever its operations are defined.
+ProductMetric.split derives the spatial split in a product chart.
+WavePaths.parent_free verifies the exact superposition before scaling.
+WavePaths.carrier recovers that field from the summed and decoded histories.
+WavePaths.refinement allows arbitrary finite time slices and coordinates.
+spectral_limit separately checks the squared-error limit for L² amplitudes.
+from_paths also illustrates a finite preparation on three internal spaces.
+
+Inputs include the metric form, regularity for the classical interpretation,
+the free scalar law, a nonzero positive mode, a frequency branch, and the
+conversion from frequency to energy. The phase tests additionally assume a
+specified detector model. Linear evolution between complete resolutions
+suffices for the history identity. Neither worldlines nor a probability
+measure on continuous paths are inferred from this identity.
+Mathlib derivatives are total. Use sufficiently smooth fields and metrics
+when interpreting the coordinate expressions as classical derivatives.
+-/
+
+namespace StandingAppendix
+
+noncomputable section
+namespace BasisExample
+
+/-- The sum and difference coordinates of a two-component state. -/
+def change (x y : ℂ) : ℂ × ℂ :=
+  ((x + y) / (Real.sqrt 2 : ℂ), (x - y) / (Real.sqrt 2 : ℂ))
+
+private theorem two : (Real.sqrt 2 : ℂ) * (Real.sqrt 2 : ℂ) = 2 := by
+  rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]
+  norm_num
+
+theorem invertible (x y : ℂ) :
+    change (change x y).1 (change x y).2 = (x, y) := by
+  simp only [change, Prod.mk.injEq, ← add_div, ← sub_div, div_div, two]
+  constructor &lt;;&gt; ring
+
+/-- For the first mode returning to itself with the common phase removed,
+    the two contributions in the new basis are each 1/2. -/
+theorem two_contributions :
+    (change (change 1 0).1 0).1 = 1/2 ∧
+    (change 0 (change 1 0).2).1 = 1/2 ∧
+    (change (change 1 0).1 0).1 + (change 0 (change 1 0).2).1 = 1 := by
+  simp only [change, add_zero, zero_add, sub_zero, div_div, two]
+  norm_num
+
+end BasisExample
+end
+
+/-! Phase scans and a multipath consistency test.
+Runs, apparatus settings, errors and reported visibilities are external
+observations. These theorems concern the predictions of specified models. -/
+noncomputable section
+namespace PhaseTests
+
+def visibility (hi lo : ℝ) : ℝ := (hi - lo) / (hi + lo)
+
+/-- A mixture with fixed route and response probabilities is phase independent. -/
+theorem excludes_fixed_mixture {hi lo : ℝ} (h : visibility hi lo ≠ 0) (p q₁ q₂ : ℝ) :
+    ¬ (hi = p*q₁ + (1-p)*q₂ ∧ lo = p*q₁ + (1-p)*q₂) := by
+  rintro ⟨h₁, h₂⟩
+  apply h
+  simp [visibility, h₁, h₂]
+
+/-- Use the reported 94% as a nominal input. The general test only needs V ≠ 0. -/
+theorem nominal_visibility {hi lo : ℝ} (h : visibility hi lo = 94/100) (p q₁ q₂ : ℝ) :
+    ¬ (hi = p*q₁ + (1-p)*q₂ ∧ lo = p*q₁ + (1-p)*q₂) := by
+  apply excludes_fixed_mixture
+  rw [h]
+  norm_num
+
+/-- Under squared-modulus readout, varying only a relative phase can
+    change the intensity only when both amplitudes are present. -/
+theorem both_present {a b z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1)
+    (h : ‖a + z*b‖^2 ≠ ‖a + w*b‖^2) : a ≠ 0 ∧ b ≠ 0 := by
+  constructor
+  · intro ha
+    apply h
+    simp [ha, hz, hw]
+  · intro hb
+    apply h
+    simp [hb]
+
+/-- Nonzero visibility forces both contributions in this two-amplitude
+    model, even with common detector gain and background. -/
+theorem visibility_implies_both {a b z w : ℂ} {gain bg : ℝ}
+    (hz : ‖z‖ = 1) (hw : ‖w‖ = 1)
+    (h : visibility (gain * ‖a + z*b‖^2 + bg) (gain * ‖a + w*b‖^2 + bg) ≠ 0) :
+    a ≠ 0 ∧ b ≠ 0 := by
+  apply both_present hz hw
+  intro he
+  apply h
+  simp [visibility, he]
+
+/-- The tagged contribution and the sum of the others must both be nonzero.
+    All untagged amplitudes are held fixed across the two settings. -/
+theorem tagged_present {J : Type*} [Fintype J] [DecidableEq J] (a : J → ℂ)
+    (j : J) {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1)
+    (h : ‖(∑ i ∈ Finset.univ.erase j, a i) + z * a j‖^2 ≠
+         ‖(∑ i ∈ Finset.univ.erase j, a i) + w * a j‖^2) :
+    a j ≠ 0 ∧ (∑ i ∈ Finset.univ.erase j, a i) ≠ 0 :=
+  (both_present hz hw h).symm
+
+/-- Fixed amplitudes, with zero background. The three-way residual
+    vanishes even when the pairwise interference terms are nonzero. -/
+theorem third_order_zero (a b c : ℂ) :
+    ‖a + b + c‖^2 - ‖a + b‖^2 - ‖a + c‖^2 - ‖b + c‖^2 +
+      ‖a‖^2 + ‖b‖^2 + ‖c‖^2 = 0 := by
+  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im]
+  ring
+
+end PhaseTests
+end
+
+/- Two alternative paths or path families arriving at one detector.
+   For the resolved case, orthogonal records distinguish the paths.
+   For the coherent case, no record distinguishes them. The squared
+   modulus rule is an input. Weights are probabilities after normalization. -/
+noncomputable section
+namespace PathWeights
+open scoped ComplexConjugate
+
+def resolved (a b : ℂ) : ℝ := ‖a‖^2 + ‖b‖^2
+def coherent (a b : ℂ) : ℝ := ‖a + b‖^2
+
+theorem interference (a b : ℂ) :
+    coherent a b = resolved a b + 2 * (a * conj b).re := by
+  simp only [coherent, resolved, Complex.sq_norm, Complex.normSq_add]
+
+theorem bounds (a b : ℂ) :
+    (‖a‖ - ‖b‖)^2 ≤ coherent a b ∧ coherent a b ≤ (‖a‖ + ‖b‖)^2 := by
+  have h : |‖a‖ - ‖b‖| ≤ ‖a + b‖ := by
+    simpa only [norm_neg, sub_neg_eq_add] using abs_norm_sub_norm_le a (-b)
+  constructor
+  · rw [← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) h 2
+  · exact pow_le_pow_left₀ (norm_nonneg _) (norm_add_le a b) 2
+
+/-- Equal magnitudes permit total cancellation or full reinforcement. -/
+theorem equal_magnitudes (a : ℂ) :
+    resolved a (-a) = resolved a a ∧ coherent a (-a) = 0 ∧
+    coherent a a = 4 * ‖a‖^2 := by
+  refine ⟨by simp [resolved], by simp [coherent], ?_⟩
+  rw [interference, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+  unfold resolved
+  ring
+
+/-- With unequal magnitudes 1/2 and 1/4, reversing the relative sign
+    changes the coherent weight from 9/16 to 1/16, leaving 5/16 resolved. -/
+theorem unequal_example :
+    let a : ℂ := ((1 / 2 : ℝ) : ℂ)
+    let b : ℂ := ((1 / 4 : ℝ) : ℂ)
+    resolved a b = 5/16 ∧ resolved a (-b) = 5/16 ∧
+    coherent a b = 9/16 ∧ coherent a (-b) = 1/16 := by
+  simp only [resolved, coherent, Complex.sq_norm, Complex.normSq_apply,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.add_re, Complex.add_im,
+    Complex.neg_re, Complex.neg_im]
+  norm_num
+
+end PathWeights
+end
+
+/-!
+# A finite sum over histories
+
+K is any finite set of configurations. U b a is the complex amplitude
+from a to b in one time step. A forbidden step may be assigned zero.
+A history of n + 1 steps between fixed endpoints has n freely summed
+intermediate labels. The newest label comes first.
+
+The transfer amplitudes and the one-step eigenmode are hypotheses.
+These results do not choose an internal geometry, compute individual
+step weights, or take a continuum limit.
+-/
+
+namespace PathSum
+open Matrix
+
+variable {K : Type*}
+
+/-- Product of the step amplitudes along one complete history. -/
+def weight (U : Matrix K K ℂ) : (n : ℕ) → (Fin n → K) → K → K → ℂ
+  | 0, _, b, a =&gt; U b a
+  | n + 1, h, b, a =&gt; U b (h 0) * weight U n (Fin.tail h) (h 0) a
+
+variable [Fintype K] [DecidableEq K]
+
+/-- Every sequence of intermediate labels contributes exactly once. -/
+theorem histories (U : Matrix K K ℂ) (n : ℕ) (b a : K) :
+    (U ^ (n + 1)) b a = ∑ h : Fin n → K, weight U n h b a := by
+  induction n generalizing b with
+  | zero =&gt; simp [weight]
+  | succ n ih =&gt;
+    rw [pow_succ' U (n + 1), Matrix.mul_apply]
+    simp_rw [ih, Finset.mul_sum]
+    rw [← Fintype.sum_prod_type']
+    refine Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) =&gt; K)) _ _ ?_
+    intro x
+    simp [Fin.consEquiv_apply, weight]
+
+/-- A one-step eigenvalue determines the factor after every step count. -/
+theorem mode_power {U : Matrix K K ℂ} {v : K → ℂ} {z : ℂ}
+    (h : U *ᵥ v = z • v) (n : ℕ) :
+    (U ^ n) *ᵥ v = z ^ n • v := by
+  induction n with
+  | zero =&gt; simp
+  | succ n ih =&gt;
+    rw [pow_succ' U, ← Matrix.mulVec_mulVec, ih, Matrix.mulVec_smul, h,
+        smul_smul, pow_succ]
+
+/-- Sum first over paths with fixed endpoints, then over the prepared
+initial amplitudes. A rest phase of -θ per step accumulates coherently. -/
+theorem histories_phase {U : Matrix K K ℂ} {v : K → ℂ} (θ : ℝ)
+    (h : U *ᵥ v = Complex.exp (-Complex.I * θ) • v) (n : ℕ) (b : K) :
+    (∑ a : K, (∑ r : Fin n → K, weight U n r b a) * v a) =
+      Complex.exp (↑(n + 1 : ℕ) * (-Complex.I * θ)) * v b := by
+  simp_rw [← histories, Complex.exp_natCast_mul]
+  exact congrFun (mode_power h (n + 1)) b
+
+end PathSum
+
+namespace VaryingSteps
+open Matrix
+
+variable {J : Type*}
+
+/-- For n steps ending at j, h lists all preceding labels in reverse time order,
+    starting with the label immediately before j and ending at the initial label.
+    U t b a maps a at time t to b at time t+1. -/
+def weight (U : ℕ → Matrix J J ℂ) (v : J → ℂ) : (n : ℕ) → (Fin n → J) → J → ℂ
+  | 0, _, j =&gt; v j
+  | n + 1, h, j =&gt; U n j (h 0) * weight U v n (Fin.tail h) (h 0)
+
+/-- Nonzero initial amplitude and nonzero transfer on every edge. -/
+def allowed (U : ℕ → Matrix J J ℂ) (v : J → ℂ) : (n : ℕ) → (Fin n → J) → J → Prop
+  | 0, _, j =&gt; v j ≠ 0
+  | n + 1, h, j =&gt; U n j (h 0) ≠ 0 ∧ allowed U v n (Fin.tail h) (h 0)
+
+theorem weight_ne_zero_iff (U : ℕ → Matrix J J ℂ) (v : J → ℂ)
+    (n : ℕ) (h : Fin n → J) (j : J) :
+    weight U v n h j ≠ 0 ↔ allowed U v n h j := by
+  induction n generalizing j with
+  | zero =&gt; rfl
+  | succ n ih =&gt; rw [weight, allowed, mul_ne_zero_iff, ih]
+
+variable [Fintype J]
+
+/-- The evolution rule specifies just one linear step at a time. -/
+def evolve (U : ℕ → Matrix J J ℂ) (v : J → ℂ) : ℕ → J → ℂ
+  | 0 =&gt; v
+  | n + 1 =&gt; U n *ᵥ evolve U v n
+
+/-- Each history occurs once in the expansion, even when terms cancel. -/
+theorem expansion (U : ℕ → Matrix J J ℂ) (v : J → ℂ) (n : ℕ) (j : J) :
+    evolve U v n j = ∑ h : Fin n → J, weight U v n h j := by
+  induction n generalizing j with
+  | zero =&gt; simp [evolve, weight]
+  | succ n ih =&gt;
+    rw [evolve, Matrix.mulVec, dotProduct]
+    simp_rw [ih, Finset.mul_sum]
+    rw [← Fintype.sum_prod_type']
+    refine Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) =&gt; J)) _ _ ?_
+    intro x
+    simp [Fin.consEquiv_apply, weight]
+
+end VaryingSteps
+
+/-! A finite resolution at each of finitely many times. The state space E may
+be infinite dimensional. Each map must act on E, including on split states. -/
+namespace CellPaths
+
+variable {E J : Type*} [AddCommGroup E] [Module ℂ E]
+
+def run (U : ℕ → E →ₗ[ℂ] E) (v : E) : ℕ → E
+  | 0 =&gt; v
+  | n + 1 =&gt; U n (run U v n)
+
+/-- h lists cells in reverse order, with h 0 immediately before the last step. -/
+def contribution (U : ℕ → E →ₗ[ℂ] E) (P : ℕ → J → E →ₗ[ℂ] E) (v : E) :
+    (n : ℕ) → (Fin n → J) → E
+  | 0, _ =&gt; v
+  | n + 1, h =&gt; U n (P n (h 0) (contribution U P v n (Fin.tail h)))
+
+variable [Fintype J]
+
+theorem expansion (U : ℕ → E →ₗ[ℂ] E) (P : ℕ → J → E →ₗ[ℂ] E)
+    (resolve : ∀ t w, ∑ j, P t j w = w) (v : E) (n : ℕ) :
+    run U v n = ∑ h : Fin n → J, contribution U P v n h := by
+  induction n with
+  | zero =&gt; simp [run, contribution]
+  | succ n ih =&gt;
+    rw [run, ← resolve n (run U v n), ih]
+    simp_rw [map_sum]
+    rw [← Fintype.sum_prod_type']
+    refine Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (n + 1) =&gt; J)) _ _ ?_
+    intro x
+    simp [Fin.consEquiv_apply, contribution]
+
+/-- Linear detector amplitude, before squaring. -/
+theorem detector (U : ℕ → E →ₗ[ℂ] E) (P : ℕ → J → E →ₗ[ℂ] E)
+    (resolve : ∀ t w, ∑ j, P t j w = w) (v : E) (n : ℕ) (D : E →ₗ[ℂ] ℂ) :
+    D (run U v n) = ∑ h : Fin n → J, D (contribution U P v n h) := by
+  rw [expansion U P resolve, map_sum]
+
+variable {X : Type*} [DecidableEq J]
+
+/-- A cell mask on all complex functions on X. Restrictions to a smaller
+    space of states require a separate closure argument. -/
+def mask (label : ℕ → X → J) (t : ℕ) (j : J) : (X → ℂ) →ₗ[ℂ] (X → ℂ) where
+  toFun f x := if label t x = j then f x else 0
+  map_add' f g := by
+    funext x
+    by_cases h : label t x = j &lt;;&gt; simp [h]
+  map_smul' c f := by
+    funext x
+    by_cases h : label t x = j &lt;;&gt; simp [h]
+
+theorem mask_resolves (label : ℕ → X → J) (t : ℕ) (f : X → ℂ) :
+    ∑ j, mask label t j f = f := by
+  funext x
+  simp [Finset.sum_apply, mask]
+
+theorem cell_detector (U : ℕ → (X → ℂ) →ₗ[ℂ] (X → ℂ)) (label : ℕ → X → J)
+    (f : X → ℂ) (n : ℕ) (D : (X → ℂ) →ₗ[ℂ] ℂ) :
+    D (run U f n) = ∑ h : Fin n → J, D (contribution U (mask label) f n h) :=
+  detector U (mask label) (mask_resolves label) f n D
+
+end CellPaths
+
+/- Spatial Schrödinger equation for any finite Fourier superposition.
+   The coefficient D is obtained from the low-frequency dispersion in
+   the other proofs. No derivative identities for the waves are assumed. -/
+noncomputable section
+namespace PlanePDE
+open Complex
+
+variable {n : ℕ} {J : Type*} [Fintype J]
+
+def line (A z b : J → ℂ) (s : ℝ) : ℂ :=
+  ∑ j, A j * Complex.exp (z j + b j * (s : ℂ))
+
+private theorem line_deriv (A z b : J → ℂ) (s : ℝ) :
+    deriv (line A z b) s = line (fun j ↦ b j * A j) z b s := by
+  unfold line
+  apply HasDerivAt.deriv
+  apply HasDerivAt.fun_sum
+  intro j _
+  have h := (((hasDerivAt_id' (s : ℂ)).const_mul (b j)).const_add (z j)).cexp
+  have h' := (h.const_mul (A j)).comp_ofReal (z := s)
+  convert h' using 1
+  ring
+
+private theorem line_second (A z b : J → ℂ) :
+    deriv (deriv (line A z b)) 0 = ∑ j, b j ^ 2 * A j * Complex.exp (z j) := by
+  rw [show deriv (line A z b) = line (fun j ↦ b j * A j) z b from
+    funext (line_deriv A z b), line_deriv]
+  simp only [line, Complex.ofReal_zero, mul_zero, add_zero, sq, mul_assoc]
+
+/-- Displacement by s along coordinate axis i. -/
+def shift (x : Fin n → ℝ) (i : Fin n) (s : ℝ) (l : Fin n) : ℝ :=
+  x l + if l = i then s else 0
+
+def laplacian (f : (Fin n → ℝ) → ℂ) (x : Fin n → ℝ) : ℂ :=
+  ∑ i : Fin n, deriv (deriv (fun s : ℝ ↦ f (shift x i s))) 0
+
+def ksq (k : Fin n → ℝ) : ℝ := ∑ i, (k i)^2
+
+def spatial (k x : Fin n → ℝ) : ℂ :=
+  I * ((∑ i, k i * x i : ℝ) : ℂ)
+
+def temporal (D : ℝ) (k : Fin n → ℝ) : ℂ :=
+  -I * ((D * ksq k : ℝ) : ℂ)
+
+/-- A_j exp(i k_j · x − i D |k_j|² t), summed over any finite index type. -/
+def packet (D : ℝ) (A : J → ℂ) (k : J → Fin n → ℝ) (x : Fin n → ℝ) (t : ℝ) : ℂ :=
+  line A (fun j ↦ spatial (k j) x) (fun j ↦ temporal D (k j)) t
+
+private theorem spatial_shift (k x : Fin n → ℝ) (i : Fin n) (s : ℝ) :
+    spatial k (shift x i s) = spatial k x + I * (k i : ℂ) * (s : ℂ) := by
+  simp only [spatial, shift, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, Complex.ofReal_add, Complex.ofReal_mul]
+  ring
+
+theorem packet_laplacian (D : ℝ) (A : J → ℂ) (k : J → Fin n → ℝ)
+    (x : Fin n → ℝ) (t : ℝ) :
+    laplacian (fun y ↦ packet D A k y t) x =
+    line (fun j ↦ -(ksq (k j) : ℂ) * A j) (fun j ↦ spatial (k j) x)
+      (fun j ↦ temporal D (k j)) t := by
+  let z := fun j ↦ spatial (k j) x + temporal D (k j) * (t : ℂ)
+  have hs (i : Fin n) :
+      (fun s ↦ packet D A k (shift x i s) t) =
+        line A z (fun j ↦ I * (k j i : ℂ)) := by
+    funext s
+    unfold packet line
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp [z]
+    rw [spatial_shift]
+    ring_nf
+  unfold laplacian
+  simp only [hs, line_second]
+  rw [Finset.sum_comm]
+  unfold line
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [← Finset.sum_mul, z, mul_pow, I_sq, neg_one_mul, Finset.sum_neg_distrib,
+    ksq, Complex.ofReal_sum, Complex.ofReal_pow]
+
+theorem schrodinger (D : ℝ) (A : J → ℂ) (k : J → Fin n → ℝ)
+    (x : Fin n → ℝ) (t : ℝ) :
+    I * deriv (packet D A k x) t =
+      -(D : ℂ) * laplacian (fun y ↦ packet D A k y t) x := by
+  rw [packet_laplacian]
+  unfold packet
+  rw [line_deriv]
+  simp only [line, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [temporal, Complex.ofReal_mul, ← mul_assoc, mul_neg, I_mul_I]
+  ring
+
+theorem calibrated (c Ω ℏ m : ℝ) (hΩ : 0 &lt; Ω) (hm : 0 &lt; m)
+    (h : ℏ * Ω = m * c^2) (A : J → ℂ) (k : J → Fin n → ℝ)
+    (x : Fin n → ℝ) (t : ℝ) :
+    let ψ := packet (c^2/(2*Ω)) A k
+    I * (ℏ : ℂ) * deriv (ψ x) t =
+      -((ℏ^2 / (2*m) : ℝ) : ℂ) * laplacian (fun y ↦ ψ y t) x := by
+  have hs : ℏ^2 / (2*m) = ℏ * (c^2 / (2*Ω)) := by
+    field_simp
+    linear_combination ℏ * h
+  dsimp only
+  rw [hs, Complex.ofReal_mul, mul_comm I, mul_assoc, schrodinger]
+  ring
+
+end PlanePDE
+end
+
+/-!
+Local scalar Laplace–Beltrami calculation. The inverse metric is assumed
+to have blocks I₃ and G(y), with no mixed entries. The volume density ρ(y)
+is independent of x. For a product metric G = g_K⁻¹ and ρ = √det(g_K).
+The algebra works for any such coefficients with ρ(y) &gt; 0. Use a smooth
+chart and fields with the indicated derivatives for the classical reading.
+-/
+noncomputable section
+namespace ProductMetric
+open PlanePDE
+
+abbrev Coord (d : ℕ) := Fin d → ℝ
+abbrev X := Coord 3
+variable {d : ℕ}
+
+def axis (i : Fin d) (f : Coord d → ℂ) (y : Coord d) : ℂ :=
+  deriv (fun s =&gt; f (shift y i s)) 0
+
+def D : Fin 3 ⊕ Fin d → (Coord d → X → ℂ) → Coord d → X → ℂ
+  | .inl i, f, y, x =&gt; axis i (f y) x
+  | .inr i, f, y, x =&gt; axis i (fun z =&gt; f z x) y
+
+variable (ρ : Coord d → ℝ) (G : Coord d → Fin d → Fin d → ℝ)
+
+def block (y : Coord d) : (Fin 3 ⊕ Fin d) → (Fin 3 ⊕ Fin d) → ℂ
+  | .inl i, .inl j =&gt; if j = i then 1 else 0
+  | .inr i, .inr j =&gt; G y i j
+  | _, _ =&gt; 0
+
+def internal (f : Coord d → ℂ) (y : Coord d) : ℂ :=
+  (ρ y : ℂ)⁻¹ * ∑ i, axis i (fun z =&gt;
+    (ρ z : ℂ) * ∑ j, (G z i j : ℂ) * axis j f z) y
+
+def total (F : Coord d → X → ℂ) (y : Coord d) (x : X) : ℂ :=
+  (ρ y : ℂ)⁻¹ * ∑ i, D i (fun z u =&gt;
+    (ρ z : ℂ) * ∑ j, block G z i j * D j F z u) y x
+
+private theorem axis_scale {m : ℕ} (i : Fin m) (a : ℂ) (f : Coord m → ℂ)
+    (z : Coord m) : axis i (fun y =&gt; a * f y) z = a * axis i f z := by
+  simp only [axis, deriv_const_mul_field']
+
+theorem internal_scale (a : ℂ) (f : Coord d → ℂ) :
+    internal ρ G (fun y =&gt; a * f y) = fun y =&gt; a * internal ρ G f y := by
+  have step (i : Fin d) (z : Coord d) :
+      (ρ z : ℂ) * ∑ j, (G z i j : ℂ) * axis j (fun y =&gt; a * f y) z =
+        a * ((ρ z : ℂ) * ∑ j, (G z i j : ℂ) * axis j f z) := by
+    simp only [axis_scale, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  funext y
+  simp only [internal, step]
+  simp only [axis_scale, ← Finset.mul_sum]
+  ring
+
+private theorem axis_twice (i : Fin 3) (f : X → ℂ) (x : X) :
+    axis i (axis i f) x = deriv (deriv (fun s =&gt; f (shift x i s))) 0 := by
+  have aux (s : ℝ) :
+      axis i f (shift x i s) = deriv (fun r =&gt; f (shift x i r)) s := by
+    have sh (r : ℝ) : shift (shift x i s) i r = shift x i (r + s) := by
+      funext j
+      by_cases h : j = i &lt;;&gt; simp [shift, h]
+      ring
+    unfold axis
+    simp_rw [sh]
+    simpa only [zero_add] using deriv_comp_add_const (fun r =&gt; f (shift x i r)) s 0
+  exact congrArg (fun h : ℝ → ℂ =&gt; deriv h 0) (funext aux)
+
+theorem split (F : Coord d → X → ℂ) (y : Coord d) (x : X) (hp : 0 &lt; ρ y) :
+    total ρ G F y x = laplacian (F y) x + internal ρ G (fun z =&gt; F z x) y := by
+  have hn : (ρ y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hp.ne'
+  simp only [total, Fintype.sum_sum_type, D, block, ite_mul, one_mul, zero_mul,
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.sum_const_zero,
+    add_zero, zero_add, axis_scale, internal, laplacian]
+  rw [mul_add]
+  congr 1
+  rw [← Finset.mul_sum, inv_mul_cancel_left₀ hn]
+  exact Finset.sum_congr rfl (fun i _ =&gt; axis_twice i (F y) x)
+
+end ProductMetric
+end
+
+/- Substitute an internal standing mode into the free equation. -/
+noncomputable section
+namespace ExactPlane
+open Complex PlanePDE
+
+variable {n : ℕ} {K : Type*}
+
+def wave (Y : K → ℂ) (k : Fin n → ℝ) (ω : ℝ) (y : K) (x : Fin n → ℝ) (t : ℝ) : ℂ :=
+  Complex.exp (spatial k x + (-I * ω) * (t : ℂ)) * Y y
+
+private theorem second (a z b : ℂ) (t : ℝ) :
+    deriv (deriv (fun s : ℝ ↦ Complex.exp (z + b * s) * a)) t =
+    b^2 * (Complex.exp (z + b * t) * a) := by
+  have h (v : ℂ) (r : ℝ) :
+      deriv (fun s : ℝ ↦ Complex.exp (z + b * s) * v) r =
+        Complex.exp (z + b * r) * (b * v) := by
+    have d := (((hasDerivAt_id' (r : ℂ)).const_mul b).const_add z).cexp
+    rw [((d.mul_const v).comp_ofReal (z := r)).deriv]
+    ring
+  rw [funext (h a), h]
+  ring
+
+theorem spatial_eq (Y : K → ℂ) (k : Fin n → ℝ) (ω : ℝ) (y : K)
+    (x : Fin n → ℝ) (t : ℝ) :
+    laplacian (fun u ↦ wave Y k ω y u t) x =
+      -(ksq k : ℂ) * wave Y k ω y x t := by
+  simpa [packet, line, wave, Complex.exp_add, mul_assoc, mul_comm, mul_left_comm] using
+    packet_laplacian 0 (fun _ : Unit ↦ Complex.exp ((-I * ω) * (t : ℂ)) * Y y)
+      (fun _ ↦ k) x 0
+
+/-- Full free PDE, with the sign convention ∂ₜ²Φ − c²ΔΦ + AΦ = 0. -/
+def solves (A : (K → ℂ) → K → ℂ) (c : ℝ) (Φ : K → (Fin n → ℝ) → ℝ → ℂ) : Prop :=
+  ∀ x t y, deriv (deriv (Φ y x)) t -
+    (c : ℂ)^2 * laplacian (fun u ↦ Φ y u t) x + A (fun v ↦ Φ v x t) y = 0
+
+theorem solves_iff (A : (K → ℂ) → K → ℂ) (Y : K → ℂ)
+    (k : Fin n → ℝ) (Ω c ω : ℝ)
+    (hA : ∀ (a : ℂ) (f : K → ℂ), A (fun y ↦ a * f y) = fun y ↦ a * A f y)
+    (hY : ∃ y, Y y ≠ 0) (he : ∀ y, A Y y = (Ω : ℂ)^2 * Y y) :
+    solves A c (wave Y k ω) ↔ ω^2 = Ω^2 + c^2 * ksq k := by
+  have residual (x : Fin n → ℝ) (t : ℝ) (y : K) :
+      deriv (deriv (wave Y k ω y x)) t -
+        (c : ℂ)^2 * laplacian (fun u ↦ wave Y k ω y u t) x +
+        A (fun v ↦ wave Y k ω v x t) y =
+      ((Ω^2 + c^2 * ksq k - ω^2 : ℝ) : ℂ) * wave Y k ω y x t := by
+    rw [spatial_eq]
+    unfold wave
+    rw [second, hA]
+    simp only [he, mul_pow, neg_sq, I_sq, ofReal_sub, ofReal_add, ofReal_pow, ofReal_mul]
+    ring
+  unfold solves
+  simp only [residual]
+  constructor
+  · intro h
+    obtain ⟨y, hy⟩ := hY
+    have hn : wave Y k ω y 0 0 ≠ 0 := mul_ne_zero (Complex.exp_ne_zero _) hy
+    exact (sub_eq_zero.mp (Complex.ofReal_eq_zero.mp
+      ((mul_eq_zero.mp (h 0 0 y)).resolve_right hn))).symm
+  · intro h x t y
+    rw [← h, sub_self, Complex.ofReal_zero, zero_mul]
+
+end ExactPlane
+end
+
+/-!
+## Convergence of the slow phase and spectral packets
+
+Let e shrink the laboratory wave number and let T be slow time (t = T/e²).
+o is the positive rest frequency and u is the unscaled c²|k|².
+The spectral space can use any measure, including a product with mode labels.
+The theorem proves convergence of the integrated squared error for every
+measurable square-integrable amplitude, without a compact support assumption.
+-/
+open Filter Topology MeasureTheory
+
+noncomputable section
+namespace StrongLimit
+
+def slow (e o u : ℝ) : ℝ :=
+  u / (Real.sqrt (o^2 + e^2 * u) + o)
+
+theorem slow_eq {e o u : ℝ} (he : e ≠ 0) (ho : 0 &lt; o) (hu : 0 ≤ u) :
+    slow e o u = (Real.sqrt (o^2 + e^2 * u) - o) / e^2 := by
+  have ht : 0 ≤ o^2 + e^2*u := by positivity
+  have hp : 0 &lt; Real.sqrt (o^2 + e^2*u) + o := by positivity
+  unfold slow
+  rw [div_eq_div_iff hp.ne' (pow_ne_zero 2 he)]
+  nlinarith [Real.sq_sqrt ht]
+
+theorem at_zero {o : ℝ} (ho : 0 &lt; o) (u : ℝ) :
+    slow 0 o u = u / (2*o) := by
+  simp only [slow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    zero_mul, add_zero, Real.sqrt_sq ho.le, two_mul]
+
+def evolve (a : ℂ) (r T : ℝ) : ℂ :=
+  a * Complex.exp (((-(r*T) : ℝ) : ℂ) * Complex.I)
+
+theorem norm_evolve (a : ℂ) (r T : ℝ) : ‖evolve a r T‖ = ‖a‖ := by
+  simp [evolve, Complex.norm_exp]
+
+theorem phase_limit (a : ℂ) {o : ℝ} (ho : 0 &lt; o) (u T : ℝ) :
+    Tendsto (fun e =&gt; evolve a (slow e o u) T) (𝓝 0)
+      (𝓝 (evolve a (u/(2*o)) T)) := by
+  have hpos : Real.sqrt (o^2+(0:ℝ)^2*u)+o ≠ 0 := by positivity
+  have hden : Continuous (fun e : ℝ =&gt; Real.sqrt (o^2 + e^2*u) + o) := by fun_prop
+  have hc : ContinuousAt (fun e =&gt; slow e o u) 0 :=
+    continuousAt_const.div hden.continuousAt hpos
+  rw [← at_zero ho u]
+  have hc' : Continuous (fun r =&gt; evolve a r T) := by unfold evolve; fun_prop
+  exact hc'.continuousAt.tendsto.comp hc.tendsto
+
+variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
+
+/-- A spectral packet can include a measurable collection of different rest
+frequencies. No uniform positive lower bound is needed for this strong limit. -/
+theorem packet_limit {o u : X → ℝ} {a : X → ℂ}
+    (hm : Measurable o) (hu : Measurable u) (ha : Measurable a)
+    (ho : ∀ᵐ x ∂μ, 0 &lt; o x)
+    (h2 : Integrable (fun x =&gt; ‖a x‖^2) μ) (T : ℝ) :
+    Tendsto (fun e : ℝ =&gt; ∫ x,
+      ‖evolve (a x) (slow e (o x) (u x)) T -
+        evolve (a x) (u x / (2*o x)) T‖^2 ∂μ) (𝓝 0) (𝓝 0) := by
+  let F : ℝ → X → ℝ := fun e x =&gt;
+    ‖evolve (a x) (slow e (o x) (u x)) T -
+      evolve (a x) (u x / (2*o x)) T‖^2
+  have meas : ∀ e, AEStronglyMeasurable (F e) μ := by
+    intro e
+    apply Measurable.aestronglyMeasurable
+    unfold F evolve slow
+    fun_prop
+  have bound : ∀ e x, ‖F e x‖ ≤ 4 * ‖a x‖^2 := by
+    intro e x
+    unfold F
+    rw [Real.norm_of_nonneg (sq_nonneg _)]
+    have hh := norm_sub_le (evolve (a x) (slow e (o x) (u x)) T)
+      (evolve (a x) (u x / (2*o x)) T)
+    rw [norm_evolve, norm_evolve] at hh
+    exact (pow_le_pow_left₀ (norm_nonneg _) hh 2).trans (by nlinarith)
+  have hlim : ∀ᵐ x ∂μ, Tendsto (fun e =&gt; F e x) (𝓝 0) (𝓝 0) := by
+    filter_upwards [ho] with x hx
+    have h := (((phase_limit (a x) hx (u x) T).sub_const
+      (evolve (a x) (u x / (2*o x)) T)).norm).pow 2
+    simpa [F] using h
+  have q := tendsto_integral_filter_of_dominated_convergence
+    (μ := μ) (l := 𝓝 (0 : ℝ)) (F := F) (f := fun _ =&gt; (0 : ℝ))
+    (fun x =&gt; 4 * ‖a x‖^2) (Eventually.of_forall meas)
+    (Eventually.of_forall fun e =&gt; Eventually.of_forall (bound e)) (h2.const_mul 4) hlim
+  simpa only [integral_zero] using q
+
+end StrongLimit
+end
+
+noncomputable section
+open PlanePDE StrongLimit Filter Topology MeasureTheory
+
+variable {n : ℕ} {J : Type*} [Fintype J]
+
+def frequency (Ω c : ℝ) (k : Fin n → ℝ) : ℝ :=
+  Real.sqrt (Ω^2 + c^2 * ksq k)
+
+/- Remove the common rest phase and use T = ε²t, X = εx. -/
+def residual (Ω c ε : ℝ) (k : Fin n → ℝ) : ℝ :=
+  (frequency Ω c (fun i =&gt; ε * k i) - Ω) / ε^2
+
+theorem rationalize {Ω ε : ℝ} (hΩ : 0 &lt; Ω) (hε : ε ≠ 0) (c : ℝ) (k : Fin n → ℝ) :
+    residual Ω c ε k = slow ε Ω (c^2 * ksq k) := by
+  have hk : 0 ≤ ksq k := Finset.sum_nonneg fun i _ =&gt; sq_nonneg _
+  rw [slow_eq hε hΩ (mul_nonneg (sq_nonneg _) hk)]
+  have hscale : ksq (fun i =&gt; ε * k i) = ε^2 * ksq k := by
+    simp only [ksq, mul_pow, Finset.mul_sum]
+  unfold residual frequency
+  rw [hscale, mul_left_comm (c^2) (ε^2)]
+
+theorem residual_limit {Ω : ℝ} (hΩ : 0 &lt; Ω) (c : ℝ) (k : Fin n → ℝ) :
+    Tendsto (fun ε =&gt; residual Ω c ε k) (𝓝[≠] (0 : ℝ))
+      (𝓝 (c^2/(2*Ω) * ksq k)) := by
+  let u := c^2 * ksq k
+  have hd : Continuous (fun ε : ℝ =&gt; Real.sqrt (Ω^2 + ε^2*u) + Ω) := by fun_prop
+  have hp : Real.sqrt (Ω^2 + (0 : ℝ)^2*u) + Ω ≠ 0 := by positivity
+  have ht : ContinuousAt (fun ε =&gt; slow ε Ω u) 0 :=
+    continuousAt_const.div hd.continuousAt hp
+  rw [show c^2/(2*Ω) * ksq k = slow 0 Ω u by rw [at_zero hΩ]; dsimp [u]; ring]
+  apply (ht.tendsto.mono_left nhdsWithin_le_nhds).congr'
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  exact (rationalize hΩ hε c k).symm
+
+/- Sum the limiting components with the initial amplitudes held fixed. -/
+def envelope (Ω c ε : ℝ) (a : J → ℂ) (k : J → Fin n → ℝ) (X : Fin n → ℝ) (T : ℝ) : ℂ :=
+  ∑ j, a j * Complex.exp (spatial (k j) X -
+    Complex.I * (residual Ω c ε (k j) : ℂ) * (T : ℂ))
+
+theorem finite_limit {Ω : ℝ} (hΩ : 0 &lt; Ω) (c : ℝ)
+    (a : J → ℂ) (k : J → Fin n → ℝ) (X : Fin n → ℝ) (T : ℝ) :
+    Tendsto (fun ε =&gt; envelope Ω c ε a k X T) (𝓝[≠] (0 : ℝ))
+      (𝓝 (packet (c^2/(2*Ω)) a k X T)) := by
+  unfold envelope packet line
+  apply tendsto_finsetSum
+  intro j _
+  let f := fun r : ℝ =&gt; a j * Complex.exp (spatial (k j) X - Complex.I * (r : ℂ) * (T : ℂ))
+  have hf : Continuous f := by unfold f; fun_prop
+  have last := (hf.tendsto _).comp (residual_limit hΩ c (k j))
+  simpa only [Function.comp_def, f, temporal, neg_mul, sub_eq_add_neg] using last
+
+/-- L² extension at fixed T. In the appendix n = 3 and μ is Lebesgue measure. -/
+theorem spectral_limit {Ω : ℝ} (hΩ : 0 &lt; Ω) (c T : ℝ)
+    {μ : Measure (Fin n → ℝ)} {a : (Fin n → ℝ) → ℂ}
+    (ha : Measurable a) (h2 : Integrable (fun k =&gt; ‖a k‖^2) μ) :
+    Tendsto (fun ε : ℝ =&gt; ∫ k, ‖evolve (a k) (residual Ω c ε k) T -
+      evolve (a k) (c^2/(2*Ω)*ksq k) T‖^2 ∂μ) (𝓝[≠] (0 : ℝ)) (𝓝 0) := by
+  have hu : Measurable (fun k : Fin n → ℝ =&gt; c^2 * ksq k) := by
+    unfold ksq
+    fun_prop
+  have lim := packet_limit (o := fun _ =&gt; Ω) measurable_const hu ha
+    (Eventually.of_forall fun _ =&gt; hΩ) h2 T
+  apply (lim.mono_left nhdsWithin_le_nhds).congr'
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  apply integral_congr_ae
+  apply Eventually.of_forall
+  intro k
+  dsimp only
+  rw [rationalize hΩ hε, show c^2 / (2*Ω)*ksq k = c^2*ksq k/(2*Ω) by ring]
+
+end
+
+noncomputable section
+open ExactPlane PlanePDE Filter Topology
+
+abbrev Lab := Fin 3 → ℝ
+abbrev Internal (K : Type*) := (K → ℂ) → K → ℂ
+abbrev Spatial (K : Type*) := (K → Lab → ℂ) → K → Lab → ℂ
+
+variable {K J : Type*}
+
+/-- Product of ordinary space with a joint internal geometry.
+    No split of the internal profile into separate factors is assumed. -/
+def ProductSplit (L : Spatial K) (ΔK : Internal K) : Prop :=
+  ∀ F y x, L F y x = laplacian (F y) x + ΔK (fun z =&gt; F z x) y
+
+def RespectsScale (ΔK : Internal K) : Prop :=
+  ∀ (b : ℂ) (f : K → ℂ), ΔK (fun y =&gt; b * f y) = fun y =&gt; b * ΔK f y
+
+/-- The free wave hypothesis, with □ = ∂ₜ² − c² Δtotal.
+    No explicit mass term. L is the total spatial Laplacian. -/
+def Free (L : Spatial K) (c : ℝ) (Φ : K → Lab → ℝ → ℂ) : Prop :=
+  ∀ x t y, deriv (deriv (Φ y x)) t = (c : ℂ)^2 * L (fun z u =&gt; Φ z u t) y x
+
+def Aop (ΔK : Internal K) (c : ℝ) : Internal K :=
+  fun f y =&gt; -(c : ℂ)^2 * ΔK f y
+
+/-- With the product split, the internal term is exactly −AΦ. -/
+theorem free_iff {L : Spatial K} {ΔK : Internal K} (hs : ProductSplit L ΔK)
+    (c : ℝ) (Φ : K → Lab → ℝ → ℂ) :
+    Free L c Φ ↔ solves (Aop ΔK c) c Φ := by
+  unfold Free solves Aop
+  apply forall_congr'
+  intro x
+  apply forall_congr'
+  intro t
+  apply forall_congr'
+  intro y
+  rw [hs]
+  constructor
+  · intro h
+    rw [h]
+    ring
+  · intro h
+    linear_combination h
+
+/-- A nonzero mode in the positive spectrum of −ΔK supplies Ω = c√lam. -/
+theorem rest_eigen {ΔK : Internal K} {Y : K → ℂ} {lam : ℝ}
+    (hl : 0 &lt; lam) (he : ∀ y, ΔK Y y = -(lam : ℂ) * Y y) (c : ℝ) :
+    ∀ y, Aop ΔK c Y y = ((c * Real.sqrt lam : ℝ) : ℂ)^2 * Y y := by
+  intro y
+  unfold Aop
+  have hsq : ((c * Real.sqrt lam : ℝ) : ℂ)^2 = ((c^2 * lam : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_pow, mul_pow, Real.sq_sqrt hl.le]
+  rw [he, hsq]
+  push_cast
+  ring
+
+/-- The positive-frequency solution of the full free PDE is unique
+    at each wave vector on this specified internal eigenmode. -/
+theorem positive_branch {L : Spatial K} {ΔK : Internal K} {Y : K → ℂ}
+    {lam c : ℝ} (hs : ProductSplit L ΔK) (hd : RespectsScale ΔK)
+    (hc : 0 &lt; c) (hl : 0 &lt; lam) (hY : ∃ y, Y y ≠ 0)
+    (he : ∀ y, ΔK Y y = -(lam : ℂ) * Y y)
+    (q : Lab) (ω : ℝ) :
+    (0 &lt; ω ∧ Free L c (wave Y q ω)) ↔ ω = frequency (c * Real.sqrt lam) c q := by
+  have hA : RespectsScale (Aop ΔK c) := by
+    intro b f
+    funext y
+    unfold Aop
+    rw [hd]
+    ring
+  rw [free_iff hs, solves_iff _ _ _ _ _ _ hA hY (rest_eigen hl he c)]
+  have hk : 0 ≤ ksq q := Finset.sum_nonneg fun i _ =&gt; sq_nonneg _
+  have hp : 0 &lt; (c * Real.sqrt lam)^2 + c^2 * ksq q := by positivity
+  unfold frequency
+  constructor
+  · rintro ⟨hw, h⟩
+    rw [← h, Real.sqrt_sq hw.le]
+  · rintro rfl
+    exact ⟨Real.sqrt_pos.mpr hp, Real.sq_sqrt hp.le⟩
+
+/-- Once −ΔK has eigenvalue lam, both mass and spreading are fixed.
+    The conversion from angular frequency to mass uses ℏΩ = m c². -/
+theorem coefficients {c lam : ℝ} (ℏ : ℝ) (hc : 0 &lt; c) (hl : 0 &lt; lam) :
+    let Ω := c * Real.sqrt lam
+    ℏ * Ω / c^2 = ℏ * Real.sqrt lam / c ∧
+    c^2 / (2*Ω) = c / (2*Real.sqrt lam) := by
+  dsimp only
+  have hp : 0 &lt; Real.sqrt lam := Real.sqrt_pos.mpr hl
+  constructor &lt;;&gt; field_simp
+
+variable [Fintype J]
+
+/-- One joint rest mode, arbitrary finite Fourier amplitudes.
+    m is the calibration ℏΩ/c². D is fixed by geometry and c alone. -/
+def Conclusion (L : Spatial K) (Y : K → ℂ) (lam c ℏ : ℝ)
+    (a : J → ℂ) (k : J → Lab) : Prop :=
+  let Ω := c * Real.sqrt lam
+  let m := ℏ * Ω / c^2
+  let D := c^2 / (2*Ω)
+  let ψ := packet D a k
+  (∀ q : Lab, ∀ ω : ℝ, (0 &lt; ω ∧ Free L c (wave Y q ω)) ↔ ω = frequency Ω c q) ∧
+    (0 &lt; m ∧ D = ℏ/(2*m)) ∧
+    (∀ X T, Tendsto (fun ε =&gt; envelope Ω c ε a k X T) (𝓝[≠] (0 : ℝ)) (𝓝 (ψ X T)) ∧
+      Complex.I * (ℏ : ℂ) * deriv (ψ X) T =
+        -((ℏ^2/(2*m) : ℝ) : ℂ) * laplacian (fun Z =&gt; ψ Z T) X)
+
+/-- Main implication for any K, including Q × S × C with internal couplings. -/
+theorem appendix {L : Spatial K} {ΔK : Internal K} {Y : K → ℂ} {lam c ℏ : ℝ}
+    (hs : ProductSplit L ΔK) (hd : RespectsScale ΔK)
+    (hc : 0 &lt; c) (hl : 0 &lt; lam) (hℏ : 0 &lt; ℏ)
+    (hY : ∃ y, Y y ≠ 0) (he : ∀ y, ΔK Y y = -(lam : ℂ) * Y y)
+    (a : J → ℂ) (k : J → Lab) : Conclusion L Y lam c ℏ a k := by
+  let Ω := c * Real.sqrt lam
+  let m := ℏ * Ω / c^2
+  have ho : 0 &lt; Ω := by unfold Ω; positivity
+  have hm : 0 &lt; m := by unfold m; positivity
+  have hcal : ℏ * Ω = m * c^2 := (div_mul_cancel₀ _ (by positivity : c^2 ≠ 0)).symm
+  have coeff : c^2/(2*Ω) = ℏ/(2*m) := by
+    field_simp
+    nlinarith [hcal]
+  exact ⟨positive_branch hs hd hc hl hY he, ⟨hm, coeff⟩,
+    fun X T =&gt; ⟨finite_limit ho c a k X T, calibrated c Ω ℏ m ho hm hcal a k X T⟩⟩
+
+end
+
+noncomputable section
+
+open ProductMetric
+
+/-- A scalar product chart. Ordinary space has three Euclidean axes.
+    The d internal coordinates may include charge, spin and colour.
+    G(y) is the internal inverse metric and ρ(y) its positive volume density.
+    The product and divergence forms are used explicitly by ProductMetric. -/
+theorem in_product_chart {d : ℕ} {J : Type*} [Fintype J]
+    (ρ : Coord d → ℝ) (G : Coord d → Fin d → Fin d → ℝ)
+    (hρ : ∀ y, 0 &lt; ρ y) {Y : Coord d → ℂ} {lam c ℏ : ℝ}
+    (hc : 0 &lt; c) (hl : 0 &lt; lam) (hℏ : 0 &lt; ℏ)
+    (hY : ∃ y, Y y ≠ 0) (he : ∀ y, internal ρ G Y y = -(lam : ℂ) * Y y)
+    (a : J → ℂ) (k : J → Lab) : Conclusion (total ρ G) Y lam c ℏ a k := by
+  exact appendix (ΔK := internal ρ G)
+    (fun F y x =&gt; ProductMetric.split ρ G F y x (hρ y))
+    (internal_scale ρ G) hc hl hℏ hY he a k
+
+/-- The preparation has N+1 steps with amplitudes U. Sum over initial
+    labels and all N intermediate labels to get each Fourier coefficient.
+    The propagation law after preparation is a separate physical input. -/
+def histories {J : Type*} [Fintype J] (U : Matrix J J ℂ)
+    (v : J → ℂ) (N : ℕ) (j : J) : ℂ :=
+  ∑ i, (∑ h : Fin N → J, PathSum.weight U N h j i) * v i
+
+theorem from_paths {Q S C J : Type*} [Fintype J] [DecidableEq J]
+    {L : Spatial (Q × S × C)} {ΔK : Internal (Q × S × C)}
+    {Y : Q × S × C → ℂ} {lam c ℏ : ℝ}
+    (hs : ProductSplit L ΔK) (hd : RespectsScale ΔK)
+    (hc : 0 &lt; c) (hl : 0 &lt; lam) (hℏ : 0 &lt; ℏ)
+    (hY : ∃ y, Y y ≠ 0) (he : ∀ y, ΔK Y y = -(lam : ℂ) * Y y)
+    (U : Matrix J J ℂ) (v : J → ℂ) (N : ℕ) (k : J → Lab) :
+    histories U v N = (U ^ (N+1)).mulVec v ∧
+    Conclusion L Y lam c ℏ (histories U v N) k := by
+  refine ⟨?_, appendix hs hd hc hl hℏ hY he _ k⟩
+  funext j
+  unfold histories
+  simp_rw [← PathSum.histories]
+  rfl
+
+end
+
+noncomputable section
+namespace WavePaths
+open PlanePDE ExactPlane Filter Topology
+
+variable {J K : Type*}
+
+abbrev Vec (J : Type*) := J → ℂ
+abbrev Step (J : Type*) := Vec J →ₗ[ℂ] Vec J
+
+/-- Start from a sequence of linear maps, without a sum over histories. -/
+def run (F : ℕ → Step J) (v : Vec J) : ℕ → Vec J
+  | 0 =&gt; v
+  | n+1 =&gt; F n (run F v n)
+
+section Linear
+variable [Fintype J] [DecidableEq J]
+
+def kernel (F : ℕ → Step J) (n : ℕ) : Matrix J J ℂ :=
+  LinearMap.toMatrix' (F n)
+
+theorem column (F : ℕ → Step J) (n : ℕ) (b a : J) :
+    kernel F n b a = F n (Pi.single a 1) b :=
+  LinearMap.toMatrix'_apply _ _ _
+
+/-- Linearity and a complete coordinate list fix every matrix entry. -/
+theorem one_step (F : ℕ → Step J) (n : ℕ) (v : Vec J) (b : J) :
+    F n v b = ∑ a, F n (Pi.single a 1) b * v a := by
+  have h := congrFun (LinearMap.toMatrix'_mulVec (F n) v) b
+  simpa only [Matrix.mulVec, dotProduct, LinearMap.toMatrix'_apply] using h.symm
+
+def paths (F : ℕ → Step J) (v : Vec J) (n : ℕ) (b : J) : ℂ :=
+  ∑ h : Fin n → J, VaryingSteps.weight (kernel F) v n h b
+
+/-- The all-histories representation is a consequence of composing linear maps. -/
+theorem all_histories (F : ℕ → Step J) (v : Vec J) (n : ℕ) :
+    run F v n = paths F v n := by
+  have e : run F v n = VaryingSteps.evolve (kernel F) v n := by
+    induction n with
+    | zero =&gt; rfl
+    | succ n ih =&gt;
+      rw [run, VaryingSteps.evolve, ← ih]
+      exact (LinearMap.toMatrix'_mulVec (F n) _).symm
+  rw [e]
+  funext b
+  exact VaryingSteps.expansion _ _ _ _
+
+end Linear
+
+section Tagged
+variable [Fintype J] [DecidableEq J]
+
+/-- An operational witness for one term. A phase tag must change only
+    the specified history, keeping all the other amplitudes fixed.
+    A tag applied to an entire arm can witness only that group. -/
+theorem tagged_history (F : ℕ → Step J) (v : Vec J) (n : ℕ) (b : J)
+    (h : Fin n → J) {z w : ℂ} (hz : ‖z‖ = 1) (hw : ‖w‖ = 1)
+    (changeInSignal :
+      let A := fun r =&gt; VaryingSteps.weight (kernel F) v n r b
+      let R := ∑ r ∈ Finset.univ.erase h, A r
+      ‖R + z * A h‖^2 ≠ ‖R + w * A h‖^2) :
+    VaryingSteps.allowed (kernel F) v n h b := by
+  apply (VaryingSteps.weight_ne_zero_iff _ _ _ _ _).mp
+  exact (PhaseTests.tagged_present
+    (fun r =&gt; VaryingSteps.weight (kernel F) v n r b) h hz hw changeInSignal).1
+
+end Tagged
+
+/-- Exact multiplication by the free phase for each Fourier component. -/
+def phaseStep (r : J → ℝ) (dt : ℝ) : Step J where
+  toFun v := fun j =&gt; v j * Complex.exp (-Complex.I * (r j : ℂ) * (dt : ℂ))
+  map_add' v w := by funext j; simp [add_mul]
+  map_smul' z v := by funext j; simp [mul_assoc]
+
+theorem compose_phase (r : J → ℝ) (s t : ℝ) (a : Vec J) :
+    phaseStep r (t-s) (phaseStep r s a) = phaseStep r t a := by
+  funext j
+  change a j * Complex.exp _ * Complex.exp _ = a j * Complex.exp _
+  rw [mul_assoc, ← Complex.exp_add]
+  push_cast
+  congr 2
+  ring
+
+/-- Any finite slicing of [0,T]. The identity needs only its endpoints.
+    B n gives complete amplitude coordinates on the retained Fourier space.
+    These coordinates can vary with the time slice. -/
+structure Slices (J : Type*) (T : ℝ) where
+  N : ℕ
+  t : ℕ → ℝ
+  start : t 0 = 0
+  finish : t N = T
+  B : ℕ → (Vec J ≃ₗ[ℂ] Vec J)
+
+variable {T : ℝ}
+
+def steps (g : Slices J T) (r : J → ℝ) (n : ℕ) : Step J :=
+  (g.B (n+1)).toLinearMap.comp
+    ((phaseStep r (g.t (n+1) - g.t n)).comp (g.B n).symm.toLinearMap)
+
+theorem intermediate (g : Slices J T) (r : J → ℝ) (a : Vec J) (n : ℕ) :
+    run (steps g r) (g.B 0 a) n = g.B n (phaseStep r (g.t n) a) := by
+  induction n with
+  | zero =&gt;
+    rw [run, g.start]
+    have hz : phaseStep r 0 a = a := by funext j; simp [phaseStep]
+    rw [hz]
+  | succ n ih =&gt;
+    rw [run, ih]
+    change g.B (n+1) (phaseStep r (g.t (n+1) - g.t n)
+      ((g.B n).symm (g.B n (phaseStep r (g.t n) a)))) = _
+    rw [LinearEquiv.symm_apply_apply, compose_phase]
+
+variable [Fintype J] [DecidableEq J]
+
+/-- Decode the endpoint from the actual history sum, with no intermediate readout. -/
+def decoded (g : Slices J T) (r : J → ℝ) (a : Vec J) : Vec J :=
+  (g.B g.N).symm (paths (steps g r) (g.B 0 a) g.N)
+
+theorem exact_time (g : Slices J T) (r : J → ℝ) (a : Vec J) :
+    decoded g r a = phaseStep r T a := by
+  rw [decoded, ← all_histories, intermediate, g.finish, LinearEquiv.symm_apply_apply]
+
+/-- Any two choices of complete coordinates and intermediate times agree
+    after all paths are summed and the endpoint is decoded. -/
+theorem refinement (g h : Slices J T) (r : J → ℝ) (a : Vec J) :
+    decoded g r a = decoded h r a := by
+  rw [exact_time, exact_time]
+
+def pathEnvelope (Ω c ε : ℝ) (a : Vec J) (k : J → Lab) (X : Lab) (g : Slices J T) : ℂ :=
+  ∑ j, decoded g (fun i =&gt; residual Ω c ε (k i)) a j * Complex.exp (spatial (k j) X)
+
+theorem same_envelope (Ω c ε : ℝ) (a : Vec J) (k : J → Lab) (X : Lab) (g : Slices J T) :
+    pathEnvelope Ω c ε a k X g = envelope Ω c ε a k X T := by
+  unfold pathEnvelope envelope
+  rw [exact_time]
+  apply Finset.sum_congr rfl
+  intro j _
+  change a j * Complex.exp _ * Complex.exp _ = a j * Complex.exp _
+  rw [mul_assoc, ← Complex.exp_add]
+  congr 2
+  ring
+
+/-- If the sample maps really are invertible on the chosen Fourier space,
+    the labels describe locations at each time slice. The sum at an
+    endpoint is the exact value of the envelope at that location. -/
+theorem spatial_samples (Ω c ε : ℝ) (a : Vec J) (k : J → Lab) (g : Slices J T)
+    (X : ℕ → J → Lab)
+    (samples : ∀ n (v : Vec J) i,
+      g.B n v i = ∑ j, v j * Complex.exp (spatial (k j) (X n i))) (b : J) :
+    paths (steps g (fun j =&gt; residual Ω c ε (k j))) (g.B 0 a) g.N b =
+      envelope Ω c ε a k (X g.N b) T := by
+  rw [← same_envelope Ω c ε a k (X g.N b) g]
+  unfold pathEnvelope
+  rw [← samples g.N _ b, decoded, LinearEquiv.apply_symm_apply]
+
+/-- The slicing may depend arbitrarily on ε. No measure over continuous
+    trajectories is needed for this finite-mode limit. -/
+theorem paths_limit {Ω : ℝ} (ho : 0 &lt; Ω) (c : ℝ) (a : Vec J) (k : J → Lab)
+    (X : Lab) (g : ℝ → Slices J T) :
+    Tendsto (fun ε =&gt; pathEnvelope Ω c ε a k X (g ε)) (𝓝[≠] (0 : ℝ))
+      (𝓝 (packet (c^2/(2*Ω)) a k X T)) := by
+  simp_rw [same_envelope]
+  exact finite_limit ho c a k X T
+
+end WavePaths
+end
+
+noncomputable section
+namespace WavePaths
+open PlanePDE ExactPlane Filter Topology
+
+variable {K J : Type*} [Fintype J]
+
+/-- The original finite wave, before removing the rest oscillation. -/
+def parent (Y : K → ℂ) (Ω c : ℝ) (a : Vec J) (q : J → Lab) (y : K) (x : Lab) (t : ℝ) : ℂ :=
+  line (fun j =&gt; a j * Y y) (fun j =&gt; spatial (q j) x)
+    (fun j =&gt; -Complex.I * (frequency Ω c (q j) : ℂ)) t
+
+private theorem parent_lap (Y : K → ℂ) (Ω c : ℝ) (a : Vec J) (q : J → Lab)
+    (y : K) (x : Lab) (t : ℝ) :
+    laplacian (fun u =&gt; parent Y Ω c a q y u t) x =
+      ∑ j, -(ksq (q j) : ℂ) * (a j * Y y) *
+        Complex.exp (spatial (q j) x + -Complex.I * (frequency Ω c (q j) : ℂ) * t) := by
+  let b := fun j =&gt; a j * Y y * Complex.exp (-Complex.I * (frequency Ω c (q j) : ℂ) * t)
+  simpa [packet, line, temporal, parent, b, Complex.exp_add, mul_assoc, mul_comm,
+    mul_left_comm] using packet_laplacian 0 b q x 0
+
+/-- Verify the full wave equation for the entire superposition. -/
+theorem parent_free {L : Spatial K} {ΔK : Internal K} {Y : K → ℂ}
+    {lam c : ℝ} (hs : ProductSplit L ΔK) (hd : RespectsScale ΔK)
+    (hl : 0 &lt; lam) (he : ∀ y, ΔK Y y = -(lam : ℂ) * Y y)
+    (a : Vec J) (q : J → Lab) : Free L c (parent Y (c * Real.sqrt lam) c a q) := by
+  let Ω := c * Real.sqrt lam
+  change Free L c (parent Y Ω c a q)
+  intro x t y
+  let b := fun j =&gt; -Complex.I * (frequency Ω c (q j) : ℂ)
+  let s := fun j =&gt; spatial (q j) x
+  let A := fun j =&gt; a j * Complex.exp (s j + b j * t)
+  have fac : (fun z =&gt; parent Y Ω c a q z x t) = fun z =&gt; (∑ j, A j) * Y z := by
+    funext z
+    unfold parent line
+    rw [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp [A, b, s]
+    ring
+  have time : deriv (deriv (parent Y Ω c a q y x)) t =
+      ∑ j, b j * (b j * (a j * Y y)) * Complex.exp (s j + b j * t) := by
+    change deriv (deriv (line (fun j =&gt; a j * Y y) s b)) t = _
+    rw [show deriv (line (fun j =&gt; a j * Y y) s b) =
+      line (fun j =&gt; b j * (a j * Y y)) s b from funext (PlanePDE.line_deriv _ _ _),
+      PlanePDE.line_deriv]
+    rfl
+  rw [time, hs, parent_lap, fac, hd]
+  simp only [he, Finset.sum_mul, ← Finset.sum_add_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  have hk : 0 ≤ ksq (q j) := Finset.sum_nonneg fun i _ =&gt; sq_nonneg _
+  have hf : (frequency Ω c (q j) : ℂ)^2 =
+      (c : ℂ)^2 * lam + (c : ℂ)^2 * ksq (q j) := by
+    rw [← Complex.ofReal_pow]
+    unfold frequency
+    rw [Real.sq_sqrt (by positivity)]
+    simp [Ω, mul_pow, Real.sq_sqrt hl.le]
+  have hb : (b j)^2 = -((c : ℂ)^2 * lam + (c : ℂ)^2 * ksq (q j)) := by
+    simp only [b, mul_pow, neg_sq, Complex.I_sq, hf, neg_one_mul]
+  rw [← mul_assoc (b j) (b j), ← pow_two, hb]
+  dsimp [A, b, s]
+  ring
+
+variable [DecidableEq J]
+
+/-- Exact carrier removal before any limit. The internal profile may have zeros. -/
+theorem carrier (Y : K → ℂ) (Ω c : ℝ) {ε : ℝ} (hε : ε ≠ 0) (a : Vec J) (k : J → Lab)
+    (y : K) (x : Lab) (t : ℝ) (g : Slices J (ε^2*t)) :
+    parent Y Ω c a (fun j i =&gt; ε * k j i) y x t =
+      Y y * Complex.exp (-Complex.I * (Ω : ℂ) * t) *
+        pathEnvelope Ω c ε a k (fun i =&gt; ε * x i) g := by
+  rw [same_envelope, parent, line, envelope, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  have sp : spatial (fun i =&gt; ε * k j i) x = spatial (k j) (fun i =&gt; ε * x i) := by
+    simp only [spatial, mul_left_comm, mul_comm]
+  have hr : (residual Ω c ε (k j) : ℂ) * (ε : ℂ)^2 =
+      (frequency Ω c (fun i =&gt; ε * k j i) : ℂ) - Ω := by
+    have eq : residual Ω c ε (k j) * ε^2 = frequency Ω c (fun i =&gt; ε * k j i) - Ω :=
+      div_mul_cancel₀ _ (pow_ne_zero _ hε)
+    exact_mod_cast eq
+  rw [sp]
+  push_cast
+  have phase : spatial (k j) (fun i =&gt; ε * x i) +
+      -Complex.I * (frequency Ω c (fun i =&gt; ε * k j i) : ℂ) * t =
+      -Complex.I * (Ω : ℂ) * t + (spatial (k j) (fun i =&gt; ε * x i) -
+        Complex.I * (residual Ω c ε (k j) : ℂ) * ((ε : ℂ)^2 * t)) := by
+    linear_combination Complex.I * (t : ℂ) * hr
+  rw [phase, Complex.exp_add]
+  ring
+
+/-- A single statement joins dispersion, the parent PDE, the finite sum over
+    histories, the scaled limit and the spatial Schrödinger equation. -/
+def Chain (L : Spatial K) (Y : K → ℂ) (lam c ℏ : ℝ) (a : Vec J) (k : J → Lab) : Prop :=
+  let Ω := c * Real.sqrt lam
+  let m := ℏ * Ω / c^2
+  let ψ := packet (c^2/(2*Ω)) a k
+  Conclusion L Y lam c ℏ a k ∧
+  (∀ ε : ℝ, Free L c (parent Y Ω c a (fun j i =&gt; ε * k j i))) ∧
+  (∀ ε : ℝ, ε ≠ 0 → ∀ y x t (g : Slices J (ε^2*t)),
+    parent Y Ω c a (fun j i =&gt; ε * k j i) y x t =
+      Y y * Complex.exp (-Complex.I * (Ω : ℂ) * t) *
+        pathEnvelope Ω c ε a k (fun i =&gt; ε * x i) g) ∧
+  (∀ X T (g : ℝ → Slices J T),
+    Tendsto (fun ε =&gt; pathEnvelope Ω c ε a k X (g ε)) (𝓝[≠] (0 : ℝ)) (𝓝 (ψ X T)) ∧
+    Complex.I * (ℏ : ℂ) * deriv (ψ X) T =
+      -((ℏ^2/(2*m) : ℝ) : ℂ) * laplacian (fun Z =&gt; ψ Z T) X)
+
+theorem full_chain {L : Spatial K} {ΔK : Internal K} {Y : K → ℂ} {lam c ℏ : ℝ}
+    (hs : ProductSplit L ΔK) (hd : RespectsScale ΔK)
+    (hc : 0 &lt; c) (hl : 0 &lt; lam) (hℏ : 0 &lt; ℏ)
+    (hY : ∃ y, Y y ≠ 0) (he : ∀ y, ΔK Y y = -(lam : ℂ) * Y y)
+    (a : Vec J) (k : J → Lab) : Chain L Y lam c ℏ a k := by
+  have h := appendix hs hd hc hl hℏ hY he a k
+  have ho : 0 &lt; c * Real.sqrt lam := by positivity
+  exact ⟨h, fun _ =&gt; parent_free hs hd hl he a _,
+    fun _ hε y x t g =&gt; carrier Y _ c hε a k y x t g,
+    fun X T g =&gt; ⟨paths_limit ho c a k X g, (h.2.2 X T).2⟩⟩
+
+open ProductMetric
+
+/-- Concrete chart form. The product split is now a theorem. -/
+theorem chart_chain {d : ℕ} (ρ : Coord d → ℝ) (G : Coord d → Fin d → Fin d → ℝ)
+    (hρ : ∀ y, 0 &lt; ρ y) {Y : Coord d → ℂ} {lam c ℏ : ℝ}
+    (hc : 0 &lt; c) (hl : 0 &lt; lam) (hℏ : 0 &lt; ℏ)
+    (hY : ∃ y, Y y ≠ 0) (he : ∀ y, internal ρ G Y y = -(lam : ℂ) * Y y)
+    (a : Vec J) (k : J → Lab) : Chain (total ρ G) Y lam c ℏ a k := by
+  exact full_chain (ΔK := internal ρ G)
+    (fun F y x =&gt; ProductMetric.split ρ G F y x (hρ y))
+    (internal_scale ρ G) hc hl hℏ hY he a k
+
+end WavePaths
+end
+
+end StandingAppendix
+</code></pre></details>
+<details class="lean" id="lean-D01_LC1_1_PathAmplitudes"><summary><code>D01_LC1_1_PathAmplitudes.lean</code> <a href="lean/D01_LC1_1_PathAmplitudes.lean">download</a></summary><pre><code>import StandingWaveAppendix
+import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+
+/-! D01.LC-1.1 -/
+
+/-! D01.LC-1.1. Complex-linear propagation on a finite resolution.
+    The empirical tests in StandingAppendix.PhaseTests take the measured
+    contrast as input. The identity below counts histories, not worldlines. -/
+noncomputable section
+namespace D01.LC1_1
+open StandingAppendix StandingAppendix.WavePaths
+
+variable {J : Type*} [Fintype J] [DecidableEq J]
+
+def contribution (F : ℕ → Step J) (v : Vec J) (N : ℕ) (b : J)
+    (h : Fin N → J) : ℂ := VaryingSteps.weight (kernel F) v N h b
+
+theorem all_paths (F : ℕ → Step J) (v : Vec J) (N : ℕ) (b : J) :
+    run F v N b = ∑ h, contribution F v N b h :=
+  congrFun (all_histories F v N) b
+
+theorem polar_sum (F : ℕ → Step J) (v : Vec J) (N : ℕ) (b : J) :
+    let A := contribution F v N b
+    run F v N b = ∑ h, (‖A h‖ : ℂ) *
+      Complex.exp (((A h).arg : ℂ) * Complex.I) := by
+  dsimp only
+  simp_rw [Complex.norm_mul_exp_arg_mul_I]
+  exact all_paths F v N b
+
+theorem nonzero_iff (F : ℕ → Step J) (v : Vec J) (N : ℕ) (b : J) (h : Fin N → J) :
+    contribution F v N b h ≠ 0 ↔ VaryingSteps.allowed (kernel F) v N h b :=
+  VaryingSteps.weight_ne_zero_iff _ _ _ _ _
+
+end D01.LC1_1
+end
+</code></pre></details>
+<details class="lean" id="lean-D01_LC1_2_LoopClosure"><summary><code>D01_LC1_2_LoopClosure.lean</code> <a href="lean/D01_LC1_2_LoopClosure.lean">download</a></summary><pre><code>import Mathlib.Analysis.Complex.Norm
+import Mathlib.Topology.UniformSpace.HeineCantor
+import Mathlib.Tactic.Linarith
+import Mathlib.Topology.Instances.AddCircle.Real
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+/-! D01.LC-1.2 -/
+
+namespace D01.LC1_2
+
+variable {K : Type*} [MetricSpace K] [CompactSpace K]
+
+/-- For a fixed continuous field and positive amplitude threshold, compactness
+gives a uniform lower bound on the length needed for a half-turn in phase.
+The bound depends on the field and threshold. -/
+theorem compact_half_turn {F : K → ℂ} (hF : Continuous F) {a : ℝ} (ha : 0 &lt; a) :
+    ∃ δ : ℝ, 0 &lt; δ ∧ ∀ (γ : ℝ → K) (w : ℝ),
+      (∀ s t, dist (γ s) (γ t) ≤ dist s t) → 0 &lt; w →
+      a ≤ ‖F (γ 0)‖ → F (γ (w/2)) = -F (γ 0) → 2 * δ ≤ w := by
+  obtain ⟨δ, hd, hu⟩ := Metric.uniformContinuous_iff.mp
+    (CompactSpace.uniformContinuous_of_continuous hF) a ha
+  refine ⟨δ, hd, ?_⟩
+  intro γ w hγ hw h0 hflip
+  by_contra! h
+  have hdist : dist (0 : ℝ) (w/2) &lt; δ := by
+    rw [Real.dist_eq, zero_sub, abs_neg, abs_of_pos (half_pos hw)]
+    linarith
+  have hc := hu (lt_of_le_of_lt (hγ 0 (w/2)) hdist)
+  rw [dist_eq_norm, hflip, sub_neg_eq_add, ← two_mul, Complex.norm_mul] at hc
+  norm_num at hc
+  linarith
+
+/-- If traversal length is also bounded, only bounded winding counts
+can be realized by this fixed field above the amplitude threshold. -/
+theorem compact_cycle_bound {F : K → ℂ} (hF : Continuous F)
+    {a : ℝ} (ha : 0 &lt; a) (B : ℝ) :
+    ∃ M : ℝ, ∀ (γ : ℝ → K) (w : ℝ) (n : ℕ),
+      (∀ s t, dist (γ s) (γ t) ≤ dist s t) → 0 &lt; w →
+      a ≤ ‖F (γ 0)‖ → F (γ (w/2)) = -F (γ 0) →
+      (n : ℝ) * w ≤ B → (n : ℝ) ≤ M := by
+  obtain ⟨δ, hd, hδ⟩ := compact_half_turn hF ha
+  refine ⟨B / (2 * δ), ?_⟩
+  intro γ w n hγ hw h0 hflip hB
+  apply (le_div_iff₀ (mul_pos (by norm_num : (0 : ℝ) &lt; 2) hd)).mpr
+  exact (mul_le_mul_of_nonneg_left (hδ γ w hγ hw h0 hflip) (Nat.cast_nonneg n)).trans hB
+
+end D01.LC1_2
+
+/-! D01.LC-1.2. An untwisted scalar phase, measured in arclength along a loop.
+    L is the traversal length, w is wavelength. "Closed" means a single-valued
+    field on the quotient, with no imposed direction of propagation. -/
+noncomputable section
+namespace D01.LC1_2
+
+def phase (w s : ℝ) : ℂ :=
+  Complex.exp (((2 * Real.pi * s / w : ℝ) : ℂ) * Complex.I)
+
+def Fits (L w : ℝ) : Prop := ∃ n : ℕ, 0 &lt; n ∧ L = (n : ℝ) * w
+
+def Closes (L w : ℝ) : Prop :=
+  ∃ F : AddCircle L → ℂ, Continuous F ∧ ∀ s : ℝ, F (s : AddCircle L) = phase w s
+
+theorem phase_zero (w : ℝ) : phase w 0 = 1 := by simp [phase]
+
+theorem phase_unit (w s : ℝ) : ‖phase w s‖ = 1 :=
+  Complex.norm_exp_ofReal_mul_I _
+
+theorem phase_add (w x y : ℝ) : phase w (x + y) = phase w x * phase w y := by
+  simp only [phase, mul_add, add_div, Complex.ofReal_add, add_mul, Complex.exp_add]
+
+theorem phase_half {w : ℝ} (hw : 0 &lt; w) : phase w (w/2) = -1 := by
+  unfold phase
+  rw [show 2 * Real.pi * (w/2) / w = Real.pi by field_simp, Complex.exp_pi_mul_I]
+
+theorem phase_one_iff {w : ℝ} (hw : 0 &lt; w) (s : ℝ) :
+    phase w s = 1 ↔ (s : AddCircle w) = 0 := by
+  rw [phase, Complex.exp_eq_one_iff, AddCircle.coe_eq_zero_iff]
+  apply exists_congr
+  intro n
+  rw [zsmul_eq_mul]
+  have hπ := Real.pi_pos
+  constructor
+  · intro h
+    have eq := congrArg Complex.im h
+    simp [Complex.mul_re, Complex.mul_im] at eq
+    apply mul_left_cancel₀ (show 2 * Real.pi ≠ 0 by positivity)
+    rw [div_eq_iff hw.ne'] at eq
+    rw [show 2 * Real.pi * (n * w) = (n * (2 * Real.pi)) * w by ring]
+    exact eq.symm
+  · intro h
+    rw [← h, show 2 * Real.pi * ((n : ℝ) * w) / w = (n : ℝ) * (2 * Real.pi) by
+      field_simp]
+    push_cast
+    ring
+
+theorem phase_eq_iff {w : ℝ} (hw : 0 &lt; w) (s t : ℝ) :
+    phase w s = phase w t ↔ ∃ m : ℤ, s - t = (m : ℝ) * w := by
+  have he : phase w s = phase w (s - t) * phase w t := by
+    rw [← phase_add, sub_add_cancel]
+  calc
+    _ ↔ phase w (s-t) = 1 := by
+      conv_lhs =&gt; lhs; rw [he]
+      exact mul_eq_right₀ (Complex.exp_ne_zero _)
+    _ ↔ _ := by
+      rw [phase_one_iff hw, AddCircle.coe_eq_zero_iff]
+      exact exists_congr fun m =&gt; by rw [zsmul_eq_mul, eq_comm]
+
+theorem seam_iff {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w) :
+    phase w L = 1 ↔ Fits L w := by
+  rw [phase_one_iff hw, AddCircle.coe_eq_zero_of_pos_iff w hw hL]
+  constructor
+  · rintro ⟨n, hn⟩
+    rw [nsmul_eq_mul] at hn
+    refine ⟨n, Nat.pos_of_ne_zero ?_, hn.symm⟩
+    intro h
+    subst n
+    exact hL.ne (by simpa using hn)
+  · rintro ⟨n, _, hn⟩
+    exact ⟨n, by rw [nsmul_eq_mul, ← hn]⟩
+
+theorem periodic_iff (L w : ℝ) : Function.Periodic (phase w) L ↔ phase w L = 1 := by
+  constructor
+  · intro h
+    simpa only [zero_add, phase_zero] using h 0
+  · intro h x
+    rw [phase_add, h, mul_one]
+
+theorem compact_loop {L : ℝ} (hL : 0 &lt; L) : CompactSpace (AddCircle L) := by
+  let _ : Fact (0 &lt; L) := ⟨hL⟩
+  infer_instance
+
+theorem closes_iff {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w) :
+    Closes L w ↔ Fits L w := by
+  rw [← seam_iff hL hw]
+  constructor
+  · rintro ⟨F, _, hF⟩
+    rw [← hF, AddCircle.coe_period, ← AddCircle.coe_zero L, hF, phase_zero]
+  · intro hs
+    let _ : Fact (0 &lt; L) := ⟨hL⟩
+    have per := (periodic_iff L w).mpr hs
+    have hc : Continuous (phase w) := by unfold phase; fun_prop
+    refine ⟨AddCircle.liftIco L 0 (phase w),
+      AddCircle.liftIco_zero_continuous ((phase_zero w).trans hs.symm) hc.continuousOn, ?_⟩
+    intro s
+    have he := AddCircle.coe_image_Ico_eq L 0
+    rw [zero_add] at he
+    have mem : (s : AddCircle L) ∈ ((↑) : ℝ → AddCircle L) '' Set.Ico 0 L := by
+      rw [he]
+      exact Set.mem_univ _
+    obtain ⟨x, hx, hxs⟩ := mem
+    change (x : AddCircle L) = (s : AddCircle L) at hxs
+    rw [← hxs, AddCircle.liftIco_zero_coe_apply hx]
+    have hd : ((x - s : ℝ) : AddCircle L) = 0 := by rw [AddCircle.coe_sub, hxs, sub_self]
+    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff L).mp hd
+    simpa only [hn, add_sub_cancel, add_sub_cancel_left] using (per.zsmul n) s
+
+/-- The period test is necessary along every loop in any internal space.
+    Coincident points along a self-intersecting loop can impose more equations. -/
+theorem along_loop {K : Type*} {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (γ : ℝ → K) (F : K → ℂ) (loop : γ L = γ 0) {a : ℂ} (ha : a ≠ 0)
+    (profile : ∀ s, F (γ s) = a * phase w s) : Fits L w := by
+  apply (seam_iff hL hw).mp
+  apply mul_left_cancel₀ ha
+  rw [← profile, loop, profile, phase_zero]
+
+/-- Multiple laps can close even when a single circuit fails. -/
+theorem laps_iff {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w) {q : ℕ} (hq : 0 &lt; q) :
+    phase w L ^ q = 1 ↔ Fits ((q : ℝ) * L) w := by
+  rw [← seam_iff (mul_pos (Nat.cast_pos.mpr hq) hL) hw]
+  have eq : phase w ((q : ℝ) * L) = phase w L ^ q := by
+    unfold phase
+    rw [← Complex.exp_natCast_mul]
+    push_cast
+    congr 1
+    ring
+  rw [eq]
+
+/-- Coordinatewise closure covers any product of circles, including three. -/
+theorem product_iff {J : Type*} (L w : J → ℝ) (hL : ∀ j, 0 &lt; L j) (hw : ∀ j, 0 &lt; w j) :
+    (∀ j, Closes (L j) (w j)) ↔ ∀ j, Fits (L j) (w j) :=
+  forall_congr' fun j =&gt; closes_iff (hL j) (hw j)
+
+end D01.LC1_2
+end
+</code></pre></details>
+<details class="lean" id="lean-D01_LC1_3_Interference"><summary><code>D01_LC1_3_Interference.lean</code> <a href="lean/D01_LC1_3_Interference.lean">download</a></summary><pre><code>import D01_LC1_1_PathAmplitudes
+import D01_LC1_2_LoopClosure
+import Mathlib.Analysis.Complex.Norm
+import Mathlib.Basic.Complex.BigOperators
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Topology.Sequences
+import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+
+/-! D01.LC-1.3 -/
+
+/-!
+# D01.LC-1.3 · Phase classes and interference
+
+The input is a finite set of paths with real strengths and complex phases.
+The geometry enters through the phases. The statements below quantify
+what follows from actual phase relations, without assuming they are typical.
+-/
+noncomputable section
+namespace D01.LC1_3
+open scoped ComplexConjugate
+
+variable {J : Type*} [Fintype J]
+
+def total (w : J → ℝ) (p : J → ℂ) : ℂ := ∑ j, (w j : ℂ) * p j
+
+/-- Partition by phase. Each class contributes its total strength times
+    the common phase. No path is dropped or counted twice. -/
+theorem grouped (w : J → ℝ) (p : J → ℂ) :
+    total w p = ∑ u ∈ Finset.univ.image p,
+      ((∑ j ∈ Finset.univ with p j = u, w j : ℝ) : ℂ) * u := by
+  unfold total
+  rw [← Finset.sum_fiberwise_of_maps_to
+    (s := Finset.univ) (t := Finset.univ.image p) (g := p)
+    (fun i hi =&gt; Finset.mem_image_of_mem p hi)]
+  apply Finset.sum_congr rfl
+  intro u _
+  rw [Complex.ofReal_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [(Finset.mem_filter.mp hj).2]
+
+theorem aligned (w : J → ℝ) (p : J → ℂ) (u : ℂ) (h : ∀ j, p j = u) :
+    total w p = ((∑ j, w j : ℝ) : ℂ) * u := by
+  simp only [total, h, Complex.ofReal_sum, Finset.sum_mul]
+
+/-- Constructive interference attains the triangle-inequality bound. -/
+theorem reinforced (w : J → ℝ) (p : J → ℂ) (u : ℂ)
+    (hw : ∀ j, 0 ≤ w j) (hu : ‖u‖ = 1) (h : ∀ j, p j = u) :
+    ‖total w p‖ = ∑ j, w j := by
+  rw [aligned w p u h, Complex.norm_mul, hu, mul_one, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (Finset.sum_nonneg (fun j _ =&gt; hw j))]
+
+theorem upper_bound (w : J → ℝ) (p : J → ℂ) (hw : ∀ j, 0 ≤ w j)
+    (hp : ∀ j, ‖p j‖ = 1) : ‖total w p‖ ≤ ∑ j, w j := by
+  apply norm_sum_le_of_le
+  intro j _
+  rw [Complex.norm_mul, hp j, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hw j)]
+
+/-- If every phase projects at least ρ onto one unit axis, the final
+    amplitude is at least ρ times the total strength. -/
+theorem clustered (w : J → ℝ) (p : J → ℂ) (u : ℂ) (ρ : ℝ)
+    (hw : ∀ j, 0 ≤ w j) (hu : ‖u‖ = 1) (h : ∀ j, ρ ≤ (p j * conj u).re) :
+    ρ * (∑ j, w j) ≤ ‖total w p‖ := by
+  calc
+    ρ * (∑ j, w j) ≤ (total w p * conj u).re := by
+      rw [total, Finset.sum_mul, Complex.re_sum, Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro j _
+      rw [mul_assoc, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+        zero_mul, sub_zero, mul_comm ρ]
+      exact mul_le_mul_of_nonneg_left (h j) (hw j)
+    _ ≤ ‖total w p * conj u‖ := Complex.re_le_norm _
+    _ = ‖total w p‖ := by rw [Complex.norm_mul, Complex.norm_conj, hu, mul_one]
+
+/-- A nonempty positive cluster with ρ &gt; 0 cannot vanish. -/
+theorem cluster_nonzero (w : J → ℝ) (p : J → ℂ) (u : ℂ) (ρ : ℝ)
+    (hw : ∀ j, 0 ≤ w j) (hpos : ∃ j, 0 &lt; w j) (hu : ‖u‖ = 1)
+    (hr : 0 &lt; ρ) (h : ∀ j, ρ ≤ (p j * conj u).re) : total w p ≠ 0 := by
+  obtain ⟨k, hk⟩ := hpos
+  have hs : 0 &lt; ∑ j, w j := Finset.sum_pos' (fun j _ =&gt; hw j) ⟨k, Finset.mem_univ _, hk⟩
+  exact norm_pos_iff.mp ((mul_pos hr hs).trans_le (clustered w p u ρ hw hu h))
+
+/-- Two opposite clusters leave the absolute difference of their strengths. -/
+theorem opposite (a b : ℝ) (u : ℂ) (hu : ‖u‖ = 1) :
+    ‖(a : ℂ) * u + (b : ℂ) * (-u)‖ = |a - b| := by
+  rw [mul_neg, ← sub_eq_add_neg, ← sub_mul, ← Complex.ofReal_sub,
+    Complex.norm_mul, hu, mul_one, Complex.norm_real, Real.norm_eq_abs]
+
+/-- Pairing equal weights with opposite phases cancels their sum. -/
+theorem paired_cancel (w : J → ℝ) (p : J → ℂ) :
+    total w p + total w (fun j =&gt; -p j) = 0 := by
+  simp [total, Finset.sum_neg_distrib]
+
+/-- A bound on each pair's departure from opposition bounds the remainder. -/
+theorem near_opposite (w : J → ℝ) (p q : J → ℂ) (δ : ℝ)
+    (hw : ∀ j, 0 ≤ w j) (h : ∀ j, ‖p j + q j‖ ≤ δ) :
+    ‖total w p + total w q‖ ≤ (∑ j, w j) * δ := by
+  rw [total, total, ← Finset.sum_add_distrib, Finset.sum_mul]
+  apply norm_sum_le_of_le
+  intro j _
+  rw [← mul_add, Complex.norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hw j)]
+  exact mul_le_mul_of_nonneg_left (h j) (hw j)
+
+end D01.LC1_3
+end
+
+/-!
+# D01.LC-1.3 · Existence of clusters and reinforcement on their tails
+
+Take a sequence of allowed paths with lengths in [0,B] and unit phases.
+A common bound B is an explicit hypothesis. Even on a compact loop the
+lengths of repeated traversals can be unbounded. The result selects one
+subsequence. Other paths can interfere with its contribution.
+-/
+namespace D01.LC1_3.Cluster
+open Filter Topology
+open scoped ComplexConjugate
+
+/-- Length and phase converge along the same strictly increasing subsequence. -/
+theorem subsequence (L : ℕ → ℝ) (p : ℕ → ℂ) {B : ℝ}
+    (hb : ∀ n, L n ∈ Set.Icc 0 B) (hp : ∀ n, ‖p n‖ = 1) :
+    ∃ (ℓ : ℝ) (u : ℂ) (s : ℕ → ℕ), ℓ ∈ Set.Icc 0 B ∧ ‖u‖ = 1 ∧ StrictMono s ∧
+        Tendsto (L ∘ s) atTop (𝓝 ℓ) ∧ Tendsto (p ∘ s) atTop (𝓝 u) := by
+  have hc := (isCompact_Icc (a := (0 : ℝ)) (b := B)).prod (isCompact_sphere (0 : ℂ) 1)
+  obtain ⟨⟨ℓ, u⟩, h, s, hs, ht⟩ :=
+    hc.tendsto_subseq (x := fun n =&gt; (L n, p n))
+      (fun n =&gt; ⟨hb n, Metric.mem_sphere.mpr (by rw [dist_zero_right, hp])⟩)
+  have hu : u ∈ Metric.sphere (0 : ℂ) 1 := h.2
+  rw [Metric.mem_sphere, dist_zero_right] at hu
+  rw [nhds_prod_eq] at ht
+  exact ⟨ℓ, u, s, h.1, hu, hs, ht.fst, ht.snd⟩
+
+/-- Any positive length tolerance and projection threshold below one hold
+    throughout a sufficiently late tail of the selected subsequence. -/
+theorem eventual_cluster {L : ℕ → ℝ} {p : ℕ → ℂ} {ℓ : ℝ} {u : ℂ}
+    (hu : ‖u‖ = 1) (hL : Tendsto L atTop (𝓝 ℓ)) (hp : Tendsto p atTop (𝓝 u))
+    {ε ρ : ℝ} (hε : 0 &lt; ε) (hρ : ρ &lt; 1) :
+    ∃ N : ℕ, ∀ n ≥ N, |L n - ℓ| &lt; ε ∧ ρ ≤ (p n * conj u).re := by
+  have ht : Tendsto (fun n =&gt; (p n * conj u).re) atTop (𝓝 1) := by
+    have h := (Complex.continuous_re.tendsto (u * conj u)).comp (hp.mul_const (conj u))
+    simpa only [Function.comp_def, Complex.mul_conj, Complex.ofReal_re, ← Complex.sq_norm,
+      hu, one_pow] using h
+  apply eventually_atTop.mp
+  filter_upwards [Metric.tendsto_nhds.mp hL ε hε, ht.eventually_const_lt hρ] with n h1 h2
+  exact ⟨by simpa only [Real.dist_eq] using h1, h2.le⟩
+
+/-- Every finite weighted selection from that tail obeys the coherence bound.
+    The bound becomes arbitrarily close to full alignment as ρ tends to 1. -/
+theorem reinforcement (L : ℕ → ℝ) (p : ℕ → ℂ) {B : ℝ}
+    (hb : ∀ n, L n ∈ Set.Icc 0 B) (hp : ∀ n, ‖p n‖ = 1) :
+    ∃ (ℓ : ℝ) (u : ℂ) (s : ℕ → ℕ), ℓ ∈ Set.Icc 0 B ∧ ‖u‖ = 1 ∧ StrictMono s ∧
+      ∀ ε ρ : ℝ, 0 &lt; ε → ρ &lt; 1 → ∃ N : ℕ,
+        (∀ n ≥ N, |L (s n) - ℓ| &lt; ε ∧ ρ ≤ (p (s n) * conj u).re) ∧
+        ∀ (m : ℕ) (i : Fin m → ℕ) (w : Fin m → ℝ), (∀ j, N ≤ i j) →
+        (∀ j, 0 ≤ w j) → ρ * (∑ j, w j) ≤ ‖D01.LC1_3.total w (fun j =&gt; p (s (i j)))‖ := by
+  obtain ⟨ℓ, u, s, hl, hu, hs, hL, hP⟩ := subsequence L p hb hp
+  refine ⟨ℓ, u, s, hl, hu, hs, ?_⟩
+  intro ε ρ hε hρ
+  obtain ⟨N, h⟩ := eventual_cluster hu hL hP hε hρ
+  refine ⟨N, h, ?_⟩
+  intro m i w hi hw
+  exact D01.LC1_3.clustered _ _ u ρ hw hu (fun j =&gt; (h (i j) (hi j)).2)
+
+end D01.LC1_3.Cluster
+
+/-! D01.LC-1.1 to D01.LC-1.4. Applying a phase proportional to length is the geometric
+    propagation input. Path multiplicities and strengths need separate data. -/
+noncomputable section
+namespace D01.LC1_3.Paths
+open D01.LC1_2 D01.LC1_3 StandingAppendix.WavePaths
+
+/-- Adding any number of full laps preserves the phase on a fitted loop. -/
+theorem lap_class {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (cl : Closes L w) (s : ℝ) (n : ℕ) :
+    phase w (s + n * L) = phase w s := by
+  have h := (periodic_iff L w).mpr ((seam_iff hL hw).mpr ((closes_iff hL hw).mp cl))
+  simpa only [nsmul_eq_mul] using (h.nsmul n) s
+
+variable {J : Type*} [Fintype J]
+
+/-- Exact reinforcement for paths differing by whole loops. -/
+theorem lap_cluster {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (cl : Closes L w) (s : ℝ) (n : J → ℕ) (r : J → ℝ) (hr : ∀ j, 0 ≤ r j) :
+    ‖total r (fun j =&gt; phase w (s + n j * L))‖ = ∑ j, r j :=
+  reinforced r _ (phase w s) hr (phase_unit _ _) (fun j =&gt; lap_class hL hw cl s (n j))
+
+/-- Equal-strength histories shifted by half a wavelength cancel pairwise. -/
+theorem half_shift {w : ℝ} (hw : 0 &lt; w) (s r : J → ℝ) :
+    total r (fun j =&gt; phase w (s j)) + total r (fun j =&gt; phase w (s j + w/2)) = 0 := by
+  simp_rw [phase_add, phase_half hw, mul_neg_one]
+  exact paired_cancel r _
+
+variable [DecidableEq J]
+
+/-- Link the actual linear-history expansion to the length rule. -/
+theorem history_cluster {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (cl : Closes L w) (F : ℕ → Step J) (v : Vec J) (N : ℕ) (b : J)
+    (s : ℝ) (n : (Fin N → J) → ℕ)
+    (geometry : ∀ h, D01.LC1_1.contribution F v N b h =
+      (‖D01.LC1_1.contribution F v N b h‖ : ℂ) * phase w (s + n h * L)) :
+    ‖run F v N b‖ = ∑ h, ‖D01.LC1_1.contribution F v N b h‖ := by
+  let r := fun h =&gt; ‖D01.LC1_1.contribution F v N b h‖
+  have he : run F v N b = total r (fun h =&gt; phase w (s + n h * L)) := by
+    rw [D01.LC1_1.all_paths, total]
+    exact Finset.sum_congr rfl fun h _ =&gt; geometry h
+  rw [he]
+  exact lap_cluster hL hw cl s n r fun _ =&gt; norm_nonneg _
+
+end D01.LC1_3.Paths
+end
+</code></pre></details>
+<details class="lean" id="lean-D01_LC1_4_CycleFilter"><summary><code>D01_LC1_4_CycleFilter.lean</code> <a href="lean/D01_LC1_4_CycleFilter.lean">download</a></summary><pre><code>import D01_LC1_2_LoopClosure
+import Mathlib.Algebra.Field.GeomSum
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+
+/-! D01.LC-1.4 -/
+
+/-! D01.LC-1.4. The readout is the coherent average over completed cycles.
+The multiplier z is the phase advance relative to the chosen reference.
+A zero limit concerns this average. Each unit-phase iterate retains its norm. -/
+
+noncomputable section
+namespace D01.LC1_4
+open Filter Topology
+
+def mean (z : ℂ) (N : ℕ) : ℂ :=
+  (∑ n ∈ Finset.range N, z ^ n) / (N : ℂ)
+
+theorem mean_one (N : ℕ) (hN : 0 &lt; N) : mean 1 N = 1 := by
+  have h : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
+  simp [mean, div_self h]
+
+theorem mean_of_drift {z : ℂ} (hne : z ≠ 1) (N : ℕ) :
+    mean z N = (z ^ N - 1) / (z - 1) / (N : ℂ) := by
+  rw [mean, geom_sum_eq hne]
+
+/-- A nontrivial root of unity cancels exactly after a full phase period. -/
+theorem exact_cancellation {z : ℂ} {N : ℕ} (hne : z ≠ 1) (h : z ^ N = 1) :
+    mean z N = 0 := by
+  rw [mean_of_drift hne, h, sub_self, zero_div, zero_div]
+
+theorem drift_bound {z : ℂ} (hz : ‖z‖ = 1) (hne : z ≠ 1) (N : ℕ) :
+    ‖mean z N‖ ≤ (2 / ‖z - 1‖) / (N : ℝ) := by
+  rw [mean_of_drift hne, Complex.norm_div, Complex.norm_div, Complex.norm_natCast]
+  refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg N)
+  refine div_le_div_of_nonneg_right ?_ (norm_nonneg _)
+  refine (norm_sub_le _ _).trans ?_
+  rw [Complex.norm_pow, hz, one_pow, norm_one, one_add_one_eq_two]
+
+theorem drift_limit {z : ℂ} (hz : ‖z‖ = 1) (hne : z ≠ 1) :
+    Tendsto (mean z) atTop (𝓝 0) := by
+  rw [tendsto_zero_iff_norm_tendsto_zero]
+  exact squeeze_zero (fun _ =&gt; norm_nonneg _) (drift_bound hz hne)
+    (tendsto_const_div_atTop_nhds_zero_nat _)
+
+theorem mean_limit {z : ℂ} (hz : ‖z‖ = 1) :
+    Tendsto (mean z) atTop (𝓝 (if z = 1 then 1 else 0)) := by
+  by_cases h : z = 1
+  · subst z
+    rw [ite_eq_left rfl]
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    exact (mean_one n hn).symm
+  · rw [ite_eq_right h]
+    exact drift_limit hz h
+
+theorem iterate_norm (a : ℂ) {z : ℂ} (hz : ‖z‖ = 1) (n : ℕ) :
+    ‖a * z ^ n‖ = ‖a‖ := by
+  rw [Complex.norm_mul, Complex.norm_pow, hz, one_pow, mul_one]
+
+variable {J : Type*} [Fintype J]
+
+def sample (a z : J → ℂ) (N : ℕ) : ℂ := ∑ j, a j * mean (z j) N
+
+def retained (a z : J → ℂ) : ℂ := ∑ j, if z j = 1 then a j else 0
+
+/-- Equivalence to averaging the total field over N cycles. -/
+theorem sample_eq_average (a z : J → ℂ) (N : ℕ) :
+    sample a z N = (∑ n ∈ Finset.range N, ∑ j, a j * (z j) ^ n) / (N : ℂ) := by
+  rw [Finset.sum_comm]
+  simp only [sample, mean, div_eq_mul_inv, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+
+theorem sample_limit (a z : J → ℂ) (hz : ∀ j, ‖z j‖ = 1) :
+    Tendsto (sample a z) atTop (𝓝 (retained a z)) := by
+  unfold sample retained
+  apply tendsto_finsetSum
+  intro j _
+  simpa only [mul_ite, mul_one, mul_zero] using (mean_limit (hz j)).const_mul (a j)
+
+open D01.LC1_2
+
+/-- A mismatch which closes on the q-th lap cancels in a q-lap coherent average. -/
+theorem q_lap_cancel {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    {q : ℕ} (hq : 0 &lt; q) (miss : ¬ Closes L w) (fit : Fits ((q : ℝ)*L) w) :
+    D01.LC1_4.mean (phase w L) q = 0 := by
+  have h : phase w L ≠ 1 :=
+    fun he =&gt; miss ((closes_iff hL hw).mpr ((seam_iff hL hw).mp he))
+  exact D01.LC1_4.exact_cancellation h ((laps_iff hL hw hq).mpr fit)
+
+end D01.LC1_4
+end
+</code></pre></details>
+<details class="lean" id="lean-D01_LC1_5_StandingSurvival"><summary><code>D01_LC1_5_StandingSurvival.lean</code> <a href="lean/D01_LC1_5_StandingSurvival.lean">download</a></summary><pre><code>import D01_LC1_3_Interference
+import D01_LC1_4_CycleFilter
+
+/-! D01.LC-1.5 [SW-SURVIVAL] -/
+
+/-! D01.LC-1.4 and D01.LC-1.5. The two amplitudes multiply counterpropagating modes
+    at one frequency. A common temporal phase has been removed.
+
+    The first model is free transport on a ring. The second imposes a
+    direction-exchanging return, an additional boundary or readout rule.
+    "Observable" here means a nonzero limiting coherent readout in that model.
+    This is a conditional selection theorem, not a universal measurement law. -/
+noncomputable section
+namespace D01.LC1_5
+open D01.LC1_2 D01.LC1_4 Filter Topology
+
+abbrev Pair := ℂ × ℂ
+
+def balanced (v : Pair) : Prop := ‖v.1‖ = ‖v.2‖
+
+/-- A single travelling component is phase locked on any matching ring. -/
+theorem travelling_survives {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (closed : Closes L w) :
+    ¬ balanced (1, 0) ∧ Function.Periodic (phase w) L ∧
+    ∀ N : ℕ, 0 &lt; N → mean (phase w L) N = 1 := by
+  have e := (seam_iff hL hw).mpr ((closes_iff hL hw).mp closed)
+  refine ⟨by simp [balanced], (periodic_iff L w).mpr e, ?_⟩
+  rw [e]
+  exact mean_one
+
+/-- Counterexample to deducing standing-wave selection from closure alone. -/
+theorem compact_counterexample :
+    CompactSpace (AddCircle (1 : ℝ)) ∧ Closes 1 1 ∧
+    ¬ balanced (1, 0) ∧ ∀ N : ℕ, 0 &lt; N → mean (phase 1 1) N = 1 := by
+  have h : (0 : ℝ) &lt; 1 := zero_lt_one
+  have cl : Closes 1 1 := (closes_iff h h).mpr ⟨1, by decide, by simp⟩
+  have ex := travelling_survives h h cl
+  exact ⟨compact_loop h, cl, ex.1, ex.2.2⟩
+
+/-- Amplitudes with a nonintegral relative lap phase wash out in the mean. -/
+theorem rejected_lap {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (h : ¬ Fits L w) : Tendsto (mean (phase w L)) atTop (𝓝 0) :=
+  drift_limit (phase_unit _ _) (mt (seam_iff hL hw).mp h)
+
+def symmetric (v : Pair) : ℂ := (v.1 + v.2) / 2
+def antisymmetric (v : Pair) : ℂ := (v.1 - v.2) / 2
+
+/-- A separate mixing law. One cycle exchanges the two directions. -/
+def step (z : ℂ) (v : Pair) : Pair := (z * v.2, z * v.1)
+
+def cycle (z : ℂ) (v : Pair) : ℕ → Pair
+  | 0 =&gt; v
+  | n+1 =&gt; step z (cycle z v n)
+
+theorem cycle_formula (z : ℂ) (v : Pair) (n : ℕ) :
+    cycle z v n =
+      (symmetric v * z^n + antisymmetric v * (-z)^n,
+       symmetric v * z^n - antisymmetric v * (-z)^n) := by
+  induction n with
+  | zero =&gt;
+    rw [cycle]
+    ext &lt;;&gt; simp [symmetric, antisymmetric] &lt;;&gt; ring
+  | succ n ih =&gt;
+    rw [cycle, ih, step]
+    simp only [pow_succ, Prod.mk.injEq]
+    constructor &lt;;&gt; ring
+
+def average (z : ℂ) (v : Pair) (N : ℕ) : Pair :=
+  ((∑ n ∈ Finset.range N, (cycle z v n).1) / (N : ℂ),
+   (∑ n ∈ Finset.range N, (cycle z v n).2) / (N : ℂ))
+
+theorem average_formula (z : ℂ) (v : Pair) (N : ℕ) :
+    average z v N =
+      (symmetric v * mean z N + antisymmetric v * mean (-z) N,
+       symmetric v * mean z N - antisymmetric v * mean (-z) N) := by
+  simp only [average, cycle_formula, mean, Finset.sum_add_distrib,
+    Finset.sum_sub_distrib, ← Finset.mul_sum, add_div, sub_div, mul_div_assoc]
+
+/-- A scalar cycle locks the even component at z = 1 or the odd one at z = -1. -/
+def output (z : ℂ) (v : Pair) : Pair :=
+  if z = 1 then (symmetric v, symmetric v)
+  else if z = -1 then (antisymmetric v, -antisymmetric v) else 0
+
+theorem average_limit {z : ℂ} (hz : ‖z‖ = 1) (v : Pair) :
+    Tendsto (average z v) atTop (𝓝 (output z v)) := by
+  have h₁ := (mean_limit hz).const_mul (symmetric v)
+  have h₂ := (mean_limit (z := -z) (by rwa [norm_neg])).const_mul (antisymmetric v)
+  have hh := (h₁.add h₂).prodMk_nhds (h₁.sub h₂)
+  have eq : average z v = fun N =&gt;
+      (symmetric v * mean z N + antisymmetric v * mean (-z) N,
+       symmetric v * mean z N - antisymmetric v * mean (-z) N) :=
+    funext (average_formula z v)
+  rw [eq]
+  by_cases h : z = 1
+  · subst z
+    norm_num [output] at hh ⊢
+    exact hh
+  · by_cases h' : z = -1
+    · subst z
+      norm_num [output] at hh ⊢
+      exact hh
+    · have hn : -z ≠ 1 := fun h₀ =&gt; h' (neg_eq_iff_eq_neg.mp h₀)
+      simp only [output, ite_eq_right h, ite_eq_right h']
+      change Tendsto _ _ (𝓝 ((0 : ℂ), (0 : ℂ)))
+      simpa [h, hn] using hh
+
+def Observable (z : ℂ) (input state : Pair) : Prop :=
+  state ≠ 0 ∧ Tendsto (average z input) atTop (𝓝 state)
+
+theorem selection {z : ℂ} {v u : Pair} (hz : ‖z‖ = 1) (obs : Observable z v u) :
+    (z = 1 ∧ u = (symmetric v, symmetric v)) ∨
+    (z = -1 ∧ u = (antisymmetric v, -antisymmetric v)) := by
+  have e := tendsto_nhds_unique obs.2 (average_limit hz v)
+  by_cases h : z = 1
+  · exact Or.inl ⟨h, by simpa [output, h] using e⟩
+  · by_cases h' : z = -1
+    · exact Or.inr ⟨h', by simpa only [output, ite_eq_right h, ite_eq_left h'] using e⟩
+    · exact (obs.1 (by simpa [output, h, h'] using e)).elim
+
+/-- SW-SURVIVAL for an observable output of the exchange law. -/
+theorem sw_survival {z : ℂ} {v u : Pair} (hz : ‖z‖ = 1) (obs : Observable z v u) :
+    balanced u := by
+  rcases selection hz obs with ⟨_, rfl⟩ | ⟨_, rfl⟩ &lt;;&gt; simp [balanced]
+
+/-- An ordinary untwisted loop admits only the even output in this model. -/
+theorem closed_survival {L w : ℝ} {v u : Pair} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (cl : Closes L w) (obs : Observable (phase w L) v u) :
+    u.1 = u.2 ∧ u.1 ≠ 0 := by
+  have he := (seam_iff hL hw).mpr ((closes_iff hL hw).mp cl)
+  have e := tendsto_nhds_unique obs.2 (average_limit (phase_unit _ _) v)
+  rw [he, output, ite_eq_left rfl] at e
+  subst u
+  refine ⟨rfl, ?_⟩
+  intro h
+  exact obs.1 (Prod.ext h h)
+
+/-- Existence, so the selection result has nonzero witnesses on every fitting loop. -/
+theorem survives_even {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (fit : Fits L w) : Observable (phase w L) (1,1) (1,1) := by
+  rw [(seam_iff hL hw).mpr fit]
+  refine ⟨by simp [Prod.mk_eq_zero], ?_⟩
+  have h := average_limit (z := 1) norm_one (1,1)
+  norm_num [output, symmetric] at h
+  exact h
+
+end D01.LC1_5
+end
+
+/-! Relate the D01.LC-1.1 histories to the actual D01.LC-1.5 cycle readout.
+    Direction exchange is a physical assumption at a return, independent
+    of scalar phase matching around the loop. -/
+noncomputable section
+namespace D01.LC1_5.Readout
+open D01.LC1_2 D01.LC1_5 StandingAppendix.WavePaths Filter Topology
+
+def encode (v : Pair) : Vec Bool
+  | true =&gt; v.1
+  | false =&gt; v.2
+
+def exchange (z : ℂ) : Step Bool where
+  toFun f b := z * f (!b)
+  map_add' f g := by funext b; simp [mul_add]
+  map_smul' a f := by funext b; simp [mul_left_comm]
+
+theorem evolution (z : ℂ) (v : Pair) (n : ℕ) :
+    run (fun _ =&gt; exchange z) (encode v) n = encode (cycle z v n) := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    rw [run, ih, cycle, step]
+    funext b
+    cases b &lt;;&gt; rfl
+
+/-- Coherent summation over all discrete histories and then over cycle counts. -/
+def amplitude (z : ℂ) (v : Pair) (n : ℕ) (b : Bool) : ℂ :=
+  ∑ h, D01.LC1_1.contribution (fun _ =&gt; exchange z) (encode v) n b h
+
+def readout (z : ℂ) (v : Pair) (N : ℕ) : Pair :=
+  ((∑ n ∈ Finset.range N, amplitude z v n true) / (N : ℂ),
+   (∑ n ∈ Finset.range N, amplitude z v n false) / (N : ℂ))
+
+theorem amplitude_eq (z : ℂ) (v : Pair) (n : ℕ) (b : Bool) :
+    amplitude z v n b = encode (cycle z v n) b := by
+  rw [amplitude, ← D01.LC1_1.all_paths, evolution]
+
+theorem readout_eq (z : ℂ) (v : Pair) : readout z v = average z v := by
+  funext N
+  simp only [readout, amplitude_eq, encode, average]
+
+/-- No standing-wave condition occurs in the definition of observation. -/
+def Seen (z : ℂ) (v u : Pair) : Prop :=
+  u ≠ 0 ∧ Tendsto (readout z v) atTop (𝓝 u)
+
+theorem seen_iff (z : ℂ) (v u : Pair) : Seen z v u ↔ Observable z v u := by
+  rw [Seen, readout_eq, Observable]
+
+theorem classified {z : ℂ} (hz : ‖z‖ = 1) (v u : Pair) :
+    Seen z v u ↔ u ≠ 0 ∧ u = output z v := by
+  rw [seen_iff, Observable]
+  exact and_congr_right fun _ =&gt; ⟨fun h =&gt; tendsto_nhds_unique h (average_limit hz v),
+    fun h =&gt; h.symm ▸ average_limit hz v⟩
+
+/-- A pure directional input may have a nonzero standing projection. -/
+theorem travelling_input : Seen 1 (1,0) ((1/2 : ℂ), (1/2 : ℂ)) := by
+  rw [classified norm_one]
+  norm_num [output, symmetric, Prod.mk_eq_zero]
+
+/-- On a matching loop the odd component cancels exactly on every even window. -/
+theorem odd_cancels (a : ℂ) (n : ℕ) :
+    readout 1 (a,-a) (2*n) = 0 := by
+  have he := D01.LC1_4.exact_cancellation (z := (-1 : ℂ)) (N := 2*n) (by norm_num)
+    (by rw [pow_mul]; norm_num)
+  rw [readout_eq, average_formula]
+  simp only [he, symmetric, add_neg_cancel, zero_div, zero_mul, mul_zero,
+    add_zero, sub_zero]
+  rfl
+
+end D01.LC1_5.Readout
+end
+
+/-! The distinction between the survival of an input unchanged and the
+    survival of a component of it. This criterion is for the direction-
+    exchanging return and the coherent average defined in D01.LC1_5.Readout. -/
+noncomputable section
+namespace D01.LC1_5
+open D01.LC1_2 D01.LC1_5.Readout
+
+theorem unchanged_iff {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (closed : Closes L w) (v : Pair) :
+    Seen (phase w L) v v ↔ v ≠ 0 ∧ v.1 = v.2 := by
+  have hz := (seam_iff hL hw).mpr ((closes_iff hL hw).mp closed)
+  rw [classified (phase_unit _ _), hz, output, ite_eq_left rfl]
+  refine and_congr_right fun _ =&gt; ⟨?_, ?_⟩
+  · intro h
+    exact (congrArg Prod.fst h).trans (congrArg Prod.snd h).symm
+  · intro h
+    apply Prod.ext
+    · change v.1 = (v.1 + v.2) / 2
+      rw [h]
+      ring
+    · change v.2 = (v.1 + v.2) / 2
+      rw [h]
+      ring
+
+theorem nonstanding_cannot_persist_unchanged {L w : ℝ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (closed : Closes L w) {v : Pair} (hne : ¬ balanced v) :
+    ¬ Seen (phase w L) v v := by
+  intro obs
+  exact hne (congrArg (fun a : ℂ =&gt; ‖a‖) ((unchanged_iff hL hw closed v).mp obs).2)
+
+end D01.LC1_5
+end
+</code></pre></details>
+<details class="lean" id="lean-D01_LC2_1_StandingImport"><summary><code>D01_LC2_1_StandingImport.lean</code> <a href="lean/D01_LC2_1_StandingImport.lean">download</a></summary><pre><code>import D01_LC1_5_StandingSurvival
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Ring
+
+/-! D01.LC-2.1 [SW-SURVIVAL import] -/
+
+/-! D01.LC-2.1. The explicitly imported SW-SURVIVAL theorem refers to the
+    exchange boundary rule in D01.LC1_5. Its even output has a fixed spatial shape. -/
+noncomputable section
+namespace D01.LC2_1
+open D01.LC1_2 D01.LC1_5
+
+def profile (q ν s t : ℝ) : ℝ := Real.cos (q*s) * Real.cos (ν*t)
+
+theorem counterpropagating (q ν s t : ℝ) :
+    Real.cos (q*s - ν*t) + Real.cos (q*s + ν*t) = 2 * profile q ν s t := by
+  rw [Real.cos_sub, Real.cos_add, profile]
+  ring
+
+def field (v : Pair) (q ν s t : ℝ) : ℂ :=
+  v.1 * (Real.cos (q*s - ν*t) : ℂ) + v.2 * (Real.cos (q*s + ν*t) : ℂ)
+
+def Standing (v : Pair) : Prop :=
+  ∃ A : ℂ, A ≠ 0 ∧ ∀ q ν s t : ℝ, field v q ν s t = A * (profile q ν s t : ℂ)
+
+/-- Reconstruct the selected wave from the two directional components.
+    The result factors into a fixed spatial cosine and a temporal cosine. -/
+theorem import_sw_survival {L w : ℝ} {v u : Pair} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (cl : Closes L w) (obs : Observable (phase w L) v u) :
+    balanced u ∧ Standing u := by
+  obtain ⟨eq, ne⟩ := closed_survival hL hw cl obs
+  refine ⟨sw_survival (phase_unit _ _) obs, 2*u.1, mul_ne_zero (by norm_num) ne, ?_⟩
+  intro q ν s t
+  unfold field
+  rw [← eq, ← mul_add, ← Complex.ofReal_add, counterpropagating]
+  push_cast
+  ring
+
+end D01.LC2_1
+end
+</code></pre></details>
+<details class="lean" id="lean-D01_LC2_2_ModeConfinement"><summary><code>D01_LC2_2_ModeConfinement.lean</code> <a href="lean/D01_LC2_2_ModeConfinement.lean">download</a></summary><pre><code>import D01_LC2_1_StandingImport
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+
+/-! D01.LC-2.2 -/
+
+/-! D01.LC-2.2. A positive wavelength on a one-dimensional periodic loop.
+    The real cosine profile is an equal counterpropagating pair.
+    Spatial periodicity alone does not require this pairing. -/
+
+noncomputable section
+namespace D01.LC2_2
+open D01.LC2_1
+
+def k (w : ℝ) := 2 * Real.pi / w
+def omega (c w : ℝ) := c * k w
+def harmonic (c L : ℝ) (n : ℕ) := c * (2 * Real.pi * n / L)
+
+def standing (c w : ℝ) := profile (k w) (omega c w)
+
+def WaveLaw (c : ℝ) (F : ℝ → ℝ → ℝ) : Prop :=
+  ∀ s t, deriv (deriv (F s)) t =
+    c^2 * deriv (deriv (fun x =&gt; F x t)) s
+
+private theorem cos_second (a q s : ℝ) :
+    deriv (deriv (fun x =&gt; a * Real.cos (q*x))) s =
+      -q^2 * (a * Real.cos (q*s)) := by
+  have linear (x : ℝ) : HasDerivAt (fun y =&gt; q*y) q x := by
+    simpa only [mul_one] using (hasDerivAt_id' x).const_mul q
+  have first : deriv (fun x =&gt; a * Real.cos (q*x)) =
+      fun x =&gt; a * (-Real.sin (q*x) * q) :=
+    funext fun x =&gt; ((linear x).cos.const_mul a).deriv
+  rw [first]
+  refine ((((linear s).sin.neg).mul_const q).const_mul a).deriv.trans ?_
+  ring
+
+theorem profile_law_iff (c q ν : ℝ) :
+    WaveLaw c (profile q ν) ↔ ν^2 = c^2 * q^2 := by
+  have space (s t : ℝ) :
+      deriv (deriv (fun x =&gt; profile q ν x t)) s =
+        -q^2 * profile q ν s t := by
+    unfold profile
+    simp_rw [mul_comm _ (Real.cos (ν*t))]
+    exact cos_second _ _ _
+  have time (s t : ℝ) :
+      deriv (deriv (profile q ν s)) t = -ν^2 * profile q ν s t :=
+    cos_second _ _ _
+  constructor
+  · intro h
+    specialize h 0 0
+    rw [time, space] at h
+    simpa [profile] using h
+  · intro h s t
+    rw [time, space, h]
+    ring
+
+theorem omega_pos {c w : ℝ} (hc : 0 &lt; c) (hw : 0 &lt; w) : 0 &lt; omega c w := by
+  unfold omega k
+  positivity
+
+theorem positive_frequency {c w ν : ℝ} (hc : 0 &lt; c) (hw : 0 &lt; w) (hν : 0 &lt; ν) :
+    WaveLaw c (profile (k w) ν) ↔ ν = omega c w := by
+  rw [profile_law_iff, ← mul_pow, sq_eq_sq_iff_eq_or_eq_neg]
+  exact or_iff_left (ne_of_gt (lt_trans (neg_lt_zero.mpr (omega_pos hc hw)) hν))
+
+theorem standing_law (c w : ℝ) : WaveLaw c (standing c w) :=
+  (profile_law_iff _ _ _).2 (mul_pow _ _ _)
+
+theorem quantized {c L w : ℝ} {n : ℕ} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (fit : L = (n : ℝ)*w) : omega c w = harmonic c L n := by
+  unfold omega k harmonic
+  field_simp
+  rw [fit]
+  ring
+
+theorem harmonic_succ (c L : ℝ) (n : ℕ) :
+    harmonic c L (n+1) = harmonic c L n + harmonic c L 1 := by
+  simp only [harmonic, Nat.cast_add, Nat.cast_one]
+  ring
+
+theorem harmonic_strict {c L : ℝ} (hc : 0 &lt; c) (hL : 0 &lt; L) :
+    StrictMono (harmonic c L) := by
+  intro n m h
+  exact mul_lt_mul_of_pos_left (div_lt_div_of_pos_right
+    (mul_lt_mul_of_pos_left (Nat.cast_lt.mpr h) (by positivity)) hL) hc
+
+/-- A lower bound for positive modes of this loop. The constant mode
+    has n = 0 and is not covered. -/
+theorem fundamental_bound {c L w : ℝ} {n : ℕ}
+    (hc : 0 &lt; c) (hL : 0 &lt; L) (hw : 0 &lt; w) (fit : L = (n : ℝ)*w) :
+    0 &lt; harmonic c L 1 ∧ harmonic c L 1 ≤ omega c w := by
+  have hn : n ≠ 0 := by
+    intro h
+    subst n
+    simp only [Nat.cast_zero, zero_mul] at fit
+    exact hL.ne' fit
+  rw [quantized hL hw fit]
+  exact ⟨by unfold harmonic; positivity,
+    (harmonic_strict hc hL).monotone (Nat.pos_of_ne_zero hn)⟩
+
+theorem standing_periodic {L w : ℝ} {n : ℕ} (hw : 0 &lt; w)
+    (fit : L = (n : ℝ)*w) (c t : ℝ) :
+    Function.Periodic (fun s =&gt; standing c w s t) L := by
+  intro s
+  have period : k w * L = n * (2 * Real.pi) := by
+    rw [fit, k]
+    field_simp
+  simp only [standing, profile, mul_add, period, Real.cos_add_nat_mul_two_pi]
+
+/-- All positive frequencies compatible with the standing profile and a
+    specified number of full wavelengths on this loop. -/
+theorem confined_iff {c L w ν : ℝ} {n : ℕ}
+    (hc : 0 &lt; c) (hL : 0 &lt; L) (hw : 0 &lt; w) (hν : 0 &lt; ν)
+    (fit : L = (n : ℝ)*w) :
+    WaveLaw c (profile (k w) ν) ↔ ν = harmonic c L n := by
+  rw [positive_frequency hc hw hν, quantized hL hw fit]
+
+open D01.LC1_2 D01.LC1_5
+
+theorem periodic_state {L w : ℝ} {v u : Pair} (hL : 0 &lt; L) (hw : 0 &lt; w)
+    (cl : Closes L w) (obs : Observable (phase w L) v u) (c t : ℝ) :
+    Function.Periodic (fun s =&gt; field u (k w) (omega c w) s t) L := by
+  obtain ⟨A, _, h⟩ := (import_sw_survival hL hw cl obs).2
+  obtain ⟨n, _, fit⟩ := (closes_iff hL hw).mp cl
+  intro s
+  simp only [h]
+  rw [show profile (k w) (omega c w) (s+L) t = profile (k w) (omega c w) s t from
+      standing_periodic hw fit c t s]
+
+end D01.LC2_2
+end
+</code></pre></details>
+<details class="lean" id="lean-D01_LC2_3_ModeEnergy"><summary><code>D01_LC2_3_ModeEnergy.lean</code> <a href="lean/D01_LC2_3_ModeEnergy.lean">download</a></summary><pre><code>import D01_LC2_2_ModeConfinement
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.Topology.Algebra.Support
+
+/-! D01.LC-2.3 [MODE-ENERGY] -/
+
+/-!
+# D01.LC-2.3 — Rest energy and inertial response
+
+The inputs are a positive rest frequency Ω of a confined internal mode,
+the positive free dispersion branch ω² = Ω² + c²k², and the calibrations
+E = ℏω and p = ℏk. Here k is a signed ordinary wavenumber. The result is
+conditional on those physical inputs. Spatial localization in the ordinary
+coordinate would require a separate preparation or confinement hypothesis.
+-/
+
+noncomputable section
+namespace D01.LC2_3
+open Filter Topology
+
+def energy (c ℏ Ω k : ℝ) : ℝ := ℏ * Real.sqrt (Ω^2 + c^2*k^2)
+
+def mass (c ℏ Ω : ℝ) : ℝ := ℏ*Ω/c^2
+
+variable {c ℏ Ω : ℝ}
+
+/-- Convert the positive dispersion branch into the calibrated energy. -/
+theorem from_dispersion {ω k : ℝ} (hw : 0 ≤ ω)
+    (hd : ω^2 = Ω^2 + c^2*k^2) (ℏ : ℝ) :
+    ℏ * ω = energy c ℏ Ω k := by
+  rw [energy, ← hd, Real.sqrt_sq hw]
+
+theorem rest_energy (hc : 0 &lt; c) (ho : 0 &lt; Ω) (ℏ : ℝ) :
+    energy c ℏ Ω 0 = ℏ * Ω ∧ ℏ * Ω = mass c ℏ Ω * c^2 := by
+  constructor
+  · simp [energy, Real.sqrt_sq ho.le]
+  · exact (div_mul_cancel₀ _ (pow_ne_zero 2 hc.ne')).symm
+
+theorem mass_shell (hc : 0 &lt; c) (ℏ Ω k : ℝ) :
+    energy c ℏ Ω k ^ 2 = (mass c ℏ Ω * c^2)^2 + c^2 * (ℏ*k)^2 := by
+  unfold energy mass
+  rw [mul_pow, Real.sq_sqrt (by positivity), div_mul_cancel₀ _ (pow_ne_zero 2 hc.ne')]
+  ring
+
+theorem strict_minimum (hc : 0 &lt; c) (hh : 0 &lt; ℏ) (ho : 0 &lt; Ω)
+    {k : ℝ} (hk : k ≠ 0) :
+    energy c ℏ Ω 0 &lt; energy c ℏ Ω k := by
+  rw [(rest_energy hc ho ℏ).1]
+  unfold energy
+  apply mul_lt_mul_of_pos_left _ hh
+  have hp : 0 &lt; c^2*k^2 := by positivity
+  exact (Real.lt_sqrt ho.le).mpr (lt_add_of_pos_right _ hp)
+
+/-- Vanishing group velocity at zero ordinary wavenumber. -/
+theorem zero_group_velocity (c : ℝ) (ho : 0 &lt; Ω) :
+    HasDerivAt (fun k : ℝ =&gt; Real.sqrt (Ω^2 + c^2*k^2)) 0 0 := by
+  have h := (((hasDerivAt_id' (0 : ℝ)).pow 2).const_mul (c^2)).const_add (Ω^2)
+  have hn : Ω^2 + c^2*(0 : ℝ)^2 ≠ 0 := by positivity
+  simpa using h.sqrt hn
+
+theorem kinetic_quotient (hc : 0 &lt; c) (hh : 0 &lt; ℏ) (ho : 0 &lt; Ω)
+    {p : ℝ} (hp : p ≠ 0) :
+    (energy c ℏ Ω (p/ℏ) - energy c ℏ Ω 0)/p^2 =
+      c^2 / (energy c ℏ Ω (p/ℏ) + energy c ℏ Ω 0) := by
+  have hs := mass_shell hc ℏ Ω (p/ℏ)
+  have hr := rest_energy hc ho ℏ
+  rw [mul_div_cancel₀ _ hh.ne', ← hr.2, ← hr.1] at hs
+  have hpos : 0 &lt; energy c ℏ Ω (p/ℏ) + energy c ℏ Ω 0 := by
+    rw [hr.1]
+    unfold energy
+    positivity
+  rw [div_eq_div_iff (pow_ne_zero 2 hp) hpos.ne']
+  nlinarith only [hs]
+
+/-- The rest-energy mass also determines the leading kinetic-energy cost. -/
+theorem inertia (hc : 0 &lt; c) (hh : 0 &lt; ℏ) (ho : 0 &lt; Ω) :
+    Tendsto (fun p : ℝ =&gt; (energy c ℏ Ω (p/ℏ) - energy c ℏ Ω 0)/p^2)
+      (𝓝[≠] 0) (𝓝 (1/(2*mass c ℏ Ω))) := by
+  let f := fun p =&gt; c^2 / (energy c ℏ Ω (p/ℏ) + energy c ℏ Ω 0)
+  have hr := (rest_energy hc ho ℏ).1
+  have hd : Continuous (fun p =&gt; energy c ℏ Ω (p/ℏ) + energy c ℏ Ω 0) := by
+    unfold energy
+    fun_prop
+  have hn : energy c ℏ Ω (0/ℏ) + energy c ℏ Ω 0 ≠ 0 := by
+    rw [zero_div, hr]
+    positivity
+  have hf : ContinuousAt f 0 := continuousAt_const.div hd.continuousAt hn
+  have hv : f 0 = 1/(2*mass c ℏ Ω) := by
+    unfold f mass
+    rw [zero_div, hr]
+    field_simp
+    ring
+  rw [← hv]
+  apply (hf.tendsto.mono_left nhdsWithin_le_nhds).congr'
+  filter_upwards [self_mem_nhdsWithin] with p hp
+  exact (kinetic_quotient hc hh ho hp).symm
+
+/-- Consequences of an internal rest frequency for the ordinary dispersion. -/
+def Result (c ℏ Ω : ℝ) : Prop :=
+  0 &lt; mass c ℏ Ω ∧
+  energy c ℏ Ω 0 = ℏ * Ω ∧
+  ℏ * Ω = mass c ℏ Ω * c^2 ∧
+  (∀ k, energy c ℏ Ω k ^ 2 = (mass c ℏ Ω * c^2)^2 + c^2 * (ℏ*k)^2) ∧
+  (∀ k : ℝ, k ≠ 0 → energy c ℏ Ω 0 &lt; energy c ℏ Ω k) ∧
+  HasDerivAt (fun k : ℝ =&gt; Real.sqrt (Ω^2 + c^2*k^2)) 0 0 ∧
+  Tendsto (fun p : ℝ =&gt; (energy c ℏ Ω (p/ℏ) - energy c ℏ Ω 0)/p^2)
+    (𝓝[≠] 0) (𝓝 (1/(2*mass c ℏ Ω)))
+
+theorem mode_energy (hc : 0 &lt; c) (hh : 0 &lt; ℏ) (ho : 0 &lt; Ω) :
+    Result c ℏ Ω := by
+  obtain ⟨h₀, hm⟩ := rest_energy hc ho ℏ
+  exact ⟨by unfold mass; positivity, h₀, hm, mass_shell hc ℏ Ω,
+    fun _ hk =&gt; strict_minimum hc hh ho hk, zero_group_velocity c ho,
+    inertia hc hh ho⟩
+
+/-- At k = 0 a nonzero plane wave has a spatially constant profile at
+    each fixed time. Its amplitude does not decay at positive infinity. -/
+theorem rest_plane_wave_does_not_decay {A : ℂ} (ha : A ≠ 0) (Ω t : ℝ) :
+    ¬ Tendsto (fun x : ℝ =&gt; A * Complex.exp (Complex.I *
+      (((0 : ℝ) * x - Ω * t : ℝ) : ℂ))) atTop (𝓝 0) := by
+  intro h
+  simp only [zero_mul, zero_sub] at h
+  exact mul_ne_zero ha (Complex.exp_ne_zero _) (tendsto_nhds_unique tendsto_const_nhds h)
+
+end D01.LC2_3
+end
+
+/-! The external axis x can be chosen parallel to the ordinary wave vector.
+    On the product with the internal loop coordinate s, the parent equation
+    contains no explicit mass term. -/
+noncomputable section
+namespace D01.LC2_3.Dispersion
+open D01.LC2_1 D01.LC2_2
+
+def wave (w p ω s x t : ℝ) : ℝ :=
+  Real.cos (k w * s) * Real.cos (p * x - ω * t)
+
+def Free (c : ℝ) (F : ℝ → ℝ → ℝ → ℝ) : Prop :=
+  ∀ s x t, deriv (deriv (F s x)) t =
+    c^2 * (deriv (deriv (fun u =&gt; F u x t)) s +
+           deriv (deriv (fun u =&gt; F s u t)) x)
+
+private theorem second (a b d t : ℝ) :
+    deriv (deriv (fun x =&gt; a * Real.cos (b*x + d))) t =
+      -b^2 * (a * Real.cos (b*t + d)) := by
+  have linear (x : ℝ) : HasDerivAt (fun y =&gt; b*y + d) b x := by
+    simpa only [mul_one] using ((hasDerivAt_id' x).const_mul b).add_const d
+  have first : deriv (fun x =&gt; a * Real.cos (b*x + d)) =
+      fun x =&gt; a * (-Real.sin (b*x + d) * b) :=
+    funext fun x =&gt; ((linear x).cos.const_mul a).deriv
+  rw [first]
+  refine ((((linear t).sin.neg).mul_const b).const_mul a).deriv.trans ?_
+  ring
+
+theorem wave_at_rest (w ω s x t : ℝ) :
+    wave w 0 ω s x t = profile (k w) ω s t := by simp [wave, profile]
+
+theorem dispersion (c w p ω : ℝ) :
+    Free c (wave w p ω) ↔ ω^2 = (omega c w)^2 + c^2*p^2 := by
+  have htime (s x t : ℝ) : deriv (deriv (wave w p ω s x)) t =
+      -ω^2 * wave w p ω s x t := by
+    unfold wave
+    simpa only [neg_mul, neg_sq, sub_eq_add_neg, add_comm] using
+      second (Real.cos (k w*s)) (-ω) (p*x) t
+  have hloop (s x t : ℝ) : deriv (deriv (fun u =&gt; wave w p ω u x t)) s =
+      -(k w)^2 * wave w p ω s x t := by
+    simpa only [wave, add_zero, mul_comm (Real.cos (p*x - ω*t))] using
+      second (Real.cos (p*x - ω*t)) (k w) 0 s
+  have hx (s x t : ℝ) : deriv (deriv (fun u =&gt; wave w p ω s u t)) x =
+      -p^2 * wave w p ω s x t := by
+    simpa only [wave, sub_eq_add_neg] using second (Real.cos (k w*s)) p (-(ω*t)) x
+  constructor
+  · intro h
+    specialize h 0 0 0
+    rw [htime, hloop, hx] at h
+    simp [wave] at h
+    unfold omega
+    linear_combination -h
+  · intro h s x t
+    rw [htime, hloop, hx, h, omega]
+    ring
+
+theorem calibrated_energy {c w p ω : ℝ} (h : Free c (wave w p ω))
+    (hw : 0 ≤ ω) (ℏ : ℝ) : ℏ*ω = D01.LC2_3.energy c ℏ (omega c w) p :=
+  D01.LC2_3.from_dispersion hw ((dispersion _ _ _ _).mp h) ℏ
+
+end D01.LC2_3.Dispersion
+end
+
+/-!
+# D01.LC-2.3 — Conditional ordinary-space localization
+
+The normalized spatial density and its compact region of support are
+additional inputs. They describe a distribution of the calibrated rest
+energy and mass. They do not assert a compactly supported plane wave.
+Internal periodicity alone supplies no such ordinary-space density.
+-/
+
+noncomputable section
+namespace D01.LC2_3.Local
+open MeasureTheory
+
+variable {X : Type*}
+
+def restDensity (ρ : X → ℝ) (c ℏ Ω : ℝ) (x : X) : ℝ :=
+  ρ x * D01.LC2_3.energy c ℏ Ω 0
+
+def massDensity (ρ : X → ℝ) (c ℏ Ω : ℝ) (x : X) : ℝ :=
+  ρ x * D01.LC2_3.mass c ℏ Ω
+
+variable [MeasurableSpace X] [TopologicalSpace X]
+
+def Result (μ : Measure X) (S : Set X) (ρ : X → ℝ) (c ℏ Ω : ℝ) : Prop :=
+  let e := restDensity ρ c ℏ Ω
+  let m := massDensity ρ c ℏ Ω
+  (∀ x, 0 ≤ e x ∧ 0 ≤ m x) ∧
+  (∀ x, x ∉ S → e x = 0 ∧ m x = 0) ∧
+  HasCompactSupport e ∧ HasCompactSupport m ∧
+  (∀ x, e x = m x * c^2) ∧
+  Integrable e μ ∧ Integrable m μ ∧
+  (∫ x, e x ∂μ) = D01.LC2_3.energy c ℏ Ω 0 ∧
+  (∫ x, m x ∂μ) = D01.LC2_3.mass c ℏ Ω
+
+theorem localized_rest_energy [T2Space X]
+    {μ : Measure X} {S : Set X} {ρ : X → ℝ} {c ℏ Ω : ℝ}
+    (hc : 0 &lt; c) (hh : 0 &lt; ℏ) (ho : 0 &lt; Ω)
+    (hS : IsCompact S) (hp : ∀ x, 0 ≤ ρ x)
+    (hi : Integrable ρ μ) (hn : (∫ x, ρ x ∂μ) = 1)
+    (hs : ∀ x, x ∉ S → ρ x = 0) :
+    Result μ S ρ c ℏ Ω := by
+  obtain ⟨he, hm⟩ := D01.LC2_3.rest_energy hc ho ℏ
+  have pos : 0 &lt; D01.LC2_3.mass c ℏ Ω := by unfold D01.LC2_3.mass; positivity
+  have outside : ∀ x, x ∉ S →
+      restDensity ρ c ℏ Ω x = 0 ∧ massDensity ρ c ℏ Ω x = 0 := by
+    intro x hx
+    simp [restDensity, massDensity, hs x hx]
+  refine ⟨?_, outside, HasCompactSupport.intro hS (fun x hx =&gt; (outside x hx).1),
+    HasCompactSupport.intro hS (fun x hx =&gt; (outside x hx).2), ?_,
+    hi.mul_const _, hi.mul_const _, ?_, ?_⟩
+  · intro x
+    have hE : 0 &lt; D01.LC2_3.energy c ℏ Ω 0 := he.symm ▸ mul_pos hh ho
+    exact ⟨mul_nonneg (hp x) hE.le, mul_nonneg (hp x) pos.le⟩
+  · intro x
+    rw [restDensity, massDensity, he, hm, mul_assoc]
+  · simp only [restDensity, integral_mul_const, hn, one_mul]
+  · simp only [massDensity, integral_mul_const, hn, one_mul]
+
+end D01.LC2_3.Local
+end
+</code></pre></details>
+</section>
+<script>(function(){function o(){var h=location.hash.slice(1),e;try{h=decodeURIComponent(h)}catch(x){}e=h&&document.getElementById(h);if(e&&e.tagName==='DETAILS'){e.open=true}}addEventListener('hashchange',o);o()})();</script>
+<!--/appendices-->
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

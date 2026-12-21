@@ -257,6 +257,18 @@ This section revisits Part IV, items 28–43, using the particle reconstruction 
 
 More in this section: [Internal spaces and permitted standing waves](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Internal-Spaces-Map.html) · [Standing waves by internal space](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Standing-Waves.html)
 
+## Section 10: Lean Proofs
+
+Three proof chains, each accepted by Lean, and one page for what they still take as given. [The Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean).
+
+10.1. **Gravity.** The overlap of two particles' wave functions in M3,1 gives gravity: an inverse square far apart, well defined at r = 0. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
+
+10.2. **Dark Matter.** Dark matter can't be observed, but it provides gravitational force. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html).
+
+10.3. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
+
+10.4. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
+
 ---
 
 [Backup: earlier versions of articles](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/)

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wave from all possible paths, level 2: the Schrödinger derivation (draft)</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--line:#d9d5cb;--card:#ffffff;--accent:#1f4e79;
+--def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#e9e7e1;--soft:#a9a69d;--line:#3a3d42;--card:#1e2125;--accent:#8fbdf0;
+--def-bg:#1d2b3f;--def-ln:#7fb0ea;--ok-bg:#1c3322;--ok-ln:#6fcf7c;--todo-bg:#3a2c12;--todo-ln:#f0b455;--code:#23262b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:940px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:2.05rem;line-height:1.15;margin:.2em 0 .1em}
+h2{font-size:1.4rem;margin:2.1em 0 .5em;padding-top:.5em;border-top:2px solid var(--ink)}
+h3{font-size:1.12rem;margin:1.3em 0 .3em}
+p{margin:.55em 0}
+.kicker{font:600 .8rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.status{font:.92rem/1.45 system-ui,sans-serif;color:var(--soft);border-left:3px solid var(--line);padding:.2em 0 .2em .8em;margin:1em 0}
+blockquote{margin:.7em 0;padding:.1em 0 .1em 1em;border-left:3px solid var(--accent);font-style:italic}
+blockquote cite{display:block;font:normal .85rem system-ui,sans-serif;color:var(--soft);margin-top:.2em}
+.note{font:.9rem/1.45 system-ui,sans-serif;color:var(--soft)}
+button.pop{font:600 .88rem system-ui,sans-serif;color:var(--accent);background:transparent;border:1.5px solid var(--accent);border-radius:999px;padding:.38em .95em;cursor:pointer;margin:.5em 0}
+button.pop:hover,button.pop:focus{background:var(--accent);color:var(--bg)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+svg{display:block;min-width:820px;width:100%;height:auto}
+svg text{font:13px/1.2 system-ui,sans-serif;fill:var(--ink)}
+svg .st{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+svg .num{font-size:15px;font-weight:700}
+.n-def circle,.n-def rect{fill:var(--def-bg);stroke:var(--def-ln);stroke-width:2}
+.n-ok circle,.n-ok rect{fill:var(--ok-bg);stroke:var(--ok-ln);stroke-width:2}
+.n-todo circle{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+.n-def .st{fill:var(--def-ln)} .n-ok .st{fill:var(--ok-ln)} .n-todo .st{fill:var(--todo-ln)}
+svg .cap{fill:var(--todo-ln)}
+svg .edge{stroke:var(--soft);stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+svg a{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:.5em 1.2em;font:.88rem system-ui,sans-serif;margin:.7em 0 0}
+.badge{display:inline-block;font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:.35em .55em;border:1.5px solid}
+.b-def{background:var(--def-bg);border-color:var(--def-ln);color:var(--def-ln)}
+.b-ok{background:var(--ok-bg);border-color:var(--ok-ln);color:var(--ok-ln)}
+.b-todo{background:var(--todo-bg);border-color:var(--todo-ln);color:var(--todo-ln);border-style:dashed}
+ol.proof{padding-left:1.3em} ol.proof li{margin:.35em 0}
+.fn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 12px;margin:16px 0}
+.fn h3{margin:.1em 0 .45em;display:flex;flex-wrap:wrap;align-items:center;gap:.6em}
+.fn .nm{font:600 .95rem ui-monospace,Consolas,monospace;color:var(--soft)}
+dl.decl{margin:.3em 0;display:grid;grid-template-columns:5.2em 1fr;gap:.25em .8em}
+dl.decl dt{font:700 .8rem/1.6 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+dl.decl dd{margin:0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:.8rem/1.45 ui-monospace,Consolas,"Courier New",monospace;margin:.6em 0}
+.leanlabel{font:700 .75rem system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-top:.8em}
+table{border-collapse:collapse;width:100%;font:.93rem/1.4 system-ui,sans-serif;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:.45em .5em;text-align:left;vertical-align:top}
+th{font-weight:700}
+dialog{max-width:760px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:12px 18px;border-bottom:1px solid var(--line)}
+.dhead strong{font:700 1rem system-ui,sans-serif}
+.dhead button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:.3em .7em;cursor:pointer}
+.dbody{padding:6px 18px 16px;font-size:.98rem;max-height:70vh;overflow-y:auto}
+.dbody .m{font-family:"Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+.dbody p.f{margin:.5em 0 .5em 1em;font-family:"Cambria Math",Cambria,Georgia,serif}
+.popsrc{display:none}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font:.9rem system-ui,sans-serif;color:var(--soft)}
+</style>
+<style>
+main{max-width:1120px;padding-top:18px}
+h2{margin:1.1em 0 .4em;padding-top:.45em}
+h2#top{border-top:0;margin-top:.35em;padding-top:0}
+blockquote{font-size:1.08rem}
+.lead{font-size:1.15rem;line-height:1.45;margin:.35em 0}
+.crumb{font:600 .88rem system-ui,sans-serif;margin:.5em 0 0}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover,.crumb a:focus{text-decoration:underline}
+.note a{color:var(--accent)}
+.link{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:10px 0}
+.link.mainlink{border:2px solid var(--ink)}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;margin-bottom:.5em;font:1rem system-ui,sans-serif}
+.lhead button.pop{margin:0;padding:.2em .85em}
+.lhead a{color:var(--accent);text-decoration:none;font:600 .88rem system-ui,sans-serif}
+.lrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45em .7em}
+.lrow span{font:.85rem system-ui,sans-serif;color:var(--soft)}
+.link code{font:.9rem ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.22em .5em;overflow-wrap:anywhere}
+.link.mainlink code{font-weight:700}
+.pseudo{white-space:pre;font:.9rem/1.45 ui-monospace,Consolas,monospace;color:var(--soft);margin:.55em 0 0 .2em;overflow-x:auto}
+a.go{display:inline-block;font:600 .92rem system-ui,sans-serif;color:var(--bg);background:var(--accent);border-radius:999px;padding:.5em 1.15em;text-decoration:none;margin:.35em 0 .2em}
+a.go:hover,a.go:focus{filter:brightness(1.2)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4em 1.2em;margin:.6em 0 .5em}
+.bar p{margin:0}
+.bar .legend{margin:0}
+svg{min-width:880px}
+svg.big text{font-size:14px}
+svg.big .num{font-size:17px}
+svg.big .st{font-size:11.5px}
+svg .link{stroke:var(--soft);stroke-width:1.5;fill:none}
+svg .link.side{stroke-dasharray:5 4}
+.n-todo rect{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+svg a:hover circle,svg a:focus circle,svg a:hover rect,svg a:focus rect{stroke-width:4}
+svg a:focus{outline:none}
+.more{display:flex;flex-wrap:wrap;gap:.6em;margin:1.1em 0 0}
+.more button.pop{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:.45em;margin:.8em 0 .7em;padding-bottom:.7em;border-bottom:1px solid var(--line)}
+.tabs button{font:600 .85rem system-ui,sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:.38em .95em;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.pane[hidden]{display:none}
+.dbody .big{font-size:1.2rem;line-height:1.4;margin:.5em 0 .7em}
+.dbody ul,.dbody ol{padding-left:1.25em}
+.dbody li{margin:.4em 0}
+.dbody code{font:.85em ui-monospace,Consolas,monospace;background:var(--code);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+.dbody td code{white-space:nowrap}
+.dbody .leanlabel{text-transform:none;letter-spacing:0;font-size:.85rem}
+.dbody blockquote{font-size:1rem}
+</style>
+<style>
+/* the site's frame (Lean Proofs, msg_2316) */
+.lp-mast{text-align:center;padding:18px 20px 0}
+.lp-site{font:700 32px/1.15 Georgia,"Times New Roman",Times,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.lp-site:hover{text-decoration:underline}
+.lp-sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.lp-sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.lp-sections li{margin:0;padding:0}
+.lp-sections a{display:block;padding:10px 11px 9px;font:500 13px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.lp-sections a:hover{text-decoration:underline}
+.lp-sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.lp-strip{max-width:1120px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:4px 18px;font:500 14px/22px "Helvetica Neue",Helvetica,Arial,sans-serif}
+.lp-strip .lbl{font:700 12px/22px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.lp-strip a{color:var(--accent)}
+.lp-strip a[aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+.lp-foot{border-top:3px double var(--ink);margin-top:8px}
+.lp-foot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.lp-foot a{font:500 13px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.lp-foot a:hover{text-decoration:underline}
+@media(max-width:740px){.lp-site{font-size:25px}.lp-sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}}
+@media print{.lp-sections,.lp-strip,.lp-foot{display:none}}
+</style>
+</head>
+<body>
+<div class="lp-mast"><a class="lp-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="lp-sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs" aria-current="true">Lean Proofs</a></li></ul></nav>
+<nav class="lp-strip" aria-label="Section 10: Lean Proofs"><span class="lbl">Lean Proofs</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">10.1 Gravity</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">10.2 Dark Matter</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html" aria-current="true">10.3 Schrödinger Derivation</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html">10.4 Premises</a><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean">The Lean files</a></nav>
+
+<main>
+
+<p class="kicker">The wave from all possible paths · page 2.1 · Definitions for you to check, 21 December 2026</p>
+<p class="crumb"><a href="../schrodinger-derivation.html">← Main page</a> · The Schrödinger derivation · <a href="2.2_the_overlap_gravity_needs.html">2.2 The overlap gravity needs</a></p>
+
+<h2 id="top">The sum over all its paths is the wave of a particle: the Schrödinger derivation</h2>
+<p class="lead">Your words: <em>“The standing waves from each particle are the interference pattern of it taking all possible paths.”</em></p>
+<p class="lead"><strong>Conservation fixes the rule of the short steps, and the rule becomes Schrödinger's equation with the particle's energy. The standing wave carries over as it is.</strong></p>
+
+<div class="bar"><p class="note">Select a box to open it.</p>
+<div class="legend">
+<span class="badge b-ok">proved in Lean</span>
+</div></div>
+<div class="chart">
+<svg viewBox="0 0 1040 348" role="img" aria-labelledby="ct cd" class="big">
+<title id="ct">The Schrödinger derivation, as a flowchart</title>
+<desc id="cd">Target 1 on top, proved in Lean. Under it, three steps on the main line, each proved in Lean: short steps give the rule, conservation fixes it, and Schrödinger&#x27;s equation. On dashed links, also proved: all the paths of N steps, and nothing is lost.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--soft)"/></marker></defs>
+<path class="link" d="M520,104 L520,150"/>
+<path class="link" d="M298,150 L742,150"/>
+<path class="link side" d="M520,150 L76,150"/>
+<path class="link side" d="M76,150 L76,190"/>
+<path class="link" d="M298,150 L298,190"/>
+<path class="link" d="M520,150 L520,190"/>
+<path class="link" d="M742,150 L742,190"/>
+<path class="link side" d="M742,150 L964,150"/>
+<path class="link side" d="M964,150 L964,190"/>
+<a href="#" data-pop="p-main" data-title="Target 1 of the main page"><g class="n-ok"><rect x="220" y="14" width="600" height="90" rx="12"/><text class="num" x="520" y="40" text-anchor="middle">Target 1 of the main page</text><text x="520" y="60" text-anchor="middle">A wave that is the sum over all its paths</text><text x="520" y="76" text-anchor="middle">is the wave of a particle.</text><text class="st" x="520" y="95" text-anchor="middle">proved</text></g></a>
+<a href="#" data-pop="p-i1" data-title="Box 1: all the paths, one step at a time"><g class="n-ok"><circle cx="76" cy="260" r="70"/><text class="num" x="76" y="225" text-anchor="middle">1</text><text x="76" y="245" text-anchor="middle">All the paths:</text><text x="76" y="262" text-anchor="middle">one step&#x27;s rule,</text><text x="76" y="279" text-anchor="middle">used N times</text><text class="st" x="76" y="302" text-anchor="middle">proved</text></g></a>
+<a href="#" data-pop="p-i2" data-title="Box 2: short steps give the rule"><g class="n-ok"><circle cx="298" cy="260" r="70"/><text class="num" x="298" y="233.5" text-anchor="middle">2</text><text x="298" y="253.5" text-anchor="middle">Short steps</text><text x="298" y="270.5" text-anchor="middle">give the rule</text><text class="st" x="298" y="293.5" text-anchor="middle">proved</text></g></a>
+<a href="#" data-pop="p-i3" data-title="Box 3: conservation fixes the rule"><g class="n-ok"><circle cx="520" cy="260" r="70"/><text class="num" x="520" y="233.5" text-anchor="middle">3</text><text x="520" y="253.5" text-anchor="middle">Conservation</text><text x="520" y="270.5" text-anchor="middle">fixes the rule</text><text class="st" x="520" y="293.5" text-anchor="middle">proved</text></g></a>
+<a href="#" data-pop="p-i4" data-title="Box 4: Schrödinger&#x27;s equation"><g class="n-ok"><circle cx="742" cy="260" r="70"/><text class="num" x="742" y="225" text-anchor="middle">4</text><text x="742" y="245" text-anchor="middle">Schrödinger&#x27;s</text><text x="742" y="262" text-anchor="middle">equation, with</text><text x="742" y="279" text-anchor="middle">the energy</text><text class="st" x="742" y="302" text-anchor="middle">proved</text></g></a>
+<a href="#" data-pop="p-i5" data-title="Box 5: nothing is lost"><g class="n-ok"><circle cx="964" cy="260" r="70"/><text class="num" x="964" y="233.5" text-anchor="middle">5</text><text x="964" y="253.5" text-anchor="middle">Nothing</text><text x="964" y="270.5" text-anchor="middle">is lost</text><text class="st" x="964" y="293.5" text-anchor="middle">proved</text></g></a>
+</svg>
+</div>
+<p class="note">How it fits: 2 gives the rule, 3 fixes it, and 4 is where it goes as the steps get short. 1 and 5 hang on dashed links: the main line uses one step at a time, and 5 is what 3 means for every wave. The standing wave carries over as it is; that it falls as one over the distance is on <a href="2.2_the_overlap_gravity_needs.html">page 2.2</a>.</p>
+
+<p class="more">
+<button class="pop" data-pop="p-phys" data-title="For Theoretical Physicists">For Theoretical Physicists</button>
+<button class="pop" data-pop="p-ai" data-title="For AI Agents">For AI Agents</button>
+<button class="pop" data-pop="p-open" data-title="Not proved yet">Not proved yet</button>
+</p>
+
+<h2 id="lean">The Lean proof chain</h2>
+
+<div class="link mainlink">
+<div class="lhead"><strong>What this page has to prove</strong><button class="pop" data-pop="p-main" data-title="Target 1 of the main page">More</button></div>
+<div class="lrow"><code>target1 : ParticleTarget IsSumOfAllItsPaths IsTheWaveOfAParticle</code></div>
+<div class="lrow"><span>with the blanks filled in</span><code>Level1.ParticleTarget (IsSumOfAllItsPaths v e ħ C) (IsTheWaveOfAParticle ħ C)</code></div>
+<div class="pseudo">for every wave that is the sum over all its paths:
+    it is the wave of a particle</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>The sum over all its paths</strong><button class="pop" data-pop="p-i2" data-title="Box 2: short steps give the rule">More</button></div>
+<div class="lrow"><code>IsSumOfAllItsPaths v e ħ C</code><span>expands to</span><code>∃ (A : ℝ → ℝ → Step D → ℂ) (b κ : ℂ) (c : ℝ → ℂ) (energy : ℝ → (ℝ → G → ℂ) → ℝ → ℝ), (∀ a, 0 &lt; a → ShortSteps (A a) b (c a)) ∧ (∀ a φ, HasOneBeat φ → ∃ u : ℝ, u ≠ 0 ∧ ∀ t, energy a φ t = u * howMuch (φ t)) ∧ (∀ a, 0 &lt; a → ∀ φ, FollowsTheRule e b (c a) φ → ∀ t, energy a φ t = energy a φ 0) ∧ Tendsto (fun a : ℝ =&gt; c a * (a : ℂ) ^ 2) (𝓝[&gt;] 0) (𝓝 κ) ∧ κ.im ≠ 0 ∧ IsSumOfAllPaths v A ψ ∧ (∀ t x, x ≠ 0 → ContDiffAt ℝ 2 (ψ t) x) ∧ ∃ (W : ℝ) (g : ℝ → ℂ), IsRoundWithOneBeat ħ W g ψ ∧ ((W = -ħ * b.im ∧ Tendsto g atTop (𝓝 0)) ∨ ∃ k : ℝ, k ≠ 0 ∧ ħ * κ.im * k ^ 2 = W + ħ * b.im ∧ OneWay k g)</code></div>
+<div class="pseudo">some short steps, the same everywhere, no direction favoured
+the energy of a wave with one beat goes with how much of it there is
+in a closed box, every wave that follows their rule keeps its energy
+c·a² settles to κ as the steps get short, and κ's imaginary part isn't zero
+the wave is the sum over all its paths, and it stands</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>The wave of a particle</strong><button class="pop" data-pop="p-i4" data-title="Box 4: Schrödinger's equation">More</button></div>
+<div class="lrow"><code>IsTheWaveOfAParticle ħ C</code><span>expands to</span><code>∃ shared energy : ℝ, (ħ * C) ^ 2 / (2 * energy) ≠ 0 ∧ IsWaveOfAParticle ħ C shared energy ψ</code></div>
+<div class="pseudo">for some shared beat and some energy:
+    it follows Schrödinger's equation with that energy
+    it stands: at rest and fading, or on its way</div>
+</div>
+
+<p class="note">How they join: box 3 gives Re b = Re c = 0 from the box's conservation, box 4 then gives the equation, and the standing wave carries over as it is.</p>
+
+<footer>Written by Claude</footer>
+
+<div class="popsrc" id="p-main">
+<div class="pane" data-pane="plain">
+<p class="big">The shared beat is −ħ times b's imaginary part. The energy is ħC² over twice κ's imaginary part.</p>
+<p>Each particle has its own steps, so its own energy. A photon is covered: it has energy.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">P(ψ) ⇒ iħ ∂ψ/∂t = E₀ψ − ((ħC)²/(2E))·Δψ,  E₀ = −ħ·Im b,  E = ħC²/(2·Im κ)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">WaveChain.Level2.target1</p>
+<pre>theorem target1 {D G : Type} [Fintype D] [AddCommGroup G] [Fintype G] (v : OrthonormalBasis D ℝ E) (e : D → G)
+    (he : ∃ d, e d ≠ 0) {ħ C : ℝ} (hħ : ħ ≠ 0) (hC : C ≠ 0) :
+    Level1.ParticleTarget (IsSumOfAllItsPaths v e ħ C) (IsTheWaveOfAParticle ħ C)</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> <code>conservationFixesTheRule</code> and <code>schrodinger</code>; the standing part of definition 1 is passed on unchanged. His words on energy: “A photon has energy and that's enough.” (msg_2315, date not in the file name).</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-i1">
+<div class="pane" data-pane="plain">
+<p class="big">Adding up every path of N steps is the same as taking one step N times.</p>
+<p>A step goes next door along one of the directions, either way, or stays put. The main line uses one step at a time, so this box hangs on a dashed link.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">ψ<sub>N</sub>(x) = Σ<sub>paths p</sub> (Π<sub>n</sub> A(pₙ)) · ψ₀(x − Σ<sub>n</sub> move(pₙ))  =  (one step)<sup>N</sup> ψ₀ (x)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">The sum over all paths: WaveChain.allPaths</p>
+<pre>def allPaths (e : D → G) (A : Step D → ℂ) (N : ℕ) (φ : G → ℂ) (x : G) : ℂ :=
+  ∑ p : Fin N → Step D, (∏ n, A (p n)) * φ (x - ∑ n, move e (p n))</pre>
+<p class="leanlabel">WaveChain.oneStepNTimes</p>
+<pre>theorem oneStepNTimes (e : D → G) (A : Step D → ℂ) (φ : G → ℂ) (N : ℕ) :
+    allPaths e A N φ = (oneStep e A)^[N] φ</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> His sentence (msg_2311, date not in the file name); the next places, a apart, are ours. Mathematics only for the proof.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-i2">
+<div class="pane" data-pane="plain">
+<p class="big">With steps short in time, the change of the wave is b times the wave, plus c times the difference to each place next door.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">d/ds (one step at time s) ψ(x) at s = 0  =  b·ψ(x) + c·Σ<sub>d</sub> (ψ(x + e<sub>d</sub>) + ψ(x − e<sub>d</sub>) − 2ψ(x))</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">Short steps: WaveChain.ShortSteps (a structure, in the file); the rule: WaveChain.theRule</p>
+<pre>theorem theRule {A : ℝ → Step D → ℂ} {b c : ℂ} (h : ShortSteps A b c) (e : D → G) (φ : G → ℂ) (x : G) :
+    HasDerivAt (fun s =&gt; allPaths e (A s) 1 φ x) (b * φ x + c * around e φ x) 0</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 2 of the list (ours, in the plan of msg_2314), and mathematics.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-i3">
+<div class="pane" data-pane="plain">
+<p class="big">If the energy of a wave with one beat goes with how much of the wave there is, and energy is conserved, then b and c have no real part.</p>
+<p>Your words: “This is something we can derive from conservation laws. It puts a constraint on collapse.”</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">0 = d/dt Σ|ψ|² = 2 Re b · Σ|ψ|² − 2 Re c · Σ<sub>x,d</sub> |ψ(x + e<sub>d</sub>) − ψ(x)|²  for every wave with one beat  ⇒  Re b = Re c = 0</p>
+<p>The waves e<sup>iθ·x</sup> of the box pick out each part; one direction that moves is enough.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">WaveChain.conservationFixesTheRule</p>
+<pre>theorem conservationFixesTheRule {e : D → G} (he : ∃ d, e d ≠ 0) {b c : ℂ} (energy : (ℝ → G → ℂ) → ℝ → ℝ)
+    (energyGoesWithHowMuch : ∀ ψ, HasOneBeat ψ → ∃ u : ℝ, u ≠ 0 ∧ ∀ t, energy ψ t = u * howMuch (ψ t))
+    (conserved : ∀ ψ, FollowsTheRule e b c ψ → ∀ t, energy ψ t = energy ψ 0) : b.re = 0 ∧ c.re = 0</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 3 of the list; conservation of energy (Axiom A3), as the hypothesis <code>conserved</code>. The box is any closed group of places with the same directions.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-i4">
+<div class="pane" data-pane="plain">
+<p class="big">As the steps get short, the rule becomes Schrödinger's equation, written with the energy.</p>
+<p>The i comes out by itself: it's what's left once nothing can be lost.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">a<sup>−2</sup>·Σ<sub>d</sub>(ψ(x + a·v<sub>d</sub>) + ψ(x − a·v<sub>d</sub>) − 2ψ(x)) → Δψ(x),  c(a)·a² → κ  ⇒  iħ ∂ψ/∂t = −ħ·Im b·ψ − ħ·Im κ·Δψ</p>
+<p class="f">ħ·Im κ = (ħC)²/(2E)  ⇔  E = ħC²/(2·Im κ)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">The equation: WaveChain.Schrodinger</p>
+<pre>def Schrodinger (ħ C shared energy : ℝ) (ψ : ℝ → E → ℂ) : Prop :=
+  ∀ t x, x ≠ 0 → ∃ w : ℂ, HasDerivAt (fun s =&gt; ψ s x) w t ∧
+    Complex.I * ħ * w = shared * ψ t x - ((ħ * C) ^ 2 / (2 * energy) : ℝ) * Δ (ψ t) x</pre>
+<p class="leanlabel">The sum over all paths as the steps get short: WaveChain.IsSumOfAllPaths</p>
+<pre>def IsSumOfAllPaths {D : Type} [Fintype D] (v : OrthonormalBasis D ℝ E) (A : ℝ → ℝ → Step D → ℂ)
+    (ψ : ℝ → E → ℂ) : Prop :=
+  ∀ t x, x ≠ 0 → ∃ R : ℝ → ℂ, (∀ a : ℝ, 0 &lt; a → HasDerivAt (fun s =&gt; allPaths (fun d =&gt; a • v d) (A a s) 1 (ψ t) x)
+    (R a) 0) ∧ ∃ w, Tendsto R (𝓝[&gt;] 0) (𝓝 w) ∧ HasDerivAt (fun s =&gt; ψ s x) w t</pre>
+<p class="leanlabel">WaveChain.schrodinger</p>
+<pre>theorem schrodinger {D : Type} [Fintype D] (v : OrthonormalBasis D ℝ E) {ħ C : ℝ} (hħ : ħ ≠ 0) (hC : C ≠ 0)
+    {A : ℝ → ℝ → Step D → ℂ} {b κ : ℂ} {c : ℝ → ℂ} (steps : ∀ a, 0 &lt; a → ShortSteps (A a) b (c a))
+    (hb : b.re = 0) (hc : ∀ a, 0 &lt; a → (c a).re = 0) (hκ : Tendsto (fun a : ℝ =&gt; c a * (a : ℂ) ^ 2) (𝓝[&gt;] 0) (𝓝 κ))
+    {ψ : ℝ → E → ℂ} (paths : IsSumOfAllPaths v A ψ) (smooth : ∀ t x, x ≠ 0 → ContDiffAt ℝ 2 (ψ t) x) :
+    Schrodinger ħ C (-ħ * b.im) (ħ * C ^ 2 / (2 * κ.im)) ψ</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 4 of the list, <code>theRule</code>, <code>aroundTends</code> (the second differences along an orthonormal basis tend to the Laplacian), and mathematics. Energy, never the other word: msg_2315, date not in the file name. That ħ·Im κ is the particle's energy, written (ħC)²/(2E), is on his list to check.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-i5">
+<div class="pane" data-pane="plain">
+<p class="big">With b and c fixed so, every wave that follows the rule keeps how much of it there is, whatever its beats.</p>
+<p>Nothing on the main line needs it, so this box hangs on a dashed link. It's step 2 of the plan you said yes to.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">Re b = Re c = 0  ⇒  d/dt Σ|ψ|² = 0  for every ψ that follows the rule</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">WaveChain.nothingIsLost</p>
+<pre>theorem nothingIsLost {e : D → G} {b c : ℂ} (hb : b.re = 0) (hc : c.re = 0) {ψ : ℝ → G → ℂ}
+    (h : FollowsTheRule e b c ψ) (t : ℝ) : howMuch (ψ t) = howMuch (ψ 0)</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> <code>conservationFixesTheRule</code> for its two hypotheses, and mathematics.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-phys">
+<p class="f">(1) ψ<sub>N</sub> = (one step)<sup>N</sup>ψ₀   (2) ∂ψ/∂t = bψ + c·Σ(next − here)   (3) Re b = Re c = 0   (4) iħ∂ψ/∂t = E₀ψ − ((ħC)²/(2E))Δψ   (5) d/dt Σ|ψ|² = 0</p>
+</div>
+
+<div class="popsrc" id="p-open">
+<p>Nothing on this page is left to prove in Lean. What its definitions rest on is in the list on the main page.</p>
+</div>
+
+<div class="popsrc" id="p-ai">
+<p><strong>The Lean file.</strong> <code>WaveFromAllPaths.lean</code>, Lean v4.37.0-rc1, SHA-256 <code>e228a0a77a59463727344ef0957b375b07e30e3447e8f79fc2f6862296125c43</code>. Steps 1 and 2 of it.</p>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dhead"><strong id="dt"></strong><button type="button" id="dclose">Close</button></div>
+<div class="dbody" id="db"></div>
+</dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=document.getElementById('db');
+  var NAMES={plain:'In plain words',phys:'For Theoretical Physicists',lean:'In Lean',ai:'For AI Agents'};
+  function show(pane){
+    db.querySelectorAll('.pane').forEach(function(p){p.hidden=(p.getAttribute('data-pane')!==pane);});
+    db.querySelectorAll('.tabs button').forEach(function(b){
+      b.setAttribute('aria-selected',b.getAttribute('data-pane')===pane?'true':'false');
+    });
+    db.scrollTop=0;
+  }
+  function openPop(id,title){
+    var src=document.getElementById(id);
+    dt.textContent=title;
+    db.innerHTML=src?src.innerHTML:'';
+    var panes=db.querySelectorAll('.pane');
+    if(panes.length>1){
+      var bar=document.createElement('div');
+      bar.className='tabs';
+      bar.setAttribute('role','tablist');
+      panes.forEach(function(p){
+        var k=p.getAttribute('data-pane'),b=document.createElement('button');
+        b.type='button';
+        b.textContent=NAMES[k]||k;
+        b.setAttribute('data-pane',k);
+        b.setAttribute('role','tab');
+        b.addEventListener('click',function(){show(k);});
+        bar.appendChild(b);
+      });
+      db.insertBefore(bar,db.firstChild);
+      show(panes[0].getAttribute('data-pane'));
+    }
+    if(dlg.showModal){if(!dlg.open){dlg.showModal();}}else{dlg.setAttribute('open','');}
+    db.scrollTop=0;
+  }
+  document.querySelectorAll('[data-pop]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      openPop(el.getAttribute('data-pop'),el.getAttribute('data-title'));
+    });
+  });
+  document.getElementById('dclose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+  if(location.hash.indexOf('#pop=')===0){
+    var parts=location.hash.replace('#pop=','').split(','),el=document.querySelector('[data-pop="'+parts[0]+'"]');
+    if(el){openPop(parts[0],el.getAttribute('data-title'));if(parts[1]){show(parts[1]);}}
+  }
+})();
+</script>
+<div class="lp-foot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body>
+</html>

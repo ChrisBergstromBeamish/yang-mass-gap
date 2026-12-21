@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wave from all possible paths: the main page (draft)</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--line:#d9d5cb;--card:#ffffff;--accent:#1f4e79;
+--def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#e9e7e1;--soft:#a9a69d;--line:#3a3d42;--card:#1e2125;--accent:#8fbdf0;
+--def-bg:#1d2b3f;--def-ln:#7fb0ea;--ok-bg:#1c3322;--ok-ln:#6fcf7c;--todo-bg:#3a2c12;--todo-ln:#f0b455;--code:#23262b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:940px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:2.05rem;line-height:1.15;margin:.2em 0 .1em}
+h2{font-size:1.4rem;margin:2.1em 0 .5em;padding-top:.5em;border-top:2px solid var(--ink)}
+h3{font-size:1.12rem;margin:1.3em 0 .3em}
+p{margin:.55em 0}
+.kicker{font:600 .8rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.status{font:.92rem/1.45 system-ui,sans-serif;color:var(--soft);border-left:3px solid var(--line);padding:.2em 0 .2em .8em;margin:1em 0}
+blockquote{margin:.7em 0;padding:.1em 0 .1em 1em;border-left:3px solid var(--accent);font-style:italic}
+blockquote cite{display:block;font:normal .85rem system-ui,sans-serif;color:var(--soft);margin-top:.2em}
+.note{font:.9rem/1.45 system-ui,sans-serif;color:var(--soft)}
+button.pop{font:600 .88rem system-ui,sans-serif;color:var(--accent);background:transparent;border:1.5px solid var(--accent);border-radius:999px;padding:.38em .95em;cursor:pointer;margin:.5em 0}
+button.pop:hover,button.pop:focus{background:var(--accent);color:var(--bg)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+svg{display:block;min-width:820px;width:100%;height:auto}
+svg text{font:13px/1.2 system-ui,sans-serif;fill:var(--ink)}
+svg .st{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+svg .num{font-size:15px;font-weight:700}
+.n-def circle,.n-def rect{fill:var(--def-bg);stroke:var(--def-ln);stroke-width:2}
+.n-ok circle,.n-ok rect{fill:var(--ok-bg);stroke:var(--ok-ln);stroke-width:2}
+.n-todo circle{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+.n-def .st{fill:var(--def-ln)} .n-ok .st{fill:var(--ok-ln)} .n-todo .st{fill:var(--todo-ln)}
+svg .cap{fill:var(--todo-ln)}
+svg .edge{stroke:var(--soft);stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+svg a{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:.5em 1.2em;font:.88rem system-ui,sans-serif;margin:.7em 0 0}
+.badge{display:inline-block;font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:.35em .55em;border:1.5px solid}
+.b-def{background:var(--def-bg);border-color:var(--def-ln);color:var(--def-ln)}
+.b-ok{background:var(--ok-bg);border-color:var(--ok-ln);color:var(--ok-ln)}
+.b-todo{background:var(--todo-bg);border-color:var(--todo-ln);color:var(--todo-ln);border-style:dashed}
+ol.proof{padding-left:1.3em} ol.proof li{margin:.35em 0}
+.fn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 12px;margin:16px 0}
+.fn h3{margin:.1em 0 .45em;display:flex;flex-wrap:wrap;align-items:center;gap:.6em}
+.fn .nm{font:600 .95rem ui-monospace,Consolas,monospace;color:var(--soft)}
+dl.decl{margin:.3em 0;display:grid;grid-template-columns:5.2em 1fr;gap:.25em .8em}
+dl.decl dt{font:700 .8rem/1.6 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+dl.decl dd{margin:0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:.8rem/1.45 ui-monospace,Consolas,"Courier New",monospace;margin:.6em 0}
+.leanlabel{font:700 .75rem system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-top:.8em}
+table{border-collapse:collapse;width:100%;font:.93rem/1.4 system-ui,sans-serif;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:.45em .5em;text-align:left;vertical-align:top}
+th{font-weight:700}
+dialog{max-width:760px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:12px 18px;border-bottom:1px solid var(--line)}
+.dhead strong{font:700 1rem system-ui,sans-serif}
+.dhead button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:.3em .7em;cursor:pointer}
+.dbody{padding:6px 18px 16px;font-size:.98rem;max-height:70vh;overflow-y:auto}
+.dbody .m{font-family:"Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+.dbody p.f{margin:.5em 0 .5em 1em;font-family:"Cambria Math",Cambria,Georgia,serif}
+.popsrc{display:none}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font:.9rem system-ui,sans-serif;color:var(--soft)}
+</style>
+<style>
+main{max-width:1120px;padding-top:18px}
+h2{margin:1.1em 0 .4em;padding-top:.45em}
+h2#top{border-top:0;margin-top:.35em;padding-top:0}
+blockquote{font-size:1.08rem}
+.lead{font-size:1.15rem;line-height:1.45;margin:.35em 0}
+.crumb{font:600 .88rem system-ui,sans-serif;margin:.5em 0 0}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover,.crumb a:focus{text-decoration:underline}
+.note a{color:var(--accent)}
+.link{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:10px 0}
+.link.mainlink{border:2px solid var(--ink)}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;margin-bottom:.5em;font:1rem system-ui,sans-serif}
+.lhead button.pop{margin:0;padding:.2em .85em}
+.lhead a{color:var(--accent);text-decoration:none;font:600 .88rem system-ui,sans-serif}
+.lrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45em .7em}
+.lrow span{font:.85rem system-ui,sans-serif;color:var(--soft)}
+.link code{font:.9rem ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.22em .5em;overflow-wrap:anywhere}
+.link.mainlink code{font-weight:700}
+.pseudo{white-space:pre;font:.9rem/1.45 ui-monospace,Consolas,monospace;color:var(--soft);margin:.55em 0 0 .2em;overflow-x:auto}
+a.go{display:inline-block;font:600 .92rem system-ui,sans-serif;color:var(--bg);background:var(--accent);border-radius:999px;padding:.5em 1.15em;text-decoration:none;margin:.35em 0 .2em}
+a.go:hover,a.go:focus{filter:brightness(1.2)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4em 1.2em;margin:.6em 0 .5em}
+.bar p{margin:0}
+.bar .legend{margin:0}
+svg{min-width:880px}
+svg.big text{font-size:14px}
+svg.big .num{font-size:17px}
+svg.big .st{font-size:11.5px}
+svg .link{stroke:var(--soft);stroke-width:1.5;fill:none}
+svg .link.side{stroke-dasharray:5 4}
+.n-todo rect{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+svg a:hover circle,svg a:focus circle,svg a:hover rect,svg a:focus rect{stroke-width:4}
+svg a:focus{outline:none}
+.more{display:flex;flex-wrap:wrap;gap:.6em;margin:1.1em 0 0}
+.more button.pop{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:.45em;margin:.8em 0 .7em;padding-bottom:.7em;border-bottom:1px solid var(--line)}
+.tabs button{font:600 .85rem system-ui,sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:.38em .95em;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.pane[hidden]{display:none}
+.dbody .big{font-size:1.2rem;line-height:1.4;margin:.5em 0 .7em}
+.dbody ul,.dbody ol{padding-left:1.25em}
+.dbody li{margin:.4em 0}
+.dbody code{font:.85em ui-monospace,Consolas,monospace;background:var(--code);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+.dbody td code{white-space:nowrap}
+.dbody .leanlabel{text-transform:none;letter-spacing:0;font-size:.85rem}
+.dbody blockquote{font-size:1rem}
+</style>
+<style>
+/* the site's frame (Lean Proofs, msg_2316) */
+.lp-mast{text-align:center;padding:18px 20px 0}
+.lp-site{font:700 32px/1.15 Georgia,"Times New Roman",Times,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.lp-site:hover{text-decoration:underline}
+.lp-sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.lp-sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.lp-sections li{margin:0;padding:0}
+.lp-sections a{display:block;padding:10px 11px 9px;font:500 13px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.lp-sections a:hover{text-decoration:underline}
+.lp-sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.lp-strip{max-width:1120px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:4px 18px;font:500 14px/22px "Helvetica Neue",Helvetica,Arial,sans-serif}
+.lp-strip .lbl{font:700 12px/22px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.lp-strip a{color:var(--accent)}
+.lp-strip a[aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+.lp-foot{border-top:3px double var(--ink);margin-top:8px}
+.lp-foot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.lp-foot a{font:500 13px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.lp-foot a:hover{text-decoration:underline}
+@media(max-width:740px){.lp-site{font-size:25px}.lp-sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}}
+@media print{.lp-sections,.lp-strip,.lp-foot{display:none}}
+</style>
+</head>
+<body>
+<div class="lp-mast"><a class="lp-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="lp-sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs" aria-current="true">Lean Proofs</a></li></ul></nav>
+<nav class="lp-strip" aria-label="Section 10: Lean Proofs"><span class="lbl">Lean Proofs</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">10.1 Gravity</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">10.2 Dark Matter</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html" aria-current="true">10.3 Schrödinger Derivation</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html">10.4 Premises</a><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean">The Lean files</a></nav>
+
+<main>
+
+<p class="kicker">The wave from all possible paths · main page · Definitions for you to check, 21 December 2026</p>
+
+<h2 id="top">Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs.</h2>
+<p class="lead">Your words: <em>“The standing waves from each particle are the interference pattern of it taking all possible paths.”</em> <em>“I feel like we need to add this as a sub proof.”</em></p>
+<p class="lead">Here's the sub proof, in the four steps you said yes to. Schrödinger's equation comes out on the way, written with the energy: <em>“A photon has energy and that's enough.”</em></p>
+
+<div class="link"><h3>Step 1. The wave is all the paths added up</h3>
+<p>A path is a chain of short steps, each to a place next door or staying put. What a path adds is the product of its steps. The wave at a place is the sum over every path that gets there.</p>
+<p><strong>Proved:</strong> that sum is one step's rule used over and over.</p></div>
+
+<div class="link"><h3>Step 2. That sum follows Schrödinger's equation</h3>
+<p><em>“This is something we can derive from conservation laws. It puts a constraint on collapse.”</em></p>
+<p>The energy of a wave with one beat goes with how much of the wave there is. Conservation of energy then says nothing of the wave is lost, and that fixes the rule. As the steps get short, the rule becomes Schrödinger's equation.</p>
+<p><strong>Proved:</strong> iħ ∂ψ/∂t = (shared beat)·ψ − ((ħC)²/(2·energy))·Δψ, away from the particle's own place. The energy is one number for each particle. A photon is covered: it has energy.</p></div>
+
+<div class="link"><h3>Step 3. Its standing waves fall as one over the distance</h3>
+<p>A standing wave that's the same on all sides can only be two halves, one going out and one coming in. Where they cross, they interfere, and that's the standing wave.</p>
+<p><strong>Proved:</strong> at rest, the wave falls exactly as one over the distance. On its way, one half does too. So every two of them overlap the way the <a href="gravity.html">gravity chain</a> needs: <em>“every particle's wave function overlaps every other particles wave function in m3,1”</em></p>
+<p>Not in this proof yet: the plan's "if the particle moves steadily, it carries that wave along". Here the wave's centre stays put. It's on the Premises page.</p></div>
+
+<div class="link"><h3>Step 4. The extra space gives the whole overlap</h3>
+<p><em>“It's just the curvature.”</em></p>
+<p>The extra space at a place goes with the other waves squared there. The Collapse picks by the first wave squared times the space.</p>
+<p><strong>Proved:</strong> the volume of an outcome is 1 + η·(its whole overlap with the others), the volume factor the gravity chain uses.</p></div>
+
+<p>Together, that's the sub proof. Your sentence says each particle's wave is the sum over all its paths. Lean takes that as definition 1, for each of the two waves, and proves what follows:</p>
+<p class="f">∀ ψ₁ ψ₂, IsSumOfAllItsPaths ψ₁ → IsSumOfAllItsPaths ψ₂ → OverlapForGravity ψ₁ ψ₂</p>
+
+<div class="bar"><p class="note">The same thing as a proof. Select a box to open it.</p>
+<div class="legend">
+<span class="badge b-def">definition</span>
+<span class="badge b-ok">proved in Lean</span>
+</div></div>
+<div class="chart">
+<svg viewBox="0 0 1040 462" role="img" aria-labelledby="ct cd" class="big">
+<title id="ct">The main proof as a flowchart</title>
+<desc id="cd">The main statement is on top. Under it are two definitions, side by side: the sum over all its paths, and the overlap gravity needs with what it takes. Under each definition is its proof target. Both are proved in Lean.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--soft)"/></marker></defs>
+<path class="link" d="M520,120 L520,150"/>
+<path class="link" d="M355,150 L685,150"/>
+<path class="link" d="M355,150 L355,174"/>
+<a href="#" data-pop="p-d1" data-title="Definition 1: the sum over all its paths"><g class="n-def"><rect x="205" y="174" width="300" height="88" rx="10"/><text class="num" x="355" y="197" text-anchor="middle">Definition 1</text><text x="355" y="217" text-anchor="middle">The sum over all its paths:</text><text x="355" y="235" text-anchor="middle">short steps, nothing lost,</text><text x="355" y="253" text-anchor="middle">a standing wave</text></g></a>
+<path class="link" d="M355,262 L355,284"/>
+<path class="link" d="M685,150 L685,174"/>
+<a href="#" data-pop="p-d2" data-title="Definition 2: the overlap gravity needs, and what it takes"><g class="n-def"><rect x="535" y="174" width="300" height="88" rx="10"/><text class="num" x="685" y="197" text-anchor="middle">Definition 2</text><text x="685" y="217" text-anchor="middle">The overlap gravity needs.</text><text x="685" y="235" text-anchor="middle">What it takes: the wave of a</text><text x="685" y="253" text-anchor="middle">particle, with its energy</text></g></a>
+<path class="link" d="M685,262 L685,284"/>
+<a href="#" data-pop="p-main" data-title="Main: the claim"><g class="n-ok"><rect x="220" y="14" width="600" height="106" rx="12"/><text class="num" x="520" y="40" text-anchor="middle">Main</text><text x="520" y="60" text-anchor="middle">Every particle&#x27;s standing wave is the</text><text x="520" y="76" text-anchor="middle">interference pattern of all its paths,</text><text x="520" y="92" text-anchor="middle">so every two overlap the way gravity needs.</text><text class="st" x="520" y="111" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-t1" data-title="Target 1: the sum over all its paths is the wave of a particle"><g class="n-ok"><circle cx="355" cy="364" r="80"/><text class="num" x="355" y="329" text-anchor="middle">1</text><text x="355" y="349" text-anchor="middle">The sum over all</text><text x="355" y="366" text-anchor="middle">its paths is the</text><text x="355" y="383" text-anchor="middle">wave of a particle</text><text class="st" x="355" y="406" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-t2" data-title="Target 2: two waves of particles overlap the way gravity needs"><g class="n-ok"><circle cx="685" cy="364" r="80"/><text class="num" x="685" y="329" text-anchor="middle">2</text><text x="685" y="349" text-anchor="middle">Two waves of</text><text x="685" y="366" text-anchor="middle">particles overlap the</text><text x="685" y="383" text-anchor="middle">way gravity needs</text><text class="st" x="685" y="406" text-anchor="middle">proved in Lean</text></g></a>
+</svg>
+</div>
+<p class="note">How it fits: 1 makes each wave the wave of a particle, and 2 takes any two of those to the overlap gravity needs. Each target has its page: <a href="schrodinger-derivation/2.1_the_Schrodinger_derivation.html">the Schrödinger derivation</a> · <a href="schrodinger-derivation/2.2_the_overlap_gravity_needs.html">the overlap gravity needs</a>.</p>
+
+<p class="more">
+<button class="pop" data-pop="p-phys" data-title="For Theoretical Physicists">For Theoretical Physicists</button>
+<button class="pop" data-pop="p-ai" data-title="For AI Agents">For AI Agents</button>
+<button class="pop" data-pop="p-open" data-title="Not proved yet">Not proved yet</button>
+</p>
+
+<h2 id="closes">What this closes</h2>
+<table>
+<tr><th>What the chains took as given</th><th>Now</th></tr>
+<tr><td>Gravity: each wave falls as one over the distance (row 2 of <a href="gravity.html">its list</a>)</td><td>Proved, for every particle's wave that's the sum over all its paths: steps 1 to 3.</td></tr>
+<tr><td>Gravity: the extra space goes with the whole overlap</td><td>Proved from the extra space at each place: step 4, page 2.2.</td></tr>
+<tr><td>Dark matter: every wave overlaps every other wave in M3,1, the way gravity needs (row 4 of <a href="dark-matter.html">its list</a>)</td><td>Proved, for every fluctuation that's the sum over all its paths, dark matter and light included. Lean has the dark matter claim with this in place of the given.</td></tr>
+</table>
+
+<h2 id="rests">What it still rests on</h2>
+<table>
+<tr><th>What</th><th>Where it stands</th></tr>
+<tr><td>Short steps that work the same at every place and moment, with no direction favoured</td><td>Ours, in the plan you said yes to. Not yet shown from the Geometry, Granularity and the Collapse.</td></tr>
+<tr><td>The energy of a wave with one beat goes with how much of the wave there is</td><td>Ours, in the plan you said yes to. It's what turns conservation into "nothing is lost".</td></tr>
+<tr><td>The extra space at a place goes with the other waves squared there, η times</td><td>Your words: <em>“So, when you do the probability density function over curved space, the dx is longer, and the probability is larger there.”</em> And the plan, step 4. How much, η, is fixed by measurement.</td></tr>
+<tr><td>c·a² settles to a number κ as the steps get short, and κ's imaginary part isn't zero</td><td>Ours.</td></tr>
+<tr><td>The number in front of Δψ is the particle's energy, written (ħC)²/(2·energy)</td><td>Energy in place of the other word is yours (msg_2315). That this number is the particle's energy is ours, on the list for you to check (definition 4).</td></tr>
+<tr><td>The wave stands: the same on all sides about a centre that stays put, one beat, at rest and fading, or one half on its way</td><td>The plan, step 3; one half on its way is ours. It's a specific case, not the general one.</td></tr>
+</table>
+<p>What the proof leaves out goes on the Premises page: a wave that beats faster than at rest, with both its halves; a particle moving steadily; speeds close to C; spin; the inside of a particle; and the difference between adding up inside the causal boundary and everywhere.</p>
+
+<h2 id="check">The definitions, for you to check</h2>
+<p class="note">Lean checks the logic from the definitions on. It can't check that a definition is the physics.</p>
+<ol>
+<li><strong>A path, and the sum over all paths.</strong> A step goes to a place next door, a away along one of the directions, either way, or stays. The wave after N steps is the sum over every path of N steps of the product of its step factors, times the wave where the path started. <em>Rests on:</em> your sentence (msg_2311). Places next door, a apart, are ours.</li>
+<li><strong>Short steps.</strong> At no time, a step stays put. As time starts, staying changes at the rate b − 2·(number of directions)·c, and going next door at the rate c, the same for every direction and either way. <em>Rests on:</em> ours, in the plan you said yes to (msg_2314).</li>
+<li><strong>Energy and conservation.</strong> In a closed box, the energy of a wave with one beat, even one whose size changes, is a fixed number, not zero, times how much of the wave there is: the wave squared, added up over every place. Every wave that follows the rule keeps its energy. <em>Rests on:</em> conservation of energy, and your words (msg_2312); the first sentence is ours, in the plan.</li>
+<li><strong>The sum over all its paths, as the steps get short.</strong> At each place away from its centre, the wave changes in time the way one short step's sum over all paths changes it, in the limit: the steps in time go to zero first, then the steps between places. c·a² settles to a number κ, and κ's imaginary part isn't zero. <em>Rests on:</em> ours. The energy comes from κ: energy = ħ·C²/(2·κ's imaginary part). That is the number in front of Δψ, ħ·(κ's imaginary part), written as (ħC)²/(2·energy), the energy form you asked for (msg_2315). That this number is the particle's energy is not yet traced to the Geometry, Granularity and the Collapse: please check it.</li>
+<li><strong>A standing wave.</strong> Round, with one beat: the wave is g(distance) times e^(−iWt/ħ). At rest it has the shared beat and fades far away; on its way it has only one of its two halves, and its beat is above the shared one when the energy is above zero. <em>Rests on:</em> the plan, step 3. That a wave on its way is one half is ours, after msg_2315.</li>
+<li><strong>The chance.</strong> It's the wave squared. <em>Rests on:</em> the definition you pasted (msg_2288).</li>
+<li><strong>The extra space.</strong> The volume at a place is the uncurved volume times 1 + η·(the other waves squared there, added), with η zero or more. <em>Rests on:</em> your words (msg_2263, msg_2296) and the plan, step 4. That the extra spaces of several others add up is ours: the plan has one 2nd object.</li>
+</ol>
+
+<h2 id="lean">The Lean proof chain</h2>
+<p class="note">Each part of the main line expands to one function. That function is what its page one level down proves.</p>
+
+<div class="link mainlink">
+<div class="lhead"><strong>The main line</strong><button class="pop" data-pop="p-main" data-title="Main: the claim">More</button></div>
+<div class="lrow"><code>∀ ψ₁ ψ₂, IsSumOfAllItsPaths ψ₁ → IsSumOfAllItsPaths ψ₂ → OverlapForGravity ψ₁ ψ₂</code></div>
+<div class="lrow"><span>with the blanks filled in</span><code>∀ ψ₁ ψ₂, IsSumOfAllItsPaths v e ħ C ψ₁ → IsSumOfAllItsPaths v e ħ C ψ₂ → OverlapForGravity μ τ ψ₁ ψ₂</code></div>
+<div class="pseudo">for every two waves that are each the sum over all their paths:
+    they overlap the way gravity needs</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>1 · The wave of a particle</strong><button class="pop" data-pop="p-t1" data-title="Target 1: the sum over all its paths is the wave of a particle">More</button><a href="schrodinger-derivation/2.1_the_Schrodinger_derivation.html">Open its page →</a></div>
+<div class="lrow"><code>IsSumOfAllItsPaths ψ₁</code><span>expands to</span><code>target1 : ParticleTarget IsSumOfAllItsPaths IsTheWaveOfAParticle</code></div>
+<div class="pseudo">for every wave that is the sum over all its paths:
+    it follows Schrödinger's equation with its energy
+    it is the wave of a particle</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>2 · The overlap gravity needs</strong><button class="pop" data-pop="p-t2" data-title="Target 2: two waves of particles overlap the way gravity needs">More</button><a href="schrodinger-derivation/2.2_the_overlap_gravity_needs.html">Open its page →</a></div>
+<div class="lrow"><code>OverlapForGravity ψ₁ ψ₂</code><span>expands to</span><code>target2 : OverlapTarget IsTheWaveOfAParticle OverlapForGravity</code></div>
+<div class="pseudo">for every two waves of particles:
+    their overlap is of the gravity chain's kind</div>
+</div>
+
+<p class="note">How they join: 1 for each of the two waves, then 2. Lean checks the join.</p>
+
+<footer>Written by Claude</footer>
+
+<div class="popsrc" id="p-main">
+<div class="pane" data-pane="plain">
+<p class="big">Lean accepts it: any two waves that meet definition 1 overlap the way gravity needs.</p>
+<p>The given of the gravity chain and of the dark matter chain is now proved for every wave that's the sum over all its paths.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">∀ ψ₁ ψ₂ : P(ψ₁) ∧ P(ψ₂) ⇒ O(ψ₁, ψ₂), from  P ⇒ W,  W(ψ₁) ∧ W(ψ₂) ⇒ O(ψ₁, ψ₂)</p>
+<p><span class="m">P</span>: the sum over all its paths. <span class="m">W</span>: the wave of a particle. <span class="m">O</span>: the overlap is of the gravity chain's kind.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">The join: WaveChain.Level1.interference</p>
+<pre>theorem interference {Wave : Type} (IsSumOfAllItsPaths IsTheWaveOfAParticle : Wave → Prop)
+    (OverlapForGravity : Wave → Wave → Prop) (target1 : ParticleTarget IsSumOfAllItsPaths IsTheWaveOfAParticle)
+    (target2 : OverlapTarget IsTheWaveOfAParticle OverlapForGravity) :
+    ∀ ψ₁ ψ₂, IsSumOfAllItsPaths ψ₁ → IsSumOfAllItsPaths ψ₂ → OverlapForGravity ψ₁ ψ₂</pre>
+<p class="leanlabel">With the blanks filled in: WaveChain.Level2.interference</p>
+<pre>theorem interference (h3 : Module.finrank ℝ E = 3) (μ : Measure E) [μ.IsAddHaarMeasure] {D G : Type} [Fintype D]
+    [AddCommGroup G] [Fintype G] (v : OrthonormalBasis D ℝ E) (e : D → G) (he : ∃ d, e d ≠ 0) {ħ C : ℝ}
+    (hħ : ħ ≠ 0) (hC : C ≠ 0) (τ : ℝ) :
+    ∀ ψ₁ ψ₂, IsSumOfAllItsPaths v e ħ C ψ₁ → IsSumOfAllItsPaths v e ħ C ψ₂ → OverlapForGravity μ τ ψ₁ ψ₂</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>His words.</strong> The claim: “The standing waves from each particle are the interference pattern of it taking all possible paths.” (msg_2311, date not in the file name). Energy, not the other word: “A photon has energy and that's enough.” (msg_2315, date not in the file name).</p>
+<p><strong>Where it goes.</strong> <code>Level2.darkMatterFromAllPaths</code> is the dark matter chain's main statement with <code>inM31</code> replaced by h : ∀ x, IsSumOfAllItsPaths v e ħ C (ψ x). <code>Level2.gravityFromAllPaths</code> does the same for the gravity chain's main statement.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d1">
+<div class="pane" data-pane="plain">
+<p class="big">The wave is the sum over all its paths, with short steps that lose nothing, and it stands.</p>
+<p>Each particle has its own steps, so its own energy.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">∂ψ/∂t (t, x) = lim over a → 0 of d/ds [one short step's sum over all paths, applied to ψ(t)](x) at s = 0,  for x ≠ 0;  that rate is b·ψ + c(a)·Σ<sub>next places</sub>(ψ(there) − ψ(here))</p>
+<p class="f">Re b = Re c = 0 from conservation in a closed box;  c(a)·a² → κ, Im κ ≠ 0;  ψ = g(|x|)·e<sup>−iWt/ħ</sup></p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">Definition 1: WaveChain.Level2.IsSumOfAllItsPaths</p>
+<pre>def IsSumOfAllItsPaths {D G : Type} [Fintype D] [AddCommGroup G] [Fintype G] (v : OrthonormalBasis D ℝ E) (e : D → G)
+    (ħ C : ℝ) (ψ : ℝ → E → ℂ) : Prop :=
+  ∃ (A : ℝ → ℝ → Step D → ℂ) (b κ : ℂ) (c : ℝ → ℂ) (energy : ℝ → (ℝ → G → ℂ) → ℝ → ℝ),
+    (∀ a, 0 &lt; a → ShortSteps (A a) b (c a)) ∧
+    (∀ a φ, HasOneBeat φ → ∃ u : ℝ, u ≠ 0 ∧ ∀ t, energy a φ t = u * howMuch (φ t)) ∧
+    (∀ a, 0 &lt; a → ∀ φ, FollowsTheRule e b (c a) φ → ∀ t, energy a φ t = energy a φ 0) ∧
+    Tendsto (fun a : ℝ =&gt; c a * (a : ℂ) ^ 2) (𝓝[&gt;] 0) (𝓝 κ) ∧ κ.im ≠ 0 ∧
+    IsSumOfAllPaths v A ψ ∧ (∀ t x, x ≠ 0 → ContDiffAt ℝ 2 (ψ t) x) ∧
+    ∃ (W : ℝ) (g : ℝ → ℂ), IsRoundWithOneBeat ħ W g ψ ∧ ((W = -ħ * b.im ∧ Tendsto g atTop (𝓝 0)) ∨
+      ∃ k : ℝ, k ≠ 0 ∧ ħ * κ.im * k ^ 2 = W + ħ * b.im ∧ OneWay k g)</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definitions 1 to 5 of the list. The box for conservation has the same directions as the places; its size is any.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d2">
+<div class="pane" data-pane="plain">
+<p class="big">The overlap gravity needs is the gravity chain's kind. What it takes is the wave of a particle.</p>
+<p>That kind is row 2 of <a href="gravity.html">the gravity chain's list</a>. Nothing in it is changed here.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">O(ψ₁, ψ₂) ⇔ the overlap ov(R) = ∫ |ψ₁|²(x) · |ψ₂|²(x − R) dV₀ is in the gravity chain's class</p>
+<p class="f">W(ψ) ⇔ iħ ∂ψ/∂t = E₀ψ − ((ħC)²/(2E))·Δψ for some E₀ and E, and ψ stands: at rest and fading, or on its way</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">Definition 2: WaveChain.Level2.OverlapForGravity</p>
+<pre>def OverlapForGravity (μ : Measure E) (τ : ℝ) (ψ₁ ψ₂ : ℝ → E → ℂ) : Prop :=
+  GravityChain.Level2.IsOverlap (GravityChain.Level2.overlapAt μ (chanceOf ψ₁) (chanceOf ψ₂) τ)</pre>
+<p class="leanlabel">What it takes: WaveChain.Level2.IsTheWaveOfAParticle</p>
+<pre>def IsTheWaveOfAParticle (ħ C : ℝ) (ψ : ℝ → E → ℂ) : Prop :=
+  ∃ shared energy : ℝ, (ħ * C) ^ 2 / (2 * energy) ≠ 0 ∧ IsWaveOfAParticle ħ C shared energy ψ</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> <code>GravityChain.Level2.IsOverlap</code>, brought in and not copied; the overlap in M3,1, in his words (msg_2288, date not in the file name: “It's just the overlap of the wave functions in m3,1 which is just x,y,t,z”); the chance is the wave squared, in the definition he pasted with that line.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t1">
+<div class="pane" data-pane="plain">
+<p class="big">This is the Schrödinger derivation: conservation fixes the rule, the rule becomes the equation, and the standing wave carries over as it is.</p>
+<p><a class="go" href="schrodinger-derivation/2.1_the_Schrodinger_derivation.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">P(ψ) ⇒ W(ψ),  with E₀ = −ħ·Im b and E = ħC²/(2·Im κ)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">WaveChain.Level1.ParticleTarget, filled by WaveChain.Level2.target1</p>
+<pre>def ParticleTarget {Wave : Type} (IsSumOfAllItsPaths IsTheWaveOfAParticle : Wave → Prop) : Prop :=
+  ∀ ψ, IsSumOfAllItsPaths ψ → IsTheWaveOfAParticle ψ</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 1, and steps 1 and 2.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t2">
+<div class="pane" data-pane="plain">
+<p class="big">Any two waves of particles overlap the way gravity needs.</p>
+<p>Each one falls as one over the distance, and in a volume that scales as the cube, two such waves overlap the gravity chain's way.</p>
+<p><a class="go" href="schrodinger-derivation/2.2_the_overlap_gravity_needs.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">W(ψ₁) ∧ W(ψ₂) ⇒ O(ψ₁, ψ₂)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">WaveChain.Level1.OverlapTarget, filled by WaveChain.Level2.target2</p>
+<pre>def OverlapTarget {Wave : Type} (IsTheWaveOfAParticle : Wave → Prop) (OverlapForGravity : Wave → Wave → Prop) :
+    Prop :=
+  ∀ ψ₁ ψ₂, IsTheWaveOfAParticle ψ₁ → IsTheWaveOfAParticle ψ₂ → OverlapForGravity ψ₁ ψ₂</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 2, and step 3's result; it says nothing about paths.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-phys">
+<p class="f">1.  ψ after N steps = Σ over paths of (product of the step factors) · ψ at the start  =  (one step's rule)<sup>N</sup> ψ</p>
+<p class="f">2.  ∂ψ/∂t = b·ψ + c·Σ(next − here);  U = u·Σ|ψ|², u ≠ 0, conserved  ⇒  Re b = Re c = 0;  a → 0:  iħ ∂ψ/∂t = E₀ψ − ((ħC)²/(2E))·Δψ</p>
+<p class="f">3.  ψ = g(r)·e<sup>−iWt/ħ</sup>  ⇒  (r·g)″ = −k²·(r·g),  ((ħC)²/(2E))·k² = W − E₀  ⇒  g = (A·e<sup>ikr</sup> + B·e<sup>−ikr</sup>)/r, or A/r + B when k = 0</p>
+<p class="f">4.  |ψ₁|, |ψ₂| ∝ 1/r  ⇒  ov(R) in the gravity chain's class;  dV = (1 + η·Σ p)·dV₀, η ≥ 0  ⇒  ∫ p₁ dV = 1 + η·Σ ov</p>
+</div>
+
+<div class="popsrc" id="p-open">
+<p>Nothing on this page is left to prove in Lean. Lean takes your sentence as definition 1, for each wave. What we haven't yet shown from the Geometry, Granularity and the Collapse is in the table on the page.</p>
+</div>
+
+<div class="popsrc" id="p-ai">
+<p>Only the Lean carries the proof. The plan is his yes of msg_2314; energy in place of the other word is his msg_2315.</p>
+<p><strong>The Lean file.</strong> <code>WaveFromAllPaths.lean</code>, Lean v4.37.0-rc1, SHA-256 <code>e228a0a77a59463727344ef0957b375b07e30e3447e8f79fc2f6862296125c43</code>. Every Lean line here is cut from it. It imports <code>GravityChain</code> and <code>DarkMatterChain</code>. It was built in four steps, each accepted by Lean on its own first (<code>steps_as_built/</code>), then put together, the joins rewritten into level 2, and the whole file accepted again.</p>
+<p><strong>Size</strong> (his drift test, msg_2308): 1,680 lines with both chains it imports; the limit is 3,000.</p>
+</div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dhead"><strong id="dt"></strong><button type="button" id="dclose">Close</button></div>
+<div class="dbody" id="db"></div>
+</dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=document.getElementById('db');
+  var NAMES={plain:'In plain words',phys:'For Theoretical Physicists',lean:'In Lean',ai:'For AI Agents'};
+  function show(pane){
+    db.querySelectorAll('.pane').forEach(function(p){p.hidden=(p.getAttribute('data-pane')!==pane);});
+    db.querySelectorAll('.tabs button').forEach(function(b){
+      b.setAttribute('aria-selected',b.getAttribute('data-pane')===pane?'true':'false');
+    });
+    db.scrollTop=0;
+  }
+  function openPop(id,title){
+    var src=document.getElementById(id);
+    dt.textContent=title;
+    db.innerHTML=src?src.innerHTML:'';
+    var panes=db.querySelectorAll('.pane');
+    if(panes.length>1){
+      var bar=document.createElement('div');
+      bar.className='tabs';
+      bar.setAttribute('role','tablist');
+      panes.forEach(function(p){
+        var k=p.getAttribute('data-pane'),b=document.createElement('button');
+        b.type='button';
+        b.textContent=NAMES[k]||k;
+        b.setAttribute('data-pane',k);
+        b.setAttribute('role','tab');
+        b.addEventListener('click',function(){show(k);});
+        bar.appendChild(b);
+      });
+      db.insertBefore(bar,db.firstChild);
+      show(panes[0].getAttribute('data-pane'));
+    }
+    if(dlg.showModal){if(!dlg.open){dlg.showModal();}}else{dlg.setAttribute('open','');}
+    db.scrollTop=0;
+  }
+  document.querySelectorAll('[data-pop]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      openPop(el.getAttribute('data-pop'),el.getAttribute('data-title'));
+    });
+  });
+  document.getElementById('dclose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+  if(location.hash.indexOf('#pop=')===0){
+    var parts=location.hash.replace('#pop=','').split(','),el=document.querySelector('[data-pop="'+parts[0]+'"]');
+    if(el){openPop(parts[0],el.getAttribute('data-title'));if(parts[1]){show(parts[1]);}}
+  }
+})();
+</script>
+<div class="lp-foot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body>
+</html>

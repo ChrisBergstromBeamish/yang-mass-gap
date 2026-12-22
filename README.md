@@ -339,6 +339,8 @@ When does an interaction become an observation? The proof chain, its four intera
 
 ## Section 14: Thought Experiments
 
+14.0. **Overview.** These are the thought experiments Chris used to create the theories on this site. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/overview.html).
+
 14.1. **Start Here: All Energy Makes Gravity; Forces Set by Position Can't Wait.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html). Its check: [closed_box_check.py](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check.py) and [its output](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check_output.txt).
 
 ---

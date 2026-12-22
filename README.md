@@ -67,6 +67,8 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 
 ## Section 2: Internal Spaces
 
+### Narrative
+
 2.0. **Summary.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html).
 
 2.1. **The Geometry Inside a Particle.** The summary (2.0) is this article, Internal Spaces · Article 01: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html).
@@ -85,7 +87,17 @@ The supporting documents of 2.5 and 2.6 (the Markdown versions, the claim regist
 
 2.7. **Photon: what is a photon?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html).
 
+### Math
+
+2.1. **Charge.** Numerical specification of the internal charge circle, its allowed wavelengths, frequencies and packet action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html).
+
+2.2. **Spin.** Numerical specification of the internal spin space, its allowed wavelengths, frequencies and packet action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html).
+
+2.3. **Color.** Numerical specification of the internal color space, its allowed wavelengths, frequencies and packet action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html).
+
 ## Section 3: The Geometry of i
+
+### Narrative
 
 3.1. **Why Nature Uses Imaginary Numbers.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html).
 

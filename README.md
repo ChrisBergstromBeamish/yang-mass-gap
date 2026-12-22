@@ -193,6 +193,8 @@ The calculations of Section 6 (the Python checks, the Lean files and their resul
 
 We use “our Big Bang” for the proposed beginning of the history we can recover. Why would a physical beginning fall exactly at a limit we can move by changing a receiver? That coincidence could be very unlikely if the receiver’s limit were chosen independently and evenly across a wide range of dates. The model gives no odds for the first flash we actually detect. [See the example and its limits](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/79.html).
 
+### Narrative
+
 7.0. **How far back can we see?** Twelve illustrated articles on light, the causal boundary and the proposed beginning of an observer’s history. Each article has a plain explanation, the physics, the mathematics and an open question. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html).
 
 7.1. **What can the observer catch?** The first atom needs a third of the photon’s starting energy. The second needs about 15%. If a quarter arrives, only the second can free its electron. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/77.html).
@@ -225,19 +227,25 @@ Read the open questions in two groups. [Redshift and curvature](https://chrisber
 
 The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/cosmology).
 
+### Math
+
+7.1. **The Big Bang.** The first observable slices, their apparent expansion and their temperature threshold. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/big-bang.html).
+
 ## Section 8: Relativity
 
-8.1. **The Grain.** One more constraint: the grain changes its dimensions while preserving its action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html).
+8.1. **Special Relativity.** 16D metric, clock ratios, frame transformations, force simultaneity and complete energy readings. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html).
 
-8.2. **Special Relativity.** 16D metric, clock ratios, frame transformations, force simultaneity and complete energy readings. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html).
+8.2. **General Relativity.** 16D metric, curvature, clock ratios and wave propagation. Two independent rates recover the clock and volume. Includes a consistency test for correlated packets. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html).
 
-8.3. **General Relativity.** 16D metric, curvature, clock ratios and wave propagation. Two independent rates recover the clock and volume. Includes a consistency test for correlated packets. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html).
+8.3. **Intermediate frames.** Intermediate frames, the signed clock and radial photon momentum through a regular coordinate chart. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html).
 
 8.4. **The Causal Boundary.** Receiver-dependent causal reach on the 16D geometry. The grain, two matched crests, the possible domain over all times and four numerical examples. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html).
 
 8.5. **A shared tick.** Common action, joint selections, moving boundaries and the proposed tick interval. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html).
 
 8.6. **Moving geometry.** Reconstruct the local clock and six spatial coefficients from one packet. Includes a moving example and a counterexample. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-geometry.html).
+
+8.7. **The Grain.** One more constraint: the grain changes its dimensions while preserving its action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html).
 
 ## The Yang–Mills mass gap (in Lean Proofs, 10.2)
 

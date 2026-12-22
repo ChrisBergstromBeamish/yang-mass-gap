@@ -213,7 +213,91 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.5</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></div></aside>
 <main>
-<header><div class="tag">Section 2.4 &nbsp;·&nbsp; Internal Spaces</div><h1>Premises — Internal Spaces</h1></header><p class="lead">The linked turns fix which modes fit. A wave law sets their frequencies. The model fixes the electric scale at e/3 per winding.</p><table class="obj ledger"><thead><tr><th scope="col">Original question</th><th scope="col">What the three specifications establish</th></tr></thead><tbody>
+<header><div class="tag">Section 2.4 &nbsp;·&nbsp; Internal Spaces</div><h1>Premises — Internal Spaces</h1></header>
+<section id="sorted">
+<h2>The premises, sorted</h2>
+<p class="todo">Updated 22 December 2026, from 2.1 to 2.4 and the Lean of 2.5 as they now stand. One question for each premise: has the problem been moved into it? Each premise in plain words, then its math. Symbols as on 2.1 to 2.3: n, the charge winding; κ, the spin label; τ, colour's triality; ζ = e<sup>2πi/3</sup>. The tables below this list are the page's own.</p>
+
+<h3>Short answer: partly</h3>
+<ol>
+<li>Whole units with no colour, and thirds with colour: arithmetic for a wave that 1.1's linked turns leave unchanged, proved in Lean (2.5) for every label, once the linked charge turn h<sub>E</sub> is given. Read as charge in units of e, it also needs gaps 2 and 3. h<sub>E</sub> is part of P1, the starting Geometry (1.5: "Choice"); nothing more basic derives it.</li>
+<li>That charges with no colour step by e (one winding is e/3): from reading a winding as charge and putting the electron at winding −3 (gaps 2 and 3). The electron itself needs a chosen phase (gap 4).</li>
+<li>The frequencies: the wave equation is taken as given (gap 1). Their values wait on three measured frequencies; a fourth, the mixed triplet's, is then a prediction that can fail.</li>
+</ol>
+<div class="m">Ψ(gh) = Ψ(g) for h<sub>E</sub> = (ζ, I<sub>2</sub>, ζI<sub>3</sub>) and h<sub>S</sub> = (1, diag(ζ, ζ<sup>−1</sup>), ζI<sub>3</sub>) &nbsp;⟹&nbsp; n + τ ≡ 0 and κ + τ ≡ 0 (mod 3)<br>
+with q = ne/3: &nbsp; τ = 0 ⟹ q ∈ eℤ, &nbsp; τ = 1 ⟹ q ∈ −e/3 + eℤ</div>
+
+<h3>The real gaps</h3>
+<div class="prem">
+<h4>1. D1, the wave equation, with its own stiffness on each space</h4>
+<p>Every frequency rests on it. 1.5: “Conserved energy alone allows many such laws.”</p>
+<div class="m">∂<sub>t</sub>²Ψ = C²Δ<sub>x</sub>Ψ + Σ<sub>i</sub> v<sub>i</sub>²Δ<sub>i</sub>Ψ &nbsp;⟹&nbsp; Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C<sub>2</sub>(a,b)r<sub>C</sub>², &nbsp; r<sub>i</sub> = v<sub>i</sub>/R<sub>i</sub>; &nbsp; with momentum k: ω² = Ω² + C²|k|²</div>
+</div>
+<div class="prem">
+<h4>2. A winding is read as charge</h4>
+<p>This is what makes a winding an electric charge; every charge row rests on it (or on one common phase connection, 2.1's “Independent check”, itself an input). It doesn't put in the thirds (h<sub>E</sub> does). 2.1: “A charge reading depends only on the total winding and adds under this composition.”</p>
+<div class="m">q(m + n) = q(m) + q(n) &nbsp;⟹&nbsp; q(n) = n q(1)</div>
+</div>
+<div class="prem">
+<h4>3. The electron is at winding −3</h4>
+<p>This puts in that the electron has the least winding with no colour, so charges with no colour step by e (with the electron at −6 they would step by e/2). 2.1: “Use the electron charge −e as the reference for n = −3, the first negative color-singlet winding.” And: “Identifying the electron’s complete wave is a separate question in 2.2.” So it rests on gap 4.</p>
+<div class="m">−3q(1) = −e &nbsp;⟹&nbsp; q(n) = ne/3, &nbsp; q(1) = 5.34058878 × 10<sup>−20</sup> C exactly (e = 1.602176634 × 10<sup>−19</sup> C)</div>
+</div>
+<div class="prem">
+<h4>4. The electron's phase ζ</h4>
+<p>A spin-½ wave with no colour fails both ordinary rows. A wave that picks up the phase ζ under spin's linked turn passes, at n = −3. 2.2 adds it as a premise ("additional premise"), for the electron. It also keeps the charge phase 1; with another charge phase, a wave with no colour would sit off whole units. 2.2: “Keep the charge phase 1.” “These labels also fit heavier leptons.” 2.4: “The geometry permits other phases too.”</p>
+<div class="m">ψ(gh) = χ(h)ψ(g), &nbsp; χ(h<sub>E</sub><sup>p</sup>h<sub>S</sub><sup>r</sup>) = ζ<sup>r</sup> (charge phase 1, spin phase ζ); &nbsp; ψ<sub>η</sub>(g) = exp(−3iθ<sub>E</sub>) η<sup>T</sup>ε S e<sub>+</sub>, &nbsp; κ = +1</div>
+</div>
+<div class="prem">
+<h4>5. The charge source adds the shares of action, each times its winding</h4>
+<p>It makes a standing pair on the charge circle neutral. 2.1: “Equal shares cancel exactly in this signed source.” Your words (msg_926) point the same way: “We showed that the two charges cancel, and it's incredibly elegant how they cancel.”</p>
+<div class="m">q<sub>source</sub> = (e/3ℏ) Σ<sub>m</sub> m Q<sub>m</sub>; &nbsp; Q<sub>n</sub> = Q<sub>−n</sub> ⟹ q<sub>source</sub> = 0</div>
+</div>
+<div class="prem">
+<h4>6. What "standing" means for a charged particle</h4>
+<p>2.4: “If C3 requires equal opposite windings on the charge circle itself, every such pair loses its signed electric source.” The pages' charged particle is a single winding, with its standing nodes on another coordinate. See point 1 below.</p>
+<div class="m">a definite winding: |Y<sub>n</sub>| = 1 everywhere on the circle</div>
+</div>
+
+<h3>What changed since the last list</h3>
+<div class="prem">
+<p><b>Closed, as a specification.</b> Which turns are linked (the old gap 3): 1.1 now names h<sub>E</sub> and h<sub>S</sub> and the side they act on, so colour's linked turn is its centre ζI<sub>3</sub>. Nothing derives that choice (short answer 1). The two rows to check (±κ on 2.2, ±μ on 2.3) are corrected.</p>
+<p><b>Closed in part.</b> One wave speed (the old gap 1): there are three speeds now, and one speed is a test; the equation itself is still a premise (gap 1). A winding is charge in units of e/3 (the old gap 2): now two premises, the reading (gap 2) and the electron's place (gap 3); the unit is on 1.5 ("Electric scale").</p>
+<p><b>New premises.</b> The charge source (gap 5), the electron's phase (gap 4), and what standing means (gap 6).</p>
+</div>
+
+<h3>From Section 1 (not gaps here)</h3>
+<div class="prem">
+<p>P1: the groups, the metric, h<sub>E</sub> and h<sub>S</sub>, and an ordinary wave unchanged by them. G1 and G2: the packet's action and its shares, used by gap 5. C3 and C4 of the Collapse: the odds of a sign at one grain. Energy from action, E = ΩQ = Nhf: Section 1's gap 2; no charge, third or frequency here rests on it, and the Lean takes E = ΩQ as a hypothesis.</p>
+<div class="m">Ψ(gh) = Ψ(g) (h ∈ H = ⟨h<sub>E</sub>, h<sub>S</sub>⟩ ≅ ℤ<sub>3</sub> × ℤ<sub>3</sub>); &nbsp; Q = Nℏ; &nbsp; P(±n) = Q<sub>±</sub>/ℏ</div>
+</div>
+
+<h3>Commonly accepted physics, mathematics or wording (not gaps)</h3>
+<div class="prem">
+<p>The SI's numbers and 1.5's units (no row here uses the mass unit). Spin turns x, y and z, with J<sub>z</sub> = ℏm<sub>L</sub>: commonly accepted; no charge or frequency rests on it, though reading the electron's j = ½ as its observed spin uses it. Mathematics: windings, the Casimir, the spin labels, the values of C<sub>8</sub>, the standing profile (a definition), and, given one common phase connection (2.1's input, a cross-check of gap 2), the step that forces g<sub>n</sub> = n. Wording: ζ or ζ<sup>−1</sup> for colour's turn (1.1's orientation check).</p>
+<div class="m">Y<sub>m</sub>Y<sub>n</sub> = Y<sub>m+n</sub>; &nbsp; C<sub>2</sub>(a,b) = (a² + ab + b² + 3a + 3b)/3; &nbsp; one B for every n, D<sub>n</sub> = d − ig<sub>n</sub>B, D<sub>n</sub>′ψ<sub>n</sub>′ = e<sup>inα</sup>D<sub>n</sub>ψ<sub>n</sub> for every α ⟹ g<sub>n</sub> = n</div>
+</div>
+
+<h3>Numbers still to fix (not gaps)</h3>
+<div class="prem">
+<p>Three measured frequencies fix speed over radius on each space; the mixed triplet then checks D1, with nothing left to fix. The radii come from L<sub>E</sub> and the two linked lengths (1.1), and the speeds from both. Equal speeds are a test, not a premise; 2.4's "An extra symmetry" would give them, and v = C. Your hint on the speed (msg_860): “My intuition is that the wave is vibrating at a speed of C, but this is just a guess.” The charge unit q(1) = e/3 is fixed by e, given gaps 2 and 3.</p>
+<div class="m">r<sub>E</sub> = A/3, &nbsp; r<sub>S</sub> = B/√2, &nbsp; r<sub>C</sub> = D/√3 &nbsp;⟹&nbsp; M² = A²/9 + 3B²/8 + 4D²/9; &nbsp; equal speeds: R<sub>E</sub>A/3 = R<sub>S</sub>B/√2 = R<sub>C</sub>D/√3</div>
+</div>
+
+<h3>On all 16 directions</h3>
+<div class="prem">
+<p>Written on all 16: the Lean's T1, T2 and W0 (the linked turns leave x, y, z and ct alone), the labels and their conditions, each internal wavelength at every point, D1 and ω² = Ω² + C²|k|². A case of it: D1 is written on flat space with constant radii, and the tables are at k = 0. Written on fewer: the charge rows use the circle's shares only (16 D needs a packet whose shares vary over x, y, z and ct, 1.2 §9), and the electron's wave is written on the internal directions only.</p>
+</div>
+
+<h3>For you</h3>
+<div class="prem">
+<p><b>1. Standing waves.</b> Your words (msg_865): “we need a standing wave in all internal dimensions, and it can't interfere with itself in the past and future. There's a (very unlikely) chance that a pattern in a single dimension or space (a subset of the full standing wave) can exist if and only iff it's part of a larger standing wave (frequency components cancel in that one wave but are carried by other internal spaces), but it doubt it. But, we need to allow for this idea.” And (msg_1512), on the reading of it: “Yeah, a b and c seem right to me.” And (msg_1917): “I think that the realization is that if it's not a standing wave, it interfeces with itself and doesn't exist.” 2.1: “This stronger standing-wave rule would exclude this explanation of a charged particle.” The pages' charged particle doesn't stand on the charge circle itself; it falls only under the case you allowed and doubted. It rests on gaps 4, 5 and 6.</p>
+<p><b>2.</b> 2.4's "Measured charge · Fixed calibration" rests on its "Electron candidate · Conditional" (gaps 3 and 4). 2.4's row says: “This fixes the unit while leaving the electron’s full wave profile to be identified.” It doesn't point to the Electron candidate row or to that row's "Conditional".</p>
+<p><b>3. A definition to check (rule 15).</b> The Lean's chargeOf, q = n·e/3, holds the form of a relation; it rests on gaps 2 and 3. The file numbers windings the other way round, so chargeOf reads the electron as +e; 2.5 now says so. No proof is affected.</p>
+</div>
+<p class="todo">The tables below this list are the page's own.</p>
+</section>
+<p class="lead">The linked turns fix which modes fit. A wave law sets their frequencies. The model fixes the electric scale at e/3 per winding.</p><table class="obj ledger"><thead><tr><th scope="col">Original question</th><th scope="col">What the three specifications establish</th></tr></thead><tbody>
 <tr><td>No gap<br><span class="flag fixed">Derived</span></td><td>Integer winding, the spin weights and the color spectrum are mathematics once the groups and generator scales are fixed. The standing-pair rule defines a profile. Its application to every particle would be an extra premise.</td></tr>
 <tr><td><a href="../lean-proofs/schrodinger-derivation.html#D1">1 · One wave speed</a><br><span class="flag input">Conditional</span></td><td>One free action now gives the wave equations and all three frequency terms. Different speeds still respect the linked turns and conserve energy. A universal speed needs more physics.</td></tr>
 <tr><td><a href="charge.html#calibration">2 · Measured charge</a><br><span class="flag input">Fixed calibration</span></td><td>The electron charge −e sets the reference at n = −3. With additive winding readout, q(n) = ne/3. This fixes the unit while leaving the electron’s full wave profile to be identified.</td></tr>

@@ -166,8 +166,9 @@ main .experiment .obj{margin-bottom:10px}
 <li aria-current="page"><span class="n">1.1</span><span class="t">The Geometry</span></li>
 <li><span class="n">1.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a></li>
 <li><span class="n">1.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
-<li><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
-<li><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></details>
 <details class="view"><summary>Narrative</summary><ol>
 <li><span class="n">1.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">A particle takes all possible paths</a></li>
@@ -217,19 +218,23 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Local orthonormal frame</td><td>Angles 90° &nbsp;·&nbsp; axis scales 1 ∶ 1 ∶ 1</td></tr>
 <tr><td>Minimum displacement</td><td>Infimum 0 in a smooth chart. A positive step needs a restriction on allowed states.</td></tr>
 <tr><td>Extent and curvature</td><td>Unspecified globally. Both flat ℝ³ and a periodic flat box have this local frame.</td></tr>
-<tr><td>Free calculation in <a href="schrodinger-derivation.html">1.4</a></td><td>Flat ℝ³ or a periodic box. A boundary requires its own conditions.</td></tr>
+<tr><td>Free calculation in <a href="schrodinger-derivation.html">1.5</a></td><td>Flat ℝ³ or a periodic box. A boundary requires its own conditions.</td></tr>
 </tbody></table>
 <h2 id="when">2. When — M₁</h2>
 <table class="obj "><thead><tr><th scope="col">Quantity</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Time dimensions</td><td>1 &nbsp;·&nbsp; X⁰ = Ct</td></tr>
 <tr><td>Speed of light</td><td>C = 299,792,458 m/s</td></tr>
+<tr id="P2"><td>P2 · Fundamental axiom</td><td>In any unit direction of the 15-dimensional product metric, a free wavefront travels locally at C. This includes the 3 spatial and 12 internal directions.</td></tr>
+<tr><td>Characteristic path</td><td>dℓ² = dℓ<sub>x</sub>² + dℓ<sub>E</sub>² + dℓ<sub>S</sub>² + dℓ<sub>C</sub>² = C² dt² in a local orthonormal frame.</td></tr>
+<tr><td>Spatial projection</td><td>0 ≤ dℓ<sub>x</sub>/dt ≤ C for dt &gt; 0. The full speed is C even when the spatial projection vanishes.</td></tr>
+<tr><td>From speed to frequency</td><td><a href="schrodinger-derivation.html#D1">D1</a> supplies the free dynamics. See <a href="geometry-fixing.html">how to fix the geometric scales</a>.</td></tr>
 <tr><td>Minimum interval</td><td>Infimum 0 for continuous t. A collapse interval depends on <a href="11.3_the_collapse.html">the trigger</a>.</td></tr>
 <tr><td>Maximum extent</td><td>Unbounded in the full time-line model. An observable domain needs a boundary.</td></tr>
 </tbody></table>
 <h2 id="charge">3. Charge — U(1) ≅ S¹</h2>
 <table class="obj "><thead><tr><th scope="col">Circle</th><th scope="col">One dimension</th></tr></thead><tbody>
 <tr><td>Coordinate</td><td>z = exp(iθ<sub>E</sub>), &nbsp; 0 ≤ θ<sub>E</sub> &lt; 2π</td></tr>
-<tr><td>Radius</td><td>R<sub>E</sub> &gt; 0 &nbsp;·&nbsp; length to measure</td></tr>
+<tr><td>Radius</td><td>R<sub>E</sub> = 3L₀ &nbsp;·&nbsp; <a href="geometry-fixing.html#lengths">U2 reference</a> &nbsp;·&nbsp; SI length to measure</td></tr>
 <tr><td>Metric</td><td>dℓ² = R<sub>E</sub>² dθ<sub>E</sub>²</td></tr>
 <tr><td>Full turn</td><td>2π &nbsp;·&nbsp; L<sub>E</sub> = 2πR<sub>E</sub></td></tr>
 <tr><td>Linked third</td><td>120° &nbsp;·&nbsp; L<sub>E</sub>/3 &nbsp;·&nbsp; <a href="../internal-spaces/charge.html">winding and calibration</a></td></tr>
@@ -293,12 +298,12 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>All three &nbsp; (1,1,−1)</td><td>√(1 + 4s² + 12u²)/3</td><td>1.374369</td></tr>
 </tbody></table>
 <table class="obj "><thead><tr><th scope="col">Recovering the scales</th><th scope="col">Three independent lengths</th></tr></thead><tbody>
-<tr><td>One reference length</td><td>R<sub>E</sub> = L<sub>E</sub>/(2π). Equal radii in the last column are an example.</td></tr>
-<tr><td>Two linked paths</td><td>A = ℓ<sub>E+S</sub>/L<sub>E</sub>, &nbsp; B = ℓ<sub>E+C</sub>/L<sub>E</sub></td></tr>
-<tr><td>Unique positive ratios</td><td>s = √(9A² − 1)/2, &nbsp; u = √((9B² − 1)/12) &nbsp;·&nbsp; A, B &gt; ⅓</td></tr>
-<tr><td>Independent check</td><td>(ℓ<sub>all</sub>/L<sub>E</sub>)² = A² + B² − 1/9. A discrepancy rules out this path and metric assignment.</td></tr>
+<tr><td>One reference length</td><td>L<sub>E</sub> = 3λ<sub>ref</sub> &nbsp;·&nbsp; R<sub>E</sub> = L<sub>E</sub>/(2π) = 3L₀. Equal scales in the last column are an example.</td></tr>
+<tr><td>Two linked paths</td><td>α = ℓ<sub>E+S</sub>/L<sub>E</sub>, &nbsp; δ = ℓ<sub>E+C</sub>/L<sub>E</sub></td></tr>
+<tr><td>Unique positive ratios</td><td>s = √(9α² − 1)/2, &nbsp; u = √((9δ² − 1)/12) &nbsp;·&nbsp; α, δ &gt; ⅓</td></tr>
+<tr><td>Independent check</td><td>(ℓ<sub>all</sub>/L<sub>E</sub>)² = α² + δ² − 1/9. A discrepancy rules out this path and metric assignment.</td></tr>
 </tbody></table>
-<div class="trail"><a href="our-geometry-premises.html">1.5 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
+<div class="trail"><a href="our-geometry-premises.html">1.6 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

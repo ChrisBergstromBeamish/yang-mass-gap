@@ -61,9 +61,11 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 
 1.3. **The Collapse.** The Collapse: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html).
 
-1.4. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
+1.4. **Fixing the Geometry.** Fixing the Geometry: the anchors and values of its three internal scales. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/geometry-fixing.html).
 
-1.5. **Premises.** The premises of the Geometry, Granularity and the Collapse, each in plain words with its math, and the fundamental units of measurement. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html).
+1.5. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
+
+1.6. **Premises.** The premises of the Geometry, Granularity and the Collapse, each in plain words with its math, and the fundamental units of measurement. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html).
 
 ## Section 2: Internal Spaces
 

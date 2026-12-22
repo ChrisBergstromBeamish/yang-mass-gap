@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1.4 Schrödinger Derivation</title>
+<title>1.5 Schrödinger Derivation</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--line:#d9d5cb;--card:#ffffff;--accent:#1f4e79;
 --def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
@@ -237,8 +237,9 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
 <li><span class="n">1.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a></li>
 <li><span class="n">1.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
-<li aria-current="page"><span class="n">1.4</span><span class="t">Schrödinger Derivation</span></li>
-<li><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li aria-current="page"><span class="n">1.5</span><span class="t">Schrödinger Derivation</span></li>
+<li><span class="n">1.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></details>
 <details class="view"><summary>Narrative</summary><ol>
 <li><span class="n">1.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">A particle takes all possible paths</a></li>
@@ -282,31 +283,35 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">3.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html">The Antimatter Test</a></li>
 </ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-3-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></div></aside>
 <main>
-<p class="kicker">Section 1.4 · Our Geometry</p>
+<p class="kicker">Section 1.5 · Our Geometry</p>
 <h2 id="top">The Schrödinger equation and the overlap of two waves</h2>
 <p class="lead">Which energy sets the spreading rate of a slow wave packet? Under the free wave law below, the coefficient depends on the rest frequency of its internal mode.</p>
 <p>The <a href="#D1">wave calculation</a> gives an approximation with an error bound. The <a href="#check">path calculation</a> gives an exact equation under different assumptions. Its <a href="#lean">Lean proof</a> also covers the overlap of two specified radial waves.</p>
 
 <h2 id="D1">D1. The free wave law</h2>
-<p>Take real field components Φ(t, x, ξ) between updates. Here x is a point in three-dimensional space and ξ lies in the compact internal space of §1.1. Use a fixed product metric and its volume dν. The free action below specifies the dynamics assumed here.</p>
+<p>Between updates, take one real component Φ(t, x, ξ) on three-dimensional space and the fixed internal geometry of <a href="11.1_the_geometry.html">§1.1</a>. D1 assumes a local quadratic action in first derivatives, even under time reversal, with constant inertia ρ &gt; 0 and no potential. Independent components contribute by addition.</p>
 <div class="formula">
 <div>𝒮 = ∫ ℒ dt d³x dν</div>
-<div>ℒ = (ρ/2) [ |∂<sub>t</sub>Φ|² − C²|∇<sub>x</sub>Φ|² − ∑<sub>i</sub> v<sub>i</sub>²|∇<sub>i</sub>Φ|² ]</div>
+<div>ℒ = ½ρ |∂<sub>t</sub>Φ|² − ½ (∇Φ)<sup>T</sup>K ∇Φ</div>
 </div>
 <table><thead><tr><th scope="col">Quantity</th><th scope="col">Convention</th></tr></thead><tbody>
 <tr><td>Factors i</td><td>E, S, C for charge, spin and color. C without a subscript is the speed of light.</td></tr>
-<tr><td>Positive constants</td><td>Density ρ, generator scales R<sub>i</sub> and independent speeds v<sub>i</sub>. Each stiffness is ρv<sub>i</sub>².</td></tr>
+<tr><td>Metric</td><td>∇ collects all 15 physical derivatives in an orthonormal frame. The internal volume is dν and the scales R<sub>i</sub> are constant and positive.</td></tr>
+<tr><td>Stiffness K</td><td>Real symmetric positive definite matrix on the 15 gradient directions.</td></tr>
 <tr><td>Physical gradient ∇<sub>i</sub></td><td>Generator derivatives divided by R<sub>i</sub>. Each Δ<sub>i</sub> = div ∇<sub>i</sub> already includes 1/R<sub>i</sub>².</td></tr>
 </tbody></table>
-<h3 id="symmetry">Which symmetry would force one speed?</h3>
-<p>Consider one real component. Assume a local homogeneous quadratic law in first derivatives, constant coefficients, time reversal and independent orthogonal transformations of each factor’s gradient in an orthonormal frame. Exclude potentials and higher derivatives. Sign reversal of a gradient removes mixed terms. Rotations leave just a multiple of its squared length on each factor. Positive kinetic and gradient energies and a spatial wave speed C give D1.</p>
-<p>Now impose a stronger local rule. If a rotation can exchange any two unit gradient directions among all 15 spatial and internal directions without changing the cost, their coefficients must agree. This gives v<sub>E</sub> = v<sub>S</sub> = v<sub>C</sub> = C. The product metric allows independent coefficients. A change of coordinates by itself does not impose this physical symmetry.</p>
+<h3 id="symmetry">How P2 fixes the stiffness</h3>
+<p>At a point, freeze the coefficients. A local plane front with unit normal u has squared characteristic speed u<sup>T</sup>Ku/ρ by the principal part of the field equation. <a href="11.1_the_geometry.html#P2">Axiom P2</a> sets this speed to C in every direction. By scaling, F(w) = w<sup>T</sup>Kw = ρC²|w|² for every vector w.</p>
+<p>Polarization fixes even the mixed terms. For any vectors u and w,</p>
+<div class="formula">4u<sup>T</sup>Kw = F(u + w) − F(u − w) = 4ρC² u·w.</div>
+<p>Thus K = ρC²I₁₅. Substituting gives the free density</p>
+<div class="formula">ℒ = (ρ/2) [ |∂<sub>t</sub>Φ|² − C² (|∇<sub>x</sub>Φ|² + ∑<sub>i</sub> |∇<sub>i</sub>Φ|²) ].</div>
 <p>Vary Φ by a smooth test field u with the same returns and compact support in space and time. The internal space has no boundary. Integrating each derivative by parts gives</p>
 <div class="formula">
-<div>δ𝒮[u] = −ρ ∫ u · (∂<sub>t</sub>²Φ − C²Δ<sub>x</sub>Φ − ∑<sub>i</sub> v<sub>i</sub>²Δ<sub>i</sub>Φ) dt d³x dν.</div>
+<div>δ𝒮[u] = −ρ ∫ u · [∂<sub>t</sub>²Φ − C²(Δ<sub>x</sub>Φ + ∑<sub>i</sub> Δ<sub>i</sub>Φ)] dt d³x dν.</div>
 </div>
 <p>Stationarity for every u gives the wave equation</p>
-<div class="formula">∂<sub>t</sub>²Φ = C²Δ<sub>x</sub>Φ + ∑<sub>i</sub> v<sub>i</sub>²Δ<sub>i</sub>Φ.</div>
+<div class="formula">∂<sub>t</sub>²Φ = C²(Δ<sub>x</sub>Φ + ∑<sub>i</sub> Δ<sub>i</sub>Φ).</div>
 
 <h3>One frequency from twelve internal directions</h3>
 <p>Expand the field in simultaneous eigenmodes Y of the three commuting Laplacians. Products of group harmonics span the cover. Keeping the rows that pass the linked returns gives a basis on the quotient. A wave may contain many such terms.</p>
@@ -319,10 +324,13 @@ main .experiment .obj{margin-bottom:10px}
 <p class="note">For ordinary scalars under the right returns of §2, τ ≡ a − b, n ≡ κ ≡ −τ (mod 3), with κ = −2j, −2j + 2, …, 2j. A field with a prescribed return phase uses its own row test.</p>
 <p>Substitute Y(ξ) exp(i k·x − iωt) and take real parts for a real field. The three internal terms add in squared frequency.</p>
 <div class="formula">
-<div>Ω² = (n v<sub>E</sub>/R<sub>E</sub>)² + j(j + 1)(v<sub>S</sub>/R<sub>S</sub>)² + C₂(a, b)(v<sub>C</sub>/R<sub>C</sub>)²</div>
+<div>Ω² = C² [ n²/R<sub>E</sub>² + j(j + 1)/R<sub>S</sub>² + C₂(a, b)/R<sub>C</sub>² ]</div>
 <div>ω² = Ω² + C²|k|² &nbsp;·&nbsp; Ω ≥ 0 &nbsp;·&nbsp; f<sub>rest</sub> = Ω/(2π)</div>
 </div>
-<p class="note">A common speed v arises if the three stiffnesses are equal. Frequency data alone determine combinations of v<sub>i</sub>/R<sub>i</sub>.</p>
+<h3>Speed in ordinary space</h3>
+<p>For a fixed internal mode on the positive branch with ω &gt; 0, the spatial group speed is</p>
+<div class="formula">|∇<sub>k</sub>ω| = C²|k|/ω = C√(1 − Ω²/ω²) ≤ C.</div>
+<p>For Ω &gt; 0, the packet has zero group speed at k = 0. Its internal oscillation continues. For Ω = 0 and k ≠ 0 the spatial group speed is C. The radii enter the <a href="geometry-fixing.html">frequency calibration</a> separately.</p>
 
 <h3>From oscillator action to rest energy</h3>
 <p>Normalize one real mode in a periodic box. At positive frequency ω its amplitude q = A cos(ωt + φ) and momentum P = ρq̇ trace an ellipse. Its area divided by 2π is the oscillator action.</p>
@@ -385,20 +393,20 @@ main .experiment .obj{margin-bottom:10px}
 
 <h2 id="closes">What the calculation establishes</h2>
 <table><thead><tr><th scope="col">Result</th><th scope="col">Scope</th></tr></thead><tbody>
-<tr><td>Free wave law</td><td>D1 gives the joint dispersion. Its positive branch gives the finite-band bound above.</td></tr>
+<tr><td>Free wave law</td><td>P2 with D1 gives the joint dispersion. Its positive branch gives the finite-band bound above.</td></tr>
 <tr><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></td><td>For the stated radial waves the overlap has the required scaling and symmetry. The <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">gravity chain</a> uses differentiability to obtain the far-field offset limit and reflection symmetry to obtain zero offset at a shared center.</td></tr>
 <tr><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark matter</a></td><td>The same overlap premise follows if every fluctuation meets the path hypothesis. The chain retains its own definitions of observation and dark matter.</td></tr>
 </tbody></table>
 
 <h2 id="rests">What remains a premise</h2>
 <table><thead><tr><th scope="col">Calculation</th><th scope="col">Required input</th></tr></thead><tbody>
-<tr><td>Wave and packet</td><td>The D1 density, fixed scales, choice of branch and identification of oscillator action with G1.</td></tr>
+<tr><td>Wave and packet</td><td>The speed axiom P2, the D1 density, fixed scales, choice of branch and identification of oscillator action with G1.</td></tr>
 <tr><td>Paths</td><td>The short-step rule, finite-box energy assumptions, continuum limit, radial conditions and any match of γ to Ω.</td></tr>
 <tr><td>Overlap</td><td>A stationary center, squared amplitudes, volume weighting and the separate integrability requirements.</td></tr>
 </tbody></table>
 
 <h2 id="lean">The Lean proof chain</h2>
-<p>The declarations below cover the path calculation and overlap. The D1 variation, action identification, branch matching and envelope error bound are separate calculations on this page.</p>
+<p>The declarations below cover the path calculation and overlap. The P2 stiffness calculation, D1 variation, action identification, branch matching and envelope error bound are separate calculations on this page.</p>
 <div class="bar"><p class="note">Select a definition or theorem for its statement.</p>
 <div class="legend">
 <span class="badge b-def">definition</span>
@@ -542,7 +550,7 @@ main .experiment .obj{margin-bottom:10px}
 <p>Original build record · Lean v4.37.0-rc1 · four stages in <code>steps_as_built/</code>.</p>
 <p>Source SHA-256<br><code>e228a0a77a59463727344ef0957b375b07e30e3447e8f79fc2f6862296125c43</code></p>
 </div>
-<div class="trail"><a href="our-geometry-premises.html">1.5 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
+<div class="trail"><a href="our-geometry-premises.html">1.6 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
 </main>
 </div>
 

@@ -175,8 +175,9 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
 <li aria-current="page"><span class="n">1.2</span><span class="t">Granularity</span></li>
 <li><span class="n">1.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
-<li><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
-<li><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></details>
 <details class="view"><summary>Narrative</summary><ol>
 <li><span class="n">1.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">A particle takes all possible paths</a></li>
@@ -248,6 +249,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Gram matrix</td><td>K = U<sup>†</sup>U. For orthonormal profiles K = I.</td></tr>
 <tr><td>Norm</td><td>Q = ‖b‖² = z<sup>†</sup>Kz. Thus Q = 0 exactly when Uz = 0.</td></tr>
 <tr><td>Nonempty packet</td><td>b = √Q e<sup>−iχ</sup>c &nbsp;·&nbsp; c<sup>†</sup>c = 1 &nbsp;·&nbsp; 0 ≤ χ &lt; 2π</td></tr>
+<tr><td>Free rest mode · <a href="geometry-fixing.html#modes">P2 and D1</a></td><td>−Δ<sub>int</sub>Y = μY, &nbsp; μ &gt; 0 &nbsp;⟹&nbsp; Ω = C√μ. A single grain at the reference frequency has Ω = 1/T₀ and E = ℏ/T₀.</td></tr>
 <tr><td>One positive mode</td><td>For unit inertia and Ω &gt; 0, E = (p² + Ω²x²)/2. Choose b = (√Ω x + i p/√Ω)/√2.</td></tr>
 <tr><td>Energy bridge</td><td>|b|² = E/Ω = ∮p dx/(2π). Identifying this oscillator action with the packet action gives E = ΩQ = Nhf at one frequency.</td></tr>
 <tr><td>Several frequencies</td><td>For independent modes, E = Σ Ω<sub>r</sub>|b<sub>r</sub>|². Only Σ |b<sub>r</sub>|² is tested here.</td></tr>
@@ -267,7 +269,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Action form</td><td>Θ = −Im(b<sup>†</sup>db) = Q(dχ − a)</td></tr>
 <tr><td>Canonical two-form</td><td>−dΘ = −dQ ∧ dχ + dQ ∧ a + Q da</td></tr>
 <tr><td>Fixed action</td><td>dQ = 0 &nbsp;⟹&nbsp; −dΘ restricts to 𝒢<sub>Q</sub>.</td></tr>
-<tr><td>Winding check</td><td>For orthogonal parts c<sub>n</sub> → e<sup>inα</sup>c<sub>n</sub> in this phase convention, Q a(∂<sub>α</sub>) = Σ nQ<sub>n</sub>, with Q<sub>n</sub> = Q‖c<sub>n</sub>‖². See <a href="../internal-spaces/charge.html#calibration">electric calibration</a>.</td></tr>
+<tr><td>Winding check</td><td>For orthogonal parts c<sub>n</sub> → e<sup>inα</sup>c<sub>n</sub> in this phase convention, Q a(∂<sub>α</sub>) = Σ nQ<sub>n</sub>, with Q<sub>n</sub> = Q‖c<sub>n</sub>‖². See <a href="../internal-spaces/charge.html#calibration">U5 · charge per winding</a>.</td></tr>
 </tbody></table>
 <h2 id="two-mode">6. Elementary two-mode geometry</h2>
 <table class="obj"><thead><tr><th scope="col">Orthonormal A, B</th><th scope="col">Value</th></tr></thead><tbody>
@@ -312,8 +314,8 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Photon example</td><td>Assume two orthonormal physical polarizations at fixed momentum. §6 gives 𝒢<sub>Q</sub> = Q dp ∧ dφ. Fixed polarization gives zero on spacetime, even for Q = ℏ. The physical polarization map is an input.</td></tr>
 <tr><td>Other gauge waves</td><td>For a chosen orthonormal basis of physical modes, c<sub>r</sub> = √p<sub>r</sub> e<sup>iφᵣ</sup>, Σ p<sub>r</sub> = 1. Then 𝒢<sub>Q</sub> = Q Σ dp<sub>r</sub> ∧ dφ<sub>r</sub> locally. Removing gauge redundancy and fixing the field norm require the field law.</td></tr>
 </tbody></table>
-<p class="review">A positive minimum action leaves the wavelength, the frequency and the collapse interval free until another rule relates them to Q.</p>
-<div class="trail"><a href="our-geometry-premises.html">1.5 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
+<p class="review">G1 fixes the action step. The metric and free wave law set the mode frequencies. The event interval also depends on the trigger rate.</p>
+<div class="trail"><a href="our-geometry-premises.html">1.6 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

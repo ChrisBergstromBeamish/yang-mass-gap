@@ -224,25 +224,26 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.1</span><a href="../lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
 <li><span class="n">1.2</span><a href="../lean-proofs/11.2_granularity.html">Granularity</a></li>
 <li><span class="n">1.3</span><a href="../lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
-<li><span class="n">1.4</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
-<li><span class="n">1.5</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="../lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></div></aside><main>
 <header><div class="tag">Section 2.3 &nbsp;·&nbsp; Internal Spaces</div><h1>Color — Numerical Specification</h1></header>
 <div class="dm"><i>SU</i>(3) &nbsp;&nbsp; <i>L</i><sub>1–7</sub> = 4π<i>R</i><sub>C</sub> &nbsp;&nbsp; <i>L</i>₈ = 4π√3 <i>R</i><sub>C</sub></div>
 <h2 id="premises">1. Premises</h2>
 <h3>Fundamental Units of Measurement</h3><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Unit or reference</th></tr></thead><tbody>
 <tr><td>Speed</td><td>β = V/C &nbsp;·&nbsp; <span class="label">rest</span> 0 &nbsp;·&nbsp; <span class="label">light</span> |β| = 1</td></tr>
-<tr><td>Speed of light</td><td>C = 299,792,458 m/s</td></tr>
-<tr><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) &nbsp;·&nbsp; <span class="label">reference wave to measure</span></td></tr>
+<tr><td>Wave speed · <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>C = 299,792,458 m/s &nbsp;·&nbsp; all 15 spatial and internal directions</td></tr>
+<tr><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">charge pair ±3</a></td></tr>
 <tr><td>Time</td><td>T₀ = L₀/C</td></tr>
 <tr><td>Action</td><td>ℏ = h/(2π) &nbsp;·&nbsp; h = 6.62607015 × 10<sup>−34</sup> J s</td></tr>
 <tr><td>Energy</td><td>E₀ = ℏ/T₀</td></tr>
 <tr><td>Mass unit · conversion</td><td>M₀ = ℏ/(C L₀)</td></tr>
-<tr><td>Elementary charge</td><td>e = 1.602176634 × 10<sup>−19</sup> C</td></tr>
-<tr><td>Charge unit · <a href="charge.html#calibration">calibration</a></td><td>q<sub>∗</sub> = e/3 = 5.34058878 × 10<sup>−20</sup> C</td></tr>
+<tr><td>Charge unit · <a href="../lean-proofs/our-geometry-premises.html#units">U5</a></td><td>q₀ &gt; 0 per positive winding per grain &nbsp;·&nbsp; q(n) = n q₀</td></tr>
+<tr><td>SI conversion · <a href="charge.html#calibration">2.1</a></td><td>3q₀ ≔ e = 1.602176634 × 10<sup>−19</sup> C<br>q₀ = 5.34058878 × 10<sup>−20</sup> C</td></tr>
 </tbody></table><h2 id="geometry">2. Color — <span style="font-family:var(--serif)">SU(3)</span></h2><table class="obj"><thead><tr><th scope="col">Constant</th><th scope="col">Value</th></tr></thead><tbody>
 <tr><td>Dimensions</td><td>8 &nbsp;·&nbsp; <span class="label">2 diagonal</span> C₃, C₈</td></tr>
-<tr><td>Generator scale</td><td>R<sub>C</sub> &gt; 0 &nbsp;·&nbsp; <span class="label">to measure</span> (m)</td></tr>
+<tr><td>Generator scale</td><td>R<sub>C</sub> = 3uL₀ &nbsp;·&nbsp; u = R<sub>C</sub>/R<sub>E</sub> &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">SI length to measure</a></td></tr>
 <tr><td>Gell-Mann generators</td><td>C<sub>i</sub> = λ<sub>i</sub>/2, &nbsp; 2 tr(C<sub>i</sub>C<sub>j</sub>) = δ<sub>ij</sub></td></tr>
 <tr><td>Center, order 3</td><td>{I₃, ζI₃, ζ²I₃}, &nbsp; ζ&nbsp;=&nbsp;exp(2πi/3)</td></tr>
 <tr><td>Linked return on&nbsp;C₈</td><td>ℓ/L₈ = 1/3, &nbsp; α&nbsp;=&nbsp;4π√3/3</td></tr>
@@ -269,18 +270,18 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Winding and right spin</td><td>n ∈ ℤ, &nbsp; κ = 2m<sub>R</sub> ∈ {−2j, −2j + 2, …, 2j}</td></tr>
 <tr><td>Right phases on h<sub>E</sub>, h<sub>S</sub></td><td>ζ<sup>n + τ</sup> = ζ<sup>κ + τ</sup> = 1</td></tr>
 <tr><td>Both returns</td><td>n ≡ κ ≡ −τ (mod&nbsp;3)</td></tr>
-<tr><td><a href="charge.html#calibration">Charge calibration</a> · one grain</td><td>q = ne/3 &nbsp;⇒&nbsp; q/e ∈ ℤ − τ/3</td></tr>
+<tr><td><a href="charge.html#calibration">U5</a> · one grain</td><td>q = n q₀ &nbsp;⇒&nbsp; q/e ∈ ℤ − τ/3</td></tr>
 <tr><td>Color alone</td><td>n = j = κ = 0, &nbsp; τ ≡ 0 (mod&nbsp;3)</td></tr>
 <tr><td>Triplet (1, 0), j = ½</td><td>τ = 1, &nbsp; κ = −1, &nbsp; n ∈ −1 + 3ℤ</td></tr>
 <tr><td>Antitriplet (0, 1), j = ½</td><td>τ = −1, &nbsp; κ = 1, &nbsp; n ∈ 1 + 3ℤ</td></tr>
 </tbody></table>
-<table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Constant radii and positive speeds</th></tr></thead><tbody>
-<tr><td>Wave law · premise</td><td>∂<sub>t</sub>²Ψ = C²Δ<sub>x</sub>Ψ + Σᵢ vᵢ² ΔᵢΨ &nbsp;·&nbsp; Δᵢ ≤ 0 includes the inverse squared radius</td></tr>
+<table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Fixed radii and common speed C</th></tr></thead><tbody>
+<tr><td>Free wave law · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> + <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ)Ψ &nbsp;·&nbsp; Δᵢ ≤ 0 includes Rᵢ<sup>−2</sup></td></tr>
 <tr><td>Joint basis</td><td>The three Laplacians commute and respect both turns. Products span the modes. A sum can mix them.</td></tr>
-<tr><td>Angular scales</td><td>rᵢ = vᵢ/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; each ratio to measure</td></tr>
+<tr><td>Angular scales</td><td>rᵢ = C/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html">radius calibration</a></td></tr>
 <tr><td>At rest, Ω = 2πf</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>²</td></tr>
 <tr><td>Color Casimir</td><td>C₂(a,b) = (a² + ab + b² + 3a + 3b)/3</td></tr>
-<tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|² &nbsp;·&nbsp; <a href="premises.html#wave-test">test for equal speeds</a></td></tr>
+<tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|²</td></tr>
 </tbody></table>
 
 <table class="obj"><thead><tr><th scope="col">Color modes</th><th scope="col">Value at rest</th></tr></thead><tbody>
@@ -288,8 +289,8 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Path wavelength, μ ≠ 0</td><td>λ<sub>μ</sub> = 2πR<sub>C</sub>/|μ|</td></tr>
 <tr><td>Octet λ, μ ≠ 0</td><td><span class="label">C₁–C₇</span> &nbsp; L<sub>i</sub>, L<sub>i</sub>/2 &nbsp;·&nbsp; <span class="label">C₈</span> &nbsp; L₈/3</td></tr>
 <tr><td>Quadratic Casimir</td><td><i>C</i>₂(a, b) = (a² + ab + b² + 3a + 3b)/3</td></tr>
-<tr><td>Color frequency term</td><td>f<sub>C</sub> = F<sub>C</sub>√<i>C</i>₂, &nbsp; F<sub>C</sub> = v<sub>C</sub>/(2πR<sub>C</sub>)</td></tr>
-<tr><td>Effective wavelength · color only</td><td>λ<sub>eff</sub> = v<sub>C</sub>/f<sub>C</sub> = 2πR<sub>C</sub>/√<i>C</i>₂ &nbsp; (<i>C</i>₂ &gt; 0)</td></tr>
+<tr><td>Color frequency term</td><td>f<sub>C</sub> = F<sub>C</sub>√<i>C</i>₂, &nbsp; F<sub>C</sub> = C/(2πR<sub>C</sub>)</td></tr>
+<tr><td>Effective wavelength · color only</td><td>λ<sub>eff</sub> = C/f<sub>C</sub> = 2πR<sub>C</sub>/√<i>C</i>₂ &nbsp; (<i>C</i>₂ &gt; 0)</td></tr>
 <tr><td>Triplet contribution</td><td><i>C</i>₂(1, 0) = 4/3, &nbsp; f<sub>C</sub> = 2F<sub>C</sub>/√3</td></tr>
 </tbody></table>
 <table class="obj spec"><thead><tr><th scope="col">Color only</th><th scope="col">(a, b)</th><th scope="col">λ<sub>eff</sub>/(2πR<sub>C</sub>)</th><th scope="col">f/F<sub>C</sub></th></tr></thead><tbody>
@@ -310,10 +311,10 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Triplet (1, 0)</td><td>w ∈ {−2, 1} &nbsp;·&nbsp; <span class="label">no opposite pair</span></td></tr>
 <tr><td>Decuplet (3, 0)</td><td>w ∈ {−6, −3, 0, 3} &nbsp;·&nbsp; <span class="label">paired</span> ±3</td></tr>
 </tbody></table>
-<table class="obj"><thead><tr><th scope="col">Linked partners</th><th scope="col">Labels and calibrated charges</th></tr></thead><tbody>
-<tr><td>Within one representation</td><td>μ ↦ −μ, &nbsp; n, κ, τ <span class="label">fixed</span> &nbsp;·&nbsp; one grain reads ne/3 when both parts have winding n</td></tr>
+<table class="obj"><thead><tr><th scope="col">Linked partners</th><th scope="col">Labels and charges per grain</th></tr></thead><tbody>
+<tr><td>Within one representation</td><td>μ ↦ −μ, &nbsp; n, κ, τ <span class="label">fixed</span> &nbsp;·&nbsp; one grain reads n q₀ when both parts have winding n</td></tr>
 <tr><td>Conjugate representation</td><td>(a, b, μ, τ) ↦ (b, a, −μ, −τ)</td></tr>
-<tr><td>Conjugate at fixed n and κ</td><td><span class="label">iff</span> τ ≡ 0 (mod&nbsp;3) &nbsp;·&nbsp; n, κ ∈ 3ℤ, &nbsp; q ∈ eℤ</td></tr>
+<tr><td>Conjugate at fixed n and κ</td><td><span class="label">iff</span> τ ≡ 0 (mod&nbsp;3) &nbsp;·&nbsp; n, κ ∈ 3ℤ, &nbsp; q ∈ 3q₀ℤ = eℤ</td></tr>
 <tr><td>Conjugate labels, same f</td><td>(n, j, κ) ↦ (−n, j, −κ), &nbsp; q ↦ −q</td></tr>
 </tbody></table>
 <table class="obj"><thead><tr><th scope="col">Packet rule</th><th scope="col">Value</th></tr></thead><tbody>
@@ -327,7 +328,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Equal orthogonal parts</td><td>N = 1 ⇒ Q₊ = Q₋ = ℏ/2</td></tr>
 <tr><td>One frequency Ω &gt; 0</td><td>If Q is oscillator action, E = ΩQ = Nhf. For several frequencies use E = Σᵣ ΩᵣQᵣ in independent modes.</td></tr>
 </tbody></table>
-<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.5 &nbsp; Our Geometry</a></div>
+<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

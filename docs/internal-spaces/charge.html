@@ -221,24 +221,25 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.1</span><a href="../lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
 <li><span class="n">1.2</span><a href="../lean-proofs/11.2_granularity.html">Granularity</a></li>
 <li><span class="n">1.3</span><a href="../lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
-<li><span class="n">1.4</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
-<li><span class="n">1.5</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="../lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></div></aside><main>
 <header><div class="tag">Section 2.1 &nbsp;·&nbsp; Internal Spaces</div><h1>Charge — Numerical Specification</h1></header><div class="dm">U(1) ≅ S¹ &nbsp;&nbsp; L<sub>E</sub> = 2πR<sub>E</sub></div><h2 id="premises">1. Premises</h2>
 <h3>Fundamental Units of Measurement</h3><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Unit or reference</th></tr></thead><tbody>
 <tr><td>Speed</td><td>β = V/C &nbsp;·&nbsp; <span class="label">rest</span> 0 &nbsp;·&nbsp; <span class="label">light</span> |β| = 1</td></tr>
-<tr><td>Speed of light</td><td>C = 299,792,458 m/s</td></tr>
-<tr><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) &nbsp;·&nbsp; <span class="label">reference wave to measure</span></td></tr>
+<tr><td>Wave speed · <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>C = 299,792,458 m/s &nbsp;·&nbsp; all 15 spatial and internal directions</td></tr>
+<tr><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">charge pair ±3</a></td></tr>
 <tr><td>Time</td><td>T₀ = L₀/C</td></tr>
 <tr><td>Action</td><td>ℏ = h/(2π) &nbsp;·&nbsp; h = 6.62607015 × 10<sup>−34</sup> J s</td></tr>
 <tr><td>Energy</td><td>E₀ = ℏ/T₀</td></tr>
 <tr><td>Mass unit · conversion</td><td>M₀ = ℏ/(C L₀)</td></tr>
-<tr><td>Elementary charge</td><td>e = 1.602176634 × 10<sup>−19</sup> C</td></tr>
-<tr><td>Charge unit · <a href="charge.html#calibration">calibration</a></td><td>q<sub>∗</sub> = e/3 = 5.34058878 × 10<sup>−20</sup> C</td></tr>
+<tr><td>Charge unit · <a href="../lean-proofs/our-geometry-premises.html#units">U5</a></td><td>q₀ &gt; 0 per positive winding per grain &nbsp;·&nbsp; q(n) = n q₀</td></tr>
+<tr><td>SI conversion · <a href="charge.html#calibration">2.1</a></td><td>3q₀ ≔ e = 1.602176634 × 10<sup>−19</sup> C<br>q₀ = 5.34058878 × 10<sup>−20</sup> C</td></tr>
 </tbody></table><h2 id="geometry">2. Charge — <span style="font-family:var(--serif)">U(1) ≅ S¹</span></h2><table class="obj"><thead><tr><th scope="col">Constant</th><th scope="col">Value</th></tr></thead><tbody>
 <tr><td>Dimensions</td><td>1</td></tr>
 <tr><td>Angular coordinate</td><td>0 ≤ θ &lt; 2π</td></tr>
-<tr><td>Radius</td><td>R<sub>E</sub> &gt; 0 &nbsp;·&nbsp; <span class="label">to measure</span> (m)</td></tr>
+<tr><td>Radius</td><td>R<sub>E</sub> = 3L₀ &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">SI length to measure</a></td></tr>
 <tr><td>Line element</td><td>dℓ² = R<sub>E</sub>² dθ²</td></tr>
 <tr><td>Return angle</td><td>2π = 360°</td></tr>
 <tr><td>Circumference</td><td>L<sub>E</sub> = 2πR<sub>E</sub></td></tr>
@@ -264,19 +265,21 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Charge alone</td><td>j = 0, &nbsp; (a,b) = (0,0) ⇒ n ∈ 3ℤ</td></tr>
 <tr><td>Wavelength on the circle</td><td>λₙ = L<sub>E</sub>/|n| for n ≠ 0 &nbsp;·&nbsp; constant at n = 0</td></tr>
 </tbody></table>
-<h3 id="calibration">Fixed electromagnetic calibration</h3><table class="obj "><thead><tr><th scope="col">Step</th><th scope="col">One grain in a definite winding</th></tr></thead><tbody>
-<tr><td>Composition</td><td>YₘYₙ = Y<sub>m+n</sub>. Winding weights add under the product.</td></tr>
-<tr><td>Detector premise</td><td>A charge reading depends only on the total winding and adds under this composition.</td></tr>
-<tr><td>Derived linear rule</td><td>q(m+n) = q(m) + q(n) ⇒ q(0) = 0, q(−n) = −q(n), q(n) = n q(1).</td></tr>
-<tr><td>Calibration · fixed</td><td>Use the electron charge −e as the reference for n = −3, the first negative color-singlet winding. Thus −3q(1) = −e and q(n) = ne/3.</td></tr>
-<tr><td>One winding unit</td><td>q(1) = 5.34058878 × 10<sup>−20</sup> C exactly. This sets the charge scale. Identifying the electron’s complete wave is a separate question in <a href="spin.html#electron">2.2</a>.</td></tr>
-</tbody></table>
+<h3 id="calibration">U5 · Charge from winding</h3><table class="obj"><thead><tr><th scope="col">Linked scalar modes</th><th scope="col">One grain with definite winding</th></tr></thead><tbody>
+<tr><td>One winding</td><td>z = exp(iθ<sub>E</sub>), &nbsp; F₋ = z⁻¹ S₂₂ (U<sub>C</sub>)₁₁<br>n = −1, &nbsp; j = ½, &nbsp; κ = −1, &nbsp; τ = 1</td></tr>
+<tr><td>Both turns cancel</td><td>h<sub>E</sub> gives ζ⁻¹ · 1 · ζ = 1<br>h<sub>S</sub> gives 1 · ζ⁻¹ · ζ = 1</td></tr>
+<tr><td>Every integer occurs</td><td>F₋(1,I₂,I₃) = 1. Its conjugate F₊ has n = +1. Multiplying 1, F₋ or F₊ by z<sup>3m</sup> gives 3m, 3m − 1 or 3m + 1 for m ∈ ℤ.</td></tr>
+<tr><td>Unit · <a href="../lean-proofs/our-geometry-premises.html#units">U5</a></td><td>Choose the positive orientation and assign q₀ to one positive winding.</td></tr>
+<tr><td>Additive readout · premise</td><td>YₘYₙ = Y<sub>m+n</sub>. Assume the charge reading depends only on the total winding and adds under this composition.</td></tr>
+<tr><td>Linear rule</td><td>q(m+n) = q(m) + q(n) ⇒ q(0) = 0, q(−n) = −q(n), q(n) = n q₀.</td></tr>
+<tr><td>Color-singlet step</td><td>τ = 0 forces n ∈ 3ℤ. The mode z³ passes both turns, so the smallest positive step in that sector is 3q₀.</td></tr>
+<tr><td>SI convention</td><td>Set 3q₀ ≔ e. Then q₀ = e/3 = 5.34058878 × 10<sup>−20</sup> C exactly. This choice requires no particle assignment.</td></tr></tbody></table>
 <details class="proof"><summary>Why a common phase connection would read n</summary><table class="obj "><thead><tr><th scope="col">Independent check</th><th scope="col">One possible coupling</th></tr></thead><tbody>
 <tr><td>Local change of phase</td><td>Under a change α(X) of the electric phase at each spacetime point, take ψₙ′ = exp(inα)ψₙ.</td></tr>
 <tr><td>One connection · input</td><td>Use the same comparison field B for every mode, B′ = B + dα. Write Dₙ = d − igₙB. The coefficient gₙ is unknown.</td></tr>
 <tr><td>Differentiate</td><td>Dₙ′ψₙ′ = exp(inα)[Dₙψₙ + i(n − gₙ)ψₙ dα].</td></tr>
 <tr><td>Covariance</td><td>Requiring the derivative to acquire just the same phase for all α forces gₙ = n. Thus a common connection would fix relative couplings without assuming additivity.</td></tr>
-<tr><td>Physical question</td><td>Does the measured electromagnetic field implement this comparison? The calibration gives q = (e/3)gₙ. The identification of B with the physical field is a separate test.</td></tr>
+<tr><td>Physical test</td><td>U5 gives q = q₀gₙ. Identifying B with the measured electromagnetic field requires a separate test.</td></tr>
 </tbody></table>
 </details>
 <table class="obj spec "><thead><tr><th scope="col">Color · m ∈ ℤ</th><th scope="col">Winding n</th><th scope="col">q/e</th></tr></thead><tbody>
@@ -284,20 +287,20 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Triplet · τ = 1</td><td>3m − 1</td><td>m − ⅓</td></tr>
 <tr><td>Antitriplet · τ = −1</td><td>3m + 1</td><td>m + ⅓</td></tr>
 </tbody></table>
-<table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Constant radii and positive speeds</th></tr></thead><tbody>
-<tr><td>Wave law · premise</td><td>∂<sub>t</sub>²Ψ = C²Δ<sub>x</sub>Ψ + Σᵢ vᵢ² ΔᵢΨ &nbsp;·&nbsp; Δᵢ ≤ 0 includes the inverse squared radius</td></tr>
+<table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Fixed radii and common speed C</th></tr></thead><tbody>
+<tr><td>Free wave law · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> + <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ)Ψ &nbsp;·&nbsp; Δᵢ ≤ 0 includes Rᵢ<sup>−2</sup></td></tr>
 <tr><td>Joint basis</td><td>The three Laplacians commute and respect both turns. Products span the modes. A sum can mix them.</td></tr>
-<tr><td>Angular scales</td><td>rᵢ = vᵢ/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; each ratio to measure</td></tr>
+<tr><td>Angular scales</td><td>rᵢ = C/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html">radius calibration</a></td></tr>
 <tr><td>At rest, Ω = 2πf</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>²</td></tr>
 <tr><td>Color Casimir</td><td>C₂(a,b) = (a² + ab + b² + 3a + 3b)/3</td></tr>
-<tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|² &nbsp;·&nbsp; <a href="premises.html#wave-test">test for equal speeds</a></td></tr>
+<tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|²</td></tr>
 </tbody></table>
 <table class="obj "><thead><tr><th scope="col">Charge alone at rest</th><th scope="col">Value under D1</th></tr></thead><tbody>
 <tr><td>Circle eigenvalue</td><td>−Δ<sub>E</sub>Yₙ = (n/R<sub>E</sub>)²Yₙ</td></tr>
-<tr><td>Angular frequency</td><td>Ωₙ = |n|v<sub>E</sub>/R<sub>E</sub></td></tr>
-<tr><td>Frequency</td><td>fₙ = |n|v<sub>E</sub>/L<sub>E</sub></td></tr>
+<tr><td>Angular frequency</td><td>Ωₙ = |n|C/R<sub>E</sub></td></tr>
+<tr><td>Frequency</td><td>fₙ = |n|C/L<sub>E</sub></td></tr>
 </tbody></table>
-<table class="obj spec "><thead><tr><th scope="col">Winding n</th><th scope="col">q/e</th><th scope="col">λₙ/L<sub>E</sub></th><th scope="col">fₙL<sub>E</sub>/v<sub>E</sub></th></tr></thead><tbody>
+<table class="obj spec "><thead><tr><th scope="col">Winding n</th><th scope="col">q/e</th><th scope="col">λₙ/L<sub>E</sub></th><th scope="col">fₙL<sub>E</sub>/C</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>Constant</td><td>0</td></tr>
 <tr><td>±3</td><td>±1</td><td>1/3</td><td>3</td></tr>
 <tr><td>±6</td><td>±2</td><td>1/6</td><td>6</td></tr>
@@ -318,13 +321,13 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Action shares</td><td>Use positive-frequency amplitudes bₘ with orthogonal windings. Qₘ = ‖bₘ‖², &nbsp; Q = Σₘ Qₘ &gt; 0.</td></tr>
 <tr><td>Rotation of the amplitudes</td><td>cₘ(α) = exp(imα) bₘ/√Q. The lift is fixed by these phases and zero winding is the reference.</td></tr>
 <tr><td>Generator from G2</td><td>−iQ c<sup>†</sup>∂<sub>α</sub>c = Σₘ m Qₘ = n(Q₊ − Q₋) for the pair.</td></tr>
-<tr><td>Linear source coupling · input</td><td>q<sub>source</sub> = (e/3ℏ) Σₘ m Qₘ. Equal shares cancel exactly in this signed source. The action and energy still add.</td></tr>
-<tr><td>One grain · resolved signs</td><td>For equally efficient orthogonal responses, both admitted, C4 gives P(±n) = Q<sub>±</sub>/ℏ. Equal shares give mean 0 and variance (ne/3)².</td></tr>
-<tr><td>Two definite packets</td><td>One grain at +3 and another at −3 have total charge +e − e = 0 in every additive reading.</td></tr>
-<tr><td>Charged standing profile</td><td>Hold n = −3 fixed and put the nodes on another coordinate. Both parts then have the same winding and one grain reads −e. See <a href="spin.html#electron">the spin doublet</a>.</td></tr>
-<tr><td>If every internal axis must have fixed nodes</td><td>A definite winding has |Yₙ| = 1 everywhere on the circle. Requiring equal opposite electric windings forces the signed source to vanish. This stronger standing-wave rule would exclude this explanation of a charged particle.</td></tr>
+<tr><td>Linear source coupling · input</td><td>q<sub>source</sub> = (q₀/ℏ) Σₘ m Qₘ. Equal shares cancel exactly in this signed source. The action and energy still add.</td></tr>
+<tr><td>One grain · resolved signs</td><td>For equally efficient orthogonal responses, both admitted, C4 gives P(±n) = Q<sub>±</sub>/ℏ. Equal shares give mean 0 and variance (n q₀)².</td></tr>
+<tr><td>Two definite packets</td><td>One grain at +3 and another at −3 have total charge 3q₀ − 3q₀ = 0 in every additive reading.</td></tr>
+<tr><td>Charged standing profile</td><td>Hold n fixed and put the nodes on another coordinate. Both parts keep the same winding and one grain reads n q₀.</td></tr>
+<tr><td>If every internal axis must have fixed nodes</td><td>A definite winding has |Yₙ| = 1 everywhere on the circle. Requiring equal opposite electric windings forces the signed source to vanish. This stronger standing-wave rule would exclude a nonzero signed source of this form.</td></tr>
 </tbody></table>
-<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.5 &nbsp; Our Geometry</a></div>
+<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

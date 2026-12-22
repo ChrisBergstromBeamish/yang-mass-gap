@@ -175,8 +175,9 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
 <li><span class="n">1.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a></li>
 <li aria-current="page"><span class="n">1.3</span><span class="t">The Collapse</span></li>
-<li><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
-<li><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></details>
 <details class="view"><summary>Narrative</summary><ol>
 <li><span class="n">1.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">A particle takes all possible paths</a></li>
@@ -238,7 +239,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>𝒮, 𝒰</td><td>One selection and its update</td></tr>
 <tr><td>𝒴</td><td>Conserved quantities, including total energy 𝓜</td></tr>
 </tbody></table>
-<p class="note">C1–C10 refer to <a href="our-geometry-premises.html">1.5 Premises</a>. The finite model uses orthogonal responses and one complete packet of fixed action. <a href="#example">Section 13</a> works through one collapse.</p>
+<p class="note">C1–C10 refer to <a href="our-geometry-premises.html">1.6 Premises</a>. The finite model uses orthogonal responses and one complete packet of fixed action. <a href="#example">Section 13</a> works through one collapse.</p>
 <h2 id="properties">2. Fundamental properties</h2>
 <table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
@@ -255,7 +256,7 @@ main .experiment .obj{margin-bottom:10px}
 <table class="obj">
 <thead><tr><th scope="col">Coordinate</th><th scope="col">Range</th></tr></thead>
 <tbody>
-<tr><td>X = (x, y, z, ct)</td><td>t ∈ (−∞, +∞) subject to ℬ<sub>causal</sub>, c = 299,792,458 m/s</td></tr>
+<tr><td>X = (x, y, z, ct)</td><td>t ∈ (−∞, +∞) subject to ℬ<sub>causal</sub>, c = C = 299,792,458 m/s</td></tr>
 <tr><td>ξ = (θ<sub>E</sub>, S₁, S₂, S₃, C₁, …, C₈)</td><td>Local coordinates on K<sub>X</sub> from <a href="11.1_the_geometry.html">1.1 Geometry</a></td></tr>
 <tr><td>Example · flat causal region</td><td>Choose tips at the origin at t = 0 and T &gt; 0. Their causal diamond has 0 ≤ t ≤ T and |<b>x</b>| ≤ c min(t, T − t).</td></tr>
 <tr><td>Four-volume of this example</td><td>2c ∫<sub>0</sub><sup>T/2</sup> (4π/3)(ct)³ dt = π(cT)⁴/24. The choice of tips remains an input.</td></tr>
@@ -330,8 +331,16 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Spin analyser model</td><td>D(s) = ∫<sub>0</sub><sup>s</sup> W<sub>trigger</sub>(τ₀ + u) du. Use D(s) ≥ ℏ, with a nonnegative locally integrable rate measured in J.</td></tr>
 <tr><td>First crossing</td><td>If D reaches ℏ and a candidate is available at the first crossing, continuity gives D(Δτ<sub>c</sub>) = ℏ.</td></tr>
 <tr><td>Bounds</td><td>For 0 &lt; w<sub>min</sub> ≤ W<sub>trigger</sub> ≤ w<sub>max</sub>, the first crossing lies between ℏ/w<sub>max</sub> and ℏ/w<sub>min</sub>.</td></tr>
-<tr><td>Constant rate w &gt; 0</td><td>Δτ<sub>c</sub> = ℏ/w. With identical repeated resets, ν<sub>c</sub> = w/ℏ.</td></tr>
-<tr><td>Open</td><td>The clock, rate, reset and universal threshold need a physical rule. A packet’s action quantum alone sets no interval.</td></tr>
+</tbody></table>
+<h3 id="clock-units">Time in reference units</h3>
+<table class="obj">
+<thead><tr><th scope="col">One-grain trigger</th><th scope="col">Assume a candidate passes at the first crossing</th></tr></thead>
+<tbody>
+<tr><td>Units</td><td>T₀ = L₀/C, E₀ = ℏ/T₀, so E₀T₀ = ℏ. The speed C in P2 fixes the time unit once L₀ is chosen.</td></tr>
+<tr><td>Elapsed time and rate</td><td>u = s/T₀, &nbsp; w(u) = W<sub>trigger</sub>(τ₀ + uT₀)/E₀</td></tr>
+<tr><td>First crossing</td><td>D(s)/ℏ = ∫<sub>0</sub><sup>u</sup> w(v) dv. The first u with integral 1 gives Δτ<sub>c</sub> = uT₀.</td></tr>
+<tr><td>Constant w &gt; 0</td><td>Δτ<sub>c</sub>/T₀ = 1/w. With identical resets and continued eligibility, the event rate is w/T₀.</td></tr>
+<tr><td>Scale check</td><td>For persistent candidates, w = 1 gives T₀ and w = 2 gives T₀/2. The same odds and total energy can fit either clock. Choosing units leaves the trigger law free.</td></tr>
 </tbody></table>
 <h2 id="C6">7. Outcome selection</h2>
 <div class="dm">F₀ = 0 &nbsp;·&nbsp; F<sub>k</sub> = Σ<sub>i≤k</sub> P<sub>i</sub> &nbsp;·&nbsp; 0 ≤ z &lt; 1</div>
@@ -423,6 +432,16 @@ main .experiment .obj{margin-bottom:10px}
 </tbody></table>
 <div class="dm">Ψ<sub>n+1</sub> = 𝔠[Ψ<sub>n</sub>] = 𝒰<sub>λ★</sub>[Ψ<sub>n</sub>]</div>
 <p class="note">Only the current configuration exists. At the first eligible event one joint record selects the complete replacement, including its past, present and future.</p>
+<h3 id="transition">What one eligible event predicts</h3>
+<table class="obj">
+<thead><tr><th scope="col">Finite transition law</th><th scope="col">Given the preparation and the event</th></tr></thead>
+<tbody>
+<tr><td>Next configurations</td><td>Let Y<sub>λ</sub> be the complete candidate tested for record λ. For any set S of candidates, K(S) is the probability that the replacement lies in S.</td></tr>
+<tr><td>Conditional probability</td><td>K(S) = (1/Z) Σ<sub>λ ∣ Yλ ∈ S</sub> 𝒜<sub>λ</sub> d<sub>λ</sub>, &nbsp; 0 &lt; Z ≤ 1. The bound follows from Σ d<sub>λ</sub> = 1 and 𝒜<sub>λ</sub> ∈ {0, 1}.</td></tr>
+<tr><td>Two exact checks</td><td>K(all candidates) = 1 by normalization. K({Y ∣ 𝓜[Y] = 𝓜[Ψ<sub>n</sub>]}) = 1 because C8 excludes every other candidate.</td></tr>
+<tr><td>Sufficient case for Z = 1</td><td>If Hψ = Eψ and every Π<sub>λ</sub> commutes with H, each nonzero projection passes C8. If all also pass the other tests, Z = Σ d<sub>λ</sub> = 1.</td></tr>
+<tr><td>One realized record</td><td>K gives the odds before specifying the phase. A supplied z fixes the record by §7. When Z = 0 the rule gives no transition.</td></tr>
+</tbody></table>
 <table class="obj">
 <thead><tr><th scope="col">Worked example</th><th scope="col">Two correlated records</th></tr></thead>
 <tbody>
@@ -430,12 +449,12 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Candidates</td><td>Λ = {00, 11}. The two records agree in every candidate. Independent choices could also produce 01 or 10.</td></tr>
 <tr><td>Energy test</td><td>Assign signal and reserve energies (E, 2E) in 00 and (3E, 0) in 11 with diagonal total H = 3E I. Both pass C8.</td></tr>
 <tr><td>Weights</td><td>𝒜 = (1, 1), W = (1/4, 3/4), Z = 1. Thus P = (1/4, 3/4).</td></tr>
-<tr><td>Clock</td><td>Choose W<sub>trigger</sub> = ℏ/T₀ with T₀ = L₀/c. If these candidates persist, the first crossing occurs after T₀.</td></tr>
+<tr><td>Clock</td><td>Choose w = 1, so W<sub>trigger</sub> = E₀. If these candidates persist, the first crossing occurs after T₀. The total energy 3E alone leaves w free.</td></tr>
 <tr><td>Choice</td><td>Order 00 then 11. For z = 3/4 the selected interval is [1/4, 1). The new record is 11.</td></tr>
 <tr><td>Update</td><td>ψ<sup>+</sup> = Ξ₁₁, Q<sup>+</sup> = ℏ, 𝓜<sup>+</sup> = 3E. If the phase update of §7 is used, z′ = 2/3.</td></tr>
 </tbody></table>
-<p class="note">The model chooses the responses, reserve energies, trigger rate and phase. The computed interval and outcome depend on those choices.</p>
-<div class="trail"><a href="our-geometry-premises.html">1.5 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
+<p class="note">For the same energy and responses, the preparation √p Ξ₀₀ + √(1 − p) Ξ₁₁ gives odds p and 1 − p. After the update to Ξ₁₁, repeating the same test without intervening evolution gives 11 with certainty if still admitted.</p>
+<div class="trail"><a href="our-geometry-premises.html">1.6 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

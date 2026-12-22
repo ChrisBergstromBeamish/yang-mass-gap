@@ -209,126 +209,37 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.1</span><a href="../lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
 <li><span class="n">1.2</span><a href="../lean-proofs/11.2_granularity.html">Granularity</a></li>
 <li><span class="n">1.3</span><a href="../lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
-<li><span class="n">1.4</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
-<li><span class="n">1.5</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="../lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></div></aside>
 <main>
 <header><div class="tag">Section 2.4 &nbsp;·&nbsp; Internal Spaces</div><h1>Premises — Internal Spaces</h1></header>
-<section id="sorted">
-<h2>The premises, sorted</h2>
-<p class="todo">Updated 22 December 2026, from 2.1 to 2.4 and the Lean of 2.5 as they now stand. One question for each premise: has the problem been moved into it? Each premise in plain words, then its math. Symbols as on 2.1 to 2.3: n, the charge winding; κ, the spin label; τ, colour's triality; ζ = e<sup>2πi/3</sup>. The tables below this list are the page's own.</p>
-
-<h3>Short answer: partly</h3>
-<ol>
-<li>Whole units with no colour, and thirds with colour: arithmetic for a wave that 1.1's linked turns leave unchanged, proved in Lean (2.5) for every label, once the linked charge turn h<sub>E</sub> is given. Read as charge in units of e, it also needs gaps 2 and 3. h<sub>E</sub> is part of P1, the starting Geometry (1.5: "Choice"); nothing more basic derives it.</li>
-<li>That charges with no colour step by e (one winding is e/3): from reading a winding as charge and putting the electron at winding −3 (gaps 2 and 3). The electron itself needs a chosen phase (gap 4).</li>
-<li>The frequencies: the wave equation is taken as given (gap 1). Their values wait on three measured frequencies; a fourth, the mixed triplet's, is then a prediction that can fail.</li>
-</ol>
-<div class="m">Ψ(gh) = Ψ(g) for h<sub>E</sub> = (ζ, I<sub>2</sub>, ζI<sub>3</sub>) and h<sub>S</sub> = (1, diag(ζ, ζ<sup>−1</sup>), ζI<sub>3</sub>) &nbsp;⟹&nbsp; n + τ ≡ 0 and κ + τ ≡ 0 (mod 3)<br>
-with q = ne/3: &nbsp; τ = 0 ⟹ q ∈ eℤ, &nbsp; τ = 1 ⟹ q ∈ −e/3 + eℤ</div>
-
-<h3>The real gaps</h3>
-<div class="prem">
-<h4>1. D1, the wave equation, with its own stiffness on each space</h4>
-<p>Every frequency rests on it. 1.5: “Conserved energy alone allows many such laws.”</p>
-<div class="m">∂<sub>t</sub>²Ψ = C²Δ<sub>x</sub>Ψ + Σ<sub>i</sub> v<sub>i</sub>²Δ<sub>i</sub>Ψ &nbsp;⟹&nbsp; Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C<sub>2</sub>(a,b)r<sub>C</sub>², &nbsp; r<sub>i</sub> = v<sub>i</sub>/R<sub>i</sub>; &nbsp; with momentum k: ω² = Ω² + C²|k|²</div>
-</div>
-<div class="prem">
-<h4>2. A winding is read as charge</h4>
-<p>This is what makes a winding an electric charge; every charge row rests on it (or on one common phase connection, 2.1's “Independent check”, itself an input). It doesn't put in the thirds (h<sub>E</sub> does). 2.1: “A charge reading depends only on the total winding and adds under this composition.”</p>
-<div class="m">q(m + n) = q(m) + q(n) &nbsp;⟹&nbsp; q(n) = n q(1)</div>
-</div>
-<div class="prem">
-<h4>3. The electron is at winding −3</h4>
-<p>This puts in that the electron has the least winding with no colour, so charges with no colour step by e (with the electron at −6 they would step by e/2). 2.1: “Use the electron charge −e as the reference for n = −3, the first negative color-singlet winding.” And: “Identifying the electron’s complete wave is a separate question in 2.2.” So it rests on gap 4.</p>
-<div class="m">−3q(1) = −e &nbsp;⟹&nbsp; q(n) = ne/3, &nbsp; q(1) = 5.34058878 × 10<sup>−20</sup> C exactly (e = 1.602176634 × 10<sup>−19</sup> C)</div>
-</div>
-<div class="prem">
-<h4>4. The electron's phase ζ</h4>
-<p>A spin-½ wave with no colour fails both ordinary rows. A wave that picks up the phase ζ under spin's linked turn passes, at n = −3. 2.2 adds it as a premise ("additional premise"), for the electron. It also keeps the charge phase 1; with another charge phase, a wave with no colour would sit off whole units. 2.2: “Keep the charge phase 1.” “These labels also fit heavier leptons.” 2.4: “The geometry permits other phases too.”</p>
-<div class="m">ψ(gh) = χ(h)ψ(g), &nbsp; χ(h<sub>E</sub><sup>p</sup>h<sub>S</sub><sup>r</sup>) = ζ<sup>r</sup> (charge phase 1, spin phase ζ); &nbsp; ψ<sub>η</sub>(g) = exp(−3iθ<sub>E</sub>) η<sup>T</sup>ε S e<sub>+</sub>, &nbsp; κ = +1</div>
-</div>
-<div class="prem">
-<h4>5. The charge source adds the shares of action, each times its winding</h4>
-<p>It makes a standing pair on the charge circle neutral. 2.1: “Equal shares cancel exactly in this signed source.” Your words (msg_926) point the same way: “We showed that the two charges cancel, and it's incredibly elegant how they cancel.”</p>
-<div class="m">q<sub>source</sub> = (e/3ℏ) Σ<sub>m</sub> m Q<sub>m</sub>; &nbsp; Q<sub>n</sub> = Q<sub>−n</sub> ⟹ q<sub>source</sub> = 0</div>
-</div>
-<div class="prem">
-<h4>6. What "standing" means for a charged particle</h4>
-<p>2.4: “If C3 requires equal opposite windings on the charge circle itself, every such pair loses its signed electric source.” The pages' charged particle is a single winding, with its standing nodes on another coordinate. See point 1 below.</p>
-<div class="m">a definite winding: |Y<sub>n</sub>| = 1 everywhere on the circle</div>
-</div>
-
-<h3>What changed since the last list</h3>
-<div class="prem">
-<p><b>Closed, as a specification.</b> Which turns are linked (the old gap 3): 1.1 now names h<sub>E</sub> and h<sub>S</sub> and the side they act on, so colour's linked turn is its centre ζI<sub>3</sub>. Nothing derives that choice (short answer 1). The two rows to check (±κ on 2.2, ±μ on 2.3) are corrected.</p>
-<p><b>Closed in part.</b> One wave speed (the old gap 1): there are three speeds now, and one speed is a test; the equation itself is still a premise (gap 1). A winding is charge in units of e/3 (the old gap 2): now two premises, the reading (gap 2) and the electron's place (gap 3); the unit is on 1.5 ("Electric scale").</p>
-<p><b>New premises.</b> The charge source (gap 5), the electron's phase (gap 4), and what standing means (gap 6).</p>
-</div>
-
-<h3>From Section 1 (not gaps here)</h3>
-<div class="prem">
-<p>P1: the groups, the metric, h<sub>E</sub> and h<sub>S</sub>, and an ordinary wave unchanged by them. G1 and G2: the packet's action and its shares, used by gap 5. C3 and C4 of the Collapse: the odds of a sign at one grain. Energy from action, E = ΩQ = Nhf: Section 1's gap 2; no charge, third or frequency here rests on it, and the Lean takes E = ΩQ as a hypothesis.</p>
-<div class="m">Ψ(gh) = Ψ(g) (h ∈ H = ⟨h<sub>E</sub>, h<sub>S</sub>⟩ ≅ ℤ<sub>3</sub> × ℤ<sub>3</sub>); &nbsp; Q = Nℏ; &nbsp; P(±n) = Q<sub>±</sub>/ℏ</div>
-</div>
-
-<h3>Commonly accepted physics, mathematics or wording (not gaps)</h3>
-<div class="prem">
-<p>The SI's numbers and 1.5's units (no row here uses the mass unit). Spin turns x, y and z, with J<sub>z</sub> = ℏm<sub>L</sub>: commonly accepted; no charge or frequency rests on it, though reading the electron's j = ½ as its observed spin uses it. Mathematics: windings, the Casimir, the spin labels, the values of C<sub>8</sub>, the standing profile (a definition), and, given one common phase connection (2.1's input, a cross-check of gap 2), the step that forces g<sub>n</sub> = n. Wording: ζ or ζ<sup>−1</sup> for colour's turn (1.1's orientation check).</p>
-<div class="m">Y<sub>m</sub>Y<sub>n</sub> = Y<sub>m+n</sub>; &nbsp; C<sub>2</sub>(a,b) = (a² + ab + b² + 3a + 3b)/3; &nbsp; one B for every n, D<sub>n</sub> = d − ig<sub>n</sub>B, D<sub>n</sub>′ψ<sub>n</sub>′ = e<sup>inα</sup>D<sub>n</sub>ψ<sub>n</sub> for every α ⟹ g<sub>n</sub> = n</div>
-</div>
-
-<h3>Numbers still to fix (not gaps)</h3>
-<div class="prem">
-<p>Three measured frequencies fix speed over radius on each space; the mixed triplet then checks D1, with nothing left to fix. The radii come from L<sub>E</sub> and the two linked lengths (1.1), and the speeds from both. Equal speeds are a test, not a premise; 2.4's "An extra symmetry" would give them, and v = C. Your hint on the speed (msg_860): “My intuition is that the wave is vibrating at a speed of C, but this is just a guess.” The charge unit q(1) = e/3 is fixed by e, given gaps 2 and 3.</p>
-<div class="m">r<sub>E</sub> = A/3, &nbsp; r<sub>S</sub> = B/√2, &nbsp; r<sub>C</sub> = D/√3 &nbsp;⟹&nbsp; M² = A²/9 + 3B²/8 + 4D²/9; &nbsp; equal speeds: R<sub>E</sub>A/3 = R<sub>S</sub>B/√2 = R<sub>C</sub>D/√3</div>
-</div>
-
-<h3>On all 16 directions</h3>
-<div class="prem">
-<p>Written on all 16: the Lean's T1, T2 and W0 (the linked turns leave x, y, z and ct alone), the labels and their conditions, each internal wavelength at every point, D1 and ω² = Ω² + C²|k|². A case of it: D1 is written on flat space with constant radii, and the tables are at k = 0. Written on fewer: the charge rows use the circle's shares only (16 D needs a packet whose shares vary over x, y, z and ct, 1.2 §9), and the electron's wave is written on the internal directions only.</p>
-</div>
-
-<h3>For you</h3>
-<div class="prem">
-<p><b>1. Standing waves.</b> Your words (msg_865): “we need a standing wave in all internal dimensions, and it can't interfere with itself in the past and future. There's a (very unlikely) chance that a pattern in a single dimension or space (a subset of the full standing wave) can exist if and only iff it's part of a larger standing wave (frequency components cancel in that one wave but are carried by other internal spaces), but it doubt it. But, we need to allow for this idea.” And (msg_1512), on the reading of it: “Yeah, a b and c seem right to me.” And (msg_1917): “I think that the realization is that if it's not a standing wave, it interfeces with itself and doesn't exist.” 2.1: “This stronger standing-wave rule would exclude this explanation of a charged particle.” The pages' charged particle doesn't stand on the charge circle itself; it falls only under the case you allowed and doubted. It rests on gaps 4, 5 and 6.</p>
-<p><b>2.</b> 2.4's "Measured charge · Fixed calibration" rests on its "Electron candidate · Conditional" (gaps 3 and 4). 2.4's row says: “This fixes the unit while leaving the electron’s full wave profile to be identified.” It doesn't point to the Electron candidate row or to that row's "Conditional".</p>
-<p><b>3. A definition to check (rule 15).</b> The Lean's chargeOf, q = n·e/3, holds the form of a relation; it rests on gaps 2 and 3. The file numbers windings the other way round, so chargeOf reads the electron as +e; 2.5 now says so. No proof is affected.</p>
-</div>
-<p class="todo">The tables below this list are the page's own.</p>
-</section>
-<p class="lead">The linked turns fix which modes fit. A wave law sets their frequencies. The model fixes the electric scale at e/3 per winding.</p><table class="obj ledger"><thead><tr><th scope="col">Original question</th><th scope="col">What the three specifications establish</th></tr></thead><tbody>
-<tr><td>No gap<br><span class="flag fixed">Derived</span></td><td>Integer winding, the spin weights and the color spectrum are mathematics once the groups and generator scales are fixed. The standing-pair rule defines a profile. Its application to every particle would be an extra premise.</td></tr>
-<tr><td><a href="../lean-proofs/schrodinger-derivation.html#D1">1 · One wave speed</a><br><span class="flag input">Conditional</span></td><td>One free action now gives the wave equations and all three frequency terms. Different speeds still respect the linked turns and conserve energy. A universal speed needs more physics.</td></tr>
-<tr><td><a href="charge.html#calibration">2 · Measured charge</a><br><span class="flag input">Fixed calibration</span></td><td>The electron charge −e sets the reference at n = −3. With additive winding readout, q(n) = ne/3. This fixes the unit while leaving the electron’s full wave profile to be identified.</td></tr>
-<tr><td><a href="../lean-proofs/11.1_the_geometry.html#links">3 · Linked turns</a><br><span class="flag fixed">Specified</span></td><td>Section 1.1 fixes both generators and the side on which they act. This closes the missing definition. The orientation of the color turn remains a convention when the labels are conjugated with it.</td></tr>
+<table class="obj ledger"><thead><tr><th scope="col">Anchor</th><th scope="col">What it fixes</th></tr></thead><tbody>
+<tr><td><a href="../lean-proofs/11.1_the_geometry.html#P2">P2 · One wave speed</a><br><span class="flag input">Fundamental axiom</span></td><td>C = 299,792,458 m/s in every spatial and internal direction. At fixed radii, <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> gives rᵢ = C/Rᵢ.</td></tr>
+<tr><td><a href="charge.html#calibration">U5 · Charge</a><br><span class="flag input">Convention</span></td><td>One positive winding per grain sets q₀. For additive readout q(n) = n q₀. The color-singlet step is 3q₀, set to e for the SI conversion.</td></tr>
+<tr><td><a href="../lean-proofs/11.1_the_geometry.html#links">P1 · Linked turns</a><br><span class="flag fixed">Specified</span></td><td>Right multiplication by h<sub>E</sub> and h<sub>S</sub> gives nine identifications. Ordinary scalar modes satisfy n ≡ κ ≡ −τ (mod 3).</td></tr>
+<tr><td><a href="../lean-proofs/geometry-fixing.html#lengths">Internal scales</a><br><span class="flag openq">Inputs</span></td><td>One physical wavelength and two independent length ratios, or three assigned rest frequencies.</td></tr>
 </tbody></table>
-<h2 id="wave-test">1. What would test one speed?</h2>
-<table class="obj "><thead><tr><th scope="col">Test on the same fixed geometry</th><th scope="col">Rest angular frequencies</th></tr></thead><tbody>
-<tr><td>Free dynamics D1</td><td>Vary the action in <a href="../lean-proofs/schrodinger-derivation.html#D1">1.4</a>. Physical gradients include the three radii. A stiffness ρvᵢ² on factor i gives Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>², with rᵢ = vᵢ/Rᵢ.</td></tr>
-<tr><td>Why products work</td><td>An orthogonal product metric makes each factor Laplacian act on its own coordinate. A finite right identification retains the invariant rows. Linear combinations are allowed.</td></tr>
-<tr><td>An extra symmetry</td><td>If every unit internal gradient costs the same energy at fixed amplitude, v<sub>E</sub> = v<sub>S</sub> = v<sub>C</sub>. Matching the spatial gradient cost as well gives v = C. See <a href="../lean-proofs/schrodinger-derivation.html#symmetry">the symmetry test</a>.</td></tr>
-<tr><td>Counterexample</td><td>Choose v<sub>E</sub> = v<sub>C</sub> = C and v<sub>S</sub> = C/2. The same action remains positive in energy and time independent. Linked returns are unchanged. Spin-only frequencies halve.</td></tr>
-<tr><td>Constant sizes</td><td>This separation uses fixed radii. If they vary across spacetime, derivatives of the metric and mode basis must be checked anew.</td></tr>
+<h2 id="wave-test">1. Frequency and length checks</h2>
+<table class="obj spec"><thead><tr><th scope="col">Free rest mode</th><th scope="col">Labels</th><th scope="col">Angular frequency</th></tr></thead><tbody>
+<tr><td>Charge · A</td><td>n = 3, j = 0, singlet</td><td>A = 3C/R<sub>E</sub> = 1/T₀</td></tr>
+<tr><td>Spin · B</td><td>n = κ = 0, j = 1, singlet</td><td>B = √2 C/R<sub>S</sub></td></tr>
+<tr><td>Color · D</td><td>n = j = 0, octet (1,1)</td><td>D = √3 C/R<sub>C</sub></td></tr>
 </tbody></table>
-<table class="obj spec "><thead><tr><th scope="col">Allowed reference mode</th><th scope="col">Labels</th><th scope="col">Measured scale</th></tr></thead><tbody>
-<tr><td>Charge · A = Ω₃</td><td>n = 3, j = 0, singlet</td><td>r<sub>E</sub> = A/3</td></tr>
-<tr><td>Spin · B = Ω₁</td><td>n = κ = 0, j = 1, singlet</td><td>r<sub>S</sub> = B/√2</td></tr>
-<tr><td>Color · D = Ω₈</td><td>n = j = 0, octet (1,1)</td><td>r<sub>C</sub> = D/√3</td></tr>
-</tbody></table>
-<table class="obj "><thead><tr><th scope="col">Prediction without a fit to the mixed wave</th><th scope="col">Calculation</th></tr></thead><tbody>
-<tr><td>Triplet mode M</td><td>n = κ = −1, j = ½, (a,b) = (1,0). Thus C₂ = 4/3.</td></tr>
-<tr><td>Mixed-frequency check</td><td>M² = A²/9 + 3B²/8 + 4D²/9. Measure M separately. A mismatch challenges D1 or the mode assignments even if speeds differ.</td></tr>
-<tr><td>Equal-speed check</td><td>Measure the <a href="../lean-proofs/11.1_the_geometry.html#lengths">radii independently</a>. Equal speeds require R<sub>E</sub>A/3 = R<sub>S</sub>B/√2 = R<sub>C</sub>D/√3. Compare the common value with C separately.</td></tr>
-<tr><td>What cannot be inferred</td><td>For each factor, vᵢ ↦ dᵢ vᵢ and Rᵢ ↦ dᵢ Rᵢ leave every frequency unchanged for dᵢ &gt; 0. Frequency data alone cannot decide equality of speeds.</td></tr>
+<table class="obj "><thead><tr><th scope="col">Independent test</th><th scope="col">Prediction under P1, P2 and D1</th></tr></thead><tbody>
+<tr><td>Fixed metric</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>². Orthogonal factors supply separate Laplacians. The linked turns restrict their allowed rows.</td></tr>
+<tr><td>Mixed triplet M</td><td>n = κ = −1, j = ½, (a,b) = (1,0), C₂ = 4/3.<br>M² = A²/9 + 3B²/8 + 4D²/9. A separate M tests the sum of the three terms.</td></tr>
+<tr><td>Wave speed P2</td><td>Use <a href="../lean-proofs/geometry-fixing.html#lengths">independent lengths</a> and the assigned frequencies.<br>A R<sub>E</sub>/3 = B R<sub>S</sub>/√2 = D R<sub>C</sub>/√3 = C. Radii fitted from A, B, D make these equalities automatic.</td></tr>
+<tr><td>Path ratios α, δ</td><td>α = ℓ<sub>E+S</sub>/L<sub>E</sub>, &nbsp; δ = ℓ<sub>E+C</sub>/L<sub>E</sub><br>B/A = 2√2 / [3√(9α² − 1)]<br>D/A = 2 / √(9δ² − 1)<br>A L<sub>E</sub> / (6πC) = 1</td></tr>
 </tbody></table>
 <section class="experiment" aria-labelledby="trial-name">
-<h3 id="trial-name">Try three speed assignments</h3>
-<p>Use length and time units with C = 1. These are calculated examples. The radius and speed in the charge and color factors stay at 1.</p>
+<h3 id="trial-name">Vary the spin radius at fixed C</h3>
+<p>Example in units of R<sub>E</sub> and R<sub>E</sub>/C. Set R<sub>E</sub> = R<sub>C</sub> = C = 1.</p>
 <div class="actions" role="group" aria-label="Spin parameters">
-<button type="button" data-v="1" data-r="1" aria-pressed="true">Equal speeds</button>
-<button type="button" data-v="0.5" data-r="1" aria-pressed="false">Half spin speed</button>
-<button type="button" data-v="0.5" data-r="0.5" aria-pressed="false">Half speed and radius</button>
+<button type="button" data-r="1" aria-pressed="true">Equal radii</button>
+<button type="button" data-r="2" aria-pressed="false">Double spin radius</button>
+<button type="button" data-r="0.5" aria-pressed="false">Half spin radius</button>
 </div>
 <div id="trial-result" aria-live="polite">
 <table class="obj"><thead><tr><th scope="col">Factor</th><th scope="col">Radius</th><th scope="col">Speed</th><th scope="col">Rest Ω</th></tr></thead>
@@ -336,7 +247,7 @@ with q = ne/3: &nbsp; τ = 0 ⟹ q ∈ eℤ, &nbsp; τ = 1 ⟹ q ∈ −e/3 + e�
 <tr><td>Spin B</td><td id="srad">1</td><td id="svel">1</td><td id="somega">1.414214</td></tr>
 <tr><td>Color D</td><td>1</td><td>1</td><td>1.732051</td></tr></tbody></table>
 <p><strong>Mixed triplet M &nbsp; <span id="mixed">1.755942</span></strong></p>
-<p id="meaning">With all three radii and speeds equal to 1, M² = 1 + ¾ + 4/3 = 37/12.</p>
+<p id="meaning">Equal radii give M² = 1 + ¾ + 4/3 = 37/12.</p>
 </div>
 </section>
 <script>
@@ -344,12 +255,12 @@ with q = ne/3: &nbsp; τ = 0 ⟹ q ∈ eℤ, &nbsp; τ = 1 ⟹ q ∈ −e/3 + e�
  const box=document.querySelector('.experiment'),buttons=box.querySelectorAll('button');
  const set=(id,t)=>document.getElementById(id).textContent=t;
  for(const b of buttons)b.addEventListener('click',()=>{
-  const v=Number(b.dataset.v),r=Number(b.dataset.r),B=Math.SQRT2*v/r;
+  const r=Number(b.dataset.r),B=Math.SQRT2/r;
   for(const x of buttons)x.setAttribute('aria-pressed',String(x===b));
-  set('srad',r);set('svel',v);set('somega',B.toFixed(6));
+  set('srad',r);set('somega',B.toFixed(6));
   set('mixed',Math.sqrt(1+3*B*B/8+4/3).toFixed(6));
-  set('meaning',v===1?'With all three radii and speeds equal to 1, M² = 1 + ¾ + 4/3 = 37/12.':r===1?'The spin-only frequency halves. The other two contributions to the triplet stay fixed.':'All four frequencies return to their original values even though spin travels at half the speed. The smaller radius compensates exactly.');
- });
+  set('meaning',r===1?'Equal radii give M² = 1 + ¾ + 4/3 = 37/12.':r===2?'Doubling the spin radius halves B. The spin term in M² falls to one quarter.':'Halving the spin radius doubles B. The spin term in M² grows fourfold.');
+});
 })();
 </script>
 <h2 id="charge">2. Which charge cancels?</h2>
@@ -364,7 +275,7 @@ with q = ne/3: &nbsp; τ = 0 ⟹ q ∈ eℤ, &nbsp; τ = 1 ⟹ q ∈ −e/3 + e�
 <table class="obj ledger"><thead><tr><th scope="col">Item</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><td><a href="spin.html#occupation">Spin pair</a><br><span class="flag fixed">Corrected</span></td><td>In a fixed scalar sector both signs of a nonzero κ pass exactly when κ ≡ τ ≡ 0 (mod 3), with n allowed. For j = ½ and τ = 1, only κ = −1 survives. The two left spin states still exist.</td></tr>
 <tr><td><a href="color.html#occupation">Color pair</a><br><span class="flag fixed">Corrected</span></td><td>C₁ through C₇ have symmetric spectra. The full C₈ spectrum is symmetric exactly when a = b. The decuplet has the pair ±3 in scaled weights and an unpaired −6.</td></tr>
-<tr><td><a href="spin.html#electron">Electron candidate</a><br><span class="flag input">Conditional</span></td><td>At j = ½ and τ = 0 both scalar rows fail. A flat line with spin return phase ζ admits κ = +1 and both left states at n = −3. The geometry permits other phases too.</td></tr>
+<tr><td><a href="spin.html#doublet">Color-singlet doublet</a><br><span class="flag input">Conditional</span></td><td>At j = ½ and τ = 0 both scalar rows fail. A flat line with return phases (1, ζ) admits κ = +1 and both left states at n = 3k for any integer k. This requires a choice of field.</td></tr>
 <tr><td>Physical spin<br><span class="flag input">Assumption</span></td><td>Link left SU(2) to rotations of x, y, z. The generator then gives J<sub>z</sub> = m<sub>L</sub>ℏ. Identifying an observed particle needs more than its labels.</td></tr>
 <tr><td><a href="../lean-proofs/11.2_granularity.html#packet">Action</a><br><span class="flag input">Conditional</span></td><td>G1 applies to a complete packet. Energy E = ΩQ follows for an oscillator when its action is Q. The occupation rule itself gives no frequency.</td></tr>
 </tbody></table>
@@ -372,9 +283,9 @@ with q = ne/3: &nbsp; τ = 0 ⟹ q ∈ eℤ, &nbsp; τ = 1 ⟹ q ∈ −e/3 + e�
 <table class="obj "><thead><tr><th scope="col">Scope</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><td>Every spacetime point</td><td>The right identifications keep (x,y,z,Ct) fixed. Scalar selection rules, winding weights and internal path wavelengths are local to the fiber.</td></tr>
 <tr><td>Moving free wave</td><td>Under D1, ω² = Ω² + C²|k|². The tabulated joint Ω is the value at k = 0. A factor contribution alone need not be a permitted isolated wave.</td></tr>
-<tr><td>Units and parameters</td><td>C, h and e set SI conversions. One measured reference wavelength sets L₀. No absolute internal length or speed is inferred from the dimensionless tables.</td></tr>
+<tr><td>Units and parameters</td><td>C, h and e set the SI conventions. The charge-only pair ±3 fixes L₀ = R<sub>E</sub>/3. The physical scale and two radius ratios still need inputs.</td></tr>
 </tbody></table>
-<div class="trail"><a href="../lean-proofs/our-geometry-premises.html">1.5 &nbsp; Our Geometry · Premises</a></div>
+<div class="trail"><a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry · Premises</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

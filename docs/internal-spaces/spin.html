@@ -224,26 +224,27 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">1.1</span><a href="../lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
 <li><span class="n">1.2</span><a href="../lean-proofs/11.2_granularity.html">Granularity</a></li>
 <li><span class="n">1.3</span><a href="../lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
-<li><span class="n">1.4</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
-<li><span class="n">1.5</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
+<li><span class="n">1.4</span><a href="../lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
 </ol></div></aside><main>
 <header><div class="tag">Section 2.2 &nbsp;·&nbsp; Internal Spaces</div><h1>Spin — Numerical Specification</h1></header>
 <div class="dm"><i>SU</i>(2) ≅ <i>S</i>³ &nbsp;&nbsp; <i>L</i><sub>S</sub> = 4π<i>R</i><sub>S</sub></div>
 <h2 id="premises">1. Premises</h2>
 <h3>Fundamental Units of Measurement</h3><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Unit or reference</th></tr></thead><tbody>
 <tr><td>Speed</td><td>β = V/C &nbsp;·&nbsp; <span class="label">rest</span> 0 &nbsp;·&nbsp; <span class="label">light</span> |β| = 1</td></tr>
-<tr><td>Speed of light</td><td>C = 299,792,458 m/s</td></tr>
-<tr><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) &nbsp;·&nbsp; <span class="label">reference wave to measure</span></td></tr>
+<tr><td>Wave speed · <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>C = 299,792,458 m/s &nbsp;·&nbsp; all 15 spatial and internal directions</td></tr>
+<tr><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">charge pair ±3</a></td></tr>
 <tr><td>Time</td><td>T₀ = L₀/C</td></tr>
 <tr><td>Action</td><td>ℏ = h/(2π) &nbsp;·&nbsp; h = 6.62607015 × 10<sup>−34</sup> J s</td></tr>
 <tr><td>Energy</td><td>E₀ = ℏ/T₀</td></tr>
 <tr><td>Mass unit · conversion</td><td>M₀ = ℏ/(C L₀)</td></tr>
-<tr><td>Elementary charge</td><td>e = 1.602176634 × 10<sup>−19</sup> C</td></tr>
-<tr><td>Charge unit · <a href="charge.html#calibration">calibration</a></td><td>q<sub>∗</sub> = e/3 = 5.34058878 × 10<sup>−20</sup> C</td></tr>
+<tr><td>Charge unit · <a href="../lean-proofs/our-geometry-premises.html#units">U5</a></td><td>q₀ &gt; 0 per positive winding per grain &nbsp;·&nbsp; q(n) = n q₀</td></tr>
+<tr><td>SI conversion · <a href="charge.html#calibration">2.1</a></td><td>3q₀ ≔ e = 1.602176634 × 10<sup>−19</sup> C<br>q₀ = 5.34058878 × 10<sup>−20</sup> C</td></tr>
 </tbody></table><h2 id="geometry">2. Spin — <span style="font-family:var(--serif)">SU(2) ≅ S³</span></h2><table class="obj"><thead><tr><th scope="col">Round three-sphere</th><th scope="col">Value</th></tr></thead><tbody>
 <tr><td>Dimensions</td><td>3</td></tr>
 <tr><td>Generators</td><td>S<sub>i</sub> = σ<sub>i</sub>/2, &nbsp; i = 1, 2, 3 &nbsp;·&nbsp; <span class="label">eigenvalues</span> ±1/2</td></tr>
-<tr><td>Generator scale</td><td>R<sub>S</sub> &gt; 0 &nbsp;·&nbsp; <span class="label">to measure</span> (m)</td></tr>
+<tr><td>Generator scale</td><td>R<sub>S</sub> = 3sL₀ &nbsp;·&nbsp; s = R<sub>S</sub>/R<sub>E</sub> &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">SI length to measure</a></td></tr>
 <tr><td>Three-sphere radius</td><td>2R<sub>S</sub></td></tr>
 <tr><td>Right axis through S</td><td>S B(θ), &nbsp; B(θ) = exp(iθS₃), &nbsp; dℓ² = R<sub>S</sub>² dθ²</td></tr>
 <tr><td>Rotation by 2π</td><td>B(2π) = −I₂ &nbsp;·&nbsp; <span class="label">spin-j phase</span> (−1)<sup>2j</sup></td></tr>
@@ -281,47 +282,47 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Spin ½ · color antitriplet</td><td>τ = −1, &nbsp; κ = +1, &nbsp; n ∈ 1 + 3ℤ</td></tr>
 <tr><td>Spin alone</td><td>(a, b) = (0, 0), &nbsp; n = 0, &nbsp; κ ∈ 3ℤ</td></tr>
 </tbody></table>
-<table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Constant radii and positive speeds</th></tr></thead><tbody>
-<tr><td>Wave law · premise</td><td>∂<sub>t</sub>²Ψ = C²Δ<sub>x</sub>Ψ + Σᵢ vᵢ² ΔᵢΨ &nbsp;·&nbsp; Δᵢ ≤ 0 includes the inverse squared radius</td></tr>
+<table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Fixed radii and common speed C</th></tr></thead><tbody>
+<tr><td>Free wave law · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> + <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ)Ψ &nbsp;·&nbsp; Δᵢ ≤ 0 includes Rᵢ<sup>−2</sup></td></tr>
 <tr><td>Joint basis</td><td>The three Laplacians commute and respect both turns. Products span the modes. A sum can mix them.</td></tr>
-<tr><td>Angular scales</td><td>rᵢ = vᵢ/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; each ratio to measure</td></tr>
+<tr><td>Angular scales</td><td>rᵢ = C/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html">radius calibration</a></td></tr>
 <tr><td>At rest, Ω = 2πf</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>²</td></tr>
 <tr><td>Color Casimir</td><td>C₂(a,b) = (a² + ab + b² + 3a + 3b)/3</td></tr>
-<tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|² &nbsp;·&nbsp; <a href="premises.html#wave-test">test for equal speeds</a></td></tr>
+<tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|²</td></tr>
 </tbody></table>
 
 <table class="obj"><thead><tr><th scope="col">Spin alone · at rest</th><th scope="col">Round metric and free wave law</th></tr></thead><tbody>
 <tr><td>Squared wave number</td><td>k<sub>eff</sub>² = d(d + 2)/(2R<sub>S</sub>)² = j(j + 1)/R<sub>S</sub>²</td></tr>
-<tr><td>Spin wave speed</td><td>v<sub>S</sub> &gt; 0 &nbsp;·&nbsp; <span class="label">to measure</span> (m/s)</td></tr>
-<tr><td>Angular frequency</td><td>Ω<sub>j</sub>² = v<sub>S</sub>² k<sub>eff</sub>²</td></tr>
-<tr><td>Frequency</td><td>f<sub>j</sub> = Ω<sub>j</sub>/(2π) = 2√(j(j + 1)) v<sub>S</sub>/L<sub>S</sub></td></tr>
+<tr><td>Spin wave speed</td><td>C &nbsp;·&nbsp; <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td></tr>
+<tr><td>Angular frequency</td><td>Ω<sub>j</sub>² = C² k<sub>eff</sub>²</td></tr>
+<tr><td>Frequency</td><td>f<sub>j</sub> = Ω<sub>j</sub>/(2π) = 2√(j(j + 1)) C/L<sub>S</sub></td></tr>
 <tr><td>Effective wavelength</td><td>λ<sub>j</sub> = 2π/k<sub>eff</sub> = L<sub>S</sub>/(2√(j(j + 1))) &nbsp; (j &gt; 0)</td></tr>
-</tbody></table><table class="obj spec"><thead><tr><th scope="col">Spin only j</th><th scope="col">Allowed κ</th><th scope="col">λ<sub>j</sub>/L<sub>S</sub></th><th scope="col">f<sub>j</sub>/(v<sub>S</sub>/L<sub>S</sub>)</th></tr></thead><tbody>
+</tbody></table><table class="obj spec"><thead><tr><th scope="col">Spin only j</th><th scope="col">Allowed κ</th><th scope="col">λ<sub>j</sub>/L<sub>S</sub></th><th scope="col">f<sub>j</sub>/(C/L<sub>S</sub>)</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td><span class="label">Constant</span></td><td>0</td></tr>
 <tr><td>1</td><td>0</td><td>1/(2√2)</td><td>2√2</td></tr>
 <tr><td>3/2</td><td>±3</td><td>1/√15</td><td>√15</td></tr>
 <tr><td>2</td><td>0</td><td>1/(2√6)</td><td>2√6</td></tr>
 </tbody></table>
-<table class="obj"><thead><tr><th scope="col" id="electron">Electron candidate</th><th scope="col">One flat complex line · additional premise</th></tr></thead><tbody>
-<tr><td>Selected labels</td><td>j = ½, &nbsp; (a, b) = (0, 0), &nbsp; n = −3</td></tr>
+<table class="obj"><thead><tr><th scope="col" id="doublet">Color-singlet doublet</th><th scope="col">One flat complex line · additional premise</th></tr></thead><tbody>
+<tr><td>Allowed labels</td><td>j = ½, &nbsp; (a, b) = (0, 0), &nbsp; n = 3k, &nbsp; k ∈ ℤ</td></tr>
 <tr><td>Section on the cover</td><td>ψ(gh) = χ(h)ψ(g), &nbsp; χ(h<sub>E</sub><sup>p</sup> h<sub>S</sub><sup>r</sup>) = ζ<sup>r</sup></td></tr>
 <tr><td>Right row</td><td>ζ<sup>n</sup> = 1, &nbsp; ζ<sup>κ</sup> = ζ &nbsp;⇒&nbsp; κ = +1</td></tr>
-<tr><td>Profile, η ∈ ℂ²</td><td>ψ<sub>η</sub>(g) = exp(−3iθ<sub>E</sub>) η<sup>T</sup> ε S e<sub>+</sub></td></tr>
+<tr><td>Profile, η ∈ ℂ²</td><td>ψ<sub>η</sub>(g) = exp(3ikθ<sub>E</sub>) η<sup>T</sup> ε S e<sub>+</sub></td></tr>
 <tr><td>Invariant spin pairing</td><td>ε = iσ₂, &nbsp; A<sup>T</sup> ε A = ε, &nbsp; e<sub>+</sub> = (1, 0)<sup>T</sup></td></tr>
 <tr><td>Left doublet</td><td>ψ<sub>η</sub>(A<sup>−1</sup>S) = ψ<sub>Aη</sub>(S), &nbsp; m<sub>L</sub> = ±½</td></tr>
-<tr><td>Calibrated charge · N = 1</td><td>q = −e</td></tr>
-<tr><td>Free rest frequency</td><td>Ω<sub>−</sub>² = 9(v<sub>E</sub>/R<sub>E</sub>)² + (3/4)(v<sub>S</sub>/R<sub>S</sub>)²</td></tr>
-<tr><td>Particle identification</td><td>These labels also fit heavier leptons. The profile has a single winding and a single right weight. Requiring opposite pairs on both axes would exclude it.</td></tr>
+<tr><td>Charge · N = 1</td><td>q = 3k q₀ = k e</td></tr>
+<tr><td>Free rest frequency</td><td>Ω² = 9k²(C/R<sub>E</sub>)² + (3/4)(C/R<sub>S</sub>)² &nbsp;·&nbsp; f = Ω/(2π)</td></tr>
+<tr><td>Standing-wave test</td><td>This profile has a single winding and one right weight. Requiring opposite pairs on both axes would exclude it.</td></tr>
 </tbody></table><table class="obj "><thead><tr><th scope="col">Choice of boundary condition</th><th scope="col">Why one doublet survives</th></tr></thead><tbody>
 <tr><td>Minimal change</td><td>Keep the charge phase 1. Of the three spin phases 1, ζ, ζ⁻¹, the two nontrivial choices select κ = +1 or −1 respectively. Both leave the left doublet intact.</td></tr>
-<tr><td>Interpretation</td><td>A single-valued density follows from |χ| = 1. The phase is an extra choice. <a href="charge.html#calibration">Charge calibration</a> fixes the reading.</td></tr>
+<tr><td>Interpretation</td><td>A single-valued density follows from |χ| = 1. The phase is an extra choice. <a href="charge.html#calibration">U5</a> fixes the reading.</td></tr>
 </tbody></table>
 <h2 id="occupation">4. Granularity and occupation</h2>
 <table class="obj"><thead><tr><th scope="col">Scalar on the right axis</th><th scope="col">Fixed n, j, a, b &nbsp;·&nbsp; n + τ ≡ 0 (mod 3)</th></tr></thead><tbody>
 <tr><td>Opposite rows, κ ≠ 0</td><td>κ + τ ≡ −κ + τ ≡ 0 &nbsp;⇔&nbsp; κ ≡ τ ≡ 0 (mod 3)</td></tr>
 <tr><td>τ ≡ 1 or −1 (mod 3)</td><td>κ ≡ −τ (mod 3) &nbsp;·&nbsp; <span class="label">no opposite pair</span></td></tr>
 <tr><td>κ = 0</td><td>j ∈ ℤ, &nbsp; τ ≡ 0 (mod 3) &nbsp;·&nbsp; <span class="label">one constant axis term</span></td></tr>
-<tr><td>Same winding · one grain</td><td>q = ne/3 &nbsp;·&nbsp; <span class="label">calibrated, either sign of κ</span></td></tr>
+<tr><td>Same winding · one grain</td><td>q = n q₀ &nbsp;·&nbsp; <span class="label">either allowed sign of κ</span></td></tr>
 <tr><td>Conjugate scalar at the same f</td><td>(n, κ, a, b) ↦ (−n, −κ, b, a), &nbsp; q ↦ −q</td></tr>
 <tr><td>First spin-only pair</td><td>j = 3/2, &nbsp; κ = ±3, &nbsp; λ<sub>κ</sub> = L<sub>S</sub>/3</td></tr>
 <tr><td>At one frequency on the axis</td><td>A<sub>+</sub> exp(iκθ/2) + A<sub>−</sub> exp(−iκθ/2)</td></tr>
@@ -336,7 +337,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Equal orthogonal parts</td><td>N = 1 ⇒ Q₊ = Q₋ = ℏ/2</td></tr>
 <tr><td>One frequency Ω &gt; 0</td><td>If Q is oscillator action, E = ΩQ = Nhf. For several frequencies use E = Σᵣ ΩᵣQᵣ in independent modes.</td></tr>
 </tbody></table>
-<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.5 &nbsp; Our Geometry</a></div>
+<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

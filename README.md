@@ -257,6 +257,26 @@ Tensors on our 16 D Geometry, one page each.
 
 12.2. **Schrödinger.** The Schrödinger tensor on the 16D Geometry: the exact positive-frequency equation, the local tensor and the projected ordinary equation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html).
 
+## Section 13: Interactions & Forces
+
+When does an interaction become an observation? The proof chain, its four interactions, its Lean source and its verification.
+
+13.1. **Observation Guide.** Observation · 16D proof chain: the observer, the four interactions and the logical chain. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html).
+
+13.2. **Observation Proof Chain.** When does an interaction become an observation? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Proof-Chain.html).
+
+13.3. **Photon Interaction.** Can light arrive and leave the atom unchanged? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Photon-Interaction.html).
+
+13.4. **Electrostatic Interaction.** Can the same receiver be pushed and pulled? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Electrostatic-Interaction.html).
+
+13.5. **Weak Interaction.** Why does the weak step stop at the partner? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Weak-Interaction.html).
+
+13.6. **Strong Interaction.** Can a colour-neutral wave respond to a strong interaction? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Strong-Interaction.html).
+
+13.7. **Observation.lean.** The Lean source of the observation chain. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-lean.html).
+
+13.8. **Verification.txt.** Lean's run of Observation.lean and the axioms each of its 62 theorems depends on. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Verification.html).
+
 ---
 
 [Backup: earlier versions of articles](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/)

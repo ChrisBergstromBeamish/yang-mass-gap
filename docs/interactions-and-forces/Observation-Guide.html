@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observation · 16D proof chain</title>
+<meta name="description" content="Observation · 16D proof chain: the observer, the four interactions and the logical chain.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* his constraint kit (msg_2329): the column as wide as the tensor pages'; his files shown as their text */
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+.side li{overflow-wrap:anywhere}
+pre.file,pre.code{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre.data{white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font:inherit}
+main h3{scroll-margin-top:12px}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces" aria-current="true">Interactions &amp; Forces</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 13: Interactions &amp; Forces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html">Section 13: Interactions &amp; Forces</a>
+<ol>
+<li aria-current="page"><span class="n">13.1</span><span class="t">Observation Guide</span></li>
+<li><span class="n">13.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Proof-Chain.html">Observation Proof Chain</a></li>
+<li><span class="n">13.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Photon-Interaction.html">Photon Interaction</a></li>
+<li><span class="n">13.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Electrostatic-Interaction.html">Electrostatic Interaction</a></li>
+<li><span class="n">13.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Weak-Interaction.html">Weak Interaction</a></li>
+<li><span class="n">13.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Strong-Interaction.html">Strong Interaction</a></li>
+<li><span class="n">13.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-lean.html">Observation.lean</a></li>
+<li><span class="n">13.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Verification.html">Verification.txt</a></li>
+</ol></aside>
+<main>
+<header>
+<h1 id="observation--16d-proof-chain">Observation · 16D proof chain</h1>
+</header>
+<p><a href="Observation-Proof-Chain.html">Read the complete chain</a> · <a href="Observation.lean">Lean source</a> · <a href="Verification.txt">Verification</a></p>
+<p><strong>Observer</strong> — A receiving standing wave in a “what” space.</p>
+<p><strong>Interaction</strong> — A permitted coupling between configurations.</p>
+<p><strong>Observation</strong> — A distinguishable carrier-induced change in the receiving standing wave.</p>
+<p><strong>Collapse</strong> — The selection of one complete configuration, including any receiver response or silence.</p>
+<p>In this model, the last interaction that produces an observation uses a photon, an electrostatic carrier, a weak carrier or a strong carrier. The receiving standing wave is the observer. Earlier steps can be indirect.</p>
+<p>The four types are a model premise. The proposed electric law gives a travelling solution for light and a stationary solution for electrostatics. Listing the two separately does not establish two independently travelling particles.</p>
+<h2 id="four-interactions">Four interactions</h2>
+<h3 id="photon"><a href="Photon-Interaction.html">Photon</a></h3>
+<p>Can light arrive and leave the atom unchanged? Yes. The early and late parts of one pulse can reach the same atom and cancel the change they would otherwise produce.</p>
+<p>An excitation counts if this photon caused it, the two atomic states are distinguishable and the selected configuration contains the excitation. A photon can travel without an occupied internal matter pattern of its own.</p>
+<p>Lean evaluates the three relative excitation settings and the two energy inequalities. It also checks interference and grouping by receiver label. The pulse shape and efficiency are physical inputs.</p>
+<p><code>ChannelChecks.photonPulse</code> · <code>ChannelChecks.photonEnergy</code> · <code>Checks.cancellation</code> · <code>Checks.recoilGrouping</code></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#light">2.7 · Travelling light</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#absorption">2.7 · Absorption</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#collapse">2.7 · Early and late pulse</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/77.html">7.1 · Two atomic levels</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c044--photon-propagation">C044</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c045--reception">C045</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c046--interference-test">C046</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c089--empty-internal-state-and-detection">C089</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c118--stored-energy-changes-the-threshold">C118</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c203--coherent-routes">C203</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c258--necessary-overlap-for-detection">C258</a></p>
+<h3 id="electrostatic"><a href="Electrostatic-Interaction.html">Electrostatic</a></h3>
+<p>Can the same receiver be pushed and pulled? Yes. Reverse the source charge and the electrostatic response reverses direction. The receiving wave can keep the same charge throughout.</p>
+<p>A change in the receiver’s motion can count if it leaves two distinguishable states of the receiving standing wave. If the receiver can only register the magnitude, these two equal magnitudes cannot tell it which source was present.</p>
+<p>Lean checks the sign reversal for all integer windings and the equal squares for the two examples. It also checks why one isolated amplitude sign can disappear from a probability. The static force law is supplied separately.</p>
+<p><code>ChannelChecks.electricReverse</code> · <code>ChannelChecks.electricPair</code> · <code>Checks.phaseOnly</code></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/charge-and-light/charge-and-light.html#charges">2.2 · Charge signs</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/charge-and-light/charge-and-light.html#force">2.2 · Static force</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Lepton-Frequencies-and-Lengths.html#forms">4.3 · Lepton profiles</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html#s2">9.16 · Independent travel</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c031--charge-winding">C031</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c032--charge-transfer">C032</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c190--scalar-and-covector-conditions">C190</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c230--direct-observation">C230</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c258--necessary-overlap-for-detection">C258</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c270--energy-at-each-outcome">C270</a></p>
+<h3 id="weak"><a href="Weak-Interaction.html">Weak</a></h3>
+<p>Why does the weak step stop at the partner? The proposed charge shift can reach the partner. Apply the same shift again and it can reach a third wave. Keeping just the pair takes an additional rule.</p>
+<p>The receiver must end in a distinguishable partner state because of the weak interaction. The complete outcome must also include whatever balances the charge and energy change. A transition in the source alone is insufficient.</p>
+<p>Lean doubles the coefficients to use integers. It checks the two successive couplings and proves that the projected step vanishes on a second application. The continuous energy inequality is shown in the physics section.</p>
+<p><code>ChannelChecks.weakStep</code> · <code>ChannelChecks.projectedStops</code> · <code>Checks.exclusions</code></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html#partner-step">2.3 · Partner step</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html#beta">2.3 · Charge balance</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html#pair-cost">2.6 · Pair rule</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c-can-the-isolated-transition-pay-for-a-free-carrier">Energy budget</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c032--charge-transfer">C032</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c042--allowed-quark-pairs">C042</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c071--weak-raising-map">C071</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c190--scalar-and-covector-conditions">C190</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c236--internal-metric-spectrum">C236</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c270--energy-at-each-outcome">C270</a></p>
+<h3 id="strong"><a href="Strong-Interaction.html">Strong</a></h3>
+<p>Can a colour-neutral wave respond to a strong interaction? Yes, in the proposed exchange model. Two arrangements can both be colour neutral and still respond differently. The difference disappears when all six pairs contribute equally.</p>
+<p>A receiver prepared with both patterns can respond to a relative change between them. The strong interaction counts as an observation only if that change becomes distinguishable in the selected receiving wave. A common phase alone gives no such distinction.</p>
+<p>Lean checks the six-pair sum with all coefficients multiplied by six. It proves the difference formula and its cancellation criterion for integer weights. The colour factors and receiver dynamics enter separately.</p>
+<p><code>ChannelChecks.strongContrast</code> · <code>ChannelChecks.strongCancel</code> · <code>ChannelChecks.strongCases</code> · <code>Checks.quietChanges</code></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/colour-and-the-strong-interaction/colour-and-the-strong-interaction.html#pair">2.4 · Colour neutrality</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/colour-and-the-strong-interaction/colour-and-the-strong-interaction.html#four-colours">2.4 · Six pair factors</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Exotic-Hadrons.html#overlap">Two colour pairings</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html#s2">9.16 · What can travel</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c037--colour-rotations">C037</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c038--singlet-content">C038</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c039--colour-normalization">C039</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c085--two-colour-pairings">C085</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c086--exchange-symmetry">C086</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c218--full-colour-invariance">C218</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c230--direct-observation">C230</a></p>
+<h2 id="appendix-0--logical-chain">Appendix 0 · Logical chain</h2>
+<h3 id="o1--identify-the-receiver-and-the-carrier">O1 · Identify the receiver and the carrier</h3>
+<p>Choose a standing wave in an internal “what” space and specify which changes it can distinguish. Identify the final carrier.</p>
+<p>The observer is the receiving pattern. A photon can reach it without carrying an occupied internal matter mode in flight. The four types are stipulated. A detectable difference at identical four-channel data would show the list is incomplete.</p>
+<p>c ∈ {photon, electrostatic, weak, strong}</p>
+<p><strong>Output</strong> — A prepared observer and a carrier type.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html#appendix-0">1.0 · Survival</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-quark-test/the-quark-test.html#standing">2.5 · Closure</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html#profile">2.6 · Joint wave</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Bosons-and-the-Higgs.html#scalar-test">4.5 · Light</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c089--empty-internal-state-and-detection">C089</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c230--direct-observation">C230</a></p>
+<p><code>Carrier</code> · <code>Listed</code> · <code>fourCases</code> · <code>WaveState</code> · <code>Mode</code> · <code>Observer</code> · <code>FourDataSuffice</code> · <code>fourData_refuted</code></p>
+<h3 id="o2--check-the-coupling">O2 · Check the coupling</h3>
+<p>Is the change from the initial configuration to the final one permitted? Follow each route through to the receiving wave.</p>
+<p>The permission rule applies to the pair of configurations. A contribution also needs a receiving standing wave, nonzero overlap and working intermediate links. The permission rule by itself sets no probability.</p>
+<p>aᵣ = overlap × product of intermediate amplitudes &amp;nbsp; for a permitted receiving route</p>
+<p><strong>Output</strong> — A list of contributing routes.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html#photon">2.1 · Receiver</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#absorption">2.7 · Absorption</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html#transfer">6.1 · Indirect connection</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c032--charge-transfer">C032</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c258--necessary-overlap-for-detection">C258</a></p>
+<p><code>Transition</code> · <code>Interaction</code> · <code>Route</code> · <code>Permitted</code> · <code>overlap</code> · <code>term</code> · <code>Connected</code> · <code>routeGate</code> · <code>brokenLink</code> · <code>sharedSite</code></p>
+<h3 id="o3--combine-paths-that-end-together">O3 · Combine paths that end together</h3>
+<p>Add the amplitudes of paths leading to the same complete outcome. They can cancel.</p>
+<p>Keep different recoil states separate even when the receiver gives them the same label. A surviving sum must have at least one nonzero route.</p>
+<p>Aⱼ = Σ&lt;sub&gt;ρ→j&lt;/sub&gt; a&lt;sub&gt;ρj&lt;/sub&gt;</p>
+<p><strong>Output</strong> — An amplitude per complete endpoint.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html#appendix-0">1.0 · Paths</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#collapse">2.7 · Pulse cancellation</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c001--path-sum">C001</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c203--coherent-routes">C203</a></p>
+<p><code>Amp.sum</code> · <code>Amp.oneContributes</code> · <code>Amp.everyLink</code> · <code>together</code> · <code>connectedRoute</code> · <code>matchesOutcome</code></p>
+<h3 id="o4--admit-the-complete-outcome">O4 · Admit the complete outcome</h3>
+<p>Check the geometry, compatibility, action and energy of the whole proposed change.</p>
+<p>Each complete occupied packet carries an integer number of action units. Include any recoil and energy stored in the receiver. A missing input stays undecided. Lean takes the decisions for completed tests as inputs.</p>
+<p>Q = Nℏ &amp;nbsp;·&amp;nbsp; f m / γ = 𝓜&lt;br&gt;E&lt;sub&gt;stored&lt;/sub&gt; + E&lt;sub&gt;delivered&lt;/sub&gt; ≥ E&lt;sub&gt;cost&lt;/sub&gt;</p>
+<p><strong>Output</strong> — An admission decision once all required inputs are supplied.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/granularity/granularity.html#admission">1.6 · Admission</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Particle-Constraints.html#interactions">4.2 · Balance</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Standard-Model-Reconstruction.html#dynamics-rule">4.6 · Allowed steps</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html#visibility">6.1 · Energy</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c193--complete-packet-action">C193</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c265--whole-packet-lattice">C265</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c270--energy-at-each-outcome">C270</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c116--energy-reaching-a-receiver">C116</a></p>
+<p><code>Gate</code> · <code>Pass</code> · <code>Outcome</code> · <code>belowCost</code> · <code>Checks.exclusions</code></p>
+<h3 id="o5--calculate-what-can-happen">O5 · Calculate what can happen</h3>
+<p>Square each combined amplitude and include its physical volume once. Keep the outcomes in which the receiver is silent.</p>
+<p>A common positive rescaling cancels from all probability ratios. Zero total weight provides no supported selection. Group responses only after calculating the separate weights.</p>
+<p>Wᵢ = A&lt;sub&gt;admit,i&lt;/sub&gt; νᵢ |Aᵢ|² &amp;nbsp;·&amp;nbsp; Pᵢ = Wᵢ / Z &amp;nbsp;·&amp;nbsp; Z = Σ Wᵢ &amp;gt; 0</p>
+<p><strong>Output</strong> — A probability for each response, including silence.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html#volume">1.4 · P4 and P5</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html#records">6.1 · Outcomes</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c203--coherent-routes">C203</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c269--probability-support">C269</a></p>
+<p><code>amplitude</code> · <code>weight</code> · <code>admitted_iff</code> · <code>count</code> · <code>total</code> · <code>partition</code> · <code>Possible</code> · <code>possible_iff</code> · <code>positive_total</code> · <code>zeroTotal_noSelection</code> · <code>common_scale</code></p>
+<h3 id="o6--read-the-selected-configuration">O6 · Read the selected configuration</h3>
+<p>Collapse selects one supported outcome. Did the carrier cause a change the receiving wave can distinguish?</p>
+<p>A change below the receiver’s resolution keeps its weight and reads as silence. An unrelated change also fails the observation test for this carrier. Every receiver reads the same complete selection.</p>
+<p>Observation ⇔ receiving standing wave ∧ carrier-induced change ∧ distinguishable result</p>
+<p><strong>Output</strong> — An observation or silence.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html#model">1.4 · Collapse</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#event">2.7 · One interaction</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c198--one-joint-outcome">C198</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c268--common-selection">C268</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c137--what-a-blank-reading-implies">C137</a></p>
+<p><code>Selection</code> · <code>Resolved</code> · <code>CarrierInduced</code> · <code>Observation</code> · <code>actualReadout</code> · <code>Occurs</code> · <code>canSelect</code> · <code>occurs_iff_observation</code> · <code>observation_requires_interaction</code> · <code>observation_chain</code> · <code>oneCollapse_oneReadout</code> · <code>sameSelection</code> · <code>noRoute_noObservation</code></p>
+<h3 id="o7--ask-what-a-reading-reveals">O7 · Ask what a reading reveals</h3>
+<p>Compare the same prepared receiver, window and resolution in both cases. A difference is detectable when at least one reading changes probability. Include silence. One observation need not identify its cause.</p>
+<p>The comparison includes the chance of silence. Lean compares the two normalized probabilities by cross multiplication. It requires both total weights to be positive.</p>
+<p>Δ&lt;sub&gt;O&lt;/sub&gt; = ½ Σₛ |p&lt;sub&gt;O&lt;/sub&gt;(s | 1) − p&lt;sub&gt;O&lt;/sub&gt;(s | 0)| &amp;gt; 0</p>
+<p><strong>Output</strong> — Whether the receiver can distinguish two preparations.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html#invisible">4.0 · Indirect evidence</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html#records">6.1 · Comparing outcomes</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c028--coarse-observations">C028</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c230--direct-observation">C230</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c231--receiver-response">C231</a></p>
+<p><code>Test</code> · <code>Distinguishable</code> · <code>responseTest</code> · <code>differentMember</code> · <code>Active</code> · <code>responseActive</code> · <code>distinguishable_requires_connection</code></p>
+<h3 id="o8--apply-the-result-to-dark-matter">O8 · Apply the result to dark matter</h3>
+<p>A change in ordinary space and time can be invisible to one receiver. It can also affect a carrier that eventually reaches the receiver.</p>
+<p>Hold the preparation fixed. Include every permitted direct and indirect route in each comparison. Unchanged probabilities establish invisibility for this setup. A claim for all observers needs the same result for every allowed experiment.</p>
+<p>Invisible to this receiver ⇔ Δ&lt;sub&gt;O&lt;/sub&gt; = 0</p>
+<p><strong>Output</strong> — Which changes this setup cannot detect.</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html#light">6.0 · The photon</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html#invariant">6.1 · Persistent silence</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html#transfer">6.1 · Intermediate route</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c134--hidden-histories">C134</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c230--direct-observation">C230</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c258--necessary-overlap-for-detection">C258</a></p>
+<p><code>NoRoute</code> · <code>noRoute_noDistinction</code> · <code>unchangedShares</code> · <code>Isolated</code> · <code>isolated_same_counts</code> · <code>isolated_invisible</code> · <code>DarkFor</code> · <code>isolated_for_all</code></p>
+<h2 id="appendix-a--main-proof">Appendix A · Main proof</h2>
+<p>The finite proof works back from a reading in the selected outcome. Every supported nonempty reading is equivalent to a distinguishable carrier-induced change of a receiving standing wave. At least one permitted route must contribute. A permitted interaction may still give silence. No second selection is made.</p>
+<p><code>occurs_iff_observation</code> · <code>observation_requires_interaction</code> · <code>observation_chain</code> · <code>oneCollapse_oneReadout</code> · <code>Checks.interactionWithoutObservation</code></p>
+<p>Compare the same prepared receiver, window and resolution in both cases. A difference is detectable when at least one reading changes probability. Include silence. One observation need not identify its cause.</p>
+<p><code>distinguishable_requires_connection</code> · <code>noRoute_noDistinction</code> · <code>isolated_for_all</code></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html#s3">9.16 · Receiver response</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#4-observation-inside-the-selected-outcome">16D · Observation rule</a></p>
+<h2 id="appendix-c--source-and-checks">Appendix C · Source and checks</h2>
+<p>Lean takes the allowed modes, permission rule, sampled amplitudes, physical weights, admission checks and one supported selection as inputs. The finite examples use integer pairs for complex amplitudes. The model must supply the physical values and all relevant alternatives.</p>
+<p>The module uses Lean’s standard library. With Lean 4.37.0-rc1 installed through elan, run the following in the extracted folder.</p>
+<p>~~~sh</p>
+<p>lean +leanprover/lean4:v4.37.0-rc1 Observation.lean</p>
+<p>~~~</p>
+<p>All names below the root belong to namespace <code>Observation</code>. The observation predicate is <code>Observation.Observation</code>. See Verification.txt for the full list and dependencies. Each carrier check is conditional on its stated arithmetic model. The continuum dynamics and the completeness of the carrier list remain separate questions.</p>
+<ul>
+<li><code>Checks.cancellation</code> — Two nonzero parts of one pulse can add to zero.</li>
+<li><code>Checks.visibleComparison</code> — Reversing one of two contributions can change a response probability.</li>
+<li><code>Checks.canStillMiss</code> — Positive response probability and a permitted silent outcome can coexist.</li>
+<li><code>Checks.indirect</code> — An indirect route can transmit a contribution. A zero step blocks that route.</li>
+<li><code>Checks.exclusions</code> — Granularity, conservation and energy can each exclude an outcome.</li>
+<li><code>Checks.receiverGate</code> — A missing standing pattern or zero internal overlap blocks the interaction.</li>
+<li><code>Checks.phaseOnly</code> — Reversing an isolated amplitude can leave every response probability unchanged.</li>
+<li><code>Checks.quietChanges</code> — An unresolved change and an unrelated change are both silent for this test.</li>
+<li><code>Checks.interactionWithoutObservation</code> — The carrier changes the receiving wave without changing the resolved label.</li>
+<li><code>Checks.observedPulse</code> — A supported selection gives a distinguishable response.</li>
+<li><code>Checks.permissionAndReception</code> — Overlap alone cannot substitute for permission or a receiving wave.</li>
+<li><code>Checks.relayContrast</code> — A working relay and a broken one give different response probabilities.</li>
+<li><code>Checks.recoilGrouping</code> — Two pulse endpoints are grouped after weighting.</li>
+</ul>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

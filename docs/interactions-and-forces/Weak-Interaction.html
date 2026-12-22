@@ -1,0 +1,967 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weak · Why does the weak step stop at the partner?</title><style>:root{--ink:#162f38;--mid:#455d64;--edge:#cdd8d4;--accent:#096054;--pale:#e5f1ed;--paper:#fcfbf7;--sans:system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.15rem/1.58 Georgia,serif;border-top:5px solid var(--accent)}main{max-width:65rem;margin:auto;padding:0 clamp(1rem,4vw,3.2rem) 3rem}a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px;overflow-wrap:anywhere}a:hover{color:#98370b}p{margin:.5em 0 1em;max-width:72ch}strong,b{font-weight:bold}h1,h2,h3{font-weight:normal;text-wrap:balance;line-height:1.1;letter-spacing:-.033em;margin:0 0 .48em}h1{font-size:clamp(2.35rem,5.7vw,4rem);margin-top:.32em;max-width:24ch}h2{font-size:clamp(1.78rem,4vw,2.5rem);margin-top:.27em}h3{font:650 1.2rem/1.3 var(--sans);letter-spacing:-.02em}nav,.bar,.tag,summary,.refs,button,figcaption,dl,.meta,footer,.small,.choices,.check,.count,.steps ol{font: .92rem/1.55 var(--sans)}nav,.bar,.links,.refs,.buttons{display:flex;gap:.65rem 1.2rem;flex-wrap:wrap;align-items:center}nav,.bar{justify-content:space-between;border-bottom:1px solid var(--edge);padding:1rem 0}nav a{text-decoration:none;font-weight:620}nav a:hover{text-decoration:underline}.bar{padding:0 0 1rem;color:var(--accent);font-size:.84rem;font-weight:620}.tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:740;color:var(--accent)}header{padding:2.25rem 0 .5rem}.lead{font-size:clamp(1.26rem,2.5vw,1.48rem);max-width:62ch;line-height:1.43;margin-bottom:.8rem}.meta,.refs,figcaption,footer,.small{color:var(--mid)}section{padding:2rem 0 .9rem;border-top:1px solid var(--edge);margin-top:1.25rem}summary{cursor:pointer;font-weight:650;letter-spacing:0;color:var(--accent);padding:.87rem 0}summary:hover{text-decoration:underline}details{border-top:1px solid var(--edge);margin-top:1rem}dl{display:grid;grid-template-columns:minmax(8rem,auto) 1fr;margin:.65rem 0 1rem}dt,dd{padding:.59rem 0;border-bottom:1px solid var(--edge);margin:0}dt{font-weight:690;color:var(--accent)}dd{padding-left:.5rem}dd:last-child,dt:last-of-type{border-bottom:0}figure{margin:1.3em 0 1.55em;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#fff}.buttons{padding:1.05rem 1.4rem;gap:.45rem;background:var(--pale)}button{cursor:pointer;font-weight:630;font-size:.87rem;color:var(--accent);background:white;border:1px solid currentColor;border-radius:8px;padding:.55rem .88rem}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}.choice{display:grid;grid-template-columns:1.33fr 1fr;align-items:center}.art{padding:.1rem;color:var(--accent)}svg{display:block;width:100%;height:auto}svg text{font-family:var(--sans);font-weight:600;font-size:16px;text-anchor:middle;fill:var(--ink)}.read{padding:1.2rem 1.35rem .8rem}.read strong{font:580 clamp(2rem,4vw,2.7rem)/1.3 Georgia,serif;letter-spacing:-.03em;color:var(--accent)}.read p{margin:.16em 0 .6em;font-size:1.04rem}.read .tag{letter-spacing:.07em;font-size:.71rem}figcaption{padding:.87rem 1.4rem;border-top:1px solid var(--edge);font-size:.86rem}.formula{padding:1rem 1.25rem;margin:1rem 0 1.25rem;background:var(--pale);border-left:3px solid var(--accent);font:1.15rem/1.7 Cambria Math,Georgia,serif;overflow-wrap:anywhere}sub,sup{line-height:0}.refs,.small{font-size:.9rem}.refs{gap:.36rem 1rem;margin:.7em 0}.refs a{font-weight:550}.tag+div.refs{margin-top:.6rem}.note{border-left:3px solid var(--accent);padding:0 0 0 1rem;margin:1.2rem 0}.note p{margin:.25rem 0}.note .tag{margin-bottom:.44rem}.check{margin:.6rem 0 1rem}.check a{display:inline-block;max-width:100%;padding:.2rem .42rem;margin:.13rem .13rem .1rem 0;background:var(--pale);border-radius:4px;text-decoration:none}.check a:hover{text-decoration:underline}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.87rem;overflow-wrap:anywhere}pre{background:#142d36;color:#f4faf9;border-radius:8px;padding:1rem;line-height:1.58;max-height:68vh;overflow:auto;tab-size:2}pre span:target{color:#172a31;background:#ffe2a5;outline:3px solid #ffe2a5}footer{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--edge);margin-top:2rem;padding:1.2rem 0;gap:.4rem}a:focus-visible,summary:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid #c56217;outline-offset:4px}[id]{scroll-margin-top:1.1rem}
+.routes{margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.routes a{display:grid;grid-template-columns:3.7rem 1fr;gap:1rem;align-items:center;border:1px solid var(--edge);background:white;border-radius:10px;padding:1.1rem;text-decoration:none;min-width:0}.routes a:hover{border-color:var(--accent);background:var(--pale)}.routes b{display:block;font:650 1.04rem var(--sans)}.routes span{color:var(--ink);font-size:1.04rem;line-height:1.36;display:block;margin-top:.26rem}.routes svg{background:var(--pale);border-radius:50%}.steps{display:grid;grid-template-columns:3.2rem 1fr;gap:.9rem;padding:1.2rem 0 .2rem;border-bottom:1px solid var(--edge)}.steps>div{min-width:0}.steps .count{color:var(--accent);background:var(--pale);text-align:center;border-radius:5px;padding:.48rem .05rem;align-self:start;font-weight:700}.steps details{border:0;margin:0}.steps summary{padding:.45rem 0 1rem}.steps p{margin:.3rem 0 .5rem}.steps .refs{margin:.54rem 0 .2rem}.maprow{padding:.8rem 0;border-top:1px solid var(--edge)}.maprow .check{margin:.38rem 0}.maprow>a{font:650 .95rem var(--sans)}.chain{display:flex;align-items:stretch;margin:1.45rem 0;gap:.45rem}.chain a{flex:1;background:var(--pale);text-decoration:none;font:650 .89rem/1.4 var(--sans);display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.9rem;border-radius:.4rem}.chain a:hover{text-decoration:underline}.chain a:not(:last-child)::after{content:"→";font-size:1.2rem}.back{font:650 .9rem var(--sans)}.selected{display:none}body.reading .selected{display:block}body.reading #overview{display:none}body.reading .homeOnly{display:none}body.reading #cases>.sub:not(.selected){display:none}
+[hidden]{display:none!important}
+@media(max-width:700px){header{padding-top:1.55rem}.routes,.choice{grid-template-columns:1fr}.art{max-width:490px;margin:auto;width:100%}.read{padding:.55rem 1rem}.read p{font-size:1.07rem}.buttons,figcaption{padding:.8rem 1rem}.steps{grid-template-columns:1fr;gap:.45rem}.steps .count{width:3rem;padding:.22rem}.chain{display:grid;grid-template-columns:1fr 1fr}.chain a:nth-child(2):after{content:'↓'}.chain a:nth-child(3){grid-area:2/2}.chain a:nth-child(3):after{content:'←'}.chain a{padding:.65rem}.routes a{padding:.85rem}dl{grid-template-columns:1fr}dt{padding:.6rem 0 .1rem;border-bottom:0}dd{padding:.1rem 0 .65rem}body{font-size:1.08rem}.refs{font-size:.84rem}.formula{padding:.82rem;font-size:1.03rem}.bar{gap:.5rem;align-items:baseline}summary{font-size:.94rem}section{margin-top:1.2rem;padding-top:1.5rem}nav{gap:.65rem}.links{gap:.35rem .85rem}button{font-size:.81rem;padding:.55rem .64rem}pre{max-height:58vh}.tag{letter-spacing:.09em}}
+@media print{body{background:white;border:0;font-size:11pt}main{padding:0}header{padding:0}nav,footer,.buttons,.back,#source,.download,.bar{display:none}h1{font-size:27pt}h2{font-size:19pt}.choice,.maprow,.steps,.formula,.routes a{break-inside:avoid}a{color:var(--ink);text-decoration:none}.art{max-width:320px}section{padding-top:12px}h1,h2,h3{break-after:avoid}}
+</style><style>
+/* the site's frame (Lean Proofs, msg_2316) */
+.lp-mast{text-align:center;padding:18px 20px 0}
+.lp-site{font:700 32px/1.15 Georgia,"Times New Roman",Times,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.lp-site:hover{text-decoration:underline}
+.lp-sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.lp-sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.lp-sections li{margin:0;padding:0}
+.lp-sections a{display:block;padding:10px 11px 9px;font:500 13px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.lp-sections a:hover{text-decoration:underline}
+.lp-sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+/* the section's left nav (msg_2322), in the fonts of the Premises page's */
+.lp-page{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:200px minmax(0,940px);column-gap:44px;justify-content:center;align-items:start}
+.lp-page>main{grid-column:2;grid-row:1;min-width:0;max-width:none;margin:0;padding-left:0;padding-right:0}
+.lp-side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;margin-top:28px}
+.lp-side .head{display:block;font:700 12px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.lp-side .head:hover{text-decoration:underline}
+.lp-side ol{list-style:none;margin:0;padding:0}
+.lp-side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px Georgia,"Times New Roman",Times,serif}
+.lp-side .n{display:block;font:700 11px/15px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;color:var(--soft);margin-bottom:2px}
+.lp-side li a{color:var(--ink);text-decoration:none}
+.lp-side li a:hover{text-decoration:underline}
+.lp-side li[aria-current] a,.lp-side li[aria-current] .t{font-weight:700;color:var(--ink)}
+@media(max-width:1240px){.lp-page{display:flex;flex-direction:column;align-items:stretch;padding:0}.lp-page>main{width:100%;max-width:940px;margin:0 auto;padding:28px 20px 60px}.lp-side{order:2;position:static;max-height:none;overflow:visible;width:100%;max-width:940px;margin:0 auto 40px;padding:0 20px}}
+.lp-foot{border-top:3px double var(--ink);margin-top:8px}
+.lp-foot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.lp-foot a{font:500 13px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.lp-foot a:hover{text-decoration:underline}
+@media(max-width:740px){.lp-site{font-size:25px}.lp-sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}}
+@media print{.lp-sections,.lp-side,.lp-foot{display:none}}
+</style>
+<style>
+/* the site's frame around his page (msg_2332): the site's colours, and his nav and link rules kept off it */
+.lp-mast,.lp-sections,.lp-side,.lp-foot{--ink:#121212;--line:#dfdfdf;--soft:#727272}
+nav.lp-sections{display:block;padding:0;justify-content:normal;font:inherit}
+.lp-mast a:hover,.lp-sections a:hover,.lp-side a:hover,.lp-foot a:hover{color:var(--ink)}
+.lp-sections a,.lp-side a,.lp-foot a,.lp-site{overflow-wrap:normal;text-decoration-thickness:auto}
+.lp-side li a{overflow-wrap:anywhere}
+</style>
+</head>
+<body style="--accent:#564697;--pale:#ede9fb">
+<div class="lp-mast"><a class="lp-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="lp-sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces" aria-current="true">Interactions &amp; Forces</a></li></ul></nav>
+<div class="lp-page">
+<aside class="lp-side" aria-label="Section 13: Interactions &amp; Forces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html">Section 13: Interactions &amp; Forces</a>
+<ol>
+<li><span class="n">13.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html">Observation Guide</a></li>
+<li><span class="n">13.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Proof-Chain.html">Observation Proof Chain</a></li>
+<li><span class="n">13.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Photon-Interaction.html">Photon Interaction</a></li>
+<li><span class="n">13.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Electrostatic-Interaction.html">Electrostatic Interaction</a></li>
+<li aria-current="page"><span class="n">13.5</span><span class="t">Weak Interaction</span></li>
+<li><span class="n">13.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Strong-Interaction.html">Strong Interaction</a></li>
+<li><span class="n">13.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-lean.html">Observation.lean</a></li>
+<li><span class="n">13.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Verification.html">Verification.txt</a></li>
+</ol></aside>
+<main id="top"><div id="weak" class="sub" style="--accent:#564697;--pale:#ede9fb"><nav><strong>Observation</strong><div class="links"><a href="#weak-a">A · Plain words</a><a href="#weak-b">B · Physics</a><a href="#weak-c">C · Proof</a></div></nav>
+ <header id="weak-a"><div class="tag">03 / 04 &nbsp; · &nbsp; Weak &nbsp; / &nbsp; Spin and charge</div>
+ <h1>Why does the weak step stop at the partner?</h1><p class="lead">The proposed charge shift can reach the partner. Apply the same shift again and it can reach a third wave. Keeping just the pair takes an additional rule.</p></header><p>The numbers below count turns around the charge circle. Each step adds three turns. Keep the spin and colour parts matched and compare the allowed destinations.</p><figure><div class="buttons" role="group" aria-label="Compare weak cases" hidden><button type="button" aria-pressed="true" aria-controls="weak-choice-0">Charge shift alone</button><button type="button" aria-pressed="false" aria-controls="weak-choice-1">Selected pair</button><button type="button" aria-pressed="false" aria-controls="weak-choice-2">No charge shift</button></div><div aria-live="polite"><div class="choice" id="weak-choice-0"><div class="art"><svg viewBox="0 0 460 195" aria-hidden="true"><circle cx="70" cy="92" r="33" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="70" y="99" style="font-size:23px">−1</text><circle cx="228" cy="92" r="33" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="228" y="99" style="font-size:23px">2</text><circle cx="386" cy="92" r="33" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="386" y="99" style="font-size:23px">5</text><line x1="107" y1="92" x2="189" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><line x1="180" y1="86" x2="189" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><line x1="180" y1="98" x2="189" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><text x="148" y="49" style="font-size:16px">+3</text><line x1="265" y1="92" x2="347" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><line x1="338" y1="86" x2="347" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><line x1="338" y1="98" x2="347" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><text x="306" y="49" style="font-size:16px">+3</text><text x="228" y="164" style="font-size:16px">Charge winding n</text></svg></div><div class="read"><div class="tag">Allowed steps in the example</div><strong>Two steps</strong><p>The same calculation connects −1 to 2 and 2 to 5. The linked returns allow all three windings.</p></div></div><div class="choice" id="weak-choice-1"><div class="art"><svg viewBox="0 0 460 195" aria-hidden="true"><circle cx="70" cy="92" r="33" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="70" y="99" style="font-size:23px">−1</text><circle cx="228" cy="92" r="33" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="228" y="99" style="font-size:23px">2</text><circle cx="386" cy="92" r="33" fill="white" stroke="currentColor" stroke-width="2"/><text x="386" y="99" style="font-size:23px">5</text><line x1="107" y1="92" x2="189" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><line x1="180" y1="86" x2="189" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><line x1="180" y1="98" x2="189" y2="92" stroke="currentColor" stroke-width="3" stroke-linecap="round" /><text x="148" y="49" style="font-size:16px">+3</text><line x1="265" y1="92" x2="347" y2="92" stroke="#899d98" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/><text x="306" y="49" style="font-size:16px">off</text><text x="228" y="164" style="font-size:16px">Charge winding n</text></svg></div><div class="read"><div class="tag">Allowed steps in the example</div><strong>One step</strong><p>Restrict the step to the lower member of the pair. It reaches 2 and stops. This restriction is an extra input.</p></div></div><div class="choice" id="weak-choice-2"><div class="art"><svg viewBox="0 0 460 195" aria-hidden="true"><circle cx="70" cy="92" r="33" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="70" y="99" style="font-size:23px">−1</text><circle cx="228" cy="92" r="33" fill="white" stroke="currentColor" stroke-width="2"/><text x="228" y="99" style="font-size:23px">2</text><circle cx="386" cy="92" r="33" fill="white" stroke="currentColor" stroke-width="2"/><text x="386" y="99" style="font-size:23px">5</text><line x1="107" y1="92" x2="189" y2="92" stroke="#899d98" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/><text x="148" y="49" style="font-size:16px">off</text><line x1="265" y1="92" x2="347" y2="92" stroke="#899d98" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/><text x="306" y="49" style="font-size:16px">off</text><text x="228" y="164" style="font-size:16px">Charge winding n</text></svg></div><div class="read"><div class="tag">Allowed steps in the example</div><strong>No step</strong><p>A constant electric coupling keeps the winding fixed. It cannot take −1 to 2 by this route.</p></div></div></div><figcaption>Lines show candidate transitions in a three-row example. A permitted step has to pass the complete energy and receiver tests before it can be observed.</figcaption></figure>
+ <div class="note"><div class="tag">What would count as an observation?</div><p>The receiver must end in a distinguishable partner state because of the weak interaction. The complete outcome must also include whatever balances the charge and energy change. A transition in the source alone is insufficient.</p></div>
+ <details><summary>Observer, interaction, observation and collapse</summary><dl><dt>Observer</dt><dd>A receiving standing wave in a “what” space.</dd><dt>Interaction</dt><dd>A permitted coupling between configurations.</dd><dt>Observation</dt><dd>A distinguishable carrier-induced change in the receiving standing wave.</dd><dt>Collapse</dt><dd>The selection of one complete configuration, including any receiver response or silence.</dd></dl><p>In this model, the last interaction that produces an observation uses a photon, an electrostatic carrier, a weak carrier or a strong carrier. The receiving standing wave is the observer. Earlier steps can be indirect.</p><p>The four types are a model premise. The proposed electric law gives a travelling solution for light and a stationary solution for electrostatics. Listing the two separately does not establish two independently travelling particles.</p></details>
+ <section id="weak-b"><div class="tag">B &nbsp; / &nbsp; The physics</div><h2>Which step does the geometry allow?</h2>
+ <p>Check the linked returns on each complete wave. On the example triplet the right spin label is −1 and the colour return label is 1. The second return requires n + 1 to be divisible by three. All three rows pass. An electric harmonic k shifts n only when the other parts of the two profiles match.</p><div class="formula">u<sub>k</sub> = exp(−ikθ) &nbsp;·&nbsp; k ∈ 3ℤ<br>⟨n′|H<sub>E</sub>[u<sub>k</sub>]|n⟩ = (n + k/2) δ<sub>n′,n+k</sub></div><p>The proposed symmetric derivative acts before and after multiplication. At k = 3 the coefficients are 1/2 and 7/2. Their product, 7/4, rules out a step that must vanish when applied twice. Selecting the pair at both ends gives a different map.</p><div class="formula">T₊ = P₂ exp(−3iθ) P<sub>−1</sub> &nbsp;·&nbsp; T₊² = 0</div><p>Here P selects the indicated winding. This is the unit shift inside the chosen pair. A separate minimum rule can favour this pair. The unrestricted interaction must still be checked for transfer to omitted modes.</p>
+ <details><summary>Can the reverse step emit a free carrier?</summary><p>Consider the resting upper state with one action grain per excitation, a common internal speed v, one clock and no other energy supply. The proposed free carrier costs at least 3ℏv/R<sub>E</sub>. Write b = R<sub>E</sub>²[3/(4R<sub>S</sub>²) + 4/(3R<sub>C</sub>²)] &gt; 0. The available fraction is 1/(√(4+b) + √(1+b)) &lt; 1/3. Equal radii give about 23.68%. This excludes isolated emission in this example. An exchange with another source has its own energy account.</p></details><div class="note"><div class="tag">What remains to be determined</div><p>The full dynamics must select and preserve the partner pair, transfer the balance and predict a receiver response. The calculation treats one proposed charged step. It leaves neutral weak responses open.</p></div><div class="refs"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html#partner-step">2.3 · Partner step</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html#beta">2.3 · Charge balance</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html#pair-cost">2.6 · Pair rule</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c-can-the-isolated-transition-pay-for-a-free-carrier">Energy budget</a></div></section><section id="weak-c"><div class="tag">C &nbsp; / &nbsp; Proof and assumptions</div><h2>From coupling to observation</h2>
+ <p>First check the weak coupling on the full wave. Its four event coordinates locate the interaction. Its twelve internal coordinates describe charge, spin and colour. Test the linked returns on every participating configuration.</p>
+ <div class="refs"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c032--charge-transfer">C032</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c042--allowed-quark-pairs">C042</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c071--weak-raising-map">C071</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c190--scalar-and-covector-conditions">C190</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c236--internal-metric-spectrum">C236</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c270--energy-at-each-outcome">C270</a></div>
+ <p>Lean doubles the coefficients to use integers. It checks the two successive couplings and proves that the projected step vanishes on a second application. The continuous energy inequality is shown in the physics section.</p><div class="check"><a href="#lean-ChannelChecks-weakStep"><code>ChannelChecks.weakStep</code></a><a href="#lean-ChannelChecks-projectedStops"><code>ChannelChecks.projectedStops</code></a><a href="#lean-Checks-exclusions"><code>Checks.exclusions</code></a></div>
+ <details><summary>The shared calculation in 16 dimensions</summary><p>Write Y = (X, ξ). X has three spatial coordinates and one time coordinate. The internal space K = [U(1) × SU(2) × SU(3)] / H has 1 + 3 + 8 dimensions with the linked returns in H. Include a full argument for each participant in a joint wave.</p>
+<p>Let F carry the prepared pattern U₀ into a candidate response. Compare it with the receiving pattern Uₛ over the receiver window W and the whole internal space. Include intermediate transfers once.</p>
+<div class="formula">D = ∫<sub>W</sub> f dX⁰ dV<sub>h</sub> ∫<sub>K</sub> Uₛ† F[U₀] dν<sub>K</sub></div>
+<p>For each complete alternative λ, combine routes ρ to the same endpoint j. Add separate endpoint weights. Apply the physical volume ν once. The admission factor A includes the linked geometry, joint compatibility, granularity of each complete packet and the energy account for this outcome.</p>
+<div class="formula">Q = z†K<sub>action</sub>z = Nℏ &nbsp;·&nbsp; f m / γ = 𝓜<sub>before</sub> = 𝓜<sub>after</sub><br>W<sub>λ</sub> = A<sub>λ</sub> Σ<sub>j</sub> ν<sub>j</sub> |Σ<sub>ρ→j</sub> a<sub>ρj</sub>|²<br>P<sub>λ</sub> = W<sub>λ</sub> / Σ<sub>μ</sub> W<sub>μ</sub></div>
+<p>Each occupied packet has a positive integer N. Coherent shares may be fractional. K<sub>action</sub> is the action overlap matrix. The clock factor f converts the complete energy reading m with motion factor γ. Count recoil, source and receiver once. For an energy-limited transition, delivered energy plus usable stored energy must cover the cost.</p>
+<p>The total weight must be finite and positive. Missing physical inputs remain undecided. Sum the probabilities for each receiver label s including silence ∅. Read s from the same selected λ★.</p>
+<div class="formula">p<sub>O</sub>(s) = Σ<sub>λ : s<sub>O</sub>(λ) = s</sub> P<sub>λ</sub><br>Observation ⇔ s<sub>O</sub>(λ★) ≠ ∅</div>
+<p>Here a nonempty label means a distinguishable change due to the carrier. Compare the same prepared receiver, window and resolution in both cases. A difference is detectable when at least one reading changes probability. Include silence. One observation need not identify its cause.</p>
+<div class="refs"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c193--complete-packet-action">C193</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c200--outcome-balance">C200</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c203--coherent-routes">C203</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c230--direct-observation">C230</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c258--necessary-overlap-for-detection">C258</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c268--common-selection">C268</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c269--probability-support">C269</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c270--energy-at-each-outcome">C270</a></div></details>
+ <p>Read the receiver in the one configuration selected by collapse. An unresolved change counts as silence. A carrier can interact without producing an observation.</p>
+ <div class="check"><a href="#lean-occurs_iff_observation"><code>occurs_iff_observation</code></a><a href="#lean-observation_requires_interaction"><code>observation_requires_interaction</code></a><a href="#lean-Checks-interactionWithoutObservation"><code>Checks.interactionWithoutObservation</code></a><a href="#lean-ChannelChecks-eachCarrier"><code>ChannelChecks.eachCarrier</code></a></div>
+ <p class="small">The last check supplies the same example coupling for each carrier. It shows that a response and silence are both possible under those inputs. It does not predict a rate.</p>
+ <div class="refs"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html#s3">9.16 · Receiver response</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#4-observation-inside-the-selected-outcome">16D · Observation rule</a></div>
+ </section></div>
+<section id="leanfile"><div class="tag">Verification &nbsp; / &nbsp; Lean 4.37.0-rc1</div><h2>Checked source</h2><p class="small">Lean takes the allowed modes, permission rule, sampled amplitudes, physical weights, admission checks and one supported selection as inputs. The finite examples use integer pairs for complex amplitudes. The model must supply the physical values and all relevant alternatives.</p><div class="bar"><a class="download" download="Observation.lean" href="data:text/plain;charset=utf-8;base64,aW1wb3J0IFN0ZAoKLy0hCiMgT2JzZXJ2YXRpb24gYnkgYSByZWNlaXZpbmcgc3RhbmRpbmcgd2F2ZQoKRmluaXRlIFQwOeKAk1QxMSBtb2RlbCBmb3IgYSBmaXhlZCByZWNlaXZlciBwcmVwYXJhdGlvbiwgd2luZG93IGFuZCByZXNvbHV0aW9uLgpTIGluZGV4ZXMgdGhlIHByZXBhcmF0aW9ucyBiZWluZyBjb21wYXJlZC4gQ29uZmlndXJhdGlvbiBpZGVudGlmaWVycyByZWZlciB0bwp3aG9sZSBhbHRlcm5hdGl2ZXMsIGluY2x1ZGluZyB1bnNob3duIHBhcnRuZXJzLiBNb2RlIHNhbXBsZXMgaW5jbHVkZSB0aGUKY2hvc2VuIHdpbmRvdyBhbmQgaW50ZXJuYWwgcXVhZHJhdHVyZS4gQWxsIHJvdXRlIGFtcGxpdHVkZXMgc2hhcmUgYW4gZXhhY3QKaW50ZWdlciBncmlkLiBPbmx5IHJhdGlvcyBvZiB3ZWlnaHRzIG1hdHRlci4KCklucHV0cyBpbmNsdWRlIHRoZSBzdGFuZGluZyBhbmQgcmVjZWl2aW5nIHRlc3RzLCBwZXJtaXR0ZWQgY291cGxpbmdzLCBpbmNpZGVudAptYXBzLCBpbnRlcm1lZGlhdGUgdHJhbnNmZXIgZmFjdG9ycywgY29tcGxldGUgbWFza3MsIHJlYWRvdXQgcmVzb2x1dGlvbiBhbmQKb25lIHN1cHBvcnRlZCBzZWxlY3Rpb24uIFRoZSBtb2RlbCBkb2VzIG5vdCBkZXJpdmUgdGhlc2UgaW5wdXRzLgotLwpuYW1lc3BhY2UgT2JzZXJ2YXRpb24KCi8tIE8xLiBGb3VyIHByb3Bvc2VkIGNhcnJpZXIgdHlwZXMuIENhc2UgYW5hbHlzaXMgY292ZXJzIHRoaXMgdHlwZSBvbmx5LiAtLwppbmR1Y3RpdmUgQ2FycmllciB3aGVyZQogIHwgcGhvdG9uIHwgZWxlY3Ryb3N0YXRpYyB8IHdlYWsgfCBzdHJvbmcKICBkZXJpdmluZyBEZWNpZGFibGVFcSwgUmVwcgoKZGVmIExpc3RlZCAoYyA6IENhcnJpZXIpIDogUHJvcCA6PQogIGMgPSAucGhvdG9uIOKIqCBjID0gLmVsZWN0cm9zdGF0aWMg4oioIGMgPSAud2VhayDiiKggYyA9IC5zdHJvbmcKCnRoZW9yZW0gZm91ckNhc2VzIChjIDogQ2FycmllcikgOiBMaXN0ZWQgYyA6PSBieQogIGNhc2VzIGMgPDs+IHNpbXAgW0xpc3RlZF0KCi8tLSBBIHNlcGFyYXRlIGNvbXBsZXRlbmVzcyB0ZXN0IGZvciBhbiB1bnJlc3RyaWN0ZWQgcmVzcG9uc2UgbGF3LgpBIHZpc2libGUgZGlmZmVyZW5jZSBhdCBpZGVudGljYWwgZm91ci1jaGFubmVsIGRhdGEgd291bGQgcmVmdXRlIHN1ZmZpY2llbmN5LiAtLwpkZWYgRm91ckRhdGFTdWZmaWNlIHtYIEQgOiBUeXBlfSAoZGF0YSA6IFgg4oaSIENhcnJpZXIg4oaSIEQpICh2aXNpYmxlIDogWCDihpIgWCDihpIgUHJvcCkgOiBQcm9wIDo9CiAg4oiAIHggeSwgZGF0YSB4ID0gZGF0YSB5IOKGkiDCrCB2aXNpYmxlIHggeQoKdGhlb3JlbSBmb3VyRGF0YV9yZWZ1dGVkIHtYIEQgOiBUeXBlfSB7ZGF0YSA6IFgg4oaSIENhcnJpZXIg4oaSIER9IHt2aXNpYmxlIDogWCDihpIgWCDihpIgUHJvcH0KICAgIHt4IHkgOiBYfSAoc2FtZSA6IOKIgCBjLCBkYXRhIHggYyA9IGRhdGEgeSBjKSAoZGlmZmVyZW5jZSA6IHZpc2libGUgeCB5KSA6CiAgICDCrCBGb3VyRGF0YVN1ZmZpY2UgZGF0YSB2aXNpYmxlIDo9CiAgZnVuIHN1ZmZpY2llbnQgPT4gc3VmZmljaWVudCB4IHkgKGZ1bmV4dCBzYW1lKSBkaWZmZXJlbmNlCgpzdHJ1Y3R1cmUgQW1wIHdoZXJlCiAgcmUgOiBJbnQKICBpbSA6IEludAogIGRlcml2aW5nIERlY2lkYWJsZUVxLCBSZXByCgpuYW1lc3BhY2UgQW1wCmRlZiB6ZXJvIDogQW1wIDo9IOKfqDAsMOKfqQpkZWYgb25lIDogQW1wIDo9IOKfqDEsMOKfqQpkZWYgYWRkIChhIGIgOiBBbXApIDogQW1wIDo9IOKfqGEucmUrYi5yZSxhLmltK2IuaW3in6kKZGVmIG11bCAoYSBiIDogQW1wKSA6IEFtcCA6PQogIOKfqGEucmUqYi5yZSAtIGEuaW0qYi5pbSwgYS5yZSpiLmltICsgYS5pbSpiLnJl4p+pCmRlZiBjb25qIChhIDogQW1wKSA6IEFtcCA6PSDin6hhLnJlLC1hLmlt4p+pCmRlZiBzcSAoYSA6IEFtcCkgOiBOYXQgOj0gYS5yZS5uYXRBYnNeMiArIGEuaW0ubmF0QWJzXjIKCkBbc2ltcF0gdGhlb3JlbSBsZWZ0WmVybyAoYSA6IEFtcCkgOiBtdWwgemVybyBhID0gemVybyA6PSBieQogIHNpbXAgW211bCx6ZXJvXQpAW3NpbXBdIHRoZW9yZW0gcmlnaHRaZXJvIChhIDogQW1wKSA6IG11bCBhIHplcm8gPSB6ZXJvIDo9IGJ5CiAgc2ltcCBbbXVsLHplcm9dCkBbc2ltcF0gdGhlb3JlbSBzcVplcm8gOiBzcSB6ZXJvID0gMCA6PSBieSBkZWNpZGUKCmRlZiBzdW0ge86xIDogVHlwZX0gKGYgOiDOsSDihpIgQW1wKSA6IExpc3QgzrEg4oaSIEFtcAogIHwgW10gPT4gemVybwogIHwgeCA6OiB4cyA9PiBhZGQgKGYgeCkgKHN1bSBmIHhzKQoKdGhlb3JlbSBvbmVDb250cmlidXRlcyB7zrEgOiBUeXBlfSB7ZiA6IM6xIOKGkiBBbXB9IHt4cyA6IExpc3QgzrF9CiAgICAoaCA6IHN1bSBmIHhzIOKJoCB6ZXJvKSA6IOKIgyB4IOKIiCB4cywgZiB4IOKJoCB6ZXJvIDo9IGJ5CiAgaW5kdWN0aW9uIHhzIHdpdGgKICB8IG5pbCA9PiBleGFjdCBGYWxzZS5lbGltIChoIHJmbCkKICB8IGNvbnMgeCB4cyBpaCA9PgogICAgYnlfY2FzZXMgaHggOiBmIHggPSB6ZXJvCiAgICDCtyBoYXZlIHRhaWwgOiBzdW0gZiB4cyDiiaAgemVybyA6PSBieQogICAgICAgIGludHJvIGhlCiAgICAgICAgYXBwbHkgaAogICAgICAgIHJ3IFtzdW0saHgsaGVdCiAgICAgICAgcmZsCiAgICAgIG9idGFpbiDin6h5LGh5LGhu4p+pIDo9IGloIHRhaWwKICAgICAgZXhhY3Qg4p+oeSwgTGlzdC5tZW1fY29uc19vZl9tZW0gXyBoeSwgaG7in6kKICAgIMK3IGV4YWN0IOKfqHgsIGJ5IHNpbXAsIGh44p+pCgpkZWYgcHJvZHVjdCA6IExpc3QgQW1wIOKGkiBBbXAKICB8IFtdID0+IG9uZQogIHwgeCA6OiB4cyA9PiBtdWwgeCAocHJvZHVjdCB4cykKCnRoZW9yZW0gZXZlcnlMaW5rIHt4cyA6IExpc3QgQW1wfSAoaCA6IHByb2R1Y3QgeHMg4omgIHplcm8pIDoKICAgIOKIgCB4IOKIiCB4cywgeCDiiaAgemVybyA6PSBieQogIGluZHVjdGlvbiB4cyB3aXRoCiAgfCBuaWwgPT4gc2ltcAogIHwgY29ucyBhIHhzIGloID0+CiAgICBpbnRybyB4IGh4CiAgICByY2FzZXMgTGlzdC5tZW1fY29ucy5tcCBoeCB3aXRoIHJmbCB8IGhtCiAgICDCtyBpbnRybyBoZQogICAgICBhcHBseSBoCiAgICAgIHNpbXAgW3Byb2R1Y3QsaGVdCiAgICDCtyBhcHBseSBpaCBfIHggaG0KICAgICAgaW50cm8gaGUKICAgICAgYXBwbHkgaAogICAgICBzaW1wIFtwcm9kdWN0LGhlXQplbmQgQW1wCgovLSBPMi4gQSByZWNlaXZlciBzdGF0ZSBoYXMgYSByZXNvbHZhYmxlIGNsYXNzIGFuZCBmaW5lciBzdHJ1Y3R1cmUuClRoZSBzcGFjZSBpbmRleCBpZGVudGlmaWVzIHRoZSBpbnRlcm5hbCDigJx3aGF04oCdIHNwYWNlLiBBIHJlY2VpdmluZyByb2xlCmRvZXMgbm90IGltcGx5IHRoYXQgYSByZXNwb25zZSBvY2N1cnMgb24gdGhpcyB0cmlhbC4gLS8Kc3RydWN0dXJlIFdhdmVTdGF0ZSB3aGVyZQogIGxhYmVsIDogTmF0CiAgZmluZSA6IE5hdAogIGRlcml2aW5nIERlY2lkYWJsZUVxCgpzdHJ1Y3R1cmUgTW9kZSB3aGVyZQogIHNwYWNlIDogTmF0CiAgc2FtcGxlcyA6IExpc3QgKE5hdCDDlyBBbXApCiAgc3RhbmRpbmcgOiBCb29sCiAgcmVjZWl2aW5nIDogQm9vbAogIHJlYWR5IDogV2F2ZVN0YXRlCiAgZGVyaXZpbmcgRGVjaWRhYmxlRXEKCmRlZiBPYnNlcnZlciAobSA6IE1vZGUpIDogUHJvcCA6PSBtLnN0YW5kaW5nID0gdHJ1ZSDiiKcgbS5yZWNlaXZpbmcgPSB0cnVlCgppbnN0YW5jZSAobSA6IE1vZGUpIDogRGVjaWRhYmxlIChPYnNlcnZlciBtKSA6PSBieSB1bmZvbGQgT2JzZXJ2ZXI7IGluZmVyX2luc3RhbmNlCgovLS0gVGhlIHR3byBjb25maWd1cmF0aW9ucyBpZGVudGlmeSB0aGUgZnVsbCBjaGFuZ2UgYmVpbmcgdGVzdGVkLgpUaGUgc2FtZSByZWNlaXZlciBpcyBjb21wYXJlZCBiZWZvcmUgYW5kIGFmdGVyIHRoYXQgY2hhbmdlLiAtLwpzdHJ1Y3R1cmUgVHJhbnNpdGlvbiB3aGVyZQogIGluaXRpYWwgOiBOYXQKICBmaW5hbCA6IE5hdAogIHJlY2VpdmVyIDogTW9kZQogIGFmdGVyIDogV2F2ZVN0YXRlCiAgZGVyaXZpbmcgRGVjaWRhYmxlRXEKCmRlZiBSZXNvbHZlZCAoZCA6IFRyYW5zaXRpb24pIDogUHJvcCA6PSBkLmFmdGVyLmxhYmVsIOKJoCBkLnJlY2VpdmVyLnJlYWR5LmxhYmVsCgppbnN0YW5jZSAoZCA6IFRyYW5zaXRpb24pIDogRGVjaWRhYmxlIChSZXNvbHZlZCBkKSA6PSBieSB1bmZvbGQgUmVzb2x2ZWQ7IGluZmVyX2luc3RhbmNlCgp0aGVvcmVtIHJlc29sdmVkQ2hhbmdlIHtkIDogVHJhbnNpdGlvbn0gKGggOiBSZXNvbHZlZCBkKSA6IGQuYWZ0ZXIg4omgIGQucmVjZWl2ZXIucmVhZHkgOj0KICBmdW4gZXEgPT4gaCAoY29uZ3JBcmcgV2F2ZVN0YXRlLmxhYmVsIGVxKQoKLy0tIEludGVyYWN0aW9uIGlzIGEgcGVybWl0dGVkIGNvdXBsaW5nIGJldHdlZW4gY29uZmlndXJhdGlvbnMuClRoZSBwZXJtaXNzaW9uIHJ1bGUgY2FuIGJlIHVzZWQgd2l0aG91dCBhIHJlY2VpdmVyIG9yIGFuIG9ic2VydmF0aW9uLiAtLwpkZWYgSW50ZXJhY3Rpb24ge1ggOiBUeXBlfSAocGVybWl0dGVkIDogWCDihpIgWCDihpIgQm9vbCkgKHggeSA6IFgpIDogUHJvcCA6PQogIHBlcm1pdHRlZCB4IHkgPSB0cnVlCgovLS0gVGhlIHBlcm1pc3Npb24gcnVsZSBjaGVja3MgdGhlIHJvdXRlIGFzIGEgd2hvbGUuIEludGVybWVkaWF0ZSB0cmFuc2ZlcnMKYXJlIHN1cHBsaWVkIGluIG9yZGVyLiBUaGUgaW5jaWRlbnQgbWFwIGFscmVhZHkgYWN0cyBvbiB0aGUgcmVhZHkgd2F2ZS4KSXRzIGZpbmFsIHR3byBhcmd1bWVudHMgc3BlY2lmeSB0aGUgaW50ZXJuYWwgc3BhY2UgYW5kIHNpdGUuIC0vCnN0cnVjdHVyZSBSb3V0ZSAoUyA6IFR5cGUpIHdoZXJlCiAgY2FycmllciA6IENhcnJpZXIKICBjaGFuZ2UgOiBUcmFuc2l0aW9uCiAgcGVybWl0cyA6IFMg4oaSIENhcnJpZXIg4oaSIE5hdCDihpIgTmF0IOKGkiBCb29sCiAgbGlua3MgOiBTIOKGkiBMaXN0IEFtcAogIGluY2lkZW50IDogUyDihpIgQ2FycmllciDihpIgTmF0IOKGkiBOYXQg4oaSIEFtcAoKdmFyaWFibGUge1MgOiBUeXBlfQoKZGVmIFJvdXRlLnJlY2VpdmVyIChyIDogUm91dGUgUykgOiBNb2RlIDo9IHIuY2hhbmdlLnJlY2VpdmVyCgpkZWYgUGVybWl0dGVkIChzIDogUykgKHIgOiBSb3V0ZSBTKSA6IFByb3AgOj0KICBJbnRlcmFjdGlvbiAoci5wZXJtaXRzIHMgci5jYXJyaWVyKSByLmNoYW5nZS5pbml0aWFsIHIuY2hhbmdlLmZpbmFsCgppbnN0YW5jZSAocyA6IFMpIChyIDogUm91dGUgUykgOiBEZWNpZGFibGUgKFBlcm1pdHRlZCBzIHIpIDo9IGJ5CiAgdW5mb2xkIFBlcm1pdHRlZCBJbnRlcmFjdGlvbgogIGluZmVyX2luc3RhbmNlCgpkZWYgb3ZlcmxhcCAocyA6IFMpIChyIDogUm91dGUgUykgOiBBbXAgOj0KICBBbXAuc3VtIChmdW4gdSA9PiBBbXAubXVsIChBbXAuY29uaiB1LjIpCiAgICAoci5pbmNpZGVudCBzIHIuY2FycmllciByLnJlY2VpdmVyLnNwYWNlIHUuMSkpIHIucmVjZWl2ZXIuc2FtcGxlcwoKZGVmIHRlcm0gKHMgOiBTKSAociA6IFJvdXRlIFMpIDogQW1wIDo9CiAgaWYgT2JzZXJ2ZXIgci5yZWNlaXZlciDiiKcgUGVybWl0dGVkIHMgciB0aGVuCiAgICBBbXAubXVsIChBbXAucHJvZHVjdCAoci5saW5rcyBzKSkgKG92ZXJsYXAgcyByKQogIGVsc2UgQW1wLnplcm8KCmRlZiBDb25uZWN0ZWQgKHMgOiBTKSAociA6IFJvdXRlIFMpIDogUHJvcCA6PQogIExpc3RlZCByLmNhcnJpZXIg4oinIE9ic2VydmVyIHIucmVjZWl2ZXIg4oinIG92ZXJsYXAgcyByIOKJoCBBbXAuemVybyDiiKcKICAgIFBlcm1pdHRlZCBzIHIg4oinIOKIgCB6IOKIiCByLmxpbmtzIHMsIHog4omgIEFtcC56ZXJvCgp0aGVvcmVtIHJvdXRlR2F0ZSB7cyA6IFN9IHtyIDogUm91dGUgU30gKGggOiB0ZXJtIHMgciDiiaAgQW1wLnplcm8pIDoKICAgIENvbm5lY3RlZCBzIHIgOj0gYnkKICBoYXZlIG9rIDogT2JzZXJ2ZXIgci5yZWNlaXZlciDiiKcgUGVybWl0dGVkIHMgciA6PSBieQogICAgYnlfY2FzZXMgaHAgOiBPYnNlcnZlciByLnJlY2VpdmVyIOKIpyBQZXJtaXR0ZWQgcyByCiAgICDCtyBleGFjdCBocAogICAgwrcgZXhhY3QgRmFsc2UuZWxpbSAoaCAoYnkgc2ltcCBbdGVybSxocF0pKQogIHJlZmluZSDin6hmb3VyQ2FzZXMgXyxvay4xLD9fLG9rLjIsQW1wLmV2ZXJ5TGluayA/X+KfqQogIMK3IGludHJvIGh6CiAgICBleGFjdCBoIChieSBzaW1wIFt0ZXJtLG9rLGh6XSkKICDCtyBpbnRybyBoegogICAgZXhhY3QgaCAoYnkgc2ltcCBbdGVybSxvayxoel0pCgp0aGVvcmVtIGJyb2tlbkxpbmsge3MgOiBTfSB7ciA6IFJvdXRlIFN9IChoIDogQW1wLnplcm8g4oiIIHIubGlua3MgcykgOgogICAgdGVybSBzIHIgPSBBbXAuemVybyA6PSBieQogIGJ5X2Nhc2VzIGhlIDogdGVybSBzIHIgPSBBbXAuemVybwogIMK3IGV4YWN0IGhlCiAgwrcgZXhhY3QgRmFsc2UuZWxpbSAoKHJvdXRlR2F0ZSBoZSkuMi4yLjIuMiBfIGggcmZsKQoKLy0gTzMuIEFkZCByb3V0ZXMgY29oZXJlbnRseSBvbmx5IGluc2lkZSBvbmUgY29tcGxldGUgYWx0ZXJuYXRpdmUuCkEgbm9uemVybyB0b3RhbCBuZWVkcyBhdCBsZWFzdCBvbmUgY29ubmVjdGVkIHJvdXRlLiAtLwpkZWYgdG9nZXRoZXIgKHMgOiBTKSAocnMgOiBMaXN0IChSb3V0ZSBTKSkgOiBBbXAgOj0gQW1wLnN1bSAodGVybSBzKSBycwoKdGhlb3JlbSBjb25uZWN0ZWRSb3V0ZSB7cyA6IFN9IHtycyA6IExpc3QgKFJvdXRlIFMpfQogICAgKGhuZSA6IHRvZ2V0aGVyIHMgcnMg4omgIEFtcC56ZXJvKSA6IOKIgyByIOKIiCBycywgQ29ubmVjdGVkIHMgciA6PSBieQogIG9idGFpbiDin6hyLGhyLGh34p+pIDo9IEFtcC5vbmVDb250cmlidXRlcyAoZiA6PSB0ZXJtIHMpICh4cyA6PSBycykgaG5lCiAgZXhhY3Qg4p+ocixocixyb3V0ZUdhdGUgaHfin6kKCi8tIE80LiBUaGUgbWFzayBhcHBsaWVzIHRvIGNvbXBsZXRlIG91dGNvbWVzLCBhZnRlciBpbnRlcmZlcmVuY2UuCidiYWxhbmNlZCcgc3VwcGxpZXMgdGhlIFQxMCBzY2FsYXIgY2hlY2ssIGYgbSAvIM6zID0g4oSzLCBmb3IgdGhlIGVudGlyZQpvdXRjb21lIGluY2x1ZGluZyBjb21wZW5zYXRpb24gb25jZS4gR2VvbWV0cnkgYW5kIGNvbXBhdGliaWxpdHkgYXJlIHN1cHBsaWVkLgpUaGUgZW5lcmd5IHRocmVzaG9sZCBpcyByZWNlaXZlci1zcGVjaWZpYyBhbmQgY2FuIGJlIHplcm8uIC0vCnN0cnVjdHVyZSBHYXRlIHdoZXJlCiAgZ2VvbWV0cnkgOiBCb29sCiAgY29tcGF0aWJsZSA6IEJvb2wKICBncmFudWxhciA6IEJvb2wKICBiYWxhbmNlZCA6IEJvb2wKICBzdG9yZWQgOiBOYXQKICBkZWxpdmVyZWQgOiBOYXQKICBjb3N0IDogTmF0CiAgdm9sdW1lIDogTmF0CgpkZWYgUGFzcyAoZyA6IEdhdGUpIDogUHJvcCA6PQogIChnLmdlb21ldHJ5ID0gdHJ1ZSDiiKcgZy5jb21wYXRpYmxlID0gdHJ1ZSDiiKcgZy5ncmFudWxhciA9IHRydWUpIOKIpyBnLmJhbGFuY2VkID0gdHJ1ZSDiiKcgZy5jb3N0IOKJpCBnLnN0b3JlZCArIGcuZGVsaXZlcmVkCgppbnN0YW5jZSAoZyA6IEdhdGUpIDogRGVjaWRhYmxlIChQYXNzIGcpIDo9IGJ5IHVuZm9sZCBQYXNzOyBpbmZlcl9pbnN0YW5jZQoKLy0tIE9uZSBleGNsdXNpdmUgY29tcGxldGUgb3V0Y29tZSBwZXIgZW50cnksIG9uZSBmaW5hbCBtb2RlIHBlciBlbnRyeS4KU2VwYXJhdGUgcmVjb2lsIHN0YXRlcyBjYW4gaGF2ZSB0aGUgc2FtZSByZWNlaXZlciBsYWJlbC4gVGhlIGNhcnJpZWQgYnJhbmNoCmlzIHRoZSByb3V0ZSBtb2RlbCBmb3IgdGhpcyB0cmFuc2l0aW9uLCBpbmNsdWRpbmcgYW4gdW5yZXNvbHZlZCB0cmFuc2l0aW9uLgpPdGhlciBvdXRjb21lcyB1c2UgdGhlaXIgb3duIGFtcGxpdHVkZXMgZXZlbiBpZiBhbiB1bnJlbGF0ZWQgY2hhbmdlIG9jY3Vycy4gLS8Kc3RydWN0dXJlIE91dGNvbWUgKFMgOiBUeXBlKSB3aGVyZQogIGNoYW5nZSA6IFRyYW5zaXRpb24KICBjYXJyaWVkIDogQm9vbAogIHBhdGhzIDogTGlzdCAoUm91dGUgUykKICBxdWlldCA6IFMg4oaSIEFtcAogIGdhdGUgOiBTIOKGkiBHYXRlCgpkZWYgT3V0Y29tZS5yb3V0ZXMgKGEgOiBPdXRjb21lIFMpIDogTGlzdCAoUm91dGUgUykgOj0KICBhLnBhdGhzLmZpbHRlciAoZnVuIHIgPT4gZGVjaWRlIChyLmNoYW5nZSA9IGEuY2hhbmdlKSkKCnRoZW9yZW0gbWF0Y2hlc091dGNvbWUge2EgOiBPdXRjb21lIFN9IHtyIDogUm91dGUgU30gKGggOiByIOKIiCBhLnJvdXRlcykgOgogICAgci5jaGFuZ2UgPSBhLmNoYW5nZSA6PQogIG9mX2RlY2lkZV9lcV90cnVlIChMaXN0Lm1lbV9maWx0ZXIubXAgaCkuMgoKLy0tIFRoZSBsYWJlbCBmb2xsb3dzIGZyb20gdGhlIHJlY2VpdmVyIHRyYW5zaXRpb24uIEl0IGNhbm5vdCBzZXQgdGhlIGFtcGxpdHVkZS4gLS8KZGVmIE91dGNvbWUucmVwb3J0IChhIDogT3V0Y29tZSBTKSA6IE9wdGlvbiBOYXQgOj0KICBpZiBhLmNhcnJpZWQgPSB0cnVlIOKIpyBSZXNvbHZlZCBhLmNoYW5nZSB0aGVuIHNvbWUgYS5jaGFuZ2UuYWZ0ZXIubGFiZWwgZWxzZSBub25lCgp0aGVvcmVtIHJlcG9ydF9pZmYge2EgOiBPdXRjb21lIFN9IDoKICAgIGEucmVwb3J0LmlzU29tZSA9IHRydWUg4oaUIGEuY2FycmllZCA9IHRydWUg4oinIFJlc29sdmVkIGEuY2hhbmdlIDo9IGJ5CiAgdW5mb2xkIE91dGNvbWUucmVwb3J0CiAgc3BsaXQgPDs+IHNpbXBfYWxsCgpkZWYgYW1wbGl0dWRlIChzIDogUykgKGEgOiBPdXRjb21lIFMpIDogQW1wIDo9CiAgaWYgYS5jYXJyaWVkIHRoZW4gdG9nZXRoZXIgcyBhLnJvdXRlcyBlbHNlIGEucXVpZXQgcwoKdGhlb3JlbSByZXNwb25zZUFtcGxpdHVkZSB7YSA6IE91dGNvbWUgU30ge3MgOiBTfSAoaCA6IGEucmVwb3J0LmlzU29tZSA9IHRydWUpIDoKICAgIGFtcGxpdHVkZSBzIGEgPSB0b2dldGhlciBzIGEucm91dGVzIDo9IGJ5CiAgc2ltcCBbYW1wbGl0dWRlLChyZXBvcnRfaWZmLm1wIGgpLjFdCgpkZWYgd2VpZ2h0IChzIDogUykgKGEgOiBPdXRjb21lIFMpIDogTmF0IDo9CiAgaWYgUGFzcyAoYS5nYXRlIHMpIHRoZW4gKGEuZ2F0ZSBzKS52b2x1bWUgKiAoYW1wbGl0dWRlIHMgYSkuc3EgZWxzZSAwCgp0aGVvcmVtIGFkbWl0dGVkX2lmZiB7cyA6IFN9IHthIDogT3V0Y29tZSBTfSA6CiAgICAwIDwgd2VpZ2h0IHMgYSDihpQgUGFzcyAoYS5nYXRlIHMpIOKIpyAwIDwgKGEuZ2F0ZSBzKS52b2x1bWUg4oinCiAgICAgIDAgPCAoYW1wbGl0dWRlIHMgYSkuc3EgOj0gYnkKICBieV9jYXNlcyBocCA6IFBhc3MgKGEuZ2F0ZSBzKQogIMK3IHNpbXAgb25seSBbd2VpZ2h0LGhwLGl0ZV90cnVlXQogICAgY29uc3RydWN0b3IKICAgIMK3IGludHJvIGgKICAgICAgcmVmaW5lIOKfqFRydWUuaW50cm8sIE5hdC5wb3Nfb2ZfbmVfemVybyA/XywgTmF0LnBvc19vZl9uZV96ZXJvID9f4p+pCiAgICAgIMK3IGludHJvIGhlCiAgICAgICAgc2ltcCBbaGVdIGF0IGgKICAgICAgwrcgaW50cm8gaGUKICAgICAgICBzaW1wIFtoZV0gYXQgaAogICAgwrcgZXhhY3QgZnVuIGggPT4gTmF0Lm11bF9wb3MgaC4yLjEgaC4yLjIKICDCtyBzaW1wIFt3ZWlnaHQsaHBdCgp0aGVvcmVtIGJlbG93Q29zdCB7cyA6IFN9IHthIDogT3V0Y29tZSBTfQogICAgKGggOiAoYS5nYXRlIHMpLnN0b3JlZCArIChhLmdhdGUgcykuZGVsaXZlcmVkIDwgKGEuZ2F0ZSBzKS5jb3N0KSA6CiAgICB3ZWlnaHQgcyBhID0gMCA6PSBieQogIGhhdmUgaG4gOiDCrCBQYXNzIChhLmdhdGUgcykgOj0gZnVuIGcgPT4gTmF0Lm5vdF9sZS5tcHIgaCBnLjIuMgogIHNpbXAgW3dlaWdodCxobl0KCi8tIE81LiBLZWVwIGFsbCBleGNsdXNpdmUgb3V0Y29tZXMsIGluY2x1ZGluZyBzaWxlbmNlLCBpbiB0aGUgZGVub21pbmF0b3IuClRoZSBleGFjdCBwcm9iYWJpbGl0eSBvZiBhIHRlc3QgaXMgY291bnQgLyB0b3RhbC4gTm8gcm91bmRpbmcgb3IgZGl2aXNpb24KYnkgemVybyBpcyBuZWVkZWQgdG8gY29tcGFyZSB0d28gc3VjaCBwcm9iYWJpbGl0aWVzLiAtLwphYmJyZXYgTWVudSAoUyA6IFR5cGUpIDo9IExpc3QgKE91dGNvbWUgUykKYWJicmV2IFRlc3QgOj0gT3B0aW9uIE5hdCDihpIgQm9vbAoKZGVmIGNvdW50IChzIDogUykgKHQgOiBUZXN0KSA6IE1lbnUgUyDihpIgTmF0CiAgfCBbXSA9PiAwCiAgfCBhIDo6IG0gPT4gKGlmIHQgYS5yZXBvcnQgdGhlbiB3ZWlnaHQgcyBhIGVsc2UgMCkgKyBjb3VudCBzIHQgbQoKZGVmIHRvdGFsIChzIDogUykgKG0gOiBNZW51IFMpIDo9IGNvdW50IHMgKGZ1biBfID0+IHRydWUpIG0KCnRoZW9yZW0gcGFydGl0aW9uIChzIDogUykgKG0gOiBNZW51IFMpICh0IDogVGVzdCkgOgogICAgY291bnQgcyB0IG0gKyBjb3VudCBzIChmdW4geSA9PiAhKHQgeSkpIG0gPSB0b3RhbCBzIG0gOj0gYnkKICB1bmZvbGQgdG90YWwKICBpbmR1Y3Rpb24gbSB3aXRoCiAgfCBuaWwgPT4gcmZsCiAgfCBjb25zIGEgbSBpaCA9PgogICAgY2FzZXMgaGUgOiB0IGEucmVwb3J0IDw7PiBzaW1wIG9ubHkgW2NvdW50LGhlLEJvb2wubm90X3RydWUsQm9vbC5ub3RfZmFsc2UsCiAgICAgIEJvb2wuZmFsc2VfZXFfdHJ1ZSxpdGVfZmFsc2UsaXRlX3RydWVdIDw7PiBvbWVnYQoKZGVmIElzUmVzcG9uc2UgOiBUZXN0IDo9IE9wdGlvbi5pc1NvbWUKCmRlZiBQb3NzaWJsZSAocyA6IFMpIChtIDogTWVudSBTKSA6IFByb3AgOj0gMCA8IGNvdW50IHMgSXNSZXNwb25zZSBtCgp0aGVvcmVtIHBvc3NpYmxlX2lmZiAocyA6IFMpIChtIDogTWVudSBTKSA6CiAgICBQb3NzaWJsZSBzIG0g4oaUIOKIgyBhIOKIiCBtLCBhLnJlcG9ydC5pc1NvbWUgPSB0cnVlIOKIpyAwIDwgd2VpZ2h0IHMgYSA6PSBieQogIHVuZm9sZCBQb3NzaWJsZQogIGluZHVjdGlvbiBtIHdpdGgKICB8IG5pbCA9PiBzaW1wIFtjb3VudF0KICB8IGNvbnMgYSBtIGloID0+CiAgICBoYXZlIHBsdXMgKHggeSA6IE5hdCkgOiAwIDwgeCArIHkg4oaUIDAgPCB4IOKIqCAwIDwgeSA6PSBieSBvbWVnYQogICAgY2FzZXMgaGUgOiBhLnJlcG9ydC5pc1NvbWUgPDs+CiAgICAgIHNpbXAgW2NvdW50LElzUmVzcG9uc2UsaGUscGx1c10gYXQgaWgg4oqiIDw7PiBydyBbaWhdCgp0aGVvcmVtIHBvc2l0aXZlX3RvdGFsIHtzIDogU30ge20gOiBNZW51IFN9IChwIDogUG9zc2libGUgcyBtKSA6CiAgICAwIDwgdG90YWwgcyBtIDo9IGJ5CiAgaGF2ZSBoIDo9IHBhcnRpdGlvbiBzIG0gSXNSZXNwb25zZQogIHVuZm9sZCBQb3NzaWJsZSBhdCBwCiAgb21lZ2EKCi8tIE82LiBDb2xsYXBzZSBzdXBwbGllcyBvbmUgc3VwcG9ydGVkIG91dGNvbWUuIEl0IG5lZWQgbm90IGJlIGEgcmVzcG9uc2UuIC0vCnN0cnVjdHVyZSBTZWxlY3Rpb24gKHMgOiBTKSAobSA6IE1lbnUgUykgd2hlcmUKICBjaG9zZW4gOiBPdXRjb21lIFMKICBtZW1iZXIgOiBjaG9zZW4g4oiIIG0KICBzdXBwb3J0ZWQgOiAwIDwgd2VpZ2h0IHMgY2hvc2VuCgovLS0gVDExIHJlYWRzIHRoZSBvbmUgY29tcGxldGUgb3V0Y29tZSBhbHJlYWR5IHN1cHBsaWVkIGJ5IFQxMC4gLS8KZGVmIGFjdHVhbFJlYWRvdXQge3MgOiBTfSB7bSA6IE1lbnUgU30gKHEgOiBTZWxlY3Rpb24gcyBtKSA6IE9wdGlvbiBOYXQgOj0KICBxLmNob3Nlbi5yZXBvcnQKCmRlZiBPY2N1cnMge3MgOiBTfSB7bSA6IE1lbnUgU30gKHEgOiBTZWxlY3Rpb24gcyBtKSA6IFByb3AgOj0KICAoYWN0dWFsUmVhZG91dCBxKS5pc1NvbWUgPSB0cnVlCgp0aGVvcmVtIG9uZUNvbGxhcHNlX29uZVJlYWRvdXQge3MgOiBTfSB7bSA6IE1lbnUgU30gKHEgOiBTZWxlY3Rpb24gcyBtKQogICAge3ggeSA6IE9wdGlvbiBOYXR9IChoeCA6IGFjdHVhbFJlYWRvdXQgcSA9IHgpIChoeSA6IGFjdHVhbFJlYWRvdXQgcSA9IHkpIDogeCA9IHkgOj0KICBoeC5zeW1tLnRyYW5zIGh5Cgp0aGVvcmVtIHNhbWVTZWxlY3Rpb24ge3MgOiBTfSB7bSA6IE1lbnUgU30gKHEgOiBTZWxlY3Rpb24gcyBtKQogICAgKGxlZnQgcmlnaHQgOiBPdXRjb21lIFMg4oaSIE9wdGlvbiBOYXQpIDoKICAgIOKIgyBhIOKIiCBtLCAwIDwgd2VpZ2h0IHMgYSDiiKcgbGVmdCBhID0gbGVmdCBxLmNob3NlbiDiiKcgcmlnaHQgYSA9IHJpZ2h0IHEuY2hvc2VuIDo9CiAg4p+ocS5jaG9zZW4scS5tZW1iZXIscS5zdXBwb3J0ZWQscmZsLHJmbOKfqQoKdGhlb3JlbSB6ZXJvVG90YWxfbm9TZWxlY3Rpb24ge3MgOiBTfSB7bSA6IE1lbnUgU30gKGh6IDogdG90YWwgcyBtID0gMCkgOgogICAgwqwgTm9uZW1wdHkgKFNlbGVjdGlvbiBzIG0pIDo9IGJ5CiAgaGF2ZSBib3VuZCAobCA6IE1lbnUgUykgKGEgOiBPdXRjb21lIFMpIChoYSA6IGEg4oiIIGwpIDogd2VpZ2h0IHMgYSDiiaQgdG90YWwgcyBsIDo9IGJ5CiAgICBpbmR1Y3Rpb24gbCB3aXRoCiAgICB8IG5pbCA9PiBzaW1wIGF0IGhhCiAgICB8IGNvbnMgYiBsIGloID0+CiAgICAgIGhhdmUgZSA6IHRvdGFsIHMgKGIgOjogbCkgPSB3ZWlnaHQgcyBiICsgdG90YWwgcyBsIDo9IGJ5IHJmbAogICAgICBydyBbZV0KICAgICAgcmNhc2VzIExpc3QubWVtX2NvbnMubXAgaGEgd2l0aCBoIHwgaAogICAgICDCtyBzdWJzdCBhCiAgICAgICAgb21lZ2EKICAgICAgwrcgaGF2ZSA6PSBpaCBoCiAgICAgICAgb21lZ2EKICByaW50cm8g4p+oceKfqQogIGV4YWN0IChOYXQubm90X2xlX29mX2x0IHEuc3VwcG9ydGVkKSAoaHog4pa4IGJvdW5kIG0gcS5jaG9zZW4gcS5tZW1iZXIpCgovLS0gQSBjYXJyaWVyLWluZHVjZWQgY2hhbmdlIHVzZXMgdGhlIG1hdGNoZWQsIGNvaGVyZW50bHkgY29tYmluZWQgcm91dGVzLgpBIHJhdyBwZXJtaXNzaW9uIG9yIGEgY29pbmNpZGVudGFsIGNoYW5nZSBjYW5ub3Qgc3VwcGx5IHRoaXMgZXZpZGVuY2UuIC0vCmRlZiBDYXJyaWVySW5kdWNlZCAocyA6IFMpIChhIDogT3V0Y29tZSBTKSA6IFByb3AgOj0KICBhLmNhcnJpZWQgPSB0cnVlIOKIpyB0b2dldGhlciBzIGEucm91dGVzIOKJoCBBbXAuemVybwoKLy0tIE9ic2VydmF0aW9uIGlzIGEgZGlzdGluZ3Vpc2hhYmxlIGNhcnJpZXItaW5kdWNlZCBjaGFuZ2UgaW4gdGhlIHJlY2VpdmluZwpzdGFuZGluZyB3YXZlIG9mIHRoZSBvbmUgc2VsZWN0ZWQgY29uZmlndXJhdGlvbi4gLS8KZGVmIE9ic2VydmF0aW9uIHtzIDogU30ge20gOiBNZW51IFN9IChxIDogU2VsZWN0aW9uIHMgbSkgOiBQcm9wIDo9CiAgT2JzZXJ2ZXIgcS5jaG9zZW4uY2hhbmdlLnJlY2VpdmVyIOKIpyBDYXJyaWVySW5kdWNlZCBzIHEuY2hvc2VuIOKIpyBSZXNvbHZlZCBxLmNob3Nlbi5jaGFuZ2UKCnRoZW9yZW0gb2NjdXJzX2lmZl9vYnNlcnZhdGlvbiB7cyA6IFN9IHttIDogTWVudSBTfSAocSA6IFNlbGVjdGlvbiBzIG0pIDoKICAgIE9jY3VycyBxIOKGlCBPYnNlcnZhdGlvbiBxIDo9IGJ5CiAgY29uc3RydWN0b3IKICDCtyBpbnRybyBoCiAgICBoYXZlIGhwIDogcS5jaG9zZW4ucmVwb3J0LmlzU29tZSA9IHRydWUgOj0gaAogICAgb2J0YWluIOKfqGhjLGhk4p+pIDo9IHJlcG9ydF9pZmYubXAgaHAKICAgIGhhdmUgaGEgOj0gKGFkbWl0dGVkX2lmZi5tcCBxLnN1cHBvcnRlZCkuMi4yCiAgICBydyBbcmVzcG9uc2VBbXBsaXR1ZGUgaHBdIGF0IGhhCiAgICBoYXZlIGhuIDogdG9nZXRoZXIgcyBxLmNob3Nlbi5yb3V0ZXMg4omgIEFtcC56ZXJvIDo9IGJ5CiAgICAgIGludHJvIGh6CiAgICAgIHNpbXAgW2h6XSBhdCBoYQogICAgb2J0YWluIOKfqHIsaHIsaGNvbm7in6kgOj0gY29ubmVjdGVkUm91dGUgaG4KICAgIGhhdmUgaG8gOj0gaGNvbm4uMi4xCiAgICB1bmZvbGQgUm91dGUucmVjZWl2ZXIgYXQgaG8KICAgIHJ3IFttYXRjaGVzT3V0Y29tZSBocl0gYXQgaG8KICAgIGV4YWN0IOKfqGhvLOKfqGhjLGhu4p+pLGhk4p+pCiAgwrcgcmludHJvIOKfqF8s4p+oaGMsX+KfqSxoZOKfqQogICAgZXhhY3QgcmVwb3J0X2lmZi5tcHIg4p+oaGMsaGTin6kKCnRoZW9yZW0gb2JzZXJ2YXRpb25fcmVxdWlyZXNfaW50ZXJhY3Rpb24ge3MgOiBTfSB7bSA6IE1lbnUgU30gKHEgOiBTZWxlY3Rpb24gcyBtKQogICAgKGggOiBPYnNlcnZhdGlvbiBxKSA6CiAgICBxLmNob3Nlbi5jaGFuZ2UuYWZ0ZXIg4omgIHEuY2hvc2VuLmNoYW5nZS5yZWNlaXZlci5yZWFkeSDiiKcKICAgIOKIgyByIOKIiCBxLmNob3Nlbi5yb3V0ZXMsIExpc3RlZCByLmNhcnJpZXIg4oinCiAgICAgIEludGVyYWN0aW9uIChyLnBlcm1pdHMgcyByLmNhcnJpZXIpIHEuY2hvc2VuLmNoYW5nZS5pbml0aWFsIHEuY2hvc2VuLmNoYW5nZS5maW5hbCA6PSBieQogIG9idGFpbiDin6hyLGhyLGhj4p+pIDo9IGNvbm5lY3RlZFJvdXRlIGguMi4xLjIKICByZWZpbmUg4p+ocmVzb2x2ZWRDaGFuZ2UgaC4yLjIscixocixoYy4xLD9f4p+pCiAgcncgW+KGkCBtYXRjaGVzT3V0Y29tZSBocl0KICBleGFjdCBoYy4yLjIuMi4xCgp0aGVvcmVtIGNhblNlbGVjdCAocyA6IFMpIChtIDogTWVudSBTKSA6CiAgICBQb3NzaWJsZSBzIG0g4oaUIOKIgyBxIDogU2VsZWN0aW9uIHMgbSwgT2NjdXJzIHEgOj0gYnkKICBjb25zdHJ1Y3RvcgogIMK3IGludHJvIHAKICAgIG9idGFpbiDin6hhLGhtLGhyLGh34p+pIDo9IChwb3NzaWJsZV9pZmYgcyBtKS5tcCBwCiAgICBleGFjdCDin6jin6hhLGhtLGh34p+pLGhy4p+pCiAgwrcgcmludHJvIOKfqHEsaHHin6kKICAgIGV4YWN0IChwb3NzaWJsZV9pZmYgcyBtKS5tcHIg4p+ocS5jaG9zZW4scS5tZW1iZXIsaHEscS5zdXBwb3J0ZWTin6kKCnRoZW9yZW0gb2JzZXJ2YXRpb25fY2hhaW4ge3MgOiBTfSB7bSA6IE1lbnUgU30gKHEgOiBTZWxlY3Rpb24gcyBtKSAoaCA6IE9jY3VycyBxKSA6CiAgICBQb3NzaWJsZSBzIG0g4oinIFBhc3MgKHEuY2hvc2VuLmdhdGUgcykg4oinIDAgPCAocS5jaG9zZW4uZ2F0ZSBzKS52b2x1bWUg4oinCiAgICAwIDwgKHRvZ2V0aGVyIHMgcS5jaG9zZW4ucm91dGVzKS5zcSDiiKcKICAgIOKIgyByIOKIiCBxLmNob3Nlbi5yb3V0ZXMsIENvbm5lY3RlZCBzIHIgOj0gYnkKICBvYnRhaW4g4p+oaHAsaHYsaGHin6kgOj0gYWRtaXR0ZWRfaWZmLm1wIHEuc3VwcG9ydGVkCiAgcncgW3Jlc3BvbnNlQW1wbGl0dWRlIChhIDo9IHEuY2hvc2VuKSBoXSBhdCBoYQogIHJlZmluZSDin6goY2FuU2VsZWN0IHMgbSkubXByIOKfqHEsaOKfqSwgaHAsaHYsaGEsY29ubmVjdGVkUm91dGUgP1/in6kKICBpbnRybyBoegogIHNpbXAgW2h6XSBhdCBoYQoKLy0gTzcuIFRlc3QgZm9yIGEgZGlmZmVyZW5jZSBhIHJlY2VpdmVyIGNhbiBkaXN0aW5ndWlzaCwgaW5jbHVkaW5nIGEgY2hhbmdlCmluIGl0cyBjaGFuY2Ugb2Ygc2lsZW5jZS4gVGhlIHNhbWUgbWVudSBhbmQgdGVzdCBhcmUgdXNlZCBvbiBib3RoIHNpZGVzLiAtLwpkZWYgRGlzdGluZ3Vpc2hhYmxlIChzIHQgOiBTKSAobSA6IE1lbnUgUykgOiBQcm9wIDo9CiAgMCA8IHRvdGFsIHMgbSDiiKcgMCA8IHRvdGFsIHQgbSDiiKcKICAgIOKIgyBiIDogVGVzdCwgY291bnQgcyBiIG0gKiB0b3RhbCB0IG0g4omgIGNvdW50IHQgYiBtICogdG90YWwgcyBtCgp0aGVvcmVtIHJlc3BvbnNlVGVzdCB7cyB0IDogU30ge20gOiBNZW51IFN9IChoIDogRGlzdGluZ3Vpc2hhYmxlIHMgdCBtKSA6CiAgICDiiIMgYiA6IFRlc3QsIGIgbm9uZSA9IGZhbHNlIOKIpwogICAgICBjb3VudCBzIGIgbSAqIHRvdGFsIHQgbSDiiaAgY291bnQgdCBiIG0gKiB0b3RhbCBzIG0gOj0gYnkKICBvYnRhaW4g4p+oXyxfLGIsaGLin6kgOj0gaAogIGNhc2VzIGhlIDogYiBub25lIHdpdGgKICB8IGZhbHNlID0+IGV4YWN0IOKfqGIsaGUsaGLin6kKICB8IHRydWUgPT4KICAgIHJlZmluZSDin6hmdW4geSA9PiAhKGIgeSksIGJ5IHNpbXAgW2hlXSwgP1/in6kKICAgIGludHJvIGVxCiAgICBoYXZlIHAgOj0gY29uZ3JBcmcgKGZ1biBuID0+IG4gKiB0b3RhbCB0IG0pIChwYXJ0aXRpb24gcyBtIGIpCiAgICBoYXZlIHEgOj0gY29uZ3JBcmcgKGZ1biBuID0+IG4gKiB0b3RhbCBzIG0pIChwYXJ0aXRpb24gdCBtIGIpCiAgICBzaW1wIG9ubHkgW05hdC5hZGRfbXVsXSBhdCBwIHEKICAgIHJ3IFtOYXQubXVsX2NvbW0gKHRvdGFsIHQgbSkgKHRvdGFsIHMgbSldIGF0IHEKICAgIG9tZWdhCgp0aGVvcmVtIGRpZmZlcmVudE1lbWJlciAocyB0IDogUykgKG0gOiBNZW51IFMpIChiIDogVGVzdCkgKGQgZSA6IE5hdCkKICAgIChoIDogY291bnQgcyBiIG0gKiBkIOKJoCBjb3VudCB0IGIgbSAqIGUpIDoKICAgIOKIgyBhIOKIiCBtLCBiIGEucmVwb3J0ID0gdHJ1ZSDiiKcgd2VpZ2h0IHMgYSAqIGQg4omgIHdlaWdodCB0IGEgKiBlIDo9IGJ5CiAgaW5kdWN0aW9uIG0gd2l0aAogIHwgbmlsID0+IHNpbXAgW2NvdW50XSBhdCBoCiAgfCBjb25zIGEgbSBpaCA9PgogICAgc2ltcCBvbmx5IFtjb3VudCxOYXQuYWRkX211bF0gYXQgaAogICAgYnlfY2FzZXMgaGQgOiAoaWYgYiBhLnJlcG9ydCB0aGVuIHdlaWdodCBzIGEgZWxzZSAwKSAqIGQgPQogICAgICAgICAgICAgICAgIChpZiBiIGEucmVwb3J0IHRoZW4gd2VpZ2h0IHQgYSBlbHNlIDApICogZQogICAgwrcgb2J0YWluIOKfqHgsaHgsaGIsaG7in6kgOj0gaWggKGJ5IG9tZWdhKQogICAgICBleGFjdCDin6h4LExpc3QubWVtX2NvbnNfb2ZfbWVtIF8gaHgsaGIsaG7in6kKICAgIMK3IGNhc2VzIGhtIDogYiBhLnJlcG9ydCB3aXRoCiAgICAgIHwgZmFsc2UgPT4gc2ltcCBbaG1dIGF0IGhkCiAgICAgIHwgdHJ1ZSA9PiBleGFjdCDin6hhLGJ5IHNpbXAsaG0sYnkgc2ltcGEgW2htXSB1c2luZyBoZOKfqQoKZGVmIEFjdGl2ZSAocyA6IFMpIChhIDogT3V0Y29tZSBTKSA6IFByb3AgOj0KICAwIDwgd2VpZ2h0IHMgYSDiiKcg4oiDIHIg4oiIIGEucm91dGVzLCBDb25uZWN0ZWQgcyByCgp0aGVvcmVtIHJlc3BvbnNlQWN0aXZlIHtzIDogU30ge2EgOiBPdXRjb21lIFN9CiAgICAoaHcgOiAwIDwgd2VpZ2h0IHMgYSkgKGhyIDogYS5yZXBvcnQuaXNTb21lID0gdHJ1ZSkgOiBBY3RpdmUgcyBhIDo9IGJ5CiAgaGF2ZSBoYSA6PSAoYWRtaXR0ZWRfaWZmLm1wIGh3KS4yLjIKICBydyBbcmVzcG9uc2VBbXBsaXR1ZGUgaHJdIGF0IGhhCiAgcmVmaW5lIOKfqGh3LGNvbm5lY3RlZFJvdXRlID9f4p+pCiAgaW50cm8gaHoKICBzaW1wIFtoel0gYXQgaGEKCnRoZW9yZW0gZGlzdGluZ3Vpc2hhYmxlX3JlcXVpcmVzX2Nvbm5lY3Rpb24ge3MgdCA6IFN9IHttIDogTWVudSBTfQogICAgKGggOiBEaXN0aW5ndWlzaGFibGUgcyB0IG0pIDoKICAgIOKIgyBhIOKIiCBtLCBhLnJlcG9ydC5pc1NvbWUgPSB0cnVlIOKIpwogICAgICB3ZWlnaHQgcyBhICogdG90YWwgdCBtIOKJoCB3ZWlnaHQgdCBhICogdG90YWwgcyBtIOKIpyAoQWN0aXZlIHMgYSDiiKggQWN0aXZlIHQgYSkgOj0gYnkKICBvYnRhaW4g4p+oYixoYixoZOKfqSA6PSByZXNwb25zZVRlc3QgaAogIG9idGFpbiDin6hhLGhtLGh5LGh34p+pIDo9IGRpZmZlcmVudE1lbWJlciBzIHQgbSBiIF8gXyBoZAogIGhhdmUgaHIgOiBhLnJlcG9ydC5pc1NvbWUgPSB0cnVlIDo9IGJ5CiAgICBjYXNlcyBoZSA6IGEucmVwb3J0IDw7PiBzaW1wX2FsbAogIHJlZmluZSDin6hhLGhtLGhyLGh3LD9f4p+pCiAgYnlfY2FzZXMgaHAgOiAwIDwgd2VpZ2h0IHMgYQogIMK3IGV4YWN0IE9yLmlubCAocmVzcG9uc2VBY3RpdmUgaHAgaHIpCiAgwrcgaGF2ZSBoeiA6IHdlaWdodCBzIGEgPSAwIDo9IE5hdC5lcV96ZXJvX29mX25vdF9wb3MgaHAKICAgIGhhdmUgaHAnIDogMCA8IHdlaWdodCB0IGEgOj0gYnkKICAgICAgYXBwbHkgTmF0LnBvc19vZl9uZV96ZXJvCiAgICAgIGludHJvIGh4CiAgICAgIHJ3IFtoeixoeF0gYXQgaHcKICAgICAgc2ltcCBhdCBodwogICAgZXhhY3QgT3IuaW5yIChyZXNwb25zZUFjdGl2ZSBocCcgaHIpCgovLSBPOC4gQ2hhbmdlcyBpbiBzaGFyZWQgZ2VvbWV0cnkgYXJlIGludmlzaWJsZSB0byB0aGlzIHNldHVwIGlmIHRoZXkgcmVhY2gKbm8gcmVjZWl2aW5nIHJvdXRlLCBvciBpZiBhbGwgbm9ybWFsaXplZCByZXNwb25zZSB3ZWlnaHRzIHJlbWFpbiB1bmNoYW5nZWQuClRoaXMgaW5jbHVkZXMgaW5kaXJlY3QgcGF0aHMgaW4gdGhlIG1lbnUsIGV2ZW4gd2hlbiBhIGRpcmVjdCBsaW5rIGlzIGFic2VudC4gLS8KZGVmIE5vUm91dGUgKHMgOiBTKSAobSA6IE1lbnUgUykgOiBQcm9wIDo9CiAg4oiAIGEg4oiIIG0sIGEucmVwb3J0LmlzU29tZSA9IHRydWUg4oaSIOKIgCByIOKIiCBhLnJvdXRlcywgwqwgQ29ubmVjdGVkIHMgcgoKdGhlb3JlbSBub1JvdXRlX25vT2JzZXJ2YXRpb24ge3MgOiBTfSB7bSA6IE1lbnUgU30gKGggOiBOb1JvdXRlIHMgbSkKICAgIChxIDogU2VsZWN0aW9uIHMgbSkgOiDCrCBPY2N1cnMgcSA6PSBieQogIGludHJvIGhpdAogIG9idGFpbiDin6hfLF8sXyxfLHIsaHIsaGPin6kgOj0gb2JzZXJ2YXRpb25fY2hhaW4gcSBoaXQKICBleGFjdCBoIF8gcS5tZW1iZXIgaGl0IHIgaHIgaGMKCnRoZW9yZW0gbm9Sb3V0ZV9ub0Rpc3RpbmN0aW9uIHtzIHQgOiBTfSB7bSA6IE1lbnUgU30KICAgIChocyA6IE5vUm91dGUgcyBtKSAoaHQgOiBOb1JvdXRlIHQgbSkgOiDCrCBEaXN0aW5ndWlzaGFibGUgcyB0IG0gOj0gYnkKICBpbnRybyBoZAogIG9idGFpbiDin6hhLGhhLGhyLF8saOKfqSA6PSBkaXN0aW5ndWlzaGFibGVfcmVxdWlyZXNfY29ubmVjdGlvbiBoZAogIHJjYXNlcyBoIHdpdGgg4p+oXyxyLGhtZW0saGPin6kgfCDin6hfLHIsaG1lbSxoY+KfqQogIMK3IGV4YWN0IGhzIF8gaGEgaHIgciBobWVtIGhjCiAgwrcgZXhhY3QgaHQgXyBoYSBociByIGhtZW0gaGMKCnRoZW9yZW0gdW5jaGFuZ2VkU2hhcmVzIHtzIHQgOiBTfSB7bSA6IE1lbnUgU30KICAgIChzYW1lIDog4oiAIGEg4oiIIG0sIGEucmVwb3J0LmlzU29tZSA9IHRydWUg4oaSCiAgICAgIHdlaWdodCBzIGEgKiB0b3RhbCB0IG0gPSB3ZWlnaHQgdCBhICogdG90YWwgcyBtKSA6CiAgICDCrCBEaXN0aW5ndWlzaGFibGUgcyB0IG0gOj0gYnkKICBpbnRybyBoZAogIG9idGFpbiDin6hhLGhhLGhyLGhuZXEsX+KfqSA6PSBkaXN0aW5ndWlzaGFibGVfcmVxdWlyZXNfY29ubmVjdGlvbiBoZAogIGV4YWN0IGhuZXEgKHNhbWUgYSBoYSBocikKCi8tLSBJZiBub3RoaW5nIGFib3V0IGEgY2hhbmdlIHJlYWNoZXMgdGhlIGluY29taW5nIGNvbnRyaWJ1dGlvbnMsIHRoZQpnZW9tZXRyeSB1c2VkIGluIHRoZSB3ZWlnaHRzLCB0aGUgYWRtaXNzaW9uIHRlc3RzIG9yIHRoZSBxdWlldCBhbHRlcm5hdGl2ZXMsCnRoZW4gZXZlbiBhIHJlY2VpdmVyIHRoYXQgc2VlcyBvdGhlciBzaWduYWxzIGNhbm5vdCBkZXRlY3QgdGhpcyBjaGFuZ2UuIC0vCmRlZiBJc29sYXRlZCAocyB0IDogUykgKG0gOiBNZW51IFMpIDogUHJvcCA6PQogIOKIgCBhIOKIiCBtLCBhLmdhdGUgcyA9IGEuZ2F0ZSB0IOKIpwogICAgKGEuY2FycmllZCA9IGZhbHNlIOKGkiBhLnF1aWV0IHMgPSBhLnF1aWV0IHQpIOKIpwogICAgKGEuY2FycmllZCA9IHRydWUg4oaSIOKIgCByIOKIiCBhLnJvdXRlcywgdGVybSBzIHIgPSB0ZXJtIHQgcikKCnRoZW9yZW0gc2FtZVN1bSB7zrEgOiBUeXBlfSAoZiBnIDogzrEg4oaSIEFtcCkgKGwgOiBMaXN0IM6xKQogICAgKGggOiDiiIAgeCDiiIggbCwgZiB4ID0gZyB4KSA6IEFtcC5zdW0gZiBsID0gQW1wLnN1bSBnIGwgOj0gYnkKICBpbmR1Y3Rpb24gbCB3aXRoCiAgfCBuaWwgPT4gcmZsCiAgfCBjb25zIGEgbCBpaCA9PgogICAgaGF2ZSBoYSA6PSBoIGEgKGJ5IHNpbXApCiAgICBoYXZlIGhsIDo9IGloIChmdW4geCBoeCA9PiBoIHggKExpc3QubWVtX2NvbnNfb2ZfbWVtIF8gaHgpKQogICAgcncgW0FtcC5zdW0sQW1wLnN1bSxoYSxobF0KCnRoZW9yZW0gaXNvbGF0ZWRfc2FtZV9jb3VudHMge3MgdCA6IFN9IHttIDogTWVudSBTfQogICAgKGggOiBJc29sYXRlZCBzIHQgbSkgKGIgOiBUZXN0KSA6IGNvdW50IHMgYiBtID0gY291bnQgdCBiIG0gOj0gYnkKICBpbmR1Y3Rpb24gbSB3aXRoCiAgfCBuaWwgPT4gcmZsCiAgfCBjb25zIGEgbSBpaCA9PgogICAgb2J0YWluIOKfqGhnLGhxLGhy4p+pIDo9IGggYSAoYnkgc2ltcCkKICAgIGhhdmUgaGUgOiBhbXBsaXR1ZGUgcyBhID0gYW1wbGl0dWRlIHQgYSA6PSBieQogICAgICBjYXNlcyBobCA6IGEuY2FycmllZCB3aXRoCiAgICAgIHwgZmFsc2UgPT4gc2ltcCBbYW1wbGl0dWRlLGhsLGhxIGhsXQogICAgICB8IHRydWUgPT4KICAgICAgICBoYXZlIGhzIDo9IHNhbWVTdW0gKHRlcm0gcykgKHRlcm0gdCkgYS5yb3V0ZXMgKGhyIChieSBzaW1wIFtobF0pKQogICAgICAgIHNpbXBhIFthbXBsaXR1ZGUsaGwsdG9nZXRoZXJdIHVzaW5nIGhzCiAgICBoYXZlIGh3IDogd2VpZ2h0IHMgYSA9IHdlaWdodCB0IGEgOj0gYnkgc2ltcCBvbmx5IFt3ZWlnaHQsaGcsaGVdCiAgICBoYXZlIGloJyA6PSBpaCAoZnVuIHggaHggPT4gaCB4IChMaXN0Lm1lbV9jb25zX29mX21lbSBfIGh4KSkKICAgIHJ3IFtjb3VudCxjb3VudCxodyxpaCddCgp0aGVvcmVtIGlzb2xhdGVkX2ludmlzaWJsZSB7cyB0IDogU30ge20gOiBNZW51IFN9CiAgICAoaCA6IElzb2xhdGVkIHMgdCBtKSA6IMKsIERpc3Rpbmd1aXNoYWJsZSBzIHQgbSA6PSBieQogIHJpbnRybyDin6hfLF8sYixoYuKfqQogIGhhdmUgaHQgOiB0b3RhbCBzIG0gPSB0b3RhbCB0IG0gOj0gaXNvbGF0ZWRfc2FtZV9jb3VudHMgaCBfCiAgZXhhY3QgaGIgKGJ5IHJ3IFtodCxpc29sYXRlZF9zYW1lX2NvdW50cyBoIGJdKQoKLy0tIFF1YW50aWZ5IHNlcGFyYXRlbHkgb3ZlciBldmVyeSBwZXJtaXR0ZWQgcHJlcGFyYXRpb24gYW5kIHRpbWUgd2luZG93LiAtLwpkZWYgRGFya0ZvciAocyB0IDogUykgKGFsbG93ZWQgOiBNZW51IFMg4oaSIFByb3ApIDogUHJvcCA6PQogIOKIgCBtLCBhbGxvd2VkIG0g4oaSIDAgPCB0b3RhbCBzIG0g4oaSIDAgPCB0b3RhbCB0IG0g4oaSIMKsIERpc3Rpbmd1aXNoYWJsZSBzIHQgbQoKdGhlb3JlbSBpc29sYXRlZF9mb3JfYWxsIHtzIHQgOiBTfSB7YWxsb3dlZCA6IE1lbnUgUyDihpIgUHJvcH0KICAgIChoIDog4oiAIG0sIGFsbG93ZWQgbSDihpIgSXNvbGF0ZWQgcyB0IG0pIDogRGFya0ZvciBzIHQgYWxsb3dlZCA6PSBieQogIGludHJvIG0gaG0gXyBfCiAgZXhhY3QgaXNvbGF0ZWRfaW52aXNpYmxlIChoIG0gaG0pCgovLS0gQSBjb25uZWN0ZWQgcm91dGUgbmVlZHMgYSBjb21tb24gaW50ZXJuYWwgc2l0ZSB3aXRoIG5vbnplcm8gdmFsdWVzCm9uIGJvdGggc2lkZXMuIEEgY29tbW9uIHNpdGUgYWxvbmUgZG9lcyBub3QgZXhjbHVkZSBjYW5jZWxsYXRpb24uIC0vCnRoZW9yZW0gc2hhcmVkU2l0ZSB7cyA6IFN9IHtyIDogUm91dGUgU30gKGggOiBDb25uZWN0ZWQgcyByKSA6CiAgICDiiIMgdSDiiIggci5yZWNlaXZlci5zYW1wbGVzLCB1LjIg4omgIEFtcC56ZXJvIOKIpwogICAgICByLmluY2lkZW50IHMgci5jYXJyaWVyIHIucmVjZWl2ZXIuc3BhY2UgdS4xIOKJoCBBbXAuemVybyA6PSBieQogIGhhdmUgaG4gOj0gaC4yLjIuMQogIHVuZm9sZCBvdmVybGFwIGF0IGhuCiAgb2J0YWluIOKfqHUsaHUsaHDin6kgOj0gQW1wLm9uZUNvbnRyaWJ1dGVzIGhuCiAgcmVmaW5lIOKfqHUsaHUsP18sP1/in6kKICDCtyBpbnRybyBoegogICAgaGF2ZSBjeiA6IEFtcC5jb25qIHUuMiA9IEFtcC56ZXJvIDo9IGJ5IHJ3IFtoel07IHJmbAogICAgZXhhY3QgaHAgKGJ5IHNpbXAgW2N6XSkKICDCtyBpbnRybyBoegogICAgZXhhY3QgaHAgKGJ5IHNpbXAgW2h6XSkKCi8tLSBBIHVuaWZvcm0gY2hhbmdlIG9mIGFsbCB3ZWlnaHRzLCBzaWxlbmNlIGluY2x1ZGVkLCBwcmVzZXJ2ZXMgdGhlIGxhdy4KVGhpcyBhcHBsaWVzIGluIHBhcnRpY3VsYXIgdG8gYSBjb21tb24gcG9zaXRpdmUgdm9sdW1lIGZhY3Rvci4gLS8KdGhlb3JlbSBjb21tb25fc2NhbGUge3MgdCA6IFN9IHttIDogTWVudSBTfSAoayA6IE5hdCkKICAgIChoIDog4oiAIGEg4oiIIG0sIHdlaWdodCB0IGEgPSBrICogd2VpZ2h0IHMgYSkgOiDCrCBEaXN0aW5ndWlzaGFibGUgcyB0IG0gOj0gYnkKICBoYXZlIHNjYWxlIChiIDogVGVzdCkgOiBjb3VudCB0IGIgbSA9IGsgKiBjb3VudCBzIGIgbSA6PSBieQogICAgaW5kdWN0aW9uIG0gd2l0aAogICAgfCBuaWwgPT4gc2ltcCBbY291bnRdCiAgICB8IGNvbnMgYSBtIGloID0+CiAgICAgIGhhdmUgaG0gOj0gaWggKGZ1biB4IGh4ID0+IGggeCAoTGlzdC5tZW1fY29uc19vZl9tZW0gXyBoeCkpCiAgICAgIGhhdmUgaGEgOj0gaCBhIChieSBzaW1wKQogICAgICBjYXNlcyBoYiA6IGIgYS5yZXBvcnQgPDs+IHNpbXAgW2NvdW50LGhiLGhhLGhtLE5hdC5tdWxfYWRkXQogIGhhdmUgaHQgOiB0b3RhbCB0IG0gPSBrICogdG90YWwgcyBtIDo9IHNjYWxlIF8KICBhcHBseSB1bmNoYW5nZWRTaGFyZXMKICBpbnRybyBhIGhhIF8KICBydyBbaHQsaCBhIGhhLE5hdC5tdWxfbGVmdF9jb21tLE5hdC5tdWxfYXNzb2NdCgpuYW1lc3BhY2UgQ2hlY2tzCi8tIEV4YWN0LCBmaW5pdGUgY2hlY2tzIG9mIHRoZSBjaGFpbi4gSWxsdXN0cmF0aW9ucywgbm90IGNhbGlicmF0ZWQgcmF0ZXMuClVzZSBlcXVhbCB1bml0cyBmb3IgdHdvIGNvbnRyaWJ1dGlvbnMgdG8gb25lIHJlc3BvbnNlLCBhcyBpbiDCpzIuNy4KQSBmYWxzZS90cnVlIGlucHV0IGluZGljYXRlcyB3aGV0aGVyIHRoZSBzZWNvbmQgY29udHJpYnV0aW9uIGlzIHJldmVyc2VkLgotLwpkZWYgbW9kZSA6IE1vZGUgOj0g4p+oMCxbKDAsQW1wLm9uZSldLHRydWUsdHJ1ZSzin6gwLDDin6nin6kKZGVmIHRyYW5zaXRpb24gOiBUcmFuc2l0aW9uIDo9IOKfqDAsMSxtb2RlLOKfqDEsMOKfqeKfqQpkZWYgZWFybHkgOiBSb3V0ZSBCb29sIDo9CiAg4p+oLnBob3Rvbix0cmFuc2l0aW9uLGZ1biBfIF8gXyBfID0+IHRydWUsZnVuIF8gPT4gW10sZnVuIF8gXyBfIF8gPT4gQW1wLm9uZeKfqQpkZWYgbGF0ZSA6IFJvdXRlIEJvb2wgOj0KICB7IGVhcmx5IHdpdGggaW5jaWRlbnQgOj0gZnVuIHJldmVyc2VkIF8gXyBfID0+IGlmIHJldmVyc2VkIHRoZW4g4p+oLTEsMOKfqSBlbHNlIEFtcC5vbmUgfQpkZWYgeWVzIDogR2F0ZSA6PSDin6h0cnVlLHRydWUsdHJ1ZSx0cnVlLDIsMyw1LDHin6kKZGVmIHB1bHNlIDogT3V0Y29tZSBCb29sIDo9CiAg4p+odHJhbnNpdGlvbix0cnVlLFtlYXJseSxsYXRlXSxmdW4gXyA9PiBBbXAuemVybyxmdW4gXyA9PiB5ZXPin6kKZGVmIHNpbGVuY2UgOiBPdXRjb21lIEJvb2wgOj0KICDin6h7dHJhbnNpdGlvbiB3aXRoIGZpbmFsIDo9IDIsIGFmdGVyIDo9IG1vZGUucmVhZHl9LGZhbHNlLFtdLGZ1biBfID0+IEFtcC5vbmUsCiAgICBmdW4gXyA9PiB7eWVzIHdpdGggZGVsaXZlcmVkIDo9IDAsY29zdCA6PSAwfeKfqQpkZWYgdHJpYWwgOiBNZW51IEJvb2wgOj0gW3B1bHNlLHNpbGVuY2VdCgp0aGVvcmVtIGNhbmNlbGxhdGlvbiA6IHRlcm0gdHJ1ZSBlYXJseSDiiaAgQW1wLnplcm8g4oinIHRlcm0gdHJ1ZSBsYXRlIOKJoCBBbXAuemVybyDiiKcKICAgIHdlaWdodCB0cnVlIHB1bHNlID0gMCDiiKcgd2VpZ2h0IGZhbHNlIHB1bHNlID0gNCA6PSBieSBkZWNpZGUKCnRoZW9yZW0gdmlzaWJsZUNvbXBhcmlzb24gOiBEaXN0aW5ndWlzaGFibGUgZmFsc2UgdHJ1ZSB0cmlhbCA6PSBieQogIHJlZmluZSDin6g/Xyw/XyxJc1Jlc3BvbnNlLD9f4p+pIDw7PiBkZWNpZGUKCnRoZW9yZW0gY2FuU3RpbGxNaXNzIDogUG9zc2libGUgZmFsc2UgdHJpYWwg4oinCiAgICDiiIMgcSA6IFNlbGVjdGlvbiBmYWxzZSB0cmlhbCwgwqwgT2NjdXJzIHEgOj0gYnkKICByZWZpbmUg4p+oP18s4p+oc2lsZW5jZSw/Xyw/X+KfqSw/X+KfqQogIMK3IHVuZm9sZCBQb3NzaWJsZQogICAgZGVjaWRlCiAgwrcgZXhhY3QgTGlzdC5tZW1fY29uc19vZl9tZW0gXyAoTGlzdC5tZW1fY29uc19zZWxmIC4uKQogIMK3IGRlY2lkZQogIMK3IGludHJvIGgKICAgIGV4YWN0IEJvb2wubm9Db25mdXNpb24gaAoKZGVmIHJlbGF5ZWQgOiBSb3V0ZSBCb29sIDo9IHsgZWFybHkgd2l0aCBsaW5rcyA6PSBmdW4gXyA9PiBbQW1wLm9uZSxBbXAub25lXSB9CmRlZiBicm9rZW4gOiBSb3V0ZSBCb29sIDo9IHsgZWFybHkgd2l0aCBsaW5rcyA6PSBmdW4gXyA9PiBbQW1wLnplcm8sQW1wLm9uZV0gfQp0aGVvcmVtIGluZGlyZWN0IDogdGVybSB0cnVlIHJlbGF5ZWQg4omgIEFtcC56ZXJvIOKIpyB0ZXJtIHRydWUgYnJva2VuID0gQW1wLnplcm8gOj0gYnkKICBkZWNpZGUKCmRlZiBpbmNvbXBsZXRlIDogT3V0Y29tZSBCb29sIDo9IHsgcHVsc2Ugd2l0aCBnYXRlIDo9IGZ1biBfID0+IHt5ZXMgd2l0aCBncmFudWxhciA6PSBmYWxzZX0gfQpkZWYgdW5hZmZvcmRhYmxlIDogT3V0Y29tZSBCb29sIDo9IHsgcHVsc2Ugd2l0aCBnYXRlIDo9IGZ1biBfID0+IHt5ZXMgd2l0aCBkZWxpdmVyZWQgOj0gMn0gfQpkZWYgdW5iYWxhbmNlZCA6IE91dGNvbWUgQm9vbCA6PSB7IHB1bHNlIHdpdGggZ2F0ZSA6PSBmdW4gXyA9PiB7eWVzIHdpdGggYmFsYW5jZWQgOj0gZmFsc2V9IH0KdGhlb3JlbSBleGNsdXNpb25zIDogd2VpZ2h0IGZhbHNlIGluY29tcGxldGUgPSAwIOKIpyB3ZWlnaHQgZmFsc2UgdW5hZmZvcmRhYmxlID0gMCDiiKcKICAgIHdlaWdodCBmYWxzZSB1bmJhbGFuY2VkID0gMCA6PSBieSBkZWNpZGUKCmRlZiBub1N0YW5kaW5nIDogUm91dGUgQm9vbCA6PSB7IGVhcmx5IHdpdGggY2hhbmdlIDo9IHt0cmFuc2l0aW9uIHdpdGggcmVjZWl2ZXIgOj0ge21vZGUgd2l0aCBzdGFuZGluZyA6PSBmYWxzZX19IH0KZGVmIG9ydGhvZ29uYWwgOiBSb3V0ZSBCb29sIDo9IHsgZWFybHkgd2l0aCBpbmNpZGVudCA6PSBmdW4gXyBfIF8gXyA9PiBBbXAuemVybyB9CnRoZW9yZW0gcmVjZWl2ZXJHYXRlIDogdGVybSB0cnVlIG5vU3RhbmRpbmcgPSBBbXAuemVybyDiiKcgdGVybSB0cnVlIG9ydGhvZ29uYWwgPSBBbXAuemVybyA6PSBieQogIGRlY2lkZQoKLy0tIFJldmVyc2luZyBvbmUgaXNvbGF0ZWQgYW1wbGl0dWRlIHByZXNlcnZlcyBhbGwgd2VpZ2h0cy4gLS8KZGVmIHNpbmdsZSA6IE91dGNvbWUgQm9vbCA6PSB7cHVsc2Ugd2l0aCBwYXRocyA6PSBbbGF0ZV19CnRoZW9yZW0gcGhhc2VPbmx5IDogwqwgRGlzdGluZ3Vpc2hhYmxlIGZhbHNlIHRydWUgW3NpbmdsZSxzaWxlbmNlXSA6PSBieQogIGFwcGx5IHVuY2hhbmdlZFNoYXJlcwogIGludHJvIGEgaGEgaHIKICByY2FzZXMgTGlzdC5tZW1fY29ucy5tcCBoYSB3aXRoIGhhIHwgaGEKICDCtyBzdWJzdCBhCiAgICBkZWNpZGUKICDCtyBoYXZlIGhhJyA6PSBMaXN0Lm1lbV9zaW5nbGV0b24ubXAgaGEKICAgIHN1YnN0IGEKICAgIGV4YWN0IEZhbHNlLmVsaW0gKEJvb2wubm9Db25mdXNpb24gaHIpCgovLSBBbiB1bnJlc29sdmVkIGNhcnJpZXIgcmVzcG9uc2Uga2VlcHMgdGhlIHdlaWdodCBvZiBpdHMgYWN0dWFsIHJvdXRlLgpBbiB1bnJlbGF0ZWQgY2hhbmdlIGFsc28gcmVhZHMgYXMgc2lsZW5jZSwgZXZlbiB3aXRoIGEgY2hhbmdlZCBjbGFzcy4gLS8KZGVmIHNtYWxsQ2hhbmdlIDogVHJhbnNpdGlvbiA6PSB7dHJhbnNpdGlvbiB3aXRoIGZpbmFsIDo9IDMsIGFmdGVyIDo9IOKfqDAsMeKfqX0KZGVmIHNtYWxsUm91dGUgOiBSb3V0ZSBCb29sIDo9IHtlYXJseSB3aXRoIGNoYW5nZSA6PSBzbWFsbENoYW5nZX0KZGVmIHVucmVzb2x2ZWQgOiBPdXRjb21lIEJvb2wgOj0ge3B1bHNlIHdpdGggY2hhbmdlIDo9IHNtYWxsQ2hhbmdlLCBwYXRocyA6PSBbc21hbGxSb3V0ZV19CmRlZiB1bnJlbGF0ZWQgOiBPdXRjb21lIEJvb2wgOj0ge3NpbGVuY2Ugd2l0aCBjaGFuZ2UgOj0ge3RyYW5zaXRpb24gd2l0aCBmaW5hbCA6PSA0fX0KCnRoZW9yZW0gcXVpZXRDaGFuZ2VzIDoKICAgIHNtYWxsQ2hhbmdlLmFmdGVyIOKJoCBtb2RlLnJlYWR5IOKIpyB3ZWlnaHQgZmFsc2UgdW5yZXNvbHZlZCA9IDEg4oinCiAgICB1bnJlc29sdmVkLnJlcG9ydCA9IG5vbmUg4oinIFJlc29sdmVkIHVucmVsYXRlZC5jaGFuZ2Ug4oinCiAgICB3ZWlnaHQgZmFsc2UgdW5yZWxhdGVkID0gMSDiiKcgdW5yZWxhdGVkLnJlcG9ydCA9IG5vbmUgOj0gYnkgZGVjaWRlCgpkZWYgc21hbGxTZWxlY3Rpb24gOiBTZWxlY3Rpb24gZmFsc2UgW3VucmVzb2x2ZWRdIDo9CiAg4p+odW5yZXNvbHZlZCwgTGlzdC5tZW1fY29uc19zZWxmIC4uLCBieSBkZWNpZGXin6kKCnRoZW9yZW0gaW50ZXJhY3Rpb25XaXRob3V0T2JzZXJ2YXRpb24gOgogICAgUGVybWl0dGVkIGZhbHNlIHNtYWxsUm91dGUg4oinIENhcnJpZXJJbmR1Y2VkIGZhbHNlIHNtYWxsU2VsZWN0aW9uLmNob3NlbiDiiKcKICAgIMKsIE9ic2VydmF0aW9uIHNtYWxsU2VsZWN0aW9uIDo9IGJ5CiAgcmVmaW5lIOKfqGJ5IGRlY2lkZSwg4p+ocmZsLGJ5IGRlY2lkZeKfqSwgP1/in6kKICBpbnRybyBoCiAgZXhhY3QgaC4yLjIgcmZsCgp0aGVvcmVtIG9ic2VydmVkUHVsc2UgOgogICAg4oiDIHEgOiBTZWxlY3Rpb24gZmFsc2UgdHJpYWwsIGFjdHVhbFJlYWRvdXQgcSA9IHNvbWUgMSDiiKcgT2JzZXJ2YXRpb24gcSA6PSBieQogIGxldCBxIDogU2VsZWN0aW9uIGZhbHNlIHRyaWFsIDo9IOKfqHB1bHNlLCBMaXN0Lm1lbV9jb25zX3NlbGYgLi4sIGJ5IGRlY2lkZeKfqQogIGV4YWN0IOKfqHEscmZsLChvY2N1cnNfaWZmX29ic2VydmF0aW9uIHEpLm1wIHJmbOKfqQoKZGVmIGRlbmllZCA6IFJvdXRlIEJvb2wgOj0ge2Vhcmx5IHdpdGggcGVybWl0cyA6PSBmdW4gXyBfIF8gXyA9PiBmYWxzZX0KZGVmIG5vdFJlY2VpdmluZyA6IFJvdXRlIEJvb2wgOj0KICB7ZWFybHkgd2l0aCBjaGFuZ2UgOj0ge3RyYW5zaXRpb24gd2l0aCByZWNlaXZlciA6PSB7bW9kZSB3aXRoIHJlY2VpdmluZyA6PSBmYWxzZX19fQoKdGhlb3JlbSBwZXJtaXNzaW9uQW5kUmVjZXB0aW9uIDoKICAgIG92ZXJsYXAgZmFsc2UgZGVuaWVkIOKJoCBBbXAuemVybyDiiKcgdGVybSBmYWxzZSBkZW5pZWQgPSBBbXAuemVybyDiiKcKICAgIG5vdFJlY2VpdmluZy5yZWNlaXZlci5zdGFuZGluZyA9IHRydWUg4oinIHRlcm0gZmFsc2Ugbm90UmVjZWl2aW5nID0gQW1wLnplcm8g4oinCiAgICBQYXNzIHllcyDiiKcgd2VpZ2h0IGZhbHNlIHtwdWxzZSB3aXRoIHBhdGhzIDo9IFtkZW5pZWRdfSA9IDAgOj0gYnkgZGVjaWRlCgovLSBXaXRoIGEgcmVsYXkgb25seSwgdGhlIHNhbWUgcmVhZG91dCB0ZXN0IHNlcGFyYXRlcyB0aGUgaW50YWN0IGFuZApicm9rZW4gcGF0aHMuIFRoZSBjb21wYXJpc29uIGluY2x1ZGVzIHRoZSBzaWxlbnQgYWx0ZXJuYXRpdmUuIC0vCmRlZiByZWxheU9ubHkgOiBPdXRjb21lIEJvb2wgOj0KICB7cHVsc2Ugd2l0aCBwYXRocyA6PSBbe2Vhcmx5IHdpdGggbGlua3MgOj0gZnVuIGZhaWxlZCA9PgogICAgW2lmIGZhaWxlZCB0aGVuIEFtcC56ZXJvIGVsc2UgQW1wLm9uZSxBbXAub25lXX1dfQoKdGhlb3JlbSByZWxheUNvbnRyYXN0IDoKICAgIGNvdW50IGZhbHNlIElzUmVzcG9uc2UgW3JlbGF5T25seSxzaWxlbmNlXSA9IDEg4oinIHRvdGFsIGZhbHNlIFtyZWxheU9ubHksc2lsZW5jZV0gPSAyIOKIpwogICAgY291bnQgdHJ1ZSBJc1Jlc3BvbnNlIFtyZWxheU9ubHksc2lsZW5jZV0gPSAwIOKIpyB0b3RhbCB0cnVlIFtyZWxheU9ubHksc2lsZW5jZV0gPSAxIOKIpwogICAgRGlzdGluZ3Vpc2hhYmxlIGZhbHNlIHRydWUgW3JlbGF5T25seSxzaWxlbmNlXSA6PSBieQogIHJlZmluZSDin6g/Xyw/Xyw/Xyw/Xyw/Xyw/XyxJc1Jlc3BvbnNlLD9f4p+pIDw7PiBkZWNpZGUKCi8tIFQxMSdzIHR3byBkaXN0aW5jdCByZWNvaWwgc3RhdGVzLiBNdWx0aXBseSBhbGwgYW1wbGl0dWRlcyBieSBmaXZlLAppbmNsdWRpbmcgc2lsZW5jZS4gVGhlIHNhbWUgbGFiZWwgZ3JvdXBzIHdlaWdodHMgYWZ0ZXIgc3F1YXJpbmcuIC0vCmRlZiByZWNvaWwgKGkgOiBOYXQpIChrIDogSW50KSA6IE91dGNvbWUgQm9vbCA6PQogIGxldCBkIDo9IHt0cmFuc2l0aW9uIHdpdGggZmluYWwgOj0gaX0KICB7cHVsc2Ugd2l0aCBjaGFuZ2UgOj0gZCwgcGF0aHMgOj0KICAgIFt7ZWFybHkgd2l0aCBjaGFuZ2UgOj0gZCwgaW5jaWRlbnQgOj0gZnVuIF8gXyBfIF8gPT4g4p+oayww4p+pfSwKICAgICB7bGF0ZSB3aXRoIGNoYW5nZSA6PSBkLCBpbmNpZGVudCA6PSBmdW4gcmV2IF8gXyBfID0+IOKfqGlmIHJldiB0aGVuIC1rIGVsc2Ugayww4p+pfV19CmRlZiBxdWlldEZpdmUgOiBPdXRjb21lIEJvb2wgOj0ge3NpbGVuY2Ugd2l0aCBxdWlldCA6PSBmdW4gXyA9PiDin6g1LDDin6l9CmRlZiBncm91cGVkIDogTWVudSBCb29sIDo9IFtyZWNvaWwgNSAzLHJlY29pbCA2IDQscXVpZXRGaXZlXQoKdGhlb3JlbSByZWNvaWxHcm91cGluZyA6CiAgICAocmVjb2lsIDUgMykuY2hhbmdlLmZpbmFsIOKJoCAocmVjb2lsIDYgNCkuY2hhbmdlLmZpbmFsIOKIpwogICAgKHJlY29pbCA1IDMpLnJlcG9ydCA9IChyZWNvaWwgNiA0KS5yZXBvcnQg4oinCiAgICB3ZWlnaHQgZmFsc2UgKHJlY29pbCA1IDMpID0gMzYg4oinIHdlaWdodCBmYWxzZSAocmVjb2lsIDYgNCkgPSA2NCDiiKcKICAgIGNvdW50IGZhbHNlIElzUmVzcG9uc2UgZ3JvdXBlZCA9IDEwMCDiiKcgdG90YWwgZmFsc2UgZ3JvdXBlZCA9IDEyNSDiiKcKICAgIGNvdW50IHRydWUgSXNSZXNwb25zZSBncm91cGVkID0gMCDiiKcgdG90YWwgdHJ1ZSBncm91cGVkID0gMjUgOj0gYnkgZGVjaWRlCgplbmQgQ2hlY2tzCgojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLmZvdXJEYXRhX3JlZnV0ZWQKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5vY2N1cnNfaWZmX29ic2VydmF0aW9uCiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24ub2JzZXJ2YXRpb25fcmVxdWlyZXNfaW50ZXJhY3Rpb24KI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi56ZXJvVG90YWxfbm9TZWxlY3Rpb24KI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5vbmVDb2xsYXBzZV9vbmVSZWFkb3V0CiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24uc2FtZVNlbGVjdGlvbgojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLkNoZWNrcy5xdWlldENoYW5nZXMKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGVja3MuaW50ZXJhY3Rpb25XaXRob3V0T2JzZXJ2YXRpb24KI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGVja3Mub2JzZXJ2ZWRQdWxzZQojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLkNoZWNrcy5wZXJtaXNzaW9uQW5kUmVjZXB0aW9uCiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24uQ2hlY2tzLnJlbGF5Q29udHJhc3QKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGVja3MucmVjb2lsR3JvdXBpbmcKCiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24ub2JzZXJ2YXRpb25fY2hhaW4KI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5kaXN0aW5ndWlzaGFibGVfcmVxdWlyZXNfY29ubmVjdGlvbgojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLm5vUm91dGVfbm9PYnNlcnZhdGlvbgojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLm5vUm91dGVfbm9EaXN0aW5jdGlvbgojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLmlzb2xhdGVkX2Zvcl9hbGwKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGVja3MucGhhc2VPbmx5CiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24uc2hhcmVkU2l0ZQojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLmNvbW1vbl9zY2FsZQojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLmNhblNlbGVjdAojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLnBhcnRpdGlvbgplbmQgT2JzZXJ2YXRpb24KCi8tIEZvdXIgcmVkdWN0aW9ucyBmb3IgdGhlIGFjY29tcGFueWluZyBhcnRpY2xlcy4gQ29uc3RhbnRzLCBtb2RlIHByb2ZpbGVzLApyZWNlaXZlciBwcmVwYXJhdGlvbiBhbmQgcHJvamVjdGlvbiBydWxlcyBtdXN0IGNvbWUgZnJvbSB0aGUgZGVjbGFyZWQgbW9kZWwuCkFsbCBhcml0aG1ldGljIGJlbG93IHVzZXMgaW50ZWdlcnMgYWZ0ZXIgdGhlIGluZGljYXRlZCBzY2FsZSBjb252ZXJzaW9ucy4gLS8KbmFtZXNwYWNlIE9ic2VydmF0aW9uLkNoYW5uZWxDaGVja3MKCi8tLSBUd2ljZSB0aGUgZXhjaXRhdGlvbiBmcmFjdGlvbiByZWxhdGl2ZSB0byB1bml0IGVmZmljaWVuY3kuIFVzZQp2Q29zID0gMSwgLTEgb3IgMCBmb3IgdGhlIHRocmVlIHNldHRpbmdzIGluIHRoZSBwdWxzZSBjb21wYXJpc29uLiAtLwpkZWYgcGhvdG9uVHdpY2UgKHZDb3MgOiBJbnQpIDogSW50IDo9IDEgKyB2Q29zCgp0aGVvcmVtIHBob3RvblB1bHNlIDoKICAgIHBob3RvblR3aWNlIDEgPSAyIOKIpyBwaG90b25Ud2ljZSAoLTEpID0gMCDiiKcgcGhvdG9uVHdpY2UgMCA9IDEgOj0gYnkgZGVjaWRlCgovLS0gRW5lcmdpZXMgaW4gdHdlbnRpZXRocyBvZiBhbiBlVi4gMjA0LzIwIHNlbnQsIHN0cmV0Y2ggZm91ciwgNTEvMjAKcmVjZWl2ZWQuIE11bHRpcGx5IHRoZSBjb3N0IGluZXF1YWxpdHkgYnkgbiBzcXVhcmVkIGJlZm9yZSBjb21wYXJpbmcuIC0vCnRoZW9yZW0gcGhvdG9uRW5lcmd5IDoKICAgIDQgKiA1MSA9IDIwNCDiiKcgNTEgKiAyXjIgPCAyNzIg4oinIDI3MiDiiaQgNTEgKiAzXjIgOj0gYnkgZGVjaWRlCgovLS0gVGhlIGNvbW1vbiBwb3NpdGl2ZSByYWRpYWwgZmFjdG9yIGhhcyBiZWVuIHJlbW92ZWQuIC0vCmRlZiBzaWduZWRQYWlyIChhIGIgOiBJbnQpIDo9IGEqYgoKdGhlb3JlbSBlbGVjdHJpY1JldmVyc2UgKGEgYiA6IEludCkgOgogICAgc2lnbmVkUGFpciAoLWEpIGIgPSAtKHNpZ25lZFBhaXIgYSBiKSA6PSBieSBleGFjdCBJbnQubmVnX211bCBhIGIKCnRoZW9yZW0gZWxlY3RyaWNQYWlyIDoKICAgIHNpZ25lZFBhaXIgKC0zKSAoLTMpID0gOSDiiKcgc2lnbmVkUGFpciAzICgtMykgPSAtOSDiiKcKICAgIChzaWduZWRQYWlyICgtMykgKC0zKSleMiA9IChzaWduZWRQYWlyIDMgKC0zKSleMiA6PSBieSBkZWNpZGUKCi8tLSBUd2ljZSB0aGUgd2luZGluZyBjb2VmZmljaWVudCBvbiBtYXRjaGVkIHJvd3MgYW5kIGl0cyBwcm9qZWN0ZWQgdmVyc2lvbi4gLS8KZGVmIHR3aWNlU3RlcCAobiBrIG0gOiBJbnQpIDogSW50IDo9IGlmIG0gPSBuK2sgdGhlbiAyKm4rayBlbHNlIDAKCmRlZiBwYWlyZWRTdGVwIChuIG0gOiBJbnQpIDogSW50IDo9CiAgaWYgbiA9IC0xIOKIpyBtID0gMiB0aGVuIHR3aWNlU3RlcCBuIDMgbSBlbHNlIDAKCnRoZW9yZW0gd2Vha1N0ZXAgOgogICAgdHdpY2VTdGVwICgtMSkgMCAyID0gMCDiiKcgdHdpY2VTdGVwICgtMSkgMyAyID0gMSDiiKcgdHdpY2VTdGVwIDIgMyA1ID0gNyDiiKcKICAgIHR3aWNlU3RlcCAoLTEpIDMgMiAqIHR3aWNlU3RlcCAyIDMgNSA9IDcg4oinIHBhaXJlZFN0ZXAgKC0xKSAyID0gMSDiiKcKICAgIHBhaXJlZFN0ZXAgMiA1ID0gMCA6PSBieSBkZWNpZGUKCnRoZW9yZW0gcHJvamVjdGVkU3RvcHMgKG4gbSBwIDogSW50KSA6CiAgICBwYWlyZWRTdGVwIG4gbSAqIHBhaXJlZFN0ZXAgbSBwID0gMCA6PSBieQogIHVuZm9sZCBwYWlyZWRTdGVwCiAgc3BsaXQKICDCtyByZW5hbWVfaSBoCiAgICBzaW1wIFtoLjJdCiAgwrcgc2ltcAoKLy0tIFNpeCB0aW1lcyB0aGUgdHdvIGV4Y2hhbmdlIGNvZWZmaWNpZW50cywgdXNpbmcgdHdvIGxpa2UgcGFpcnMKYW5kIGZvdXIgY3Jvc3MgcGFpcnMgd2l0aCBjb21tb24gd2VpZ2h0cyB1IGFuZCB2IHJlc3BlY3RpdmVseS4gLS8KZGVmIHNpeEQgKHUgdiA6IEludCkgOj0gMiAqICgtNCp1KSArIDQgKiAoLTIqdikKZGVmIHNpeFMgKHUgdiA6IEludCkgOj0gMiAqICgyKnUpICsgNCAqICgtNSp2KQoKdGhlb3JlbSBzdHJvbmdDb250cmFzdCAodSB2IDogSW50KSA6CiAgICBzaXhTIHUgdiAtIHNpeEQgdSB2ID0gMTIqKHUtdikgOj0gYnkgdW5mb2xkIHNpeFMgc2l4RDsgb21lZ2EKCnRoZW9yZW0gc3Ryb25nQ2FuY2VsICh1IHYgOiBJbnQpIDoKICAgIHNpeFMgdSB2ID0gc2l4RCB1IHYg4oaUIHUgPSB2IDo9IGJ5IHVuZm9sZCBzaXhTIHNpeEQ7IG9tZWdhCgp0aGVvcmVtIHN0cm9uZ0Nhc2VzIDoKICAgIHNpeEQgMSAxID0gLTE2IOKIpyBzaXhTIDEgMSA9IC0xNiDiiKcKICAgIHNpeFMgMiAxIC0gc2l4RCAyIDEgPSAxMiDiiKcgc2l4UyAxIDIgLSBzaXhEIDEgMiA9IC0xMiA6PSBieSBkZWNpZGUKCi8tLSBFYWNoIHByb3Bvc2VkIHR5cGUgY2FuIGJlIHVzZWQgaW4gdGhlIGZpbml0ZSBvbmUtc2l0ZSB0ZXN0IGlmIHRoZQpzYW1lIGNoZWNrcyBhcmUgc3VwcGxpZWQuIFRoaXMgaXMgYSBjb25zaXN0ZW5jeSB0ZXN0LCBub3QgYSBwaHlzaWNhbApkZXJpdmF0aW9uIG9mIGEgY291cGxpbmcgb3IgYSBjYWxpYnJhdGlvbiBvZiBpdHMgcHJvYmFiaWxpdHkuIC0vCmRlZiBleGFtcGxlUmVzcG9uc2UgKGMgOiBDYXJyaWVyKSA6IE91dGNvbWUgQm9vbCA6PQogIHsgQ2hlY2tzLnB1bHNlIHdpdGggcGF0aHMgOj0gW3tDaGVja3MuZWFybHkgd2l0aCBjYXJyaWVyIDo9IGN9XSB9Cgp0aGVvcmVtIGVhY2hDYXJyaWVyIChjIDogQ2FycmllcikgOgogICAgKOKIgyBxIDogU2VsZWN0aW9uIGZhbHNlIFtleGFtcGxlUmVzcG9uc2UgYywgQ2hlY2tzLnNpbGVuY2VdLCBPYnNlcnZhdGlvbiBxKSDiiKcKICAgICjiiIMgcSA6IFNlbGVjdGlvbiBmYWxzZSBbZXhhbXBsZVJlc3BvbnNlIGMsIENoZWNrcy5zaWxlbmNlXSwgwqxPYnNlcnZhdGlvbiBxKSA6PSBieQogIGhhdmUgaCA6IDAgPCB3ZWlnaHQgZmFsc2UgKGV4YW1wbGVSZXNwb25zZSBjKSA6PSBieSBjYXNlcyBjIDw7PiBkZWNpZGUKICBjb25zdHJ1Y3RvcgogIMK3IGxldCBxIDogU2VsZWN0aW9uIGZhbHNlIFtleGFtcGxlUmVzcG9uc2UgYywgQ2hlY2tzLnNpbGVuY2VdIDo9CiAgICAgIOKfqGV4YW1wbGVSZXNwb25zZSBjLCBieSBzaW1wLCBo4p+pCiAgICBleGFjdCDin6hxLCAob2NjdXJzX2lmZl9vYnNlcnZhdGlvbiBxKS5tcCAoYnkKICAgICAgY2hhbmdlIChleGFtcGxlUmVzcG9uc2UgYykucmVwb3J0LmlzU29tZSA9IHRydWUKICAgICAgZXhhY3QgKHJlcG9ydF9pZmYpLm1wciDin6hyZmwsIGJ5IGNoYW5nZSAoMTpOYXQpIOKJoCAwOyBkZWNpZGXin6kp4p+pCiAgwrcgbGV0IHEgOiBTZWxlY3Rpb24gZmFsc2UgW2V4YW1wbGVSZXNwb25zZSBjLCBDaGVja3Muc2lsZW5jZV0gOj0KICAgICAg4p+oQ2hlY2tzLnNpbGVuY2UsIGJ5IHNpbXAsIGJ5IGRlY2lkZeKfqQogICAgZXhhY3Qg4p+ocSwgZnVuIG9icyA9PiBCb29sLm5vQ29uZnVzaW9uIChzaG93IGZhbHNlID0gdHJ1ZSBmcm9tCiAgICAgIChvY2N1cnNfaWZmX29ic2VydmF0aW9uIHEpLm1wciBvYnMp4p+pCgplbmQgT2JzZXJ2YXRpb24uQ2hhbm5lbENoZWNrcwojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLkNoYW5uZWxDaGVja3MuZWFjaENhcnJpZXIKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGFubmVsQ2hlY2tzLnBob3RvblB1bHNlCiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24uQ2hhbm5lbENoZWNrcy5waG90b25FbmVyZ3kKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGFubmVsQ2hlY2tzLmVsZWN0cmljUmV2ZXJzZQojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLkNoYW5uZWxDaGVja3MuZWxlY3RyaWNQYWlyCiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24uQ2hhbm5lbENoZWNrcy53ZWFrU3RlcAojcHJpbnQgYXhpb21zIE9ic2VydmF0aW9uLkNoYW5uZWxDaGVja3MucHJvamVjdGVkU3RvcHMKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGFubmVsQ2hlY2tzLnN0cm9uZ0NvbnRyYXN0CiNwcmludCBheGlvbXMgT2JzZXJ2YXRpb24uQ2hhbm5lbENoZWNrcy5zdHJvbmdDYW5jZWwKI3ByaW50IGF4aW9tcyBPYnNlcnZhdGlvbi5DaGFubmVsQ2hlY2tzLnN0cm9uZ0Nhc2VzCg==">Download Observation.lean</a><span>62 theorems · Finite model</span></div><details id="source"><summary>Observation.lean · Full source</summary><pre tabindex="0" aria-label="Lean source">import Std
+
+/-!
+# Observation by a receiving standing wave
+
+Finite T09–T11 model for a fixed receiver preparation, window and resolution.
+S indexes the preparations being compared. Configuration identifiers refer to
+whole alternatives, including unshown partners. Mode samples include the
+chosen window and internal quadrature. All route amplitudes share an exact
+integer grid. Only ratios of weights matter.
+
+Inputs include the standing and receiving tests, permitted couplings, incident
+maps, intermediate transfer factors, complete masks, readout resolution and
+one supported selection. The model does not derive these inputs.
+-/
+namespace Observation
+
+/- O1. Four proposed carrier types. Case analysis covers this type only. -/
+<span id="lean-Carrier">inductive Carrier where</span>
+  | photon | electrostatic | weak | strong
+  deriving DecidableEq, Repr
+
+<span id="lean-Listed">def Listed (c : Carrier) : Prop :=</span>
+  c = .photon ∨ c = .electrostatic ∨ c = .weak ∨ c = .strong
+
+<span id="lean-fourCases">theorem fourCases (c : Carrier) : Listed c := by</span>
+  cases c &lt;;&gt; simp [Listed]
+
+/-- A separate completeness test for an unrestricted response law.
+A visible difference at identical four-channel data would refute sufficiency. -/
+<span id="lean-FourDataSuffice">def FourDataSuffice {X D : Type} (data : X → Carrier → D) (visible : X → X → Prop) : Prop :=</span>
+  ∀ x y, data x = data y → ¬ visible x y
+
+<span id="lean-fourData_refuted">theorem fourData_refuted {X D : Type} {data : X → Carrier → D} {visible : X → X → Prop}</span>
+    {x y : X} (same : ∀ c, data x c = data y c) (difference : visible x y) :
+    ¬ FourDataSuffice data visible :=
+  fun sufficient =&gt; sufficient x y (funext same) difference
+
+<span id="lean-Amp">structure Amp where</span>
+  re : Int
+  im : Int
+  deriving DecidableEq, Repr
+
+namespace Amp
+<span id="lean-Amp-zero">def zero : Amp := ⟨0,0⟩</span>
+<span id="lean-Amp-one">def one : Amp := ⟨1,0⟩</span>
+<span id="lean-Amp-add">def add (a b : Amp) : Amp := ⟨a.re+b.re,a.im+b.im⟩</span>
+<span id="lean-Amp-mul">def mul (a b : Amp) : Amp :=</span>
+  ⟨a.re*b.re - a.im*b.im, a.re*b.im + a.im*b.re⟩
+<span id="lean-Amp-conj">def conj (a : Amp) : Amp := ⟨a.re,-a.im⟩</span>
+<span id="lean-Amp-sq">def sq (a : Amp) : Nat := a.re.natAbs^2 + a.im.natAbs^2</span>
+
+<span id="lean-Amp-leftZero">@[simp] theorem leftZero (a : Amp) : mul zero a = zero := by</span>
+  simp [mul,zero]
+<span id="lean-Amp-rightZero">@[simp] theorem rightZero (a : Amp) : mul a zero = zero := by</span>
+  simp [mul,zero]
+<span id="lean-Amp-sqZero">@[simp] theorem sqZero : sq zero = 0 := by decide</span>
+
+<span id="lean-Amp-sum">def sum {α : Type} (f : α → Amp) : List α → Amp</span>
+  | [] =&gt; zero
+  | x :: xs =&gt; add (f x) (sum f xs)
+
+<span id="lean-Amp-oneContributes">theorem oneContributes {α : Type} {f : α → Amp} {xs : List α}</span>
+    (h : sum f xs ≠ zero) : ∃ x ∈ xs, f x ≠ zero := by
+  induction xs with
+  | nil =&gt; exact False.elim (h rfl)
+  | cons x xs ih =&gt;
+    by_cases hx : f x = zero
+    · have tail : sum f xs ≠ zero := by
+        intro he
+        apply h
+        rw [sum,hx,he]
+        rfl
+      obtain ⟨y,hy,hn⟩ := ih tail
+      exact ⟨y, List.mem_cons_of_mem _ hy, hn⟩
+    · exact ⟨x, by simp, hx⟩
+
+<span id="lean-Amp-product">def product : List Amp → Amp</span>
+  | [] =&gt; one
+  | x :: xs =&gt; mul x (product xs)
+
+<span id="lean-Amp-everyLink">theorem everyLink {xs : List Amp} (h : product xs ≠ zero) :</span>
+    ∀ x ∈ xs, x ≠ zero := by
+  induction xs with
+  | nil =&gt; simp
+  | cons a xs ih =&gt;
+    intro x hx
+    rcases List.mem_cons.mp hx with rfl | hm
+    · intro he
+      apply h
+      simp [product,he]
+    · apply ih _ x hm
+      intro he
+      apply h
+      simp [product,he]
+end Amp
+
+/- O2. A receiver state has a resolvable class and finer structure.
+The space index identifies the internal “what” space. A receiving role
+does not imply that a response occurs on this trial. -/
+<span id="lean-WaveState">structure WaveState where</span>
+  label : Nat
+  fine : Nat
+  deriving DecidableEq
+
+<span id="lean-Mode">structure Mode where</span>
+  space : Nat
+  samples : List (Nat × Amp)
+  standing : Bool
+  receiving : Bool
+  ready : WaveState
+  deriving DecidableEq
+
+<span id="lean-Observer">def Observer (m : Mode) : Prop := m.standing = true ∧ m.receiving = true</span>
+
+instance (m : Mode) : Decidable (Observer m) := by unfold Observer; infer_instance
+
+/-- The two configurations identify the full change being tested.
+The same receiver is compared before and after that change. -/
+<span id="lean-Transition">structure Transition where</span>
+  initial : Nat
+  final : Nat
+  receiver : Mode
+  after : WaveState
+  deriving DecidableEq
+
+<span id="lean-Resolved">def Resolved (d : Transition) : Prop := d.after.label ≠ d.receiver.ready.label</span>
+
+instance (d : Transition) : Decidable (Resolved d) := by unfold Resolved; infer_instance
+
+<span id="lean-resolvedChange">theorem resolvedChange {d : Transition} (h : Resolved d) : d.after ≠ d.receiver.ready :=</span>
+  fun eq =&gt; h (congrArg WaveState.label eq)
+
+/-- Interaction is a permitted coupling between configurations.
+The permission rule can be used without a receiver or an observation. -/
+<span id="lean-Interaction">def Interaction {X : Type} (permitted : X → X → Bool) (x y : X) : Prop :=</span>
+  permitted x y = true
+
+/-- The permission rule checks the route as a whole. Intermediate transfers
+are supplied in order. The incident map already acts on the ready wave.
+Its final two arguments specify the internal space and site. -/
+<span id="lean-Route">structure Route (S : Type) where</span>
+  carrier : Carrier
+  change : Transition
+  permits : S → Carrier → Nat → Nat → Bool
+  links : S → List Amp
+  incident : S → Carrier → Nat → Nat → Amp
+
+variable {S : Type}
+
+<span id="lean-Route-receiver">def Route.receiver (r : Route S) : Mode := r.change.receiver</span>
+
+<span id="lean-Permitted">def Permitted (s : S) (r : Route S) : Prop :=</span>
+  Interaction (r.permits s r.carrier) r.change.initial r.change.final
+
+instance (s : S) (r : Route S) : Decidable (Permitted s r) := by
+  unfold Permitted Interaction
+  infer_instance
+
+<span id="lean-overlap">def overlap (s : S) (r : Route S) : Amp :=</span>
+  Amp.sum (fun u =&gt; Amp.mul (Amp.conj u.2)
+    (r.incident s r.carrier r.receiver.space u.1)) r.receiver.samples
+
+<span id="lean-term">def term (s : S) (r : Route S) : Amp :=</span>
+  if Observer r.receiver ∧ Permitted s r then
+    Amp.mul (Amp.product (r.links s)) (overlap s r)
+  else Amp.zero
+
+<span id="lean-Connected">def Connected (s : S) (r : Route S) : Prop :=</span>
+  Listed r.carrier ∧ Observer r.receiver ∧ overlap s r ≠ Amp.zero ∧
+    Permitted s r ∧ ∀ z ∈ r.links s, z ≠ Amp.zero
+
+<span id="lean-routeGate">theorem routeGate {s : S} {r : Route S} (h : term s r ≠ Amp.zero) :</span>
+    Connected s r := by
+  have ok : Observer r.receiver ∧ Permitted s r := by
+    by_cases hp : Observer r.receiver ∧ Permitted s r
+    · exact hp
+    · exact False.elim (h (by simp [term,hp]))
+  refine ⟨fourCases _,ok.1,?_,ok.2,Amp.everyLink ?_⟩
+  · intro hz
+    exact h (by simp [term,ok,hz])
+  · intro hz
+    exact h (by simp [term,ok,hz])
+
+<span id="lean-brokenLink">theorem brokenLink {s : S} {r : Route S} (h : Amp.zero ∈ r.links s) :</span>
+    term s r = Amp.zero := by
+  by_cases he : term s r = Amp.zero
+  · exact he
+  · exact False.elim ((routeGate he).2.2.2.2 _ h rfl)
+
+/- O3. Add routes coherently only inside one complete alternative.
+A nonzero total needs at least one connected route. -/
+<span id="lean-together">def together (s : S) (rs : List (Route S)) : Amp := Amp.sum (term s) rs</span>
+
+<span id="lean-connectedRoute">theorem connectedRoute {s : S} {rs : List (Route S)}</span>
+    (hne : together s rs ≠ Amp.zero) : ∃ r ∈ rs, Connected s r := by
+  obtain ⟨r,hr,hw⟩ := Amp.oneContributes (f := term s) (xs := rs) hne
+  exact ⟨r,hr,routeGate hw⟩
+
+/- O4. The mask applies to complete outcomes, after interference.
+&#x27;balanced&#x27; supplies the T10 scalar check, f m / γ = ℳ, for the entire
+outcome including compensation once. Geometry and compatibility are supplied.
+The energy threshold is receiver-specific and can be zero. -/
+<span id="lean-Gate">structure Gate where</span>
+  geometry : Bool
+  compatible : Bool
+  granular : Bool
+  balanced : Bool
+  stored : Nat
+  delivered : Nat
+  cost : Nat
+  volume : Nat
+
+<span id="lean-Pass">def Pass (g : Gate) : Prop :=</span>
+  (g.geometry = true ∧ g.compatible = true ∧ g.granular = true) ∧ g.balanced = true ∧ g.cost ≤ g.stored + g.delivered
+
+instance (g : Gate) : Decidable (Pass g) := by unfold Pass; infer_instance
+
+/-- One exclusive complete outcome per entry, one final mode per entry.
+Separate recoil states can have the same receiver label. The carried branch
+is the route model for this transition, including an unresolved transition.
+Other outcomes use their own amplitudes even if an unrelated change occurs. -/
+<span id="lean-Outcome">structure Outcome (S : Type) where</span>
+  change : Transition
+  carried : Bool
+  paths : List (Route S)
+  quiet : S → Amp
+  gate : S → Gate
+
+<span id="lean-Outcome-routes">def Outcome.routes (a : Outcome S) : List (Route S) :=</span>
+  a.paths.filter (fun r =&gt; decide (r.change = a.change))
+
+<span id="lean-matchesOutcome">theorem matchesOutcome {a : Outcome S} {r : Route S} (h : r ∈ a.routes) :</span>
+    r.change = a.change :=
+  of_decide_eq_true (List.mem_filter.mp h).2
+
+/-- The label follows from the receiver transition. It cannot set the amplitude. -/
+<span id="lean-Outcome-report">def Outcome.report (a : Outcome S) : Option Nat :=</span>
+  if a.carried = true ∧ Resolved a.change then some a.change.after.label else none
+
+<span id="lean-report_iff">theorem report_iff {a : Outcome S} :</span>
+    a.report.isSome = true ↔ a.carried = true ∧ Resolved a.change := by
+  unfold Outcome.report
+  split &lt;;&gt; simp_all
+
+<span id="lean-amplitude">def amplitude (s : S) (a : Outcome S) : Amp :=</span>
+  if a.carried then together s a.routes else a.quiet s
+
+<span id="lean-responseAmplitude">theorem responseAmplitude {a : Outcome S} {s : S} (h : a.report.isSome = true) :</span>
+    amplitude s a = together s a.routes := by
+  simp [amplitude,(report_iff.mp h).1]
+
+<span id="lean-weight">def weight (s : S) (a : Outcome S) : Nat :=</span>
+  if Pass (a.gate s) then (a.gate s).volume * (amplitude s a).sq else 0
+
+<span id="lean-admitted_iff">theorem admitted_iff {s : S} {a : Outcome S} :</span>
+    0 &lt; weight s a ↔ Pass (a.gate s) ∧ 0 &lt; (a.gate s).volume ∧
+      0 &lt; (amplitude s a).sq := by
+  by_cases hp : Pass (a.gate s)
+  · simp only [weight,hp,ite_true]
+    constructor
+    · intro h
+      refine ⟨True.intro, Nat.pos_of_ne_zero ?_, Nat.pos_of_ne_zero ?_⟩
+      · intro he
+        simp [he] at h
+      · intro he
+        simp [he] at h
+    · exact fun h =&gt; Nat.mul_pos h.2.1 h.2.2
+  · simp [weight,hp]
+
+<span id="lean-belowCost">theorem belowCost {s : S} {a : Outcome S}</span>
+    (h : (a.gate s).stored + (a.gate s).delivered &lt; (a.gate s).cost) :
+    weight s a = 0 := by
+  have hn : ¬ Pass (a.gate s) := fun g =&gt; Nat.not_le.mpr h g.2.2
+  simp [weight,hn]
+
+/- O5. Keep all exclusive outcomes, including silence, in the denominator.
+The exact probability of a test is count / total. No rounding or division
+by zero is needed to compare two such probabilities. -/
+<span id="lean-Menu">abbrev Menu (S : Type) := List (Outcome S)</span>
+<span id="lean-Test">abbrev Test := Option Nat → Bool</span>
+
+<span id="lean-count">def count (s : S) (t : Test) : Menu S → Nat</span>
+  | [] =&gt; 0
+  | a :: m =&gt; (if t a.report then weight s a else 0) + count s t m
+
+<span id="lean-total">def total (s : S) (m : Menu S) := count s (fun _ =&gt; true) m</span>
+
+<span id="lean-partition">theorem partition (s : S) (m : Menu S) (t : Test) :</span>
+    count s t m + count s (fun y =&gt; !(t y)) m = total s m := by
+  unfold total
+  induction m with
+  | nil =&gt; rfl
+  | cons a m ih =&gt;
+    cases he : t a.report &lt;;&gt; simp only [count,he,Bool.not_true,Bool.not_false,
+      Bool.false_eq_true,ite_false,ite_true] &lt;;&gt; omega
+
+<span id="lean-IsResponse">def IsResponse : Test := Option.isSome</span>
+
+<span id="lean-Possible">def Possible (s : S) (m : Menu S) : Prop := 0 &lt; count s IsResponse m</span>
+
+<span id="lean-possible_iff">theorem possible_iff (s : S) (m : Menu S) :</span>
+    Possible s m ↔ ∃ a ∈ m, a.report.isSome = true ∧ 0 &lt; weight s a := by
+  unfold Possible
+  induction m with
+  | nil =&gt; simp [count]
+  | cons a m ih =&gt;
+    have plus (x y : Nat) : 0 &lt; x + y ↔ 0 &lt; x ∨ 0 &lt; y := by omega
+    cases he : a.report.isSome &lt;;&gt;
+      simp [count,IsResponse,he,plus] at ih ⊢ &lt;;&gt; rw [ih]
+
+<span id="lean-positive_total">theorem positive_total {s : S} {m : Menu S} (p : Possible s m) :</span>
+    0 &lt; total s m := by
+  have h := partition s m IsResponse
+  unfold Possible at p
+  omega
+
+/- O6. Collapse supplies one supported outcome. It need not be a response. -/
+<span id="lean-Selection">structure Selection (s : S) (m : Menu S) where</span>
+  chosen : Outcome S
+  member : chosen ∈ m
+  supported : 0 &lt; weight s chosen
+
+/-- T11 reads the one complete outcome already supplied by T10. -/
+<span id="lean-actualReadout">def actualReadout {s : S} {m : Menu S} (q : Selection s m) : Option Nat :=</span>
+  q.chosen.report
+
+<span id="lean-Occurs">def Occurs {s : S} {m : Menu S} (q : Selection s m) : Prop :=</span>
+  (actualReadout q).isSome = true
+
+<span id="lean-oneCollapse_oneReadout">theorem oneCollapse_oneReadout {s : S} {m : Menu S} (q : Selection s m)</span>
+    {x y : Option Nat} (hx : actualReadout q = x) (hy : actualReadout q = y) : x = y :=
+  hx.symm.trans hy
+
+<span id="lean-sameSelection">theorem sameSelection {s : S} {m : Menu S} (q : Selection s m)</span>
+    (left right : Outcome S → Option Nat) :
+    ∃ a ∈ m, 0 &lt; weight s a ∧ left a = left q.chosen ∧ right a = right q.chosen :=
+  ⟨q.chosen,q.member,q.supported,rfl,rfl⟩
+
+<span id="lean-zeroTotal_noSelection">theorem zeroTotal_noSelection {s : S} {m : Menu S} (hz : total s m = 0) :</span>
+    ¬ Nonempty (Selection s m) := by
+  have bound (l : Menu S) (a : Outcome S) (ha : a ∈ l) : weight s a ≤ total s l := by
+    induction l with
+    | nil =&gt; simp at ha
+    | cons b l ih =&gt;
+      have e : total s (b :: l) = weight s b + total s l := by rfl
+      rw [e]
+      rcases List.mem_cons.mp ha with h | h
+      · subst a
+        omega
+      · have := ih h
+        omega
+  rintro ⟨q⟩
+  exact (Nat.not_le_of_lt q.supported) (hz ▸ bound m q.chosen q.member)
+
+/-- A carrier-induced change uses the matched, coherently combined routes.
+A raw permission or a coincidental change cannot supply this evidence. -/
+<span id="lean-CarrierInduced">def CarrierInduced (s : S) (a : Outcome S) : Prop :=</span>
+  a.carried = true ∧ together s a.routes ≠ Amp.zero
+
+/-- Observation is a distinguishable carrier-induced change in the receiving
+standing wave of the one selected configuration. -/
+<span id="lean-Observation">def Observation {s : S} {m : Menu S} (q : Selection s m) : Prop :=</span>
+  Observer q.chosen.change.receiver ∧ CarrierInduced s q.chosen ∧ Resolved q.chosen.change
+
+<span id="lean-occurs_iff_observation">theorem occurs_iff_observation {s : S} {m : Menu S} (q : Selection s m) :</span>
+    Occurs q ↔ Observation q := by
+  constructor
+  · intro h
+    have hp : q.chosen.report.isSome = true := h
+    obtain ⟨hc,hd⟩ := report_iff.mp hp
+    have ha := (admitted_iff.mp q.supported).2.2
+    rw [responseAmplitude hp] at ha
+    have hn : together s q.chosen.routes ≠ Amp.zero := by
+      intro hz
+      simp [hz] at ha
+    obtain ⟨r,hr,hconn⟩ := connectedRoute hn
+    have ho := hconn.2.1
+    unfold Route.receiver at ho
+    rw [matchesOutcome hr] at ho
+    exact ⟨ho,⟨hc,hn⟩,hd⟩
+  · rintro ⟨_,⟨hc,_⟩,hd⟩
+    exact report_iff.mpr ⟨hc,hd⟩
+
+<span id="lean-observation_requires_interaction">theorem observation_requires_interaction {s : S} {m : Menu S} (q : Selection s m)</span>
+    (h : Observation q) :
+    q.chosen.change.after ≠ q.chosen.change.receiver.ready ∧
+    ∃ r ∈ q.chosen.routes, Listed r.carrier ∧
+      Interaction (r.permits s r.carrier) q.chosen.change.initial q.chosen.change.final := by
+  obtain ⟨r,hr,hc⟩ := connectedRoute h.2.1.2
+  refine ⟨resolvedChange h.2.2,r,hr,hc.1,?_⟩
+  rw [← matchesOutcome hr]
+  exact hc.2.2.2.1
+
+<span id="lean-canSelect">theorem canSelect (s : S) (m : Menu S) :</span>
+    Possible s m ↔ ∃ q : Selection s m, Occurs q := by
+  constructor
+  · intro p
+    obtain ⟨a,hm,hr,hw⟩ := (possible_iff s m).mp p
+    exact ⟨⟨a,hm,hw⟩,hr⟩
+  · rintro ⟨q,hq⟩
+    exact (possible_iff s m).mpr ⟨q.chosen,q.member,hq,q.supported⟩
+
+<span id="lean-observation_chain">theorem observation_chain {s : S} {m : Menu S} (q : Selection s m) (h : Occurs q) :</span>
+    Possible s m ∧ Pass (q.chosen.gate s) ∧ 0 &lt; (q.chosen.gate s).volume ∧
+    0 &lt; (together s q.chosen.routes).sq ∧
+    ∃ r ∈ q.chosen.routes, Connected s r := by
+  obtain ⟨hp,hv,ha⟩ := admitted_iff.mp q.supported
+  rw [responseAmplitude (a := q.chosen) h] at ha
+  refine ⟨(canSelect s m).mpr ⟨q,h⟩, hp,hv,ha,connectedRoute ?_⟩
+  intro hz
+  simp [hz] at ha
+
+/- O7. Test for a difference a receiver can distinguish, including a change
+in its chance of silence. The same menu and test are used on both sides. -/
+<span id="lean-Distinguishable">def Distinguishable (s t : S) (m : Menu S) : Prop :=</span>
+  0 &lt; total s m ∧ 0 &lt; total t m ∧
+    ∃ b : Test, count s b m * total t m ≠ count t b m * total s m
+
+<span id="lean-responseTest">theorem responseTest {s t : S} {m : Menu S} (h : Distinguishable s t m) :</span>
+    ∃ b : Test, b none = false ∧
+      count s b m * total t m ≠ count t b m * total s m := by
+  obtain ⟨_,_,b,hb⟩ := h
+  cases he : b none with
+  | false =&gt; exact ⟨b,he,hb⟩
+  | true =&gt;
+    refine ⟨fun y =&gt; !(b y), by simp [he], ?_⟩
+    intro eq
+    have p := congrArg (fun n =&gt; n * total t m) (partition s m b)
+    have q := congrArg (fun n =&gt; n * total s m) (partition t m b)
+    simp only [Nat.add_mul] at p q
+    rw [Nat.mul_comm (total t m) (total s m)] at q
+    omega
+
+<span id="lean-differentMember">theorem differentMember (s t : S) (m : Menu S) (b : Test) (d e : Nat)</span>
+    (h : count s b m * d ≠ count t b m * e) :
+    ∃ a ∈ m, b a.report = true ∧ weight s a * d ≠ weight t a * e := by
+  induction m with
+  | nil =&gt; simp [count] at h
+  | cons a m ih =&gt;
+    simp only [count,Nat.add_mul] at h
+    by_cases hd : (if b a.report then weight s a else 0) * d =
+                 (if b a.report then weight t a else 0) * e
+    · obtain ⟨x,hx,hb,hn⟩ := ih (by omega)
+      exact ⟨x,List.mem_cons_of_mem _ hx,hb,hn⟩
+    · cases hm : b a.report with
+      | false =&gt; simp [hm] at hd
+      | true =&gt; exact ⟨a,by simp,hm,by simpa [hm] using hd⟩
+
+<span id="lean-Active">def Active (s : S) (a : Outcome S) : Prop :=</span>
+  0 &lt; weight s a ∧ ∃ r ∈ a.routes, Connected s r
+
+<span id="lean-responseActive">theorem responseActive {s : S} {a : Outcome S}</span>
+    (hw : 0 &lt; weight s a) (hr : a.report.isSome = true) : Active s a := by
+  have ha := (admitted_iff.mp hw).2.2
+  rw [responseAmplitude hr] at ha
+  refine ⟨hw,connectedRoute ?_⟩
+  intro hz
+  simp [hz] at ha
+
+<span id="lean-distinguishable_requires_connection">theorem distinguishable_requires_connection {s t : S} {m : Menu S}</span>
+    (h : Distinguishable s t m) :
+    ∃ a ∈ m, a.report.isSome = true ∧
+      weight s a * total t m ≠ weight t a * total s m ∧ (Active s a ∨ Active t a) := by
+  obtain ⟨b,hb,hd⟩ := responseTest h
+  obtain ⟨a,hm,hy,hw⟩ := differentMember s t m b _ _ hd
+  have hr : a.report.isSome = true := by
+    cases he : a.report &lt;;&gt; simp_all
+  refine ⟨a,hm,hr,hw,?_⟩
+  by_cases hp : 0 &lt; weight s a
+  · exact Or.inl (responseActive hp hr)
+  · have hz : weight s a = 0 := Nat.eq_zero_of_not_pos hp
+    have hp&#x27; : 0 &lt; weight t a := by
+      apply Nat.pos_of_ne_zero
+      intro hx
+      rw [hz,hx] at hw
+      simp at hw
+    exact Or.inr (responseActive hp&#x27; hr)
+
+/- O8. Changes in shared geometry are invisible to this setup if they reach
+no receiving route, or if all normalized response weights remain unchanged.
+This includes indirect paths in the menu, even when a direct link is absent. -/
+<span id="lean-NoRoute">def NoRoute (s : S) (m : Menu S) : Prop :=</span>
+  ∀ a ∈ m, a.report.isSome = true → ∀ r ∈ a.routes, ¬ Connected s r
+
+<span id="lean-noRoute_noObservation">theorem noRoute_noObservation {s : S} {m : Menu S} (h : NoRoute s m)</span>
+    (q : Selection s m) : ¬ Occurs q := by
+  intro hit
+  obtain ⟨_,_,_,_,r,hr,hc⟩ := observation_chain q hit
+  exact h _ q.member hit r hr hc
+
+<span id="lean-noRoute_noDistinction">theorem noRoute_noDistinction {s t : S} {m : Menu S}</span>
+    (hs : NoRoute s m) (ht : NoRoute t m) : ¬ Distinguishable s t m := by
+  intro hd
+  obtain ⟨a,ha,hr,_,h⟩ := distinguishable_requires_connection hd
+  rcases h with ⟨_,r,hmem,hc⟩ | ⟨_,r,hmem,hc⟩
+  · exact hs _ ha hr r hmem hc
+  · exact ht _ ha hr r hmem hc
+
+<span id="lean-unchangedShares">theorem unchangedShares {s t : S} {m : Menu S}</span>
+    (same : ∀ a ∈ m, a.report.isSome = true →
+      weight s a * total t m = weight t a * total s m) :
+    ¬ Distinguishable s t m := by
+  intro hd
+  obtain ⟨a,ha,hr,hneq,_⟩ := distinguishable_requires_connection hd
+  exact hneq (same a ha hr)
+
+/-- If nothing about a change reaches the incoming contributions, the
+geometry used in the weights, the admission tests or the quiet alternatives,
+then even a receiver that sees other signals cannot detect this change. -/
+<span id="lean-Isolated">def Isolated (s t : S) (m : Menu S) : Prop :=</span>
+  ∀ a ∈ m, a.gate s = a.gate t ∧
+    (a.carried = false → a.quiet s = a.quiet t) ∧
+    (a.carried = true → ∀ r ∈ a.routes, term s r = term t r)
+
+<span id="lean-sameSum">theorem sameSum {α : Type} (f g : α → Amp) (l : List α)</span>
+    (h : ∀ x ∈ l, f x = g x) : Amp.sum f l = Amp.sum g l := by
+  induction l with
+  | nil =&gt; rfl
+  | cons a l ih =&gt;
+    have ha := h a (by simp)
+    have hl := ih (fun x hx =&gt; h x (List.mem_cons_of_mem _ hx))
+    rw [Amp.sum,Amp.sum,ha,hl]
+
+<span id="lean-isolated_same_counts">theorem isolated_same_counts {s t : S} {m : Menu S}</span>
+    (h : Isolated s t m) (b : Test) : count s b m = count t b m := by
+  induction m with
+  | nil =&gt; rfl
+  | cons a m ih =&gt;
+    obtain ⟨hg,hq,hr⟩ := h a (by simp)
+    have he : amplitude s a = amplitude t a := by
+      cases hl : a.carried with
+      | false =&gt; simp [amplitude,hl,hq hl]
+      | true =&gt;
+        have hs := sameSum (term s) (term t) a.routes (hr (by simp [hl]))
+        simpa [amplitude,hl,together] using hs
+    have hw : weight s a = weight t a := by simp only [weight,hg,he]
+    have ih&#x27; := ih (fun x hx =&gt; h x (List.mem_cons_of_mem _ hx))
+    rw [count,count,hw,ih&#x27;]
+
+<span id="lean-isolated_invisible">theorem isolated_invisible {s t : S} {m : Menu S}</span>
+    (h : Isolated s t m) : ¬ Distinguishable s t m := by
+  rintro ⟨_,_,b,hb⟩
+  have ht : total s m = total t m := isolated_same_counts h _
+  exact hb (by rw [ht,isolated_same_counts h b])
+
+/-- Quantify separately over every permitted preparation and time window. -/
+<span id="lean-DarkFor">def DarkFor (s t : S) (allowed : Menu S → Prop) : Prop :=</span>
+  ∀ m, allowed m → 0 &lt; total s m → 0 &lt; total t m → ¬ Distinguishable s t m
+
+<span id="lean-isolated_for_all">theorem isolated_for_all {s t : S} {allowed : Menu S → Prop}</span>
+    (h : ∀ m, allowed m → Isolated s t m) : DarkFor s t allowed := by
+  intro m hm _ _
+  exact isolated_invisible (h m hm)
+
+/-- A connected route needs a common internal site with nonzero values
+on both sides. A common site alone does not exclude cancellation. -/
+<span id="lean-sharedSite">theorem sharedSite {s : S} {r : Route S} (h : Connected s r) :</span>
+    ∃ u ∈ r.receiver.samples, u.2 ≠ Amp.zero ∧
+      r.incident s r.carrier r.receiver.space u.1 ≠ Amp.zero := by
+  have hn := h.2.2.1
+  unfold overlap at hn
+  obtain ⟨u,hu,hp⟩ := Amp.oneContributes hn
+  refine ⟨u,hu,?_,?_⟩
+  · intro hz
+    have cz : Amp.conj u.2 = Amp.zero := by rw [hz]; rfl
+    exact hp (by simp [cz])
+  · intro hz
+    exact hp (by simp [hz])
+
+/-- A uniform change of all weights, silence included, preserves the law.
+This applies in particular to a common positive volume factor. -/
+<span id="lean-common_scale">theorem common_scale {s t : S} {m : Menu S} (k : Nat)</span>
+    (h : ∀ a ∈ m, weight t a = k * weight s a) : ¬ Distinguishable s t m := by
+  have scale (b : Test) : count t b m = k * count s b m := by
+    induction m with
+    | nil =&gt; simp [count]
+    | cons a m ih =&gt;
+      have hm := ih (fun x hx =&gt; h x (List.mem_cons_of_mem _ hx))
+      have ha := h a (by simp)
+      cases hb : b a.report &lt;;&gt; simp [count,hb,ha,hm,Nat.mul_add]
+  have ht : total t m = k * total s m := scale _
+  apply unchangedShares
+  intro a ha _
+  rw [ht,h a ha,Nat.mul_left_comm,Nat.mul_assoc]
+
+namespace Checks
+/- Exact, finite checks of the chain. Illustrations, not calibrated rates.
+Use equal units for two contributions to one response, as in §2.7.
+A false/true input indicates whether the second contribution is reversed.
+-/
+<span id="lean-Checks-mode">def mode : Mode := ⟨0,[(0,Amp.one)],true,true,⟨0,0⟩⟩</span>
+<span id="lean-Checks-transition">def transition : Transition := ⟨0,1,mode,⟨1,0⟩⟩</span>
+<span id="lean-Checks-early">def early : Route Bool :=</span>
+  ⟨.photon,transition,fun _ _ _ _ =&gt; true,fun _ =&gt; [],fun _ _ _ _ =&gt; Amp.one⟩
+<span id="lean-Checks-late">def late : Route Bool :=</span>
+  { early with incident := fun reversed _ _ _ =&gt; if reversed then ⟨-1,0⟩ else Amp.one }
+<span id="lean-Checks-yes">def yes : Gate := ⟨true,true,true,true,2,3,5,1⟩</span>
+<span id="lean-Checks-pulse">def pulse : Outcome Bool :=</span>
+  ⟨transition,true,[early,late],fun _ =&gt; Amp.zero,fun _ =&gt; yes⟩
+<span id="lean-Checks-silence">def silence : Outcome Bool :=</span>
+  ⟨{transition with final := 2, after := mode.ready},false,[],fun _ =&gt; Amp.one,
+    fun _ =&gt; {yes with delivered := 0,cost := 0}⟩
+<span id="lean-Checks-trial">def trial : Menu Bool := [pulse,silence]</span>
+
+<span id="lean-Checks-cancellation">theorem cancellation : term true early ≠ Amp.zero ∧ term true late ≠ Amp.zero ∧</span>
+    weight true pulse = 0 ∧ weight false pulse = 4 := by decide
+
+<span id="lean-Checks-visibleComparison">theorem visibleComparison : Distinguishable false true trial := by</span>
+  refine ⟨?_,?_,IsResponse,?_⟩ &lt;;&gt; decide
+
+<span id="lean-Checks-canStillMiss">theorem canStillMiss : Possible false trial ∧</span>
+    ∃ q : Selection false trial, ¬ Occurs q := by
+  refine ⟨?_,⟨silence,?_,?_⟩,?_⟩
+  · unfold Possible
+    decide
+  · exact List.mem_cons_of_mem _ (List.mem_cons_self ..)
+  · decide
+  · intro h
+    exact Bool.noConfusion h
+
+<span id="lean-Checks-relayed">def relayed : Route Bool := { early with links := fun _ =&gt; [Amp.one,Amp.one] }</span>
+<span id="lean-Checks-broken">def broken : Route Bool := { early with links := fun _ =&gt; [Amp.zero,Amp.one] }</span>
+<span id="lean-Checks-indirect">theorem indirect : term true relayed ≠ Amp.zero ∧ term true broken = Amp.zero := by</span>
+  decide
+
+<span id="lean-Checks-incomplete">def incomplete : Outcome Bool := { pulse with gate := fun _ =&gt; {yes with granular := false} }</span>
+<span id="lean-Checks-unaffordable">def unaffordable : Outcome Bool := { pulse with gate := fun _ =&gt; {yes with delivered := 2} }</span>
+<span id="lean-Checks-unbalanced">def unbalanced : Outcome Bool := { pulse with gate := fun _ =&gt; {yes with balanced := false} }</span>
+<span id="lean-Checks-exclusions">theorem exclusions : weight false incomplete = 0 ∧ weight false unaffordable = 0 ∧</span>
+    weight false unbalanced = 0 := by decide
+
+<span id="lean-Checks-noStanding">def noStanding : Route Bool := { early with change := {transition with receiver := {mode with standing := false}} }</span>
+<span id="lean-Checks-orthogonal">def orthogonal : Route Bool := { early with incident := fun _ _ _ _ =&gt; Amp.zero }</span>
+<span id="lean-Checks-receiverGate">theorem receiverGate : term true noStanding = Amp.zero ∧ term true orthogonal = Amp.zero := by</span>
+  decide
+
+/-- Reversing one isolated amplitude preserves all weights. -/
+<span id="lean-Checks-single">def single : Outcome Bool := {pulse with paths := [late]}</span>
+<span id="lean-Checks-phaseOnly">theorem phaseOnly : ¬ Distinguishable false true [single,silence] := by</span>
+  apply unchangedShares
+  intro a ha hr
+  rcases List.mem_cons.mp ha with ha | ha
+  · subst a
+    decide
+  · have ha&#x27; := List.mem_singleton.mp ha
+    subst a
+    exact False.elim (Bool.noConfusion hr)
+
+/- An unresolved carrier response keeps the weight of its actual route.
+An unrelated change also reads as silence, even with a changed class. -/
+<span id="lean-Checks-smallChange">def smallChange : Transition := {transition with final := 3, after := ⟨0,1⟩}</span>
+<span id="lean-Checks-smallRoute">def smallRoute : Route Bool := {early with change := smallChange}</span>
+<span id="lean-Checks-unresolved">def unresolved : Outcome Bool := {pulse with change := smallChange, paths := [smallRoute]}</span>
+<span id="lean-Checks-unrelated">def unrelated : Outcome Bool := {silence with change := {transition with final := 4}}</span>
+
+<span id="lean-Checks-quietChanges">theorem quietChanges :</span>
+    smallChange.after ≠ mode.ready ∧ weight false unresolved = 1 ∧
+    unresolved.report = none ∧ Resolved unrelated.change ∧
+    weight false unrelated = 1 ∧ unrelated.report = none := by decide
+
+<span id="lean-Checks-smallSelection">def smallSelection : Selection false [unresolved] :=</span>
+  ⟨unresolved, List.mem_cons_self .., by decide⟩
+
+<span id="lean-Checks-interactionWithoutObservation">theorem interactionWithoutObservation :</span>
+    Permitted false smallRoute ∧ CarrierInduced false smallSelection.chosen ∧
+    ¬ Observation smallSelection := by
+  refine ⟨by decide, ⟨rfl,by decide⟩, ?_⟩
+  intro h
+  exact h.2.2 rfl
+
+<span id="lean-Checks-observedPulse">theorem observedPulse :</span>
+    ∃ q : Selection false trial, actualReadout q = some 1 ∧ Observation q := by
+  let q : Selection false trial := ⟨pulse, List.mem_cons_self .., by decide⟩
+  exact ⟨q,rfl,(occurs_iff_observation q).mp rfl⟩
+
+<span id="lean-Checks-denied">def denied : Route Bool := {early with permits := fun _ _ _ _ =&gt; false}</span>
+<span id="lean-Checks-notReceiving">def notReceiving : Route Bool :=</span>
+  {early with change := {transition with receiver := {mode with receiving := false}}}
+
+<span id="lean-Checks-permissionAndReception">theorem permissionAndReception :</span>
+    overlap false denied ≠ Amp.zero ∧ term false denied = Amp.zero ∧
+    notReceiving.receiver.standing = true ∧ term false notReceiving = Amp.zero ∧
+    Pass yes ∧ weight false {pulse with paths := [denied]} = 0 := by decide
+
+/- With a relay only, the same readout test separates the intact and
+broken paths. The comparison includes the silent alternative. -/
+<span id="lean-Checks-relayOnly">def relayOnly : Outcome Bool :=</span>
+  {pulse with paths := [{early with links := fun failed =&gt;
+    [if failed then Amp.zero else Amp.one,Amp.one]}]}
+
+<span id="lean-Checks-relayContrast">theorem relayContrast :</span>
+    count false IsResponse [relayOnly,silence] = 1 ∧ total false [relayOnly,silence] = 2 ∧
+    count true IsResponse [relayOnly,silence] = 0 ∧ total true [relayOnly,silence] = 1 ∧
+    Distinguishable false true [relayOnly,silence] := by
+  refine ⟨?_,?_,?_,?_,?_,?_,IsResponse,?_⟩ &lt;;&gt; decide
+
+/- T11&#x27;s two distinct recoil states. Multiply all amplitudes by five,
+including silence. The same label groups weights after squaring. -/
+<span id="lean-Checks-recoil">def recoil (i : Nat) (k : Int) : Outcome Bool :=</span>
+  let d := {transition with final := i}
+  {pulse with change := d, paths :=
+    [{early with change := d, incident := fun _ _ _ _ =&gt; ⟨k,0⟩},
+     {late with change := d, incident := fun rev _ _ _ =&gt; ⟨if rev then -k else k,0⟩}]}
+<span id="lean-Checks-quietFive">def quietFive : Outcome Bool := {silence with quiet := fun _ =&gt; ⟨5,0⟩}</span>
+<span id="lean-Checks-grouped">def grouped : Menu Bool := [recoil 5 3,recoil 6 4,quietFive]</span>
+
+<span id="lean-Checks-recoilGrouping">theorem recoilGrouping :</span>
+    (recoil 5 3).change.final ≠ (recoil 6 4).change.final ∧
+    (recoil 5 3).report = (recoil 6 4).report ∧
+    weight false (recoil 5 3) = 36 ∧ weight false (recoil 6 4) = 64 ∧
+    count false IsResponse grouped = 100 ∧ total false grouped = 125 ∧
+    count true IsResponse grouped = 0 ∧ total true grouped = 25 := by decide
+
+end Checks
+
+#print axioms Observation.fourData_refuted
+#print axioms Observation.occurs_iff_observation
+#print axioms Observation.observation_requires_interaction
+#print axioms Observation.zeroTotal_noSelection
+#print axioms Observation.oneCollapse_oneReadout
+#print axioms Observation.sameSelection
+#print axioms Observation.Checks.quietChanges
+#print axioms Observation.Checks.interactionWithoutObservation
+#print axioms Observation.Checks.observedPulse
+#print axioms Observation.Checks.permissionAndReception
+#print axioms Observation.Checks.relayContrast
+#print axioms Observation.Checks.recoilGrouping
+
+#print axioms Observation.observation_chain
+#print axioms Observation.distinguishable_requires_connection
+#print axioms Observation.noRoute_noObservation
+#print axioms Observation.noRoute_noDistinction
+#print axioms Observation.isolated_for_all
+#print axioms Observation.Checks.phaseOnly
+#print axioms Observation.sharedSite
+#print axioms Observation.common_scale
+#print axioms Observation.canSelect
+#print axioms Observation.partition
+end Observation
+
+/- Four reductions for the accompanying articles. Constants, mode profiles,
+receiver preparation and projection rules must come from the declared model.
+All arithmetic below uses integers after the indicated scale conversions. -/
+namespace Observation.ChannelChecks
+
+/-- Twice the excitation fraction relative to unit efficiency. Use
+vCos = 1, -1 or 0 for the three settings in the pulse comparison. -/
+<span id="lean-ChannelChecks-photonTwice">def photonTwice (vCos : Int) : Int := 1 + vCos</span>
+
+<span id="lean-ChannelChecks-photonPulse">theorem photonPulse :</span>
+    photonTwice 1 = 2 ∧ photonTwice (-1) = 0 ∧ photonTwice 0 = 1 := by decide
+
+/-- Energies in twentieths of an eV. 204/20 sent, stretch four, 51/20
+received. Multiply the cost inequality by n squared before comparing. -/
+<span id="lean-ChannelChecks-photonEnergy">theorem photonEnergy :</span>
+    4 * 51 = 204 ∧ 51 * 2^2 &lt; 272 ∧ 272 ≤ 51 * 3^2 := by decide
+
+/-- The common positive radial factor has been removed. -/
+<span id="lean-ChannelChecks-signedPair">def signedPair (a b : Int) := a*b</span>
+
+<span id="lean-ChannelChecks-electricReverse">theorem electricReverse (a b : Int) :</span>
+    signedPair (-a) b = -(signedPair a b) := by exact Int.neg_mul a b
+
+<span id="lean-ChannelChecks-electricPair">theorem electricPair :</span>
+    signedPair (-3) (-3) = 9 ∧ signedPair 3 (-3) = -9 ∧
+    (signedPair (-3) (-3))^2 = (signedPair 3 (-3))^2 := by decide
+
+/-- Twice the winding coefficient on matched rows and its projected version. -/
+<span id="lean-ChannelChecks-twiceStep">def twiceStep (n k m : Int) : Int := if m = n+k then 2*n+k else 0</span>
+
+<span id="lean-ChannelChecks-pairedStep">def pairedStep (n m : Int) : Int :=</span>
+  if n = -1 ∧ m = 2 then twiceStep n 3 m else 0
+
+<span id="lean-ChannelChecks-weakStep">theorem weakStep :</span>
+    twiceStep (-1) 0 2 = 0 ∧ twiceStep (-1) 3 2 = 1 ∧ twiceStep 2 3 5 = 7 ∧
+    twiceStep (-1) 3 2 * twiceStep 2 3 5 = 7 ∧ pairedStep (-1) 2 = 1 ∧
+    pairedStep 2 5 = 0 := by decide
+
+<span id="lean-ChannelChecks-projectedStops">theorem projectedStops (n m p : Int) :</span>
+    pairedStep n m * pairedStep m p = 0 := by
+  unfold pairedStep
+  split
+  · rename_i h
+    simp [h.2]
+  · simp
+
+/-- Six times the two exchange coefficients, using two like pairs
+and four cross pairs with common weights u and v respectively. -/
+<span id="lean-ChannelChecks-sixD">def sixD (u v : Int) := 2 * (-4*u) + 4 * (-2*v)</span>
+<span id="lean-ChannelChecks-sixS">def sixS (u v : Int) := 2 * (2*u) + 4 * (-5*v)</span>
+
+<span id="lean-ChannelChecks-strongContrast">theorem strongContrast (u v : Int) :</span>
+    sixS u v - sixD u v = 12*(u-v) := by unfold sixS sixD; omega
+
+<span id="lean-ChannelChecks-strongCancel">theorem strongCancel (u v : Int) :</span>
+    sixS u v = sixD u v ↔ u = v := by unfold sixS sixD; omega
+
+<span id="lean-ChannelChecks-strongCases">theorem strongCases :</span>
+    sixD 1 1 = -16 ∧ sixS 1 1 = -16 ∧
+    sixS 2 1 - sixD 2 1 = 12 ∧ sixS 1 2 - sixD 1 2 = -12 := by decide
+
+/-- Each proposed type can be used in the finite one-site test if the
+same checks are supplied. This is a consistency test, not a physical
+derivation of a coupling or a calibration of its probability. -/
+<span id="lean-ChannelChecks-exampleResponse">def exampleResponse (c : Carrier) : Outcome Bool :=</span>
+  { Checks.pulse with paths := [{Checks.early with carrier := c}] }
+
+<span id="lean-ChannelChecks-eachCarrier">theorem eachCarrier (c : Carrier) :</span>
+    (∃ q : Selection false [exampleResponse c, Checks.silence], Observation q) ∧
+    (∃ q : Selection false [exampleResponse c, Checks.silence], ¬Observation q) := by
+  have h : 0 &lt; weight false (exampleResponse c) := by cases c &lt;;&gt; decide
+  constructor
+  · let q : Selection false [exampleResponse c, Checks.silence] :=
+      ⟨exampleResponse c, by simp, h⟩
+    exact ⟨q, (occurs_iff_observation q).mp (by
+      change (exampleResponse c).report.isSome = true
+      exact (report_iff).mpr ⟨rfl, by change (1:Nat) ≠ 0; decide⟩)⟩
+  · let q : Selection false [exampleResponse c, Checks.silence] :=
+      ⟨Checks.silence, by simp, by decide⟩
+    exact ⟨q, fun obs =&gt; Bool.noConfusion (show false = true from
+      (occurs_iff_observation q).mpr obs)⟩
+
+end Observation.ChannelChecks
+#print axioms Observation.ChannelChecks.eachCarrier
+#print axioms Observation.ChannelChecks.photonPulse
+#print axioms Observation.ChannelChecks.photonEnergy
+#print axioms Observation.ChannelChecks.electricReverse
+#print axioms Observation.ChannelChecks.electricPair
+#print axioms Observation.ChannelChecks.weakStep
+#print axioms Observation.ChannelChecks.projectedStops
+#print axioms Observation.ChannelChecks.strongContrast
+#print axioms Observation.ChannelChecks.strongCancel
+#print axioms Observation.ChannelChecks.strongCases
+</pre></details></section>
+<footer><a id="return" href="#top">Back to top ↑</a><span>Observation &nbsp; / &nbsp; 16D geometry</span></footer>
+</main>
+</div><script>(function(){
+ const get=k=>document.getElementById(k);
+ document.querySelectorAll('figure').forEach(box=>{
+   const buttons=Array.from(box.querySelectorAll('button'));
+   if(!buttons.length)return;
+   function show(index){buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',j===index?'true':'false');get(b.getAttribute('aria-controls')).hidden=j!==index})}
+   buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+   show(0);box.querySelector('.buttons').hidden=false
+ });
+ const overview=get('overview'),cases=Array.from(document.querySelectorAll('#cases>.sub'));
+ let active='';
+ const original=document.title;
+ function route(){
+   const key=decodeURIComponent(location.hash.substring(1)), node=get(key||'top');
+   if(!node)return;
+   if(key.startsWith('lean-')){
+     get('source').open=true;
+     node.scrollIntoView({block:'center',inline:'nearest'});return
+   }
+   if(overview){
+     let a=node.closest('#cases>.sub');
+     if(key==='source' || key==='leanfile')a=get(active);
+     active=a?a.id:'';
+     overview.hidden=!!a;
+     cases.forEach(b=>b.hidden=b!==a);
+     document.title=a?a.querySelector('h1').textContent:original;
+     get('return').href=a?'#'+active:'#top';
+     get('manual').hidden=!a;
+     document.body.style.borderTopColor=a?a.style.getPropertyValue('--accent'):'';
+   }
+   if(key==='source')get('source').open=true;
+   if(key && key!=='top')node.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+ }
+ addEventListener('hashchange',route);
+ document.addEventListener('click',event=>{
+   const link=event.target.closest('a[href^="#"]');
+   if(link&&link.hash===location.hash){event.preventDefault();route()}
+ });
+ route()
+})();
+</script><div class="lp-foot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

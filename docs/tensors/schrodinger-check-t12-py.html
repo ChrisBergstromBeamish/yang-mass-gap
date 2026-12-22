@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>check_T12.py</title>
+<meta name="description" content="The finite checks of T12, for Python with NumPy.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* tensor pages: long formulas, so the column is as wide as the Lean Proofs chain pages' (940px) */
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+/* a tensor's folder (msg_2331): its files shown as their text */
+.side li{overflow-wrap:anywhere}
+pre.file,pre.code{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre.data{white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font:inherit}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors" aria-current="true">Tensors</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 12: Tensors">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html">Section 12: Tensors</a>
+<ol>
+<li><span class="n">12.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html">Maxwell</a></li>
+<li aria-current="true"><span class="n">12.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html">Schrödinger</a></li>
+</ol></aside>
+<main>
+<header>
+<h1>check_T12.py</h1>
+</header>
+<pre class="file code"><code>"""Numerical checks of T12. Run python check_T12.py with NumPy available.
+Dimensionless test data are supplied here. None fit an experimental parameter.
+"""
+import json
+import numpy as np
+
+tests = []
+def agree(name, lhs, rhs, atol=5e-12):
+    err = float(np.max(np.abs(np.asarray(lhs)-np.asarray(rhs))))
+    if not np.isfinite(err) or err &gt; atol:
+        raise AssertionError((name,err,atol))
+    tests.append({"check":name, "max_absolute_residual":err, "limit":atol})
+
+# Coordinate basis for external x and invariant frames for the three groups.
+def tensor(f, h, c, v, radii, om):
+    if min(f,c,v,*radii,om)&lt;=0 or not np.allclose(h,h.T) or np.min(np.linalg.eigvalsh(h))&lt;=0:
+        raise ValueError("Positive static inputs and symmetric rulers required.")
+    g = np.zeros((16,16))
+    g[1:4,1:4] = c*c*np.linalg.inv(h)
+    g[4:,4:] = np.diag((v/np.repeat(radii,[1,3,8]))**2)
+    return f**2*g/(2*om)
+
+def linked(n, kappa, tau):
+    return (n+tau)%3 == (kappa+tau)%3 == 0
+
+def casimir(n,j,a,b):
+    return n*n+j*(j+1)+(a*a+b*b+a*b+3*a+3*b)/3
+
+# All normalizations here use c=v=R=hbar=1 except the general tensor test.
+om = np.sqrt(2.)
+D = tensor(1,np.eye(3),1,1,[1,1,1],om)
+agree("Neutral standing row, 16 by 16",D,np.diag([0]+[1/(2*om)]*15))
+h = np.array([[2.,.25,0],[.25,1,0],[0,0,3]])
+f = .8
+D2 = tensor(f,h,3,2,[1,2,4],1.5)
+agree("Symmetry and diagonal block sizes",D2,D2.T)
+agree("Spatial inverse metric",D2[1:4,1:4]@h, f*f*3*np.eye(3))
+agree("Unequal charge, spin and colour scales",np.diag(D2)[4:], f*f/3*np.array([4.]+[1.]*3+[.25]*8))
+agree("One null direction",np.linalg.matrix_rank(D2),15)
+agree("All time coefficients zero",D2[0],np.zeros(16))
+agree("Admitted triplet windings in the test window",[n for n in range(-3,6) if linked(n,-1,1)],[-1,2,5])
+agree("Neutral, spin and triplet Casimirs",
+      [casimir(0,0,0,0),casimir(0,1,0,0),casimir(-1,.5,1,0),casimir(2,.5,1,0)],
+      [0,2,37/12,73/12])
+
+# A periodic one-axis finite volume model of a variable clock times one
+# internal eigenmode. The adjoint and spectral square root use the true
+# slice weights. The constant-clock test has an independent Fourier answer.
+N = 16
+x = np.arange(N)*2*np.pi/N
+G = (np.roll(np.eye(N),-1,axis=0)-np.eye(N))/(2*np.pi/N)
+def make_operator(f):
+    edge = (f+np.roll(f,-1))/2
+    measure = np.diag(1/f)
+    A = np.diag(f)@G.T@np.diag(edge)@G+np.diag(f*f*om**2)
+    s = np.diag(f**(-.5))
+    inv = np.diag(f**.5)
+    vals,vectors = np.linalg.eigh(s@A@inv)
+    if vals.min() &lt;= 0:
+        raise AssertionError("Positive mode expected")
+    W = inv@(vectors*np.sqrt(vals))@vectors.T@s
+    return measure,A,W
+mu,A,W = make_operator(1+.16*np.cos(x))
+I = np.eye(N)
+agree("Weighted spatial symmetry",mu@A,A.T@mu)
+agree("Positive-frequency weighted symmetry",mu@W,W.T@mu)
+agree("Positive root squared recovers A",W@W,A)
+H = (A-om**2*I)/(2*om)
+F = W-om*I
+agree("Envelope remainder with a variable clock",H-F,F@F/(2*om))
+agree("Exact rationalized generator",F@(W+om*I),A-om**2*I)
+zero = np.zeros_like(A)
+L = np.block([[zero,om*I],[A/om,zero]])
+agree("Two-component local generator squared",L@L,np.block([[A,zero],[zero,A]]))
+plane = np.exp(2j*x)
+_,A1,W1 = make_operator(np.ones(N))
+k2 = 4*np.sin(2*np.pi/N)**2/(2*np.pi/N)**2
+agree("Independent constant-clock spectral check",W1@plane,np.sqrt(om**2+k2)*plane)
+agree("Projected tensor removes exactly the rest term",
+      (A1-om**2*I)@plane/(2*om),k2*plane/(2*om))
+f0 = .875
+_,Ac,Wc = make_operator(f0*np.ones(N))
+rest = np.ones(N)
+agree("Rest frequency at a constant nonunit clock",Wc@rest,f0*om*rest)
+agree("Projected clock potential in frequency units",
+      (Ac-om**2*I)@rest/(2*om),om*(f0**2-1)*rest/2)
+agree("Constant-clock potential error vs exact rest energy",
+      ((Ac-om**2*I)/(2*om)-(Wc-om*I))@rest,om*(f0-1)**2*rest/2)
+
+# Canonically normalized oscillator with generic displacement and momentum.
+M,q,p = 1.7,.35,-.87
+b = (np.sqrt(M*om)*q+1j*p/np.sqrt(M*om))/np.sqrt(2)
+bdot = (np.sqrt(M*om)*(p/M)-1j*M*om**2*q/np.sqrt(M*om))/np.sqrt(2)
+agree("First-order oscillator law",1j*bdot,om*b)
+agree("Energy per angular frequency is action",abs(b)**2,(p*p/M+M*om**2*q*q)/(2*om))
+
+# T02 and T06 in two nondegenerate action modes. Q in units of hbar.
+frequencies = np.sqrt(np.array([37/12,73/12]))
+weights = np.diag(frequencies)
+c = np.array([.6,.8j])
+Q = float(np.vdot(c,c).real)
+energy = float(np.vdot(c,weights@c).real)
+vel = -1j*(weights-energy*np.eye(2))@c
+d = np.array([.8,-.6j])
+agree("Tangent vector is horizontal",np.vdot(c,d),0)
+agree("Action form applied to the energy flow",2*Q*np.vdot(vel,d).imag,2*Q*np.vdot(d,weights@c).real)
+u = np.exp(-1j*frequencies*8.9)*c
+agree("Whole packet keeps one grain",np.vdot(u,u),1)
+agree("Free energy is conserved",np.vdot(u,weights@u),energy)
+agree("Unequal bands keep the relative phase",
+      u[1]*u[0].conjugate(),c[1]*c[0].conjugate()*np.exp(-1j*8.9*(frequencies[1]-frequencies[0])))
+
+# A collapse gate uses the total per candidate. Orthogonal endpoints
+# here are supplied. Nothing in W chooses the outcomes or their timing.
+totals = np.array([9,9,6,12])
+admission = (totals==9)
+route_weights = np.abs(np.array([.6,.8,1.,1.]))**2
+p = route_weights*admission
+p /= p.sum()
+agree("Outcome-by-outcome conservation before normalization",p,[.36,.64,0,0])
+agree("Single conditional selection with z=0.75",np.searchsorted(p.cumsum(),.75,side="right"),1)
+
+# Exact and local frequencies, in units of Omega. Time in units 1/Omega.
+xk = .2
+excess = np.sqrt(1+xk*xk)-1
+local = xk*xk/2
+agree("Dispersion error identity",local-excess,excess**2/2)
+phase_error = (local-excess)*100
+band_bound = 100*(1-np.sqrt(.98))**2/2
+if not (0 &lt; phase_error &lt; .01961 and 0 &lt; band_bound &lt; .00506):
+    raise AssertionError("Error budget exceeded")
+print(json.dumps({"checks":len(tests),"results":tests,
+      "diagnostics":{"phase_error_rad":float(phase_error),
+      "C051_state_error_bound":float(band_bound),
+      "unit_spin_tensor_diagonal":np.diag(D).tolist()}},indent=2))</code></pre>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

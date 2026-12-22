@@ -255,6 +255,8 @@ Tensors on our 16 D Geometry, one page each.
 
 12.1. **Maxwell.** The Maxwell tensor on the 16D Geometry: its numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html).
 
+12.2. **Schrödinger.** The Schrödinger tensor on the 16D Geometry: the exact positive-frequency equation, the local tensor and the projected ordinary equation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html).
+
 ---
 
 [Backup: earlier versions of articles](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/)

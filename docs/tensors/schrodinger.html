@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T12 · The Schrödinger tensor on the 16D geometry</title>
+<meta name="description" content="The Schrödinger tensor on the 16D Geometry: the exact positive-frequency equation, the local tensor and the projected ordinary equation.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* tensor pages: long formulas, so the column is as wide as the Lean Proofs chain pages' (940px) */
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors" aria-current="true">Tensors</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 12: Tensors">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html">Section 12: Tensors</a>
+<ol>
+<li><span class="n">12.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html">Maxwell</a></li>
+<li aria-current="page"><span class="n">12.2</span><span class="t">Schrödinger</span></li>
+</ol></aside>
+<main>
+<header>
+<h1 id="t12--the-schrödinger-tensor-on-the-16d-geometry">T12 · The Schrödinger tensor on the 16D geometry</h1>
+</header>
+<p class="note">The other files in this folder: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger-readme.html">README.md</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger-check-t12-py.html">check_T12.py</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger-check-results-json.html">T12-check-results.json</a></p>
+<p><strong>Result.</strong> Take the free scalar wave law T03 on the linked geometry. Its positive-frequency amplitudes obey an exact first-order equation on the full space. For a packet concentrated near a positive frequency $\Omega_*$, a symmetric $16\times16$ tensor gives the local Schrödinger approximation. On one standing mode its spatial block is $\hbar I_3/(2m)$ in flat space.</p>
+<p>The three objects have different jobs. Geometry and the propagation law set the frequencies. Granularity gives the packet its action and describes its phase evolution. Collapse determines which complete configuration is selected. The continuous equation applies within a configuration wherever T03 holds.</p>
+<h2 id="the-result-in-one-place">The result in one place</h2>
+<p>Write the five blocks in the order <strong>time, space, charge, spin, colour</strong>, with dimensions $1+3+1+3+8$. Time is $X^0=c_0t$. The other 15 directions form a time slice. Define</p>
+<div class="dm">$$
+\Lambda^{IJ}=f^2\operatorname{diag}\left(
+0,\ c_0^2 h^{-1},\ \frac{v^2}{R_E^2},\
+\frac{v^2}{R_S^2}I_3,\ \frac{v^2}{R_C^2}I_8
+\right).
+$$</div>
+<p>Use the slice density $\mu$ and the coordinate components of $\Lambda$ specified below. Define the nonnegative operator $A$ and its positive square root $W$ by</p>
+<div class="dm">$$
+A=-\frac1\mu\partial_a\!\left(\mu\Lambda^{ab}_{\rm chart}\partial_b\right),
+\qquad W=A^{1/2}, \qquad a,b=1,\ldots,15.
+$$</div>
+<p><strong>Exact scalar equation.</strong> For the canonical amplitude $b$ and its envelope $\psi=e^{i\Omega_*t}b$,</p>
+<div class="dm">$$
+\boxed{i\hbar\partial_t b=\hbar Wb},
+\qquad
+\boxed{i\hbar\partial_t\psi=\hbar(W-\Omega_* I)\psi}.
+$$</div>
+<p><strong>Local tensor.</strong> I use $D_{16}$ for the coefficient multiplying two derivatives in frequency units. The corresponding energy coefficient is $\hbar D_{16}$.</p>
+<div class="dm">$$
+\boxed{
+D_{16}^{IJ}(\Omega_*)=\frac{f^2}{2\Omega_*}
+\begin{pmatrix}
+0&amp;0&amp;0&amp;0&amp;0\\
+0&amp;c_0^2h^{-1}&amp;0&amp;0&amp;0\\
+0&amp;0&amp;v^2/R_E^2&amp;0&amp;0\\
+0&amp;0&amp;0&amp;(v^2/R_S^2)I_3&amp;0\\
+0&amp;0&amp;0&amp;0&amp;(v^2/R_C^2)I_8
+\end{pmatrix}}
+$$</div>
+<div class="dm">$$
+\boxed{
+i\hbar\partial_t\psi_{\rm loc}
+=-\frac{\hbar}{\mu}\partial_a
+\left(\mu D_{16,\rm chart}^{ab}\partial_b\psi_{\rm loc}\right)
+-\frac{\hbar\Omega_*}{2}\psi_{\rm loc}.}
+$$</div>
+<p>The time row and column vanish because the time derivative on the left is first order. The tensor has rank 15. The off-block zeros follow from the static product choice in T03. Linked returns can still tie charge, spin and colour labels together. The constant subtraction cancels the retained internal oscillation at rest. Omitting it gives the wrong envelope phase.</p>
+<table class="obj">
+<tr><th>Block</th><th style="text-align:right">Independent entries in the full symmetric array</th><th>Coefficient in this model</th></tr>
+<tr><td>Time with all axes</td><td style="text-align:right">16</td><td>Zero</td></tr>
+<tr><td>Space with space</td><td style="text-align:right">6</td><td>$f^2c_0^2h^{ij}/(2\Omega_*)$</td></tr>
+<tr><td>Space with internal axes</td><td style="text-align:right">36</td><td>Zero</td></tr>
+<tr><td>Charge, spin and colour diagonal entries</td><td style="text-align:right">12</td><td>$f^2v^2/(2\Omega_* R_a^2)$ in each generator direction</td></tr>
+<tr><td>Distinct internal directions</td><td style="text-align:right">66</td><td>Zero in the invariant frame</td></tr>
+<tr><td>Total</td><td style="text-align:right">136</td><td>All entries specified symbolically</td></tr>
+</table>
+<p>Spatial coordinates are lengths, so the spatial coefficient has units $\mathrm{m^2/s}$. Internal angles are dimensionless and their coefficients have units $\mathrm{s^{-1}}$. A flat numerical matrix with identical diagonal numbers requires a stated choice of units.</p>
+<h2 id="1-build-the-operator-from-the-linked-geometry">1. Build the operator from the linked geometry</h2>
+<p><strong>T01–T04 · C031, C189–C192, C236, C260–C262.</strong> For a single matter slot use</p>
+<div class="dm">$$
+Y=(c_0t,x,y,z,\theta_E,S_1,S_2,S_3,C_1,\ldots,C_8),
+\qquad
+K_{\rm geo}=(U(1)_E\times SU(2)_S\times SU(3)_C)/H .
+$$</div>
+<p>Here $S_a,C_a$ label frame directions on the groups. Use local coordinates in each chart. The two right returns generating $H$ are</p>
+<div class="dm">$$
+h_1=(1,\operatorname{diag}(\zeta,\zeta^{-1}),\zeta I_3),
+\quad h_2=(\zeta,I_2,\zeta I_3),\quad \zeta=e^{2\pi i/3}.
+$$</div>
+<p>A scalar and its initial rate return unchanged on both generators. For $e^{-in\theta_E}$ with right spin weight $\kappa=2m_R$ and colour triality $\tau$, check $\kappa+\tau\equiv n+\tau\equiv0\pmod3$. A twisted covector would require its own wave law.</p>
+<p>Use the T03 invariant derivatives $E_a$ on the twelve internal directions. In the charge direction $E_E=\partial_{\theta_E}$. In a simple group $E_a u(g)=\left.\frac{d}{d\eta}u(\exp(i\eta T_a)g)\right|_{\eta=0}$ with $2\operatorname{tr}(T_aT_b)=\delta_{ab}$. These derivatives preserve the internal measure and commute with the right returns. They need not commute with one another.</p>
+<p>Take smooth static $f(x)&gt;0$, spatial ruler $h(x)&gt;0$, constant positive radii and constant internal speed $v&gt;0$. A closed test uses a periodic spatial box and the compact quotient. T03 gives the displacement $q$ the equation</p>
+<div class="dm">$$
+\frac{\partial_t^2 q}{c_0^2 f^2}
+-\frac{1}{f}\operatorname{div}_h(f\operatorname{grad}_h q)
++\frac{v^2}{c_0^2}L_K q=0,\qquad
+L_K=-\sum_{a=4}^{15}\frac{E_a^2}{R_a^2}.
+$$</div>
+<p>Multiply by $c_0^2 f^2$ to obtain $\ddot q+Aq=0$ with</p>
+<div class="dm">$$
+\boxed{A=-c_0^2 f\operatorname{div}_h(f\operatorname{grad}_h)+f^2v^2 L_K.}
+$$</div>
+<p>In terms of T03's principal tensor $P$ in the time-first frame, the spatial and internal block is $\Lambda^{ab}=-c_0^2 P^{ab}/P^{00}$. The slice measure with normalized internal volume and coordinate conversion are</p>
+<div class="dm">$$
+\mu\,d^3x\,d^{12}\xi=\frac{dV_h\,d\nu_K}{f},\quad
+d\nu_K=\frac{dV_K}{\operatorname{Vol}(K_{\rm geo})},\quad
+\Lambda^{ab}_{\rm chart}=e_I{}^a\Lambda^{IJ}e_J{}^b,\quad E_I=e_I{}^a\partial_a
+$$</div>
+<p>for the slice frame. Use this same conversion for $D_{16}$. The divergence differentiates the frame coefficients and the measure as well as the amplitude. Replacing the invariant derivatives by twelve ordinary partial derivatives would change the group dynamics.</p>
+<p>Integration by parts on the closed domain gives</p>
+<div class="dm">$$
+\langle q,Aq\rangle_\mu
+=\int f\left(c_0^2\lVert\operatorname{grad}_h q\rVert_h^2+
+v^2\sum_a R_a^{-2}|E_aq|^2\right)dV_h\,d\nu_K\ge0 .
+$$</div>
+<p>Take the self-adjoint realization from this quadratic form. If $Au_j=\omega_j^2u_j$, then $Wu_j=\omega_j u_j$ for $\omega_j\ge0$. A varying $f$ must stay inside $A$ when computing the square root. This step uses a time-independent operator and domain.</p>
+<h2 id="2-derive-the-first-order-equation-and-its-action">2. Derive the first-order equation and its action</h2>
+<p><strong>T02, T06 · C048–C049, C141, C263–C267, C300.</strong> In a real mode of positive frequency, let $M_j&gt;0$ be its canonical inertia, $p_j=M_j\dot q_j$. Combine the two real readings into one complex amplitude.</p>
+<div class="dm">$$
+b_j=\frac{\sqrt{M_j\omega_j}\,q_j+i p_j/\sqrt{M_j\omega_j}}{\sqrt2}.
+$$</div>
+<p>Substitute $\dot p_j=-M_j\omega_j^2 q_j$ and $\dot q_j=p_j/M_j$. Direct differentiation gives</p>
+<div class="dm">$$
+\dot b_j=-i\omega_j b_j,\qquad
+|b_j|^2=\frac{p_j^2/M_j+M_j\omega_j^2q_j^2}{2\omega_j}.
+$$</div>
+<p>Assemble the positive-frequency amplitudes in the same orthonormal spectral basis. Then $i\dot b=Wb$. For complex displacement data the pure positive branch requires $\dot q(0)=-iWq(0)$. The pair of real readings already determines the complex oscillator amplitude for a real field. A zero-frequency oscillator has solution $q_0+t\dot q_0$ and requires separate treatment.</p>
+<div class="dm">$$
+Q=\lVert b\rVert_\mu^2=z^\dagger Kz=N\hbar,\qquad
+\mathcal E_{\rm free}=\langle b,Wb\rangle_\mu,\qquad N=1,2,\ldots
+$$</div>
+<p>The action test applies once to the whole occupied packet after coherent addition. A normalized amplitude $c=b/\sqrt Q$ obeys the same linear equation. For one grain its energy expectation is $\langle c,\hbar Wc\rangle_\mu$. The phase evolution conserves $Q$ and $\mathcal E_{\rm free}$ between updates. The raw displacement $q$ generally has a different normalization.</p>
+<p><strong>Direct connection to the granularity two-form.</strong> Use the complex inner product conjugate-linear in its first argument. At fixed $Q$, take a unit ray representative $c$ and a horizontal perturbation $\eta$ with $\langle c,\eta\rangle=0$. The T06 action form on the space of rays and the free energy satisfy</p>
+<div class="dm">$$
+\begin{aligned}
+X&amp;=-i(W-\langle c,Wc\rangle I)c,\\
+\mathcal G_Q(X,\eta)&amp;=2Q\,\operatorname{Im}\langle X,\eta\rangle\\
+&amp;=2Q\,\operatorname{Re}\langle Wc,\eta\rangle
+=d\mathcal E_{\rm free}[\eta].
+\end{aligned}
+$$</div>
+<p>Thus the free energy generates the same phase-independent motion through the action form. Restoring the common phase gives the Schrödinger representative above. The pullback $\Gamma^{(16)}=\Phi^*\mathcal G_Q$ is antisymmetric and may be singular. The spreading coefficient $D_{16}$ is symmetric. The calculation uses the energy supplied by T03 and T02 and never requires inversion of $\Gamma^{(16)}$.</p>
+<p>For a fixed invariant family of canonical columns $U$ with $b=Uz$, the same equation becomes $i\hbar K\dot z=\hbar U^\dagger WU z$, where $K=U^\dagger U$ on its support. This expression keeps overlap terms. The T04 kinetic matrix equals the action matrix only after calibration.</p>
+<h2 id="3-determine-the-local-tensor-and-its-error">3. Determine the local tensor and its error</h2>
+<p><strong>C050–C051, C248–C249.</strong> Choose a constant reference frequency $\Omega_*&gt;0$ in the coordinate clock. Removing $e^{-i\Omega_* t}$ gives the exact envelope generator $\hbar F$ with $F=W-\Omega_* I$. On the domain of $A$,</p>
+<div class="dm">$$
+F=(A-\Omega_*^2 I)(W+\Omega_* I)^{-1},\qquad
+\underbrace{\frac{A-\Omega_*^2 I}{2\Omega_*}}_{F_{\rm loc}}-F
+=\frac{F^2}{2\Omega_*}.
+$$</div>
+<p>On a spectral component with frequency $\omega$, the first equality uses the exact denominator $\omega+\Omega_*$. Its near-resonance value is $2\Omega_*$. Substituting the divergence form of $A$ immediately gives $D_{16}=\Lambda/(2\Omega_*)$ and the scalar shift $-\hbar\Omega_*/2$. Both follow from the same expansion.</p>
+<p>If the occupied frequencies obey $|\omega-\Omega_*|\le \delta$, a unit packet evolved from the same envelope satisfies</p>
+<div class="dm">$$
+\|\psi_{\rm loc}(t)-\psi(t)\|_\mu
+\le \min\!\left(2,\frac{|t|\delta^2}{2\Omega_*}\right).
+$$</div>
+<p>This follows mode by mode from $|e^{-iu}-e^{-iv}|\le |u-v|$. Thus a specified duration and allowed norm error $\epsilon$ give the sufficient test $|t|\delta^2\le 2\Omega_*\epsilon$. A packet spanning widely separated frequencies generally needs the exact generator or several separate reference frequencies with their relative phases restored.</p>
+<p><strong>Why no exact local scalar tensor of second order works at all wave numbers.</strong> In flat space on one fixed internal mode the exact frequency grows as $c_0|\mathbf k|$ at large $|\mathbf k|$. A constant translation-invariant scalar second-order generator has a polynomial Fourier symbol. For $\Omega&gt;0$ it cannot agree with $\sqrt{\Omega^2+c_0^2|\mathbf k|^2}$ on every wave number. The exact square root acts on the whole spectral distribution.</p>
+<h3 id="two-exact-local-representations-when-needed">Two exact local representations when needed</h3>
+<p>Keeping the second time derivative produces a useful identity for the exact envelope. Direct substitution in T03 gives</p>
+<div class="dm">$$
+i\hbar\partial_t\psi=
+\hbar F_{\rm loc}\psi+\frac{\hbar}{2\Omega_*}\partial_t^2\psi .
+$$</div>
+<p>In the $X^0=c_0t$ convention its second-derivative tensor has entry $-c_0^2/(2\Omega_*)$ in the time block when the entire second-order part is written as a negative divergence. All other entries agree with $D_{16}$. This form retains both branches unless initial data select one. On the positive branch the last term is exactly $-\hbar F^2\psi/(2\Omega_*)$.</p>
+<p>Alternatively, for an exact local system first order in time, retain both readings as components. With any constant $\Omega_*&gt;0$,</p>
+<div class="dm">$$
+\mathcal B=\binom{q}{i\dot q/\Omega_*},\qquad
+i\hbar\partial_t\mathcal B=\hbar
+\begin{pmatrix}0&amp;\Omega_*I\\ A/\Omega_*&amp;0\end{pmatrix}\mathcal B.
+$$</div>
+<p>Squaring the block generator in frequency units gives $\operatorname{diag}(A,A)$. This is a change of variables on the original wave law. The two components represent displacement and rate. The canonical action remains the one from section 2.</p>
+<h2 id="4-project-onto-a-standing-mode">4. Project onto a standing mode</h2>
+<p><strong>T04–T05 · C190–C192, C236, C248–C249.</strong> In the unit-clock flat branch choose a normalized, admitted internal eigenfunction $U_j$ with $v^2L_KU_j=\Omega_j^2U_j$. Its full scalar frequency at rest is determined by</p>
+<div class="dm">$$
+\Omega_j^2=v^2\left[
+\frac{n^2}{R_E^2}+\frac{j_s(j_s+1)}{R_S^2}
++\frac{a^2+ab+b^2+3a+3b}{3R_C^2}\right].
+$$</div>
+<p>Here $j_s$ is the spin label and $(a,b)$ are colour labels. Only rows that pass the linked returns may be used. If fixed nodes or an exchange law are required, impose those tests too. Exact projection requires an invariant subspace and no discarded initial field or rate.</p>
+<p>On $b(x,\xi,t)=e^{-i\Omega_j t}U_j(\xi)\chi_j(x,t)$, take $\Omega_*=\Omega_j&gt;0$. The internal part of the local generator contributes $+\hbar\Omega_j/2$ and cancels the constant $-\hbar\Omega_j/2$. What remains is</p>
+<div class="dm">$$
+i\hbar\partial_t\chi_{j,\rm loc}
+=-\frac{\hbar c_0^2}{2\Omega_j}\Delta_x\chi_{j,\rm loc}.
+$$</div>
+<p>For one grain use the T05 momentum calibration $\mathbf p=\hbar\mathbf k$. From $E(\mathbf p)=\hbar\sqrt{\Omega_j^2+c_0^2|\mathbf p|^2/\hbar^2}$, the Hessian at rest gives $\partial_{p_i}\partial_{p_k} E(0)=\delta_{ik}/m_j$. Hence</p>
+<div class="dm">$$
+\boxed{m_j=\frac{\hbar\Omega_j}{c_0^2}},\qquad
+\boxed{i\hbar\partial_t\chi_{j,\rm loc}
+=-\frac{\hbar^2}{2m_j}\Delta_x\chi_{j,\rm loc}}.
+$$</div>
+<p>The particle mass is an output of the frequency calibration. A numerical mass requires the internal lengths and speed. For the zero internal harmonic, $W=c_0\sqrt{-\Delta_x}$ in flat space. The quadratic expansion at rest does not exist for this mode.</p>
+<p><strong>Controlled limit.</strong> Put $\mathbf k=\varepsilon\mathbf k_s$, $\mathbf x_s=\varepsilon\mathbf x$, $T_s=\varepsilon^2t$. The exact slow frequency is</p>
+<div class="dm">$$
+d_\varepsilon=\frac{c_0^2|\mathbf k_s|^2}
+{\sqrt{\Omega_j^2+\varepsilon^2c_0^2|\mathbf k_s|^2}+\Omega_j},
+\quad
+0\le\frac{c_0^2|\mathbf k_s|^2}{2\Omega_j}-d_\varepsilon
+\le\frac{\varepsilon^2c_0^4|\mathbf k_s|^4}{8\Omega_j^3}.
+$$</div>
+<p>This yields the ordinary free Schrödinger equation in the limit on bounded slow times. For initial envelope $\chi_0\in H^4(\mathbb R^3)$ the norm error is bounded by $\varepsilon^2|T_s|c_0^4\|\Delta^2\chi_0\|_2/(8\Omega_j^3)$. For the nearest-neighbour trial in C246–C248 the matching coefficient must be $\lim_{\ell\to0}\ell^2 c_\ell=i c_0^2/(2\Omega_j)$. The phase sign and magnitude are fixed on this branch.</p>
+<h3 id="the-38-mode-example">The 38-mode example</h3>
+<p>For the flat T04 truncation use $w_\Omega(\mathbf k)=\sqrt{c_0^2|\mathbf k|^2+\Omega^2}$. The exact frequency matrix is</p>
+<div class="dm">$$
+W_{38}(\mathbf k)=\operatorname{diag}
+\left(c_0|\mathbf k|,\ w_{\Omega_s},\
+w_{\Omega_{-1}}I_{18},\ w_{\Omega_2}I_{18}\right).
+$$</div>
+<p>This is the mode representation of one field with 16 coordinates. The 38 coefficients label internal functions. They do not add coordinate dimensions.</p>
+<table class="obj">
+<tr><th>Profile</th><th style="text-align:right">Squared rest frequency in units of $(v/R)^2$ at equal radii</th><th style="text-align:right">Spatial $D/(c_0R)$ if $v=c_0$</th></tr>
+<tr><td>Constant</td><td style="text-align:right">0</td><td style="text-align:right">No massive limit</td></tr>
+<tr><td>Neutral spin standing mode</td><td style="text-align:right">2</td><td style="text-align:right">$1/(2\sqrt2)\approx0.353553$</td></tr>
+<tr><td>Scalar triplet, $n=-1$</td><td style="text-align:right">$37/12$</td><td style="text-align:right">$\sqrt{3/37}\approx0.284747$</td></tr>
+<tr><td>Scalar triplet, $n=2$</td><td style="text-align:right">$73/12$</td><td style="text-align:right">$\sqrt{3/73}\approx0.202721$</td></tr>
+</table>
+<p>The neutral standing profile $U_s=\sqrt3(2|S_{11}|^2-1)$ returns under $H$ and has fixed nodes. Its rest frequency is $\sqrt2 v/R_S$. For a numerical reference choose $c_0=v=R_E=R_S=R_C=1$ in consistent length and time units, $f=1$ and $h=I_3$. The complete tensor then has $D^{00}=0$, each of the other fifteen diagonal entries $1/(2\sqrt2)$, and every off-diagonal entry zero. This is a reference calculation. The three physical radii are still TBD.</p>
+<h2 id="5-what-a-clock-or-an-added-interaction-changes">5. What a clock or an added interaction changes</h2>
+<p>Keep the internal mode fixed but allow the proposed static $f,h$ of T03. The projected squared-frequency operator is</p>
+<div class="dm">$$
+A_j=-c_0^2 f\operatorname{div}_h(f\operatorname{grad}_h)+f^2\Omega_j^2 .
+$$</div>
+<p>Take the same constant $\Omega_*=\Omega_j$ as at the unit reference clock. Provided the section 3 error test passes, the local Hamiltonian on this mode is</p>
+<div class="dm">$$
+\boxed{
+H_{j,\rm loc}=-\frac{\hbar^2}{2m_j}f\operatorname{div}_h(f\operatorname{grad}_h)
++\frac{m_j c_0^2}{2}(f^2-1).}
+$$</div>
+<p>This is a concrete conditional prediction. The clock profile fixes both the kinetic operator and an effective scalar potential. For $f=1+\varphi/c_0^2$, the potential equals $m_j\varphi+m_j\varphi^2/(2c_0^2)$. The clock also changes the kinetic term. Predicting $\varphi$ from the sources is a separate problem. For a constant clock at rest, the exact excess is $\hbar\Omega_j(f-1)$. The local error is $\hbar\Omega_j(f-1)^2/2$, as section 3 requires.</p>
+<p>An independently supplied static restoring shift $B(x)$ in $A_j$, in $\mathrm{s^{-2}}$, adds $\hbar B/(2\Omega_j)$ to this approximation under C050. Require positivity, invariance of the mode and the same frequency error test. Include each interaction once. Dynamics that mix modes, move the basis or vary the operator in time require further terms. For instance, $i\dot b=W(t)b$ gives $\ddot b+W(t)^2 b=-i\dot W(t)b$ where differentiable.</p>
+<h2 id="6-apply-the-collapse-constraints-to-the-same-state">6. Apply the collapse constraints to the same state</h2>
+<p><strong>T10–T11 · C197, C203, C268–C274.</strong> Coordinate time $t$ labels points inside the current configuration $\Psi_n$. The index $n$ labels complete updates. Use a separate 16D argument for every matter slot in a joint state. If several slots are independent and share one time, their free generators add on the product space. A coupled joint operator requires an interaction law.</p>
+<p>On each free part of a configuration, propagate the canonical amplitude by $b_n(t)=e^{-iW_n(t-t_0)}b_n(t_0)$ with the stated static assumptions. Evaluate a proposed complete update $\Psi^+_\lambda=\mathcal U_\lambda[\Psi_n]$ including any apparatus, recoil and transfers. Let $g_\lambda$ collect geometric, compatibility and other active sector tests. Then</p>
+<div class="dm">$$
+\begin{aligned}
+A_\lambda &amp;=
+g_\lambda\,\mathbf1\!\left\{
+\frac{f_\lambda(P)m_\lambda(P,u)}{\gamma(u)}
+=\mathcal M[\Psi_\lambda^+]=\mathcal M[\Psi_n]\quad\forall P,\ 0\le u&lt;c_0
+\right\}
+\prod_\ell\mathcal A_G(Q_{\lambda\ell}),\\
+w_\lambda &amp;= A_\lambda\sum_{j\in I_\lambda}\nu_j
+\left|\sum_{\rho\to j}a_{\rho j}\right|^2,\qquad
+P_\lambda=\frac{w_\lambda}{\sum_\sigma w_\sigma},\\
+\Psi_{n+1}&amp;=\mathcal U_{\lambda_\star}[\Psi_n],
+\qquad w_{\lambda_\star}&gt;0 .
+\end{aligned}
+$$</div>
+<p>Here $\gamma(u)=(1-u^2/c_0^2)^{-1/2}$. The $m_\lambda$ in the clock test is the complete energy reading used by T10, distinct from the inertial mass $m_j$ in kilograms. Require a positive finite denominator. Unresolved admission of a candidate with positive raw weight leaves the distribution TBD unless its effect is otherwise resolved. The orthogonal endpoints $j$ include all relevant records. A receiver reads its part of this same selected configuration.</p>
+<p>Once the complete update is supplied, check that the new free data satisfy the linked returns and the chosen branch conditions again. A general update need not preserve a single internal band. Recompute the occupied frequencies before applying a local tensor. If the initial rate is missing, the displacement alone need not fix the new positive-frequency state.</p>
+<h2 id="7-what-is-fixed-and-what-remains-open">7. What is fixed and what remains open</h2>
+<table class="obj">
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>$c_0$, $h_{\rm P}$, $\hbar$</td><td>$299\,792\,458\ \mathrm{m/s}$, $6.62607015\times10^{-34}\ \mathrm{J\,s}$, $h_{\rm P}/(2\pi)$</td></tr>
+<tr><td>Free scalar T03</td><td>Assumed propagation law. C243 leaves its derivation from the full path weights open.</td></tr>
+<tr><td>Exact first-order generator</td><td>Derived for the static positive-frequency sector. The spatial square root is generally nonlocal.</td></tr>
+<tr><td>Local $D_{16}$</td><td>Derived for a specified $\Omega_*&gt;0$ and error tolerance. A single tensor at one reference frequency cannot reproduce every mode exactly.</td></tr>
+<tr><td>Numerical calibration</td><td>$R_E,R_S,R_C,v,f(x),h_{ij}(x)$ and outer boundary data are TBD for the physical application.</td></tr>
+<tr><td>Granularity</td><td>$Q=N\hbar$ for each occupied complete packet under the action premise. Interacting action pairing and accessible ray families remain TBD.</td></tr>
+<tr><td>Collapse</td><td>One complete supported update. The general trigger, independent total-energy functional, compatibility, selector and post-update data remain TBD.</td></tr>
+<tr><td>Additional sectors</td><td>General scalar interactions, spinor or twisted one-form propagation, and a source law for the clock remain TBD.</td></tr>
+</table>
+<p><strong>Why the propagation input matters.</strong> Two choices of $v$ can share all the same geometric returns and grain counts. Doubling $v$ at fixed radii doubles a positive internal rest frequency and halves the flat spatial spreading coefficient. The constraint on grain count alone cannot distinguish those predictions. T03 fixes the form of their relationship. Physical calibration is needed to fix its value.</p>
+<h3 id="reproducible-checks">Reproducible checks</h3>
+<p>The companion kit contains the derivation, a NumPy program and its saved results. Twenty-nine checks cover the tensor entries, linked modes, weighted operator on a periodic grid, spectral square root, local error, two-component representation, packet action, phase evolution and a supplied collapse example. The tests evaluate finite examples within the stated assumptions.</p>
+<ul>
+<li>At $c_0|\mathbf k|/\Omega=0.2$, the exact excess frequency is $0.0198039027\,\Omega$. The local prediction is $0.02\,\Omega$. The phase difference at $100/\Omega$ is $0.01960973$ radians.</li>
+<li>For the C051 test with local energies bounded in magnitude by $0.01\hbar\Omega$ and $|t|=100/\Omega$, the state error bound is $0.00505064$ rounded upward.</li>
+<li>The varying-clock example discretizes one periodic spatial direction and retains one internal mode. It checks the placement of $f$ and the slice weight independently of the flat plane-wave case.</li>
+</ul>
+<p><strong>Source map.</strong> This extension uses <em>16D-Tensor-Specifications.md</em> T01–T06 and T10–T11, <em>T03-Wave-Propagation.md</em>, and the earlier <em>16D-Constraints.md</em> and <em>16D-Constraints.json</em> register. The linked geometry, oscillator normalization, static wave law, mode spectrum and collapse conditions come from those inputs. The unprojected local tensor, its domain of accuracy, the connection to the action form and the projected clock potential are worked out here.</p>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

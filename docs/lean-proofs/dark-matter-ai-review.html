@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI review: how we know 6.4 lists every premise</title>
+<meta name="description" content="Claude's notes on the dark matter Lean chain: how we know 6.4 lists every premise.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* a Lean file shown as its text (msg_2347) */
+pre.file{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre code{font:inherit}
+</style>
+<style>
+/* Section 6's pages 6.0, 6.4 and 6.5 (msg_2358 to msg_2360) */
+table.obj th{width:20%}
+p.set{font:16px/26px var(--serif);margin:4px 0 4px 18px}
+table.prem.rev td:first-child{width:24%}
+table.prem.rev td:nth-child(2){width:auto}
+td.names,p.names{font-size:13px;line-height:20px}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>The Geometry of i</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">4</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">5</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter" aria-current="true">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 8: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 14: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 6: Dark Matter">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">Section 6: Dark Matter</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">6.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-math-overview.html">Overview</a></li>
+<li><span class="n">6.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li><span class="n">6.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li>
+<li><span class="n">6.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
+<li><span class="n">6.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-premises.html">Premises</a></li>
+<li aria-current="page"><span class="n">6.5</span><span class="t">AI review</span></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">6.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
+<li><span class="n">6.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">Curvature with no “what”</a></li>
+<li><span class="n">6.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
+<li><span class="n">6.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">The unit-ring experiment</a></li>
+<li><span class="n">6.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
+<li><span class="n">6.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
+<li><span class="n">6.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
+<li><span class="n">6.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
+<li><span class="n">6.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
+<li><span class="n">6.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
+<li><span class="n">6.9</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
+<li><span class="n">6.10</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside>
+<main>
+<header><p class="tag">Section 6 · Dark Matter · Math · 6.5</p>
+<h1>AI review</h1>
+<p class="lead">Claude's notes on the dark matter Lean chain (6.3): how we know that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-premises.html">6.4 Premises</a> lists every premise the chain still takes as given.</p></header>
+
+<section>
+<h2>In short</h2>
+<ol>
+<li>Lean accepts the file. All 352 theorems Lean lists in its namespaces <code>DM</code> and <code>Premise</code> rest only on Lean's three standard axioms. Nothing is assumed inside a proof.</li>
+<li>So what a theorem takes as given is in two places: its hypotheses, and the definitions its statement is written in.</li>
+<li>Lean itself listed every definition the statements of the 12 main theorems reach: 176 names in all. A program put each name in exactly one group: a premise of 6.4, the Geometry (1.1), mathematics only, proved in the file, or a choice of the worked examples. No name was left over, and none was in two groups.</li>
+<li>The hypotheses of the main theorems are on 6.4 too: the probability measure (DM-2) and the two conditions on the list of experiments (DM-9).</li>
+<li>So 6.4, with the Geometry premise (1.1), is the full list. The example theorems also rest on the examples' choices, DM-10 on 6.4.</li>
+</ol>
+</section>
+
+<section>
+<h2>1. Lean accepts the file</h2>
+<table class="obj">
+<tr><th>File</th><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a>, 2,820 lines, sha256 <code>3a46f3d8065aba2ad60ec2caf14140cdea3e75a79c08b9ea38771f2771ef1fdd</code></td></tr>
+<tr><th>Lean</th><td>v4.37.0-rc1, with Mathlib v4.37.0-rc1</td></tr>
+<tr><th>Result</th><td>Accepted: exit 0, in 730 s. No <code>sorry</code>, no <code>native_decide</code>, no axiom of its own.</td></tr>
+<tr><th>Its own check</th><td>The file ends with 46 <code>#print axioms</code> lines. Each shows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</td></tr>
+<tr><th>Our check</th><td>Two of the main theorems are not among those 46: <code>DM.Demo.no_cross_dark</code> and <code>DM.Demo.nonempty_classes</code>. The appendix below prints them: the same three axioms. It also collects the axioms of all 352 theorems of the file at once: <code>Classical.choice</code>, <code>Quot.sound</code>, <code>propext</code>, and nothing else.</td></tr>
+<tr><th>The download</th><td>The Lean file that 6.1 and 6.2 carry is the same file, byte for byte.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>2. Why the definitions are the premises</h2>
+<ul>
+<li>In Lean, a theorem is a statement and a proof. Lean checks the proof. A proof can use only the axioms, the theorem's hypotheses, the definitions (by unfolding them), and what was proved before it.</li>
+<li>Part 1 shows that the axioms are only the three standard ones of mathematics. So no step of any proof is taken as given.</li>
+<li>What a statement means is fixed by the definitions it is written in. If a definition doesn't say what the physics says, the theorem is still true, but it is about something else. So every definition is a premise until it is traced to the Geometry, Granularity, the Collapse or an observation (rule 15).</li>
+<li>A theorem's hypotheses are premises too. Its other inputs are not: "for every list of experiments" holds for all of them.</li>
+<li>So every premise of a theorem is found by listing every definition its statement reaches, through the definitions inside definitions, all the way down. Lean can make that list itself.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. The program</h2>
+<p>We added this appendix to the end of a copy of the file, with the file otherwise unchanged. Word for word:</p>
+<pre class="file"><code>/- Appendix of the lead (Claude, 22 December 2026, msg_2359), not part of his file: for each main theorem,
+every constant of the file (namespaces DM and Premise) that its statement depends on, followed through the
+types and the bodies of definitions and the types of constructors and theorems. A theorem&#x27;s statement means
+what its hypotheses and these definitions say; with only the standard axioms (the audit above), nothing else
+can stand behind it. -/
+namespace DepsAudit
+
+open Lean in
+partial def go (env : Environment) : List Name → Array Name → Array Name
+  | [], seen =&gt; seen
+  | n :: rest, seen =&gt;
+    if seen.contains n then go env rest seen
+    else if !((`DM).isPrefixOf n || (`Premise).isPrefixOf n) then go env rest seen
+    else
+      let more : Array Name :=
+        match env.find? n with
+        | some (ConstantInfo.defnInfo d) =&gt; d.type.getUsedConstants ++ d.value.getUsedConstants
+        | some (ConstantInfo.inductInfo i) =&gt; i.type.getUsedConstants ++ i.ctors.toArray
+        | some c =&gt; c.type.getUsedConstants
+        | none =&gt; #[]
+      go env (more.toList ++ rest) (seen.push n)
+
+open Lean Elab Command in
+elab &quot;#dm_deps &quot; id:ident : command =&gt; do
+  let env ← getEnv
+  let n := id.getId
+  match env.find? n with
+  | none =&gt; logInfo m!&quot;DEPS {n} NOT FOUND&quot;
+  | some c =&gt;
+    let found := go env c.type.getUsedConstants.toList #[]
+    let shown := (found.filter fun m =&gt; !m.isInternal).map toString
+    let sorted := shown.qsort (fun a b =&gt; a &lt; b)
+    let line := String.intercalate &quot; &quot; sorted.toList
+    logInfo m!&quot;DEPS {n} {sorted.size}: {line}&quot;
+
+/- The same, for the statements of every theorem of the file at once (namespaces DM and Premise). -/
+open Lean Elab Command in
+elab &quot;#dm_deps_all&quot; : command =&gt; do
+  let env ← getEnv
+  let thms := env.constants.map₂.toList.filterMap fun (n, c) =&gt;
+    match c with
+    | ConstantInfo.thmInfo _ =&gt;
+      if ((`DM).isPrefixOf n || (`Premise).isPrefixOf n) &amp;&amp; !n.isInternal then some n else none
+    | _ =&gt; none
+  let start := thms.foldl (fun acc n =&gt;
+    match env.find? n with
+    | some c =&gt; acc ++ c.type.getUsedConstants.toList
+    | none =&gt; acc) []
+  let found := go env start #[]
+  let shown := (found.filter fun m =&gt; !m.isInternal).map toString
+  let sorted := shown.qsort (fun a b =&gt; a &lt; b)
+  let line := String.intercalate &quot; &quot; sorted.toList
+  logInfo m!&quot;DEPSALL {thms.length} theorems; {sorted.size}: {line}&quot;
+
+/- The axioms behind every theorem of the file (namespaces DM and Premise), all together: the same
+collection #print axioms makes, for each theorem, joined into one list. -/
+open Lean Elab Command in
+elab &quot;#dm_axioms_all&quot; : command =&gt; do
+  let env ← getEnv
+  let thms := env.constants.map₂.toList.filterMap fun (n, c) =&gt;
+    match c with
+    | ConstantInfo.thmInfo _ =&gt;
+      if ((`DM).isPrefixOf n || (`Premise).isPrefixOf n) &amp;&amp; !n.isInternal then some n else none
+    | _ =&gt; none
+  let mut all : Array Name := #[]
+  for n in thms do
+    let axs ← collectAxioms n
+    for a in axs do
+      if !all.contains a then all := all.push a
+  let shown := (all.map toString).qsort (fun a b =&gt; a &lt; b)
+  logInfo m!&quot;AXIOMSALL {thms.length} theorems; {shown.size}: {String.intercalate &quot; &quot; shown.toList}&quot;
+
+end DepsAudit
+
+#dm_deps DM.full_chain
+#dm_deps DM.dark_iff
+#dm_deps DM.continuous_support
+#dm_deps DM.Demo.no_cross_dark
+#dm_deps DM.Demo.admitted_pair
+#dm_deps DM.Demo.dark_bias
+#dm_deps DM.Demo.split_matters
+#dm_deps DM.Demo.photon_response
+#dm_deps DM.Demo.nonempty_classes
+#dm_deps DM.receiver_required
+#dm_deps DM.source_required
+#dm_deps DM.physical_iff
+#dm_deps_all
+#dm_axioms_all
+#print axioms DM.Demo.no_cross_dark
+#print axioms DM.Demo.nonempty_classes</code></pre>
+<ul>
+<li><code>go</code> starts from the names in a theorem's statement. For each name of the file (namespaces <code>DM</code> and <code>Premise</code>) it follows: for a definition, its type and its body; for a structure or an inductive type, its type and its constructors; for anything else, such as a theorem, its type only. Proofs aren't followed: Lean checks them, and they assume nothing (part 1).</li>
+<li>Mathlib's names aren't followed. They are mathematics, and Lean checks them too.</li>
+<li>Names Lean makes inside a definition for its own use are followed, but not shown.</li>
+<li>Private names, and names outside <code>DM</code> and <code>Premise</code>, are not followed. Neither case can hide a premise here: the file has no private definition (its six private theorems are used only inside proofs), and nothing of its own outside those two namespaces.</li>
+<li><code>#dm_deps</code> lists the names for one theorem. <code>#dm_deps_all</code> does it for the statements of every theorem of the file at once. <code>#dm_axioms_all</code> joins the axioms of every theorem.</li>
+</ul>
+<p>The run: the file and the appendix together, Lean v4.37.0-rc1, exit 0 in 29 s, no errors. (A first run stopped at an error in one comment of the appendix. After the fix, the lists were the same.)</p>
+</section>
+
+<section>
+<h2>4. What Lean listed for each main theorem</h2>
+<table class="prem rev">
+<tr><th>Main theorem</th><th>Names</th><th>Takes as given, beyond its definitions</th><th>The groups it reaches</th></tr>
+<tr><td><code>DM.full_chain</code> (line 2655)</td><td>131</td><td><code>complete</code> and <code>sound</code> (DM-9); <code>admission</code> and <code>hit</code> are any</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-8 NOTATION PROVED</td></tr>
+<tr><td><code>DM.dark_iff</code> (line 2279)</td><td>119</td><td>none</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-8 NOTATION PROVED</td></tr>
+<tr><td><code>DM.continuous_support</code> (line 2329)</td><td>120</td><td><code>[IsProbabilityMeasure ν]</code> (DM-2); <code>μ</code> is any</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-8 NOTATION PROVED</td></tr>
+<tr><td><code>DM.physical_iff</code> (line 2313)</td><td>119</td><td><code>complete</code> and <code>sound</code> (DM-9); <code>hit</code> is any</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-8 NOTATION PROVED</td></tr>
+<tr><td><code>DM.receiver_required</code> (line 2235)</td><td>107</td><td>none (its <code>hd</code>, the wave is seen directly, is what it is about)</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-8 NOTATION PROVED</td></tr>
+<tr><td><code>DM.source_required</code> (line 2254)</td><td>107</td><td>none (<code>hd</code>, and <code>ordinary</code>, the wave has no tag, are what it is about)</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-8 NOTATION PROVED</td></tr>
+<tr><td><code>DM.Demo.no_cross_dark</code> (line 2451)</td><td>112</td><td>none (<code>hf</code>, f is not zero everywhere, says which wave it is about)</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-8 NOTATION PROVED</td></tr>
+<tr><td><code>DM.Demo.admitted_pair</code> (line 2746)</td><td>154</td><td>none</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-8 NOTATION PROVED EXAMPLE</td></tr>
+<tr><td><code>DM.Demo.dark_bias</code> (line 2731)</td><td>150</td><td>none</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-7b DM-8 NOTATION PROVED EXAMPLE</td></tr>
+<tr><td><code>DM.Demo.split_matters</code> (line 2704)</td><td>127</td><td>none</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-8 NOTATION PROVED EXAMPLE</td></tr>
+<tr><td><code>DM.Demo.photon_response</code> (line 2596)</td><td>120</td><td>none</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b NOTATION PROVED EXAMPLE</td></tr>
+<tr><td><code>DM.Demo.nonempty_classes</code> (line 2741)</td><td>150</td><td>none</td><td>GEO DM-1 DM-2 DM-3 DM-4 DM-5 DM-6 DM-6a DM-6b DM-7 DM-8 NOTATION PROVED EXAMPLE</td></tr>
+</table>
+<p>All of them together: 176 names.</p>
+</section>
+
+<section>
+<h2>5. Every name in one group</h2>
+<p>The program <code>classify.py</code> puts each of the 176 names in one group, by a list written for this review. It stops if a name is in no group, in two, or if the list names something Lean didn't list. It ran to the end.</p>
+<table class="prem rev">
+<tr><th>Group</th><th>Where it stands</th><th>Names</th><th>The names</th></tr>
+<tr><td>GEO: The Geometry (premise P1, page 1.1): its objects, defined and proved in the reused part</td><td>Premise P1, the Geometry (1.1). The file's first part is our <code>GeometryPremise.lean</code></td><td>15</td><td class="names"><code>Premise.Geometry.Event</code>, <code>Premise.Geometry.G</code>, <code>Premise.Geometry.H</code>, <code>Premise.Geometry.InternalSpace</code>, <code>Premise.Geometry.N9b_colour</code>, <code>Premise.Geometry.N9b_spin</code>, <code>Premise.Geometry.SU2</code>, <code>Premise.Geometry.SU3</code>, <code>Premise.Geometry.TheGeometry</code>, <code>Premise.Geometry.U1</code>, <code>Premise.Geometry.h₁</code>, <code>Premise.Geometry.h₂</code>, <code>Premise.Geometry.proj</code>, <code>Premise.Geometry.zeta</code>, <code>Premise.Geometry.zetaU1</code></td></tr>
+<tr><td>DM-1: A source and its wave</td><td>Premise DM-1 on 6.4</td><td>9</td><td class="names"><code>DM.Source</code>, <code>DM.Source.incident</code>, <code>DM.Source.interference</code>, <code>DM.Source.mk</code>, <code>DM.Source.occupied</code>, <code>DM.Source.u</code>, <code>DM.Source.v</code>, <code>DM.Source.wave</code>, <code>DM.Wave</code></td></tr>
+<tr><td>DM-2: Sums over the internal directions</td><td>Premise DM-2 on 6.4</td><td>4</td><td class="names"><code>DM.Grid</code>, <code>DM.Grid.mk</code>, <code>DM.Grid.node</code>, <code>DM.Grid.wt</code></td></tr>
+<tr><td>DM-3: Receiving modes have no constant part</td><td>Premise DM-3 on 6.4</td><td>6</td><td class="names"><code>DM.Balanced</code>, <code>DM.Mode</code>, <code>DM.Mode.coeff</code>, <code>DM.Mode.mk</code>, <code>DM.Mode.shape</code>, <code>DM.project</code></td></tr>
+<tr><td>DM-4: The four incoming kinds</td><td>Premise DM-4 on 6.4</td><td>11</td><td class="names"><code>DM.Carrier</code>, <code>DM.Carrier.casesOn</code>, <code>DM.Carrier.ctorIdx</code>, <code>DM.Carrier.electrostatic</code>, <code>DM.Carrier.photon</code>, <code>DM.Carrier.rec</code>, <code>DM.Carrier.strong</code>, <code>DM.Carrier.weak</code>, <code>DM.Route.receiveInput</code>, <code>DM.instDecidableEqCarrier</code>, <code>DM.meanAmp</code></td></tr>
+<tr><td>DM-5: The form of a direct observation</td><td>Premise DM-5 on 6.4</td><td>35</td><td class="names"><code>DM.Route</code>, <code>DM.Route.A</code>, <code>DM.Route.B</code>, <code>DM.Route.analyser</code>, <code>DM.Route.carrier</code>, <code>DM.Route.columnA</code>, <code>DM.Route.columnB</code>, <code>DM.Route.fromPoint</code>, <code>DM.Route.link</code>, <code>DM.Route.mk</code>, <code>DM.Route.permitA</code>, <code>DM.Route.permitB</code>, <code>DM.Temporary</code>, <code>DM.Trial</code>, <code>DM.Trial.amp</code>, <code>DM.Trial.atPoint</code>, <code>DM.Trial.carried</code>, <code>DM.Trial.changed</code>, <code>DM.Trial.gate</code>, <code>DM.Trial.label</code>, <code>DM.Trial.mk</code>, <code>DM.Trial.partA</code>, <code>DM.Trial.partB</code>, <code>DM.Trial.quiet</code>, <code>DM.Trial.ready</code>, <code>DM.Trial.receiver</code>, <code>DM.Trial.report</code>, <code>DM.Trial.route</code>, <code>DM.Trial.supported</code>, <code>DM.Trial.testA</code>, <code>DM.Trial.testB</code>, <code>DM.cross</code>, <code>DM.normalizer</code>, <code>DM.odds</code>, <code>DM.weight</code></td></tr>
+<tr><td>DM-6: Admission of an outcome</td><td>Premise DM-6 on 6.4</td><td>20</td><td class="names"><code>DM.AdmissionRule</code>, <code>DM.AdmissionRule.dim</code>, <code>DM.AdmissionRule.extraTotals</code>, <code>DM.AdmissionRule.factor</code>, <code>DM.AdmissionRule.geometry</code>, <code>DM.AdmissionRule.joint</code>, <code>DM.AdmissionRule.mk</code>, <code>DM.AdmissionRule.needsStanding</code>, <code>DM.AdmissionRule.packet</code>, <code>DM.AdmissionRule.packets</code>, <code>DM.AdmissionRule.reading</code>, <code>DM.AdmissionRule.records</code>, <code>DM.AdmissionRule.standing</code>, <code>DM.AdmissionRule.total</code>, <code>DM.Gates</code>, <code>DM.Gates.mk</code>, <code>DM.Gates.post</code>, <code>DM.Gates.pre</code>, <code>DM.Gates.rule</code>, <code>DM.Pass</code></td></tr>
+<tr><td>DM-6a: Granularity in the admission test</td><td>Premise DM-6a on 6.4</td><td>3</td><td class="names"><code>DM.OnLattice</code>, <code>DM.grain</code>, <code>DM.packetAction</code></td></tr>
+<tr><td>DM-6b: The energy and clock test in the admission test</td><td>Premise DM-6b on 6.4</td><td>2</td><td class="names"><code>DM.EnergyBalance</code>, <code>DM.clockGamma</code></td></tr>
+<tr><td>DM-7: Gravity is the overlap in M3,1</td><td>Premise DM-7 on 6.4</td><td>15</td><td class="names"><code>DM.Continuum.Potential</code>, <code>DM.Continuum.density</code>, <code>DM.Continuum.mass</code>, <code>DM.Continuum.overlap</code>, <code>DM.Continuum.profile</code>, <code>DM.Slice</code>, <code>DM.Slice.event</code>, <code>DM.Slice.mk</code>, <code>DM.Slice.node</code>, <code>DM.Slice.time</code>, <code>DM.Slice.vol</code>, <code>DM.density</code>, <code>DM.marginal</code>, <code>DM.mass</code>, <code>DM.overlap</code></td></tr>
+<tr><td>DM-7b: The volume formula of the bias example</td><td>Premise DM-7b on 6.4</td><td>6</td><td class="names"><code>DM.Bias.mean</code>, <code>DM.Bias.normalizer</code>, <code>DM.Bias.odds</code>, <code>DM.Bias.q</code>, <code>DM.Bias.share</code>, <code>DM.Bias.volume</code></td></tr>
+<tr><td>DM-8: The words of the claim (what dark, observable and material mean)</td><td>Premise DM-8 on 6.4</td><td>14</td><td class="names"><code>DM.ByWave</code>, <code>DM.Catalogue</code>, <code>DM.Continuum.Matter</code>, <code>DM.DarkPool</code>, <code>DM.Direct</code>, <code>DM.Matter</code>, <code>DM.Pool</code>, <code>DM.ViaA</code>, <code>DM.ViaB</code>, <code>DM.channelA</code>, <code>DM.channelB</code>, <code>DM.dark</code>, <code>DM.material</code>, <code>DM.observable</code></td></tr>
+<tr><td>NOTATION: Mathematics only: names for parts of the Geometry and for a wave with no internal variation</td><td>Not a premise: mathematics only</td><td>5</td><td class="names"><code>DM.Base</code>, <code>DM.Fibre</code>, <code>DM.Lifted</code>, <code>DM.Point</code>, <code>DM.X3</code></td></tr>
+<tr><td>PROVED: Proved in the file from the Geometry</td><td>Not a premise: proved for every wave (<code>linkedProfile</code>, line 1368)</td><td>1</td><td class="names"><code>DM.LinkedProfile</code></td></tr>
+<tr><td>EXAMPLE: Choices of the worked examples (DM-10)</td><td>DM-10 on 6.4: the worked examples' choices, premises of the example theorems only</td><td>30</td><td class="names"><code>DM.Bias.S</code>, <code>DM.Bias.envelope</code>, <code>DM.Bias.f</code>, <code>DM.Bias.probe</code>, <code>DM.Bias.sites</code>, <code>DM.Demo.admitsSample</code>, <code>DM.Demo.analyser</code>, <code>DM.Demo.boundMode</code>, <code>DM.Demo.demoList</code>, <code>DM.Demo.destination</code>, <code>DM.Demo.flat</code>, <code>DM.Demo.gateAt</code>, <code>DM.Demo.menu</code>, <code>DM.Demo.origin</code>, <code>DM.Demo.photon</code>, <code>DM.Demo.seed</code>, <code>DM.Demo.seedPoint</code>, <code>DM.Demo.single</code>, <code>DM.Demo.site</code>, <code>DM.Demo.striped</code>, <code>DM.Demo.transfer</code>, <code>DM.pairGrid</code>, <code>DM.phaseCube</code>, <code>DM.profile</code>, <code>DM.profile_balanced</code>, <code>DM.profile_real</code>, <code>DM.profile_unit</code>, <code>DM.sampleChange</code>, <code>DM.sampleGate</code>, <code>DM.standing</code></td></tr>
+</table>
+<p>Some of these names are the file's own words for things we write otherwise, such as <code>DM.Matter</code>, <code>DM.mass</code>, <code>DM.Carrier</code> and <code>DM.weight</code>. They are shown as Lean spells them.</p>
+</section>
+
+<section>
+<h2>6. What every theorem of the file reaches</h2>
+<p>The statements of all 352 theorems of the file, together, reach 230 names. 54 of them are beyond the main theorems' 176. They belong to side results: the selector <code>Draw</code> (how the Collapse picks, out of scope), the integral forms' helpers, the routes' matrix form, the examples' extra waves, and parts of the Geometry that only the Geometry's own results use.</p>
+<p class="names"><code>DM.AdmissionRule.rec</code>, <code>DM.Carrier.enumList</code>, <code>DM.Carrier.ofNat</code>, <code>DM.Continuum.Balanced</code>, <code>DM.Continuum.bounded</code>, <code>DM.Continuum.partner</code>, <code>DM.Continuum.projection</code>, <code>DM.Demo.encounter</code>, <code>DM.Demo.reassembled</code>, <code>DM.Demo.slice</code>, <code>DM.Demo.transientDrive</code>, <code>DM.Draw</code>, <code>DM.Draw.chosen</code>, <code>DM.Draw.current</code>, <code>DM.Draw.mk</code>, <code>DM.Draw.next</code>, <code>DM.Draw.rec</code>, <code>DM.Gates.rec</code>, <code>DM.Grid.rec</code>, <code>DM.Mode.rec</code>, <code>DM.Route.kernel</code>, <code>DM.Route.rec</code>, <code>DM.Slice.rec</code>, <code>DM.Source.rec</code>, <code>DM.Trial.Occurs</code>, <code>DM.Trial.rec</code>, <code>DM.cancellingRoutes</code>, <code>DM.classOdds</code>, <code>DM.interferenceTensor</code>, <code>DM.pulse</code>, <code>DM.tent</code>, <code>Premise.Geometry.Identified</code>, <code>Premise.Geometry.MovesInColour</code>, <code>Premise.Geometry.MovesInElectric</code>, <code>Premise.Geometry.MovesInSpin</code>, <code>Premise.Geometry.NeedsColour</code>, <code>Premise.Geometry.NeedsElectric</code>, <code>Premise.Geometry.NeedsSpin</code>, <code>Premise.Geometry.Statement_N9d_iso</code>, <code>Premise.Geometry.colourOf</code>, <code>Premise.Geometry.colour_mem</code>, <code>Premise.Geometry.coordT</code>, <code>Premise.Geometry.coordX</code>, <code>Premise.Geometry.coordY</code>, <code>Premise.Geometry.coordZ</code>, <code>Premise.Geometry.cubeRoots</code>, <code>Premise.Geometry.iR</code>, <code>Premise.Geometry.iSigma2</code>, <code>Premise.Geometry.isoMap</code>, <code>Premise.Geometry.nineMap</code>, <code>Premise.Geometry.siteCoords</code>, <code>Premise.Geometry.spinOf</code>, <code>Premise.Geometry.spin_mem</code>, <code>Premise.Geometry.zeta3</code></p>
+<p>Of the Geometry items the file writes only as statements, the only one any theorem reaches is <code>Premise.Geometry.Statement_N9d_iso</code>, and the file proves it (<code>N9d_iso</code>, line 617). The others, N5a (the 12 dimensions of su(2) ⊕ su(3) ⊕ iℝ) among them, are reached by no theorem. So they are not premises of this chain.</p>
+</section>
+
+<section>
+<h2>7. Checked by reading the file</h2>
+<ul>
+<li><code>dark</code> (line 2272) is G minus the two routes' sets. <code>observable_union</code> proves those two together are O, so <code>dark</code> is G minus O. <code>dark_iff</code> (2279) and <code>partition</code> (2286) follow.</li>
+<li><code>project_lifted</code> (1215): a mode with no constant part reads exactly 0 from a wave that is the same at every internal point. <code>project_ne_requires_variation</code> (1259) rests on it, <code>source_required</code> (2254) on that, and <code>no_cross_dark</code> (2451) uses <code>source_required</code>: that is what makes the flat, untagged source dark for every list of experiments.</li>
+<li><code>matter_iff_overlap</code> (1958) and <code>Continuum.matter_iff_potential</code> (2162): a wave takes part in gravity if and only if it has an overlap above zero with another wave. The other wave is a mathematical one: in the finite form, the wave equal to 1 everywhere, on a slice of one place; in the integral form, a wave the proof builds, different from the first.</li>
+<li>The worked examples' numbers: a wave that varies along the internal directions, by route A, odds 1/2 (<code>typeA</code>, 2549); two pulses with a short-lived interference, by route B, 4/5 (<code>typeB</code>, 2567); the same pulses through a route whose column is the same at every internal point, 0 (<code>flat_no_hit</code>, 2576); a flat wave tagged as a photon, 1/2 (<code>photon_response</code>, 2596). A dark source still changes the odds of two outcomes through its overlap: 2/3 and 1/3, with the volume formula of DM-7b, η = 1 and equal shares (<code>dark_bias</code>, 2731).</li>
+<li>A second Claude reader, who wrote none of these pages, mapped the whole file first. It found no axiom, <code>sorry</code> or <code>native_decide</code>. It found the file's first part (lines 34 to 970) the same, line for line, as our <code>GeometryPremise.lean</code>, but for its import line and one blank line; a program confirmed it. It marked the definitions that hold a constant of physics, a number or the form of a relation. Those the main theorems reach are in the table of part 5: on 6.4 (among them <code>grain</code>, <code>packetAction</code> and <code>OnLattice</code>, DM-6a; <code>clockGamma</code> and <code>EnergyBalance</code>, DM-6b; <code>density</code> and <code>overlap</code>, DM-7; <code>Matter</code>, DM-8), the Geometry's (such as <code>zeta</code>, <code>h₁</code> and <code>h₂</code>, on 1.1), or the examples' (such as <code>profile</code> and <code>phaseCube</code>, DM-10). The others, such as <code>tent</code>, <code>pulse</code>, <code>bounded</code>, <code>partner</code> and <code>classOdds</code>, are reached by no main theorem (part 6).</li>
+</ul>
+</section>
+
+<section>
+<h2>8. Findings</h2>
+<ul>
+<li><strong>The clock factor.</strong> <code>clockGamma</code>, relativity's γ, is part of what "admitted" means (DM-6b). No proof that a source is dark uses it. In the worked examples it cancels.</li>
+<li><strong>One internal direction in the examples.</strong> The examples' mode varies along the electric direction only, 1 of the 12. The general theorems hold for every mode with no constant part.</li>
+<li><strong>The overlap, not yet the force.</strong> The file proves the overlap in M3,1. The step from it to gravity's offset is the gravity chain (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">10.1</a>); joining the two is DM-7.</li>
+<li><strong>The 12 dimensions.</strong> The Geometry's stated-only items, the 12 dimensions among them, are not premises of this chain (part 6). They stay open items of the Geometry premise (1.1).</li>
+</ul>
+</section>
+
+<section>
+<h2>9. What this review did not do</h2>
+<ul>
+<li>It shows that 6.4 is the full list. It doesn't show that each premise is true: closing them is the work 6.4 sets out.</li>
+<li>The commit of <code>GeometryPremise.lean</code> the file names (9752a57) wasn't traced. The comparison was with our copy.</li>
+<li>The documents the file cites by section (for example gravity §§5.5–6) weren't opened.</li>
+<li>Mathlib's definitions weren't followed (part 3).</li>
+<li>Claude wrote both 6.4 and this page.</li>
+</ul>
+</section>
+
+<p class="note">Written by Claude</p>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

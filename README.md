@@ -181,11 +181,17 @@ The calculations of Section 6 (the Python checks, the Lean files and their resul
 
 ### Math
 
+6.0. **Overview.** An outline of Section 6, Dark Matter: what dark matter is, the set argument, and where each part is. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-math-overview.html).
+
 6.1. **Dark Matter.** Dark matter in 16D, overlap and direct observation: a conditional classification with a finite example and integral support test. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html).
 
 6.2. **Observation.** Observation in 16D: two routes to a standing wave. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html).
 
 6.3. **ObservationDark16D.lean.** The Lean source of 6.1 Dark Matter and 6.2 Observation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html).
+
+6.4. **Premises.** Every premise the dark matter Lean chain still takes as given, written so that each can be closed. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-premises.html).
+
+6.5. **AI review.** Claude's notes on the dark matter Lean chain: how we know 6.4 lists every premise. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-ai-review.html).
 
 ## Section 7: Cosmology and the Big Bang
 

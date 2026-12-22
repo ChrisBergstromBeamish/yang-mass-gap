@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview: the dark matter section</title>
+<meta name="description" content="An outline of Section 6, Dark Matter: what dark matter is, the set argument, and where each part is.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* a Lean file shown as its text (msg_2347) */
+pre.file{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre code{font:inherit}
+</style>
+<style>
+/* Section 6's pages 6.0, 6.4 and 6.5 (msg_2358 to msg_2360) */
+table.obj th{width:20%}
+p.set{font:16px/26px var(--serif);margin:4px 0 4px 18px}
+table.prem.rev td:first-child{width:24%}
+table.prem.rev td:nth-child(2){width:auto}
+td.names,p.names{font-size:13px;line-height:20px}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>The Geometry of i</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">4</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">5</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter" aria-current="true">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 8: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 14: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 6: Dark Matter">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">Section 6: Dark Matter</a>
+<details class="view" open><summary>Math</summary><ol>
+<li aria-current="page"><span class="n">6.0</span><span class="t">Overview</span></li>
+<li><span class="n">6.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li><span class="n">6.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li>
+<li><span class="n">6.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
+<li><span class="n">6.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-premises.html">Premises</a></li>
+<li><span class="n">6.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-ai-review.html">AI review</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">6.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
+<li><span class="n">6.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">Curvature with no “what”</a></li>
+<li><span class="n">6.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
+<li><span class="n">6.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">The unit-ring experiment</a></li>
+<li><span class="n">6.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
+<li><span class="n">6.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
+<li><span class="n">6.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
+<li><span class="n">6.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
+<li><span class="n">6.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
+<li><span class="n">6.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
+<li><span class="n">6.9</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
+<li><span class="n">6.10</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside>
+<main>
+<header><p class="tag">Section 6 · Dark Matter · Math · 6.0</p>
+<h1>Overview</h1>
+<p class="lead">An outline of the dark matter section, to become a few paragraphs on how to find your way through it. Each step of the argument says where it is in the Lean file (6.3).</p></header>
+
+<section>
+<h2>1. What dark matter is</h2>
+<ul>
+<li>Chris's definition (msg_2298): “It's any fluctuation in m3,1 that doesn't contain a set of frequencing that are required to make an observation.”</li>
+<li>In the Lean file: a source is dark when it takes part in gravity and no experiment of the list sees it directly (<code>dark</code>, line 2272; <code>dark_iff</code>, line 2279). A source is a wave on our 16 D Geometry, prepared in its parts (section 4).</li>
+</ul>
+</section>
+
+<section>
+<h2>2. The general idea</h2>
+<ul>
+<li>Gravity and observing read different parts of a wave.</li>
+<li><strong>Gravity reads where and when, M3,1.</strong> Take the wave squared, |ψ|², and add it up over the internal space (over its sample points, or as an integral; 6.4, DM-2). That gives a profile in M3,1. Gravity uses the overlap of two such profiles. Chris (msg_2288): “It's just the overlap of the wave functions in m3,1 which is just x,y,t,z”</li>
+<li><strong>Observing reads a source in one of three ways</strong> (6.4, DM-4 and DM-5):
+<ul>
+<li>against a mode that changes along the internal directions (charge, spin and colour) and has no constant part (DM-3);</li>
+<li>through its average over the internal directions, when it is tagged as one of the four incoming kinds and the route is of that kind;</li>
+<li>through a short-lived interference between its two parts in M3,1 (route B).</li>
+</ul></li>
+<li>So take a source whose wave is the same at every internal point, with no tag and no interference between its parts. Every mode reads exactly 0 from it, and the other two ways have nothing to read. It still has its profile and its overlap.</li>
+<li>If it isn't zero everywhere, nothing sees it directly: it's dark, for every list of experiments (<code>no_cross_dark</code>, line 2451).</li>
+</ul>
+</section>
+
+<section>
+<h2>3. How we showed it: a set argument</h2>
+<ol>
+<li><strong>The set G of sources that take part in gravity.</strong> A source is in G when its |ψ|², summed over the sample points of the internal space, is above zero at some place and time (<code>material</code>, line 2268).
+<ul>
+<li>Proved: this is the same as having an overlap above zero in M3,1 with another wave (<code>matter_iff_overlap</code>, line 1958; there the other wave can be the one equal to 1 everywhere, on a slice of one place). With integrals, the other wave is one the proof builds (<code>Continuum.matter_iff_potential</code>, line 2162).</li>
+<li>The file proves the overlap. The step from the overlap to gravity itself is the gravity chain, 10.1. Joining the two is DM-7 on 6.4.</li>
+</ul></li>
+<li><strong>The set O of sources that can be observed.</strong> A source is in O when it is in G, and some experiment of the list gives a direct report of it with odds above zero (<code>observable</code>, line 2269; <code>Direct</code>, line 2214; the list of experiments, <code>Catalogue</code>, line 2212).</li>
+<li><strong>O is a subset of G.</strong> This comes from the definition of O: the file defines O inside G. It isn't proved as a separate result. By the file's definitions, a source whose two parts cancel (u and −u) has a total wave of zero everywhere, so it isn't in G, yet route B can read the cross term of its parts. (This is read from the definitions; it was not run in Lean.) 6.4 lists it under DM-1.</li>
+</ol>
+<ul>
+<li><strong>As such, dark matter is the set D = G \ O:</strong> the sources that take part in gravity and are not observed (<code>dark</code>, line 2272).</li>
+<li>Proved: O and D together make up all of G, and no source is in both (<code>partition</code>, line 2286).</li>
+<li>Proved: D has members for every list of experiments (<code>single_dark</code>, line 2465). O is shown to have members for the example list (<code>nonempty_classes</code>, line 2741).</li>
+</ul>
+</section>
+
+<section>
+<h2>4. The formal definitions</h2>
+<p>Let U be every source: a wave on our 16 D Geometry, a complex number at each point of where, when and the 12 internal directions, M3,1 × G/H, prepared in its parts (one part on all 16 directions, two parts on M3,1 alone) and, if it is one of the four incoming kinds, a tag. In the Lean file, U is the type <code>Source</code> (line 1583). ψ<sub>x</sub> is the total wave of x. Let C be the list of experiments.</p>
+<p class="set">G = { x ∈ U : at some place and time, the sum over the sample points of the internal space of |ψ<sub>x</sub>|² is above 0 }</p>
+<p class="set">&nbsp;&nbsp;= { x ∈ U : ψ<sub>x</sub> has an overlap above 0 in M3,1 with some wave }&nbsp;&nbsp;(proved)</p>
+<p class="set">O = { x ∈ G : Direct(C, x) }</p>
+<p class="set">Direct(C, x): some experiment of C gives a report from x with odds above 0.</p>
+<p class="set">O ⊆ G&nbsp;&nbsp;(by the definition of O)</p>
+<p class="set">D = G \ O = G ∩ O<sup>c</sup> = { x ∈ U : x ∈ G and not Direct(C, x) }</p>
+<p class="set">O ∪ D = G,&nbsp;&nbsp;O ∩ D = ∅&nbsp;&nbsp;(proved)</p>
+<p>O and D are sets of sources, not of total waves. The same total wave can be in D as one piece and in O as two pulses that interfere for a short time (<code>split_matters</code>, line 2704).</p>
+</section>
+
+<section>
+<h2>5. What it takes to observe something</h2>
+<ul>
+<li>A direct report needs three things: the receiver is ready, the outcome comes through a route, and the receiver's label changes. The outcome must also be admitted (6.4, DM-5 and DM-6).</li>
+<li>Every report comes by one of two routes (<code>two_routes</code>, line 2223):
+<ul>
+<li><strong>Route A:</strong> the route reads the source's wave against a mode of its own. A source tagged as the route's own kind is read through its average over the internal directions instead.</li>
+<li><strong>Route B:</strong> the route reads a short-lived interference between the source's two parts in M3,1.</li>
+</ul></li>
+<li>Proved: a direct report needs a route that brings the receiver a wave that is not the same at every internal point; by route B, the interference must also be short-lived (<code>receiver_required</code>, line 2235).</li>
+<li>Proved: an untagged source gives a direct report only if its wave varies along the internal directions somewhere, or it has a short-lived interference that is not zero (<code>source_required</code>, line 2254).</li>
+</ul>
+</section>
+
+<section>
+<h2>6. What it takes to make gravity</h2>
+<ul>
+<li>The wave squared, summed over the sample points of the internal space (or an integral over it): its density at each place and time (<code>density</code>, line 1000).</li>
+<li>Divided by its total over a slice, the density gives a profile. The overlap of two waves is the sum, or the integral, over places of the product of their profiles (<code>overlap</code>, line 1887).</li>
+<li>A source whose |ψ|² is above 0 at some sample point has an overlap with another wave. So every such source, seen or dark, takes part in gravity (<code>matter_iff_overlap</code>, line 1958).</li>
+</ul>
+</section>
+
+<section>
+<h2>7. A map of the section</h2>
+<ul>
+<li><strong>Narrative:</strong> 6.0 What crossed the Bullet Cluster?, and the articles after it.</li>
+<li><strong>Math:</strong>
+<ul>
+<li>6.0 Overview: this page.</li>
+<li>6.1 Dark Matter: Chris's page on the chain, with its definitions D1 to D5.</li>
+<li>6.2 Observation: Chris's page on the two routes to a standing wave, with P1 to P5.</li>
+<li>6.3 ObservationDark16D.lean: the Lean file itself. Lean accepts it.</li>
+<li>6.4 Premises: what the chain still takes as given, written so that each one can be closed.</li>
+<li>6.5 AI review: how we know 6.4 lists every premise.</li>
+</ul></li>
+</ul>
+</section>
+
+<p class="note">Outline by Claude, for Chris to write from</p>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

@@ -258,12 +258,24 @@ body > footer.ymg-sitefoot {
 @media screen {
   .ymg-story .hero svg { background: var(--deep) }
 }
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.ymg-sections .ymg-tab{position:relative}
+.ymg-sections .ymg-tab:has(>.ymg-sub)>.ymg-tablink::after{content:"\25BE";margin-left:4px;font-size:10px}
+.ymg-sections .ymg-sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10)}
+.ymg-sections .ymg-tab:hover>.ymg-sub,.ymg-sections .ymg-tab:focus-within>.ymg-sub{display:block}
+.ymg-sections .ymg-sub .ymg-subitem{display:block;list-style:none;margin:0;padding:0}
+.ymg-sections .ymg-sub a{display:block;padding:7px 14px;white-space:nowrap;font:500 13px/16px var(--ymg-sans);color:var(--ymg-ink);text-decoration:none}
+.ymg-sections .ymg-sub a:hover{text-decoration:underline}
+.ymg-sections .ymg-sub .ymg-sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.ymg-sections .ymg-sub{display:none!important}}
+@media print{.ymg-sections .ymg-sub{display:none!important}}
 </style>
 <!--ymg:end--></head><body id="top" class="wide"><!--ymg:start-->
 <div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
 <nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
-<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a></li>
-<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="ymg-sn">2</span>Internal Spaces</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="ymg-sn">3</span>The Geometry of i</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="ymg-sn">4</span>Standard Model</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="ymg-sn">5</span>New Particles</a></li></ul></li>
 <li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li>
 <li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li>
 <li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints">Constraints</a></li>

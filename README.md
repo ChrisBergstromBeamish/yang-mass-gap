@@ -231,17 +231,19 @@ The 16D constraints, one page for each file, and one more constraint, The Grain.
 
 ## Section 10: Lean Proofs
 
-Three proof chains, each accepted by Lean, one page for what they still take as given, and the three objects: the Geometry, Granularity and the Collapse. [The Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean).
+Gravity, dark matter and observation on the 16D geometry, The Mass Gap, the Schrödinger derivation, one page for what the proofs still take as given, and the three objects: the Geometry, Granularity and the Collapse. [The Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean).
 
-10.1. **Gravity.** The overlap of two particles' wave functions in M3,1 gives gravity: an inverse square far apart, well defined at r = 0. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
+10.1. **Gravity.** Gravity from the 16D overlap: joint modes, finite overlap, physical volume, collapse probabilities and motion of the wave centre. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
-10.2. **Dark Matter.** Dark matter can't be observed, but it provides gravitational force. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html).
+10.2. **Dark Matter.** Dark matter in 16D, overlap and direct observation: a conditional classification with a finite example and integral support test. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html).
 
-10.3. **The Mass Gap.** Standing colour waves and the mass gap: a 15-minute guide, then the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
+10.3. **Observation.** Observation in 16D: two routes to a standing wave. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html).
 
-10.4. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
+10.4. **The Mass Gap.** Standing colour waves and the mass gap: a 15-minute guide, then the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
 
-10.5. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
+10.5. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
+
+10.6. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
 
 11.1. **The Geometry.** 16D Geometry: the numerical specification of where, when, charge, spin and color. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
 
@@ -253,9 +255,13 @@ Three proof chains, each accepted by Lean, one page for what they still take as 
 
 Tensors on our 16 D Geometry, one page each.
 
-12.1. **Maxwell.** The Maxwell tensor on the 16D Geometry: its numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html).
+12.1. **Maxwell.** The 16D electromagnetic tensor, its numerical specification: a calibrated projection, two closure identities and two independent source comparisons. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html).
 
-12.2. **Schrödinger.** The Schrödinger tensor on the 16D Geometry: the exact positive-frequency equation, the local tensor and the projected ordinary equation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html).
+12.2. **Navier–Stokes.** Navier–Stokes in 16D, derivation and projection: material assumptions and exact projection to four dimensions. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes.html).
+
+12.3. **Schrödinger.** Schrödinger on the 16D geometry, derivation and numerical specification: exact evolution, the local coefficient tensor, spectral error and the standing-mode limit. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html).
+
+12.4. **Gravity.** Gravity from the 16D overlap, in Lean Proofs as 10.1. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
 ## Section 13: Interactions & Forces
 

@@ -1,0 +1,2993 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ObservationDark16D.lean</title>
+<meta name="description" content="The Lean source of 6.1 Dark Matter and 6.2 Observation.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* a Lean file shown as its text (msg_2347) */
+pre.file{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre code{font:inherit}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>The Geometry of i</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">4</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">5</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter" aria-current="true">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html" title="Section 8: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 14: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 6: Dark Matter">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">Section 6: Dark Matter</a>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">6.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
+<li><span class="n">6.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">Curvature with no “what”</a></li>
+<li><span class="n">6.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
+<li><span class="n">6.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">The unit-ring experiment</a></li>
+<li><span class="n">6.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
+<li><span class="n">6.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
+<li><span class="n">6.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
+<li><span class="n">6.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
+<li><span class="n">6.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
+<li><span class="n">6.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
+<li><span class="n">6.9</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
+<li><span class="n">6.10</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
+</ol></details>
+<details class="view"><summary>Math</summary><ol>
+<li><span class="n">6.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li><span class="n">6.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li>
+<li aria-current="page"><span class="n">6.3</span><span class="t">ObservationDark16D.lean</span></li>
+</ol></details></aside>
+<main>
+<header><p class="tag">Section 6 · Dark Matter · Math · 6.3</p>
+<h1>ObservationDark16D.lean</h1>
+<p class="lead">The Lean source of 6.1 Dark Matter and 6.2 Observation.</p></header>
+<pre class="file"><code>import Mathlib
+
+/-!
+# Observation and dark matter on the linked 16-dimensional geometry
+Lean 4.37.0-rc1 and mathlib v4.37.0-rc1. No project-local imports.
+
+Inputs, tensors and scope
+* The base has one time and three spatial coordinates. The fibre is the
+  right-coset space of the linked subgroup of order nine. Every source,
+  comparison wave and applied response is defined on the full product.
+* The dimension count uses the specified group dimensions. Smooth quotient
+  dimension is not a theorem of this file. The first section reuses the
+  author&#x27;s GeometryPremise.lean at 9752a57, excluding its import line.
+* DM.interferenceTensor is the real Gram tensor of the specified route
+  components. DM.Route.kernel is the rank-one internal response matrix.
+  Its scalar incident-carrier version uses the normalized constant profile.
+  The second column acts on a transient cross term. A nonconstant transfer
+  is a hypothesis. DM.Bias uses marginal overlap and an additive volume law.
+* A trial supplies possible joint endpoints, their admission data, the
+  receiving mode, readable labels and permission for the four carrier types.
+  Amplitudes add within an endpoint. The selector has positive support.
+  The physical catalogue, propagation, conversion, trigger and occurrence
+  are not derived from the set operation.
+* The main finite theorem is DM.full_chain. For intrinsic classification
+  see DM.dark_iff. For continuum spatial support and finite response menus
+  see DM.continuous_support. The concrete tests are DM.Demo.admitted_pair,
+  DM.Demo.dark_bias, DM.Demo.split_matters, and DM.Demo.photon_response.
+* The conditional force interpretation, a universal conversion law, cosmic
+  abundance and comparison with data lie outside the conclusions.
+-/
+
+
+/- GeometryPremise -/
+/-!
+# The Geometry (A1 and A2): the definitions in Lean
+
+Written by a Claude helper for the lead, 18 December 2026. This file writes in Lean the objects of section 0 and of
+the items N1a to N12 of `premise_geometry/GEOMETRY_MATH_UNDER_EACH_SENTENCE_v0.4.md`. Each definition and each
+theorem carries the number of the item it writes. The mathematics is what carries; every docstring is narrative only.
+
+Nothing is taken as given in this file. A statement of the document that is not proved here is written as
+`def Statement_&lt;item&gt; : Prop`: it names the proposition and claims nothing.
+
+## Objects of the mathematics library used, and why they are the document&#x27;s objects
+
+* E = ℝ × ℝ³ (N1a): the type `ℝ × (Fin 3 → ℝ)`, the type the author&#x27;s article page writes in Lean
+  (`abbrev Event := ℝ × (Fin 3 → ℝ)`, his article page, line 448). The first number is the time t, the other three
+  are the place x, y, z. The site&#x27;s four coordinates (x, y, z, ct) are `siteCoords c`, with values in
+  `Fin 4 → ℝ`, that is ℝ⁴.
+* SU(n) (section 0, N6a): `Matrix.specialUnitaryGroup (Fin n) ℂ`, the complex n × n matrices A with
+  star A * A = 1, A * star A = 1 and det A = 1. For complex matrices `star A` is the conjugate transpose A†, so this
+  set is the document&#x27;s SU(n) = {A : A†A = I, det A = 1}, with the product of matrices.
+* U(1) = {u ∈ ℂ : |u| = 1} (section 0): `Circle`, the sphere of radius 1 about 0 in ℂ, with the product of complex
+  numbers; the norm of a complex number is its modulus |u|.
+* G = SU(2) × SU(3) × U(1) (section 0): the product type `SU2 × SU3 × U1`. The library multiplies its elements
+  factor by factor, as the document does, and its identity is (I₂, I₃, 1).
+* H = ⟨h₁, h₂⟩ (N9a): `Subgroup.closure {h₁, h₂}`, the least subgroup of G that holds h₁ and h₂.
+* G/H and π (N9a): `G ⧸ H`, the library&#x27;s quotient of G by the relation g ~ g&#x27; when g⁻¹ g&#x27; ∈ H, that is g&#x27; = g h
+  for some h ∈ H (`QuotientGroup.leftRel`); its classes are the sets gH. `QuotientGroup.mk` is π.
+* A path (section 0): `Path x y`, a continuous map from the unit interval [0, 1] of ℝ with the two given ends. The
+  topology of G is the product of the subspace topology of the matrices (entry by entry) and that of the circle;
+  on G ⧸ H it is the quotient topology (N9f).
+* su(n) and iℝ (section 0): real subspaces (`Submodule ℝ _`) of the complex matrices and of ℂ.
+
+## What is not written here, and why
+
+The library has no smooth structure on `Matrix.specialUnitaryGroup`, so the items that speak of G and G/H as smooth
+manifolds are not written: the dimension of E × G/H (N3b, N5b), that G/H is a smooth manifold of dimension 12 and
+π a local diffeomorphism (N9f), the diffeomorphism of N9h(c), and 𝔤 as the tangent space of G at e (section 0).
+The real dimensions 3, 8 and 1 are stated for the subspaces su(2), su(3) and iℝ (N6a), the route of the document&#x27;s
+own proof of N6a.
+
+## What is proved and what is only stated
+
+Proved: N4b; N9a′ and N9a (the classes of ~ are the points of G/H); N9b (h₁, h₂ ∈ G); N9c (h₁h₂ = h₂h₁,
+h₁³ = h₂³ = e, the formula for h₁^a h₂^b for all whole numbers a, b, and h₁^a h₂^b = e exactly when 3 divides a and
+b); N9d (the nine elements, their distinctness, |H| = 9, the isomorphism from ℤ/3 × ℤ/3); N9e; N9h (the main
+statement); N9i (left multiplication passes to G/H, the action is transitive, H is not normal); N11c (the first
+claim); N11d (no h ≠ e needs only one factor, and its form factor by factor); N11e (k³ = e, the order of k ≠ e);
+N12. Stated only, as `Statement_` propositions: N5a, N5c, N6a, N9f (the covering part), N9g, N9h(b), N11b(i),
+N11c (the second claim), N11d (the list of eight), N11e (joining paths, and the test of the generators).
+-/
+
+namespace Premise.Geometry
+
+noncomputable section
+
+/-! ## The events: N1a, N1b, N4a, N4b -/
+
+/-- N1a. The events E = ℝ × ℝ³: one real number of time and three of place. -/
+abbrev Event : Type := ℝ × (Fin 3 → ℝ)
+
+/-- N1b. The coordinate of time, t. -/
+def coordT (X : Event) : ℝ := X.1
+
+/-- N1b. The first coordinate of place, x. -/
+def coordX (X : Event) : ℝ := X.2 0
+
+/-- N1b. The second coordinate of place, y. -/
+def coordY (X : Event) : ℝ := X.2 1
+
+/-- N1b. The third coordinate of place, z. -/
+def coordZ (X : Event) : ℝ := X.2 2
+
+/-- N4a. The site&#x27;s four coordinates of an event: X = (x, y, z, s) ∈ ℝ⁴ with s = c t. -/
+def siteCoords (c : ℝ) (X : Event) : Fin 4 → ℝ := ![coordX X, coordY X, coordZ X, c * coordT X]
+
+/-- N4b. For every real c ≠ 0 the map (x, y, z, t) ↦ (x, y, z, c t) is one to one and onto ℝ⁴: naming the events
+by t or by s = c t names the same set E. -/
+theorem N4b (c : ℝ) (hc : c ≠ 0) : Function.Bijective (siteCoords c) := by
+  constructor
+  · intro X Y hXY
+    have h0 : X.2 0 = Y.2 0 := congrFun hXY 0
+    have h1 : X.2 1 = Y.2 1 := congrFun hXY 1
+    have h2 : X.2 2 = Y.2 2 := congrFun hXY 2
+    have h3 : c * X.1 = c * Y.1 := congrFun hXY 3
+    refine Prod.ext (mul_left_cancel₀ hc h3) (funext fun i =&gt; ?_)
+    fin_cases i
+    · exact h0
+    · exact h1
+    · exact h2
+  · intro v
+    refine ⟨(v 3 / c, ![v 0, v 1, v 2]), ?_⟩
+    funext i
+    fin_cases i
+    all_goals
+      first
+        | rfl
+        | exact mul_div_cancel₀ (v 3) hc
+
+/-- N4a. ℝ⁴, where the site&#x27;s four coordinates take their values, has real dimension 4. -/
+theorem N4a_four : Module.finrank ℝ (Fin 4 → ℝ) = 4 := by
+  simp
+
+/-! ## Section 0: G and ζ -/
+
+/-- Section 0. SU(2), the spin factor. -/
+abbrev SU2 : Type := ↥(Matrix.specialUnitaryGroup (Fin 2) ℂ)
+
+/-- Section 0. SU(3), the colour factor. -/
+abbrev SU3 : Type := ↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)
+
+/-- Section 0. U(1) = {u ∈ ℂ : |u| = 1}, the electric factor. -/
+abbrev U1 : Type := Circle
+
+/-- Section 0. G = SU(2) × SU(3) × U(1), in the site&#x27;s order (spin, colour, electric). An element is g = (S, U, u);
+products are taken factor by factor; the identity is e = (I₂, I₃, 1). -/
+abbrev G : Type := SU2 × SU3 × U1
+
+/-- Section 0. ζ = exp(2πi/3). -/
+def zeta : ℂ := Complex.exp (2 * Real.pi * Complex.I / 3)
+
+/-- Section 0. ζ is a primitive cube root of 1. -/
+theorem zeta_isPrimitiveRoot : IsPrimitiveRoot zeta 3 := by
+  have h := Complex.isPrimitiveRoot_exp 3 (by norm_num)
+  rw [Nat.cast_ofNat] at h
+  exact h
+
+/-- Section 0. ζ³ = 1. -/
+theorem zeta_pow_three : zeta ^ 3 = 1 := zeta_isPrimitiveRoot.pow_eq_one
+
+/-- Section 0. ζ ≠ 0. -/
+theorem zeta_ne_zero : zeta ≠ 0 := zeta_isPrimitiveRoot.ne_zero (by norm_num)
+
+/-- Section 0 and N9b. |ζ| = 1. -/
+theorem norm_zeta : ‖zeta‖ = 1 := zeta_isPrimitiveRoot.norm&#x27;_eq_one (by norm_num)
+
+/-- Section 0. For every whole number k, positive, negative or 0: ζ^k = 1 exactly when 3 divides k. -/
+theorem zeta_zpow_eq_one_iff (k : ℤ) : zeta ^ k = 1 ↔ (3 : ℤ) ∣ k := by
+  have h := zeta_isPrimitiveRoot.zpow_eq_one_iff_dvd k
+  exact_mod_cast h
+
+/-- Section 0 and N9b. ζ as an element of U(1), since |ζ| = 1. -/
+def zetaU1 : U1 := ⟨zeta, mem_sphere_zero_iff_norm.2 norm_zeta⟩
+
+@[simp] theorem coe_zetaU1 : (zetaU1 : ℂ) = zeta := rfl
+
+/-- Section 0. ζ³ = 1 in U(1). -/
+theorem zetaU1_pow_three : zetaU1 ^ 3 = 1 := by
+  apply Circle.ext
+  rw [Circle.coe_pow, coe_zetaU1, Circle.coe_one]
+  exact zeta_pow_three
+
+/-- Section 0, in U(1): for every whole number k, ζ^k = 1 exactly when 3 divides k. -/
+theorem zetaU1_zpow_eq_one_iff (k : ℤ) : zetaU1 ^ k = 1 ↔ (3 : ℤ) ∣ k := by
+  rw [← zeta_zpow_eq_one_iff]
+  constructor
+  · intro h
+    have e := congrArg (fun u : U1 =&gt; (u : ℂ)) h
+    simpa using e
+  · intro h
+    apply Circle.ext
+    simpa using h
+
+/-! ## The spin factor: diag(u, u⁻¹) for u ∈ U(1) -/
+
+/-- For u ∈ U(1): (star u) u = 1, that is |u|² = 1. -/
+theorem star_mul_self_U1 (u : U1) : star (u : ℂ) * (u : ℂ) = 1 := by
+  rw [← starRingEnd_apply, ← Circle.coe_inv_eq_conj, ← Circle.coe_mul, inv_mul_cancel, Circle.coe_one]
+
+/-- A diagonal matrix whose diagonal entries lie in U(1) is unitary. -/
+theorem diagonal_U1_mem_unitaryGroup {n : Type} [Fintype n] [DecidableEq n] (w : n → U1) :
+    Matrix.diagonal (fun i =&gt; ((w i : U1) : ℂ)) ∈ Matrix.unitaryGroup n ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff&#x27;, Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose,
+    Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+  congr 1
+  funext i
+  exact star_mul_self_U1 (w i)
+
+/-- N9b, for every u ∈ U(1): diag(u, u⁻¹) ∈ SU(2). -/
+theorem spin_mem (u : U1) :
+    Matrix.diagonal ![(u : ℂ), (u : ℂ)⁻¹] ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  refine ⟨?_, ?_⟩
+  · rw [Matrix.mem_unitaryGroup_iff&#x27;, Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose,
+      Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
+    congr 1
+    funext i
+    fin_cases i
+    exacts [star_mul_self_U1 u, star_mul_self_U1 u⁻¹]
+  · rw [Matrix.det_diagonal, Fin.prod_univ_two]
+    simp
+
+/-- The map u ↦ diag(u, u⁻¹) from U(1) to SU(2); it keeps products. The spin factor of h₁ is its value at ζ. -/
+def spinOf : U1 →* SU2 where
+  toFun u := ⟨Matrix.diagonal ![(u : ℂ), (u : ℂ)⁻¹], spin_mem u⟩
+  map_one&#x27; := by
+    apply Subtype.ext
+    show Matrix.diagonal ![((1 : U1) : ℂ), ((1 : U1) : ℂ)⁻¹] = (1 : Matrix (Fin 2) (Fin 2) ℂ)
+    rw [Circle.coe_one, inv_one, ← Matrix.diagonal_one]
+    congr 1
+    funext i
+    fin_cases i &lt;;&gt; rfl
+  map_mul&#x27; := by
+    intro u v
+    apply Subtype.ext
+    show Matrix.diagonal ![((u * v : U1) : ℂ), ((u * v : U1) : ℂ)⁻¹] =
+      Matrix.diagonal ![(u : ℂ), (u : ℂ)⁻¹] * Matrix.diagonal ![(v : ℂ), (v : ℂ)⁻¹]
+    rw [Matrix.diagonal_mul_diagonal, Circle.coe_mul, mul_inv]
+    congr 1
+    funext i
+    fin_cases i &lt;;&gt; rfl
+
+@[simp] theorem spinOf_val (u : U1) :
+    ((spinOf u : SU2) : Matrix (Fin 2) (Fin 2) ℂ) = Matrix.diagonal ![(u : ℂ), (u : ℂ)⁻¹] := rfl
+
+/-- u ↦ diag(u, u⁻¹) is one to one. -/
+theorem spinOf_injective : Function.Injective spinOf := by
+  intro u v huv
+  have e := congrArg (fun s : SU2 =&gt; (s : Matrix (Fin 2) (Fin 2) ℂ) 0 0) huv
+  apply Circle.ext
+  simpa using e
+
+theorem spinOf_eq_one_iff (u : U1) : spinOf u = 1 ↔ u = 1 := by
+  rw [← map_one spinOf]
+  exact spinOf_injective.eq_iff
+
+/-! ## The colour factor: u I₃ for u ∈ U(1) with u³ = 1 -/
+
+/-- The cube roots of 1 in U(1). -/
+def cubeRoots : Subgroup U1 where
+  carrier := {u | u ^ 3 = 1}
+  mul_mem&#x27; := by
+    intro a b ha hb
+    have ha&#x27; : a ^ 3 = 1 := ha
+    have hb&#x27; : b ^ 3 = 1 := hb
+    show (a * b) ^ 3 = 1
+    rw [mul_pow, ha&#x27;, hb&#x27;, one_mul]
+  one_mem&#x27; := by
+    show (1 : U1) ^ 3 = 1
+    exact one_pow 3
+  inv_mem&#x27; := by
+    intro a ha
+    have ha&#x27; : a ^ 3 = 1 := ha
+    show a⁻¹ ^ 3 = 1
+    rw [inv_pow, ha&#x27;, inv_one]
+
+theorem mem_cubeRoots (u : U1) : u ∈ cubeRoots ↔ u ^ 3 = 1 := Iff.rfl
+
+/-- ζ as a cube root of 1 in U(1). -/
+def zeta3 : cubeRoots := ⟨zetaU1, (mem_cubeRoots _).2 zetaU1_pow_three⟩
+
+@[simp] theorem coe_zeta3 : (zeta3 : U1) = zetaU1 := rfl
+
+theorem zeta3_pow_three : zeta3 ^ 3 = 1 := Subtype.ext zetaU1_pow_three
+
+theorem zeta3_zpow_eq_one_iff (k : ℤ) : zeta3 ^ k = 1 ↔ (3 : ℤ) ∣ k := by
+  rw [← zetaU1_zpow_eq_one_iff]
+  constructor
+  · intro h
+    have e := congrArg Subtype.val h
+    simpa using e
+  · intro h
+    apply Subtype.ext
+    simpa using h
+
+/-- N9b, for every cube root u of 1 in U(1): u I₃ ∈ SU(3). -/
+theorem colour_mem (w : cubeRoots) :
+    ((w : U1) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ := by
+  have hw : ((w : U1) : ℂ) ^ 3 = 1 := by
+    have hw&#x27; : (w : U1) ^ 3 = 1 := (mem_cubeRoots _).1 w.2
+    rw [← Circle.coe_pow, hw&#x27;, Circle.coe_one]
+  rw [Matrix.smul_one_eq_diagonal, Matrix.mem_specialUnitaryGroup_iff]
+  refine ⟨diagonal_U1_mem_unitaryGroup (fun _ =&gt; (w : U1)), ?_⟩
+  simp only [Matrix.det_diagonal, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  exact hw
+
+/-- The map u ↦ u I₃ from the cube roots of 1 in U(1) to SU(3); it keeps products. The colour factor of h₁ and of
+h₂ is its value at ζ. -/
+def colourOf : cubeRoots →* SU3 where
+  toFun w := ⟨((w : U1) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ), colour_mem w⟩
+  map_one&#x27; := by
+    apply Subtype.ext
+    show (((1 : cubeRoots) : U1) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) = (1 : Matrix (Fin 3) (Fin 3) ℂ)
+    rw [OneMemClass.coe_one, Circle.coe_one, one_smul]
+  map_mul&#x27; := by
+    intro v w
+    apply Subtype.ext
+    show (((v * w : cubeRoots) : U1) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) =
+      ((((v : U1) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) * (((w : U1) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ)))
+    rw [MulMemClass.coe_mul, Circle.coe_mul]
+    simp only [Matrix.smul_one_eq_diagonal, Matrix.diagonal_mul_diagonal]
+
+@[simp] theorem colourOf_val (w : cubeRoots) :
+    ((colourOf w : SU3) : Matrix (Fin 3) (Fin 3) ℂ) = ((w : U1) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) := rfl
+
+/-- u ↦ u I₃ is one to one. -/
+theorem colourOf_injective : Function.Injective colourOf := by
+  intro v w hvw
+  have e := congrArg (fun s : SU3 =&gt; (s : Matrix (Fin 3) (Fin 3) ℂ) 0 0) hvw
+  apply Subtype.ext
+  apply Circle.ext
+  simpa using e
+
+theorem colourOf_eq_one_iff (w : cubeRoots) : colourOf w = 1 ↔ w = 1 := by
+  rw [← map_one colourOf]
+  exact colourOf_injective.eq_iff
+
+/-! ## N9a, N9b: h₁ and h₂ -/
+
+/-- N9b. diag(ζ, ζ⁻¹) ∈ SU(2). -/
+theorem N9b_spin : Matrix.diagonal ![zeta, zeta⁻¹] ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ :=
+  spin_mem zetaU1
+
+/-- N9b. ζ I₃ ∈ SU(3). -/
+theorem N9b_colour : zeta • (1 : Matrix (Fin 3) (Fin 3) ℂ) ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ :=
+  colour_mem zeta3
+
+/-- N9b. ζ ∈ U(1): |ζ| = 1. -/
+theorem N9b_U1 : ‖zeta‖ = 1 := norm_zeta
+
+/-- N9a, N9b. h₁ = (diag(ζ, ζ⁻¹), ζ I₃, 1) ∈ G. -/
+def h₁ : G :=
+  (⟨Matrix.diagonal ![zeta, zeta⁻¹], N9b_spin⟩, ⟨zeta • (1 : Matrix (Fin 3) (Fin 3) ℂ), N9b_colour⟩, 1)
+
+/-- N9a, N9b. h₂ = (I₂, ζ I₃, ζ) ∈ G. -/
+def h₂ : G := (1, ⟨zeta • (1 : Matrix (Fin 3) (Fin 3) ℂ), N9b_colour⟩, zetaU1)
+
+theorem h₁_spin : h₁.1 = spinOf zetaU1 := rfl
+
+theorem h₁_colour : h₁.2.1 = colourOf zeta3 := rfl
+
+theorem h₁_electric : h₁.2.2 = 1 := rfl
+
+theorem h₂_spin : h₂.1 = 1 := rfl
+
+theorem h₂_colour : h₂.2.1 = colourOf zeta3 := rfl
+
+theorem h₂_electric : h₂.2.2 = zetaU1 := rfl
+
+/-! ## N9c -/
+
+/-- N9c. h₁ h₂ = h₂ h₁. -/
+theorem N9c_comm : h₁ * h₂ = h₂ * h₁ := by
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · show h₁.1 * h₂.1 = h₂.1 * h₁.1
+    rw [h₂_spin, mul_one, one_mul]
+  · show h₁.2.1 * h₂.2.1 = h₂.2.1 * h₁.2.1
+    rw [h₁_colour, h₂_colour]
+  · show h₁.2.2 * h₂.2.2 = h₂.2.2 * h₁.2.2
+    exact mul_comm _ _
+
+/-- N9c. h₁³ = e. -/
+theorem N9c_h₁_cube : h₁ ^ 3 = 1 := by
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · show h₁.1 ^ 3 = 1
+    rw [h₁_spin, ← map_pow, zetaU1_pow_three, map_one]
+  · show h₁.2.1 ^ 3 = 1
+    rw [h₁_colour, ← map_pow, zeta3_pow_three, map_one]
+  · show h₁.2.2 ^ 3 = 1
+    rw [h₁_electric, one_pow]
+
+/-- N9c. h₂³ = e. -/
+theorem N9c_h₂_cube : h₂ ^ 3 = 1 := by
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · show h₂.1 ^ 3 = 1
+    rw [h₂_spin, one_pow]
+  · show h₂.2.1 ^ 3 = 1
+    rw [h₂_colour, ← map_pow, zeta3_pow_three, map_one]
+  · show h₂.2.2 ^ 3 = 1
+    rw [h₂_electric, zetaU1_pow_three]
+
+/-- N9c, the spin factor of h₁^a h₂^b, for all whole numbers a, b. -/
+theorem spin_pows (a b : ℤ) : (h₁ ^ a * h₂ ^ b).1 = spinOf (zetaU1 ^ a) := by
+  show h₁.1 ^ a * h₂.1 ^ b = spinOf (zetaU1 ^ a)
+  rw [h₁_spin, h₂_spin, one_zpow, mul_one, map_zpow]
+
+/-- N9c, the colour factor of h₁^a h₂^b, for all whole numbers a, b. -/
+theorem colour_pows (a b : ℤ) : (h₁ ^ a * h₂ ^ b).2.1 = colourOf (zeta3 ^ (a + b)) := by
+  show h₁.2.1 ^ a * h₂.2.1 ^ b = colourOf (zeta3 ^ (a + b))
+  rw [h₁_colour, h₂_colour, zpow_add, map_mul, map_zpow, map_zpow]
+
+/-- N9c, the electric factor of h₁^a h₂^b, for all whole numbers a, b. -/
+theorem electric_pows (a b : ℤ) : (h₁ ^ a * h₂ ^ b).2.2 = zetaU1 ^ b := by
+  show h₁.2.2 ^ a * h₂.2.2 ^ b = zetaU1 ^ b
+  rw [h₁_electric, h₂_electric, one_zpow, one_mul]
+
+/-- N9c. For all whole numbers a, b, positive, negative or 0:
+h₁^a h₂^b = (diag(ζ^a, ζ^{−a}), ζ^{a+b} I₃, ζ^b). -/
+theorem N9c_formula (a b : ℤ) :
+    ((h₁ ^ a * h₂ ^ b).1 : Matrix (Fin 2) (Fin 2) ℂ) = Matrix.diagonal ![zeta ^ a, zeta ^ (-a)] ∧
+    ((h₁ ^ a * h₂ ^ b).2.1 : Matrix (Fin 3) (Fin 3) ℂ) = zeta ^ (a + b) • (1 : Matrix (Fin 3) (Fin 3) ℂ) ∧
+    ((h₁ ^ a * h₂ ^ b).2.2 : ℂ) = zeta ^ b := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [spin_pows, spinOf_val, Circle.coe_zpow, coe_zetaU1, zpow_neg]
+  · rw [colour_pows, colourOf_val, SubgroupClass.coe_zpow, coe_zeta3, Circle.coe_zpow, coe_zetaU1]
+  · rw [electric_pows, Circle.coe_zpow, coe_zetaU1]
+
+/-- N9c, factor by factor: the spin factor of h₁^a h₂^b is I₂ exactly when 3 divides a. -/
+theorem spin_pows_eq_one_iff (a b : ℤ) : (h₁ ^ a * h₂ ^ b).1 = 1 ↔ (3 : ℤ) ∣ a := by
+  rw [spin_pows, spinOf_eq_one_iff, zetaU1_zpow_eq_one_iff]
+
+/-- N9c, factor by factor: the colour factor of h₁^a h₂^b is I₃ exactly when 3 divides a + b. -/
+theorem colour_pows_eq_one_iff (a b : ℤ) : (h₁ ^ a * h₂ ^ b).2.1 = 1 ↔ (3 : ℤ) ∣ (a + b) := by
+  rw [colour_pows, colourOf_eq_one_iff, zeta3_zpow_eq_one_iff]
+
+/-- N9c, factor by factor: the electric factor of h₁^a h₂^b is 1 exactly when 3 divides b. -/
+theorem electric_pows_eq_one_iff (a b : ℤ) : (h₁ ^ a * h₂ ^ b).2.2 = 1 ↔ (3 : ℤ) ∣ b := by
+  rw [electric_pows, zetaU1_zpow_eq_one_iff]
+
+/-- N9c with section 0: for all whole numbers a, b, h₁^a h₂^b = e exactly when 3 divides a and 3 divides b. -/
+theorem N9c_prod_eq_one_iff (a b : ℤ) : h₁ ^ a * h₂ ^ b = 1 ↔ (3 : ℤ) ∣ a ∧ (3 : ℤ) ∣ b := by
+  constructor
+  · intro h
+    have e1 : (h₁ ^ a * h₂ ^ b).1 = 1 := congrArg Prod.fst h
+    have e3 : (h₁ ^ a * h₂ ^ b).2.2 = 1 := congrArg (fun x : G =&gt; x.2.2) h
+    exact ⟨(spin_pows_eq_one_iff a b).1 e1, (electric_pows_eq_one_iff a b).1 e3⟩
+  · rintro ⟨ha, hb⟩
+    exact Prod.ext ((spin_pows_eq_one_iff a b).2 ha)
+      (Prod.ext ((colour_pows_eq_one_iff a b).2 (dvd_add ha hb)) ((electric_pows_eq_one_iff a b).2 hb))
+
+/-! ## N9a, N9d: the subgroup H -/
+
+/-- N9a. H = ⟨h₁, h₂⟩, the subgroup of G that h₁ and h₂ generate. -/
+def H : Subgroup G := Subgroup.closure {h₁, h₂}
+
+theorem h₁_mem_H : h₁ ∈ H := Subgroup.subset_closure (Set.mem_insert h₁ {h₂})
+
+theorem h₂_mem_H : h₂ ∈ H := Subgroup.subset_closure (Set.mem_insert_of_mem h₁ (Set.mem_singleton h₂))
+
+/-- N9c, N9d: products of powers multiply exponent by exponent, since h₁ h₂ = h₂ h₁. -/
+theorem pows_mul (a b c d : ℤ) : h₁ ^ a * h₂ ^ b * (h₁ ^ c * h₂ ^ d) = h₁ ^ (a + c) * h₂ ^ (b + d) := by
+  have hc : Commute h₁ h₂ := N9c_comm
+  rw [zpow_add, zpow_add]
+  calc h₁ ^ a * h₂ ^ b * (h₁ ^ c * h₂ ^ d) = h₁ ^ a * (h₂ ^ b * h₁ ^ c) * h₂ ^ d := by
+        simp only [mul_assoc]
+    _ = h₁ ^ a * (h₁ ^ c * h₂ ^ b) * h₂ ^ d := by rw [← (hc.zpow_zpow c b).eq]
+    _ = h₁ ^ a * h₁ ^ c * (h₂ ^ b * h₂ ^ d) := by simp only [mul_assoc]
+
+/-- N9c, N9d: the inverse of a product of powers. -/
+theorem pows_inv (a b : ℤ) : (h₁ ^ a * h₂ ^ b)⁻¹ = h₁ ^ (-a) * h₂ ^ (-b) := by
+  have hc : Commute h₁ h₂ := N9c_comm
+  rw [mul_inv_rev, ← zpow_neg, ← zpow_neg]
+  exact (hc.zpow_zpow (-a) (-b)).eq.symm
+
+/-- N9d, first step of its proof: the subgroup generated by h₁ and h₂ is {h₁^a h₂^b : a, b whole numbers}. -/
+theorem mem_H_iff_int (g : G) : g ∈ H ↔ ∃ a b : ℤ, g = h₁ ^ a * h₂ ^ b := by
+  constructor
+  · intro hg
+    have hg&#x27; : g ∈ Subgroup.closure ({h₁, h₂} : Set G) := hg
+    refine Subgroup.closure_induction (p := fun x _ =&gt; ∃ a b : ℤ, x = h₁ ^ a * h₂ ^ b) ?_ ?_ ?_ ?_ hg&#x27;
+    · intro x hx
+      rcases hx with rfl | rfl
+      · exact ⟨1, 0, by simp⟩
+      · exact ⟨0, 1, by simp⟩
+    · exact ⟨0, 0, by simp⟩
+    · rintro x y _ _ ⟨a, b, rfl⟩ ⟨c, d, rfl⟩
+      exact ⟨a + c, b + d, pows_mul a b c d⟩
+    · rintro x _ ⟨a, b, rfl⟩
+      exact ⟨-a, -b, pows_inv a b⟩
+  · rintro ⟨a, b, rfl⟩
+    exact mul_mem (zpow_mem h₁_mem_H a) (zpow_mem h₂_mem_H b)
+
+/-- In any group, an element x with x³ = 1 has x^a = x^k for some k ∈ {0, 1, 2}, for every whole number a. -/
+theorem zpow_eq_pow_lt3 {K : Type*} [Group K] (x : K) (hx : x ^ 3 = 1) (a : ℤ) :
+    ∃ k : ℕ, k &lt; 3 ∧ x ^ a = x ^ k := by
+  have h3 : x ^ (3 : ℤ) = 1 := by
+    exact_mod_cast hx
+  have key : x ^ a = x ^ (a % 3) := zpow_eq_zpow_emod a h3
+  have hr : a % 3 = 0 ∨ a % 3 = 1 ∨ a % 3 = 2 := by omega
+  rcases hr with hr | hr | hr
+  · exact ⟨0, by norm_num, by rw [key, hr, zpow_zero, pow_zero]⟩
+  · exact ⟨1, by norm_num, by rw [key, hr, zpow_one, pow_one]⟩
+  · exact ⟨2, by norm_num, by rw [key, hr, zpow_two, pow_two]⟩
+
+/-- N9d. H = {h₁^a h₂^b : a, b ∈ {0, 1, 2}}. -/
+theorem N9d_set (g : G) : g ∈ H ↔ ∃ a b : ℕ, a &lt; 3 ∧ b &lt; 3 ∧ g = h₁ ^ a * h₂ ^ b := by
+  rw [mem_H_iff_int]
+  constructor
+  · rintro ⟨a, b, rfl⟩
+    obtain ⟨a&#x27;, ha&#x27;, ea⟩ := zpow_eq_pow_lt3 h₁ N9c_h₁_cube a
+    obtain ⟨b&#x27;, hb&#x27;, eb⟩ := zpow_eq_pow_lt3 h₂ N9c_h₂_cube b
+    exact ⟨a&#x27;, b&#x27;, ha&#x27;, hb&#x27;, by rw [ea, eb]⟩
+  · rintro ⟨a, b, _, _, rfl⟩
+    exact ⟨a, b, by simp⟩
+
+/-- N9d, as an equality of sets. -/
+theorem N9d_set_eq : (H : Set G) = {g | ∃ a b : ℕ, a &lt; 3 ∧ b &lt; 3 ∧ g = h₁ ^ a * h₂ ^ b} :=
+  Set.ext fun g =&gt; N9d_set g
+
+/-- N9d. The nine elements h₁^a h₂^b, a, b ∈ {0, 1, 2}, are distinct. -/
+theorem N9d_distinct {a b a&#x27; b&#x27; : ℕ} (ha : a &lt; 3) (hb : b &lt; 3) (ha&#x27; : a&#x27; &lt; 3) (hb&#x27; : b&#x27; &lt; 3)
+    (h : h₁ ^ a * h₂ ^ b = h₁ ^ a&#x27; * h₂ ^ b&#x27;) : a = a&#x27; ∧ b = b&#x27; := by
+  have hz : h₁ ^ (a : ℤ) * h₂ ^ (b : ℤ) = h₁ ^ (a&#x27; : ℤ) * h₂ ^ (b&#x27; : ℤ) := by
+    simpa only [zpow_natCast] using h
+  have s1 : (h₁ ^ (a : ℤ) * h₂ ^ (b : ℤ)).1 = (h₁ ^ (a&#x27; : ℤ) * h₂ ^ (b&#x27; : ℤ)).1 := by rw [hz]
+  have s3 : (h₁ ^ (a : ℤ) * h₂ ^ (b : ℤ)).2.2 = (h₁ ^ (a&#x27; : ℤ) * h₂ ^ (b&#x27; : ℤ)).2.2 := by rw [hz]
+  rw [spin_pows, spin_pows] at s1
+  rw [electric_pows, electric_pows] at s3
+  have f1 : zeta ^ a = zeta ^ a&#x27; := by
+    have := congrArg (fun u : U1 =&gt; (u : ℂ)) (spinOf_injective s1)
+    simpa using this
+  have f2 : zeta ^ b = zeta ^ b&#x27; := by
+    have := congrArg (fun u : U1 =&gt; (u : ℂ)) s3
+    simpa using this
+  exact ⟨zeta_isPrimitiveRoot.pow_inj ha ha&#x27; f1, zeta_isPrimitiveRoot.pow_inj hb hb&#x27; f2⟩
+
+/-- The map (a, b) ↦ h₁^a h₂^b from {0, 1, 2} × {0, 1, 2} to H. -/
+def nineMap (p : Fin 3 × Fin 3) : H :=
+  ⟨h₁ ^ (p.1 : ℕ) * h₂ ^ (p.2 : ℕ), (N9d_set _).2 ⟨(p.1 : ℕ), (p.2 : ℕ), p.1.isLt, p.2.isLt, rfl⟩⟩
+
+theorem nineMap_bijective : Function.Bijective nineMap := by
+  constructor
+  · rintro ⟨a, b⟩ ⟨a&#x27;, b&#x27;⟩ hab
+    have e : h₁ ^ (a : ℕ) * h₂ ^ (b : ℕ) = h₁ ^ (a&#x27; : ℕ) * h₂ ^ (b&#x27; : ℕ) := congrArg Subtype.val hab
+    obtain ⟨ea, eb⟩ := N9d_distinct a.isLt b.isLt a&#x27;.isLt b&#x27;.isLt e
+    exact Prod.ext (Fin.ext ea) (Fin.ext eb)
+  · rintro ⟨g, hg⟩
+    obtain ⟨a, b, ha, hb, rfl⟩ := (N9d_set g).1 hg
+    exact ⟨(⟨a, ha⟩, ⟨b, hb⟩), rfl⟩
+
+/-- N9d. H has exactly nine elements. -/
+theorem N9d_card : Nat.card H = 9 := by
+  rw [← Nat.card_eq_of_bijective nineMap nineMap_bijective]
+  simp
+
+/-- N9d: for all whole numbers, h₁^a h₂^b = h₁^a&#x27; h₂^b&#x27; exactly when 3 divides a − a&#x27; and b − b&#x27;. -/
+theorem N9d_eq_iff (a b a&#x27; b&#x27; : ℤ) :
+    h₁ ^ a * h₂ ^ b = h₁ ^ a&#x27; * h₂ ^ b&#x27; ↔ (3 : ℤ) ∣ (a - a&#x27;) ∧ (3 : ℤ) ∣ (b - b&#x27;) := by
+  rw [← mul_inv_eq_one, pows_inv, pows_mul, N9c_prod_eq_one_iff, sub_eq_add_neg, sub_eq_add_neg]
+
+/-- N9d. The map (a mod 3, b mod 3) ↦ h₁^a h₂^b is an isomorphism from ℤ/3 × ℤ/3 onto H. -/
+def Statement_N9d_iso : Prop :=
+  ∃ e : Multiplicative (ZMod 3 × ZMod 3) ≃* H,
+    ∀ a b : ℤ, ((e (Multiplicative.ofAdd ((a : ZMod 3), (b : ZMod 3))) : H) : G) = h₁ ^ a * h₂ ^ b
+
+/-- The map of N9d: x = (a mod 3, b mod 3) ↦ h₁^a h₂^b, a and b taken in {0, 1, 2}. -/
+def isoMap (x : Multiplicative (ZMod 3 × ZMod 3)) : H :=
+  ⟨h₁ ^ ((Multiplicative.toAdd x).1.val : ℤ) * h₂ ^ ((Multiplicative.toAdd x).2.val : ℤ),
+    (mem_H_iff_int _).2 ⟨_, _, rfl⟩⟩
+
+theorem isoMap_intCast (a b : ℤ) :
+    ((isoMap (Multiplicative.ofAdd ((a : ZMod 3), (b : ZMod 3))) : H) : G) = h₁ ^ a * h₂ ^ b := by
+  show h₁ ^ (((a : ZMod 3)).val : ℤ) * h₂ ^ (((b : ZMod 3)).val : ℤ) = h₁ ^ a * h₂ ^ b
+  rw [N9d_eq_iff, ZMod.val_intCast, ZMod.val_intCast]
+  constructor &lt;;&gt; omega
+
+/-- The map of N9d keeps products. -/
+def isoHom : Multiplicative (ZMod 3 × ZMod 3) →* H where
+  toFun := isoMap
+  map_one&#x27; := by
+    apply Subtype.ext
+    show h₁ ^ (((0 : ZMod 3)).val : ℤ) * h₂ ^ (((0 : ZMod 3)).val : ℤ) = 1
+    simp
+  map_mul&#x27; := by
+    intro x y
+    apply Subtype.ext
+    show h₁ ^ (((Multiplicative.toAdd x).1 + (Multiplicative.toAdd y).1).val : ℤ) *
+        h₂ ^ (((Multiplicative.toAdd x).2 + (Multiplicative.toAdd y).2).val : ℤ) =
+      h₁ ^ ((Multiplicative.toAdd x).1.val : ℤ) * h₂ ^ ((Multiplicative.toAdd x).2.val : ℤ) *
+        (h₁ ^ ((Multiplicative.toAdd y).1.val : ℤ) * h₂ ^ ((Multiplicative.toAdd y).2.val : ℤ))
+    rw [pows_mul, N9d_eq_iff, ZMod.val_add, ZMod.val_add]
+    push_cast
+    constructor &lt;;&gt; omega
+
+theorem isoMap_injective : Function.Injective isoMap := by
+  intro x y hxy
+  have e : h₁ ^ ((Multiplicative.toAdd x).1.val : ℤ) * h₂ ^ ((Multiplicative.toAdd x).2.val : ℤ) =
+      h₁ ^ ((Multiplicative.toAdd y).1.val : ℤ) * h₂ ^ ((Multiplicative.toAdd y).2.val : ℤ) :=
+    congrArg Subtype.val hxy
+  rw [N9d_eq_iff] at e
+  have hx1 := ZMod.val_lt (Multiplicative.toAdd x).1
+  have hx2 := ZMod.val_lt (Multiplicative.toAdd x).2
+  have hy1 := ZMod.val_lt (Multiplicative.toAdd y).1
+  have hy2 := ZMod.val_lt (Multiplicative.toAdd y).2
+  have e1 : (Multiplicative.toAdd x).1.val = (Multiplicative.toAdd y).1.val := by omega
+  have e2 : (Multiplicative.toAdd x).2.val = (Multiplicative.toAdd y).2.val := by omega
+  apply Multiplicative.toAdd.injective
+  exact Prod.ext (ZMod.val_injective 3 e1) (ZMod.val_injective 3 e2)
+
+theorem isoMap_surjective : Function.Surjective isoMap := by
+  rintro ⟨g, hg⟩
+  obtain ⟨a, b, rfl⟩ := (mem_H_iff_int g).1 hg
+  exact ⟨Multiplicative.ofAdd ((a : ZMod 3), (b : ZMod 3)), Subtype.ext (isoMap_intCast a b)⟩
+
+/-- N9d. The isomorphism from ℤ/3 × ℤ/3 onto H. -/
+theorem N9d_iso : Statement_N9d_iso :=
+  ⟨MulEquiv.ofBijective isoHom ⟨isoMap_injective, isoMap_surjective⟩, fun a b =&gt; isoMap_intCast a b⟩
+
+/-! ## N9a, N3a, N7: the internal space G/H, the map π and the Geometry -/
+
+/-- N9a. The internal space G/H: the classes gH = {gh : h ∈ H}. -/
+abbrev InternalSpace : Type := G ⧸ H
+
+/-- N9a. π : G → G/H, π(g) = gH. -/
+def proj (g : G) : InternalSpace := QuotientGroup.mk g
+
+/-- N3a, N7. The Geometry E × G/H: its points are the pairs (X, ξ) of an event and an internal point; over every
+event the internal space is the one set G/H. -/
+abbrev TheGeometry : Type := Event × InternalSpace
+
+/-- N9a. The identification: g ~ g&#x27; when g&#x27; = g h for some h ∈ H. -/
+def Identified (g g&#x27; : G) : Prop := ∃ h ∈ H, g&#x27; = g * h
+
+/-- N9a′. ~ is an equivalence relation. -/
+theorem N9a&#x27;_equivalence : Equivalence Identified := by
+  refine ⟨fun g =&gt; ⟨1, one_mem H, (mul_one g).symm⟩, ?_, ?_⟩
+  · rintro g g&#x27; ⟨h, hh, rfl⟩
+    exact ⟨h⁻¹, inv_mem hh, by rw [mul_inv_cancel_right]⟩
+  · rintro g g&#x27; g&#x27;&#x27; ⟨h, hh, rfl⟩ ⟨h&#x27;, hh&#x27;, rfl⟩
+    exact ⟨h * h&#x27;, mul_mem hh hh&#x27;, by rw [mul_assoc]⟩
+
+/-- N9a. The classes of ~ are the points of G/H: π(g) = π(g&#x27;) exactly when g ~ g&#x27;. -/
+theorem N9a_classes (g g&#x27; : G) : proj g = proj g&#x27; ↔ Identified g g&#x27; := by
+  unfold proj Identified
+  rw [QuotientGroup.eq]
+  constructor
+  · intro h
+    exact ⟨g⁻¹ * g&#x27;, h, by rw [mul_inv_cancel_left]⟩
+  · rintro ⟨h, hh, rfl⟩
+    rwa [inv_mul_cancel_left]
+
+/-- N9a. Every point of G/H is π(g) for some g ∈ G. -/
+theorem proj_surjective : Function.Surjective proj := QuotientGroup.mk_surjective
+
+/-! ## N9e -/
+
+/-- N9e. H acts on G by g ↦ g h without fixed points: g h = g gives h = e. -/
+theorem N9e_free (g h : G) (hgh : g * h = g) : h = 1 := mul_eq_left.mp hgh
+
+/-- N9e. Every point π(g) of G/H has exactly nine representatives. -/
+theorem N9e_nine (g : G) : Nat.card {g&#x27; : G // proj g&#x27; = proj g} = 9 := by
+  rw [← N9d_card]
+  symm
+  apply Nat.card_congr
+  exact
+    { toFun := fun h =&gt; ⟨g * h, QuotientGroup.mk_mul_of_mem g h.2⟩
+      invFun := fun g&#x27; =&gt; ⟨g⁻¹ * g&#x27;, QuotientGroup.eq.1 g&#x27;.2.symm⟩
+      left_inv := fun h =&gt; Subtype.ext (inv_mul_cancel_left g h)
+      right_inv := fun g&#x27; =&gt; Subtype.ext (mul_inv_cancel_left g g&#x27;) }
+
+/-! ## N9f, N9g: stated -/
+
+/-- N9f, the part about coverings: π is a covering map. (That G/H is a smooth manifold of dimension 12 and π a
+local diffeomorphism is not written: the library has no smooth structure on SU(n).) -/
+def Statement_N9f : Prop := IsCoveringMap proj
+
+/-- N9g. G/H is compact and connected. -/
+def Statement_N9g : Prop := CompactSpace InternalSpace ∧ ConnectedSpace InternalSpace
+
+/-! ## N9h -/
+
+/-- N9h. There are no subgroups H_S ⊂ SU(2), H_C ⊂ SU(3), H_U ⊂ U(1) with H = H_S × H_C × H_U. -/
+theorem N9h :
+    ¬ ∃ (HS : Subgroup SU2) (HC : Subgroup SU3) (HU : Subgroup U1), H = HS.prod (HC.prod HU) := by
+  rintro ⟨HS, HC, HU, hH⟩
+  have h1 : h₁ ∈ HS.prod (HC.prod HU) := by
+    rw [← hH]
+    exact h₁_mem_H
+  have hS : h₁.1 ∈ HS := (Subgroup.mem_prod.1 h1).1
+  have hx : ((h₁.1, 1, 1) : G) ∈ H := by
+    rw [hH]
+    exact Subgroup.mem_prod.2 ⟨hS, Subgroup.mem_prod.2 ⟨one_mem HC, one_mem HU⟩⟩
+  obtain ⟨a, b, hab⟩ := (mem_H_iff_int _).1 hx
+  have c0 := congrArg Prod.fst hab
+  rw [spin_pows] at c0
+  have c1 : spinOf zetaU1 = spinOf (zetaU1 ^ a) := c0
+  have c2 : (1 : SU3) = (h₁ ^ a * h₂ ^ b).2.1 := congrArg (fun x : G =&gt; x.2.1) hab
+  have c3 : (1 : U1) = (h₁ ^ a * h₂ ^ b).2.2 := congrArg (fun x : G =&gt; x.2.2) hab
+  have d3 : (3 : ℤ) ∣ b := (electric_pows_eq_one_iff a b).1 c3.symm
+  have d2 : (3 : ℤ) ∣ (a + b) := (colour_pows_eq_one_iff a b).1 c2.symm
+  have d1 : (3 : ℤ) ∣ (a - 1) := by
+    have e : zetaU1 ^ a = zetaU1 := (spinOf_injective c1).symm
+    rw [← zetaU1_zpow_eq_one_iff, zpow_sub_one, e, mul_inv_cancel]
+  omega
+
+/-- N9h(b). For no subgroups H_S, H_C, H_U is there a one-to-one map f from G/H into
+(SU(2)/H_S) × (SU(3)/H_C) × (U(1)/H_U) with f(k·ξ) = k·f(ξ) for every k ∈ G. -/
+def Statement_N9h_b : Prop :=
+  ∀ (HS : Subgroup SU2) (HC : Subgroup SU3) (HU : Subgroup U1)
+    (f : InternalSpace → (SU2 ⧸ HS) × (SU3 ⧸ HC) × (U1 ⧸ HU)),
+    Function.Injective f →
+      ¬ ∀ (k : G) (ξ : InternalSpace), f (k • ξ) = (k.1 • (f ξ).1, k.2.1 • (f ξ).2.1, k.2.2 • (f ξ).2.2)
+
+/-! ## N9i -/
+
+/-- N9i. Left multiplication passes to G/H: π(g) = π(g&#x27;) gives π(k g) = π(k g&#x27;), for every k ∈ G. -/
+theorem N9i_left (k g g&#x27; : G) (h : proj g = proj g&#x27;) : proj (k * g) = proj (k * g&#x27;) := by
+  unfold proj at *
+  rw [QuotientGroup.eq] at h ⊢
+  rwa [mul_inv_rev, mul_assoc, inv_mul_cancel_left]
+
+/-- N9i. The library&#x27;s left action of G on G/H is k·π(g) = π(k g). -/
+theorem N9i_action (k g : G) : (k • proj g : InternalSpace) = proj (k * g) := rfl
+
+/-- N9i. The action is transitive: π(g) = g·π(e). -/
+theorem N9i_transitive (g : G) : proj g = g • proj (1 : G) := by
+  rw [N9i_action, mul_one]
+
+/-- The element iσ₂ = [[0, 1], [−1, 0]] of SU(2), used in N9i. -/
+def iSigma2 : SU2 :=
+  ⟨Matrix.of ![![0, 1], ![-1, 0]], by
+    rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff&#x27;]
+    refine ⟨?_, ?_⟩
+    · ext i j
+      fin_cases i &lt;;&gt; fin_cases j &lt;;&gt;
+        simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose]
+    · simp [Matrix.det_fin_two]⟩
+
+/-- The element k = (iσ₂, I₃, 1) of G, used in N9i. -/
+def kSigma : G := (iSigma2, 1, 1)
+
+/-- N9i. H is not a normal subgroup of G. -/
+theorem N9i_not_normal : ¬ H.Normal := by
+  intro hn
+  have hmem : kSigma * h₁ * kSigma⁻¹ ∈ H := hn.conj_mem h₁ h₁_mem_H kSigma
+  obtain ⟨a, b, hab⟩ := (mem_H_iff_int _).1 hmem
+  have e3 : (kSigma * h₁ * kSigma⁻¹).2.2 = 1 := by
+    show (1 : U1) * h₁.2.2 * (1 : U1)⁻¹ = 1
+    rw [h₁_electric]
+    simp
+  have e2 : (kSigma * h₁ * kSigma⁻¹).2.1 = colourOf zeta3 := by
+    show (1 : SU3) * h₁.2.1 * (1 : SU3)⁻¹ = colourOf zeta3
+    rw [h₁_colour]
+    simp
+  have e1 : ((kSigma * h₁ * kSigma⁻¹).1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 = zeta⁻¹ := by
+    show ((iSigma2 : Matrix (Fin 2) (Fin 2) ℂ) * Matrix.diagonal ![zeta, zeta⁻¹] *
+      star (iSigma2 : Matrix (Fin 2) (Fin 2) ℂ)) 0 0 = zeta⁻¹
+    simp [iSigma2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_eq_conjTranspose]
+    simp [Matrix.vecMul_diagonal]
+  rw [hab] at e1 e2 e3
+  have d3 : (3 : ℤ) ∣ b := (electric_pows_eq_one_iff a b).1 e3
+  have d2 : (3 : ℤ) ∣ (a + b - 1) := by
+    rw [colour_pows] at e2
+    have c2&#x27; : zeta3 ^ (a + b) = zeta3 := colourOf_injective e2
+    rw [← zeta3_zpow_eq_one_iff, zpow_sub_one, c2&#x27;, mul_inv_cancel]
+  have d1 : (3 : ℤ) ∣ (a + 1) := by
+    rw [spin_pows, spinOf_val] at e1
+    have f1 : zeta ^ a = zeta⁻¹ := by
+      simpa using e1
+    rw [← zeta_zpow_eq_one_iff, zpow_add_one₀ zeta_ne_zero, f1, inv_mul_cancel₀ zeta_ne_zero]
+  omega
+
+/-! ## N11a, N11c, N11d: closed paths through more than one factor -/
+
+/-- N11a. A path γ = (γ_S, γ_C, γ_U) in G moves in the spin factor when γ_S is not constant. -/
+def MovesInSpin {x y : G} (γ : Path x y) : Prop := ¬ ∀ s t, (γ s).1 = (γ t).1
+
+/-- N11a. A path in G moves in the colour factor when γ_C is not constant. -/
+def MovesInColour {x y : G} (γ : Path x y) : Prop := ¬ ∀ s t, (γ s).2.1 = (γ t).2.1
+
+/-- N11a. A path in G moves in the electric factor when γ_U is not constant. -/
+def MovesInElectric {x y : G} (γ : Path x y) : Prop := ¬ ∀ s t, (γ s).2.2 = (γ t).2.2
+
+/-- N11c. h needs the spin factor: every path in G from e to h moves in it. -/
+def NeedsSpin (h : G) : Prop := ∀ γ : Path (1 : G) h, MovesInSpin γ
+
+/-- N11c. h needs the colour factor: every path in G from e to h moves in it. -/
+def NeedsColour (h : G) : Prop := ∀ γ : Path (1 : G) h, MovesInColour γ
+
+/-- N11c. h needs the electric factor: every path in G from e to h moves in it. -/
+def NeedsElectric (h : G) : Prop := ∀ γ : Path (1 : G) h, MovesInElectric γ
+
+/-- N11c, first claim. Let h = h₁^a h₂^b. Every path in G from e to h moves in the spin factor if 3 does not
+divide a, in the colour factor if 3 does not divide a + b, and in the electric factor if 3 does not divide b. -/
+theorem N11c_needs (a b : ℤ) :
+    (¬ (3 : ℤ) ∣ a → NeedsSpin (h₁ ^ a * h₂ ^ b)) ∧
+    (¬ (3 : ℤ) ∣ (a + b) → NeedsColour (h₁ ^ a * h₂ ^ b)) ∧
+    (¬ (3 : ℤ) ∣ b → NeedsElectric (h₁ ^ a * h₂ ^ b)) := by
+  refine ⟨fun hna γ hc =&gt; hna ?_, fun hnab γ hc =&gt; hnab ?_, fun hnb γ hc =&gt; hnb ?_⟩
+  · have e := hc 0 1
+    rw [γ.source, γ.target] at e
+    exact (spin_pows_eq_one_iff a b).1 e.symm
+  · have e := hc 0 1
+    rw [γ.source, γ.target] at e
+    exact (colour_pows_eq_one_iff a b).1 e.symm
+  · have e := hc 0 1
+    rw [γ.source, γ.target] at e
+    exact (electric_pows_eq_one_iff a b).1 e.symm
+
+/-- N11c, second claim. Let h = h₁^a h₂^b. There is a path in G from e to h that moves in no other factor than
+those the first claim names: it rests in the spin factor if 3 divides a, in the colour factor if 3 divides a + b,
+and in the electric factor if 3 divides b. -/
+def Statement_N11c_rest : Prop :=
+  ∀ a b : ℤ, ∃ γ : Path (1 : G) (h₁ ^ a * h₂ ^ b),
+    ((3 : ℤ) ∣ a → ¬ MovesInSpin γ) ∧ ((3 : ℤ) ∣ (a + b) → ¬ MovesInColour γ) ∧
+      ((3 : ℤ) ∣ b → ¬ MovesInElectric γ)
+
+/-- N11d, factor by factor: every element h ≠ e of H differs from e in at least two of the three factors. -/
+theorem N11d_factors (h : G) (hH : h ∈ H) (hne : h ≠ 1) :
+    (h.1 ≠ 1 ∧ h.2.1 ≠ 1) ∨ (h.2.1 ≠ 1 ∧ h.2.2 ≠ 1) ∨ (h.1 ≠ 1 ∧ h.2.2 ≠ 1) := by
+  obtain ⟨a, b, rfl⟩ := (mem_H_iff_int h).1 hH
+  have hn : ¬ ((3 : ℤ) ∣ a ∧ (3 : ℤ) ∣ b) := fun hd =&gt; hne ((N9c_prod_eq_one_iff a b).2 hd)
+  simp only [ne_eq]
+  rw [spin_pows_eq_one_iff, colour_pows_eq_one_iff, electric_pows_eq_one_iff]
+  omega
+
+/-- N11d, factor by factor: no element h ≠ e of H differs from e in exactly one factor. -/
+theorem N11d_factors_not_one (h : G) (hH : h ∈ H) (hne : h ≠ 1) :
+    ¬ ((h.1 ≠ 1 ∧ h.2.1 = 1 ∧ h.2.2 = 1) ∨ (h.1 = 1 ∧ h.2.1 ≠ 1 ∧ h.2.2 = 1) ∨
+      (h.1 = 1 ∧ h.2.1 = 1 ∧ h.2.2 ≠ 1)) := by
+  have := N11d_factors h hH hne
+  tauto
+
+/-- N11d. Every element h ≠ e of H needs at least two of the three factors. -/
+theorem N11d (h : G) (hH : h ∈ H) (hne : h ≠ 1) :
+    (NeedsSpin h ∧ NeedsColour h) ∨ (NeedsColour h ∧ NeedsElectric h) ∨ (NeedsSpin h ∧ NeedsElectric h) := by
+  obtain ⟨a, b, rfl⟩ := (mem_H_iff_int h).1 hH
+  have hn : ¬ ((3 : ℤ) ∣ a ∧ (3 : ℤ) ∣ b) := fun hd =&gt; hne ((N9c_prod_eq_one_iff a b).2 hd)
+  obtain ⟨n1, n2, n3⟩ := N11c_needs a b
+  have hcases : (¬ (3 : ℤ) ∣ a ∧ ¬ (3 : ℤ) ∣ (a + b)) ∨ (¬ (3 : ℤ) ∣ (a + b) ∧ ¬ (3 : ℤ) ∣ b) ∨
+      (¬ (3 : ℤ) ∣ a ∧ ¬ (3 : ℤ) ∣ b) := by omega
+  rcases hcases with ⟨p, q⟩ | ⟨p, q⟩ | ⟨p, q⟩
+  · exact Or.inl ⟨n1 p, n2 q⟩
+  · exact Or.inr (Or.inl ⟨n2 p, n3 q⟩)
+  · exact Or.inr (Or.inr ⟨n1 p, n3 q⟩)
+
+/-- N11d, the document&#x27;s sentence: no element h ≠ e of H needs only one factor. -/
+theorem N11d_not_only_one (h : G) (hH : h ∈ H) (hne : h ≠ 1) :
+    ¬ ((NeedsSpin h ∧ ¬ NeedsColour h ∧ ¬ NeedsElectric h) ∨
+      (¬ NeedsSpin h ∧ NeedsColour h ∧ ¬ NeedsElectric h) ∨
+      (¬ NeedsSpin h ∧ ¬ NeedsColour h ∧ NeedsElectric h)) := by
+  have := N11d h hH hne
+  tauto
+
+/-- N11d, the list: of the eight elements h ≠ e, two need exactly spin and colour (h₁, h₁²), two exactly colour
+and the electric factor (h₂, h₂²), two exactly spin and the electric factor (h₁h₂², h₁²h₂), and two all three
+(h₁h₂, h₁²h₂²). -/
+def Statement_N11d_list : Prop :=
+  (NeedsSpin h₁ ∧ NeedsColour h₁ ∧ ¬ NeedsElectric h₁) ∧
+  (NeedsSpin (h₁ ^ 2) ∧ NeedsColour (h₁ ^ 2) ∧ ¬ NeedsElectric (h₁ ^ 2)) ∧
+  (¬ NeedsSpin h₂ ∧ NeedsColour h₂ ∧ NeedsElectric h₂) ∧
+  (¬ NeedsSpin (h₂ ^ 2) ∧ NeedsColour (h₂ ^ 2) ∧ NeedsElectric (h₂ ^ 2)) ∧
+  (NeedsSpin (h₁ * h₂ ^ 2) ∧ ¬ NeedsColour (h₁ * h₂ ^ 2) ∧ NeedsElectric (h₁ * h₂ ^ 2)) ∧
+  (NeedsSpin (h₁ ^ 2 * h₂) ∧ ¬ NeedsColour (h₁ ^ 2 * h₂) ∧ NeedsElectric (h₁ ^ 2 * h₂)) ∧
+  (NeedsSpin (h₁ * h₂) ∧ NeedsColour (h₁ * h₂) ∧ NeedsElectric (h₁ * h₂)) ∧
+  (NeedsSpin (h₁ ^ 2 * h₂ ^ 2) ∧ NeedsColour (h₁ ^ 2 * h₂ ^ 2) ∧ NeedsElectric (h₁ ^ 2 * h₂ ^ 2))
+
+/-! ## N11a, N11b, N11e: returns -/
+
+/-- N11a. The closed path c of G/H at π(g) has return h when a lift of c that starts at g ends at g h. -/
+def HasReturn (g : G) (c : Path (proj g) (proj g)) (h : G) : Prop :=
+  ∃ c&#x27; : Path g (g * h), ∀ t, proj (c&#x27; t) = c t
+
+/-- N11b(i). For a closed path c in G/H at π(g) there is exactly one path c̃ in G with c̃(0) = g and π∘c̃ = c, and
+exactly one h ∈ H for which c has return h. -/
+def Statement_N11b : Prop :=
+  ∀ (g : G) (c : Path (proj g) (proj g)),
+    (∃! c&#x27; : C(unitInterval, G), c&#x27; 0 = g ∧ ∀ t, proj (c&#x27; t) = c t) ∧
+    ∃! h : G, h ∈ H ∧ HasReturn g c h
+
+/-- N11e. If closed paths c₁ and c₂ at the same point have returns k₁ and k₂, then c₁ followed by c₂ has return
+k₁k₂. -/
+def Statement_N11e : Prop :=
+  ∀ (g k₁ k₂ : G) (c₁ c₂ : Path (proj g) (proj g)),
+    HasReturn g c₁ k₁ → HasReturn g c₂ k₂ → HasReturn g (c₁.trans c₂) (k₁ * k₂)
+
+/-- N11e. k³ = e for every k ∈ H. -/
+theorem N11e_cube (k : G) (hk : k ∈ H) : k ^ 3 = 1 := by
+  obtain ⟨a, b, _, _, rfl⟩ := (N9d_set k).1 hk
+  have hc : Commute h₁ h₂ := N9c_comm
+  rw [(hc.pow_pow a b).mul_pow, pow_right_comm h₁ a 3, pow_right_comm h₂ b 3, N9c_h₁_cube, N9c_h₂_cube,
+    one_pow, one_pow, one_mul]
+
+/-- N11e. For k ∈ H with k ≠ e, and every whole number m ≥ 0: k^m = e exactly when 3 divides m. -/
+theorem N11e_order (k : G) (hk : k ∈ H) (hne : k ≠ 1) (m : ℕ) : k ^ m = 1 ↔ 3 ∣ m := by
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  rw [← orderOf_dvd_iff_pow_eq_one, orderOf_eq_prime (N11e_cube k hk) hne]
+
+/-- N11e, what checking the generators settles: for a map F from G to a complex vector space and a homomorphism
+χ : H → U(1), if F(g h₁) = χ(h₁) F(g) and F(g h₂) = χ(h₂) F(g) for all g, then F(g h) = χ(h) F(g) for every
+h ∈ H and every g. -/
+def Statement_N11e_generators : Prop :=
+  ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (F : G → V) (χ : H →* U1),
+    (∀ g, F (g * h₁) = ((χ ⟨h₁, h₁_mem_H⟩ : U1) : ℂ) • F g) →
+    (∀ g, F (g * h₂) = ((χ ⟨h₂, h₂_mem_H⟩ : U1) : ℂ) • F g) →
+    ∀ (h : H) (g : G), F (g * h) = ((χ h : U1) : ℂ) • F g
+
+/-! ## N12: the legs -/
+
+/-- N12. Let a lift run through the points g₀ = g, g₁, …, g_m = g h of G, and put d_k = g_{k−1}⁻¹ g_k. Then
+d₁ d₂ ⋯ d_m = h, the product taken in this order. (The document&#x27;s h is a return, in H; the proof holds for every h
+in G.) -/
+theorem N12 (m : ℕ) (pts : ℕ → G) (g h : G) (h0 : pts 0 = g) (hm : pts m = g * h) :
+    ((List.range m).map (fun k =&gt; (pts k)⁻¹ * pts (k + 1))).prod = h := by
+  have key : ∀ n : ℕ, ((List.range n).map (fun k =&gt; (pts k)⁻¹ * pts (k + 1))).prod = (pts 0)⁻¹ * pts n := by
+    intro n
+    induction n with
+    | zero =&gt; simp
+    | succ n ih =&gt;
+      rw [List.range_succ, List.map_append, List.prod_append, ih]
+      simp [mul_assoc]
+  rw [key, h0, hm, inv_mul_cancel_left]
+
+/-! ## N5, N6a: the numbers of directions -/
+
+/-- Section 0 and N6a. su(n) = {X : X† = −X, tr X = 0}, a real subspace of the complex n × n matrices. -/
+def su (n : ℕ) : Submodule ℝ (Matrix (Fin n) (Fin n) ℂ) where
+  carrier := {X | Matrix.conjTranspose X = -X ∧ Matrix.trace X = 0}
+  add_mem&#x27; := by
+    intro A B hA hB
+    obtain ⟨hA1, hA2⟩ := hA
+    obtain ⟨hB1, hB2⟩ := hB
+    show Matrix.conjTranspose (A + B) = -(A + B) ∧ Matrix.trace (A + B) = 0
+    exact ⟨by rw [Matrix.conjTranspose_add, hA1, hB1, neg_add], by rw [Matrix.trace_add, hA2, hB2, add_zero]⟩
+  zero_mem&#x27; := by
+    show Matrix.conjTranspose (0 : Matrix (Fin n) (Fin n) ℂ) = -0 ∧ Matrix.trace (0 : Matrix (Fin n) (Fin n) ℂ) = 0
+    exact ⟨by simp, by simp⟩
+  smul_mem&#x27; := by
+    intro r A hA
+    obtain ⟨hA1, hA2⟩ := hA
+    show Matrix.conjTranspose (r • A) = -(r • A) ∧ Matrix.trace (r • A) = 0
+    exact ⟨by rw [Matrix.conjTranspose_smul, hA1, star_trivial, smul_neg],
+      by rw [Matrix.trace_smul, hA2, smul_zero]⟩
+
+/-- Section 0 and N6a. iℝ = {z ∈ ℂ : Re z = 0}, a real subspace of ℂ. -/
+def iR : Submodule ℝ ℂ := LinearMap.ker Complex.reLm
+
+theorem mem_iR (z : ℂ) : z ∈ iR ↔ z.re = 0 := LinearMap.mem_ker
+
+/-- N6a. dim su(2) = 3, dim su(3) = 8, dim iℝ = 1, as real dimensions. -/
+def Statement_N6a : Prop :=
+  Module.finrank ℝ (su 2) = 3 ∧ Module.finrank ℝ (su 3) = 8 ∧ Module.finrank ℝ iR = 1
+
+/-- N5a. The real dimension of 𝔤 = su(2) ⊕ su(3) ⊕ iℝ is 12. -/
+def Statement_N5a : Prop :=
+  Module.finrank ℝ (↥(su 2) × ↥(su 3) × ↥iR) = 12
+
+/-- N5a, N5b, S5: the numbers 1 + 3 + 8 = 12 internal directions, 4 + 12 = 16 arguments, and 1 + 12 = 13 at a
+fixed place. -/
+theorem N5_numbers : 1 + 3 + 8 = 12 ∧ 4 + 12 = 16 ∧ 1 + 12 = 13 := by
+  norm_num
+
+/-- N5c. There is no homeomorphism from G/H onto an open subset of ℝ¹². -/
+def Statement_N5c : Prop :=
+  ¬ ∃ U : Set (EuclideanSpace ℝ (Fin 12)), IsOpen U ∧ Nonempty (InternalSpace ≃ₜ U)
+
+end
+
+end Premise.Geometry
+
+/- Space -/
+/- DM 1.1. Each participant is a function on the full linked geometry.
+The order of the three factors inside G follows GeometryPremise. -/
+noncomputable section
+namespace DM
+open Premise.Geometry
+abbrev X3 := Fin 3 → ℝ
+abbrev Base := Premise.Geometry.Event
+abbrev Fibre := Premise.Geometry.InternalSpace
+abbrev Point := Premise.Geometry.TheGeometry
+abbrev Wave := Point → ℂ
+abbrev Lifted (w : Base → ℂ) : Wave := fun y =&gt; w y.1
+
+theorem linked (w : Wave) (x : Base) (g h : G) (hh : h ∈ H) :
+    w (x,proj g) = w (x,proj (g*h)) := by
+  rw [(N9a_classes g (g*h)).mpr ⟨h,hh,rfl⟩]
+
+inductive Carrier where
+  | photon | electrostatic | weak | strong
+  deriving DecidableEq, Fintype
+
+/-- Input quadrature for an internal contraction on the actual quotient. -/
+structure Grid (n : ℕ) where
+  node : Fin n → Fibre
+  wt : Fin n → ℝ
+  pos : ∀ i, 0 &lt; wt i
+  unit : ∑ i, wt i = 1
+
+def density {n : ℕ} (g : Grid n) (w : Wave) (x : Base) : ℝ :=
+  ∑ i, g.wt i * ‖w (x,g.node i)‖ ^ 2
+
+/-- Nonzero support in the declared spatial and temporal domain. -/
+def Matter {n : ℕ} (g : Grid n) (w : Wave) : Prop :=
+  ∃ x : Base, 0 &lt; density g w x
+
+end DM
+
+end
+
+/- FibreMode -/
+/-!
+# A real mode on the linked fibre
+
+The subgroup H can change the electric phase of a representative, but
+N11e makes its cube independent of the choice. The finite quadrature
+below samples two antinodes. Its weights are a modelling choice.
+-/
+
+noncomputable section
+namespace DM
+open Premise.Geometry
+
+/-- The electric phase cubed descends through the actual right identifications. -/
+theorem phaseCube_invariant (g h : G) (hh : h ∈ H) :
+    (g * h).2.2 ^ 3 = g.2.2 ^ 3 := by
+  have h3 : h.2.2 ^ 3 = 1 := congrArg (fun k : G =&gt; k.2.2) (N11e_cube h hh)
+  change (g.2.2 * h.2.2) ^ 3 = _
+  rw [mul_pow, h3, mul_one]
+
+def phaseCube : Fibre → U1 :=
+  Quotient.lift (fun g : G =&gt; g.2.2 ^ 3) (by
+    intro g g&#x27; hrel
+    obtain ⟨h, hh, rfl⟩ := (N9a_classes g g&#x27;).mp (Quotient.sound hrel)
+    exact (phaseCube_invariant g h hh).symm)
+
+def profile (q : Fibre) : ℂ := ((phaseCube q : ℂ).re : ℂ)
+
+theorem profile_proj (g : G) :
+    profile (proj g) = (((g.2.2 : ℂ) ^ 3).re : ℂ) := rfl
+
+theorem profile_continuous : Continuous profile := by
+  apply (QuotientGroup.isQuotientMap_mk H).continuous_iff.mpr
+  change Continuous (fun g : G =&gt; (((g.2.2 : ℂ) ^ 3).re : ℂ))
+  fun_prop
+
+theorem profile_real (q : Fibre) : (profile q).im = 0 := rfl
+
+theorem profile_star (q : Fibre) : star (profile q) = profile q := by
+  rw [profile, ← starRingEnd_apply, Complex.conj_ofReal]
+
+theorem profile_angle (s : SU2) (c : SU3) (θ : ℝ) :
+    profile (proj (s, c, Circle.exp θ)) = (Real.cos (3 * θ) : ℂ) := by
+  change ((((Circle.exp θ) ^ 3 : Circle) : ℂ).re : ℂ) = _
+  rw [← Circle.exp_natCast_mul, Circle.coe_exp, Complex.exp_ofReal_mul_I_re, Nat.cast_ofNat]
+
+/-- A half-turn reverses the sign everywhere, including away from the grid. -/
+theorem profile_flip (q : Fibre) : profile (((1, 1, -1) : G) • q) = -profile q := by
+  obtain ⟨g, rfl⟩ := proj_surjective q
+  rw [N9i_action, profile_proj, profile_proj]
+  change ((((((-1 : Circle) * g.2.2 : Circle) : ℂ) ^ 3).re) : ℂ) = _
+  rw [Circle.coe_mul, mul_pow]
+  norm_num
+
+/-- The equal-weight pair at electric phases 1 and -1. -/
+def pairGrid : Grid 2 where
+  node := ![proj 1, proj (1, 1, -1)]
+  wt := fun _ =&gt; 1 / 2
+  pos := by intro i; norm_num
+  unit := by norm_num [Fin.sum_univ_two]
+
+theorem profile_pos : profile (pairGrid.node 0) = 1 := by
+  change ((((1 : Circle) : ℂ) ^ 3).re : ℂ) = _
+  norm_num
+
+theorem profile_neg : profile (pairGrid.node 1) = -1 := by
+  change ((((-1 : Circle) : ℂ) ^ 3).re : ℂ) = _
+  norm_num
+
+theorem profile_opposite : profile (pairGrid.node 0) ≠ profile (pairGrid.node 1) := by
+  rw [profile_pos, profile_neg]
+  norm_num
+
+theorem pairGrid_distinct : pairGrid.node 0 ≠ pairGrid.node 1 :=
+  fun h =&gt; profile_opposite (congrArg profile h)
+
+theorem profile_nonconstant : ∃ q r, profile q ≠ profile r :=
+  ⟨_, _, profile_opposite⟩
+
+theorem profile_balanced :
+    (∑ i, (pairGrid.wt i : ℂ) * star (profile (pairGrid.node i))) = 0 := by
+  rw [Fin.sum_univ_two, profile_pos, profile_neg]
+  norm_num [pairGrid]
+
+theorem profile_unit :
+    (∑ i, (pairGrid.wt i : ℂ) * star (profile (pairGrid.node i)) *
+      profile (pairGrid.node i)) = 1 := by
+  rw [Fin.sum_univ_two, profile_pos, profile_neg]
+  norm_num [pairGrid]
+
+/-- Separated harmonic time dependence, with freely chosen frequency. -/
+def standing (ω : ℝ) : Wave := fun p =&gt; profile p.2 * (Real.cos (ω * p.1.1) : ℂ)
+
+theorem standing_real (ω : ℝ) (p : Point) : (standing ω p).im = 0 := by
+  rw [standing, Complex.mul_im, profile_real, Complex.ofReal_im, mul_zero, zero_mul, add_zero]
+
+theorem standing_initial (ω : ℝ) (x : X3) (q : Fibre) :
+    standing ω ((0, x), q) = profile q := by
+  simp [standing]
+
+theorem standing_decomposition (ω θ : ℝ) (x : Base) (s : SU2) (c : SU3) :
+    standing ω (x, proj (s, c, Circle.exp θ)) =
+      ((Real.cos (3 * θ - ω * x.1) + Real.cos (3 * θ + ω * x.1) : ℝ) : ℂ) / 2 := by
+  change profile (proj (s, c, Circle.exp θ)) * (Real.cos (ω * x.1) : ℂ) = _
+  rw [profile_angle, Real.cos_sub, Real.cos_add]
+  push_cast
+  ring
+
+/-- A witness for the two-harmonic test in item 3. Both terms use the
+same time frequency, the same positive amplitude and zero phase offset. -/
+theorem standing_harmonic_pair :
+    ∃ ω k a : ℝ, ω ≠ 0 ∧ k ≠ 0 ∧ 0 &lt; a ∧
+      ∀ (x : Base) (s : SU2) (c : SU3) (θ : ℝ),
+        standing ω (x, proj (s, c, Circle.exp θ)) =
+          ((a * Real.cos (k * θ - ω * x.1) +
+            a * Real.cos (-k * θ - ω * x.1) : ℝ) : ℂ) := by
+  refine ⟨1, 3, 1 / 2, one_ne_zero, by norm_num, by norm_num, ?_⟩
+  intro x s c θ
+  rw [standing_decomposition,
+    show -3 * θ - 1 * x.1 = -(3 * θ + 1 * x.1) by ring, Real.cos_neg]
+  push_cast
+  ring
+
+/-- The full electric circuit closes as a point of the linked space. -/
+theorem electric_circuit (s : SU2) (c : SU3) (θ : ℝ) :
+    proj (s, c, Circle.exp (θ + 2 * Real.pi)) = proj (s, c, Circle.exp θ) := by
+  rw [Circle.exp_add_two_pi]
+
+theorem standing_fixed_node (ω : ℝ) (x : Base) (s : SU2) (c : SU3) :
+    standing ω (x, proj (s, c, Circle.exp (Real.pi / 6))) = 0 := by
+  change profile (proj (s, c, Circle.exp (Real.pi / 6))) * _ = 0
+  rw [profile_angle, show (3 : ℝ) * (Real.pi / 6) = Real.pi / 2 by ring,
+    Real.cos_pi_div_two, Complex.ofReal_zero, zero_mul]
+
+end DM
+
+end
+
+/- Pattern -/
+/-!
+# Interference on the base and its internal projection
+
+The algebra applies to arbitrary complex amplitudes. The last example supplies
+two prescribed pulses. It assumes no propagation or conversion law.
+-/
+
+noncomputable section
+namespace DM
+
+/-- Signed excess intensity, stored as a complex number with zero imaginary part. -/
+def cross (u v : Base → ℂ) (x : Base) : ℂ :=
+  ((2 * (star (u x) * v x).re : ℝ) : ℂ)
+
+theorem cross_real (u v : Base → ℂ) (x : Base) : (cross u v x).im = 0 := rfl
+
+theorem cross_eq (u v : Base → ℂ) (x : Base) :
+    cross u v x = ((‖u x + v x‖ ^ 2 - (‖u x‖ ^ 2 + ‖v x‖ ^ 2) : ℝ) : ℂ) := by
+  unfold cross
+  apply congrArg Complex.ofReal
+  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im,
+    Complex.star_def, Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  ring
+
+theorem cross_symm (u v : Base → ℂ) : cross u v = cross v u := by
+  funext x
+  rw [cross_eq, cross_eq, add_comm (u x), add_comm (‖u x‖ ^ 2)]
+
+/-- The indices label input amplitudes. The matrix is their real Gram matrix at x. -/
+def interferenceTensor {ι : Type*} (u : ι → Base → ℂ) (x : Base) : Matrix ι ι ℝ :=
+  Matrix.of fun i j =&gt; (star (u i x) * u j x).re
+
+theorem cross_gram {ι : Type*} (u : ι → Base → ℂ) (x : Base) (i j : ι) :
+    (cross (u i) (u j) x).re = 2 * interferenceTensor u x i j := rfl
+
+theorem interferenceTensor_symm {ι : Type*} (u : ι → Base → ℂ) (x : Base) :
+    (interferenceTensor u x).IsSymm := by
+  refine Matrix.IsSymm.ext fun i j =&gt; ?_
+  simp only [interferenceTensor, Matrix.of_apply, Complex.star_def,
+    Complex.mul_re, Complex.conj_re, Complex.conj_im]
+  ring
+
+/-- Contracting both indices with real coefficients gives the full coherent intensity.
+This also shows the quadratic form is nonnegative even for signed cross terms. -/
+theorem gram_quadratic {ι : Type*} [Fintype ι] (u : ι → Base → ℂ) (x : Base) (a : ι → ℝ) :
+    (∑ i, ∑ j, a i * interferenceTensor u x i j * a j) =
+      ‖∑ i, (a i : ℂ) * u i x‖ ^ 2 := by
+  simp only [interferenceTensor, Matrix.of_apply, Complex.sq_norm, Complex.normSq_apply,
+    Complex.re_sum, Complex.im_sum, Complex.star_def, Complex.mul_re, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.conj_re, Complex.conj_im,
+    zero_mul, sub_zero, add_zero]
+  simp only [Finset.sum_mul]
+  simp only [Finset.mul_sum]
+  simp only [← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ =&gt; Finset.sum_congr rfl fun j _ =&gt; ?_
+  ring
+
+/-- Internal contraction against a specified profile on the quotient. -/
+def project {n : ℕ} (g : Grid n) (y : Fibre → ℂ) (w : Wave) (x : Base) : ℂ :=
+  ∑ i, (g.wt i : ℂ) * star (y (g.node i)) * w (x, g.node i)
+
+/-- Mean zero for this quadrature, expressed in the conjugate convention of project. -/
+def Balanced {n : ℕ} (g : Grid n) (y : Fibre → ℂ) : Prop :=
+  (∑ i, (g.wt i : ℂ) * star (y (g.node i))) = 0
+
+theorem project_lifted {n : ℕ} (g : Grid n) (y : Fibre → ℂ) (f : Base → ℂ)
+    (x : Base) (hy : Balanced g y) : project g y (Lifted f) x = 0 := by
+  unfold Balanced at hy
+  change (∑ i, (g.wt i : ℂ) * star (y (g.node i)) * f x) = 0
+  rw [← Finset.sum_mul, hy, zero_mul]
+
+theorem lifted_sum {ι : Type*} [Fintype ι] (u : ι → Base → ℂ) :
+    (∑ i, Lifted (u i)) = Lifted (fun x =&gt; ∑ i, u i x) := by
+  funext p
+  simp only [Finset.sum_apply, Lifted]
+
+theorem lifted_prod {ι : Type*} [Fintype ι] (u : ι → Base → ℂ) :
+    (∏ i, Lifted (u i)) = Lifted (fun x =&gt; ∏ i, u i x) := by
+  funext p
+  simp only [Finset.prod_apply, Lifted]
+
+/-- Even an arbitrary pointwise operation with no internal input stays constant on each fibre. -/
+theorem lifted_pointwise {ι : Type*} (u : ι → Base → ℂ) (F : Base → (ι → ℂ) → ℂ)
+    (x : Base) (ξ η : Fibre) :
+    F x (fun i =&gt; Lifted (u i) (x, ξ)) = F x (fun i =&gt; Lifted (u i) (x, η)) := rfl
+
+theorem project_pointwise {n : ℕ} {ι : Type*} (g : Grid n) (y : Fibre → ℂ)
+    (u : ι → Base → ℂ) (F : Base → (ι → ℂ) → ℂ) (x : Base) (hy : Balanced g y) :
+    project g y (fun p =&gt; F p.1 (fun i =&gt; Lifted (u i) p)) x = 0 :=
+  project_lifted g y (fun z =&gt; F z (fun i =&gt; u i z)) x hy
+
+theorem project_sum {n : ℕ} {ι : Type*} [Fintype ι] (g : Grid n) (y : Fibre → ℂ)
+    (u : ι → Base → ℂ) (x : Base) (hy : Balanced g y) :
+    project g y (∑ i, Lifted (u i)) x = 0 := by
+  rw [lifted_sum]
+  exact project_lifted g y _ x hy
+
+theorem project_prod {n : ℕ} {ι : Type*} [Fintype ι] (g : Grid n) (y : Fibre → ℂ)
+    (u : ι → Base → ℂ) (x : Base) (hy : Balanced g y) :
+    project g y (∏ i, Lifted (u i)) x = 0 := by
+  rw [lifted_prod]
+  exact project_lifted g y _ x hy
+
+theorem project_cross {n : ℕ} (g : Grid n) (y : Fibre → ℂ)
+    (u v : Base → ℂ) (x : Base) (hy : Balanced g y) :
+    project g y (Lifted (cross u v)) x = 0 :=
+  project_lifted g y (cross u v) x hy
+
+/-- A nonzero coefficient in a balanced channel requires internal variation at this event. -/
+theorem project_ne_requires_variation {n : ℕ} (g : Grid n) (y : Fibre → ℂ)
+    (w : Wave) (x : Base) (hy : Balanced g y) (hp : project g y w x ≠ 0) :
+    ∃ q r : Fibre, w (x, q) ≠ w (x, r) := by
+  by_contra! h
+  apply hp
+  let q : Fibre := Premise.Geometry.proj 1
+  calc
+    project g y w x = project g y (Lifted (fun z =&gt; w (z, q))) x := by
+      unfold project Lifted
+      refine Finset.sum_congr rfl fun i _ =&gt; ?_
+      rw [h (g.node i) q]
+    _ = 0 := project_lifted g y _ x hy
+
+/-- All nonzero values lie in a bounded open interval of coordinate time. -/
+def Temporary (f : Base → ℂ) : Prop :=
+  ∃ a b : ℝ, a &lt; b ∧ ∀ x, f x ≠ 0 → a &lt; x.1 ∧ x.1 &lt; b
+
+def tent (s : ℝ) : ℝ := max 0 (1 - |s|)
+
+/-- A tent profile translated along the first spatial coordinate in chosen units. -/
+def pulse (d : ℝ) (x : Base) : ℂ :=
+  ((tent (x.2 0 - d * x.1) * tent (x.2 1) * tent (x.2 2) : ℝ) : ℂ)
+
+theorem pulse_centre (d t : ℝ) : pulse d (t, ![d * t, 0, 0]) = 1 := by
+  norm_num [pulse, tent]
+
+theorem pulse_persistent (d : ℝ) : ¬ Temporary (pulse d) := by
+  rintro ⟨a, b, _, h⟩
+  have hb := h (b, ![d * b, 0, 0]) (by rw [pulse_centre]; exact one_ne_zero)
+  exact lt_irrefl b hb.2
+
+theorem pulse_window (d : ℝ) (x : Base) (h : pulse d x ≠ 0) :
+    |x.2 0 - d * x.1| &lt; 1 := by
+  by_contra! ht
+  have ht&#x27; : tent (x.2 0 - d * x.1) = 0 := max_eq_left (by linarith)
+  exact h (by simp [pulse, ht&#x27;])
+
+/-- The individual pulses persist at their moving centres. Only their overlap is transient. -/
+theorem temporary_pulse_cross : Temporary (cross (pulse 1) (pulse (-1))) := by
+  refine ⟨-1, 1, by norm_num, ?_⟩
+  intro x hx
+  have hu : pulse 1 x ≠ 0 := fun h =&gt; hx (by simp [cross, h])
+  have hv : pulse (-1) x ≠ 0 := fun h =&gt; hx (by simp [cross, h])
+  obtain ⟨h₁, h₂⟩ := abs_lt.mp (pulse_window _ _ hu)
+  obtain ⟨h₃, h₄⟩ := abs_lt.mp (pulse_window _ _ hv)
+  constructor &lt;;&gt; linarith
+
+theorem temporary_cross_example :
+    ∃ u v : Base → ℂ, Temporary (cross u v) ∧ cross u v (0, 0) = 2 := by
+  refine ⟨pulse 1, pulse (-1), temporary_pulse_cross, ?_⟩
+  norm_num [cross, pulse, tent]
+
+end DM
+
+end
+
+/- Selection -/
+/-!
+## Admission and a single finite update (11.2 §§3, 7 and 11.3 §§4–9)
+
+The complete endpoint labels j are taken to be orthogonal. Routes to one
+label have identical final records, including recoil. Their amplitudes must
+already include any square-root volume factor, once. The physical packet
+map, clock readings, compatibility tests and amplitudes are inputs.
+-/
+
+noncomputable section
+namespace DM
+open Premise.Geometry
+
+/-- h/(2π), in J s, using h = 6.62607015 × 10⁻³⁴ exactly. -/
+def grain : ℝ := (662607015 / 10 ^ 42) / (2 * Real.pi)
+
+theorem grain_pos : 0 &lt; grain := by unfold grain; positivity
+
+/-- b is the whole packet vector Uz after combination in action coordinates. -/
+def packetAction {n : ℕ} (b : Fin n → ℂ) : ℝ := ∑ k, ‖b k‖ ^ 2
+
+def OnLattice {n : ℕ} (b : Fin n → ℂ) : Prop :=
+  ∃ N : ℕ, packetAction b = (N : ℝ) * grain
+
+theorem packetAction_pos_iff {n : ℕ} (b : Fin n → ℂ) :
+    0 &lt; packetAction b ↔ ∃ k, b k ≠ 0 := by
+  unfold packetAction
+  rw [Finset.sum_pos_iff_of_nonneg (fun _ _ =&gt; sq_nonneg _)]
+  simp [sq_pos_iff]
+
+theorem occupied_minimum {n : ℕ} (b : Fin n → ℂ) (hl : OnLattice b)
+    (hb : ∃ k, b k ≠ 0) : grain ≤ packetAction b := by
+  obtain ⟨N, hN⟩ := hl
+  have hp := (packetAction_pos_iff b).2 hb
+  rw [hN] at hp ⊢
+  have hn : 0 &lt; (N : ℝ) := (mul_pos_iff_of_pos_right grain_pos).1 hp
+  have hn&#x27; : 1 ≤ N := Nat.succ_le_of_lt (by exact_mod_cast hn)
+  exact le_mul_of_one_le_left grain_pos.le (by exact_mod_cast hn&#x27;)
+
+/-- Speed in m/s, with the comparison restricted below to 0 ≤ u &lt; c₀. -/
+def clockGamma (u : ℝ) : ℝ := 1 / Real.sqrt (1 - u ^ 2 / (299792458 : ℝ) ^ 2)
+
+theorem clockGamma_pos (u : ℝ) (hu : 0 ≤ u) (hc : u &lt; 299792458) :
+    0 &lt; clockGamma u := by
+  have ht : u ^ 2 &lt; (299792458 : ℝ) ^ 2 := pow_lt_pow_left₀ hc hu (by decide)
+  exact one_div_pos.mpr (Real.sqrt_pos.mpr (sub_pos.mpr
+    ((div_lt_one (by norm_num : 0 &lt; (299792458 : ℝ) ^ 2)).mpr ht)))
+
+/-- A scalar profile must respect all linked returns, including mixed ones. -/
+def LinkedProfile (v : Wave) : Prop :=
+  ∀ (x : Base) (a h : G), h ∈ H → v (x, proj a) = v (x, proj (a * h))
+
+theorem linkedProfile (v : Wave) : LinkedProfile v := linked v
+
+/-- Tests on a complete configuration. Each packet map returns the entire
+physical vector in the chosen finite action coordinates. The declarations of
+which packets and readings apply are part of the supplied physical model. -/
+structure AdmissionRule where
+  packets : ℕ
+  dim : Fin packets → ℕ
+  packet : (l : Fin packets) → Wave → Fin (dim l) → ℂ
+  geometry : Wave → Wave → Prop
+  needsStanding : Fin packets → Wave → Prop
+  standing : Fin packets → Wave → Prop
+  total : Wave → ℝ
+  factor : Wave → Base → ℝ
+  reading : Wave → Base → ℝ → ℝ
+  extraTotals : Set (Wave → ℝ)
+  joint : Wave → Wave → Prop
+  records : Wave → Wave → Prop
+
+structure Gates where
+  pre : Wave
+  post : Wave
+  rule : AdmissionRule
+
+/-- The closed energy and each matched clock reading are tested on this
+candidate separately. No weighting or averaging enters the test. -/
+def EnergyBalance (g : Gates) : Prop :=
+  g.rule.total g.post = g.rule.total g.pre ∧
+  (∀ (P : Base) (u : ℝ), 0 ≤ u → u &lt; 299792458 →
+    g.rule.factor g.post P * g.rule.reading g.post P u / clockGamma u =
+      g.rule.total g.post) ∧
+  (∀ Y ∈ g.rule.extraTotals, Y g.post = Y g.pre)
+
+def Pass (g : Gates) : Prop :=
+  LinkedProfile g.pre ∧ LinkedProfile g.post ∧ g.rule.geometry g.pre g.post ∧
+  (∀ l, g.rule.needsStanding l g.post → g.rule.standing l g.post) ∧
+  (∀ l, OnLattice (g.rule.packet l g.post)) ∧ EnergyBalance g ∧
+  g.rule.joint g.pre g.post ∧ g.rule.records g.pre g.post
+
+theorem Pass.balanced {g : Gates} (h : Pass g) : EnergyBalance g := h.2.2.2.2.2.1
+
+theorem Pass.at_rest {g : Gates} (h : Pass g) (P : Base) :
+    g.rule.factor g.post P * g.rule.reading g.post P 0 = g.rule.total g.pre := by
+  rw [← h.balanced.1]
+  simpa [clockGamma] using h.balanced.2.1 P 0 le_rfl (by norm_num)
+
+/-- Synthetic transition with one mode, one packet, a fixed boundary
+norm at p, a preserved sample, and no standing or extra balance requirement. -/
+def sampleChange (a b : Wave) (p : Point) : Gates where
+  pre := a
+  post := b
+  rule := {
+    packets := 1
+    dim := fun _ =&gt; 1
+    packet := fun _ v _ =&gt; (Real.sqrt grain : ℂ) * v p
+    geometry := fun _ v =&gt; ‖v p‖ = 1
+    needsStanding := fun _ _ =&gt; False
+    standing := fun _ v =&gt; ∀ x, ‖v x‖ = 1
+    total := fun v =&gt; ‖v p‖ ^ 2
+    factor := fun _ _ =&gt; 1
+    reading := fun v _ u =&gt; ‖v p‖ ^ 2 * clockGamma u
+    extraTotals := ∅
+    joint := fun v w =&gt; v p = w p
+    records := fun v w =&gt; ‖w p‖ ^ 2 = ‖v p‖ ^ 2 }
+
+theorem sampleChange_pass (a b : Wave) (p : Point) (hab : a p = b p) (ha : ‖a p‖ = 1) :
+    Pass (sampleChange a b p) := by
+  have hb : ‖b p‖ = 1 := by rw [← hab, ha]
+  have he : ‖b p‖ ^ 2 = ‖a p‖ ^ 2 := by rw [hab]
+  refine ⟨linkedProfile a, linkedProfile b, hb, fun _ h =&gt; False.elim h,
+    fun _ =&gt; ⟨1, ?_⟩, ⟨he, ?_, ?_⟩, hab, he⟩
+  · change (∑ _ : Fin 1, ‖(Real.sqrt grain : ℂ) * b p‖ ^ 2) = (↑(1 : ℕ) : ℝ) * grain
+    rw [Fin.sum_univ_one]
+    simp [hb, Complex.norm_real, Real.norm_eq_abs, Real.sq_sqrt grain_pos.le]
+  · intro P u hu hc
+    simp [sampleChange, hb, (clockGamma_pos u hu hc).ne&#x27;]
+  · simp [sampleChange]
+
+def sampleGate (w : Wave) (p : Point) : Gates := sampleChange w w p
+
+theorem sampleGate_pass (w : Wave) (p : Point) (hw : ‖w p‖ = 1) :
+    Pass (sampleGate w p) := sampleChange_pass w w p rfl hw
+
+variable {m r t : ℕ}
+
+/-- One common current wave and one rule for all proposed outcomes. -/
+def candidates (rule : AdmissionRule) (w : Wave) (v : Fin m → Wave) (j : Fin m) :
+    Gates := ⟨w, v j, rule⟩
+
+variable (g : Fin m → Gates) (A : Fin m → Fin r → ℂ)
+
+open scoped Classical in
+def weight (j : Fin m) : ℝ :=
+  if Pass (g j) then ‖∑ i, A j i‖ ^ 2 else 0
+
+def normalizer : ℝ := ∑ j, weight g A j
+
+/-- This total function is a probability law only when its normalizer is
+positive. At zero total, real division returns zero and there is no draw. -/
+def odds (j : Fin m) : ℝ := weight g A j / normalizer g A
+
+theorem weight_nonneg (j : Fin m) : 0 ≤ weight g A j := by
+  unfold weight
+  split
+  · exact sq_nonneg _
+  · exact le_rfl
+
+theorem weight_pos_iff (j : Fin m) :
+    0 &lt; weight g A j ↔ Pass (g j) ∧ (∑ i, A j i) ≠ 0 := by
+  by_cases h : Pass (g j) &lt;;&gt; simp [weight, h, sq_pos_iff]
+
+theorem normalizer_pos_iff :
+    0 &lt; normalizer g A ↔ ∃ j, Pass (g j) ∧ (∑ i, A j i) ≠ 0 := by
+  unfold normalizer
+  rw [Finset.sum_pos_iff_of_nonneg (fun j _ =&gt; weight_nonneg g A j)]
+  simp only [weight_pos_iff, Finset.mem_univ, true_and]
+
+theorem normalizer_pos (j : Fin m) (hp : Pass (g j)) (ha : (∑ i, A j i) ≠ 0) :
+    0 &lt; normalizer g A :=
+  (normalizer_pos_iff g A).2 ⟨j, hp, ha⟩
+
+theorem odds_nonneg (j : Fin m) : 0 ≤ odds g A j :=
+  div_nonneg (weight_nonneg g A j) (Finset.sum_nonneg fun k _ =&gt; weight_nonneg g A k)
+
+theorem odds_pos_iff (j : Fin m) :
+    0 &lt; odds g A j ↔ Pass (g j) ∧ (∑ i, A j i) ≠ 0 := by
+  constructor
+  · intro h
+    apply (weight_pos_iff g A j).1
+    by_contra! hn
+    have hz := le_antisymm hn (weight_nonneg g A j)
+    simp [odds, hz] at h
+  · rintro ⟨hp, ha⟩
+    exact div_pos ((weight_pos_iff g A j).2 ⟨hp, ha⟩) (normalizer_pos g A j hp ha)
+
+theorem sum_odds (h : 0 &lt; normalizer g A) : ∑ j, odds g A j = 1 := by
+  unfold odds
+  rw [← Finset.sum_div]
+  exact div_self h.ne&#x27;
+
+theorem odds_le_one (j : Fin m) : odds g A j ≤ 1 := by
+  rcases (odds_nonneg g A j).eq_or_lt with hz | hp
+  · rw [← hz]; exact zero_le_one
+  obtain ⟨hg, ha⟩ := (odds_pos_iff g A j).1 hp
+  rw [← sum_odds g A (normalizer_pos g A j hg ha)]
+  exact Finset.single_le_sum (fun k _ =&gt; odds_nonneg g A k) (Finset.mem_univ j)
+
+theorem exists_route_of_odds_pos (j : Fin m) (h : 0 &lt; odds g A j) :
+    ∃ i, A j i ≠ 0 := by
+  by_contra! hn
+  exact ((odds_pos_iff g A j).1 h).2 (Finset.sum_eq_zero fun i _ =&gt; hn i)
+
+/-- A total label map partitions the endpoints. It combines probabilities
+after the squared moduli have been formed. -/
+def classOdds (label : Fin m → Fin t) (k : Fin t) : ℝ :=
+  ∑ j with label j = k, odds g A j
+
+theorem classOdds_pos_iff (label : Fin m → Fin t) (k : Fin t) :
+    0 &lt; classOdds g A label k ↔
+      ∃ j, label j = k ∧ Pass (g j) ∧ (∑ i, A j i) ≠ 0 := by
+  unfold classOdds
+  rw [Finset.sum_pos_iff_of_nonneg (fun j _ =&gt; odds_nonneg g A j)]
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, odds_pos_iff]
+
+theorem sum_classOdds (label : Fin m → Fin t) (h : 0 &lt; normalizer g A) :
+    ∑ k, classOdds g A label k = 1 :=
+  (Finset.sum_fiberwise Finset.univ label (odds g A)).trans (sum_odds g A h)
+
+/-- The selector is an input. One supported label updates the whole wave. -/
+structure Draw where
+  current : Wave
+  common : ∀ j, (g j).pre = current
+  chosen : Fin m
+  supported : 0 &lt; weight g A chosen
+
+def Draw.next (d : Draw g A) : Wave := (g d.chosen).post
+
+theorem selected_support (d : Draw g A) :
+    0 &lt; normalizer g A ∧ 0 &lt; odds g A d.chosen ∧ Pass (g d.chosen) ∧
+      (∃ i, A d.chosen i ≠ 0) ∧
+      (g d.chosen).rule.total (d.next g A) = (g d.chosen).rule.total d.current := by
+  obtain ⟨hp, ha⟩ := (weight_pos_iff g A d.chosen).1 d.supported
+  have ho := (odds_pos_iff g A d.chosen).2 ⟨hp, ha⟩
+  refine ⟨normalizer_pos g A d.chosen hp ha, ho, hp,
+    exists_route_of_odds_pos g A d.chosen ho, ?_⟩
+  rw [← d.common d.chosen]
+  exact hp.balanced.1
+
+/-- The first pair can have two nonzero routes and still get zero probability
+in a normalized experiment. The second endpoint keeps the total positive. -/
+def cancellingRoutes (z : ℂ) : Fin 2 → Fin 2 → ℂ := ![![z, -z], ![1, 0]]
+
+theorem cancellation (gs : Fin 2 → Gates) (h : ∀ j, Pass (gs j)) (z : ℂ) (hz : z ≠ 0) :
+    0 &lt; normalizer gs (cancellingRoutes z) ∧
+    (∀ i, cancellingRoutes z 0 i ≠ 0) ∧
+    odds gs (cancellingRoutes z) 0 = 0 ∧ odds gs (cancellingRoutes z) 1 = 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact normalizer_pos _ _ 1 (h 1) (by simp [Fin.sum_univ_two, cancellingRoutes])
+  · intro i
+    fin_cases i &lt;;&gt; simp [cancellingRoutes, hz]
+  · simp [odds, weight, Fin.sum_univ_two, cancellingRoutes]
+  · simp [odds, normalizer, weight, Fin.sum_univ_two, cancellingRoutes, h]
+
+end DM
+
+end
+
+/- Channel -/
+/-! The two source entries are hypotheses on a response law. The four
+carrier names exhaust this model by construction. A laboratory can have
+many routes to one endpoint and can include a silent alternative. -/
+noncomputable section
+namespace DM
+open scoped Classical
+
+structure Source where
+  occupied : Wave
+  u : Base → ℂ
+  v : Base → ℂ
+  incident : Option Carrier
+
+def Source.wave (s : Source) : Wave :=
+  fun y =&gt; s.occupied y + (s.u y.1 + s.v y.1)
+
+def Source.interference (s : Source) : Base → ℂ := cross s.u s.v
+
+variable {n : ℕ} {g : Grid n}
+
+/-- The standing and receiving tests are supplied by the catalogue.
+Here a real, fixed profile has no constant part and has unit norm. -/
+structure Mode (g : Grid n) where
+  shape : Fibre → ℂ
+  realShape : ∀ ξ, (shape ξ).im = 0
+  balanced : Balanced g shape
+  unit : (∑ i, (g.wt i : ℂ) * star (shape (g.node i)) * shape (g.node i)) = 1
+
+def Mode.coeff (Y : Mode g) (w : Wave) (x : Base) : ℂ :=
+  project g Y.shape w x
+
+theorem Mode.no_base (Y : Mode g) (f : Base → ℂ) (x : Base) :
+    Y.coeff (Lifted f) x = 0 := project_lifted g Y.shape f x Y.balanced
+
+theorem Mode.self (Y : Mode g) (x : Base) :
+    Y.coeff (fun y =&gt; Y.shape y.2) x = 1 := Y.unit
+
+theorem Mode.source_coeff (Y : Mode g) (s : Source) (x : Base) :
+    Y.coeff s.wave x = Y.coeff s.occupied x := by
+  have h := Y.no_base (s.u + s.v) x
+  simp only [Mode.coeff, project, Lifted, Pi.add_apply] at h
+  simp only [Mode.coeff, project, Source.wave, mul_add, Finset.sum_add_distrib] at *
+  rw [h, add_zero]
+
+/-- One resolved receiver profile, one source analyser, two transfer columns.
+The index c is a carrier type. link can include the product along a relay.
+The catalogue supplies lengths, phase, delivery, and all permissions. -/
+structure Route (g : Grid n) where
+  fromPoint : Base
+  analyser : Mode g
+  carrier : Carrier
+  link : Carrier → ℂ
+  permitA : Carrier → Prop
+  permitB : Carrier → Prop
+  columnA : Carrier → Wave
+  columnB : Carrier → Wave
+
+/-- When the source is itself the incident carrier, the occupied mode
+can belong to the receiver. A matched incident wave uses its scalar
+projection. An untagged source enters A through an occupied mode. -/
+def meanAmp (g : Grid n) (w : Wave) (x : Base) : ℂ :=
+  ∑ i, (g.wt i : ℂ) * w (x,g.node i)
+
+theorem mean_lift (g : Grid n) (f : Base → ℂ) (x : Base) :
+    meanAmp g (Lifted f) x = f x := by
+  change (∑ i, (g.wt i : ℂ) * f x) = f x
+  rw [← Finset.sum_mul, ← Complex.ofReal_sum, g.unit, Complex.ofReal_one, one_mul]
+
+def Route.receiveInput (l : Route g) (s : Source) : ℂ :=
+  if s.incident = some l.carrier then meanAmp g s.wave l.fromPoint
+  else l.analyser.coeff s.wave l.fromPoint
+
+def Route.A (l : Route g) (s : Source) (Z : Mode g) (x : Base) : ℂ :=
+  if l.permitA l.carrier then
+    l.link l.carrier * Z.coeff (l.columnA l.carrier) x *
+      l.receiveInput s
+  else 0
+
+def Route.B (l : Route g) (s : Source) (Z : Mode g) (x : Base) : ℂ :=
+  if l.permitB l.carrier ∧ Temporary s.interference then
+    l.link l.carrier * Z.coeff (l.columnB l.carrier) x *
+      s.interference l.fromPoint
+  else 0
+
+/-- Matrix of the rank-one internal part, at the selected events.
+The weights enter at contraction, one per internal integration. -/
+def Route.kernel (l : Route g) (x : Base) : Matrix (Fin n) (Fin n) ℂ :=
+  Matrix.of fun i j =&gt;
+    l.columnA l.carrier (x, g.node i) * star (l.analyser.shape (g.node j))
+
+theorem Route.contract (l : Route g) (s : Source) (Z : Mode g) (x : Base) :
+    Z.coeff (l.columnA l.carrier) x * l.analyser.coeff s.wave l.fromPoint =
+    ∑ i, ∑ j, (g.wt i : ℂ) * star (Z.shape (g.node i)) *
+      l.kernel x i j * (g.wt j : ℂ) * s.wave (l.fromPoint,g.node j) := by
+  simp only [Mode.coeff, project, Route.kernel, Matrix.of_apply]
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun i _ =&gt; ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ =&gt; ?_
+  ring
+
+theorem Route.a_required (l : Route g) (s : Source) (Z : Mode g) (x : Base)
+    (h : l.A s Z x ≠ 0) :
+    l.permitA l.carrier ∧ l.link l.carrier ≠ 0 ∧
+    Z.coeff (l.columnA l.carrier) x ≠ 0 ∧
+    l.receiveInput s ≠ 0 := by
+  by_cases hp : l.permitA l.carrier
+  · simp only [Route.A, ite_eq_left hp] at h
+    exact ⟨hp, left_ne_zero_of_mul (left_ne_zero_of_mul h),
+      right_ne_zero_of_mul (left_ne_zero_of_mul h), right_ne_zero_of_mul h⟩
+  · exact (h (by simp [Route.A,hp])).elim
+
+theorem Route.b_required (l : Route g) (s : Source) (Z : Mode g) (x : Base)
+    (h : l.B s Z x ≠ 0) :
+    l.permitB l.carrier ∧ l.link l.carrier ≠ 0 ∧
+    Z.coeff (l.columnB l.carrier) x ≠ 0 ∧ Temporary s.interference ∧
+    s.interference l.fromPoint ≠ 0 := by
+  by_cases hp : l.permitB l.carrier ∧ Temporary s.interference
+  · simp only [Route.B, ite_eq_left hp] at h
+    exact ⟨hp.1, left_ne_zero_of_mul (left_ne_zero_of_mul h),
+      right_ne_zero_of_mul (left_ne_zero_of_mul h), hp.2, right_ne_zero_of_mul h⟩
+  · exact (h (by simp only [Route.B, ite_eq_right hp])).elim
+
+variable {m r : ℕ}
+
+/-- Complete orthogonal endpoints. The pre and post wave are read through
+the same receiver. The outcome gates must refer to the same initial state. -/
+structure Trial (g : Grid n) (m r : ℕ) where
+  gate : Fin m → Gates
+  common : ∀ i j, (gate i).pre = (gate j).pre
+  receiver : Mode g
+  atPoint : Base
+  ready : Prop
+  label : ℂ → ℕ
+  carried : Fin m → Bool
+  quiet : Fin m → Fin r → ℂ
+  route : Fin m → Fin r → Route g
+
+namespace Trial
+variable (T : Trial g m r) (s : Source) (j : Fin m)
+
+def partA : ℂ := ∑ i, (T.route j i).A s T.receiver T.atPoint
+def partB : ℂ := ∑ i, (T.route j i).B s T.receiver T.atPoint
+
+def amp (i : Fin r) : ℂ :=
+  if T.carried j then (T.route j i).A s T.receiver T.atPoint +
+    (T.route j i).B s T.receiver T.atPoint else T.quiet j i
+
+def changed : Prop :=
+  T.label (T.receiver.coeff (T.gate j).post T.atPoint) ≠
+    T.label (T.receiver.coeff (T.gate j).pre T.atPoint)
+
+def report : Prop := T.ready ∧ T.carried j = true ∧ T.changed j
+
+def supported : Prop := T.report j ∧ 0 &lt; odds T.gate (T.amp s) j
+
+/-- Activation tests, expressed entirely in unnormalized amplitudes. -/
+def testA : Prop := T.report j ∧ Pass (T.gate j) ∧ T.partA s j ≠ 0 ∧
+    T.partA s j ≠ -T.partB s j
+def testB : Prop := T.report j ∧ Pass (T.gate j) ∧ T.partB s j ≠ 0 ∧
+    T.partA s j ≠ -T.partB s j
+
+theorem carried_sum (h : T.carried j = true) :
+    ∑ i, T.amp s j i = T.partA s j + T.partB s j := by
+  simp only [amp, h, ite_true, Finset.sum_add_distrib, partA, partB]
+
+theorem supported_iff : T.supported s j ↔ T.testA s j ∨ T.testB s j := by
+  constructor
+  · rintro ⟨hr,hp⟩
+    obtain ⟨hg,ha⟩ := (odds_pos_iff T.gate (T.amp s) j).mp hp
+    rw [T.carried_sum s j hr.2.1] at ha
+    have hd : T.partA s j ≠ -T.partB s j := fun h =&gt; ha (by rw [h,neg_add_cancel])
+    by_cases a : T.partA s j = 0
+    · right
+      exact ⟨hr,hg,fun b =&gt; ha (by rw [a,b,add_zero]),hd⟩
+    · exact Or.inl ⟨hr,hg,a,hd⟩
+  · intro h
+    have H : T.report j ∧ Pass (T.gate j) ∧ T.partA s j ≠ -T.partB s j := by
+      rcases h with h|h &lt;;&gt; exact ⟨h.1,h.2.1,h.2.2.2⟩
+    refine ⟨H.1, (odds_pos_iff _ _ _).2 ⟨H.2.1, ?_⟩⟩
+    rw [T.carried_sum s j H.1.2.1]
+    exact fun hz =&gt; H.2.2 (eq_neg_of_add_eq_zero_left hz)
+
+theorem activeA (h : T.testA s j) :
+    ∃ i, (T.route j i).A s T.receiver T.atPoint ≠ 0 := by
+  by_contra! hn
+  exact h.2.2.1 (by simp [partA,hn])
+
+theorem activeB (h : T.testB s j) :
+    ∃ i, (T.route j i).B s T.receiver T.atPoint ≠ 0 := by
+  by_contra! hn
+  exact h.2.2.1 (by simp [partB,hn])
+
+theorem needs_internal (h : T.supported s j) :
+    T.changed j ∧ ∃ i, let l := T.route j i
+      l.link l.carrier ≠ 0 ∧
+      ((l.permitA l.carrier ∧ T.receiver.coeff (l.columnA l.carrier) T.atPoint ≠ 0 ∧
+        l.receiveInput s ≠ 0) ∨
+       (l.permitB l.carrier ∧ T.receiver.coeff (l.columnB l.carrier) T.atPoint ≠ 0 ∧
+        Temporary s.interference ∧ s.interference l.fromPoint ≠ 0)) := by
+  refine ⟨h.1.2.2, ?_⟩
+  rcases (T.supported_iff s j).mp h with a | b
+  · obtain ⟨i,hi⟩ := T.activeA s j a
+    obtain ⟨hp,hl,hz,hy⟩ := Route.a_required _ _ _ _ hi
+    exact ⟨i,hl,Or.inl ⟨hp,hz,hy⟩⟩
+  · obtain ⟨i,hi⟩ := T.activeB s j b
+    obtain ⟨hp,hl,hz,ht,hx⟩ := Route.b_required _ _ _ _ hi
+    exact ⟨i,hl,Or.inr ⟨hp,hz,ht,hx⟩⟩
+
+def Occurs (d : Draw T.gate (T.amp s)) : Prop := T.report d.chosen
+
+theorem observed_supported (d : Draw T.gate (T.amp s)) (h : T.Occurs s d) :
+    T.supported s d.chosen :=
+  ⟨h,(selected_support T.gate (T.amp s) d).2.1⟩
+
+end Trial
+end DM
+
+end
+
+/- Overlap -/
+/-! Finite quadrature for the separate packets in gravity §§5.2–5.3.
+The input waves already include their positions in the common reference chart.
+Internal sums sample the linked quotient. Spatial weights represent volumes. -/
+
+noncomputable section
+namespace DM
+variable {n m : ℕ}
+
+private theorem weighted_pos_iff (a b : Fin n → ℝ)
+    (ha : ∀ i, 0 &lt; a i) (hb : ∀ i, 0 ≤ b i) :
+    0 &lt; ∑ i, a i * b i ↔ ∃ i, 0 &lt; b i := by
+  rw [Finset.sum_pos_iff_of_nonneg (fun i _ =&gt; mul_nonneg (ha i).le (hb i))]
+  simp only [Finset.mem_univ, true_and]
+  exact exists_congr fun i =&gt; mul_pos_iff_of_pos_left (ha i)
+
+theorem density_nonneg (g : Grid n) (w : Wave) (x : Base) :
+    0 ≤ density g w x :=
+  Finset.sum_nonneg fun i _ =&gt; mul_nonneg (g.pos i).le (sq_nonneg _)
+
+theorem density_pos_iff (g : Grid n) (w : Wave) (x : Base) :
+    0 &lt; density g w x ↔ ∃ i, w (x, g.node i) ≠ 0 := by
+  unfold density
+  rw [weighted_pos_iff g.wt (fun i =&gt; ‖w (x, g.node i)‖ ^ 2) g.pos (fun _ =&gt; sq_nonneg _)]
+  simp [sq_pos_iff]
+
+theorem matter_iff (g : Grid n) (w : Wave) :
+    Matter g w ↔ ∃ x i, w (x, g.node i) ≠ 0 :=
+  exists_congr (density_pos_iff g w)
+
+theorem density_lifted (g : Grid n) (f : Base → ℂ) (x : Base) :
+    density g (Lifted f) x = ‖f x‖ ^ 2 := by
+  change (∑ i, g.wt i * ‖f x‖ ^ 2) = _
+  rw [← Finset.sum_mul, g.unit, one_mul]
+
+theorem density_factored (g : Grid n) (p : Fibre → ℂ) (f : Base → ℂ) (x : Base) :
+    density g (fun y =&gt; p y.2 * f y.1) x =
+      (∑ i, g.wt i * ‖p (g.node i)‖ ^ 2) * ‖f x‖ ^ 2 := by
+  simp only [density, norm_mul, mul_pow, Finset.sum_mul, mul_assoc]
+
+theorem matter_lifted_iff (g : Grid n) (f : Base → ℂ) :
+    Matter g (Lifted f) ↔ ∃ x, f x ≠ 0 := by
+  simp [Matter, density_lifted, sq_pos_iff]
+
+/-- Reference quadrature on a single spatial slice. -/
+structure Slice (m : ℕ) where
+  time : ℝ
+  node : Fin m → X3
+  vol : Fin m → ℝ
+  pos : ∀ i, 0 &lt; vol i
+
+def Slice.event (s : Slice m) (i : Fin m) : Base := (s.time, s.node i)
+
+/-- The normalization integral Q of one packet on this slice. -/
+def mass (g : Grid n) (s : Slice m) (w : Wave) : ℝ :=
+  ∑ i, s.vol i * density g w (s.event i)
+
+theorem mass_nonneg (g : Grid n) (s : Slice m) (w : Wave) :
+    0 ≤ mass g s w :=
+  Finset.sum_nonneg fun i _ =&gt; mul_nonneg (s.pos i).le (density_nonneg g w _)
+
+theorem mass_pos_iff (g : Grid n) (s : Slice m) (w : Wave) :
+    0 &lt; mass g s w ↔ ∃ i, 0 &lt; density g w (s.event i) :=
+  weighted_pos_iff s.vol _ s.pos (fun i =&gt; density_nonneg g w (s.event i))
+
+/-- Only the positive-mass case defines a normalized profile. -/
+def marginal (g : Grid n) (s : Slice m) (w : Wave) (i : Fin m) : ℝ :=
+  density g w (s.event i) / mass g s w
+
+theorem marginal_nonneg (g : Grid n) (s : Slice m) (w : Wave) (i : Fin m) :
+    0 ≤ marginal g s w i :=
+  div_nonneg (density_nonneg g w _) (mass_nonneg g s w)
+
+theorem marginal_unit (g : Grid n) (s : Slice m) (w : Wave)
+    (h : 0 &lt; mass g s w) : ∑ i, s.vol i * marginal g s w i = 1 := by
+  unfold marginal
+  simp_rw [← mul_div_assoc]
+  rw [← Finset.sum_div]
+  exact div_self h.ne&#x27;
+
+theorem marginal_pos_iff (g : Grid n) (s : Slice m) (w : Wave) (i : Fin m) :
+    0 &lt; marginal g s w i ↔ 0 &lt; density g w (s.event i) := by
+  constructor
+  · intro hi
+    by_contra! h
+    have hz := le_antisymm h (density_nonneg g w _)
+    simp [marginal, hz] at hi
+  · intro hi
+    exact div_pos hi ((mass_pos_iff g s w).2 ⟨i, hi⟩)
+
+/-- Product of separate marginals at the same spatial location. -/
+def overlap (g : Grid n) (s : Slice m) (u v : Wave) : ℝ :=
+  ∑ i, s.vol i * (marginal g s u i * marginal g s v i)
+
+theorem overlap_nonneg (g : Grid n) (s : Slice m) (u v : Wave) :
+    0 ≤ overlap g s u v :=
+  Finset.sum_nonneg fun i _ =&gt; mul_nonneg (s.pos i).le
+    (mul_nonneg (marginal_nonneg g s u i) (marginal_nonneg g s v i))
+
+theorem abs_overlap (g : Grid n) (s : Slice m) (u v : Wave) :
+    |overlap g s u v| = overlap g s u v :=
+  abs_of_nonneg (overlap_nonneg g s u v)
+
+theorem overlap_pos_iff (g : Grid n) (s : Slice m) (u v : Wave) :
+    0 &lt; overlap g s u v ↔
+      ∃ i, 0 &lt; density g u (s.event i) ∧ 0 &lt; density g v (s.event i) := by
+  unfold overlap
+  rw [weighted_pos_iff _ _ s.pos (fun i =&gt;
+    mul_nonneg (marginal_nonneg g s u i) (marginal_nonneg g s v i))]
+  refine exists_congr fun i =&gt; ?_
+  rw [← marginal_pos_iff, ← marginal_pos_iff, mul_pos_iff]
+  exact or_iff_left fun h =&gt; (not_lt_of_ge (marginal_nonneg g s u i)) h.1
+
+/-- Agreement is needed in space and time. The two internal samples may differ. -/
+theorem overlap_pos_iff_samples (g : Grid n) (s : Slice m) (u v : Wave) :
+    0 &lt; overlap g s u v ↔ ∃ i j k,
+      u (s.event i, g.node j) ≠ 0 ∧ v (s.event i, g.node k) ≠ 0 := by
+  simp only [overlap_pos_iff, density_pos_iff]
+  constructor
+  · rintro ⟨i, ⟨j, hj⟩, k, hk⟩
+    exact ⟨i, j, k, hj, hk⟩
+  · rintro ⟨i, j, k, hj, hk⟩
+    exact ⟨i, ⟨j, hj⟩, k, hk⟩
+
+theorem masses_pos_of_overlap (g : Grid n) (s : Slice m) (u v : Wave)
+    (h : 0 &lt; overlap g s u v) : 0 &lt; mass g s u ∧ 0 &lt; mass g s v := by
+  obtain ⟨i, hu, hv⟩ := (overlap_pos_iff g s u v).1 h
+  exact ⟨(mass_pos_iff g s u).2 ⟨i, hu⟩, (mass_pos_iff g s v).2 ⟨i, hv⟩⟩
+
+theorem overlap_pos_of_same_density (g : Grid n) (s : Slice m) (u v : Wave)
+    (hu : 0 &lt; mass g s u) (h : ∀ i, density g u (s.event i) = density g v (s.event i)) :
+    0 &lt; overlap g s u v := by
+  obtain ⟨i, hi⟩ := (mass_pos_iff g s u).1 hu
+  exact (overlap_pos_iff g s u v).2 ⟨i, hi, (h i) ▸ hi⟩
+
+theorem overlap_lifted_self_iff (g : Grid n) (s : Slice m) (f : Base → ℂ) :
+    0 &lt; overlap g s (Lifted f) (Lifted f) ↔ ∃ i, f (s.event i) ≠ 0 := by
+  simp [overlap_pos_iff, density_lifted, sq_pos_iff]
+
+/-- A lift and a packet with a different internal shape can share an envelope. -/
+theorem overlap_lifted_factored_iff (g : Grid n) (s : Slice m) (p : Fibre → ℂ)
+    (f : Base → ℂ) (hp : ∃ i, p (g.node i) ≠ 0) :
+    0 &lt; overlap g s (Lifted f) (fun y =&gt; p y.2 * f y.1) ↔ ∃ i, f (s.event i) ≠ 0 := by
+  rw [overlap_pos_iff_samples]
+  constructor
+  · rintro ⟨i, j, k, hi, _⟩
+    exact ⟨i, hi⟩
+  · rintro ⟨i, hi⟩
+    obtain ⟨j, hj⟩ := hp
+    exact ⟨i, j, j, hi, mul_ne_zero hj hi⟩
+
+/-- A uniform comparison packet gives exactly the reciprocal sampled volume. -/
+theorem overlap_uniform (g : Grid n) (s : Slice m) (w : Wave) (h : 0 &lt; mass g s w) :
+    overlap g s w (Lifted (fun _ =&gt; 1)) = (∑ i, s.vol i)⁻¹ := by
+  have hconst (i : Fin m) :
+      marginal g s (Lifted (fun _ =&gt; 1)) i = (∑ j, s.vol j)⁻¹ := by
+    simp [marginal, mass, density_lifted]
+  unfold overlap
+  simp_rw [hconst, ← mul_assoc]
+  rw [← Finset.sum_mul, marginal_unit g s w h, one_mul]
+
+/-- A one-node quadrature witnesses possible overlap at a sampled event. -/
+theorem matter_iff_overlap (g : Grid n) (w : Wave) :
+    Matter g w ↔ ∃ s : Slice 1, 0 &lt; overlap g s w (Lifted (fun _ =&gt; 1)) := by
+  constructor
+  · rintro ⟨x, hx⟩
+    let s : Slice 1 := ⟨x.1, fun _ =&gt; x.2, fun _ =&gt; 1, fun _ =&gt; zero_lt_one⟩
+    refine ⟨s, (overlap_pos_iff _ _ _ _).2 ⟨0, hx, ?_⟩⟩
+    simp [density_lifted]
+  · rintro ⟨s, hs⟩
+    obtain ⟨i, hi, _⟩ := (overlap_pos_iff _ _ _ _).1 hs
+    exact ⟨s.event i, hi⟩
+
+end DM
+
+end
+
+/- Continuum -/
+/-!
+# Separate packets on a common slice
+
+Gravity §§2.1, 5.2–5.3. The inner measure is supplied on the linked quotient
+itself. The spatial measure is a parameter (take volume for the reference chart).
+The mass below means the integral Q of the density, with no conversion to
+inertial mass. These formulas treat the separate-packet case only.
+
+Physical use requires integrable internal sections and finite spatial integrals.
+Theorems about positive support state the integrability hypotheses explicitly.
+Lean&#x27;s value zero for an undefined integral does not assign a missing input.
+-/
+
+noncomputable section
+namespace DM.Continuum
+open MeasureTheory
+open scoped ComplexConjugate
+
+variable {mF : MeasurableSpace Fibre} (ν : @Measure Fibre mF) (μ : Measure X3)
+
+def density (w : Wave) (x : Base) : ℝ :=
+  ∫ ξ, ‖w (x, ξ)‖ ^ 2 ∂ν
+
+def mass (w : Wave) (t : ℝ) : ℝ :=
+  ∫ z, density ν w (t, z) ∂μ
+
+def profile (w : Wave) (t : ℝ) (z : X3) : ℝ :=
+  density ν w (t, z) / mass ν μ w t
+
+def overlap (u v : Wave) (t : ℝ) (R : X3) : ℝ :=
+  ∫ z, profile ν μ u t z * profile ν μ v t (z - R) ∂μ
+
+def Matter (w : Wave) : Prop := ∃ t, 0 &lt; mass ν μ w t
+
+/-- A comparison with a distinct test function, with no admission or selection claim. -/
+def Potential (w : Wave) : Prop :=
+  ∃ (t : ℝ) (v : Wave) (R : X3), v ≠ w ∧ 0 &lt; overlap ν μ w v t R
+
+theorem density_nonneg (w : Wave) (x : Base) : 0 ≤ density ν w x :=
+  integral_nonneg fun _ =&gt; sq_nonneg _
+
+theorem density_pos_iff (w : Wave) (x : Base)
+    (h : Integrable (fun ξ =&gt; ‖w (x, ξ)‖ ^ 2) ν) :
+    0 &lt; density ν w x ↔ 0 &lt; ν {ξ | w (x, ξ) ≠ 0} := by
+  unfold density
+  rw [integral_pos_iff_support_of_nonneg (fun _ =&gt; sq_nonneg _) h]
+  simp [Function.support]
+
+theorem density_lifted [IsProbabilityMeasure ν] (f : Base → ℂ) (x : Base) :
+    density ν (Lifted f) x = ‖f x‖ ^ 2 := by
+  simp [density, Lifted]
+
+theorem mass_nonneg (w : Wave) (t : ℝ) : 0 ≤ mass ν μ w t :=
+  integral_nonneg fun z =&gt; density_nonneg ν w (t, z)
+
+theorem mass_pos_iff (w : Wave) (t : ℝ)
+    (h : Integrable (fun z =&gt; density ν w (t, z)) μ) :
+    0 &lt; mass ν μ w t ↔ 0 &lt; μ {z | 0 &lt; density ν w (t, z)} := by
+  unfold mass
+  rw [integral_pos_iff_support_of_nonneg (fun z =&gt; density_nonneg ν w (t, z)) h]
+  have he : Function.support (fun z =&gt; density ν w (t, z)) =
+      {z | 0 &lt; density ν w (t, z)} := by
+    ext z
+    exact (density_nonneg ν w (t, z)).lt_iff_ne&#x27;.symm
+  rw [he]
+
+/-- Both the spatial set and its contributing internal sections must be non-null. -/
+theorem mass_pos_iff_sections (w : Wave) (t : ℝ)
+    (hi : ∀ z, Integrable (fun ξ =&gt; ‖w ((t, z), ξ)‖ ^ 2) ν)
+    (hs : Integrable (fun z =&gt; density ν w (t, z)) μ) :
+    0 &lt; mass ν μ w t ↔ 0 &lt; μ {z | 0 &lt; ν {ξ | w ((t, z), ξ) ≠ 0}} := by
+  rw [mass_pos_iff ν μ w t hs]
+  simp_rw [fun z =&gt; density_pos_iff ν w (t, z) (hi z)]
+
+theorem profile_integral_eq_one (w : Wave) (t : ℝ) (h : 0 &lt; mass ν μ w t) :
+    ∫ z, profile ν μ w t z ∂μ = 1 := by
+  unfold profile
+  rw [integral_div]
+  exact div_self h.ne&#x27;
+
+theorem overlap_eq (u v : Wave) (t : ℝ) (R : X3) :
+    overlap ν μ u v t R =
+      (∫ z, density ν u (t, z) * density ν v (t, z - R) ∂μ) /
+        (mass ν μ u t * mass ν μ v t) := by
+  simp only [overlap, profile, div_mul_div_comm, integral_div]
+
+theorem overlap_nonneg (u v : Wave) (t : ℝ) (R : X3) :
+    0 ≤ overlap ν μ u v t R := by
+  rw [overlap_eq]
+  exact div_nonneg
+    (integral_nonneg fun z =&gt; mul_nonneg (density_nonneg ν u _) (density_nonneg ν v _))
+    (mul_nonneg (mass_nonneg ν μ u t) (mass_nonneg ν μ v t))
+
+theorem masses_pos_of_overlap (u v : Wave) (t : ℝ) (R : X3)
+    (h : 0 &lt; overlap ν μ u v t R) : 0 &lt; mass ν μ u t ∧ 0 &lt; mass ν μ v t := by
+  rw [overlap_eq] at h
+  constructor
+  · refine (mass_nonneg ν μ u t).lt_iff_ne&#x27;.mpr fun hz =&gt; ?_
+    simp [hz] at h
+  · refine (mass_nonneg ν μ v t).lt_iff_ne&#x27;.mpr fun hz =&gt; ?_
+    simp [hz] at h
+
+/-- The two internal supports can be different. Positive spatial densities
+must coincide on a non-null set after translating the second profile. -/
+theorem overlap_pos_iff (u v : Wave) (t : ℝ) (R : X3)
+    (hu : 0 &lt; mass ν μ u t) (hv : 0 &lt; mass ν μ v t)
+    (hp : Integrable (fun z =&gt; density ν u (t, z) * density ν v (t, z - R)) μ) :
+    0 &lt; overlap ν μ u v t R ↔
+      0 &lt; μ {z | 0 &lt; density ν u (t, z) ∧ 0 &lt; density ν v (t, z - R)} := by
+  rw [overlap_eq, div_pos_iff_of_pos_right (mul_pos hu hv),
+    integral_pos_iff_support_of_nonneg
+      (fun z =&gt; mul_nonneg (density_nonneg ν u (t, z)) (density_nonneg ν v (t, z - R))) hp]
+  have he : Function.support (fun z =&gt; density ν u (t, z) * density ν v (t, z - R)) =
+      {z | 0 &lt; density ν u (t, z) ∧ 0 &lt; density ν v (t, z - R)} := by
+    ext z
+    simp only [Function.mem_support, Set.mem_ofPred_eq, mul_ne_zero_iff,
+      (density_nonneg ν u (t, z)).lt_iff_ne&#x27;, (density_nonneg ν v (t, z - R)).lt_iff_ne&#x27;]
+  rw [he]
+
+/-- A second packet with the same profile can have positive overlap at a shared
+centre. This integral is not a self-contribution to the source sum of §5.5. -/
+theorem overlap_self_pos (w : Wave) (t : ℝ) (h : 0 &lt; mass ν μ w t)
+    (hp : Integrable (fun z =&gt; density ν w (t, z) ^ 2) μ) :
+    0 &lt; overlap ν μ w w t 0 := by
+  have hi : Integrable (fun z =&gt; density ν w (t, z)) μ :=
+    Integrable.of_integral_ne_zero h.ne&#x27;
+  rw [overlap_pos_iff ν μ w w t 0 h h (by simpa [sq] using hp)]
+  simpa using (mass_pos_iff ν μ w t hi).mp h
+
+/-! A bounded test density gives a partner even when the original density is
+only integrable. This construction serves as a mathematical witness. -/
+
+def bounded (a : ℝ) : ℝ := a / (1 + a)
+
+private theorem bounded_nonneg {a : ℝ} (ha : 0 ≤ a) : 0 ≤ bounded a :=
+  div_nonneg ha (by positivity)
+
+private theorem bounded_pos_iff {a : ℝ} (ha : 0 ≤ a) : 0 &lt; bounded a ↔ 0 &lt; a :=
+  div_pos_iff_of_pos_right (by positivity)
+
+private theorem bounded_le_one {a : ℝ} (ha : 0 ≤ a) : bounded a ≤ 1 :=
+  (div_le_iff₀ (by positivity : 0 &lt; 1 + a)).mpr (by linarith)
+
+private theorem bounded_lt {a : ℝ} (ha : 0 &lt; a) : bounded a &lt; a :=
+  (div_lt_iff₀ (by positivity : 0 &lt; 1 + a)).mpr (by nlinarith)
+
+private theorem bounded_integrable {f : X3 → ℝ} (hf : Integrable f μ)
+    (hn : ∀ z, 0 ≤ f z) : Integrable (fun z =&gt; bounded (f z)) μ := by
+  have hm := hf.aestronglyMeasurable
+  refine hf.mono_nonneg (hm.div₀ (aestronglyMeasurable_const.add hm))
+    (ae_of_all _ fun z =&gt; bounded_nonneg (hn z)) (ae_of_all _ fun z =&gt; ?_)
+  rcases (hn z).eq_or_lt with he | he
+  · simp [bounded, ← he]
+  · exact (bounded_lt he).le
+
+def partner (w : Wave) : Wave :=
+  Lifted fun x =&gt; (Real.sqrt (bounded (density ν w x)) : ℂ)
+
+theorem density_partner [IsProbabilityMeasure ν] (w : Wave) (x : Base) :
+    density ν (partner ν w) x = bounded (density ν w x) := by
+  rw [partner, density_lifted, Complex.norm_real, Real.norm_eq_abs, sq_abs,
+    Real.sq_sqrt (bounded_nonneg (density_nonneg ν w x))]
+
+theorem partner_overlap [IsProbabilityMeasure ν] (w : Wave) (t : ℝ)
+    (h : 0 &lt; mass ν μ w t) :
+    partner ν w ≠ w ∧ 0 &lt; overlap ν μ w (partner ν w) t 0 := by
+  have hn (z : X3) := density_nonneg ν w (t, z)
+  have hi : Integrable (fun z =&gt; density ν w (t, z)) μ :=
+    Integrable.of_integral_ne_zero h.ne&#x27;
+  have hs := (mass_pos_iff ν μ w t hi).mp h
+  have hbi := bounded_integrable μ hi hn
+  have hv : 0 &lt; mass ν μ (partner ν w) t := by
+    rw [mass_pos_iff ν μ _ t (by simpa only [density_partner] using hbi)]
+    simpa only [density_partner, fun z =&gt; bounded_pos_iff (hn z)] using hs
+  constructor
+  · obtain ⟨z, hz⟩ := exists_ne_zero_of_integral_ne_zero
+      (show (∫ z, density ν w (t, z) ∂μ) ≠ 0 from h.ne&#x27;)
+    intro he
+    have he&#x27; := density_partner ν w (t, z)
+    rw [he] at he&#x27;
+    exact (bounded_lt ((hn z).lt_iff_ne&#x27;.mpr hz)).ne he&#x27;.symm
+  · have hp := hi.mul_bdd hbi.aestronglyMeasurable
+      (ae_of_all μ fun z =&gt; show ‖bounded (density ν w (t, z))‖ ≤ 1 by
+        rw [Real.norm_eq_abs, abs_of_nonneg (bounded_nonneg (hn z))]
+        exact bounded_le_one (hn z))
+    rw [overlap_pos_iff ν μ _ _ t 0 h hv (by simpa only [sub_zero, density_partner] using hp)]
+    simpa only [sub_zero, density_partner, fun z =&gt; bounded_pos_iff (hn z), and_self] using hs
+
+theorem matter_iff_potential [IsProbabilityMeasure ν] (w : Wave) :
+    Matter ν μ w ↔ Potential ν μ w := by
+  constructor
+  · rintro ⟨t, ht⟩
+    exact ⟨t, partner ν w, 0, partner_overlap ν μ w t ht⟩
+  · rintro ⟨t, v, R, _, h⟩
+    exact ⟨t, (masses_pos_of_overlap ν μ w v t R h).1⟩
+
+/-! A supplied linear test of the internal profile. The balanced condition
+is a hypothesis on each test, independent of the overlap calculation. -/
+
+def Balanced (a : Fibre → ℂ) : Prop :=
+  Integrable a ν ∧ (∫ ξ, a ξ ∂ν) = 0
+
+def projection (a : Fibre → ℂ) (w : Wave) (x : Base) : ℂ :=
+  ∫ ξ, conj (a ξ) * w (x, ξ) ∂ν
+
+theorem projection_lifted (a : Fibre → ℂ) (f : Base → ℂ) (x : Base) :
+    projection ν a (Lifted f) x = conj (∫ ξ, a ξ ∂ν) * f x := by
+  simp only [projection, Lifted, integral_mul_const, integral_conj]
+
+theorem projection_lifted_eq_zero (a : Fibre → ℂ) (ha : Balanced ν a)
+    (f : Base → ℂ) (x : Base) : projection ν a (Lifted f) x = 0 := by
+  rw [projection_lifted, ha.2, map_zero, zero_mul]
+
+theorem projection_constant [IsProbabilityMeasure ν] (f : Base → ℂ) (x : Base) :
+    projection ν (fun _ =&gt; 1) (Lifted f) x = f x := by
+  simp [projection_lifted]
+
+/-- All supplied balanced linear tests vanish while positive slice mass still
+allows a positive overlap. A carrier&#x27;s coupling to these tests is extra input. -/
+theorem lifted_tests_and_overlap [IsProbabilityMeasure ν] (f : Base → ℂ)
+    (hm : Matter ν μ (Lifted f)) (a : Carrier → Base → Fibre → ℂ)
+    (ha : ∀ c x, Balanced ν (a c x)) :
+    (∀ c x, projection ν (a c x) (Lifted f) x = 0) ∧ Potential ν μ (Lifted f) :=
+  ⟨fun c x =&gt; projection_lifted_eq_zero ν _ (ha c x) f x, (matter_iff_potential ν μ _).mp hm⟩
+
+end DM.Continuum
+
+end
+
+/- Dark -/
+/-! An experiment catalogue is a physical input. A dark classification
+always names its catalogue. Different menus can have different finite sizes. -/
+noncomputable section
+namespace DM
+open MeasureTheory
+
+variable {n : ℕ} {g : Grid n}
+
+abbrev Catalogue (g : Grid n) := (m r : ℕ) → Trial g m r → Source → Prop
+
+def Direct (C : Catalogue g) (s : Source) : Prop :=
+  ∃ (m r : ℕ) (T : Trial g m r), C m r T s ∧ ∃ j, T.supported s j
+
+def ViaA (C : Catalogue g) (s : Source) : Prop :=
+  ∃ (m r : ℕ) (T : Trial g m r), C m r T s ∧ ∃ j, T.testA s j
+
+def ViaB (C : Catalogue g) (s : Source) : Prop :=
+  ∃ (m r : ℕ) (T : Trial g m r), C m r T s ∧ ∃ j, T.testB s j
+
+theorem two_routes (C : Catalogue g) (s : Source) :
+    Direct C s ↔ ViaA C s ∨ ViaB C s := by
+  constructor
+  · rintro ⟨m,r,T,hT,j,hj⟩
+    rcases (T.supported_iff s j).1 hj with ha|hb
+    · exact Or.inl ⟨m,r,T,hT,j,ha⟩
+    · exact Or.inr ⟨m,r,T,hT,j,hb⟩
+  · rintro (⟨m,r,T,hT,j,ha⟩ | ⟨m,r,T,hT,j,hb⟩)
+    · exact ⟨m,r,T,hT,j,(T.supported_iff s j).2 (Or.inl ha)⟩
+    · exact ⟨m,r,T,hT,j,(T.supported_iff s j).2 (Or.inr hb)⟩
+
+/-- A positive direct report needs an actual variation on the linked fibre. -/
+theorem receiver_required {C : Catalogue g} {s : Source} (hd : Direct C s) :
+    ∃ (m r : ℕ) (T : Trial g m r), C m r T s ∧
+    ∃ (j : Fin m) (i : Fin r), T.supported s j ∧
+    let l := T.route j i
+    let c := l.carrier
+    l.link c ≠ 0 ∧ T.changed j ∧
+    ((l.permitA c ∧ ∃ a b, l.columnA c (T.atPoint,a) ≠ l.columnA c (T.atPoint,b)) ∨
+     (l.permitB c ∧ Temporary s.interference ∧
+       ∃ a b, l.columnB c (T.atPoint,a) ≠ l.columnB c (T.atPoint,b))) := by
+  obtain ⟨m,r,T,hT,j,hj⟩ := hd
+  obtain ⟨hc,i,hl,hor⟩ := T.needs_internal s j hj
+  refine ⟨m,r,T,hT,j,i,hj,hl,hc,?_⟩
+  rcases hor with ⟨hp,hz,_⟩|⟨hp,hz,ht,_⟩
+  · exact Or.inl ⟨hp,project_ne_requires_variation _ _ _ _ T.receiver.balanced hz⟩
+  · exact Or.inr ⟨hp,ht,project_ne_requires_variation _ _ _ _ T.receiver.balanced hz⟩
+
+/-- For an ordinary source, a direct response needs internal variation
+or a nonzero transient cross term. The source may itself be a carrier.
+These raw source-side opportunities alone need not suffice. -/
+theorem source_required {C : Catalogue g} {s : Source} (hd : Direct C s)
+    (ordinary : s.incident = none) :
+    (∃ (x : Base) (a b : Fibre), s.wave (x,a) ≠ s.wave (x,b)) ∨
+    (Temporary s.interference ∧ ∃ x, s.interference x ≠ 0) := by
+  obtain ⟨m,r,T,_,j,hj⟩ := hd
+  obtain ⟨_,i,_,hor⟩ := T.needs_internal s j hj
+  rcases hor with ⟨_,_,hy⟩|⟨_,_,ht,hx⟩
+  · left
+    let l := T.route j i
+    have H : l.analyser.coeff s.wave l.fromPoint ≠ 0 := by
+      simpa only [Route.receiveInput, ordinary, reduceCtorEq, ite_false] using hy
+    exact ⟨l.fromPoint, project_ne_requires_variation _ _ _ _ l.analyser.balanced H⟩
+  · exact Or.inr ⟨ht,_,hx⟩
+
+def material (g : Grid n) : Set Source := {s | Matter g s.wave}
+def observable (C : Catalogue g) : Set Source := {s | s ∈ material g ∧ Direct C s}
+def channelA (C : Catalogue g) : Set Source := {s | s ∈ material g ∧ ViaA C s}
+def channelB (C : Catalogue g) : Set Source := {s | s ∈ material g ∧ ViaB C s}
+def dark (C : Catalogue g) : Set Source := material g \ (channelA C ∪ channelB C)
+
+theorem observable_union (C : Catalogue g) : observable C = channelA C ∪ channelB C := by
+  ext s
+  change (_ ∧ Direct C s) ↔ (_ ∧ ViaA C s) ∨ (_ ∧ ViaB C s)
+  rw [two_routes, and_or_left]
+
+theorem dark_iff (C : Catalogue g) (s : Source) :
+    s ∈ dark C ↔ Matter g s.wave ∧ ¬ Direct C s := by
+  unfold dark
+  rw [← observable_union]
+  change Matter g s.wave ∧ ¬ (Matter g s.wave ∧ Direct C s) ↔ _
+  tauto
+
+theorem partition (C : Catalogue g) :
+    observable C ∪ dark C = material g ∧ Disjoint (observable C) (dark C) := by
+  constructor
+  · ext s
+    rw [Set.mem_union, dark_iff]
+    change (Matter g s.wave ∧ Direct C s) ∨ _ ↔ Matter g s.wave
+    tauto
+  · rw [Set.disjoint_left]
+    exact fun s ho hd =&gt; ((dark_iff C s).mp hd).2 ho.2
+
+theorem no_direct_draw {C : Catalogue g} {s : Source} (hd : s ∈ dark C)
+    {m r : ℕ} {T : Trial g m r} (hT : C m r T s) (d : Draw T.gate (T.amp s)) :
+    ¬ T.Occurs s d := by
+  intro ho
+  exact ((dark_iff C s).mp hd).2
+    ⟨m,r,T,hT,d.chosen,T.observed_supported s d ho⟩
+
+theorem catalogue_mono {C D : Catalogue g}
+    (more : ∀ m r T s, C m r T s → D m r T s) : dark D ⊆ dark C := by
+  intro s h
+  have hd := (dark_iff D s).1 h
+  refine (dark_iff C s).2 ⟨hd.1,?_⟩
+  rintro ⟨m,r,T,hT,j,hj⟩
+  exact hd.2 ⟨m,r,T,more _ _ _ _ hT,j,hj⟩
+
+/-- Transport the result to an independently named physical response test.
+Completeness and soundness refer to direct reports with background fixed. -/
+theorem physical_iff (C : Catalogue g) (hit : Source → Prop)
+    (complete : ∀ s, s ∈ material g → hit s → Direct C s)
+    (sound : ∀ s, s ∈ material g → Direct C s → hit s) (s : Source) :
+    s ∈ dark C ↔ s ∈ material g ∧ ¬ hit s := by
+  rw [dark_iff]
+  exact ⟨fun h =&gt; ⟨h.1,fun ho =&gt; h.2 (complete s h.1 ho)⟩,
+    fun h =&gt; ⟨h.1,fun hd =&gt; h.2 (sound s h.1 hd)⟩⟩
+
+/-- Main finite chain. Overlap is with a trial packet on a chosen slice. -/
+theorem dark_chain (C : Catalogue g) (s : Source) :
+    s ∈ dark C ↔
+    (∃ b : Slice 1, 0 &lt; overlap g b s.wave (Lifted (fun _ =&gt; 1))) ∧ ¬ Direct C s := by
+  rw [dark_iff, matter_iff_overlap]
+
+/-- A continuum support test for the same catalogue of finite responses.
+The matter test here is integrated, rather than inferred from samples. -/
+theorem continuous_support {mF : MeasurableSpace Fibre} (ν : @Measure Fibre mF)
+    [IsProbabilityMeasure ν] (μ : Measure X3) (C : Catalogue g) (s : Source) :
+    (Continuum.Matter ν μ s.wave ∧ ¬ (ViaA C s ∨ ViaB C s)) ↔
+    Continuum.Potential ν μ s.wave ∧ ¬ Direct C s := by
+  rw [Continuum.matter_iff_potential, two_routes]
+
+end DM
+
+end
+
+/- Bias -/
+/-! Two admitted alternatives under the additive volume proposal
+of gravity §§5.5–6. The labels are positions in the reference chart. -/
+
+noncomputable section
+namespace DM.Bias
+
+def sites : Slice 2 where
+  time := 0
+  node := ![![1, 0, 0], ![-1, 0, 0]]
+  vol := fun _ =&gt; 1
+  pos := fun _ =&gt; zero_lt_one
+
+/-- The same compact spatial envelope translated to either centre. -/
+def envelope (a : ℝ) (x : Base) : ℂ :=
+  ((max 0 (1 - |x.2 0 - a|) * max 0 (1 - |x.2 1|) * max 0 (1 - |x.2 2|) : ℝ) : ℂ)
+
+def f : Base → ℂ := envelope 1
+
+theorem f_nonzero : ∃ x, f x ≠ 0 := by
+  exact ⟨sites.event 0, by norm_num [f, envelope, sites, Slice.event, max_def]⟩
+
+def probe (i : Fin 2) : Wave :=
+  fun y =&gt; profile y.2 * envelope (sites.node i 0) y.1
+
+theorem density_probe (i : Fin 2) (x : Base) :
+    density pairGrid (probe i) x = ‖envelope (sites.node i 0) x‖ ^ 2 := by
+  have hu : (∑ j, pairGrid.wt j * ‖profile (pairGrid.node j)‖ ^ 2) = 1 := by
+    rw [Fin.sum_univ_two, profile_pos, profile_neg]
+    norm_num [pairGrid]
+  unfold probe
+  rw [density_factored, hu, one_mul]
+
+theorem unit_masses :
+    mass pairGrid sites (Lifted f) = 1 ∧ ∀ i, mass pairGrid sites (probe i) = 1 := by
+  constructor
+  · norm_num [mass, Fin.sum_univ_two, density_lifted, f, envelope, sites, Slice.event, max_def]
+  · intro i
+    fin_cases i &lt;;&gt;
+      norm_num [mass, Fin.sum_univ_two, density_probe, envelope, sites, Slice.event, max_def]
+
+def S (i : Fin 2) : ℝ := overlap pairGrid sites (probe i) (Lifted f)
+
+theorem overlaps : S 0 = 1 ∧ S 1 = 0 := by
+  unfold S overlap marginal
+  simp only [unit_masses.1, unit_masses.2, div_one, Fin.sum_univ_two,
+    density_lifted, density_probe]
+  norm_num [f, envelope, sites, Slice.event, max_def]
+
+def volume (η : ℝ) (i : Fin 2) : ℝ := 1 + η * S i
+
+/-- Integrating the probe against the proposed local ratio gives the overlap factor. -/
+theorem volume_identity (η : ℝ) (i : Fin 2) :
+    (∑ j, sites.vol j * (marginal pairGrid sites (probe i) j *
+      (1 + η * marginal pairGrid sites (Lifted f) j))) = volume η i := by
+  have h : 0 &lt; mass pairGrid sites (probe i) := by rw [unit_masses.2 i]; exact zero_lt_one
+  calc
+    _ = (∑ j, sites.vol j * marginal pairGrid sites (probe i) j) + η * S i := by
+      rw [S, overlap, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ =&gt; by ring
+    _ = _ := by rw [marginal_unit _ _ _ h]; rfl
+
+/-- Both reference weights are set to one. The volume coefficient is one
+in the chosen volume unit. -/
+def q (_ : Fin 2) : ℝ := 1
+def share (i : Fin 2) : ℝ := q i / ∑ j, q j
+def normalizer : ℝ := ∑ i, share i * volume 1 i
+def odds (i : Fin 2) : ℝ := share i * volume 1 i / normalizer
+def mean : ℝ := ∑ i, odds i * sites.node i 0
+
+theorem reference :
+    (∑ i, q i) = 2 ∧ (∑ i, share i * sites.node i 0) = 0 ∧ normalizer = 3 / 2 := by
+  norm_num [Fin.sum_univ_two, q, share, sites, normalizer, volume, overlaps.1, overlaps.2]
+
+/-- A conditional mean position with the admission decisions held fixed. -/
+theorem bias :
+    S 0 = 1 ∧ S 1 = 0 ∧ odds 0 = 2 / 3 ∧ odds 1 = 1 / 3 ∧ mean = 1 / 3 := by
+  norm_num [mean, Fin.sum_univ_two, odds, volume, share, q, reference.2.2,
+    overlaps.1, overlaps.2, sites]
+
+end DM.Bias
+
+end
+
+/- Examples -/
+/-! Finite demonstrations on the genuine quotient. These data specify a
+response test. They are not claims about a particular particle population. -/
+noncomputable section
+namespace DM.Demo
+open scoped Classical
+
+def analyser : Mode pairGrid :=
+  ⟨profile, profile_real, profile_balanced, profile_unit⟩
+
+def origin : Base := (0,0)
+def site : Point := (origin,pairGrid.node 0)
+def flat : Wave := Lifted fun _ =&gt; 1
+def striped : Wave := fun y =&gt; profile y.2
+def single : Source := ⟨0,fun _ =&gt; 1,0,none⟩
+def photon : Source := ⟨0,fun _ =&gt; 1,0,some .photon⟩
+def boundMode : Source := ⟨striped,0,0,none⟩
+def encounter : Source := ⟨0,pulse 1,pulse (-1),none⟩
+def reassembled : Source := ⟨0,pulse 1 + pulse (-1),0,none⟩
+
+theorem single_total : single.wave = flat := by
+  funext y
+  simp [single, Source.wave,flat,Lifted]
+
+theorem same_total : reassembled.wave = encounter.wave := by
+  funext y
+  simp [Source.wave, reassembled, encounter]
+
+theorem no_cross_dark {n : ℕ} {g : Grid n} (C : Catalogue g)
+    (f : Base → ℂ) (hf : ∃ x, f x ≠ 0) : (⟨0,f,0,none⟩ : Source) ∈ dark C := by
+  apply (dark_iff _ _).2
+  constructor
+  · have hw : (⟨0,f,0,none⟩ : Source).wave = Lifted f := by
+      funext y
+      simp [Source.wave,Lifted]
+    rw [hw,matter_lifted_iff]
+    exact hf
+  · intro hd
+    rcases source_required hd rfl with ⟨x,a,b,h⟩|⟨_,x,h⟩
+    · exact h rfl
+    · exact h (by simp [Source.interference,cross])
+
+theorem single_dark {n : ℕ} {g : Grid n} (C : Catalogue g) : single ∈ dark C :=
+  no_cross_dark C _ ⟨origin,one_ne_zero⟩
+
+theorem no_split_dark (C : Catalogue pairGrid) : reassembled ∈ dark C := by
+  apply no_cross_dark
+  exact ⟨origin,by norm_num [origin,pulse,tent]⟩
+
+def slice : Slice 1 := ⟨0, fun _ =&gt; 0, fun _ =&gt; 1, fun _ =&gt; zero_lt_one⟩
+
+theorem dark_with_standing_overlap (C : Catalogue pairGrid) :
+    single ∈ dark C ∧ 0 &lt; overlap pairGrid slice single.wave striped := by
+  refine ⟨single_dark C, ?_⟩
+  rw [single_total, overlap_pos_iff_samples]
+  exact ⟨0,0,0,one_ne_zero,show profile (pairGrid.node 0) ≠ 0 by rw [profile_pos]; exact one_ne_zero⟩
+
+def transfer (c : Carrier) (b : Wave) : Route pairGrid where
+  fromPoint := origin
+  analyser := analyser
+  carrier := c
+  link := fun _ =&gt; 1
+  permitA := fun _ =&gt; True
+  permitB := fun _ =&gt; True
+  columnA := fun _ =&gt; striped
+  columnB := fun _ =&gt; b
+
+def destination (j : Fin 2) : Wave := if j = 0 then flat else standing 1
+def gateAt (j : Fin 2) := sampleChange (standing 1) (destination j) site
+
+theorem allPass (j : Fin 2) : Pass (gateAt j) := by
+  have hs : standing 1 site = 1 := (standing_initial 1 0 _).trans profile_pos
+  apply sampleChange_pass
+  · unfold destination
+    split
+    · exact hs
+    · rfl
+  · rw [hs,norm_one]
+
+def menu (c : Carrier) (b : Wave) : Trial pairGrid 2 1 where
+  gate := gateAt
+  common := fun _ _ =&gt; rfl
+  receiver := analyser
+  atPoint := origin
+  ready := True
+  label := fun z =&gt; if z = 0 then 0 else 1
+  carried := fun j =&gt; decide (j = 0)
+  quiet := fun _ _ =&gt; 1
+  route := fun _ _ =&gt; transfer c b
+
+theorem proj_flat : analyser.coeff flat origin = 0 :=
+  analyser.no_base (fun _ =&gt; 1) origin
+theorem proj_striped : analyser.coeff striped origin = 1 := analyser.self origin
+theorem proj_initial : analyser.coeff (standing 1) origin = 1 := by
+  unfold Mode.coeff project
+  simp only [origin, standing_initial]
+  exact profile_unit
+
+theorem hit_label (c : Carrier) (b : Wave) : (menu c b).report 0 := by
+  refine ⟨trivial,rfl,?_⟩
+  change (if analyser.coeff flat origin = 0 then (0:ℕ) else 1) ≠
+    (if analyser.coeff (standing 1) origin = 0 then 0 else 1)
+  rw [proj_flat, proj_initial]
+  simp
+
+theorem quiet_is_not_hit (c : Carrier) (b : Wave) : ¬(menu c b).report 1 :=
+  fun h =&gt; Bool.false_ne_true h.2.1
+
+theorem hit_sum (c : Carrier) (b : Wave) (s : Source) :
+    (∑ i, (menu c b).amp s 0 i) =
+    (if s.incident = some c then meanAmp pairGrid s.wave origin
+     else analyser.coeff s.occupied origin) +
+      (if Temporary s.interference then analyser.coeff b origin * s.interference origin else 0) := by
+  rw [Fin.sum_univ_one]
+  change (transfer c b).A s analyser origin + (transfer c b).B s analyser origin = _
+  simp only [Route.A,Route.B,Route.receiveInput,transfer,ite_true,true_and,proj_striped,one_mul,Mode.source_coeff]
+
+theorem hit_odds (c : Carrier) (b : Wave) (s : Source) (z : ℂ)
+    (hz : (∑ i, (menu c b).amp s 0 i) = z) :
+    odds (menu c b).gate ((menu c b).amp s) 0 = ‖z‖ ^ 2 / (‖z‖ ^ 2 + 1) := by
+  have hpass : ∀ j, Pass ((menu c b).gate j) := allPass
+  have hq : (∑ i, (menu c b).amp s 1 i) = 1 := by rw [Fin.sum_univ_one]; rfl
+  unfold odds normalizer
+  rw [Fin.sum_univ_two]
+  simp only [weight, hpass, ite_true,hz,hq,norm_one,one_pow]
+
+theorem typeA (c : Carrier) :
+    odds (menu c striped).gate ((menu c striped).amp boundMode) 0 = 1/2 := by
+  have h : (∑ i, (menu c striped).amp boundMode 0 i) = 1 := by
+    rw [hit_sum]
+    have h0 : boundMode.interference origin = 0 := by
+      simp [Source.interference,boundMode,cross]
+    have hz : analyser.coeff boundMode.occupied origin = 1 := proj_striped
+    have hi : boundMode.incident = none := rfl
+    simp [h0,hz,hi]
+  rw [hit_odds _ _ _ _ h]
+  norm_num
+
+theorem encounter_cross : encounter.interference origin = 2 := by
+  norm_num [Source.interference,encounter,cross,origin,pulse,tent]
+
+theorem encounter_zero : analyser.coeff encounter.occupied origin = 0 :=
+  analyser.no_base (fun _ =&gt; 0) origin
+
+theorem typeB (c : Carrier) :
+    odds (menu c striped).gate ((menu c striped).amp encounter) 0 = 4/5 := by
+  have h : (∑ i, (menu c striped).amp encounter 0 i) = 2 := by
+    rw [hit_sum, ite_eq_right (show encounter.incident ≠ some c from nofun), encounter_zero, ite_eq_left (show Temporary encounter.interference from
+      temporary_pulse_cross), proj_striped, encounter_cross]
+    ring
+  rw [hit_odds _ _ _ _ h]
+  norm_num
+
+theorem flat_no_hit (c : Carrier) :
+    odds (menu c flat).gate ((menu c flat).amp encounter) 0 = 0 := by
+  have h : (∑ i, (menu c flat).amp encounter 0 i) = 0 := by
+    rw [hit_sum,ite_eq_right (show encounter.incident ≠ some c from nofun),encounter_zero,proj_flat]
+    simp
+  rw [hit_odds _ _ _ _ h]
+  simp
+
+theorem quiet_can_be_selected (c : Carrier) :
+    ∃ d : Draw (menu c striped).gate ((menu c striped).amp encounter),
+      ¬ (menu c striped).Occurs encounter d := by
+  have h : 0 &lt; weight (menu c striped).gate ((menu c striped).amp encounter) 1 := by
+    apply (weight_pos_iff _ _ _).2
+    refine ⟨allPass 1,?_⟩
+    rw [Fin.sum_univ_one]
+    exact one_ne_zero
+  exact ⟨⟨standing 1,fun _ =&gt; rfl,1,h⟩,quiet_is_not_hit c striped⟩
+
+/-- A pure incident carrier can excite an existing receiver. Removing
+its identity from the input cannot be justified by its flat profile. -/
+theorem photon_response :
+    photon.wave = single.wave ∧
+    odds (menu .photon striped).gate ((menu .photon striped).amp photon) 0 = 1/2 := by
+  refine ⟨rfl,?_⟩
+  have h : (∑ i, (menu .photon striped).amp photon 0 i) = 1 := by
+    rw [hit_sum, ite_eq_left (show photon.incident = some .photon from rfl)]
+    have h0 : photon.interference origin = 0 := by
+      simp [Source.interference,photon,cross]
+    have hw : photon.wave = flat := single_total
+    simp [h0,hw,flat,mean_lift]
+  rw [hit_odds _ _ _ _ h]
+  norm_num
+
+def transientDrive : Wave := fun y =&gt; profile y.2 * encounter.interference y.1
+
+theorem transient_projection (x : Base) :
+    analyser.coeff transientDrive x = encounter.interference x := by
+  unfold Mode.coeff project transientDrive
+  simp only [← mul_assoc, ← Finset.sum_mul]
+  change analyser.coeff striped x * encounter.interference x = _
+  rw [show analyser.coeff striped x = 1 from analyser.self x,one_mul]
+
+theorem transient_mode :
+    Temporary (analyser.coeff transientDrive) ∧ analyser.coeff transientDrive origin = 2 := by
+  rw [show analyser.coeff transientDrive = encounter.interference from funext transient_projection]
+  exact ⟨temporary_pulse_cross,encounter_cross⟩
+
+theorem equal_total_different_response (c : Carrier) (C : Catalogue pairGrid)
+    (hc : C 2 1 (menu c striped) encounter) :
+    reassembled.wave = encounter.wave ∧ reassembled ∈ dark C ∧ encounter ∈ observable C := by
+  refine ⟨same_total,no_split_dark C,?_,?_⟩
+  · apply (matter_iff _ _).2
+    refine ⟨origin,0,?_⟩
+    norm_num [Source.wave,encounter,pulse,tent,origin]
+  · refine ⟨2,1,menu c striped,hc,0,hit_label c striped,?_⟩
+    rw [typeB]
+    norm_num
+
+end DM.Demo
+
+end
+
+/- Main -/
+/-! Main statements. The first is conditional on two-way agreement between
+the catalogue and a separately supplied law of direct responses, on admitted
+material inputs only. The second gives a nonempty mathematical example
+and a finite overlap bias under a specified volume rule. -/
+noncomputable section
+namespace DM
+open MeasureTheory
+
+variable {n : ℕ} {g : Grid n}
+
+def Pool (g : Grid n) (admission : Source → Prop) : Set Source :=
+  {s | admission s ∧ Matter g s.wave}
+
+def DarkPool (C : Catalogue g) (admission : Source → Prop) : Set Source :=
+  Pool g admission \ (channelA C ∪ channelB C)
+
+theorem full_chain (C : Catalogue g) (admission hit : Source → Prop)
+    (complete : ∀ s ∈ Pool g admission, hit s → Direct C s)
+    (sound : ∀ s ∈ Pool g admission, Direct C s → hit s) (s : Source) :
+    s ∈ DarkPool C admission ↔
+      admission s ∧ (∃ b : Slice 1, 0 &lt; overlap g b s.wave (Lifted (fun _ =&gt; 1))) ∧
+      ¬ hit s := by
+  rw [← matter_iff_overlap]
+  constructor
+  · intro h
+    have hs : s ∈ Pool g admission := h.1
+    have hd : s ∈ dark C := ⟨hs.2,h.2⟩
+    exact ⟨hs.1,hs.2,fun hhit =&gt; ((dark_iff _ _).mp hd).2 (complete s hs hhit)⟩
+  · rintro ⟨ha,hm,hn⟩
+    have hs : s ∈ Pool g admission := ⟨ha,hm⟩
+    have hd := (dark_iff C s).2 ⟨hm,fun hr =&gt; hn (sound s hs hr)⟩
+    exact ⟨hs,hd.2⟩
+
+theorem pool_partition (C : Catalogue g) (admission : Source → Prop) :
+    (Pool g admission ∩ observable C) ∪ DarkPool C admission = Pool g admission ∧
+      Disjoint (Pool g admission ∩ observable C) (DarkPool C admission) := by
+  unfold DarkPool
+  rw [← observable_union]
+  constructor
+  · ext s
+    simp only [Set.mem_union,Set.mem_inter_iff,Set.mem_sdiff]
+    tauto
+  · exact Set.disjoint_left.mpr (fun _ h₁ h₂ =&gt; h₂.2 h₁.2)
+
+/-- The exact missing condition if the independent data are only a wave:
+catalogue answers must be constant across every decomposition of that wave. -/
+def ByWave (C : Catalogue g) : Prop :=
+  ∃ test : Wave → Prop, ∀ s, Direct C s ↔ test s.wave
+
+theorem byWave_iff (C : Catalogue g) :
+    ByWave C ↔ ∀ s t : Source, s.wave = t.wave → (Direct C s ↔ Direct C t) := by
+  constructor
+  · rintro ⟨test,h⟩ s t he
+    rw [h s,h t,he]
+  · intro h
+    refine ⟨fun w =&gt; ∃ s : Source, s.wave = w ∧ Direct C s, fun s =&gt; ⟨?_,?_⟩⟩
+    · exact fun hd =&gt; ⟨s,rfl,hd⟩
+    · rintro ⟨t,he,ht⟩
+      exact (h t s he).1 ht
+
+namespace Demo
+
+def demoList : Catalogue pairGrid :=
+  fun _ _ T _ =&gt; ∃ c, HEq T (menu c striped)
+
+theorem split_matters : ¬ ByWave demoList := by
+  obtain ⟨hw,hd,ho⟩ := equal_total_different_response .photon demoList ⟨.photon,HEq.rfl⟩
+  intro h
+  exact ((dark_iff _ _).mp hd).2 (((byWave_iff _).1 h _ _ hw).2 ho.2)
+
+/-- A packet supported at the positive site, with no second path component
+and no tag identifying it as an incident carrier. -/
+def seed : Source := ⟨0,Bias.f,0,none⟩
+def seedPoint : Point := (Bias.sites.event 0,pairGrid.node 0)
+def admitsSample (s : Source) : Prop := Pass (sampleGate s.wave seedPoint)
+
+theorem seed_lift : seed.wave = Lifted Bias.f := by
+  funext x
+  simp [seed,Source.wave,Lifted]
+
+theorem seed_pass : admitsSample seed := by
+  apply sampleGate_pass
+  rw [seed_lift]
+  norm_num [Lifted,seedPoint,Bias.f,Bias.envelope,Bias.sites,Slice.event,max_def]
+
+theorem seed_dark (C : Catalogue pairGrid) : seed ∈ DarkPool C admitsSample := by
+  have hd : seed ∈ dark C := no_cross_dark C Bias.f Bias.f_nonzero
+  exact ⟨⟨seed_pass,hd.1⟩,hd.2⟩
+
+/-- Support and the gravity comparison use the same lifted source.
+The numerical odds additionally take both spatial alternatives as admitted,
+their base shares equal, and the volume coefficient as one in sample units. -/
+theorem dark_bias (C : Catalogue pairGrid) :
+    seed ∈ DarkPool C admitsSample ∧ ¬ Direct C seed ∧
+    overlap pairGrid Bias.sites (Bias.probe 0) seed.wave = 1 ∧
+    overlap pairGrid Bias.sites (Bias.probe 1) seed.wave = 0 ∧
+    Bias.odds 0 = 2/3 ∧ Bias.odds 1 = 1/3 ∧ Bias.mean = 1/3 := by
+  have hd : seed ∈ dark C := no_cross_dark C Bias.f Bias.f_nonzero
+  refine ⟨seed_dark C, ((dark_iff _ _).mp hd).2, ?_⟩
+  rw [seed_lift]
+  exact Bias.bias
+
+theorem nonempty_classes : (DarkPool demoList admitsSample).Nonempty ∧
+    (observable demoList).Nonempty :=
+  ⟨⟨seed,seed_dark _⟩, ⟨encounter,
+    (equal_total_different_response .photon demoList ⟨.photon,HEq.rfl⟩).2.2⟩⟩
+
+theorem admitted_pair :
+    seed ∈ DarkPool demoList admitsSample ∧
+    boundMode ∈ Pool pairGrid admitsSample ∩ observable demoList := by
+  have hv : boundMode.wave seedPoint = 1 := by
+    simp [boundMode,Source.wave,striped,seedPoint,profile_pos]
+  have a : admitsSample boundMode := sampleGate_pass _ _ (by rw [hv,norm_one])
+  have hm : Matter pairGrid boundMode.wave := by
+    apply (matter_iff _ _).2
+    exact ⟨Bias.sites.event 0,0,ne_of_eq_of_ne hv one_ne_zero⟩
+  refine ⟨seed_dark _, ⟨a,hm⟩,hm,2,1,menu .photon striped,
+      ⟨.photon,HEq.rfl⟩,0,hit_label _ _,?_⟩
+  rw [typeA]
+  norm_num
+
+theorem silent_selection (c : Carrier) :
+    ∃ d : Draw (menu c striped).gate ((menu c striped).amp seed),
+       ¬ (menu c striped).Occurs seed d := by
+  have h : 0 &lt; weight (menu c striped).gate ((menu c striped).amp seed) 1 := by
+    refine (weight_pos_iff _ _ _).2 ⟨allPass 1,?_⟩
+    rw [Fin.sum_univ_one]
+    exact one_ne_zero
+  exact ⟨⟨standing 1,fun _ =&gt; rfl,1,h⟩,quiet_is_not_hit c striped⟩
+
+end Demo
+end DM
+
+end
+
+/- Kernel dependency audit -/
+#print axioms Premise.Geometry.N9d_card
+#print axioms DM.linked
+#print axioms DM.profile_flip
+#print axioms DM.standing_harmonic_pair
+#print axioms DM.standing_fixed_node
+#print axioms DM.gram_quadratic
+#print axioms DM.temporary_pulse_cross
+#print axioms DM.project_cross
+#print axioms DM.Route.contract
+#print axioms DM.occupied_minimum
+#print axioms DM.Pass.at_rest
+#print axioms DM.odds_pos_iff
+#print axioms DM.classOdds_pos_iff
+#print axioms DM.selected_support
+#print axioms DM.cancellation
+#print axioms DM.Trial.supported_iff
+#print axioms DM.receiver_required
+#print axioms DM.source_required
+#print axioms DM.two_routes
+#print axioms DM.observable_union
+#print axioms DM.dark_iff
+#print axioms DM.partition
+#print axioms DM.catalogue_mono
+#print axioms DM.no_direct_draw
+#print axioms DM.physical_iff
+#print axioms DM.marginal_unit
+#print axioms DM.overlap_pos_iff
+#print axioms DM.dark_chain
+#print axioms DM.Continuum.overlap_pos_iff
+#print axioms DM.Continuum.matter_iff_potential
+#print axioms DM.Continuum.lifted_tests_and_overlap
+#print axioms DM.continuous_support
+#print axioms DM.full_chain
+#print axioms DM.pool_partition
+#print axioms DM.byWave_iff
+#print axioms DM.Demo.split_matters
+#print axioms DM.Demo.typeA
+#print axioms DM.Demo.typeB
+#print axioms DM.Demo.transient_mode
+#print axioms DM.Demo.flat_no_hit
+#print axioms DM.Demo.photon_response
+#print axioms DM.Demo.quiet_can_be_selected
+#print axioms DM.Bias.volume_identity
+#print axioms DM.Demo.dark_bias
+#print axioms DM.Demo.admitted_pair
+#print axioms DM.Demo.silent_selection</code></pre>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

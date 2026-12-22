@@ -37,6 +37,8 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 
 ## Section 1: Our Geometry
 
+### Narrative
+
 1.0. **A particle takes all possible paths: a guide to the geometry.** *Written by Chris:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html).
 
 1.1. **Where, when and what.** *Written by Chris:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
@@ -50,6 +52,16 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 1.5. **Gravity from overlaps: why does gravity grow stronger as two bodies approach, then fall to zero when their centres coincide?** *Research article:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html).
 
 1.6. **Granularity: which differences can a detector resolve?** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/granularity/granularity.html).
+
+### Math
+
+1.1. **The Geometry.** 16D Geometry: the numerical specification of where, when, charge, spin and color. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
+
+1.2. **Granularity.** Granularity: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html).
+
+1.3. **The Collapse.** The Collapse: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html).
+
+1.4. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
 
 ## Section 2: Internal Spaces
 
@@ -137,6 +149,8 @@ The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quar
 
 **Which numbers can we borrow?** Galaxy images and the microwave sky constrain the theory. Converting them to a cluster mass or a cosmic density uses additional equations. [Section 6.8](docs/bullet-cluster/bullet-cluster.html) keeps the reconstructed mass conditional. [Section 6.9](docs/dark-matter-abundance/dark-matter-abundance.html) uses the Planck fit as an example and explains what needs a new calculation.
 
+### Narrative
+
 6.0. **What crossed the Bullet Cluster?** The introductory guide. A guide to the geometry, from a silent receiver to a collision between two clusters of galaxies. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).
 
 6.1. **Curvature with no “what”** What must stay empty, and which receivers would have to remain silent? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html).
@@ -164,6 +178,14 @@ The calculation checks of Section 5 (Check-the-calculations.py): [docs/from-quar
 More in this section: [Waves that fit](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html) · [Three resonant frequencies](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html) · [A return through space and time](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html) · [Quantum tunnelling](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html) · [Black body radiation](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html) · [A larger internal space](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html)
 
 The calculations of Section 6 (the Python checks, the Lean files and their results): [references/dark-matter-checks/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/references/dark-matter-checks).
+
+### Math
+
+6.1. **Dark Matter.** Dark matter in 16D, overlap and direct observation: a conditional classification with a finite example and integral support test. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html).
+
+6.2. **Observation.** Observation in 16D: two routes to a standing wave. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html).
+
+6.3. **ObservationDark16D.lean.** The Lean source of 6.1 Dark Matter and 6.2 Observation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html).
 
 ## Section 7: Cosmology and the Big Bang
 
@@ -203,7 +225,15 @@ Read the open questions in two groups. [Redshift and curvature](https://chrisber
 
 The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/cosmology).
 
-## Section 8: The Yang–Mills mass gap
+## Section 8: Relativity
+
+8.1. **The Grain.** One more constraint: the grain changes its dimensions while preserving its action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html).
+
+8.2. **Special Relativity.** 16D metric, clock ratios, frame transformations, force simultaneity and complete energy readings. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html).
+
+8.3. **General Relativity.** 16D metric, curvature, clock ratios and wave propagation. Two independent rates recover the clock and volume. Includes a consistency test for correlated packets. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html).
+
+## The Yang–Mills mass gap (in Lean Proofs, 10.2)
 
 **Standing colour waves and the mass gap.** The first five parts are a 15-minute guide for a high school physics teacher. Part six links to the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
 
@@ -217,7 +247,7 @@ The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https
 
 ## Section 9: Constraints
 
-The 16D constraints, one page for each file, and one more constraint, The Grain.
+The 16D constraints, one page for each file.
 
 9.1. **16D-Constraints.html** 16D constraints on a complete packet and a single global update. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html).
 
@@ -227,29 +257,15 @@ The 16D constraints, one page for each file, and one more constraint, The Grain.
 
 9.4. **check_spec.py** Finite consistency checks for 16D-Constraints.json, for Python 3.10 or newer, standard library only. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/check-spec-py.html).
 
-9.5. **The Grain** One more constraint: the grain changes its dimensions while preserving its action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html).
-
 ## Section 10: Lean Proofs
 
-Gravity, dark matter and observation on the 16D geometry, The Mass Gap, the Schrödinger derivation, one page for what the proofs still take as given, and the three objects: the Geometry, Granularity and the Collapse. [The Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean).
+Gravity on the 16D geometry, The Mass Gap, and one page for what the proofs still take as given. [The Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean).
 
 10.1. **Gravity.** Gravity from the 16D overlap: joint modes, finite overlap, physical volume, collapse probabilities and motion of the wave centre. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
-10.2. **Dark Matter.** Dark matter in 16D, overlap and direct observation: a conditional classification with a finite example and integral support test. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html).
+10.2. **The Mass Gap.** Standing colour waves and the mass gap: a 15-minute guide, then the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
 
-10.3. **Observation.** Observation in 16D: two routes to a standing wave. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html).
-
-10.4. **The Mass Gap.** Standing colour waves and the mass gap: a 15-minute guide, then the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
-
-10.5. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
-
-10.6. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
-
-11.1. **The Geometry.** 16D Geometry: the numerical specification of where, when, charge, spin and color. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
-
-11.2. **Granularity.** Granularity: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html).
-
-11.3. **The Collapse.** The Collapse: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html).
+10.3. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
 
 ## Section 12: Tensors
 
@@ -282,6 +298,10 @@ When does an interaction become an observation? The proof chain, its four intera
 13.7. **Observation.lean.** The Lean source of the observation chain. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-lean.html).
 
 13.8. **Verification.txt.** Lean's run of Observation.lean and the axioms each of its 62 theorems depends on. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Verification.html).
+
+## Section 14: Thought Experiments
+
+14.1. **Start Here: All Energy Makes Gravity; Forces Set by Position Can't Wait.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html). Its check: [closed_box_check.py](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check.py) and [its output](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check_output.txt).
 
 ---
 

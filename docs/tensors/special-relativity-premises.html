@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Special Relativity: Premises</title>
+<meta name="description" content="What 8.1 Special Relativity takes as given: the real gaps first, then what is commonly accepted.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* a Lean file shown as its text (msg_2347) */
+pre.file{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre code{font:inherit}
+</style>
+<style>
+/* Section 6's pages 6.0, 6.4 and 6.5 (msg_2358 to msg_2360) */
+table.obj th{width:20%}
+p.set{font:16px/26px var(--serif);margin:4px 0 4px 18px}
+table.prem.rev td:first-child{width:24%}
+table.prem.rev td:nth-child(2){width:auto}
+td.names,p.names{font-size:13px;line-height:20px}
+/* msg_2363: the sorted lists on top, the closing details folded below */
+ol.gaps li,ul.gaps li{margin:0 0 12px}
+details.more{margin:36px 0 8px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>The Geometry of i</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">4</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">5</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 8: Relativity" aria-current="true">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 14: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 8: Relativity">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html">Section 8: Relativity</a>
+<ol>
+<li><span class="n">8.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-overview.html">Special Relativity: Overview</a></li>
+<li><span class="n">8.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html">Special Relativity</a></li>
+<li aria-current="page"><span class="n">8.1a</span><span class="t">Special Relativity: Premises</span></li>
+<li><span class="n">8.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html">General Relativity</a></li>
+<li><span class="n">8.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html">Intermediate frames</a></li>
+<li><span class="n">8.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html">The Causal Boundary</a></li>
+<li><span class="n">8.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html">A shared tick</a></li>
+<li><span class="n">8.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-geometry.html">Moving geometry</a></li>
+<li><span class="n">8.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html">The Grain</a></li>
+</ol></aside>
+<main>
+<header><p class="tag">Section 8 · Relativity · 8.1a</p>
+<h1>Special Relativity: Premises</h1>
+<p class="lead">What 8.1 Special Relativity takes as given, sorted by one question: has the problem been moved into a premise? Then how far Granularity and the Collapse close each gap. § numbers are the sections of 8.1. C2, C9 and the like are the premises on 1.5; C093, C200, C224, C236 and C270 are cards on his constraints page, not premises on 1.5.</p></header>
+
+<section>
+<h2>Short answer: partly</h2>
+<p><strong>Clocks.</strong> The results that come out the same in any choice of time slices come from 8.1's metric and C224: a moving clock, or one where f is lower, reads dτ = (f/γ)dt. They are for readers moving along x, y and z (gap 4) in one flat region (scope, below), and the two readers' shared action (§10.1) also uses C270 (gap 2).</p>
+<p><strong>Frames.</strong> The shorter moving rod, special relativity's rule for adding speeds, and the same light speed both ways also use 8.1 §5's choice of the moving reader's own time slices. On F0's shared slices they come out differently. On our reading, the Collapse names one set of shared slices; whose time they are is the gap that carries these results (gap 1). The other gaps sit in the Collapse's own premises or in what it still has to fix.</p>
+</section>
+
+<section>
+<h2>The real gap that carries the frame results</h2>
+<ol class="gaps">
+<li><strong>Which time slices are shared (§1, §5, §6). Closed in part.</strong> F0 has every force change act at once on the platform's slices, and 8.1 keeps them: “Every comparison must keep track of the same preferred slices and the same selected events.” §5 instead reads lengths and speeds on the moving reader's own slices. On the shared slices (§6.1: T<sub>s</sub> = T/γ, X<sub>s</sub> = X′) the same algebra gives: light moves at C/(1 + β) one way and C/(1 − β) the other, C there and back; a body moving at v on the platform moves at γ²(v − u); and the platform's rod keeps its rest length. (Exact algebra, checked twice.)
+<br><em>What the Collapse closes:</em> each collapse makes one choice for everything (C2) and moves every centre one step along a temporal coordinate j (C9). We read j as one time coordinate for the whole configuration, the ct of the Geometry's product (P1); 1.3 doesn't say so in other words. On that reading there is one set of shared slices, the ct slices.
+<br><em>Not yet understood:</em> whose time that coordinate is, that is, which observers' slices these are. Our notes on the Collapse list it as not fixed.
+<br><em>Where special relativity stops holding:</em> its premise is that no frame's time slices are special. That premise fails where the Collapse advances along one time coordinate (C9, on our reading), and, on M3,1, wherever parts at different places exchange momentum over a bounded interval (Document 5, E3: with only the bodies and light holding energy and momentum, its H1 and HOLD-P, for the exchanges of its classes T1, T★2, T★5 and T★6). Timing light there and back can't decide, since it gives C either way. What could decide: starts at two separated sites, clocked, then the sites swapped, compared by readers in relative motion (our Collapse notes, TM-3). Not yet made.</li>
+</ol>
+</section>
+
+<section>
+<h2>Gaps the Collapse closes in part</h2>
+<ol class="gaps" start="2">
+<li><strong>What a moving reader's instrument reads (C270, §7).</strong> 8.1's complete reading of a closed system, γ·𝓜/f (C270), is the Collapse's own premise C8 (f m/γ = 𝓜), with γ from the reader's speed relative to the platform (§4). For a system that is one wave of energy 𝓜/f, it differs from special relativity's γ(E − u·p) by exactly γ·u·p, where p is the momentum along the motion. 8.1 says so: “Counting a travelling phase as the complete reading would fail this test for general momenta.” The two agree for every system only if u is measured from each system's own frame of zero momentum, and one platform can't be that for two systems moving relative to each other. Shown, by algebra.
+<br><em>Not yet understood:</em> which reading an instrument registers. That is the Collapse's general update (C7), still to fix, and 8.1's “detection law” (§9).
+<br><em>Where special relativity stops holding:</em> its premise is that every reader reads γ(E − u·p), a law that names no frame; C8 names the platform. What could decide: the energy a moving instrument registers from a source it approaches, against one at rest. 8.1's own case (§10.1): at three fifths of light speed the wave's frequency doubles, while the complete reading grows by 5/4. Doppler readings of light between a source and an instrument in relative motion are in the literature (Ives and Stilwell, 1938, with moving sources, among others); none is on file here with its primary source.</li>
+<li><strong>Whether every moving system behaves the same (§9).</strong> Special relativity's first premise is that physics is the same in every steadily moving frame. 8.1 shows less: “A change of components preserves the interval. It does not establish that all physically boosted preparations have identical dynamics.” The Collapse names one frame twice: in its energy reading, when u is measured from the platform (gap 2), and in its one time advance, when j is one coordinate time (gap 1). Document 5 shows, on M3,1 and with only the bodies and light holding momentum (HOLD-P), that wherever the parts' exchanges include one of its classes T1, T★2, T★5 or T★6, a law that every steadily moving observer writes alike keeps the parts' momenta at every moment in none of their times. So special relativity's first premise stops holding there. What could decide: the observations named in gaps 1 and 2; none has been made.
+<br><em>Not yet understood:</em> what else differs between frames. It needs how waves act on each other: Granularity's pairing for interacting waves and the Collapse's general update, both still to fix.</li>
+<li><strong>Readers held still along the internal directions (§3).</strong> 8.1's clock results are for readers moving along x, y and z only (P<sub>K</sub>dY = 0). In the Collapse a path is the motion of a wave's centre, and the centre moves in x, y and z (C9), so this is the Collapse's own definition of a path, not a premise added by 8.1. The 12 internal directions enter through the wave's internal shape, which sets its rest frequency (§7).
+<br><em>Not yet understood:</em> a wave whose internal shape travels rather than stands, the case on all 16 directions. The clock results hold for centres moving in x, y and z.</li>
+</ol>
+</section>
+
+<section>
+<h2>Not closed by the three objects</h2>
+<ol class="gaps" start="5">
+<li><strong>8.1's open list (§8, §9).</strong> Rulers and clock rates away from the comparison point; force strengths and the detection law; interacting waves and the energy moved between parts; how candidate outcomes are made, timed and picked. Each is still to fix in 1.1 to 1.3. The ħ threshold for timing in §8 is a proposal and is not used: “That threshold remains a separate timing proposal.” 1.2 itself says a least time interval needs more constraints.</li>
+</ol>
+</section>
+
+<section>
+<h2>Ours</h2>
+<ul class="gaps">
+<li><strong>F0, force changes act at once.</strong> His constraints page: “F0 is an additional model premise.” It acts through four kinds of response: gravity, electrostatic, weak and strong (§6; his constraints page lists the same four). It is derived on M3,1 in Document 5, <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Conservation Requires That Changes Are Instantaneous</a>, with Lean proofs, under the premises it states, first that only the bodies and light hold energy (H1) and momentum (HOLD-P). It is not commonly accepted: standard physics has a change act no faster than light and gives energy to what lies between the bodies. F0 keeps all 16 coordinates; Document 5 works on M3,1, and the step to all 16 is still to write. Which slices are shared is gap 1.</li>
+<li><strong>C270, a closed system's complete reading:</strong> the Collapse's C8 (gap 2).</li>
+<li><strong>The metric on all 16 directions (§2, §5):</strong> diag(1, −I<sub>15</sub>), which 8.1 calls η (not the η of 1.5's C10), from 8.1's source 12.5 Relativity (its clock, ruler and energy conventions). 1.1 gives the product M3 × M1 × internal, with ct, but no interval; the internal block and the product form are ours.</li>
+<li><strong>The internal directions taken up to H ≅ ℤ<sub>3</sub> × ℤ<sub>3</sub> (§2):</strong> the Geometry's own linked return group (1.1, P1).</li>
+<li><strong>C224, clocks read the interval:</strong> dτ = (f/γ)dt, an additional model choice on his constraints page. A moving clock runs slow, and so does a clock where f is lower.</li>
+<li><strong>A wave's internal shape sets its rest frequency Ω</strong> (§7; 12.3; C236, an additional model choice on his constraints page).</li>
+<li><strong>Granularity and the Collapse in §8:</strong> action in whole units of ħ (G1), one joint outcome for every reader (C2, C3). The clock results don't use them.</li>
+<li><strong>Scope (§1):</strong> one flat region, with constant rulers, clock rate and speed. A specific case; the general case is gap 5's first item.</li>
+</ul>
+</section>
+
+<section>
+<h2>Commonly accepted physics, or mathematics</h2>
+<ul class="gaps">
+<li><strong>The interval on x, y, z and ct,</strong> c₀²dτ² = c₀²dT² − dX·dX, and the algebra of the Lorentz transformation (§2, §3, §5). This is special relativity itself. 8.1 writes light's speed C as c₀.</li>
+<li><strong>§5 and §6.1:</strong> two choices of time slices for the moving reader, its own and the platform's. Each is mathematics on its own; F0 is what makes the platform's slices physical (gap 1).</li>
+<li><strong>C200, energy is conserved</strong> in every permitted outcome (C8).</li>
+<li><strong>Waves (§7, C093):</strong> ω² = Ω² + c₀²|k|², energy Qω, momentum Qk, and the Doppler shift on the light branch at fixed internal coordinates.</li>
+<li><strong>Definitions:</strong> c₀ = 299 792 458 m/s and h = 6.62607015 × 10⁻³⁴ J s, both exact in the SI.</li>
+</ul>
+</section>
+
+<section>
+<h2>How we found these premises</h2>
+<p>8.1 has no Lean file, so Lean can't list its premises the way it does for dark matter (6.5). This list comes from reading 8.1 whole: its inputs (§1), every equation, its open list (§8, §9), and the constraints it names (C093, C200, C224, C270, F0) on his constraints page. 8.1's sources 12.5 Relativity, 9.14, 9.15 and The Grain §7–8 were not read for this page, so a premise that only they hold may be missing here.</p>
+</section>
+
+<p class="note">Written by Claude</p>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

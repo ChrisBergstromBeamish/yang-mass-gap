@@ -63,6 +63,8 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 
 1.4. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
 
+1.5. **Premises.** The premises of the Geometry, Granularity and the Collapse, each in plain words with its math, and the fundamental units of measurement. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html).
+
 ## Section 2: Internal Spaces
 
 2.0. **Summary.** [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html).
@@ -239,7 +241,11 @@ The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https
 
 ## Section 8: Relativity
 
+8.0. **Special Relativity: Overview.** What 8.1 Special Relativity does, in plain words, and how to read it. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-overview.html).
+
 8.1. **Special Relativity.** 16D metric, clock ratios, frame transformations, force simultaneity and complete energy readings. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html).
+
+8.1a. **Special Relativity: Premises.** What 8.1 Special Relativity takes as given: the real gaps first, then what is commonly accepted. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-premises.html).
 
 8.2. **General Relativity.** 16D metric, curvature, clock ratios and wave propagation. Two independent rates recover the clock and volume. Includes a consistency test for correlated packets. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html).
 

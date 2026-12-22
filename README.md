@@ -233,6 +233,12 @@ The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https
 
 8.3. **General Relativity.** 16D metric, curvature, clock ratios and wave propagation. Two independent rates recover the clock and volume. Includes a consistency test for correlated packets. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html).
 
+8.4. **The Causal Boundary.** Receiver-dependent causal reach on the 16D geometry. The grain, two matched crests, the possible domain over all times and four numerical examples. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html).
+
+8.5. **A shared tick.** Common action, joint selections, moving boundaries and the proposed tick interval. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html).
+
+8.6. **Moving geometry.** Reconstruct the local clock and six spatial coefficients from one packet. Includes a moving example and a counterexample. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-geometry.html).
+
 ## The Yang–Mills mass gap (in Lean Proofs, 10.2)
 
 **Standing colour waves and the mass gap.** The first five parts are a 15-minute guide for a high school physics teacher. Part six links to the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).

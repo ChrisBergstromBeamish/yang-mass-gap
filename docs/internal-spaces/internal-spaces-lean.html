@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internal Spaces: InternalSpaces.lean</title>
+<meta name="description" content="The Lean proof behind the linked returns of 2.1 to 2.3: which waves the Geometry keeps, and charge in whole units of e when colour's triality is a multiple of 3, a third of e off otherwise.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* a Lean file shown as its text (msg_2347) */
+pre.file{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre code{font:inherit}
+</style>
+<style>
+/* Section 6's pages 6.0, 6.4 and 6.5 (msg_2358 to msg_2360) */
+table.obj th{width:20%}
+p.set{font:16px/26px var(--serif);margin:4px 0 4px 18px}
+table.prem.rev td:first-child{width:24%}
+table.prem.rev td:nth-child(2){width:auto}
+td.names,p.names{font-size:13px;line-height:20px}
+/* msg_2363: the sorted lists on top, the closing details folded below */
+ol.gaps li,ul.gaps li{margin:0 0 12px}
+details.more{margin:36px 0 8px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
+</style>
+<style>
+/* 1.5 Premises (msg_2365): each premise, then its math */
+div.prem{margin:0 0 22px}
+div.prem h3{margin:0 0 6px}
+div.m{font:16px/28px var(--serif);margin:8px 0 10px;padding:8px 16px;background:#f7f7f5;border-left:3px solid var(--line);overflow-x:auto}
+p.todo{font-size:14px;line-height:22px;color:#555}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry" aria-current="true">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>The Geometry of i</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">4</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">5</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 8: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 14: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 2: Internal Spaces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">Section 2: Internal Spaces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html">Charge</a></li>
+<li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html">Spin</a></li>
+<li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html">Color</a></li>
+<li><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">Premises</a></li>
+<li aria-current="page"><span class="n">2.5</span><span class="t">InternalSpaces.lean</span></li>
+<li><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/ai-review.html">AI review</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">2.0–2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">The Geometry Inside a Particle</a></li>
+<li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/charge-and-light/charge-and-light.html">The First Internal Space — Charge and Light</a></li>
+<li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html">The Second Internal Space — Spin and the Weak Interaction</a></li>
+<li><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/colour-and-the-strong-interaction/colour-and-the-strong-interaction.html">The Third Internal Space — Colour and the Strong Interaction</a></li>
+<li><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-quark-test/the-quark-test.html">The Quark Test</a></li>
+<li><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html">Reconstructing a Quark</a></li>
+<li><span class="n">2.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html">Photon</a></li>
+<li><span class="n">Guide</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/START-HERE.html">A reader&#x27;s guide to Sections 2 and 3</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-2-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+<div class="side-group" style="margin-top:28px">
+<a class="head" href="../lean-proofs/11.1_the_geometry.html">Section 1: Our Geometry</a><ol>
+<li><span class="n">1.1</span><a href="../lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
+<li><span class="n">1.2</span><a href="../lean-proofs/11.2_granularity.html">Granularity</a></li>
+<li><span class="n">1.3</span><a href="../lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
+<li><span class="n">1.4</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.5</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
+</ol></div></aside>
+<main>
+<header><p class="tag">Section 2 · Internal Spaces · Math · 2.5</p>
+<h1>InternalSpaces.lean</h1>
+<p class="lead">The Lean proof behind the linked returns of 2.1 Charge, 2.2 Spin and 2.3 Color: which waves the Geometry keeps, and why, with 1.1's linked turns, their charge is a whole number of e when colour's triality is a multiple of 3, and a third of e off a whole number otherwise. What it takes as given is on <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">2.4 Premises</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">1.5 Premises</a>; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/ai-review.html">2.6 AI review</a> shows that nothing else is.</p>
+<p class="todo">Symbols as on 2.1 to 2.3: n, the charge winding; κ, the right spin label; τ ≡ a − b (mod 3), colour's triality; ζ = e<sup>2πi/3</sup>. And s and s′: the power of colour's centre turn ζI<sub>3</sub> that goes with charge's and spin's linked turn. 1.1's turns h<sub>E</sub> and h<sub>S</sub> are s = s′ = 1.</p></header>
+
+<section>
+<h2>What it proves</h2>
+<table class="prem rev">
+<tr><th>Statement</th><th>In plain words</th><th>In math (the file's labels)</th></tr>
+<tr><td><code>T1</code> Linked returns</td><td>A wave with labels n, κ and τ, not zero everywhere, is unchanged by both linked turns exactly when two whole-number conditions hold. For every s and s′.</td><td><code>OnGeometry s s′ ψ</code> ⟺ 3 ∣ n − sτ and 3 ∣ κ − s′τ</td></tr>
+<tr><td><code>T2</code> Whole units</td><td>Such a wave whose triality τ is a multiple of 3 has a charge that is a whole number of e. In every case its charge is sτ thirds of e plus a whole number of e.</td><td>q = n e/3;&nbsp; 3 ∣ τ ⟹ q ∈ eℤ;&nbsp; q ∈ sτ e/3 + eℤ</td></tr>
+<tr><td><code>W0</code> Not empty</td><td>For every n, κ and τ there is a wave with those three labels that isn't zero everywhere. So T1 and T2 are not about nothing.</td><td>∃ψ with the three labels and ψ(p) ≠ 0</td></tr>
+<tr><td><code>F1</code>, <code>F2</code> Spin's turn</td><td>Spin's turn about a fixed axis, and its values at a full turn, two full turns and the linked return.</td><td>B(β) = exp(iβS<sub>3</sub>);&nbsp; B(2π) = −I<sub>2</sub>,&nbsp; B(4π) = I<sub>2</sub>,&nbsp; B(4π/3) = diag(ζ, ζ<sup>−1</sup>)</td></tr>
+<tr><td><code>F3</code> Colour's centre</td><td>A third of C<sub>8</sub>'s return is colour's centre turn.</td><td>exp(i(4π√3/3)C<sub>8</sub>) = ζI<sub>3</sub></td></tr>
+<tr><td><code>F4</code> A third of a turn</td><td>Three thirds make a whole turn, and ζ<sup>k</sup> is 1 exactly when 3 divides k.</td><td>ζ<sup>3</sup> = 1,&nbsp; ζ ≠ 1,&nbsp; ζ<sup>k</sup> = 1 ⟺ 3 ∣ k</td></tr>
+<tr><td><code>T3</code> Energy</td><td>If the energy is Ω times the action, and the action is N times ħ, then the energy is Nhf. E = ΩQ is a hypothesis of the theorem, not proved (on 1.5: energy and action, for one oscillator).</td><td>E = ΩQ, Q = Nħ, Ω = 2πf ⟹ E = Nhf (any N; G1 makes N whole)</td></tr>
+</table>
+</section>
+
+<section>
+<h2>The pages' conditions in the file's terms</h2>
+<ul class="gaps">
+<li>1.1 names the two linked turns, acting on the right: h<sub>E</sub> = (ζ, I<sub>2</sub>, ζI<sub>3</sub>) and h<sub>S</sub> = (1, diag(ζ, ζ<sup>−1</sup>), ζI<sub>3</sub>). They are the file's <code>linkE 1</code> and <code>linkS 1</code>, so <code>OnGeometry 1 1</code> is exactly 1.1's identification.</li>
+<li>The file's τ is the pages' τ: in both, a wave of triality τ changes by ζ<sup>τ</sup> under ζI<sub>3</sub> (2.3's path harmonic exp(+iμθ), with exp(iαC<sub>8</sub>) = ζI<sub>3</sub>).</li>
+<li>The file's n and κ count the other way round. Its waves change by exp(−inα) and exp(−iκβ/2); the pages' harmonics change by exp(+inθ) (2.1) and exp(+iκθ/2) (2.2). So the pages' n and κ are the file's −n and −κ.</li>
+<li>So T1 at s = s′ = 1, in the pages' labels, reads n + τ ≡ 0 and κ + τ ≡ 0 (mod 3): the conditions of 1.1 and 2.1 to 2.3. T1 holds for every s, s′, n, κ and τ, so no proof rests on which way the labels count.</li>
+<li>T2 in the pages' labels, at s = 1: the charges are −τ e/3 + eℤ. A colour triplet (τ = 1) has −e/3 + eℤ, as 2.3 writes (q/e ∈ ℤ − τ/3).</li>
+<li>T1 carries 2.2's spin pair row: with τ = 1 only κ ≡ −1 (mod 3) passes, and ±κ pass together only when κ ≡ τ ≡ 0.</li>
+</ul>
+<div class="m">OnGeometry 1 1 ψ ⟺ 3 ∣ n<sub>file</sub> − τ and 3 ∣ κ<sub>file</sub> − τ;&nbsp;&nbsp; with n = −n<sub>file</sub>, κ = −κ<sub>file</sub>:&nbsp; n + τ ≡ 0 and κ + τ ≡ 0 (mod 3)<br>
+κ + τ ≡ 0 and −κ + τ ≡ 0 ⟹ 2τ ≡ 0 ⟹ τ ≡ 0, κ ≡ 0</div>
+</section>
+
+<section>
+<h2>How it was checked</h2>
+<table class="obj">
+<tr><th>File</th><td>InternalSpaces.lean, 323 lines, sha256 <code>819aded1c59ba5b5ee58732fb82ed264643cca2c9f65f34e64199fd2a25c4a72</code></td></tr>
+<tr><th>Written by</th><td>Codex, on our task, in a folder that holds Mathlib and nothing else. Checked by Claude.</td></tr>
+<tr><th>Lean</th><td>v4.37.0-rc1, with Mathlib: accepted, exit 0. No <code>sorry</code>, no <code>native_decide</code>, no axiom of its own.</td></tr>
+<tr><th>Axioms</th><td>The file ends with <code>#print axioms</code> for all eight statements. Each shows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</td></tr>
+<tr><th>Size</th><td>323 lines. We told Chris about 600; the limit is 3,000.</td></tr>
+<tr><th>All 16 directions</th><td>A wave is a function on all 16 (<code>Point16</code>: x, y, z and ct; charge; spin; colour). The turns move charge, spin and colour only, and leave x, y, z and ct as they are.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>The file</h2>
+<p>Its text, as Lean checked it. To download it: <a href="lean/InternalSpaces.lean">InternalSpaces.lean</a>.</p>
+<pre class="file"><code>import Mathlib.Analysis.Complex.Circle
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.Tactic.FinCases
+
+/-!
+Mathematical inputs of IS1
+
+* P1 gives the four factors of Point16. Each turn multiplies one group
+  coordinate on the right and preserves the other three coordinates.
+* IS1 specifies ζ, S3, C8, the three group elements, the linked angles
+  and the scale e/3 in chargeOf. The two centre powers are independent integers.
+* The three labels and OnGeometry express the stated equalities on functions
+  on the entire product. No restriction is placed on the first coordinate.
+-/
+
+noncomputable section
+
+open scoped Real
+open Complex (I)
+
+/-- P1 as a product (ℝ⁴, Circle, SU(2), SU(3)). -/
+structure Point16 where
+  whereWhen : Fin 4 → ℝ
+  charge : Circle
+  spin : Matrix.specialUnitaryGroup (Fin 2) ℂ
+  colour : Matrix.specialUnitaryGroup (Fin 3) ℂ
+
+/-- ζ = exp(2πi/3). -/
+def ζ : ℂ := Complex.exp (2 * π * I / 3)
+
+/-- S3 = diag(1/2, -1/2). -/
+def S3 : Matrix (Fin 2) (Fin 2) ℂ := Matrix.diagonal ![1/2, -1/2]
+
+/-- spinTurn β = diag(exp(iβ/2), exp(-iβ/2)). -/
+def spinTurn (β : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Matrix.diagonal ![Complex.exp (I * β / 2), Complex.exp (-I * β / 2)]
+
+/-- C8 = (1/(2√3)) • diag(1, 1, -2). -/
+def C8 : Matrix (Fin 3) (Fin 3) ℂ :=
+  (1 / (2 * Real.sqrt 3) : ℂ) • Matrix.diagonal ![1, 1, -2]
+
+theorem F4 : ζ ^ 3 = 1 ∧ ζ ≠ 1 ∧ ∀ k : ℤ, ζ ^ k = 1 ↔ (3 : ℤ) ∣ k := by
+  have h : IsPrimitiveRoot ζ 3 := by
+    simpa [ζ] using Complex.isPrimitiveRoot_exp 3 (by decide)
+  exact ⟨h.pow_eq_one, h.ne_one (by decide), fun k =&gt; by
+    simpa using h.zpow_eq_one_iff_dvd k⟩
+
+private lemma ζ_ne_zero : ζ ≠ 0 := Complex.exp_ne_zero _
+
+private lemma diagonal_unitary {ι : Type} [Fintype ι] [DecidableEq ι] {d : ι → ℂ}
+    (hd : ∀ i, ‖d i‖ = 1) : Matrix.diagonal d ∈ Matrix.unitaryGroup ι ℂ := by
+  apply Matrix.diagonal_mem_unitary.mpr
+  apply Pi.mem_unitary_iff.mpr
+  intro i
+  rw [Unitary.mem_iff, Complex.star_def, Complex.conj_mul&#x27;, Complex.mul_conj&#x27;, hd]
+  simp
+
+/-- spinTurnSU β has matrix spinTurn β and determinant 1. -/
+def spinTurnSU (β : ℝ) : Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  refine ⟨spinTurn β, Matrix.mem_specialUnitaryGroup_iff.mpr ⟨?_, ?_⟩⟩
+  · apply diagonal_unitary
+    intro i
+    fin_cases i &lt;;&gt; simp [Complex.norm_exp]
+  · rw [spinTurn, Matrix.det_diagonal, Fin.prod_univ_two]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, ← Complex.exp_add]
+    convert Complex.exp_zero using 2
+    ring
+
+/-- colourCentre s has matrix ζ^s • 1 in SU(3). -/
+def colourCentre (s : ℤ) : Matrix.specialUnitaryGroup (Fin 3) ℂ := by
+  refine ⟨ζ ^ s • 1, ?_⟩
+  rw [Matrix.smul_one_eq_diagonal, Matrix.mem_specialUnitaryGroup_iff]
+  constructor
+  · apply diagonal_unitary
+    intro i
+    rw [norm_zpow, Complex.norm_eq_one_of_pow_eq_one F4.1 (by decide), one_zpow]
+  · rw [Matrix.det_diagonal, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
+      ← zpow_natCast, ← zpow_mul, mul_comm]
+    exact (F4.2.2 _).mpr (by simp)
+
+/-- chargeTurn α = Circle.exp α. -/
+def chargeTurn (α : ℝ) : Circle := Circle.exp α
+
+/-- (x, q, u, v) ↦ (x, q * chargeTurn α, u, v). -/
+def turnCharge (α : ℝ) (p : Point16) : Point16 :=
+  { p with charge := p.charge * chargeTurn α }
+
+/-- (x, q, u, v) ↦ (x, q, u * spinTurnSU β, v). -/
+def turnSpin (β : ℝ) (p : Point16) : Point16 :=
+  { p with spin := p.spin * spinTurnSU β }
+
+/-- (x, q, u, v) ↦ (x, q, u, v * colourCentre s). -/
+def turnColour (s : ℤ) (p : Point16) : Point16 :=
+  { p with colour := p.colour * colourCentre s }
+
+/-- For all p and α, ψ(turnCharge α p) = exp(-i n α) * ψ(p). -/
+def HasCharge (ψ : Point16 → ℂ) (n : ℤ) : Prop :=
+  ∀ p α, ψ (turnCharge α p) = Complex.exp (-I * n * α) * ψ p
+
+/-- For all p and β, ψ(turnSpin β p) = exp(-i κ β/2) * ψ(p). -/
+def HasSpinLabel (ψ : Point16 → ℂ) (κ : ℤ) : Prop :=
+  ∀ p β, ψ (turnSpin β p) = Complex.exp (-I * κ * β / 2) * ψ p
+
+/-- For all p, ψ(turnColour 1 p) = ζ^τ * ψ(p). -/
+def HasTriality (ψ : Point16 → ℂ) (τ : ℤ) : Prop :=
+  ∀ p, ψ (turnColour 1 p) = ζ ^ τ * ψ p
+
+/-- linkE s p = turnColour s (turnCharge (2π/3) p). -/
+def linkE (s : ℤ) (p : Point16) : Point16 :=
+  turnColour s (turnCharge (2 * π / 3) p)
+
+/-- linkS s&#x27; p = turnColour s&#x27; (turnSpin (4π/3) p). -/
+def linkS (s&#x27; : ℤ) (p : Point16) : Point16 :=
+  turnColour s&#x27; (turnSpin (4 * π / 3) p)
+
+/-- ψ(linkE s p) = ψ(p) and ψ(linkS s&#x27; p) = ψ(p) for every p. -/
+def OnGeometry (s s&#x27; : ℤ) (ψ : Point16 → ℂ) : Prop :=
+  (∀ p, ψ (linkE s p) = ψ p) ∧ (∀ p, ψ (linkS s&#x27; p) = ψ p)
+
+/-- chargeOf e n = n * (e/3). -/
+def chargeOf (e : ℝ) (n : ℤ) : ℝ := n * (e / 3)
+
+theorem F1 (β : ℝ) : NormedSpace.exp ((I * β) • S3) = spinTurn β := by
+  rw [S3, ← Matrix.diagonal_smul, Matrix.exp_diagonal, spinTurn,
+    Matrix.diagonal_eq_diagonal_iff]
+  intro i
+  rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ, Pi.smul_apply, smul_eq_mul]
+  fin_cases i &lt;;&gt; simp &lt;;&gt; congr 1
+  ring
+
+private lemma spinTurn_pair (β : ℝ) (z : ℂ) (hz : Complex.exp (I * β / 2) = z) :
+    spinTurn β = Matrix.diagonal ![z, z⁻¹] := by
+  rw [spinTurn, neg_mul, neg_div, Complex.exp_neg, hz]
+
+theorem F2 :
+    spinTurn (2 * π) = -1 ∧ spinTurn (4 * π) = 1 ∧
+    spinTurn (4 * π / 3) = Matrix.diagonal ![ζ, ζ⁻¹] := by
+  have h₂ : Complex.exp (I * ((2 * π : ℝ) : ℂ) / 2) = -1 := by
+    convert Complex.exp_pi_mul_I using 2
+    push_cast
+    ring
+  have h₄ : Complex.exp (I * ((4 * π : ℝ) : ℂ) / 2) = 1 := by
+    convert Complex.exp_two_pi_mul_I using 2
+    push_cast
+    ring
+  refine ⟨?_, ?_, spinTurn_pair _ _ ?_⟩
+  · rw [spinTurn_pair _ _ h₂, inv_neg, inv_one, ← Matrix.diagonal_one,
+      Matrix.diagonal_neg, Matrix.diagonal_eq_diagonal_iff]
+    intro i
+    fin_cases i &lt;;&gt; rfl
+  · rw [spinTurn_pair _ _ h₄, inv_one, Matrix.diagonal_eq_one]
+    funext i
+    fin_cases i &lt;;&gt; rfl
+  · unfold ζ
+    push_cast
+    congr 1
+    ring
+
+theorem F3 :
+    NormedSpace.exp ((I * (4 * π * Real.sqrt 3 / 3 : ℝ)) • C8) =
+      ζ • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
+  have hs : (Real.sqrt 3 : ℂ) ≠ 0 := by
+    exact_mod_cast (show Real.sqrt 3 ≠ 0 by positivity)
+  have scale : I * (4 * π * Real.sqrt 3 / 3 : ℝ) * (1 / (2 * Real.sqrt 3) : ℂ) =
+      2 * π * I / 3 := by
+    push_cast
+    field_simp
+    ring
+  have last : Complex.exp (2 * π * I / 3 * (-2)) = ζ := by
+    rw [show 2 * π * I / 3 * (-2) = 2 * π * I / 3 - 2 * π * I by ring,
+      Complex.exp_sub, Complex.exp_two_pi_mul_I, div_one]
+    rfl
+  rw [C8, smul_smul, scale, ← Matrix.diagonal_smul, Matrix.exp_diagonal,
+    Matrix.smul_one_eq_diagonal, Matrix.diagonal_eq_diagonal_iff]
+  intro i
+  rw [Pi.coe_exp, ← Complex.exp_eq_exp_ℂ, Pi.smul_apply, smul_eq_mul]
+  fin_cases i
+  · exact congrArg Complex.exp (mul_one _)
+  · exact congrArg Complex.exp (mul_one _)
+  · exact last
+
+theorem W0 (n κ τ : ℤ) :
+    ∃ ψ : Point16 → ℂ, HasCharge ψ n ∧ HasSpinLabel ψ κ ∧ HasTriality ψ τ ∧
+      ∃ p, ψ p ≠ 0 := by
+  -- Right multiplication scales the first column of each matrix by its first
+  -- diagonal multiplier. At the identity both selected entries are 1.
+  let ψ : Point16 → ℂ := fun p =&gt;
+    (p.charge : ℂ) ^ (-n) * (p.spin.val 0 0) ^ (-κ) * (p.colour.val 0 0) ^ τ
+  refine ⟨ψ, ?_, ?_, ?_, ?_⟩
+  · intro p α
+    dsimp only [ψ, turnCharge, chargeTurn]
+    rw [Circle.coe_mul, Circle.coe_exp, mul_zpow, ← Complex.exp_intCast_mul, Int.cast_neg,
+      show -(n : ℂ) * (α * I) = -I * n * α by ring]
+    ring
+  · intro p β
+    have entry : (turnSpin β p).spin.val 0 0 =
+        p.spin.val 0 0 * Complex.exp (I * β / 2) := by
+      change (p.spin.val * spinTurn β) 0 0 = _
+      rw [spinTurn, Matrix.mul_diagonal]
+      rfl
+    dsimp only [ψ]
+    rw [entry, mul_zpow, ← Complex.exp_intCast_mul, Int.cast_neg,
+      show -(κ : ℂ) * (I * β / 2) = -I * κ * β / 2 by ring]
+    dsimp only [turnSpin]
+    ring
+  · intro p
+    have entry : (turnColour 1 p).colour.val 0 0 = ζ * p.colour.val 0 0 := by
+      change (p.colour.val * (ζ ^ (1 : ℤ) • 1)) 0 0 = _
+      rw [Matrix.mul_smul, mul_one, Matrix.smul_apply, smul_eq_mul, zpow_one]
+    dsimp only [ψ]
+    rw [entry, mul_zpow]
+    dsimp only [turnColour]
+    ring
+  · refine ⟨⟨0, 1, 1, 1⟩, ?_⟩
+    simp [ψ]
+
+private lemma turnColour_zero (p : Point16) : turnColour 0 p = p := by
+  have h : colourCentre 0 = 1 := by
+    apply Subtype.ext
+    change ζ ^ (0 : ℤ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) = 1
+    rw [zpow_zero, one_smul]
+  simp [turnColour, h]
+
+private lemma turnColour_step (s : ℤ) (p : Point16) :
+    turnColour (s + 1) p = turnColour 1 (turnColour s p) := by
+  have h : colourCentre (s + 1) = colourCentre s * colourCentre 1 := by
+    apply Subtype.ext
+    change ζ ^ (s + 1) • (1 : Matrix (Fin 3) (Fin 3) ℂ) =
+      (ζ ^ s • 1) * (ζ ^ (1 : ℤ) • 1)
+    rw [zpow_add₀ ζ_ne_zero, Matrix.mul_smul, mul_one, smul_smul, mul_comm]
+  simp only [turnColour, h, mul_assoc]
+
+private lemma triality_pow {ψ : Point16 → ℂ} {τ : ℤ} (ht : HasTriality ψ τ)
+    (s : ℤ) (p : Point16) : ψ (turnColour s p) = ζ ^ (s * τ) * ψ p := by
+  have step (k : ℤ) :
+      ψ (turnColour (k + 1) p) = ζ ^ τ * ψ (turnColour k p) := by
+    rw [turnColour_step, ht]
+  have factor (k : ℤ) :
+      ζ ^ ((k + 1) * τ) * ψ p = ζ ^ τ * (ζ ^ (k * τ) * ψ p) := by
+    rw [add_mul, one_mul, add_comm, zpow_add₀ ζ_ne_zero, mul_assoc]
+  induction s using Int.induction_on with
+  | zero =&gt; simp [turnColour_zero]
+  | succ i ih =&gt; rw [step, factor, ih]
+  | pred i ih =&gt;
+    -- The same forward step proves the backward step by cancellation.
+    apply mul_left_cancel₀ (zpow_ne_zero τ ζ_ne_zero)
+    rw [← step, ← factor, sub_add_cancel, ih]
+
+private lemma return_iff {ψ : Point16 → ℂ} (hψ : ∃ p₀, ψ p₀ ≠ 0)
+    {g : Point16 → Point16} {a b : ℤ}
+    (h : ∀ p, ψ (g p) = ζ ^ a * (ζ ^ (-b) * ψ p)) :
+    (∀ p, ψ (g p) = ψ p) ↔ (3 : ℤ) ∣ b - a := by
+  have eq (p : Point16) : ψ (g p) = ζ ^ (a - b) * ψ p := by
+    rw [h, sub_eq_add_neg, zpow_add₀ ζ_ne_zero, mul_assoc]
+  rw [← neg_sub a b, dvd_neg, ← F4.2.2]
+  constructor
+  · intro hret
+    obtain ⟨p, hp⟩ := hψ
+    apply mul_right_cancel₀ hp
+    rw [← eq, hret, one_mul]
+  · intro hroot p
+    rw [eq, hroot, one_mul]
+
+theorem T1 (s s&#x27; n κ τ : ℤ) (ψ : Point16 → ℂ)
+    (hn : HasCharge ψ n) (hκ : HasSpinLabel ψ κ) (hτ : HasTriality ψ τ)
+    (hψ : ∃ p₀, ψ p₀ ≠ 0) :
+    OnGeometry s s&#x27; ψ ↔ ((3 : ℤ) ∣ (n - s * τ) ∧ (3 : ℤ) ∣ (κ - s&#x27; * τ)) := by
+  apply and_congr
+  · apply return_iff hψ
+    intro p
+    rw [linkE, triality_pow hτ, hn]
+    congr 2
+    rw [ζ, ← Complex.exp_intCast_mul]
+    push_cast
+    congr 1
+    ring
+  · apply return_iff hψ
+    intro p
+    rw [linkS, triality_pow hτ, hκ]
+    congr 2
+    rw [ζ, ← Complex.exp_intCast_mul]
+    push_cast
+    congr 1
+    ring
+
+theorem T2 (s s&#x27; n κ τ : ℤ) (e : ℝ) (ψ : Point16 → ℂ)
+    (hn : HasCharge ψ n) (hκ : HasSpinLabel ψ κ) (hτ : HasTriality ψ τ)
+    (hψ : ∃ p₀, ψ p₀ ≠ 0) (hOn : OnGeometry s s&#x27; ψ) :
+    ((3 : ℤ) ∣ τ → ∃ m : ℤ, chargeOf e n = m * e) ∧
+    (∃ m : ℤ, chargeOf e n = (s * τ : ℤ) * (e / 3) + m * e) := by
+  have hd := ((T1 s s&#x27; n κ τ ψ hn hκ hτ hψ).mp hOn).1
+  constructor
+  · intro ht
+    have h3n : (3 : ℤ) ∣ n := (dvd_sub_left (dvd_mul_of_dvd_right ht s)).mp hd
+    obtain ⟨m, hm⟩ := h3n
+    refine ⟨m, ?_⟩
+    rw [chargeOf, hm]
+    push_cast
+    ring
+  · obtain ⟨m, hm⟩ := hd
+    refine ⟨m, ?_⟩
+    rw [chargeOf, sub_eq_iff_eq_add.mp hm]
+    push_cast
+    ring
+
+theorem T3 (Ω f N h E : ℝ) (_hh : h ≠ 0) (hΩ : Ω = 2 * π * f)
+    (hE : E = Ω * (N * (h / (2 * π)))) : E = N * h * f := by
+  rw [hE, hΩ]
+  field_simp [Real.pi_ne_zero]
+
+end
+
+#print axioms F1
+#print axioms F2
+#print axioms F3
+#print axioms F4
+#print axioms W0
+#print axioms T1
+#print axioms T2
+#print axioms T3</code></pre>
+</section>
+
+<p class="note">Written by Claude</p>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

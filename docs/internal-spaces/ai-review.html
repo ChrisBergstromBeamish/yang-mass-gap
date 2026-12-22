@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internal Spaces: AI review</title>
+<meta name="description" content="Claude's notes on InternalSpaces.lean (2.5): how we know 2.4 lists every premise.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* a Lean file shown as its text (msg_2347) */
+pre.file{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
+pre code{font:inherit}
+</style>
+<style>
+/* Section 6's pages 6.0, 6.4 and 6.5 (msg_2358 to msg_2360) */
+table.obj th{width:20%}
+p.set{font:16px/26px var(--serif);margin:4px 0 4px 18px}
+table.prem.rev td:first-child{width:24%}
+table.prem.rev td:nth-child(2){width:auto}
+td.names,p.names{font-size:13px;line-height:20px}
+/* msg_2363: the sorted lists on top, the closing details folded below */
+ol.gaps li,ul.gaps li{margin:0 0 12px}
+details.more{margin:36px 0 8px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
+</style>
+<style>
+/* 1.5 Premises (msg_2365): each premise, then its math */
+div.prem{margin:0 0 22px}
+div.prem h3{margin:0 0 6px}
+div.m{font:16px/28px var(--serif);margin:8px 0 10px;padding:8px 16px;background:#f7f7f5;border-left:3px solid var(--line);overflow-x:auto}
+p.todo{font-size:14px;line-height:22px;color:#555}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry" aria-current="true">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>The Geometry of i</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">4</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">5</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 8: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 14: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 2: Internal Spaces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">Section 2: Internal Spaces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html">Charge</a></li>
+<li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html">Spin</a></li>
+<li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html">Color</a></li>
+<li><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">Premises</a></li>
+<li><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean</a></li>
+<li aria-current="page"><span class="n">2.6</span><span class="t">AI review</span></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">2.0–2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">The Geometry Inside a Particle</a></li>
+<li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/charge-and-light/charge-and-light.html">The First Internal Space — Charge and Light</a></li>
+<li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html">The Second Internal Space — Spin and the Weak Interaction</a></li>
+<li><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/colour-and-the-strong-interaction/colour-and-the-strong-interaction.html">The Third Internal Space — Colour and the Strong Interaction</a></li>
+<li><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-quark-test/the-quark-test.html">The Quark Test</a></li>
+<li><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html">Reconstructing a Quark</a></li>
+<li><span class="n">2.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html">Photon</a></li>
+<li><span class="n">Guide</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/START-HERE.html">A reader&#x27;s guide to Sections 2 and 3</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-2-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+<div class="side-group" style="margin-top:28px">
+<a class="head" href="../lean-proofs/11.1_the_geometry.html">Section 1: Our Geometry</a><ol>
+<li><span class="n">1.1</span><a href="../lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
+<li><span class="n">1.2</span><a href="../lean-proofs/11.2_granularity.html">Granularity</a></li>
+<li><span class="n">1.3</span><a href="../lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
+<li><span class="n">1.4</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.5</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
+</ol></div></aside>
+<main>
+<header><p class="tag">Section 2 · Internal Spaces · Math · 2.6</p>
+<h1>AI review</h1>
+<p class="lead">Claude's notes on <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean (2.5)</a>: how we know that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">2.4 Premises</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">1.5 Premises</a> hold every premise its statements take as given.</p></header>
+
+<section>
+<h2>In short</h2>
+<ol>
+<li>Lean accepts the file. Each of its eight statements rests only on Lean's three standard axioms. No step of a proof is taken as given.</li>
+<li>So what a statement takes as given is in two places: its hypotheses, and the definitions it is written in.</li>
+<li>Lean itself listed every definition of the file that the eight statements reach: 23 names. Each is in exactly one group below: the Geometry (P1), mathematics only, a label, 1.1's linked turns, or the charge calibration. None is left over.</li>
+<li>The hypotheses: T1 and T2 take a wave's three labels and that it isn't zero everywhere; T2 also takes that the wave is on the Geometry (<code>OnGeometry</code>). Those say which wave the statement is about. T3 takes E = ΩQ (1.5: energy and action, for one oscillator), Q = Nħ (G1 on 1.5), Ω = 2πf (what Ω means) and h ≠ 0 (not used).</li>
+<li>So 1.5 and 2.4 hold the full list for this file: P1 with 1.1's two linked turns, the charge calibration, G1, and E = ΩQ. The wave law D1 (one speed, 2.4 part 1) is in none of the statements: the file proves nothing about frequencies.</li>
+</ol>
+</section>
+
+<section>
+<h2>1. Lean accepts the file</h2>
+<table class="obj">
+<tr><th>File</th><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean</a>, 323 lines, sha256 <code>819aded1c59ba5b5ee58732fb82ed264643cca2c9f65f34e64199fd2a25c4a72</code></td></tr>
+<tr><th>Lean</th><td>v4.37.0-rc1, with Mathlib</td></tr>
+<tr><th>Result</th><td>Accepted: exit 0, in 10 s. No <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, <code>unsafe</code>, <code>opaque</code> or axiom of its own.</td></tr>
+<tr><th>Axioms</th><td>The file ends with <code>#print axioms</code> for all eight statements: F1, F2, F3, F4, W0, T1, T2 and T3. Each shows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</td></tr>
+<tr><th>The statements</th><td>Each says what our task asked. Two small differences of writing: the task's <code>I * β • S3</code> (F1, and the same in F3) is written <code>(I * β) • S3</code>, the reading the task meant (iβ times S<sub>3</sub>); and types are written out where Lean needs them. None is narrowed: T1 and T2 hold for every s, s′, n, κ and τ.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>2. Why the definitions are the premises</h2>
+<ul>
+<li>In Lean, a proof can use only the axioms, the theorem's hypotheses, the definitions (by unfolding them), and what was proved before it. Part 1 shows the axioms are only the three standard ones of mathematics.</li>
+<li>What a statement means is fixed by the definitions it is written in. If a definition doesn't say what the physics says, the theorem is still true, but it is about something else. So every definition is a premise until it is traced (rule 15).</li>
+<li>So every premise of a statement is found by listing every definition it reaches, through the definitions inside definitions, all the way down. Lean can make that list itself.</li>
+</ul>
+</section>
+
+<section>
+<h2>3. The program</h2>
+<p>We added this appendix to the end of a copy of the file, with the file otherwise unchanged. Word for word:</p>
+<pre class="file"><code>/- Appendix of the lead (Claude, 22 December 2026, msg_2367 item 3, page 2.6), not part of the file: for each
+statement, every constant of this file that its statement depends on, followed through the types and the bodies of
+definitions and the types of constructors and theorems. A constant of this file is one no imported module holds. -/
+namespace DepsAudit
+
+open Lean in
+partial def go (env : Environment) : List Name → Array Name → Array Name
+  | [], seen =&gt; seen
+  | n :: rest, seen =&gt;
+    if seen.contains n then go env rest seen
+    else if (env.getModuleIdxFor? n).isSome then go env rest seen
+    else
+      let more : Array Name :=
+        match env.find? n with
+        | some (ConstantInfo.defnInfo d) =&gt; d.type.getUsedConstants ++ d.value.getUsedConstants
+        | some (ConstantInfo.inductInfo i) =&gt; i.type.getUsedConstants ++ i.ctors.toArray
+        | some c =&gt; c.type.getUsedConstants
+        | none =&gt; #[]
+      go env (more.toList ++ rest) (seen.push n)
+
+open Lean Elab Command in
+elab &quot;#is_deps &quot; id:ident : command =&gt; do
+  let env ← getEnv
+  let n := id.getId
+  match env.find? n with
+  | none =&gt; logInfo m!&quot;DEPS {n} NOT FOUND&quot;
+  | some c =&gt;
+    let found := go env c.type.getUsedConstants.toList #[]
+    let shown := (found.filter fun m =&gt; !m.isInternal).map toString
+    let sorted := shown.qsort (fun a b =&gt; a &lt; b)
+    logInfo m!&quot;DEPS {n} {sorted.size}: {String.intercalate &quot; &quot; sorted.toList}&quot;
+
+/- Every constant of this file, by kind, so that nothing is missed. -/
+open Lean Elab Command in
+elab &quot;#is_all&quot; : command =&gt; do
+  let env ← getEnv
+  let mine := env.constants.map₂.toList.filterMap fun (n, c) =&gt;
+    if n.isInternal then none else
+    match c with
+    | ConstantInfo.thmInfo _ =&gt; some s!&quot;THM {n}&quot;
+    | ConstantInfo.defnInfo _ =&gt; some s!&quot;DEF {n}&quot;
+    | ConstantInfo.inductInfo _ =&gt; some s!&quot;IND {n}&quot;
+    | ConstantInfo.ctorInfo _ =&gt; some s!&quot;CTOR {n}&quot;
+    | ConstantInfo.recInfo _ =&gt; some s!&quot;REC {n}&quot;
+    | ConstantInfo.axiomInfo _ =&gt; some s!&quot;AXIOM {n}&quot;
+    | ConstantInfo.opaqueInfo _ =&gt; some s!&quot;OPAQUE {n}&quot;
+    | _ =&gt; some s!&quot;OTHER {n}&quot;
+  let sorted := mine.toArray.qsort (fun a b =&gt; a &lt; b)
+  logInfo m!&quot;ALL {sorted.size}: {String.intercalate &quot; | &quot; sorted.toList}&quot;
+
+end DepsAudit
+
+#is_deps F1
+#is_deps F2
+#is_deps F3
+#is_deps F4
+#is_deps W0
+#is_deps T1
+#is_deps T2
+#is_deps T3
+#is_all</code></pre>
+<ul>
+<li><code>go</code> starts from the names in a statement. For each name of this file (one no imported module holds) it follows: for a definition, its type and its body; for a structure, its type and its constructor; for anything else, such as a theorem, its type only. Proofs aren't followed: Lean checks them, and they assume nothing (part 1).</li>
+<li>Mathlib's names aren't followed. They are mathematics, and Lean checks them too.</li>
+<li>Names Lean makes for its own use are followed, but not shown. The file's seven private lemmas (lines 51 to 265) are theorems, used only inside proofs; Lean keeps them under names of its own, so <code>#is_all</code> doesn't list them.</li>
+<li><code>#is_all</code> lists every name of the file, so that the lists can be checked against it.</li>
+</ul>
+<p>The run: the file and the appendix together, Lean v4.37.0-rc1, exit 0 in 10 s, no errors.</p>
+</section>
+
+<section>
+<h2>4. What Lean listed for each statement</h2>
+<table class="prem rev">
+<tr><th>Statement</th><th>Names</th><th>Takes as given, beyond its definitions</th><th>The groups it reaches</th></tr>
+<tr><td><code>F1</code></td><td>2</td><td>none (β is any real)</td><td>MATH</td></tr>
+<tr><td><code>F2</code></td><td>2</td><td>none</td><td>MATH</td></tr>
+<tr><td><code>F3</code></td><td>2</td><td>none</td><td>MATH</td></tr>
+<tr><td><code>F4</code></td><td>1</td><td>none</td><td>MATH</td></tr>
+<tr><td><code>W0</code></td><td>17</td><td>none (n, κ, τ are any)</td><td>P1 MATH LABEL</td></tr>
+<tr><td><code>T1</code></td><td>20</td><td>the three labels, and ψ(p₀) ≠ 0 for some p₀: which wave it is about</td><td>P1 MATH LABEL LINK</td></tr>
+<tr><td><code>T2</code></td><td>21</td><td>those of T1, and <code>OnGeometry s s′ ψ</code>: which wave it is about</td><td>P1 MATH LABEL LINK CHARGE</td></tr>
+<tr><td><code>T3</code></td><td>0</td><td>E = Ω · N(h/2π), that is E = ΩQ with Q = Nħ (N any real); Ω = 2πf; h ≠ 0 (not used by the proof)</td><td>none of the file: its premises are its hypotheses</td></tr>
+</table>
+<p>All of them together: 23 names, every definition written in the file (<code>#is_all</code> lists the same 23; besides them, only the theorems, names Lean makes for its own use, and the appendix's own names).</p>
+</section>
+
+<section>
+<h2>5. Every name in one group</h2>
+<table class="prem rev">
+<tr><th>Group</th><th>Where it stands</th><th>Names</th><th>The names</th></tr>
+<tr><td>P1: the 16 directions</td><td>Premise P1, the Geometry (1.1, 1.5): x, y, z, ct; charge's circle U(1); spin's SU(2); colour's SU(3)</td><td>6</td><td class="names"><code>Point16</code>, <code>Point16.mk</code>, <code>Point16.whereWhen</code>, <code>Point16.charge</code>, <code>Point16.spin</code>, <code>Point16.colour</code></td></tr>
+<tr><td>MATH: the turns</td><td>Not a premise: mathematics on the groups of P1. S<sub>3</sub> and C<sub>8</sub> are the generators 2.2 and 2.3 name.</td><td>10</td><td class="names"><code>ζ</code>, <code>S3</code>, <code>spinTurn</code>, <code>spinTurnSU</code>, <code>C8</code>, <code>colourCentre</code>, <code>chargeTurn</code>, <code>turnCharge</code>, <code>turnSpin</code>, <code>turnColour</code></td></tr>
+<tr><td>LABEL: what n, κ and τ mean</td><td>Not a premise: definitions of the labels. τ as on 2.3 (the factor ζ<sup>τ</sup> under ζI<sub>3</sub>); n and κ count the other way round from 2.1's and 2.2's harmonics (finding 1)</td><td>3</td><td class="names"><code>HasCharge</code>, <code>HasSpinLabel</code>, <code>HasTriality</code></td></tr>
+<tr><td>LINK: 1.1's linked turns</td><td>P1 on 1.1: the identification by right multiplication with h<sub>E</sub> = (ζ, I<sub>2</sub>, ζI<sub>3</sub>) and h<sub>S</sub> = (1, diag(ζ, ζ<sup>−1</sup>), ζI<sub>3</sub>). The file leaves the power of ζI<sub>3</sub> free (s, s′); 1.1's turns are s = s′ = 1</td><td>3</td><td class="names"><code>linkE</code>, <code>linkS</code>, <code>OnGeometry</code></td></tr>
+<tr><td>CHARGE: charge from a winding</td><td>2.4 part 2 and 2.1: the fixed calibration, q(n) = n e/3, the electron's −e at n = −3</td><td>1</td><td class="names"><code>chargeOf</code></td></tr>
+</table>
+</section>
+
+<section>
+<h2>6. Findings</h2>
+<ol class="gaps">
+<li><strong>Which way the labels count.</strong> The file's τ is the pages' τ. Its n and κ count the other way round: its waves change by exp(−inα) and exp(−iκβ/2), the pages' harmonics by exp(+inθ) and exp(+iκθ/2). With 1.1's turns (s = s′ = 1), T1 then reads n + τ ≡ 0 and κ + τ ≡ 0 in the pages' labels, as 1.1 does. Nothing rests on this: T1 and T2 hold for every s, s′, n, κ and τ.</li>
+<li><strong>The linked turns are 1.1's.</strong> 1.1 now names h<sub>E</sub> and h<sub>S</sub>, acting on the right, and <code>OnGeometry 1 1</code> is exactly that identification. F3 proves that a third of C<sub>8</sub>'s return is ζI<sub>3</sub>. The file covers every power of ζI<sub>3</sub>, so it also covers the other orientation (ζ<sup>−1</sup>I<sub>3</sub>, s = s′ = −1) that 1.1's orientation check names.</li>
+<li><strong>T3 is algebra.</strong> Its physics is in its hypothesis E = ΩQ. Its hypothesis h ≠ 0 isn't used, so the theorem holds without it, and for any real N.</li>
+<li><strong>W0's wave.</strong> It doesn't vary along x, y, z or ct. It shows that the three labels can be held at once by a wave that isn't zero; it isn't a row of 2.1 to 2.3's tables.</li>
+<li><strong>Not in the file.</strong> The wave law D1 and every frequency; 2.3's colour pair row (±μ on C<sub>8</sub>); a standing pair's charge; the electron candidate. T1 does carry 2.2's spin pair row (±κ, on 2.5).</li>
+</ol>
+</section>
+
+<section>
+<h2>7. What this review did not do</h2>
+<ul>
+<li>It shows that 1.5 and 2.4 hold the full list for this file. It doesn't show that each premise is true.</li>
+<li>Mathlib's definitions weren't followed (part 3).</li>
+<li>Claude wrote the task, 2.5 and this page; Codex wrote the Lean. A second Claude reader, who wrote none of it, checked both pages against the Lean.</li>
+</ul>
+</section>
+
+<p class="note">Written by Claude</p>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

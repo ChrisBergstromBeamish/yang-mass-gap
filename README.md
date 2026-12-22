@@ -95,7 +95,11 @@ The supporting documents of 2.5 and 2.6 (the Markdown versions, the claim regist
 
 2.3. **Color.** Numerical specification of the internal color space, its allowed wavelengths, frequencies and packet action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html).
 
-2.4. **Premises.** What 2.1 Charge, 2.2 Spin and 2.3 Color take as given: the real gaps first, then what is commonly accepted. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html).
+2.4. **Premises.** The linked turns fix which modes fit. A wave law sets their frequencies. The model fixes the electric scale at e/3 per winding. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html).
+
+2.5. **InternalSpaces.lean.** The Lean proof behind the linked returns of 2.1 to 2.3: which waves the Geometry keeps, and charge in whole units of e when colour's triality is a multiple of 3, a third of e off otherwise. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html).
+
+2.6. **AI review.** Claude's notes on InternalSpaces.lean (2.5): how we know 2.4 lists every premise. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/ai-review.html).
 
 ## Section 3: The Geometry of i
 

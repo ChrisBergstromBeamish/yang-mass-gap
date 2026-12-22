@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The wave from all possible paths: the main page (draft)</title>
+<title>1.4 Schrödinger Derivation</title>
 <style>
 :root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--line:#d9d5cb;--card:#ffffff;--accent:#1f4e79;
 --def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
@@ -182,6 +182,49 @@ body{background:#fff;color:#363636;font:20px/30px Georgia,"Times New Roman",Time
 .lp-side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
 .lp-side details.view>ol>li:last-child{border-bottom:0}
 </style>
+<style>
+main .formula{font:20px/1.5 "Cambria Math","Times New Roman",serif;text-align:center;color:var(--ink);margin:15px auto 18px;overflow-wrap:anywhere}
+main .formula>div+div{margin-top:4px}main .formula sub,main .formula sup,main table sub,main table sup{font-size:.72em;line-height:0}
+main table{margin:12px 0 18px}main table th,main table td{overflow-wrap:anywhere}main table td:first-child{width:31%}
+main .rates td:last-child{font:17px/1.35 "Cambria Math","Times New Roman",serif}
+main .rates td:first-child{width:21%}
+.lp-page>main h2:not(#top){margin:30px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+.lp-page>main h3{font:italic 700 21px/1.3 Georgia,"Times New Roman",serif;margin:24px 0 9px}
+.lp-page>main a:not(.go),.dbody a:not(.go){color:var(--accent);text-underline-offset:2px}
+.lp-page .chart{margin-right:0}.lp-page .chart svg.big{min-width:660px}
+.link .lrow code{min-width:0;max-width:100%}.dbody{overflow-wrap:anywhere}.dbody pre{overflow-wrap:normal}
+@media(max-width:600px){main .formula{font-size:17.5px;text-align:left}main table{font-size:14px}main table td,main table th{padding:6px 6px 6px 0}main .rates td:last-child{font-size:15.5px}.lp-page>main h3{font-size:19px}.link .lrow code,.pseudo{font-size:13px}}
+@media print{@page{size:auto;margin:13mm 16mm}.lp-page,.lp-page>main{display:block;width:100%;max-width:100%;margin:0;padding:0}.lp-page>main>h2#top{font-size:22pt;line-height:1.15}.lp-page>main>.lead{font-size:13pt;line-height:1.28}body{font:11.5pt/1.35 Georgia,serif}.lp-page>main h2:not(#top){font-size:15pt;margin:13pt 0 5pt;padding-top:6pt}.lp-page>main h3{font-size:12.5pt;margin:10pt 0 5pt}.formula,main .formula{font-size:12pt;line-height:1.32;margin:7pt 0}main table,main .rates td:last-child,.note{font-size:10pt;line-height:1.3}main table th,main table td{padding:4pt}.chart,.link,.formula,tr{break-inside:avoid}h1,h2,h3,thead{break-after:avoid}button.pop,.more,.bar,.popsrc,.lp-side{display:none}.lp-page .chart svg.big{min-width:0}.link code,.pseudo{font-size:9pt}}
+</style>
+<style>main .trail{border-top:1px solid #888;margin-top:32px;padding-top:14px;font:600 14px/1.65 Arial,sans-serif}
+main .tag{color:#365b78;font:700 12px/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+main .proof{font:15px/1.45 Arial,sans-serif;margin:16px 0 22px}
+main .proof summary{cursor:pointer;color:#285775;font-weight:600;padding:5px 0}
+main .flag{display:inline-block;margin-top:4px;font:700 10.5px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.flag.input{color:#825010}.flag.fixed{color:#12644c}.flag.openq{color:#8b332b}
+main .obj.ledger td:first-child{width:31%;font-weight:600}
+main .obj.ledger td{padding-top:12px;padding-bottom:12px}
+main .obj.ledger td+td{font:17px/1.43 Georgia,serif}
+main .obj th,main .obj td,main .dm,main h1,main h2,main h3{overflow-wrap:anywhere}
+main table.obj th{width:auto;color:#202020}
+main table.obj td,main table.obj th{font-variant-numeric:tabular-nums}
+main table.obj.spec th,main table.obj.spec td{white-space:normal}
+main table.obj.spec th:first-child,main table.obj.spec td:first-child{width:auto}
+main table.obj.spec th,main table.obj.spec td{width:auto}
+main table.obj sub,main table.obj sup,main .dm sub,main .dm sup{line-height:0}
+main div.dm{max-width:100%;overflow:visible;line-height:1.5}
+main .experiment{padding:16px 18px 14px;margin:26px 0;border-top:2px solid #315c7c;border-bottom:1px solid #c0ced9;background:#f5f8fa;color:#1a3041}
+main .experiment h3{margin:0 0 8px}
+main .experiment p{font:16px/1.42 Georgia,serif;margin:5px 0 10px}
+main .actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+main .actions button{background:white;color:#234a68;border:1px solid #7795ac;border-radius:3px;padding:8px 10px;cursor:pointer;font:600 13px/1.35 Arial,sans-serif}
+main .actions button[aria-pressed=true]{background:#244965;border-color:#244965;color:white}
+main .experiment .obj td:first-child{width:30%}
+main .experiment .obj td:not(:first-child),main .experiment .obj th:not(:first-child){text-align:right;padding-right:0}
+main .experiment .obj{margin-bottom:10px}
+@media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
+@media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
+</style>
 </head>
 <body>
 <div class="lp-mast"><a class="lp-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
@@ -213,6 +256,8 @@ body{background:#fff;color:#363636;font:20px/30px Georgia,"Times New Roman",Time
 <li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html">Spin</a></li>
 <li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html">Color</a></li>
 <li><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">Premises</a></li>
+<li><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean</a></li>
+<li><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/ai-review.html">AI review</a></li>
 </ol></details>
 <details class="view"><summary>Narrative</summary><ol>
 <li><span class="n">2.0–2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">The Geometry Inside a Particle</a></li>
@@ -237,166 +282,200 @@ body{background:#fff;color:#363636;font:20px/30px Georgia,"Times New Roman",Time
 <li><span class="n">3.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html">The Antimatter Test</a></li>
 </ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-3-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></div></aside>
 <main>
+<p class="kicker">Section 1.4 · Our Geometry</p>
+<h2 id="top">The Schrödinger equation and the overlap of two waves</h2>
+<p class="lead">Which energy sets the spreading rate of a slow wave packet? Under the free wave law below, the coefficient depends on the rest frequency of its internal mode.</p>
+<p>The <a href="#D1">wave calculation</a> gives an approximation with an error bound. The <a href="#check">path calculation</a> gives an exact equation under different assumptions. Its <a href="#lean">Lean proof</a> also covers the overlap of two specified radial waves.</p>
 
-<p class="kicker">The wave from all possible paths · main page · Definitions for you to check, 21 December 2026</p>
+<h2 id="D1">D1. The free wave law</h2>
+<p>Take real field components Φ(t, x, ξ) between updates. Here x is a point in three-dimensional space and ξ lies in the compact internal space of §1.1. Use a fixed product metric and its volume dν. The free action below specifies the dynamics assumed here.</p>
+<div class="formula">
+<div>𝒮 = ∫ ℒ dt d³x dν</div>
+<div>ℒ = (ρ/2) [ |∂<sub>t</sub>Φ|² − C²|∇<sub>x</sub>Φ|² − ∑<sub>i</sub> v<sub>i</sub>²|∇<sub>i</sub>Φ|² ]</div>
+</div>
+<table><thead><tr><th scope="col">Quantity</th><th scope="col">Convention</th></tr></thead><tbody>
+<tr><td>Factors i</td><td>E, S, C for charge, spin and color. C without a subscript is the speed of light.</td></tr>
+<tr><td>Positive constants</td><td>Density ρ, generator scales R<sub>i</sub> and independent speeds v<sub>i</sub>. Each stiffness is ρv<sub>i</sub>².</td></tr>
+<tr><td>Physical gradient ∇<sub>i</sub></td><td>Generator derivatives divided by R<sub>i</sub>. Each Δ<sub>i</sub> = div ∇<sub>i</sub> already includes 1/R<sub>i</sub>².</td></tr>
+</tbody></table>
+<h3 id="symmetry">Which symmetry would force one speed?</h3>
+<p>Consider one real component. Assume a local homogeneous quadratic law in first derivatives, constant coefficients, time reversal and independent orthogonal transformations of each factor’s gradient in an orthonormal frame. Exclude potentials and higher derivatives. Sign reversal of a gradient removes mixed terms. Rotations leave just a multiple of its squared length on each factor. Positive kinetic and gradient energies and a spatial wave speed C give D1.</p>
+<p>Now impose a stronger local rule. If a rotation can exchange any two unit gradient directions among all 15 spatial and internal directions without changing the cost, their coefficients must agree. This gives v<sub>E</sub> = v<sub>S</sub> = v<sub>C</sub> = C. The product metric allows independent coefficients. A change of coordinates by itself does not impose this physical symmetry.</p>
+<p>Vary Φ by a smooth test field u with the same returns and compact support in space and time. The internal space has no boundary. Integrating each derivative by parts gives</p>
+<div class="formula">
+<div>δ𝒮[u] = −ρ ∫ u · (∂<sub>t</sub>²Φ − C²Δ<sub>x</sub>Φ − ∑<sub>i</sub> v<sub>i</sub>²Δ<sub>i</sub>Φ) dt d³x dν.</div>
+</div>
+<p>Stationarity for every u gives the wave equation</p>
+<div class="formula">∂<sub>t</sub>²Φ = C²Δ<sub>x</sub>Φ + ∑<sub>i</sub> v<sub>i</sub>²Δ<sub>i</sub>Φ.</div>
 
-<h2 id="top">Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs.</h2>
-<p class="lead">Your words: <em>“The standing waves from each particle are the interference pattern of it taking all possible paths.”</em> <em>“I feel like we need to add this as a sub proof.”</em></p>
-<p class="lead">Here's the sub proof, in the four steps you said yes to. Schrödinger's equation comes out on the way, written with the energy: <em>“A photon has energy and that's enough.”</em></p>
+<h3>One frequency from twelve internal directions</h3>
+<p>Expand the field in simultaneous eigenmodes Y of the three commuting Laplacians. Products of group harmonics span the cover. Keeping the rows that pass the linked returns gives a basis on the quotient. A wave may contain many such terms.</p>
+<table class="rates"><thead><tr><th scope="col">Factor</th><th scope="col">Labels</th><th scope="col">Eigenvalue of −Δ<sub>i</sub></th></tr></thead><tbody>
+<tr><td>Charge</td><td>n ∈ ℤ</td><td>n²/R<sub>E</sub>²</td></tr>
+<tr><td>Spin</td><td>2j = 0, 1, …</td><td>j(j + 1)/R<sub>S</sub>²</td></tr>
+<tr><td>Color</td><td>a, b = 0, 1, …</td><td>C₂(a, b)/R<sub>C</sub>²</td></tr>
+</tbody></table>
+<div class="formula">C₂(a, b) = (a² + ab + b² + 3a + 3b)/3</div>
+<p class="note">For ordinary scalars under the right returns of §2, τ ≡ a − b, n ≡ κ ≡ −τ (mod 3), with κ = −2j, −2j + 2, …, 2j. A field with a prescribed return phase uses its own row test.</p>
+<p>Substitute Y(ξ) exp(i k·x − iωt) and take real parts for a real field. The three internal terms add in squared frequency.</p>
+<div class="formula">
+<div>Ω² = (n v<sub>E</sub>/R<sub>E</sub>)² + j(j + 1)(v<sub>S</sub>/R<sub>S</sub>)² + C₂(a, b)(v<sub>C</sub>/R<sub>C</sub>)²</div>
+<div>ω² = Ω² + C²|k|² &nbsp;·&nbsp; Ω ≥ 0 &nbsp;·&nbsp; f<sub>rest</sub> = Ω/(2π)</div>
+</div>
+<p class="note">A common speed v arises if the three stiffnesses are equal. Frequency data alone determine combinations of v<sub>i</sub>/R<sub>i</sub>.</p>
 
-<div class="link"><h3>Step 1. The wave is all the paths added up</h3>
-<p>A path is a chain of short steps, each to a place next door or staying put. What a path adds is the product of its steps. The wave at a place is the sum over every path that gets there.</p>
-<p><strong>Proved:</strong> that sum is one step's rule used over and over.</p></div>
+<h3>From oscillator action to rest energy</h3>
+<p>Normalize one real mode in a periodic box. At positive frequency ω its amplitude q = A cos(ωt + φ) and momentum P = ρq̇ trace an ellipse. Its area divided by 2π is the oscillator action.</p>
+<div class="formula">
+<div>E = P²/(2ρ) + ρω²q²/2 = ρω²A²/2</div>
+<div>Q = (1/2π) ∮ P dq = ρωA²/2 = E/ω</div>
+</div>
+<p>Identify this action with the packet action of §1.2 for a single mode. G1 gives Q = Nℏ. At rest, with one grain and Ω &gt; 0, this fixes</p>
+<div class="formula">E<sub>rest</sub> = ℏΩ &nbsp;·&nbsp; E<sub>1</sub>(k) = ℏ√(Ω² + C²|k|²).</div>
+<p>For several independent oscillators E = ∑<sub>r</sub> ω<sub>r</sub>Q<sub>r</sub>. G1 applies once to the whole packet. The individual shares can be fractional.</p>
 
-<div class="link"><h3>Step 2. That sum follows Schrödinger's equation</h3>
-<p><em>“This is something we can derive from conservation laws. It puts a constraint on collapse.”</em></p>
-<p>The energy of a wave with one beat goes with how much of the wave there is. Conservation of energy then says nothing of the wave is lost, and that fixes the rule. As the steps get short, the rule becomes Schrödinger's equation.</p>
-<p><strong>Proved:</strong> iħ ∂ψ/∂t = (shared beat)·ψ − ((ħC)²/(2·energy))·Δψ, away from the particle's own place. The energy is one number for each particle. A photon is covered: it has energy.</p></div>
+<h2 id="envelope">How accurate is the Schrödinger equation?</h2>
+<p>Fix one internal mode with Ω &gt; 0. Choose the positive frequency branch ω = √(Ω² + C²|k|²). This fixes each Fourier component’s initial rate to −iω times its amplitude. Remove the rest phase by writing Φ<sup>+</sup> = Y exp(−iΩt)ψ. The envelope obeys</p>
+<div class="formula">∂<sub>t</sub>²ψ − 2iΩ∂<sub>t</sub>ψ = C²Δ<sub>x</sub>ψ.</div>
+<p>Its exact angular frequency is δ = ω − Ω. Set δ<sub>S</sub> = C²|k|²/(2Ω). Expanding (Ω + δ)² gives the exact remainder</p>
+<div class="formula">0 ≤ δ<sub>S</sub> − δ = δ²/(2Ω) ≤ C⁴|k|⁴/(8Ω³).</div>
+<p>Using δ<sub>S</sub> for each Fourier component gives the free Schrödinger envelope ψ<sub>S</sub>.</p>
+<div class="formula">iℏ ∂<sub>t</sub>ψ<sub>S</sub> = −[(ℏC)²/(2E<sub>rest</sub>)] Δ<sub>x</sub>ψ<sub>S</sub></div>
+<p>Start both envelopes with the same square-integrable data supported on |k| ≤ K. The phase difference bounds the difference of the two complex exponentials. Plancherel’s identity then gives</p>
+<div class="formula">‖ψ(t) − ψ<sub>S</sub>(t)‖₂ ≤ min{2, |t| C⁴K⁴/(8Ω³)} ‖ψ(0)‖₂.</div>
+<p>The bound is small when |t| C⁴K⁴ ≪ 8Ω³. For example, CK/Ω = 0.1 over 100 rest periods gives a relative error below 0.008.</p>
+<p><strong>Massless limit.</strong> At Ω = 0 the positive branch is ω = C|k|. A moving mode can carry energy. The expansion about a positive rest frequency breaks down, even if one substitutes a nonzero moving energy. The zero-frequency mode has no oscillator cycle.</p>
+<h2 id="check">The path calculation</h2>
+<p>The existing Lean proof starts with short steps in three spatial directions. Its path hypothesis includes the continuum limit, smoothness away from the center and a radial profile. Here κ<sub>p</sub> denotes the path limit called κ in the code.</p>
+<h3>1. Sum the paths</h3>
+<p>A step s stays put or moves to a neighbor by d(s). Give it weight A(s). Multiplying the weights and summing over all paths of N steps gives exactly N applications of the same operator.</p>
+<div class="formula">
+<div>Tφ(x) = ∑<sub>s</sub> A(s) φ(x − d(s))</div>
+<div>T<sup>N</sup>φ(x) = ∑<sub>paths</sub> (∏<sub>l</sub> A(s<sub>l</sub>)) φ(x − ∑<sub>l</sub> d(s<sub>l</sub>))</div>
+</div>
+<h3>2. Take the short-step limit</h3>
+<p>At zero time T is the identity. For spacing a the six neighbor weights have derivative c(a), and the stay weight has derivative b − 6c(a). Thus the rate is bψ + c(a)∑<sub>neighbors</sub>(ψ<sub>there</sub> − ψ).</p>
+<p>On a finite abelian group with at least one nonzero step, assume conserved energy for every solution. For each single exponential assume that energy is a fixed nonzero multiple of ∑|ψ|². The constant character forces Re b = 0. A character that varies across a step then forces Re c(a) = 0.</p>
+<p>Differentiate the one-step sum in time first. Assume its rate tends to ∂<sub>t</sub>ψ as a ↓ 0, and a²c(a) → κ<sub>p</sub> with γ = Im κ<sub>p</sub> ≠ 0. For spatially C² profiles at x ≠ 0, the centered differences give</p>
+<div class="formula">
+<div>iℏ ∂<sub>t</sub>ψ = Bψ − ℏγ Δ<sub>x</sub>ψ, &nbsp; B = −ℏ Im b</div>
+<div>ℏγ = (ℏC)²/(2E<sub>path</sub>), &nbsp; E<sub>path</sub> = ℏC²/(2γ).</div>
+</div>
+<p>Removing exp(−iBt/ℏ) leaves the same Schrödinger coefficient as D1 exactly when γ = C²/(2Ω). This matching gives E<sub>path</sub> = E<sub>rest</sub>. The path assumptions alone allow either sign of γ.</p>
+<h3>3. Find the radial profiles</h3>
+<p>For ψ = g(r) exp(−iWt/ℏ), r = |x| &gt; 0, the radial Laplacian is (rg)″/r. Thus (rg)″ = −k²(rg) with ℏγk² = W − B. The proof admits two cases.</p>
+<table><thead><tr><th scope="col">Added condition</th><th scope="col">Profile for r &gt; 0</th></tr></thead><tbody>
+<tr><td>W = B and g → 0 at infinity</td><td>g = A/r + D with D = 0</td></tr>
+<tr><td>Real k ≠ 0, a single direction</td><td>g = (A exp(ikr) + D exp(−ikr))/r with A = 0 or D = 0</td></tr>
+</tbody></table>
+<p>Both cases give |ψ| = a₀/r for some a₀ ≥ 0. Two nonzero traveling terms generally give an oscillating magnitude.</p>
+<h3>4. Compute the overlap</h3>
+<p>At a fixed time let p<sub>i</sub> = |ψ<sub>i</sub>|². With translation-invariant volume in three dimensions and separation R ≠ 0, the change x ↦ sx gives</p>
+<div class="formula">
+<div>O(R) = ∫ p₁(x) p₂(x − R) d³x</div>
+<div>O(sR) = s<sup>−1</sup> O(R) &nbsp; (s &gt; 0), &nbsp; O(−R) = O(R).</div>
+</div>
+<p>The product is locally integrable at each distinct center and decays as 1/r⁴ at infinity. At a shared center two nonzero profiles give a divergent integral near zero. Each nonzero p<sub>i</sub> also has infinite total integral at infinity. Lean’s real integral assigns zero to nonintegrable inputs. A physical model of the core and tail remains open.</p>
+<p><strong>Volume weighting.</strong> A separate lemma takes an integrable p with ∫p dμ = 1 and finitely many nonnegative measurable densities p<sub>i</sub>. If each product p(x)p<sub>i</sub>(x − R<sub>i</sub>) is integrable and η ≥ 0, then</p>
+<div class="formula">
+<div>dV = [1 + η ∑<sub>i</sub> p<sub>i</sub>(x − R<sub>i</sub>)] dμ</div>
+<div>∫ p dV = 1 + η ∑<sub>i</sub> ∫ p(x) p<sub>i</sub>(x − R<sub>i</sub>) dμ.</div>
+</div>
+<p>The ideal 1/r wave needs a finite normalization before applying this lemma to its squared magnitude.</p>
 
-<div class="link"><h3>Step 3. Its standing waves fall as one over the distance</h3>
-<p>A standing wave that's the same on all sides can only be two halves, one going out and one coming in. Where they cross, they interfere, and that's the standing wave.</p>
-<p><strong>Proved:</strong> at rest, the wave falls exactly as one over the distance. On its way, one half does too. So every two of them overlap the way the <a href="gravity.html">gravity chain</a> needs: <em>“every particle's wave function overlaps every other particles wave function in m3,1”</em></p>
-<p>Not in this proof yet: the plan's "if the particle moves steadily, it carries that wave along". Here the wave's centre stays put. It's on the Premises page.</p></div>
+<h2 id="closes">What the calculation establishes</h2>
+<table><thead><tr><th scope="col">Result</th><th scope="col">Scope</th></tr></thead><tbody>
+<tr><td>Free wave law</td><td>D1 gives the joint dispersion. Its positive branch gives the finite-band bound above.</td></tr>
+<tr><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></td><td>For the stated radial waves the overlap has the required scaling and symmetry. The <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">gravity chain</a> uses differentiability to obtain the far-field offset limit and reflection symmetry to obtain zero offset at a shared center.</td></tr>
+<tr><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark matter</a></td><td>The same overlap premise follows if every fluctuation meets the path hypothesis. The chain retains its own definitions of observation and dark matter.</td></tr>
+</tbody></table>
 
-<div class="link"><h3>Step 4. The extra space gives the whole overlap</h3>
-<p><em>“It's just the curvature.”</em></p>
-<p>The extra space at a place goes with the other waves squared there. The Collapse picks by the first wave squared times the space.</p>
-<p><strong>Proved:</strong> the volume of an outcome is 1 + η·(its whole overlap with the others), the volume factor the gravity chain uses.</p></div>
+<h2 id="rests">What remains a premise</h2>
+<table><thead><tr><th scope="col">Calculation</th><th scope="col">Required input</th></tr></thead><tbody>
+<tr><td>Wave and packet</td><td>The D1 density, fixed scales, choice of branch and identification of oscillator action with G1.</td></tr>
+<tr><td>Paths</td><td>The short-step rule, finite-box energy assumptions, continuum limit, radial conditions and any match of γ to Ω.</td></tr>
+<tr><td>Overlap</td><td>A stationary center, squared amplitudes, volume weighting and the separate integrability requirements.</td></tr>
+</tbody></table>
 
-<p>Together, that's the sub proof. Your sentence says each particle's wave is the sum over all its paths. Lean takes that as definition 1, for each of the two waves, and proves what follows:</p>
-<p class="f">∀ ψ₁ ψ₂, IsSumOfAllItsPaths ψ₁ → IsSumOfAllItsPaths ψ₂ → OverlapForGravity ψ₁ ψ₂</p>
-
-<div class="bar"><p class="note">The same thing as a proof. Select a box to open it.</p>
+<h2 id="lean">The Lean proof chain</h2>
+<p>The declarations below cover the path calculation and overlap. The D1 variation, action identification, branch matching and envelope error bound are separate calculations on this page.</p>
+<div class="bar"><p class="note">Select a definition or theorem for its statement.</p>
 <div class="legend">
 <span class="badge b-def">definition</span>
 <span class="badge b-ok">proved in Lean</span>
 </div></div>
 <div class="chart">
 <svg viewBox="0 0 1040 462" role="img" aria-labelledby="ct cd" class="big">
-<title id="ct">The main proof as a flowchart</title>
-<desc id="cd">The main statement is on top. Under it are two definitions, side by side: the sum over all its paths, and the overlap gravity needs with what it takes. Under each definition is its proof target. Both are proved in Lean.</desc>
+<title id="ct">The conditional path theorem</title>
+<desc id="cd">The first target turns the path assumptions into a radial solution of the Schrödinger equation. The second takes two such solutions to the gravity overlap condition.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--soft)"/></marker></defs>
 <path class="link" d="M520,120 L520,150"/>
 <path class="link" d="M355,150 L685,150"/>
 <path class="link" d="M355,150 L355,174"/>
-<a href="#" data-pop="p-d1" data-title="Definition 1: the sum over all its paths"><g class="n-def"><rect x="205" y="174" width="300" height="88" rx="10"/><text class="num" x="355" y="197" text-anchor="middle">Definition 1</text><text x="355" y="217" text-anchor="middle">The sum over all its paths:</text><text x="355" y="235" text-anchor="middle">short steps, nothing lost,</text><text x="355" y="253" text-anchor="middle">a standing wave</text></g></a>
+<a href="#" data-pop="p-d1" data-title="Definition 1 · Path assumptions"><g class="n-def"><rect x="205" y="174" width="300" height="88" rx="10"/><text class="num" x="355" y="197" text-anchor="middle">Definition 1</text><text x="355" y="217" text-anchor="middle">Paths with short steps,</text><text x="355" y="235" text-anchor="middle">box conservation and</text><text x="355" y="253" text-anchor="middle">a specified radial profile</text></g></a>
 <path class="link" d="M355,262 L355,284"/>
 <path class="link" d="M685,150 L685,174"/>
-<a href="#" data-pop="p-d2" data-title="Definition 2: the overlap gravity needs, and what it takes"><g class="n-def"><rect x="535" y="174" width="300" height="88" rx="10"/><text class="num" x="685" y="197" text-anchor="middle">Definition 2</text><text x="685" y="217" text-anchor="middle">The overlap gravity needs.</text><text x="685" y="235" text-anchor="middle">What it takes: the wave of a</text><text x="685" y="253" text-anchor="middle">particle, with its energy</text></g></a>
+<a href="#" data-pop="p-d2" data-title="Definition 2 · Overlap condition"><g class="n-def"><rect x="535" y="174" width="300" height="88" rx="10"/><text class="num" x="685" y="197" text-anchor="middle">Definition 2</text><text x="685" y="217" text-anchor="middle">Gravity overlap class</text><text x="685" y="235" text-anchor="middle">for two radial waves</text><text x="685" y="253" text-anchor="middle">obeying the path equation</text></g></a>
 <path class="link" d="M685,262 L685,284"/>
-<a href="#" data-pop="p-main" data-title="Main: the claim"><g class="n-ok"><rect x="220" y="14" width="600" height="106" rx="12"/><text class="num" x="520" y="40" text-anchor="middle">Main</text><text x="520" y="60" text-anchor="middle">Every particle&#x27;s standing wave is the</text><text x="520" y="76" text-anchor="middle">interference pattern of all its paths,</text><text x="520" y="92" text-anchor="middle">so every two overlap the way gravity needs.</text><text class="st" x="520" y="111" text-anchor="middle">proved in Lean</text></g></a>
-<a href="#" data-pop="p-t1" data-title="Target 1: the sum over all its paths is the wave of a particle"><g class="n-ok"><circle cx="355" cy="364" r="80"/><text class="num" x="355" y="329" text-anchor="middle">1</text><text x="355" y="349" text-anchor="middle">The sum over all</text><text x="355" y="366" text-anchor="middle">its paths is the</text><text x="355" y="383" text-anchor="middle">wave of a particle</text><text class="st" x="355" y="406" text-anchor="middle">proved in Lean</text></g></a>
-<a href="#" data-pop="p-t2" data-title="Target 2: two waves of particles overlap the way gravity needs"><g class="n-ok"><circle cx="685" cy="364" r="80"/><text class="num" x="685" y="329" text-anchor="middle">2</text><text x="685" y="349" text-anchor="middle">Two waves of</text><text x="685" y="366" text-anchor="middle">particles overlap the</text><text x="685" y="383" text-anchor="middle">way gravity needs</text><text class="st" x="685" y="406" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-main" data-title="Main theorem · Conditional overlap"><g class="n-ok"><rect x="220" y="14" width="600" height="106" rx="12"/><text class="num" x="520" y="40" text-anchor="middle">Conditional overlap theorem</text><text x="520" y="60" text-anchor="middle">If both waves satisfy the path assumptions,</text><text x="520" y="76" text-anchor="middle">their squared amplitudes give an overlap</text><text x="520" y="92" text-anchor="middle">in the class used by the gravity proof.</text><text class="st" x="520" y="111" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-t1" data-title="Target 1 · From paths to a radial wave"><g class="n-ok"><circle cx="355" cy="364" r="80"/><text class="num" x="355" y="329" text-anchor="middle">1</text><text x="355" y="349" text-anchor="middle">Path assumptions</text><text x="355" y="366" text-anchor="middle">give the radial</text><text x="355" y="383" text-anchor="middle">wave equation</text><text class="st" x="355" y="406" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-t2" data-title="Target 2 · From two radial waves to an overlap"><g class="n-ok"><circle cx="685" cy="364" r="80"/><text class="num" x="685" y="329" text-anchor="middle">2</text><text x="685" y="349" text-anchor="middle">Two such waves</text><text x="685" y="366" text-anchor="middle">satisfy the</text><text x="685" y="383" text-anchor="middle">overlap condition</text><text class="st" x="685" y="406" text-anchor="middle">proved in Lean</text></g></a>
 </svg>
 </div>
-<p class="note">How it fits: 1 makes each wave the wave of a particle, and 2 takes any two of those to the overlap gravity needs. Each target has its page: <a href="schrodinger-derivation/2.1_the_Schrodinger_derivation.html">the Schrödinger derivation</a> · <a href="schrodinger-derivation/2.2_the_overlap_gravity_needs.html">the overlap gravity needs</a>.</p>
+<p class="note">Read the two proofs in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.1_the_Schrodinger_derivation.html">the Schrödinger derivation</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">the overlap gravity needs</a>.</p>
 
 <p class="more">
 <button class="pop" data-pop="p-phys" data-title="For Theoretical Physicists">For Theoretical Physicists</button>
 <button class="pop" data-pop="p-ai" data-title="For AI Agents">For AI Agents</button>
-<button class="pop" data-pop="p-open" data-title="Not proved yet">Not proved yet</button>
+<button class="pop" data-pop="p-open" data-title="Scope limits">Scope limits</button>
 </p>
 
-<h2 id="closes">What this closes</h2>
-<table>
-<tr><th>What the chains took as given</th><th>Now</th></tr>
-<tr><td>Gravity: each wave falls as one over the distance (row 2 of <a href="gravity.html">its list</a>)</td><td>Proved, for every particle's wave that's the sum over all its paths: steps 1 to 3.</td></tr>
-<tr><td>Gravity: the extra space goes with the whole overlap</td><td>Proved from the extra space at each place: step 4, page 2.2.</td></tr>
-<tr><td>Dark matter: every wave overlaps every other wave in M3,1, the way gravity needs (row 4 of <a href="dark-matter.html">its list</a>)</td><td>Proved, for every fluctuation that's the sum over all its paths, dark matter and light included. Lean has the dark matter claim with this in place of the given.</td></tr>
-</table>
-
-<h2 id="rests">What it still rests on</h2>
-<table>
-<tr><th>What</th><th>Where it stands</th></tr>
-<tr><td>Short steps that work the same at every place and moment, with no direction favoured</td><td>Ours, in the plan you said yes to. Not yet shown from the Geometry, Granularity and the Collapse.</td></tr>
-<tr><td>The energy of a wave with one beat goes with how much of the wave there is</td><td>Ours, in the plan you said yes to. It's what turns conservation into "nothing is lost".</td></tr>
-<tr><td>The extra space at a place goes with the other waves squared there, η times</td><td>Your words: <em>“So, when you do the probability density function over curved space, the dx is longer, and the probability is larger there.”</em> And the plan, step 4. How much, η, is fixed by measurement.</td></tr>
-<tr><td>c·a² settles to a number κ as the steps get short, and κ's imaginary part isn't zero</td><td>Ours.</td></tr>
-<tr><td>The number in front of Δψ is the particle's energy, written (ħC)²/(2·energy)</td><td>Energy in place of the other word is yours (msg_2315). That this number is the particle's energy is ours, on the list for you to check (definition 4).</td></tr>
-<tr><td>The wave stands: the same on all sides about a centre that stays put, one beat, at rest and fading, or one half on its way</td><td>The plan, step 3; one half on its way is ours. It's a specific case, not the general one.</td></tr>
-</table>
-<p>What the proof leaves out goes on the Premises page: a wave that beats faster than at rest, with both its halves; a particle moving steadily; speeds close to C; spin; the inside of a particle; and the difference between adding up inside the causal boundary and everywhere.</p>
-
-<h2 id="check">The definitions, for you to check</h2>
-<p class="note">Lean checks the logic from the definitions on. It can't check that a definition is the physics.</p>
-<ol>
-<li><strong>A path, and the sum over all paths.</strong> A step goes to a place next door, a away along one of the directions, either way, or stays. The wave after N steps is the sum over every path of N steps of the product of its step factors, times the wave where the path started. <em>Rests on:</em> your sentence (msg_2311). Places next door, a apart, are ours.</li>
-<li><strong>Short steps.</strong> At no time, a step stays put. As time starts, staying changes at the rate b − 2·(number of directions)·c, and going next door at the rate c, the same for every direction and either way. <em>Rests on:</em> ours, in the plan you said yes to (msg_2314).</li>
-<li><strong>Energy and conservation.</strong> In a closed box, the energy of a wave with one beat, even one whose size changes, is a fixed number, not zero, times how much of the wave there is: the wave squared, added up over every place. Every wave that follows the rule keeps its energy. <em>Rests on:</em> conservation of energy, and your words (msg_2312); the first sentence is ours, in the plan.</li>
-<li><strong>The sum over all its paths, as the steps get short.</strong> At each place away from its centre, the wave changes in time the way one short step's sum over all paths changes it, in the limit: the steps in time go to zero first, then the steps between places. c·a² settles to a number κ, and κ's imaginary part isn't zero. <em>Rests on:</em> ours. The energy comes from κ: energy = ħ·C²/(2·κ's imaginary part). That is the number in front of Δψ, ħ·(κ's imaginary part), written as (ħC)²/(2·energy), the energy form you asked for (msg_2315). That this number is the particle's energy is not yet traced to the Geometry, Granularity and the Collapse: please check it.</li>
-<li><strong>A standing wave.</strong> Round, with one beat: the wave is g(distance) times e^(−iWt/ħ). At rest it has the shared beat and fades far away; on its way it has only one of its two halves, and its beat is above the shared one when the energy is above zero. <em>Rests on:</em> the plan, step 3. That a wave on its way is one half is ours, after msg_2315.</li>
-<li><strong>The chance.</strong> It's the wave squared. <em>Rests on:</em> the definition you pasted (msg_2288).</li>
-<li><strong>The extra space.</strong> The volume at a place is the uncurved volume times 1 + η·(the other waves squared there, added), with η zero or more. <em>Rests on:</em> your words (msg_2263, msg_2296) and the plan, step 4. That the extra spaces of several others add up is ours: the plan has one 2nd object.</li>
-</ol>
-
-<h2 id="lean">The Lean proof chain</h2>
-<p class="note">Each part of the main line expands to one function. That function is what its page one level down proves.</p>
-
 <div class="link mainlink">
-<div class="lhead"><strong>The main line</strong><button class="pop" data-pop="p-main" data-title="Main: the claim">More</button></div>
+<div class="lhead"><strong>The main line</strong><button class="pop" data-pop="p-main" data-title="Main theorem · Conditional overlap">More</button></div>
 <div class="lrow"><code>∀ ψ₁ ψ₂, IsSumOfAllItsPaths ψ₁ → IsSumOfAllItsPaths ψ₂ → OverlapForGravity ψ₁ ψ₂</code></div>
-<div class="lrow"><span>with the blanks filled in</span><code>∀ ψ₁ ψ₂, IsSumOfAllItsPaths v e ħ C ψ₁ → IsSumOfAllItsPaths v e ħ C ψ₂ → OverlapForGravity μ τ ψ₁ ψ₂</code></div>
-<div class="pseudo">for every two waves that are each the sum over all their paths:
-    they overlap the way gravity needs</div>
+<div class="lrow"><span>with the model parameters</span><code>∀ ψ₁ ψ₂, IsSumOfAllItsPaths v e ħ C ψ₁ → IsSumOfAllItsPaths v e ħ C ψ₂ → OverlapForGravity μ τ ψ₁ ψ₂</code></div>
+<div class="pseudo">P(ψ₁) ∧ P(ψ₂) ⇒ O(ψ₁, ψ₂)</div>
 </div>
 
 <div class="link">
-<div class="lhead"><strong>1 · The wave of a particle</strong><button class="pop" data-pop="p-t1" data-title="Target 1: the sum over all its paths is the wave of a particle">More</button><a href="schrodinger-derivation/2.1_the_Schrodinger_derivation.html">Open its page →</a></div>
-<div class="lrow"><code>IsSumOfAllItsPaths ψ₁</code><span>expands to</span><code>target1 : ParticleTarget IsSumOfAllItsPaths IsTheWaveOfAParticle</code></div>
-<div class="pseudo">for every wave that is the sum over all its paths:
-    it follows Schrödinger's equation with its energy
-    it is the wave of a particle</div>
+<div class="lhead"><strong>1 · Radial wave equation</strong><button class="pop" data-pop="p-t1" data-title="Target 1 · From paths to a radial wave">More</button><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.1_the_Schrodinger_derivation.html">Open its page →</a></div>
+<div class="lrow"><code>IsSumOfAllItsPaths ψ₁</code><span>in the target</span><code>target1 : ParticleTarget IsSumOfAllItsPaths IsTheWaveOfAParticle</code></div>
+<div class="pseudo">P(ψ) ⇒ W(ψ)</div>
 </div>
 
 <div class="link">
-<div class="lhead"><strong>2 · The overlap gravity needs</strong><button class="pop" data-pop="p-t2" data-title="Target 2: two waves of particles overlap the way gravity needs">More</button><a href="schrodinger-derivation/2.2_the_overlap_gravity_needs.html">Open its page →</a></div>
-<div class="lrow"><code>OverlapForGravity ψ₁ ψ₂</code><span>expands to</span><code>target2 : OverlapTarget IsTheWaveOfAParticle OverlapForGravity</code></div>
-<div class="pseudo">for every two waves of particles:
-    their overlap is of the gravity chain's kind</div>
+<div class="lhead"><strong>2 · The overlap gravity needs</strong><button class="pop" data-pop="p-t2" data-title="Target 2 · From two radial waves to an overlap">More</button><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">Open its page →</a></div>
+<div class="lrow"><code>OverlapForGravity ψ₁ ψ₂</code><span>in the target</span><code>target2 : OverlapTarget IsTheWaveOfAParticle OverlapForGravity</code></div>
+<div class="pseudo">W(ψ₁) ∧ W(ψ₂) ⇒ O(ψ₁, ψ₂)</div>
 </div>
 
-<p class="note">How they join: 1 for each of the two waves, then 2. Lean checks the join.</p>
+<p class="note">Apply target 1 to each wave, then target 2 to the pair.</p>
 
-<footer>Written by Claude</footer>
+<footer class="note">Original path proof by Claude, 21 December 2026.</footer>
 
 <div class="popsrc" id="p-main">
-<div class="pane" data-pane="plain">
-<p class="big">Lean accepts it: any two waves that meet definition 1 overlap the way gravity needs.</p>
-<p>The given of the gravity chain and of the dark matter chain is now proved for every wave that's the sum over all its paths.</p>
-</div>
-<div class="pane" data-pane="phys">
-<p class="f">∀ ψ₁ ψ₂ : P(ψ₁) ∧ P(ψ₂) ⇒ O(ψ₁, ψ₂), from  P ⇒ W,  W(ψ₁) ∧ W(ψ₂) ⇒ O(ψ₁, ψ₂)</p>
-<p><span class="m">P</span>: the sum over all its paths. <span class="m">W</span>: the wave of a particle. <span class="m">O</span>: the overlap is of the gravity chain's kind.</p>
-</div>
+<div class="pane" data-pane="plain"><p class="big">The theorem applies to two waves that each satisfy the full path hypothesis.</p><p>It proves the overlap condition for those waves. The two waves can have different step coefficients.</p></div>
+<div class="pane" data-pane="phys"><p>P denotes the path hypothesis. W denotes a solution with the specified radial conditions. O denotes the gravity overlap class.</p><p class="f">P ⇒ W &nbsp;·&nbsp; W(ψ₁) ∧ W(ψ₂) ⇒ O(ψ₁, ψ₂)</p></div>
 <div class="pane" data-pane="lean">
-<p class="leanlabel">The join: WaveChain.Level1.interference</p>
+<p class="leanlabel">The join · WaveChain.Level1.interference</p>
 <pre>theorem interference {Wave : Type} (IsSumOfAllItsPaths IsTheWaveOfAParticle : Wave → Prop)
     (OverlapForGravity : Wave → Wave → Prop) (target1 : ParticleTarget IsSumOfAllItsPaths IsTheWaveOfAParticle)
     (target2 : OverlapTarget IsTheWaveOfAParticle OverlapForGravity) :
     ∀ ψ₁ ψ₂, IsSumOfAllItsPaths ψ₁ → IsSumOfAllItsPaths ψ₂ → OverlapForGravity ψ₁ ψ₂</pre>
-<p class="leanlabel">With the blanks filled in: WaveChain.Level2.interference</p>
+<p class="leanlabel">With the blanks filled in · WaveChain.Level2.interference</p>
 <pre>theorem interference (h3 : Module.finrank ℝ E = 3) (μ : Measure E) [μ.IsAddHaarMeasure] {D G : Type} [Fintype D]
     [AddCommGroup G] [Fintype G] (v : OrthonormalBasis D ℝ E) (e : D → G) (he : ∃ d, e d ≠ 0) {ħ C : ℝ}
     (hħ : ħ ≠ 0) (hC : C ≠ 0) (τ : ℝ) :
     ∀ ψ₁ ψ₂, IsSumOfAllItsPaths v e ħ C ψ₁ → IsSumOfAllItsPaths v e ħ C ψ₂ → OverlapForGravity μ τ ψ₁ ψ₂</pre>
 </div>
-<div class="pane" data-pane="ai">
-<p><strong>His words.</strong> The claim: “The standing waves from each particle are the interference pattern of it taking all possible paths.” (msg_2311, date not in the file name). Energy, not the other word: “A photon has energy and that's enough.” (msg_2315, date not in the file name).</p>
-<p><strong>Where it goes.</strong> <code>Level2.darkMatterFromAllPaths</code> is the dark matter chain's main statement with <code>inM31</code> replaced by h : ∀ x, IsSumOfAllItsPaths v e ħ C (ψ x). <code>Level2.gravityFromAllPaths</code> does the same for the gravity chain's main statement.</p>
-</div>
+<div class="pane" data-pane="ai"><p><code>Level2.darkMatterFromAllPaths</code> supplies the overlap hypothesis <code>inM31</code> by assuming the path predicate for every fluctuation. <code>Level2.gravityFromAllPaths</code> likewise supplies the overlap for each member of a finite family.</p></div>
 </div>
 
 <div class="popsrc" id="p-d1">
-<div class="pane" data-pane="plain">
-<p class="big">The wave is the sum over all its paths, with short steps that lose nothing, and it stands.</p>
-<p>Each particle has its own steps, so its own energy.</p>
-</div>
-<div class="pane" data-pane="phys">
-<p class="f">∂ψ/∂t (t, x) = lim over a → 0 of d/ds [one short step's sum over all paths, applied to ψ(t)](x) at s = 0,  for x ≠ 0;  that rate is b·ψ + c(a)·Σ<sub>next places</sub>(ψ(there) − ψ(here))</p>
-<p class="f">Re b = Re c = 0 from conservation in a closed box;  c(a)·a² → κ, Im κ ≠ 0;  ψ = g(|x|)·e<sup>−iWt/ħ</sup></p>
-</div>
+<div class="pane" data-pane="plain"><p class="big">Each wave must meet the short-step, energy, convergence, regularity and radial hypotheses.</p><p>The path predicate is distinct from the free density D1.</p></div>
+<div class="pane" data-pane="phys"><p class="f">∂<sub>t</sub>ψ = lim<sub>a↓0</sub> [bψ + c(a) ∑(ψ<sub>neighbor</sub> − ψ)] &nbsp; (x ≠ 0)</p><p class="f">a²c(a) → κ, &nbsp; Im κ ≠ 0, &nbsp; ψ = g(|x|) exp(−iWt/ℏ).</p><p>The radial condition imposes decay at W = −ℏ Im b or a single direction for a real nonzero wave number.</p></div>
 <div class="pane" data-pane="lean">
-<p class="leanlabel">Definition 1: WaveChain.Level2.IsSumOfAllItsPaths</p>
+<p class="leanlabel">Definition 1 · WaveChain.Level2.IsSumOfAllItsPaths</p>
 <pre>def IsSumOfAllItsPaths {D G : Type} [Fintype D] [AddCommGroup G] [Fintype G] (v : OrthonormalBasis D ℝ E) (e : D → G)
     (ħ C : ℝ) (ψ : ℝ → E → ℂ) : Prop :=
   ∃ (A : ℝ → ℝ → Step D → ℂ) (b κ : ℂ) (c : ℝ → ℂ) (energy : ℝ → (ℝ → G → ℂ) → ℝ → ℝ),
@@ -408,87 +487,62 @@ body{background:#fff;color:#363636;font:20px/30px Georgia,"Times New Roman",Time
     ∃ (W : ℝ) (g : ℝ → ℂ), IsRoundWithOneBeat ħ W g ψ ∧ ((W = -ħ * b.im ∧ Tendsto g atTop (𝓝 0)) ∨
       ∃ k : ℝ, k ≠ 0 ∧ ħ * κ.im * k ^ 2 = W + ħ * b.im ∧ OneWay k g)</pre>
 </div>
-<div class="pane" data-pane="ai">
-<p><strong>Rests on.</strong> Definitions 1 to 5 of the list. The box for conservation has the same directions as the places; its size is any.</p>
-</div>
+<div class="pane" data-pane="ai"><p>The finite abelian group has a nonzero step. Its steps use the same short-time rates as the continuum calculation. The spatial rate limit is part of the hypothesis.</p></div>
 </div>
 
 <div class="popsrc" id="p-d2">
-<div class="pane" data-pane="plain">
-<p class="big">The overlap gravity needs is the gravity chain's kind. What it takes is the wave of a particle.</p>
-<p>That kind is row 2 of <a href="gravity.html">the gravity chain's list</a>. Nothing in it is changed here.</p>
-</div>
-<div class="pane" data-pane="phys">
-<p class="f">O(ψ₁, ψ₂) ⇔ the overlap ov(R) = ∫ |ψ₁|²(x) · |ψ₂|²(x − R) dV₀ is in the gravity chain's class</p>
-<p class="f">W(ψ) ⇔ iħ ∂ψ/∂t = E₀ψ − ((ħC)²/(2E))·Δψ for some E₀ and E, and ψ stands: at rest and fading, or on its way</p>
-</div>
+<div class="pane" data-pane="plain"><p class="big">The overlap is an integral of the two squared amplitudes, with the second translated.</p><p>The <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">gravity proof</a> uses even profiles and their scaling under dilation.</p></div>
+<div class="pane" data-pane="phys"><p class="f">O(R) = ∫ |ψ₁(τ,x)|² |ψ₂(τ,x − R)|² dμ(x).</p><p>Here τ is the observation time. The proof can replace either profile at its center since points have zero volume. For singular profiles, check integrability separately.</p></div>
 <div class="pane" data-pane="lean">
-<p class="leanlabel">Definition 2: WaveChain.Level2.OverlapForGravity</p>
+<p class="leanlabel">Definition 2 · WaveChain.Level2.OverlapForGravity</p>
 <pre>def OverlapForGravity (μ : Measure E) (τ : ℝ) (ψ₁ ψ₂ : ℝ → E → ℂ) : Prop :=
   GravityChain.Level2.IsOverlap (GravityChain.Level2.overlapAt μ (chanceOf ψ₁) (chanceOf ψ₂) τ)</pre>
-<p class="leanlabel">What it takes: WaveChain.Level2.IsTheWaveOfAParticle</p>
+<p class="leanlabel">What it takes · WaveChain.Level2.IsTheWaveOfAParticle</p>
 <pre>def IsTheWaveOfAParticle (ħ C : ℝ) (ψ : ℝ → E → ℂ) : Prop :=
   ∃ shared energy : ℝ, (ħ * C) ^ 2 / (2 * energy) ≠ 0 ∧ IsWaveOfAParticle ħ C shared energy ψ</pre>
 </div>
-<div class="pane" data-pane="ai">
-<p><strong>Rests on.</strong> <code>GravityChain.Level2.IsOverlap</code>, brought in and not copied; the overlap in M3,1, in his words (msg_2288, date not in the file name: “It's just the overlap of the wave functions in m3,1 which is just x,y,t,z”); the chance is the wave squared, in the definition he pasted with that line.</p>
-</div>
+<div class="pane" data-pane="ai"><p><code>GravityChain.Level2.IsOverlap</code> uses volume scaling in three dimensions and even amplitudes of degree −1. Positivity and finite mass of the individual profiles require separate checks.</p></div>
 </div>
 
 <div class="popsrc" id="p-t1">
-<div class="pane" data-pane="plain">
-<p class="big">This is the Schrödinger derivation: conservation fixes the rule, the rule becomes the equation, and the standing wave carries over as it is.</p>
-<p><a class="go" href="schrodinger-derivation/2.1_the_Schrodinger_derivation.html">Open its page →</a></p>
-</div>
-<div class="pane" data-pane="phys">
-<p class="f">P(ψ) ⇒ W(ψ),  with E₀ = −ħ·Im b and E = ħC²/(2·Im κ)</p>
-</div>
+<div class="pane" data-pane="plain"><p class="big">For a wave satisfying the path hypotheses, the continuum limit gives the Schrödinger equation away from its center.</p><p><a class="go" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.1_the_Schrodinger_derivation.html">Open its page →</a></p></div>
+<div class="pane" data-pane="phys"><p class="f">P(ψ) ⇒ W(ψ), &nbsp; B = −ℏ Im b, &nbsp; E<sub>path</sub> = ℏC²/(2 Im κ).</p><p>The nonzero coefficient may have either sign. Identifying this energy parameter with the one-grain rest energy requires separate matching.</p></div>
 <div class="pane" data-pane="lean">
 <p class="leanlabel">WaveChain.Level1.ParticleTarget, filled by WaveChain.Level2.target1</p>
 <pre>def ParticleTarget {Wave : Type} (IsSumOfAllItsPaths IsTheWaveOfAParticle : Wave → Prop) : Prop :=
   ∀ ψ, IsSumOfAllItsPaths ψ → IsTheWaveOfAParticle ψ</pre>
 </div>
-<div class="pane" data-pane="ai">
-<p><strong>Rests on.</strong> Definition 1, and steps 1 and 2.</p>
-</div>
+<div class="pane" data-pane="ai"><p>The proof uses the conservation result, the continuum derivative hypothesis and the convergence of symmetric differences.</p></div>
 </div>
 
 <div class="popsrc" id="p-t2">
-<div class="pane" data-pane="plain">
-<p class="big">Any two waves of particles overlap the way gravity needs.</p>
-<p>Each one falls as one over the distance, and in a volume that scales as the cube, two such waves overlap the gravity chain's way.</p>
-<p><a class="go" href="schrodinger-derivation/2.2_the_overlap_gravity_needs.html">Open its page →</a></p>
-</div>
-<div class="pane" data-pane="phys">
-<p class="f">W(ψ₁) ∧ W(ψ₂) ⇒ O(ψ₁, ψ₂)</p>
-</div>
+<div class="pane" data-pane="plain"><p class="big">The permitted radial profiles have magnitude proportional to 1/r. A pair of these gives the specified gravity overlap.</p><p><a class="go" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">Open its page →</a></p></div>
+<div class="pane" data-pane="phys"><p class="f">W(ψ₁) ∧ W(ψ₂) ⇒ O(ψ₁, ψ₂).</p><p>Under scaling by s &gt; 0 the two squared profiles contribute s<sup>−4</sup>. Volume contributes s³.</p></div>
 <div class="pane" data-pane="lean">
 <p class="leanlabel">WaveChain.Level1.OverlapTarget, filled by WaveChain.Level2.target2</p>
 <pre>def OverlapTarget {Wave : Type} (IsTheWaveOfAParticle : Wave → Prop) (OverlapForGravity : Wave → Wave → Prop) :
     Prop :=
   ∀ ψ₁ ψ₂, IsTheWaveOfAParticle ψ₁ → IsTheWaveOfAParticle ψ₂ → OverlapForGravity ψ₁ ψ₂</pre>
 </div>
-<div class="pane" data-pane="ai">
-<p><strong>Rests on.</strong> Definition 2, and step 3's result; it says nothing about paths.</p>
-</div>
+<div class="pane" data-pane="ai"><p>The proof uses three spatial dimensions, additive Haar volume and the radial restrictions carried by W.</p></div>
 </div>
 
 <div class="popsrc" id="p-phys">
-<p class="f">1.  ψ after N steps = Σ over paths of (product of the step factors) · ψ at the start  =  (one step's rule)<sup>N</sup> ψ</p>
-<p class="f">2.  ∂ψ/∂t = b·ψ + c·Σ(next − here);  U = u·Σ|ψ|², u ≠ 0, conserved  ⇒  Re b = Re c = 0;  a → 0:  iħ ∂ψ/∂t = E₀ψ − ((ħC)²/(2E))·Δψ</p>
-<p class="f">3.  ψ = g(r)·e<sup>−iWt/ħ</sup>  ⇒  (r·g)″ = −k²·(r·g),  ((ħC)²/(2E))·k² = W − E₀  ⇒  g = (A·e<sup>ikr</sup> + B·e<sup>−ikr</sup>)/r, or A/r + B when k = 0</p>
-<p class="f">4.  |ψ₁|, |ψ₂| ∝ 1/r  ⇒  ov(R) in the gravity chain's class;  dV = (1 + η·Σ p)·dV₀, η ≥ 0  ⇒  ∫ p₁ dV = 1 + η·Σ ov</p>
+<p class="f">T<sup>N</sup>φ = ∑<sub>paths</sub> (∏ A)φ<sub>start</sub>.</p>
+<p class="f">Re b = Re c(a) = 0, &nbsp; γ = Im lim<sub>a↓0</sub> a²c(a) ≠ 0.</p>
+<p class="f">iℏ ∂<sub>t</sub>ψ = Bψ − ℏγΔψ &nbsp; (x ≠ 0).</p>
+<p class="f">ψ = g(r) exp(−iWt/ℏ) &nbsp;⇒&nbsp; (rg)″ = −k²(rg), &nbsp; ℏγk² = W − B.</p>
+<p>Decay at k = 0 or a single traveling direction at real k ≠ 0 gives |ψ| = a₀/r. The volume identity further requires a normalized integrable density and integrable translated products.</p>
 </div>
-
 <div class="popsrc" id="p-open">
-<p>Nothing on this page is left to prove in Lean. Lean takes your sentence as definition 1, for each wave. What we haven't yet shown from the Geometry, Granularity and the Collapse is in the table on the page.</p>
+<p>The free density, its relationship to the short-step rule, the internal mode assignment, and the physical core and tail of a packet remain model inputs or open questions. The fixed-center result leaves out a moving center and a general superposition of incoming and outgoing waves.</p>
 </div>
-
 <div class="popsrc" id="p-ai">
-<p>Only the Lean carries the proof. The plan is his yes of msg_2314; energy in place of the other word is his msg_2315.</p>
-<p><strong>The Lean file.</strong> <code>WaveFromAllPaths.lean</code>, Lean v4.37.0-rc1, SHA-256 <code>e228a0a77a59463727344ef0957b375b07e30e3447e8f79fc2f6862296125c43</code>. Every Lean line here is cut from it. It imports <code>GravityChain</code> and <code>DarkMatterChain</code>. It was built in four steps, each accepted by Lean on its own first (<code>steps_as_built/</code>), then put together, the joins rewritten into level 2, and the whole file accepted again.</p>
-<p><strong>Size</strong> (his drift test, msg_2308): 1,680 lines with both chains it imports; the limit is 3,000.</p>
+<p>The path declarations are excerpts from <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/lean/WaveFromAllPaths.lean"><code>WaveFromAllPaths.lean</code></a>. The source imports <code>GravityChain</code> and <code>DarkMatterChain</code>.</p>
+<p>Original build record · Lean v4.37.0-rc1 · four stages in <code>steps_as_built/</code>.</p>
+<p>Source SHA-256<br><code>e228a0a77a59463727344ef0957b375b07e30e3447e8f79fc2f6862296125c43</code></p>
 </div>
+<div class="trail"><a href="our-geometry-premises.html">1.5 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../internal-spaces/premises.html">2.4 &nbsp; Internal Spaces</a></div>
 </main>
 </div>
 

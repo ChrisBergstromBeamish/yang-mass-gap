@@ -215,47 +215,21 @@ The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https
 - 8.8, the supplement: [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/supplement/The-Whole-Wave-and-the-Mass-Gap.html). The original 8.1 to 8.7 and their own introduction: [the earlier folder](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/earlier/index.html).
 - The whole edition, with its checksums (SHA256SUMS): [docs/yang-mills-bridge/](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/yang-mills-bridge).
 
-## Section 9: Geometry, Granularity and Collapse
+## Section 9: Constraints
 
-**9.0. What changes when a particle becomes something else?** [Read the illustrated introduction and section guide](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html).
+The 16D constraint kit, one page for each of its files, and one more constraint, The Grain.
 
-This section revisits Part IV, items 28–43, using the particle reconstruction in Sections 4 and 5. In this model Collapse applies to the whole observable universe within the causal boundary over the full time domain. The articles distinguish that premise from the local times of observations and from the conditions still needed for a consistent history.
+9.1. **README.md** How to read the kit and run its finite examples. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html).
 
-9.1. **The three objects.** What changes when a neutron decays, and which of the three objects answers each question? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/01-objects-framework.html).
+9.2. **16D-Constraints.md** The mathematics, the finite worked example and the catalogue, C001 through C300. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html).
 
-9.2. **Geometry of the complete wave.** Fit a quark and a lepton on the same linked space. What became of the seven earlier spaces? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html).
+9.3. **16D-Constraints.json** The original article statements beside the new specifications, with one-based case references. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints-json.html).
 
-9.3. **Granularity and the unit of action.** Two arrows can hide a difference. Which action belongs to the whole wave, and which details survive? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/03-object-granularity.html).
+9.4. **checks_16d.py** The finite examples, for Python 3.10 or newer, standard library only. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/checks-16d-py.html).
 
-9.4. **Collapse across the whole history.** Follow one result through the wave, the apparatus, the energy exchange and the past and future. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html).
+9.5. **Check-Results.json** The expected run of checks_16d.py. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/check-results-json.html).
 
-9.5. **How the odds change.** When does removing a possibility raise all the remaining probabilities by the same factor? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/05-collapse-odds-paths.html).
-
-9.6. **Decay and the outgoing particles.** Which combinations can leave as complete particles? A possible decay still needs a rate. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/06-collapse-decay.html).
-
-9.7. **Fusion during an encounter.** Follow two waves into a shared arrangement and account for the energy that has to leave. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/07-collapse-fusion.html).
-
-9.8. **How a wave carries velocity.** Find the motion in the phase of a wave that has an entire past and future. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/08-collapse-velocity.html).
-
-9.9. **The minimum collapse step.** How far must a packet move in space and time before a proposed successor passes the overlap test? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/09-collapse-minimum-step.html).
-
-9.10. **What the grain resolves.** When does a minimum action give a minimum energy for a complete colour wave? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/10-granularity-the-grain.html).
-
-9.11. **Baryon number and the colour singlet.** Test the whole-number rule on quarks, antiquarks and the several ways to make a colour singlet. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/11-geometry-baryon-constraints.html).
-
-9.12. **Units of distance and velocity.** Which scales follow from the equations and which have to be measured? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/12-units-distance-velocity.html).
-
-9.13. **Granularity for a moving observer.** Compare the same step on two clocks, then let each observer look for a step of their own. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/13-relativity-granularity.html).
-
-9.14. **One collapse, several clocks.** How can a common event have different local clock readings? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/14-relativity-collapse.html).
-
-9.15. **A grain in space and time.** Look for the shortest admissible step when a wave can move as well as change phase. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/15-relativity-grain.html).
-
-9.16. **What exists and what we can observe.** An atom emits light now. A telescope receives it later. Which events pass the energy test, and which ones can send us light? [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/16-exists-and-observed.html).
-
-[Original articles and revisions](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/sources.html) · [Model choices and open tests](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/reviews.html) · [Reproducible calculations](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/three-objects/checks)
-
-More in this section: [Internal spaces and permitted standing waves](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Internal-Spaces-Map.html) · [Standing waves by internal space](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Standing-Waves.html)
+9.6. **The Grain** One more constraint: the grain changes its dimensions while preserving its action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html).
 
 ## Section 10: Lean Proofs
 

@@ -122,23 +122,44 @@ svg a:focus{outline:none}
 .lp-sections a{display:block;padding:10px 11px 9px;font:500 13px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
 .lp-sections a:hover{text-decoration:underline}
 .lp-sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
-.lp-strip{max-width:1120px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:4px 18px;font:500 14px/22px "Helvetica Neue",Helvetica,Arial,sans-serif}
-.lp-strip .lbl{font:700 12px/22px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
-.lp-strip a{color:var(--accent)}
-.lp-strip a[aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+/* the section's left nav (msg_2322), in the fonts of the Premises page's */
+.lp-page{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:200px minmax(0,940px);column-gap:44px;justify-content:center;align-items:start}
+.lp-page>main{grid-column:2;grid-row:1;min-width:0;max-width:none;margin:0;padding-left:0;padding-right:0}
+.lp-side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;margin-top:28px}
+.lp-side .head{display:block;font:700 12px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.lp-side .head:hover{text-decoration:underline}
+.lp-side ol{list-style:none;margin:0;padding:0}
+.lp-side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px Georgia,"Times New Roman",Times,serif}
+.lp-side .n{display:block;font:700 11px/15px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;color:var(--soft);margin-bottom:2px}
+.lp-side li a{color:var(--ink);text-decoration:none}
+.lp-side li a:hover{text-decoration:underline}
+.lp-side li[aria-current] a,.lp-side li[aria-current] .t{font-weight:700;color:var(--ink)}
+@media(max-width:1240px){.lp-page{display:flex;flex-direction:column;align-items:stretch;padding:0}.lp-page>main{width:100%;max-width:940px;margin:0 auto;padding:28px 20px 60px}.lp-side{order:2;position:static;max-height:none;overflow:visible;width:100%;max-width:940px;margin:0 auto 40px;padding:0 20px}}
 .lp-foot{border-top:3px double var(--ink);margin-top:8px}
 .lp-foot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
 .lp-foot a{font:500 13px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
 .lp-foot a:hover{text-decoration:underline}
 @media(max-width:740px){.lp-site{font-size:25px}.lp-sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}}
-@media print{.lp-sections,.lp-strip,.lp-foot{display:none}}
+@media print{.lp-sections,.lp-side,.lp-foot{display:none}}
 </style>
 </head>
 <body>
 <div class="lp-mast"><a class="lp-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
 <nav class="lp-sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs" aria-current="true">Lean Proofs</a></li></ul></nav>
-<nav class="lp-strip" aria-label="Section 10: Lean Proofs"><span class="lbl">Lean Proofs</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" aria-current="true">10.1 Gravity</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">10.2 Dark Matter</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">10.3 Schrödinger Derivation</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html">10.4 Premises</a><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean">The Lean files</a></nav>
 
+<div class="lp-page">
+<aside class="lp-side" aria-label="Section 10: Lean Proofs">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Section 10: Lean Proofs</a>
+<ol>
+<li aria-current="true"><span class="n">10.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li>
+<li><span class="n">10.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li><span class="n">10.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">10.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html">Premises</a></li>
+<li><span class="n">11.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
+<li><span class="n">11.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a></li>
+<li><span class="n">11.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
+<li><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean">The Lean files</a></li>
+</ol></aside>
 <main>
 
 <p class="kicker">Gravity from the overlap · page 2.3 · Definitions checked by you, 21 December 2026</p>
@@ -248,6 +269,7 @@ and every finite wave that is the same in opposite directions:
 <p><strong>The Lean file.</strong> <code>GravityChain.lean</code>, Lean v4.37.0-rc1, SHA-256 <code>b1d093d90a82bb07833aa2c1edd10aad0538375111c007a3ee53a75e2833359f</code>. The proof it imports: <code>D06_LC3_1_ZeroAtSharedCentre</code>, <code>49c2990cc57e16084da8896c494506531d6e16a61d72265274301200f03573e3</code>, accepted by Lean with no hole and no added axiom.</p>
 </div>
 </main>
+</div>
 
 <dialog id="dlg" aria-labelledby="dt">
 <div class="dhead"><strong id="dt"></strong><button type="button" id="dclose">Close</button></div>

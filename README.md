@@ -259,7 +259,7 @@ More in this section: [Internal spaces and permitted standing waves](https://chr
 
 ## Section 10: Lean Proofs
 
-Three proof chains, each accepted by Lean, and one page for what they still take as given. [The Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean).
+Three proof chains, each accepted by Lean, one page for what they still take as given, and the three objects: the Geometry, Granularity and the Collapse. [The Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean).
 
 10.1. **Gravity.** The overlap of two particles' wave functions in M3,1 gives gravity: an inverse square far apart, well defined at r = 0. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
@@ -268,6 +268,12 @@ Three proof chains, each accepted by Lean, and one page for what they still take
 10.3. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
 
 10.4. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
+
+11.1. **The Geometry.** Where, when and what: the 16 directions every proof starts from, as a premise in four parts and in Lean. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
+
+11.2. **Granularity.** Granularity comes from the Geometry: what is written in four parts and in Lean, and what isn't written yet. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html).
+
+11.3. **The Collapse.** The Collapse occurs, as finely as granularity allows, at all times: as a premise in four parts and in Lean. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html).
 
 ---
 

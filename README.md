@@ -95,6 +95,8 @@ The supporting documents of 2.5 and 2.6 (the Markdown versions, the claim regist
 
 2.3. **Color.** Numerical specification of the internal color space, its allowed wavelengths, frequencies and packet action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html).
 
+2.4. **Premises.** What 2.1 Charge, 2.2 Spin and 2.3 Color take as given: the real gaps first, then what is commonly accepted. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html).
+
 ## Section 3: The Geometry of i
 
 ### Narrative

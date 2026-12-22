@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16D electromagnetic tensor — Numerical specification</title>
+<meta name="description" content="The Maxwell tensor on the 16D Geometry: its numerical specification.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+/* tensor pages: long formulas, so the column is as wide as the Lean Proofs chain pages' (940px) */
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Section 1: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html" title="Section 2: Internal Spaces">Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html" title="Section 3: The Geometry of i">The Geometry of i</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Section 4: Standard Model">Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html" title="Section 5: From Quarks to New Particles">New Particles</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 8: The Yang–Mills mass gap">The Mass Gap</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/index.html" title="Section 9: Geometry, Granularity and Collapse">Granularity and Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors" aria-current="true">Tensors</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 12: Tensors">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html">Section 12: Tensors</a>
+<ol>
+<li aria-current="page"><span class="n">12.1</span><span class="t">Maxwell</span></li>
+</ol></aside>
+<main>
+<header>
+<h1>16D electromagnetic tensor — Numerical specification</h1>
+</header>
+<h2>1. Objects</h2>
+<div class="dm">\[
+\boxed{
+\mathfrak E_{16}=
+(\mathcal G_{16},\mathfrak G,\mathfrak C,
+ \Phi_{\mathrm r},\mathsf P_4,q_{\mathrm r},
+ \mathcal F,\mathcal J,\mathcal R)
+}
+\]</div>
+<div class="dm">\[
+\mathfrak G=(\mathcal D_G,K,Q,\mathcal G_Q,s_\star,\mathcal A_G)
+\]</div>
+<div class="dm">\[
+\mathfrak C=(\mathcal D_C,\Psi,\Lambda,\mathcal A_C,W,
+\mathcal T,\mathcal S,\mathcal U,\mathcal Y)
+\]</div>
+<table class="obj">
+<tr><th>Symbol</th><th>Component</th><th>Value</th></tr>
+<tr><td>\(\Phi_{\mathrm r}\)</td><td>Shared comparison map</td><td>TBD</td></tr>
+<tr><td>\(\mathsf P_4\)</td><td>Spacetime projection</td><td>§5 candidate</td></tr>
+<tr><td>\(q_{\mathrm r}\)</td><td>Signed reference charge</td><td>\(q_{\mathrm r}\ne0\)</td></tr>
+<tr><td>\(\mathcal F\)</td><td>Antisymmetric tensor</td><td>\(16\times16\)</td></tr>
+<tr><td>\(\mathcal J\)</td><td>Independent source</td><td>\(16\times1\)</td></tr>
+<tr><td>\(\mathcal R\)</td><td>Source residual</td><td>\(16\times1\)</td></tr>
+</table>
+<h2>2. Geometry</h2>
+<div class="dm">\[
+\boxed{
+\mathcal G_{16}=M_3\times M_1\times K_{\mathrm{geo}},
+\qquad
+K_{\mathrm{geo}}=\frac{U(1)\times SU(2)\times SU(3)}{H}
+}
+\]</div>
+<div class="dm">\[
+H\simeq\mathbb Z_3\times\mathbb Z_3,\quad |H|=9,\quad
+\zeta=e^{2\pi i/3},\quad
+2\operatorname{Tr}(T_iT_j)=\delta_{ij}.
+\]</div>
+<div class="dm">\[
+X^\mu=(c_0t,x,y,z),\quad
+\xi^a=(\theta_E,S_1,S_2,S_3,C_1,\ldots,C_8),\quad
+Y^A=(X^\mu,\xi^a)
+\]</div>
+<div class="dm">\[
+\mu,\nu=0,\ldots,3,\quad i,j,k=1,2,3,\quad
+a,b=4,\ldots,15,\quad A,B,C=0,\ldots,15.
+\]</div>
+<table class="obj">
+<tr><th>Sector</th><th style="text-align:right">Dimension</th><th>Generator</th><th>Return length</th><th style="text-align:right">Reference</th></tr>
+<tr><td>\(M_3\)</td><td style="text-align:right">3</td><td>\(\partial_i\)</td><td>—</td><td style="text-align:right">\(1:1:1\)</td></tr>
+<tr><td>\(M_1\)</td><td style="text-align:right">1</td><td>\(\partial_0\)</td><td>—</td><td style="text-align:right">\(c_0t\)</td></tr>
+<tr><td>\(U(1)\)</td><td style="text-align:right">1</td><td>\(-i\partial_{\theta_E}\)</td><td>\(2\pi R_E\)</td><td style="text-align:right">1</td></tr>
+<tr><td>\(SU(2)\)</td><td style="text-align:right">3</td><td>\(\sigma_i/2\)</td><td>\(4\pi R_S\)</td><td style="text-align:right">2</td></tr>
+<tr><td>\(SU(3)_{1:7}\)</td><td style="text-align:right">7</td><td>\(\lambda_i/2\)</td><td>\(4\pi R_C\)</td><td style="text-align:right">2</td></tr>
+<tr><td>\(SU(3)_8\)</td><td style="text-align:right">1</td><td>\(\lambda_8/2\)</td><td>\(4\pi\sqrt3 R_C\)</td><td style="text-align:right">\(2\sqrt3\)</td></tr>
+</table>
+<div class="dm">\[
+(R_E:R_S:R_C)_{\rm ref}=1:1:1,\qquad
+(L_{ES},L_{EC},L_{SC},L_{ESC})_{\rm ref}
+=\tfrac13(\sqrt5,\sqrt{13},4,\sqrt{17}).
+\]</div>
+<div class="dm">\[
+\pi(X,\xi)=X,\quad
+\mathcal D_C=\{(X,\xi):X\in\mathcal B_{\rm causal},\ \xi\in K_X\},
+\quad t\in(-\infty,+\infty)\cap\operatorname{pr}_t\mathcal B_{\rm causal}.
+\]</div>
+<h3>2.1 Static product sector</h3>
+<div class="dm">\[
+g_{16}=\operatorname{diag}(f^2,-h_{ij},-k_{ab}),\qquad
+f&gt;0,\quad \partial_t f=\partial_t h_{ij}=0,\quad
+k_{ab}=k_{ab}(\xi).
+\]</div>
+<div class="dm">\[
+h_s=\det(h_{ij}),\quad k_s=\det(k_{ab}),\qquad
+\mathscr V=\sqrt{|\det g_{16}|}=f\sqrt{h_s}\sqrt{k_s}.
+\]</div>
+<div class="dm">\[
+dV_h=\sqrt{h_s}\,d^3x,\qquad
+d\nu_K=\frac{\sqrt{k_s}\,d^{12}\xi}{\int_{K_{\rm geo}}\sqrt{k_s}\,d^{12}\xi}.
+\]</div>
+<h2>3. Constants</h2>
+<table class="obj">
+<tr><th>Parameter</th><th>Symbol</th><th>Value</th></tr>
+<tr><td>Light speed</td><td>\(c_0\)</td><td>\(299\,792\,458\ \mathrm{m\,s^{-1}}\)</td></tr>
+<tr><td>Planck constant</td><td>\(h_{\rm P}\)</td><td>\(6.62607015\times10^{-34}\ \mathrm{J\,s}\)</td></tr>
+<tr><td>Action unit</td><td>\(s_\star=\hbar\)</td><td>\(h_{\rm P}/(2\pi)\)</td></tr>
+<tr><td>Positive packet minimum</td><td>\(Q_{\min}^+\)</td><td>\(\hbar\)</td></tr>
+<tr><td>Complete action period</td><td>\(2\pi s_\star\)</td><td>\(h_{\rm P}\)</td></tr>
+<tr><td>Charge convention</td><td>\(q_{\mathrm r}=n_{\mathrm r}q_\star\)</td><td>\(n_{\mathrm r}\in\mathbb Z\setminus\{0\}\)</td></tr>
+<tr><td>Charge unit, §2.2 convention</td><td>\(q_\star\)</td><td>\(e/3\)</td></tr>
+<tr><td>SI response normalization</td><td>\(\epsilon_0\mu_0\)</td><td>\(c_0^{-2}\)</td></tr>
+<tr><td>Static reference clock</td><td>\(f_\infty\)</td><td>1</td></tr>
+<tr><td>Motion factor</td><td>\(\gamma\)</td><td>\((1-v^2/c_0^2)^{-1/2}\)</td></tr>
+</table>
+<h2>4. Granularity</h2>
+<div class="dm">\[
+b=Uz,\quad K=U^\dagger U,\quad Q=b^\dagger b=z^\dagger Kz,\qquad
+\mathcal A_G(Q)=\mathbf1_{\{Q=N\hbar,\ N\in\mathbb Z_{\ge0}\}}.
+\]</div>
+<div class="dm">\[
+Q&gt;0:\quad b=\sqrt Q\,e^{-i\chi}c,\quad c^\dagger c=1,\quad
+a=-ic^\dagger dc,\quad D_Ac=(I-cc^\dagger)\partial_Ac.
+\]</div>
+<div class="dm">\[
+\Theta=Q(d\chi-a),\qquad
+\Omega=-d\Theta=-dQ\wedge d\chi+dQ\wedge a+Q\,da.
+\]</div>
+<div class="dm">\[
+\boxed{\mathcal G_Q=\Omega|_{Q\ {\rm fixed}}=Q\,da}
+\]</div>
+<div class="dm">\[
+\Phi_{\mathrm r}:\mathcal D_C\longrightarrow\mathbb P(\mathcal D_G),
+\quad Y\longmapsto[c_{\mathrm r}(Y)],\quad Q_{\mathrm r}=N_{\mathrm r}\hbar&gt;0
+\]</div>
+<div class="dm">\[
+\boxed{\Gamma^{(16)}_{AB}=(\Phi_{\mathrm r}^{*}\mathcal G_{Q_{\mathrm r}})_{AB}
+=2Q_{\mathrm r}\operatorname{Im}\big[(D_Ac_{\mathrm r})^\dagger D_Bc_{\mathrm r}\big]}
+\]</div>
+<div class="dm">\[
+\Gamma^{(16)}=
+\begin{pmatrix}
+\Gamma_{\mu\nu}&amp;\Gamma_{\mu b}\\
+-\Gamma_{\mu b}^{\mathsf T}&amp;\Gamma_{ab}
+\end{pmatrix},
+\qquad 120=6+48+66 .
+\]</div>
+<h3>4.1 Reference quark</h3>
+<div class="dm">\[
+c_{\rm ref}=e_2\otimes e_1,\quad
+\Gamma_{ab}=\frac{Q}{i}\langle c_{\rm ref},[T_a,T_b]c_{\rm ref}\rangle.
+\]</div>
+<table class="obj">
+<tr><th>Internal component</th><th style="text-align:right">Value</th><th style="text-align:right">\(Q=\hbar\), J s</th></tr>
+<tr><td>\(\Gamma_{S_1S_2}\)</td><td style="text-align:right">\(-Q/2\)</td><td style="text-align:right">\(-5.27285909\times10^{-35}\)</td></tr>
+<tr><td>\(\Gamma_{C_1C_2}\)</td><td style="text-align:right">\(Q/2\)</td><td style="text-align:right">\(5.27285909\times10^{-35}\)</td></tr>
+<tr><td>\(\Gamma_{C_4C_5}\)</td><td style="text-align:right">\(Q/2\)</td><td style="text-align:right">\(5.27285909\times10^{-35}\)</td></tr>
+<tr><td>Other independent internal components</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr>
+<tr><td>Internal rank / nullity</td><td style="text-align:right">\(6/6\)</td><td style="text-align:right">—</td></tr>
+</table>
+<h2>5. Electromagnetic tensor — candidate projection</h2>
+<div class="dm">\[
+\Psi_\lambda^+\ \xrightarrow{\ \mathrm{TBD}\ }\
+(U_{{\rm r},\lambda},z_{{\rm r},\lambda},q_{\rm r}),\qquad
+c_{{\rm r},\lambda}=
+\frac{e^{i\chi_\lambda}U_{{\rm r},\lambda}z_{{\rm r},\lambda}}
+{\sqrt{z_{{\rm r},\lambda}^\dagger K_{{\rm r},\lambda}z_{{\rm r},\lambda}}}.
+\]</div>
+<div class="dm">\[
+(\mathsf P_4\Gamma)_{\mu\nu}(X)
+=\int_{K_{\rm geo}}\Gamma_{\mu\nu}(X,\xi)\,d\nu_K(\xi)
+\]</div>
+<div class="dm">\[
+\boxed{
+F_{\mu\nu}
+=\frac{\hbar}{q_{\mathrm r}Q_{\mathrm r}}
+(\mathsf P_4\Gamma^{(16)})_{\mu\nu}
+=\frac{2\hbar}{q_{\mathrm r}}
+\operatorname{Im}\int_{K_{\rm geo}}
+(D_\mu c_{\mathrm r})^\dagger D_\nu c_{\mathrm r}\,d\nu_K
+}
+\]</div>
+<div class="dm">\[
+\boxed{
+\mathcal F=\pi^* F,\qquad
+\mathcal F_{AB}=
+\begin{pmatrix}
+ F_{\mu\nu}&amp;0_{4\times12}\\
+ 0_{12\times4}&amp;0_{12\times12}
+\end{pmatrix}}
+\]</div>
+<div class="dm">\[
+F_{0i}=\frac{f E_i}{c_0},\qquad
+F_{ij}=-\sqrt{h_s}\,\epsilon_{ijk}B^k,\qquad
+\epsilon_{123}=+1 .
+\]</div>
+<div class="dm">\[
+F_{\mu\nu}=
+\begin{pmatrix}
+0&amp; fE_1/c_0&amp; fE_2/c_0&amp; fE_3/c_0\\
+-fE_1/c_0&amp;0&amp;-\sqrt{h_s}B^3&amp;\sqrt{h_s}B^2\\
+-fE_2/c_0&amp;\sqrt{h_s}B^3&amp;0&amp;-\sqrt{h_s}B^1\\
+-fE_3/c_0&amp;-\sqrt{h_s}B^2&amp;\sqrt{h_s}B^1&amp;0
+\end{pmatrix}.
+\]</div>
+<table class="obj">
+<tr><th>Property</th><th>Value</th></tr>
+<tr><td>Type</td><td>Real, covariant \((0,2)\)</td></tr>
+<tr><td>Matrix</td><td>\(16\times16\)</td></tr>
+<tr><td>Symmetry</td><td>\(\mathcal F_{AB}=-\mathcal F_{BA}\)</td></tr>
+<tr><td>Independent projected components</td><td>6</td></tr>
+<tr><td>Possible projected ranks</td><td>\(0,2,4\)</td></tr>
+<tr><td>Possible projected nullities</td><td>\(16,14,12\)</td></tr>
+<tr><td>Integrated units</td><td>\(\mathrm{J\,s/C}=\mathrm{Wb}\)</td></tr>
+<tr><td>\(Q_{\rm r}=0\) or \(q_{\rm r}=0\)</td><td>Undefined projection</td></tr>
+<tr><td>Internal and mixed blocks of \(\Gamma^{(16)}\)</td><td>Retained in \(\mathfrak G\)</td></tr>
+</table>
+<h3>5.1 Two-mode and three-copy sectors</h3>
+<div class="dm">\[
+c_2=(\sqrt{1-p},\sqrt p\,e^{i\alpha})^{\mathsf T},\quad
+p=\sin^2(\theta/2)
+\]</div>
+<div class="dm">\[
+\mathcal G_Q=Q\,dp\wedge d\alpha
+=\tfrac Q2\sin\theta\,d\theta\wedge d\alpha.
+\]</div>
+<div class="dm">\[
+c_3=(\sqrt{1-p-r},\sqrt p\,e^{i\alpha},\sqrt r\,e^{i\beta})^{\mathsf T},
+\quad p,r\ge0,\quad p+r\le1
+\]</div>
+<div class="dm">\[
+\boxed{
+F_{(3)}=\frac{\hbar}{q_{\rm r}}
+(dp\wedge d\alpha+dr\wedge d\beta)
+}\qquad
+(p,r,\alpha,\beta)=(p,r,\alpha,\beta)(X).
+\]</div>
+<h2>6. Four equations — SI</h2>
+<div class="dm">\[
+\mathcal F^{AB}=g^{AC}_{16}g^{BD}_{16}\mathcal F_{CD},\qquad
+\mathcal J^B[\Psi_\lambda]=(c_0\rho_\lambda/f,j^1_\lambda,j^2_\lambda,j^3_\lambda,0_{12}).
+\]</div>
+<div class="dm">\[
+\boxed{\partial_A\mathcal F_{BC}+\partial_B\mathcal F_{CA}+\partial_C\mathcal F_{AB}=0}
+\]</div>
+<div class="dm">\[
+\boxed{\mathcal R^B_\lambda=
+\frac{1}{\mathscr V}\partial_A(\mathscr V\mathcal F_\lambda^{AB})
+-\mu_0\mathcal J_\lambda^B}
+\qquad
+\mathcal R^B_\lambda\overset{\rm Maxwell}{=}0
+\]</div>
+<table class="obj">
+<tr><th>ID</th><th>16D component</th><th>Static reduction</th><th>Status</th></tr>
+<tr><td>M1</td><td>\((d\mathcal F)_{ijk}=0\)</td><td>\(\operatorname{div}_h B=0\)</td><td>Identity</td></tr>
+<tr><td>M2</td><td>\((d\mathcal F)_{0ij}=0\)</td><td>\(\partial_t B=-\operatorname{curl}_h(f E)\)</td><td>Identity</td></tr>
+<tr><td>M3</td><td>\(\mathcal R^0=0\)</td><td>\(\operatorname{div}_h E=\rho/\epsilon_0\)</td><td>Conditional</td></tr>
+<tr><td>M4</td><td>\(\mathcal R^i=0\)</td><td>\(\partial_t E=c_0^2\operatorname{curl}_h(f B)-f j/\epsilon_0\)</td><td>Conditional</td></tr>
+<tr><td>Internal</td><td>\(\mathcal R^a=0\)</td><td>\(0=0\)</td><td>Projected sector</td></tr>
+</table>
+<div class="dm">\[
+\operatorname{div}_h V=\frac{\partial_i(\sqrt{h_s}V^i)}{\sqrt{h_s}},\qquad
+(\operatorname{curl}_h V)^i=\frac{\epsilon_{ijk}\partial_j(h_{k\ell}V^\ell)}{\sqrt{h_s}}.
+\]</div>
+<div class="dm">\[
+\mathcal R=0\quad\Longrightarrow\quad
+\partial_t\rho+\operatorname{div}_h(fj)=0 .
+\]</div>
+<h2>7. Clock conservation</h2>
+<div class="dm">\[
+\boxed{
+\mathcal M_\lambda=f_\lambda(P)m_\lambda(P,0)
+=\frac{f_\lambda(P)m_\lambda(P,v)}{\gamma(v)}
+}
+\quad\forall P,v
+\]</div>
+<div class="dm">\[
+A_{\mathrm{conservation},\lambda}=
+\mathbf1_{\{\mathcal M[\Psi_\lambda^+]=\mathcal M[\Psi^-]\}}\,
+\mathbf1_{\{\forall P,v:\ f_\lambda m_\lambda/\gamma=\mathcal M[\Psi^-]\}}\,
+\prod_{Y\in\mathcal Y_{\mathrm{optional,active}}}\mathbf1_{\{\Delta Y=0\}} .
+\]</div>
+<table class="obj">
+<tr><th>Quantity</th><th style="text-align:right">Change</th><th>Status</th></tr>
+<tr><td>\(\mathcal M\)</td><td style="text-align:right">\(0\)</td><td>Required</td></tr>
+<tr><td>\(\mathbf P\)</td><td style="text-align:right">\(\mathbf0\)</td><td>If imposed</td></tr>
+<tr><td>\(\mathbf L\)</td><td style="text-align:right">\(\mathbf0\)</td><td>If imposed</td></tr>
+<tr><td>\(q_{\rm total}\)</td><td style="text-align:right">\(0\)</td><td>If imposed</td></tr>
+<tr><td>\(B_{\rm baryon}\)</td><td style="text-align:right">\(0\)</td><td>If imposed</td></tr>
+</table>
+<h3>7.1 Balanced standing mode</h3>
+<div class="dm">\[
+\mathcal M=I\omega_\infty,\quad I=N\hbar,\qquad
+m(P,0)=\frac{I\omega_\infty}{f(P)}
+\]</div>
+<div class="dm">\[
+m(P,v)=\frac{\gamma I\omega_\infty}{2f(P)}
+\left[(1-\delta)+(1+\delta)\right],\quad
+\delta=\mathbf v\cdot\hat{\mathbf n}/c_0.
+\]</div>
+<h3>7.2 Candidate energy assignment — closed static sector</h3>
+<div class="dm">\[
+w_{\rm EM}=\frac12\left(\epsilon_0|E|_h^2+\frac{|B|_h^2}{\mu_0}\right),
+\qquad dV_h=\sqrt{h_s}\,d^3x
+\]</div>
+<div class="dm">\[
+\mathcal M_{\rm candidate}=\int f w_{\rm EM}\,dV_h+\mathcal M_{\rm other}
+\]</div>
+<div class="dm">\[
+\mathrm{M2},\mathrm{M4},\quad
+\oint f^2(E\times_h B)\cdot d\mathbf S_h=0
+\quad\Longrightarrow\quad
+\frac{d\mathcal M_{\rm candidate}}{dt}=0
+\ \Longleftrightarrow\
+\frac{d\mathcal M_{\rm other}}{dt}=\int f^2 E\cdot_h j\,dV_h .
+\]</div>
+<h2>8. Complete collapse operator</h2>
+<div class="dm">\[
+\Lambda_n=\Lambda[\Psi_n],\qquad \Psi^+_\lambda=\mathcal U_\lambda[\Psi_n]
+\]</div>
+<div class="dm">\[
+\boxed{
+\mathcal A_{C,\lambda}=
+A_{\mathrm{geometry},\lambda}
+A_{\mathrm{granularity},\lambda}
+A_{\mathrm{conservation},\lambda}
+A_{\mathrm{compatibility},\lambda}
+}
+\]</div>
+<div class="dm">\[
+A_{\mathrm{granularity},\lambda}=
+\prod_{\ell\in\mathrm{complete\ packets}(\lambda)}\mathcal A_G(Q_{\lambda\ell}),
+\qquad
+\Lambda_{\mathrm{allowed}}=\{\lambda:\mathcal A_{C,\lambda}=1\}
+\]</div>
+<div class="dm">\[
+a_j=\sum_{\gamma\to j}a_\gamma,\quad
+W_\lambda^{(0)}=\sum_{j\in I_\lambda}|a_j|^2,\quad
+W_\lambda=\mathcal A_{C,\lambda}W_\lambda^{(0)},\quad
+P_\lambda=\frac{W_\lambda}{\sum_\mu W_\mu},\quad \sum_\mu W_\mu&gt;0
+\]</div>
+<div class="dm">\[
+P_i^{\rm spatial}=
+\frac{\int_{V_i}\mathcal A_C|\Psi|^2\,dV_h}
+{\int_V\mathcal A_C|\Psi|^2\,dV_h}
+\]</div>
+<div class="dm">\[
+\tau_\star=\mathcal T[\Psi_n],\quad
+\Delta\tau_c^{\rm proposed}=
+\inf\{\Delta\tau&gt;0:\mathrm{admissible}\}
+\]</div>
+<div class="dm">\[
+\lambda_\star=\mathcal S[\Psi_n,P,\tau_\star],\qquad
+\boxed{\Psi_{n+1}=\mathcal U_{\lambda_\star}[\Psi_n]=\mathfrak C[\Psi_n]}
+\]</div>
+<div class="dm">\[
+\boxed{
+\mathcal F_{n+1}=\mathcal F[\mathfrak C[\Psi_n]],\qquad
+\mathcal M_{n+1}=\mathcal M_n
+}
+\]</div>
+<table class="obj">
+<tr><th>Parameter</th><th>Value</th></tr>
+<tr><td>Complete configurations present</td><td>1</td></tr>
+<tr><td>Outcomes selected per collapse</td><td>1</td></tr>
+<tr><td>Independent component selections</td><td>0</td></tr>
+<tr><td>Universal synchronized clock</td><td>Not required</td></tr>
+<tr><td>External observer</td><td>Not required</td></tr>
+<tr><td>Volume correction multiplicity</td><td>1</td></tr>
+<tr><td>Standing-wave compatibility</td><td>1</td></tr>
+<tr><td>Joint correlations and established observations</td><td>1</td></tr>
+<tr><td>Maxwell residual included in scalar conservation</td><td>No</td></tr>
+</table>
+<h3>8.1 Conditional submodels</h3>
+<div class="dm">\[
+\int_{\tau_0}^{\tau_\star}W_{\rm trigger}(\tau)\,d\tau=\hbar,\qquad
+z_s\in[0,1),\qquad
+\lambda_\star=\min\{k:\sum_{i=1}^{k}P_i&gt;z_s\}
+\]</div>
+<div class="dm">\[
+\Psi^-=\sum_j c_j\Xi_j,\quad
+\Psi^+_\lambda=\frac{\sum_{j\in I_\lambda}c_j\Xi_j}{\sqrt{\sum_{j\in I_\lambda}|c_j|^2}}
+\]</div>
+<div class="dm">\[
+\mathbf X_{n+1}(j)=\mathbf X_n(j+1),\qquad
+\mathbf v_n(j)=\frac{\mathbf X_n(j+1)-\mathbf X_n(j)}{\Delta t}
+\]</div>
+<div class="dm">\[
+K^{\rm sep}_{\mu\nu}=\int\partial_\mu u\,\partial_\nu u\,d^4X,\qquad
+\Delta X^\mu K^{\rm sep}_{\mu\nu}\Delta X^\nu\ge2(1-\eta),\quad
+\eta_{\rm exclusion}=0
+\]</div>
+<h2>9. Undefined parameters</h2>
+<table class="obj">
+<tr><th>Object</th><th>Parameter</th><th>Value</th></tr>
+<tr><td>Geometry</td><td>\(R_E,\ R_S/R_E,\ R_C/R_E\)</td><td>TBD</td></tr>
+<tr><td>Geometry</td><td>\(f(X),h_{ij}(X)\), global curvature, extent</td><td>TBD</td></tr>
+<tr><td>Geometry</td><td>\(\Delta x_{\min},\Delta t_{\min},\mathcal B_{\rm causal}\)</td><td>TBD</td></tr>
+<tr><td>Granularity</td><td>\(\mathcal D_{\rm full},c(X,\xi),K_{\rm int},\kappa_{\rm bound}\)</td><td>TBD</td></tr>
+<tr><td>Granularity</td><td>\(\Gamma^{(16)}_{AB}[\Psi],\mathcal G_{\rm photon},\mathcal G_{\rm gauge}\)</td><td>TBD</td></tr>
+<tr><td>Electromagnetic</td><td>Physical \(\Phi_{\mathrm r}[\Psi],\mathsf P_4,q_\star\) from geometry</td><td>TBD</td></tr>
+<tr><td>Electromagnetic</td><td>Independent \(\rho[\Psi],j[\Psi]\), response normalization from geometry</td><td>TBD</td></tr>
+<tr><td>Electromagnetic</td><td>\(\mathcal R[\Psi_\lambda]=0\) for every admitted outcome</td><td>TBD</td></tr>
+<tr><td>Conservation</td><td>Complete \(m[\Psi;P,v]\), \(\mathcal M_{\rm other}[\Psi]\)</td><td>TBD</td></tr>
+<tr><td>Collapse</td><td>\(\Lambda[\Psi],\mathcal A_{\rm compatibility},d\mu_{16}\), general 4D measure</td><td>TBD</td></tr>
+<tr><td>Collapse</td><td>\(\mathcal T,Q_{\rm universal},W_{\rm trigger},\Delta\tau_c,\nu_c\)</td><td>TBD</td></tr>
+<tr><td>Collapse</td><td>\(\mathcal S,z_{\rm source},\mathcal U,\Psi^+_\lambda\) in general</td><td>TBD</td></tr>
+<tr><td>Collapse</td><td>\(\eta,\sup\lambda_{\max}(K^{\rm sep}),\Delta X_{\min}\), cross-domain compatibility</td><td>TBD</td></tr>
+</table>
+<div class="dm">\[
+\boxed{f_\lambda m_\lambda/\gamma=\mathcal M\quad\not\Rightarrow\quad \mathcal R_\lambda^B=0}
+\]</div>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

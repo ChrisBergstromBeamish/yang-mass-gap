@@ -275,6 +275,12 @@ Three proof chains, each accepted by Lean, one page for what they still take as 
 
 11.3. **The Collapse.** The Collapse: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html).
 
+## Section 12: Tensors
+
+Tensors on our 16 D Geometry, one page each.
+
+12.1. **Maxwell.** The Maxwell tensor on the 16D Geometry: its numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html).
+
 ---
 
 [Backup: earlier versions of articles](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/)

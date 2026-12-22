@@ -271,9 +271,9 @@ Three proof chains, each accepted by Lean, one page for what they still take as 
 
 11.1. **The Geometry.** 16D Geometry: the numerical specification of where, when, charge, spin and color. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
 
-11.2. **Granularity.** Granularity comes from the Geometry: what is written in four parts and in Lean, and what isn't written yet. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html).
+11.2. **Granularity.** Granularity: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html).
 
-11.3. **The Collapse.** The Collapse occurs, as finely as granularity allows, at all times: as a premise in four parts and in Lean. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html).
+11.3. **The Collapse.** The Collapse: the numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html).
 
 ---
 

@@ -239,9 +239,11 @@ Three proof chains, each accepted by Lean, one page for what they still take as 
 
 10.2. **Dark Matter.** Dark matter can't be observed, but it provides gravitational force. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html).
 
-10.3. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
+10.3. **The Mass Gap.** Standing colour waves and the mass gap: a 15-minute guide, then the technical articles. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html).
 
-10.4. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
+10.4. **Schrödinger Derivation.** Every particle's standing wave is the interference pattern of all its paths, so every two of them overlap the way gravity needs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html).
+
+10.5. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
 
 11.1. **The Geometry.** 16D Geometry: the numerical specification of where, when, charge, spin and color. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
 

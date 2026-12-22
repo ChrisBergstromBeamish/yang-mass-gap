@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>16D constraint kit</title>
-<meta name="description" content="How to read the kit and run its finite examples.">
+<title>check_spec.py</title>
+<meta name="description" content="Finite consistency checks for 16D-Constraints.json, for Python 3.10 or newer, standard library only.">
 <style>
 :root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -107,9 +107,7 @@ p.note{font-size:17px;line-height:26px}
 div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
 </style>
 <style>
-/* his constraint kit (msg_2329): the column as wide as the tensor pages'; his files shown as their text */
-.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
-@media(max-width:980px){main,.side{max-width:940px}}
+/* his constraint files shown as their text (msg_2329); the column of the Premises page, as his page has (msg_2335) */
 .side li{overflow-wrap:anywhere}
 pre.file,pre.code{margin:8px 0 24px;padding:14px 16px;background:#f7f7f5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:13px/1.5 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;tab-size:4;overflow-x:auto}
 pre.data{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -118,29 +116,150 @@ main h3{scroll-margin-top:12px}
 </style>
 </head><body>
 <div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
-<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html" title="Section 9: Constraints" aria-current="true">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li></ul></nav>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" title="Sections 4–5: Particle Construction">Particle Construction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 6: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 7: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 9: Constraints" aria-current="true">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html" title="Section 10: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 12: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 13: Interactions &amp; Forces">Interactions &amp; Forces</a></li></ul></nav>
 <div class="page">
 <aside class="side" aria-label="Section 9: Constraints">
-<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html">Section 9: Constraints</a>
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Section 9: Constraints</a>
 <ol>
-<li aria-current="page"><span class="n">9.1</span><span class="t">README.md</span></li>
-<li><span class="n">9.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html">16D-Constraints.md</a></li>
-<li><span class="n">9.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints-json.html">16D-Constraints.json</a></li>
-<li><span class="n">9.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/checks-16d-py.html">checks_16d.py</a></li>
-<li><span class="n">9.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/check-results-json.html">Check-Results.json</a></li>
-<li><span class="n">9.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html">The Grain</a></li>
+<li><span class="n">9.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">16D-Constraints.html</a></li>
+<li><span class="n">9.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification-json.html">16D-Constraints.json</a></li>
+<li><span class="n">9.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/check-results-json.html">Check-Results.json</a></li>
+<li aria-current="page"><span class="n">9.4</span><span class="t">check_spec.py</span></li>
+<li><span class="n">9.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html">The Grain</a></li>
 </ol></aside>
 <main>
 <header>
-<h1 id="16d-constraint-kit">16D constraint kit</h1>
+<h1>check_spec.py</h1>
 </header>
-<p>Read the first six sections of 16D-Constraints.md for the mathematics and the finite worked example. The catalogue that follows contains C001 through C300. 16D-Constraints.json preserves the original article statements beside the new specifications, with one-based case references.</p>
-<p>Run the finite examples in this folder with Python 3.10 or newer.</p>
-<pre class="code"><code>python checks_16d.py</code></pre>
-<p>The program uses only the standard library. It raises an error for a mismatch and otherwise prints the results. Check-Results.json contains the expected run. Fractions are exact. PASS and FAIL refer to decisions on supplied candidates, so an expected rejection is a successful check. Missing information is TBD and an excluded scope is N/A.</p>
-<p>The examples cover selected finite cases. They do not evaluate every catalogue formula or supply the missing physical laws. Use one candidate per complete outcome. Evaluate only tests active for the chosen sector before admitting the candidate. Apply the probability law once and take the receiver label from that same selected outcome.</p>
-<script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+<pre class="file code"><code>"""Finite consistency checks for 16D-Constraints.json. Python 3.10+, standard library.
+Run in this folder with python check_spec.py. These examples exercise the stated
+rules and the catalogue boundary. No physical map or universal dynamics are inferred.
+"""
+from collections import Counter
+from fractions import Fraction as F
+from pathlib import Path
+import json
+
+TBD = None
+HERE=Path(__file__).resolve().parent
+DATA=json.loads((HERE/"16D-Constraints.json").read_text(encoding="utf-8"))
+CORE=DATA["definitions"]
+CASES=[]
+
+
+def check(name, test):
+    if not test:
+        raise AssertionError(name)
+    CASES.append(name)
+
+
+def packet(q_units,occupied=True):
+    """q_units is complete Q/hbar after applying the action Gram matrix."""
+    if q_units is None or occupied is None:
+        return TBD
+    q=F(q_units)
+    return q&gt;0 and q.denominator==1 if occupied else q==0
+
+
+def required(values):
+    """None indicates missing evidence, with a known necessary failure decisive."""
+    values=list(values)
+    if any(x is False for x in values):
+        return False
+    if not values or any(x is None for x in values):
+        return TBD
+    if any(x is not True for x in values):
+        raise ValueError("Expected a boolean result or None")
+    return True
+
+
+def admission(*,geometry=None,standing_where_applicable=None,complete_packet_action=None,
+              complete_energy=None,joint_correlations=None,established_observations=None):
+    # standing_where_applicable passes when all applicable tests pass. If the
+    # applicable set is unknown, the caller must supply None, never a default pass.
+    return required([geometry,standing_where_applicable,complete_packet_action,complete_energy,
+                     joint_correlations,established_observations])
+
+
+def distribution(classes):
+    """Finite, equal-volume or volume-normalized endpoints. An endpoint holds
+    rational (real,imaginary) route amplitudes. Each row is (gate, endpoints).
+    A known zero weight can be eliminated without deciding its admission.
+    """
+    weights=[]
+    for allowed,endpoints in classes:
+        if allowed is False:
+            weights.append(F(0))
+            continue
+        if endpoints is None:
+            return TBD
+        w=F(0)
+        for routes in endpoints:
+            re=sum(F(x) for x,y in routes)
+            im=sum(F(y) for x,y in routes)
+            w+=re**2+im**2
+        if allowed is not True and w!=0:
+            return TBD
+        weights.append(w)
+    z=sum(weights)
+    if not z:
+        raise ValueError("No positive total weight")
+    return [w/z for w in weights]
+
+
+def run():
+    CASES.clear()
+    rows=DATA["review"]
+    check("All original IDs exactly once", [r['id'] for r in rows]==[f"C{i:03d}" for i in range(1,301)])
+    check("No legacy row is an automatic admission test", all(r["automatic_admission_test"] is False for r in rows))
+    check("Original roles counted separately", Counter(r["source_role"] for r in rows)==DATA['source_role_counts'])
+    check("Review categories counted exactly", Counter(r["review"] for r in rows)==DATA['review_counts'])
+    check("Sections are mapped only for retained content",all(
+        (r["section"] in range(1,10))==(r['review'] in ('Specified relation','Partial match')) for r in rows))
+    check("No double counting of a repeated pair minimum",all(rows[i-1]['review']=='Additional model choice' for i in (42,72,187,237)))
+    check("Independent source comparisons stay separate",all(rows[i-1]['review']=='Comparison' for i in (283,284)))
+    check("Different scopes at a shared centre",rows[26]['review']=='Conditional result' and rows[254]['review']=='Conditional result' and rows[25]['review']=='Additional model choice')
+    check("Every record has provenance",all(r['catalogue'].endswith(r['catalogue'].split('#')[-1]) and ('#'+r['id'].lower()+'--') in r['catalogue'] and r['article'].startswith('https://') for r in rows))
+    geo=CORE['2']
+    check("Geometry per participant",geo["dimension_blocks"]==[3,1,1,3,8] and sum(geo["dimension_blocks"])==len(set(geo['per_participant']))==16)
+    check("Linked return count",3**geo['independent_generators']==geo["group_order"]==9)
+    check("No physical radii inferred", geo['physical_scales_m']==[None]*3)
+    check("General standing compatibility unresolved",CORE['3']['general_test'] is None)
+    check("Particle and wave slots",CORE['5']['slots']==dict(external=4*3//2,mixed=4*12,internal=12*11//2,total=16*15//2))
+    check("Action per packet only",CORE['4']['applications_per_complete_packet']==1 and CORE['4']['per_component_tests']==0)
+    check("Empty vector",packet(0,False) and not packet(0,True))
+    check("A fractional complete action fails",not packet(F(1,4)))
+    check("Four orthogonal shares pass together",packet(sum([F(1,4)]*4)))
+    # Two columns, each coefficient 1/2 in units of sqrt(hbar).
+    def gram_action(K):return F(sum(map(sum,K)),4)
+    check("Parallel components add coherently",packet(gram_action([[1,1],[1,1]])))
+    check("Opposite components cancel",not packet(gram_action([[1,-1],[-1,1]])))
+    check("Missing pairing stays unresolved",packet(None) is None)
+    check("No unconditional extra conservation test",CORE['6']['additional_balances']=='only when independently specified')
+    check("Rest and moving readings", F(3,4)*12==F(3,4)*15/F(5,4)==9)
+    check("Compensating failures cannot pass per outcome", (6+12)/2==9 and not required([x==9 for x in (6,12)]))
+    kwargs={name:True for name in CORE['7']['required_checks']}
+    check("All required predicates",admission(**kwargs) is True)
+    check("No default pass",admission() is None)
+    check("Unresolved standing compatibility",admission(**dict(kwargs,standing_where_applicable=None)) is None)
+    check("Known rejection is decisive",admission(complete_energy=False) is False)
+    one=[(1,0)]
+    cancel=[(0,1),(0,-1)]
+    sample=distribution([(True,[cancel]),(True,[one,one]),(False,[one]),(True,[one+one])])
+    check("Coherence, orthogonality and rejection", sample==[0,F(1,3),0,F(2,3)] and sum(sample)==1)
+    check("Supported selection only", [i for i,w in enumerate(sample) if w&gt;0]==[1,3])
+    check("Unknown admission matters",distribution([(True,[one]),(None,[one])]) is None)
+    check("Known zero changes no weight",distribution([(True,[one]),(None,[cancel])])==[1,0])
+    try:distribution([(True,[cancel]),(False,[one])])
+    except ValueError:check("Zero total cannot normalize",True)
+    else:raise AssertionError('normalized zero')
+    check("One outcome and no second draw",CORE['9']['selected_per_update']==1 and CORE['9']['separate_receiver_selections']==0)
+    check("No physical defaults for the remaining inputs",all(x is None for k,x in CORE['10'].items() if k not in ('title','undefined_values')))
+    return {'passed':len(CASES),'tests':CASES}
+
+
+if __name__=='__main__':
+    print(json.dumps(run(),ensure_ascii=False,indent=2))</code></pre>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

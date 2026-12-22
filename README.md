@@ -217,19 +217,17 @@ The calculation checks of Section 7 (Check-Examples.py): [docs/cosmology/](https
 
 ## Section 9: Constraints
 
-The 16D constraint kit, one page for each of its files, and one more constraint, The Grain.
+The 16D constraints, one page for each file, and one more constraint, The Grain.
 
-9.1. **README.md** How to read the kit and run its finite examples. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/readme.html).
+9.1. **16D-Constraints.html** 16D constraints on a complete packet and a single global update. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html).
 
-9.2. **16D-Constraints.md** The mathematics, the finite worked example and the catalogue, C001 through C300. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html).
+9.2. **16D-Constraints.json** The specification as data: its definitions and its review of C001 through C300. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification-json.html).
 
-9.3. **16D-Constraints.json** The original article statements beside the new specifications, with one-based case references. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints-json.html).
+9.3. **Check-Results.json** The expected run of check_spec.py: 35 checks, all passed. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/check-results-json.html).
 
-9.4. **checks_16d.py** The finite examples, for Python 3.10 or newer, standard library only. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/checks-16d-py.html).
+9.4. **check_spec.py** Finite consistency checks for 16D-Constraints.json, for Python 3.10 or newer, standard library only. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/check-spec-py.html).
 
-9.5. **Check-Results.json** The expected run of checks_16d.py. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/check-results-json.html).
-
-9.6. **The Grain** One more constraint: the grain changes its dimensions while preserving its action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html).
+9.5. **The Grain** One more constraint: the grain changes its dimensions while preserving its action. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html).
 
 ## Section 10: Lean Proofs
 

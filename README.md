@@ -269,7 +269,7 @@ Three proof chains, each accepted by Lean, one page for what they still take as 
 
 10.4. **Premises.** What the three proofs still take as given, in one place. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/premises.html).
 
-11.1. **The Geometry.** Where, when and what: the 16 directions every proof starts from, as a premise in four parts and in Lean. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
+11.1. **The Geometry.** 16D Geometry: the numerical specification of where, when, charge, spin and color. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html).
 
 11.2. **Granularity.** Granularity comes from the Geometry: what is written in four parts and in Lean, and what isn't written yet. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html).
 

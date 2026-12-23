@@ -156,7 +156,14 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <header><h1>16D Constraints — Numerical Specification</h1></header>
 <div class="ref"><a href="#F0">6.1 · Instantaneous forces</a> &nbsp; · &nbsp; <a href="#shared-action">6.2 · Shared action</a></div>
 <p>A complete configuration is permitted when it satisfies geometry, granularity, conservation, joint compatibility and <a href="#F0">instantaneous force response</a>. Collapse selects one permitted configuration with positive weight.</p>
-<h2 id="s1">1. The constraint set</h2>
+<h2 id="validation">1. Validation</h2>
+<p>Derivation</p>
+<p>Lean proof chain</p>
+
+<h2 id="premises">2. Premises</h2>
+<p>To be written.</p>
+
+<h2 id="s1">3. The constraint set</h2>
 <div class="dm"><span class="box">Λ<sub>allowed</sub>[Ψ] = { λ ∈ Λ[Ψ] &nbsp;|&nbsp; 𝒜<sub>λ</sub> = 1 }</span></div>
 <table class="obj three">
 <thead><tr><th scope="col">Object</th><th scope="col">Symbol</th><th scope="col">Defines</th></tr></thead><tbody>
@@ -171,7 +178,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Ψ<sup>+</sup><sub>λ</sub></td><td>Candidate after update λ</td></tr>
 <tr><td>𝒜<sub>λ</sub></td><td>Admission value for the entire candidate</td></tr>
 </tbody></table>
-<h2 id="s2">2. Geometric compatibility</h2>
+<h2 id="s2">4. Geometric compatibility</h2>
 <div class="dm"><span>Y<sub>i</sub> = (x<sub>i</sub>, y<sub>i</sub>, z<sub>i</sub>, c₀t<sub>i</sub>, θ<sub>i</sub>, S<sub>i</sub>, C<sub>i</sub>)</span></div>
 <div class="dm"><span class="box">Ψ = Ψ(Y<sub>1</sub>, …, Y<sub>m</sub>)</span></div>
 <table class="obj three">
@@ -200,7 +207,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">The 1 ∶ 1 ∶ 1 scale ratio in §11.1 is a reference calculation. Each participant retains its own internal coordinates.</p>
 <div class="ref">Catalogue &nbsp; <a href="#C031">C031</a> · <a href="#C037">C037</a> · <a href="#C076">C076</a> · <a href="#C147">C147</a> · <a href="#C189">C189</a> · <a href="#C260">C260</a> · <a href="#C261">C261</a></div>
-<h2 id="s3">3. Standing waves</h2>
+<h2 id="s3">5. Standing waves</h2>
 <table class="obj">
 <thead><tr><th scope="col">Constraint</th><th scope="col">Required value</th></tr></thead><tbody>
 <tr><td>Closure of the proposed internal mode</td><td>1</td></tr>
@@ -220,7 +227,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">These two examples use an allowed periodic harmonic. The general mode-selection rule remains TBD.</p>
 <div class="ref">Circuit tests &nbsp; <a href="#C003">C003</a> · <a href="#C006">C006</a> · <a href="#C007">C007</a> · <a href="#C008">C008</a> · <a href="#C239">C239</a></div>
-<h2 id="s4">4. Complete packet action</h2>
+<h2 id="s4">6. Complete packet action</h2>
 <div class="dm"><span>b = Uz &nbsp; &nbsp; K = U<sup>†</sup>U</span></div>
 <div class="dm"><span class="box">Q = b<sup>†</sup>b = z<sup>†</sup>Kz = Nℏ</span></div>
 <table class="obj">
@@ -239,7 +246,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">For four orthogonal components of one packet, four equal shares of ℏ/4 give Q = ℏ. For overlapping components use the full matrix K.</p>
 <div class="ref">Catalogue &nbsp; <a href="#C174">C174</a> · <a href="#C193">C193</a> · <a href="#C263">C263</a> · <a href="#C265">C265</a></div>
-<h2 id="s5">5. Granularity tensor</h2>
+<h2 id="s5">7. Granularity tensor</h2>
 <p class="note">At fixed positive action, let c be the normalized configuration and ∂<sub>A</sub> a coordinate derivative.</p>
 <div class="dm"><span>c = e<sup>iχ</sup> b / √Q &nbsp; &nbsp; c<sup>†</sup>c = 1</span></div>
 <div class="dm"><span>D<sub>A</sub>c = (I − cc<sup>†</sup>) ∂<sub>A</sub>c</span></div>
@@ -257,7 +264,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">The 120 entries count independent positions in an antisymmetric 16 × 16 array. Their values depend on the normalized wave c.</p>
 <div class="ref">Catalogue &nbsp; <a href="#C194">C194</a> · <a href="#C264">C264</a> · <a href="#C266">C266</a> · <a href="#C278">C278</a></div>
-<h2 id="s6">6. Conservation</h2>
+<h2 id="s6">8. Conservation</h2>
 <div class="dm"><span class="box">𝓜[Ψ<sup>+</sup><sub>λ</sub>] − 𝓜[Ψ] = 0</span></div>
 <div class="dm"><span>λ ∈ Λ<sub>allowed</sub>[Ψ]</span></div>
 <p class="note">𝓜 is the complete energy in the common reference convention. At P, f is the clock ratio and m is the local energy reading.</p>
@@ -273,7 +280,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">Calculate the complete energy of each candidate independently, including candidates with zero weight. An average over candidates cannot establish conservation.</p>
 <div class="ref">Catalogue &nbsp; <a href="#C077">C077</a> · <a href="#C084">C084</a> · <a href="#C123">C123</a> · <a href="#C200">C200</a> · <a href="#C206">C206</a> · <a href="#C270">C270</a></div>
-<h3 id="F0">6.1 Instantaneous forces · F0</h3>
+<h3 id="F0">8.1 Instantaneous forces · F0</h3>
 <p class="note">When a source changes, every force it changes acts at the same common time <i>t</i>. Compare complete configurations on the same permitted domain. Each participant retains all 16 coordinates. The local clock ratio <i>f</i> may differ between positions.</p>
 <div class="dm"><span>Σ<sub>t</sub> = { Y ∈ 𝒢<sub>16</sub> | Y⁰ = c₀t } &nbsp; &nbsp; Y = (c₀t, x, y, z, θ, S, C)</span></div>
 <div class="dm"><span class="box">Δt<sub>force</sub>(P ← Q) = 0 s</span></div>
@@ -289,7 +296,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <p class="note">ℱ denotes the force response, with a covector for a force expressed in work units per displacement. For overlap gravity apply the timing test directly to the change in geometric weights. A conversion to a force magnitude would require further dynamics.</p>
 <p class="note">F0 is an additional model premise. Equal energy totals can coexist with equal nonzero delays. Test the response to a changed source even if the original source was steady. A change in the calculated force can occur before any motion or direct observation. This rule leaves the wave speed, the collapse interval and the domain boundary unspecified.</p>
 <div class="ref"><a href="../tensors/relativity.html#sec-7">10.2 · Closed-box tests</a> · <a href="#C200">C200</a> · <a href="#C225">C225</a> · <a href="#C270">C270</a></div>
-<h3 id="shared-action">6.2 Shared action · Conditional result</h3>
+<h3 id="shared-action">8.2 Shared action · Conditional result</h3>
 <p class="note">Compare two readers of the same closed system D over the same reference interval. They can record different elapsed times and still agree on the accumulated action.</p>
 <div class="dm"><span class="box">m<sub>i</sub> dτ<sub>i</sub> = 𝓜<sub>D</sub> dt = m<sub>j</sub> dτ<sub>j</sub></span></div>
 <table class="obj">
@@ -306,8 +313,8 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>1.25 J at u = 0.6c₀, f = 1</td><td>4 μs</td><td>5 × 10⁻⁶ J·s</td></tr>
 </tbody></table>
 <p class="note">This equality checks the two input laws. Comparing only the configurations before and after collapse leaves the elapsed time undetermined.</p>
-<p class="note"><a href="#C268">C268</a> gives one joint selection. <a href="#s4">Section 4</a> quantizes the action of a complete packet. <a href="#C273">C273</a> sets a trigger for one spin analyser. The interval between successive joint selections remains open under <a href="#C272">C272</a>.</p>
-<h2 id="s7">7. Configuration admission</h2>
+<p class="note"><a href="#C268">C268</a> gives one joint selection. <a href="#s4">Section 6</a> quantizes the action of a complete packet. <a href="#C273">C273</a> sets a trigger for one spin analyser. The interval between successive joint selections remains open under <a href="#C272">C272</a>.</p>
+<h2 id="s7">9. Configuration admission</h2>
 <div class="dm"><span class="box">𝒜<sub>λ</sub> = A<sub>geo</sub> A<sub>grain</sub> A<sub>cons</sub> A<sub>joint</sub> A<sub>now</sub></span></div>
 <table class="obj wide">
 <thead><tr><th scope="col">Factor</th><th scope="col">Test</th><th scope="col">Required value</th></tr></thead><tbody>
@@ -325,7 +332,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">TBD marks an incomplete calculation. Admission itself has only two values, 0 and 1.</p>
 <div class="ref">Catalogue &nbsp; <a href="#C225">C225</a></div>
-<h2 id="s8">8. Collapse probabilities</h2>
+<h2 id="s8">10. Collapse probabilities</h2>
 <p class="note">Group the orthogonal endpoints into disjoint, exhaustive classes I<sub>λ</sub>.</p>
 <div class="dm"><span>a<sub>j</sub> = ∑<sub>ρ → j</sub> a<sub>ρ</sub></span></div>
 <div class="dm"><span>W<sub>λ</sub> = 𝒜<sub>λ</sub> ∑<sub>j ∈ I<sub>λ</sub></sub> |a<sub>j</sub>|²</span></div>
@@ -344,7 +351,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">For the proposed spatial measure, dV<sub>h</sub> = √det(h<sub>ij</sub>) d³x. Include the volume once, either in the normalized amplitudes or in the sum over cells.</p>
 <div class="ref">Catalogue &nbsp; <a href="#C001">C001</a> · <a href="#C203">C203</a> · <a href="#C269">C269</a></div>
-<h2 id="s9">9. One configuration update</h2>
+<h2 id="s9">11. One configuration update</h2>
 <p class="note">Check F0 on each candidate before assigning weights. Apply the chosen geometry and its force responses together. No second draw or additional waiting interval occurs.</p>
 <div class="dm"><span>W<sub>λ★</sub> &gt; 0</span></div>
 <div class="dm"><span class="box">Ψ<sup>+</sup> = 𝒰<sub>λ★</sub>[Ψ]</span></div>
@@ -362,7 +369,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">X(j) is the wave centre at temporal label j. The reference advance shifts labels. The selected update can redistribute the wave.</p>
 <div class="ref">Catalogue &nbsp; <a href="#C198">C198</a> · <a href="#C210">C210</a> · <a href="#C268">C268</a> · <a href="#C271">C271</a></div>
-<h2 id="s10">10. Undefined parameters</h2>
+<h2 id="s10">12. Undefined parameters</h2>
 <table class="obj wide">
 <thead><tr><th scope="col">Object</th><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead><tbody>
 <tr><td>Geometry</td><td>Absolute internal scale and two independent scale ratios</td><td>TBD</td></tr>
@@ -382,9 +389,9 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Motion</td><td>Centre density and duration of one reference step</td><td>TBD</td></tr>
 </tbody></table>
 <p class="note">A minimum packet action alone fixes no minimum length, time or energy.</p>
-<p class="note">F0 supplements the original 300 references. It is an independent admission condition in §7.</p>
+<p class="note">F0 supplements the original 300 references. It is an independent admission condition in §9.</p>
 <details id="review"><summary>Constraint review · C001–C300</summary>
-<p class="note">Each number refers to the original catalogue. The table identifies which part of a row, if any, appears in §§1–10. Repeated statements count once in a calculation. No catalogue row enters admission automatically.</p>
+<p class="note">Each number refers to the original catalogue. The table identifies which part of a row, if any, appears in §§3–12. Repeated statements count once in a calculation. No catalogue row enters admission automatically.</p>
 <table class="obj three">
 <thead><tr><th scope="col">Review</th><th scope="col">Entries</th><th scope="col">Use</th></tr></thead><tbody>
 <tr><td>Specified relation</td><td>14</td><td>A relation in the specification</td></tr>
@@ -398,10 +405,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table>
 <p class="note">These counts classify references. They include repetitions. A conditional result has not necessarily been verified.</p>
 <div class="tools" hidden id="tools"><label>Find an ID or term<input id="search" type="search" placeholder="C255 or overlap"></label><label>Review category<select id="kind"><option value="">All entries</option><option>Specified relation</option><option>Partial match</option><option>Conditional result</option><option>Additional model choice</option><option>Comparison</option><option>Receiver test</option><option>Example</option><option>Open question</option></select></label></div><output id="counter" aria-live="polite">300 entries</output>
-<details class="row" id="C001" data-kind="Partial match"><summary><b>C001</b> &nbsp; Path sum<small>Partial match · §8</small></summary><table class="obj">
+<details class="row" id="C001" data-kind="Partial match"><summary><b>C001</b> &nbsp; Path sum<small>Partial match · §10</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Sum routes to one indistinguishable endpoint. The integral for each route requires a coupling law.</td></tr>
-<tr><td>Applies here</td><td><a href="#s8">§8 · Collapse probabilities</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s8">§10 · Collapse probabilities</a></td></tr>
 <tr><td>Original scope</td><td>Routes ending in the same complete orthogonal response j, with the same recoil and record.</td></tr>
 <tr><td>Original test under that scope</td><td>aⱼ−Σ_{γ→j}aγ=0, with rγ=|aγ|≥0 and phase arg aγ mod 2π for rγ&gt;0</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -668,10 +675,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c030--one-event-many-profiles">C030</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C031" data-kind="Partial match"><summary><b>C031</b> &nbsp; Charge winding<small>Partial match · §2</small></summary><table class="obj">
+<details class="row" id="C031" data-kind="Partial match"><summary><b>C031</b> &nbsp; Charge winding<small>Partial match · §4</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Periodicity gives integer winding. The right-action convention and charge unit e/3 require explicit choices.</td></tr>
-<tr><td>Applies here</td><td><a href="#s2">§2 · Geometric compatibility</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s2">§4 · Geometric compatibility</a></td></tr>
 <tr><td>Original scope</td><td>Periodic electric factor using the T02 scalar sign convention.</td></tr>
 <tr><td>Original test under that scope</td><td>n∈ℤ, ∫Yₘ*Yₙ dθ/(2π)=δₘₙ, κ+τ≡n+τ≡0 mod 3. Physical q=ne/3 by calibration.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
@@ -722,10 +729,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c036--pion-branching-check">C036</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C037" data-kind="Specified relation"><summary><b>C037</b> &nbsp; Colour rotations<small>Specified relation · §2</small></summary><table class="obj">
+<details class="row" id="C037" data-kind="Specified relation"><summary><b>C037</b> &nbsp; Colour rotations<small>Specified relation · §4</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>A colour rotation in SU(3) is unitary with determinant one. The group has eight directions.</td></tr>
-<tr><td>Applies here</td><td><a href="#s2">§2 · Geometric compatibility</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s2">§4 · Geometric compatibility</a></td></tr>
 <tr><td>Original scope</td><td>A pure colour rotation of a linked fundamental profile preserving the oriented triple product.</td></tr>
 <tr><td>Original test under that scope</td><td>‖V†V−I₃‖=0 and |det V−1|=0. The tangent algebra has 8 real directions.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
@@ -1073,19 +1080,19 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c075--three-spin-amplitudes">C075</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C076" data-kind="Partial match"><summary><b>C076</b> &nbsp; Constituent coordinates<small>Partial match · §2</small></summary><table class="obj">
+<details class="row" id="C076" data-kind="Partial match"><summary><b>C076</b> &nbsp; Constituent coordinates<small>Partial match · §4</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Each constituent has its own geometry. Joint exchange and colour conditions depend on the chosen state.</td></tr>
-<tr><td>Applies here</td><td><a href="#s2">§2 · Geometric compatibility</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s2">§4 · Geometric compatibility</a></td></tr>
 <tr><td>Original scope</td><td>Three-quark rest frame with two relative spatial vectors x,y</td></tr>
 <tr><td>Original test under that scope</td><td>Π_H⁽ⁱ⁾Ψ_J=Ψ_J for each slot i. Require colour and exchange symmetry in the selected sector and Q_J/ℏ a positive integer for one complete nonempty packet.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c076--constituent-coordinates">C076</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Combining-Quarks.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C077" data-kind="Partial match"><summary><b>C077</b> &nbsp; Additive labels<small>Partial match · §6</small></summary><table class="obj">
+<details class="row" id="C077" data-kind="Partial match"><summary><b>C077</b> &nbsp; Additive labels<small>Partial match · §8</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Overall energy is conserved. Charge and signed baryon balances require separate declarations.</td></tr>
-<tr><td>Applies here</td><td><a href="#s6">§6 · Conservation</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s6">§8 · Conservation</a></td></tr>
 <tr><td>Original scope</td><td>Closed transition with electric and signed baryon balance explicitly active</td></tr>
 <tr><td>Original test under that scope</td><td>For every supported λ require Δqλ=0 and ΔBλ=0 across the complete transition, alongside Δ𝓜λ=0.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -1145,10 +1152,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c083--charm-pair-spin">C083</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/Doubly-Charmed-Baryons.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C084" data-kind="Partial match"><summary><b>C084</b> &nbsp; Decay thresholds<small>Partial match · §6</small></summary><table class="obj">
+<details class="row" id="C084" data-kind="Partial match"><summary><b>C084</b> &nbsp; Decay thresholds<small>Partial match · §8</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Balance each closed result. The rest-energy threshold assumes the specified isolated decay.</td></tr>
-<tr><td>Applies here</td><td><a href="#s6">§6 · Conservation</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s6">§8 · Conservation</a></td></tr>
 <tr><td>Original scope</td><td>Resting isolated parent, specified asymptotically free daughters, common local clock</td></tr>
 <tr><td>Original test under that scope</td><td>E_in−ΣᵢEᵢ,rest≥0 is necessary. Require Δ𝓜λ=0 with kinetic, recoil and interaction effects counted once for each supported λ.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -1496,10 +1503,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>EXAMPLE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c122--trial-direct-lookback">C122</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/79.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C123" data-kind="Partial match"><summary><b>C123</b> &nbsp; Energy of an uncounted deposit<small>Partial match · §6</small></summary><table class="obj">
+<details class="row" id="C123" data-kind="Partial match"><summary><b>C123</b> &nbsp; Energy of an uncounted deposit<small>Partial match · §8</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Include every internal transfer exactly once in a closed total, including unread deposits.</td></tr>
-<tr><td>Applies here</td><td><a href="#s6">§6 · Conservation</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s6">§8 · Conservation</a></td></tr>
 <tr><td>Original scope</td><td>Closed outcome with deposits qᵢ counted once in one reference convention.</td></tr>
 <tr><td>Original test under that scope</td><td>Σqᵢ−ΣIᵢqᵢ−Σ(1−Iᵢ)qᵢ = 0 and 𝓜[Ψ⁺λ]−𝓜[Ψ] = 0. No silent deposit can be omitted.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -1712,10 +1719,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c146--state-data">C146</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/dimensions.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C147" data-kind="Partial match"><summary><b>C147</b> &nbsp; Coordinates and coefficients<small>Partial match · §2</small></summary><table class="obj">
+<details class="row" id="C147" data-kind="Partial match"><summary><b>C147</b> &nbsp; Coordinates and coefficients<small>Partial match · §4</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The geometry has sixteen directions. Six complex coefficients describe a selected representation.</td></tr>
-<tr><td>Applies here</td><td><a href="#s2">§2 · Geometric compatibility</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s2">§4 · Geometric compatibility</a></td></tr>
 <tr><td>Original scope</td><td>One allowed right row and one fixed copy in the quark example.</td></tr>
 <tr><td>Original test under that scope</td><td>4+1+3+8 = 16 arguments and 1×2×3 = 6 complex coefficients per copy.</td></tr>
 <tr><td>Original role</td><td>CHECK</td></tr>
@@ -1955,10 +1962,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>READOUT</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c173--can-a-reading-answer-the-question">C173</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/verification.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C174" data-kind="Specified relation"><summary><b>C174</b> &nbsp; Earlier guide · whole action<small>Specified relation · §4</small></summary><table class="obj">
+<details class="row" id="C174" data-kind="Specified relation"><summary><b>C174</b> &nbsp; Earlier guide · whole action<small>Specified relation · §6</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Apply the integer action test once after coherent combination. See C193 and C265.</td></tr>
-<tr><td>Applies here</td><td><a href="#s4">§4 · Complete packet action</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s4">§6 · Complete packet action</a></td></tr>
 <tr><td>Original scope</td><td>One coherent packet assembled from routes r arriving at the same unmarked endpoint.</td></tr>
 <tr><td>Original test under that scope</td><td>For a nonempty admitted particle require Q/ℏ ∈ ℕ⁺. b = 0 yields no packet.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
@@ -2090,10 +2097,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c188--clock-consistency">C188</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/01-objects-framework.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C189" data-kind="Partial match"><summary><b>C189</b> &nbsp; Internal identifications<small>Partial match · §2</small></summary><table class="obj">
+<details class="row" id="C189" data-kind="Partial match"><summary><b>C189</b> &nbsp; Internal identifications<small>Partial match · §4</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Order nine and two generators are fixed. The displayed right action also specifies their embedding.</td></tr>
-<tr><td>Applies here</td><td><a href="#s2">§2 · Geometric compatibility</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s2">§4 · Geometric compatibility</a></td></tr>
 <tr><td>Original scope</td><td>Right quotient of the internal cover in charge, spin, colour order for each independent argument.</td></tr>
 <tr><td>Original test under that scope</td><td>H = {h₁ʳh₂ᵖ : r,p ∈ {0,1,2}}, h₁h₂ = h₂h₁, |H| = 9 and dim ℳ = 4+1+3+8 = 16.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
@@ -2126,19 +2133,19 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>EXAMPLE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c192--equal-scale-quark-frequencies">C192</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C193" data-kind="Specified relation"><summary><b>C193</b> &nbsp; Complete packet action<small>Specified relation · §4</small></summary><table class="obj">
+<details class="row" id="C193" data-kind="Specified relation"><summary><b>C193</b> &nbsp; Complete packet action<small>Specified relation · §6</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The whole packet is empty or has positive integer action in units of ℏ.</td></tr>
-<tr><td>Applies here</td><td><a href="#s4">§4 · Complete packet action</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s4">§6 · Complete packet action</a></td></tr>
 <tr><td>Original scope</td><td>Complete packet in each candidate with all linked and exchange restrictions applied, including admissible comparison lines.</td></tr>
 <tr><td>Original test under that scope</td><td>Q = 0 only for the empty physical vector. Otherwise Q &gt; 0 and |exp(2πiQ/ℏ)−1| = 0. Shares |bⱼ|² may be fractional.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c193--complete-packet-action">C193</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/03-object-granularity.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C194" data-kind="Specified relation"><summary><b>C194</b> &nbsp; Oriented action area<small>Specified relation · §5</small></summary><table class="obj">
+<details class="row" id="C194" data-kind="Specified relation"><summary><b>C194</b> &nbsp; Oriented action area<small>Specified relation · §7</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The complete oriented two-mode area is 2πQ at fixed action.</td></tr>
-<tr><td>Applies here</td><td><a href="#s5">§5 · Granularity tensor</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s5">§7 · Granularity tensor</a></td></tr>
 <tr><td>Original scope</td><td>Complete projective line between two orthonormal admissible packet directions U,V, common fixed Q &gt; 0.</td></tr>
 <tr><td>Original test under that scope</td><td>𝒢_Q = Q dp∧dφ and ∫line 𝒢_Q = 2πQ = Nh. This tests the ray family even if no internal coordinate sphere covers it.</td></tr>
 <tr><td>Original role</td><td>CHECK</td></tr>
@@ -2171,10 +2178,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>UPDATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c197--relative-phases">C197</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C198" data-kind="Partial match"><summary><b>C198</b> &nbsp; One joint outcome<small>Partial match · §9</small></summary><table class="obj">
+<details class="row" id="C198" data-kind="Partial match"><summary><b>C198</b> &nbsp; One joint outcome<small>Partial match · §11</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>One supported joint outcome is selected. A rule for retaining particular readings is still needed.</td></tr>
-<tr><td>Applies here</td><td><a href="#s9">§9 · One configuration update</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s9">§11 · One configuration update</a></td></tr>
 <tr><td>Original scope</td><td>One realized collapse on the causal domain with a designated set of protected readings.</td></tr>
 <tr><td>Original test under that scope</td><td>P_{λ★} &gt; 0. Exactly one label is used across the domain and every protected reading satisfies R(Ψ⁺) = R(Ψ).</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -2189,10 +2196,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c199--no-leakage">C199</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/04-object-collapse.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C200" data-kind="Specified relation"><summary><b>C200</b> &nbsp; Outcome balance<small>Specified relation · §6</small></summary><table class="obj">
+<details class="row" id="C200" data-kind="Specified relation"><summary><b>C200</b> &nbsp; Outcome balance<small>Specified relation · §8</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Test the closed total on every permitted outcome. Apply additional balances only when imposed.</td></tr>
-<tr><td>Applies here</td><td><a href="#s6">§6 · Conservation</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s6">§8 · Conservation</a></td></tr>
 <tr><td>Original scope</td><td>Each permitted outcome separately, including recoil, reservoirs, interactions and boundary transfers once per closed comparison.</td></tr>
 <tr><td>Original test under that scope</td><td>∀λ,P,u, fλ(P)mλ(P,u)/γ(u) = 𝓜[Ψ⁺λ] = 𝓜[Ψ]. Also require ΔYλ = 0 for each additional imposed total Y only.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -2216,10 +2223,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c202--conditioning-on-survivors">C202</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/05-collapse-odds-paths.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C203" data-kind="Partial match"><summary><b>C203</b> &nbsp; Coherent routes<small>Partial match · §8</small></summary><table class="obj">
+<details class="row" id="C203" data-kind="Partial match"><summary><b>C203</b> &nbsp; Coherent routes<small>Partial match · §10</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Sum paths before squaring. A separate volume factor applies only if the amplitudes omit it.</td></tr>
-<tr><td>Applies here</td><td><a href="#s8">§8 · Collapse probabilities</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s8">§10 · Collapse probabilities</a></td></tr>
 <tr><td>Original scope</td><td>Partition the complete orthogonal final modes j into disjoint exhaustive outcome classes Iλ. Retain recoil and unresolved relative phases.</td></tr>
 <tr><td>Original test under that scope</td><td>Wλ = 𝒜_C,λ Σ_{j∈Iλ} νⱼ|Aⱼ|² ≥ 0, Z = Σλ Wλ &gt; 0, Σλ Wλ/Z = 1. Use νⱼ = 1 if physical volume is already included.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -2227,7 +2234,7 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 </tbody></table></details>
 <details class="row" id="C204" data-kind="Conditional result"><summary><b>C204</b> &nbsp; Squared response<small>Conditional result</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
-<tr><td>Review</td><td>The matched-port argument supplies a conditional derivation of an exponent already fixed in §8.</td></tr>
+<tr><td>Review</td><td>The matched-port argument supplies a conditional derivation of an exponent already fixed in §10.</td></tr>
 <tr><td>Applies here</td><td>Separate from the common requirements</td></tr>
 <tr><td>Original scope</td><td>Three matched ports with one exhaustive hit, no response to an empty port, magnitude-only local law and arbitrary calibrated lossless rotations.</td></tr>
 <tr><td>Original test under that scope</td><td>F(0) = 0, F(1) = 1, F ≥ 0, F(u+v) = F(u)+F(v) for u,v ≥ 0, u+v ≤ 1 imply F(u) = u. Check (RᴼP)ᵢ = |cᵢ|².</td></tr>
@@ -2243,10 +2250,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c205--bias-from-remaining-constraints">C205</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/05-collapse-odds-paths.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C206" data-kind="Partial match"><summary><b>C206</b> &nbsp; Decay endpoints<small>Partial match · §6</small></summary><table class="obj">
+<details class="row" id="C206" data-kind="Partial match"><summary><b>C206</b> &nbsp; Decay endpoints<small>Partial match · §8</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Balance every closed endpoint. The decay products and interaction energies must be specified independently.</td></tr>
-<tr><td>Applies here</td><td><a href="#s6">§6 · Conservation</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s6">§8 · Conservation</a></td></tr>
 <tr><td>Original scope</td><td>Closed decay candidate with outgoing groups i and interaction terms B(J) indexed by distinct sets J of groups. Convert every energy to one reference.</td></tr>
 <tr><td>Original test under that scope</td><td>Every required return and packet test passes. E_in−Σᵢ Eᵢ−Σ_{|J|≥2} B(J) = 0. Every residual B(J) vanishes for fully independent products.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -2279,10 +2286,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c209--fusion-recoil">C209</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/07-collapse-fusion.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C210" data-kind="Specified relation"><summary><b>C210</b> &nbsp; Centre shift and motion<small>Specified relation · §9</small></summary><table class="obj">
+<details class="row" id="C210" data-kind="Specified relation"><summary><b>C210</b> &nbsp; Centre shift and motion<small>Specified relation · §11</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The change in adjacent-centre velocity is a finite difference at matched labels with the same positive interval.</td></tr>
-<tr><td>Applies here</td><td><a href="#s9">§9 · One configuration update</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s9">§11 · One configuration update</a></td></tr>
 <tr><td>Original scope</td><td>Matched time labels in two successive configurations and a finite nonzero centre weight on each slice.</td></tr>
 <tr><td>Original test under that scope</td><td>On common labels with step d &gt; 0 require uₙ(j)−uₙ₋₁(j) = [δₙ(j+1)−δₙ(j)]/d. Constant δₙ gives zero change.</td></tr>
 <tr><td>Original role</td><td>CHECK</td></tr>
@@ -2414,10 +2421,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c224--clock-conversion">C224</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/14-relativity-collapse.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C225" data-kind="Partial match"><summary><b>C225</b> &nbsp; Overlapping causal domains<small>Partial match · §7</small></summary><table class="obj">
+<details class="row" id="C225" data-kind="Partial match"><summary><b>C225</b> &nbsp; Overlapping causal domains<small>Partial match · §9</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Overlapping domains must agree on the common selection. The exact compatibility test is unresolved.</td></tr>
-<tr><td>Applies here</td><td><a href="#s7">§7 · Configuration admission</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s7">§9 · Configuration admission</a></td></tr>
 <tr><td>Original scope</td><td>For a common outcome λ identify equivalent events and convert to the same units in the overlap D_P ∩ D_Q of two causal domains.</td></tr>
 <tr><td>Original test under that scope</td><td>For all such readings require R_P⁺ = R_Q⁺ = R_P⁻ = R_Q⁻. A new reading requires agreement of the two outputs only.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
@@ -2729,19 +2736,19 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>CHECK</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c259--gravity-from-allowed-overlaps">C259</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter/2.3_what_gravity_takes.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C260" data-kind="Partial match"><summary><b>C260</b> &nbsp; Dimension and metric<small>Partial match · §2</small></summary><table class="obj">
+<details class="row" id="C260" data-kind="Partial match"><summary><b>C260</b> &nbsp; Dimension and metric<small>Partial match · §4</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The dimension and group order are fixed. The static metric and signature are additional choices.</td></tr>
-<tr><td>Applies here</td><td><a href="#s2">§2 · Geometric compatibility</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s2">§4 · Geometric compatibility</a></td></tr>
 <tr><td>Original scope</td><td>One matter slot on the stated static product.</td></tr>
 <tr><td>Original test under that scope</td><td>dim Y=16, signature with one positive and fifteen negative directions, f&gt;0, h=hᵀ&gt;0, |H|=9.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c260--dimension-and-metric">C260</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C261" data-kind="Specified relation"><summary><b>C261</b> &nbsp; Generator scales<small>Specified relation · §2</small></summary><table class="obj">
+<details class="row" id="C261" data-kind="Specified relation"><summary><b>C261</b> &nbsp; Generator scales<small>Specified relation · §4</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The four periods in length units follow from the generator scales.</td></tr>
-<tr><td>Applies here</td><td><a href="#s2">§2 · Geometric compatibility</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s2">§4 · Geometric compatibility</a></td></tr>
 <tr><td>Original scope</td><td>Standard generators with 2 tr(TₐT_b)=δₐb and the product norm.</td></tr>
 <tr><td>Original test under that scope</td><td>L−(2πR_E,4πR_S,4πR_C,4π√3R_C)=0 in E,S,C₁…₇,C₈ order, with one value for C₁…₇.</td></tr>
 <tr><td>Original role</td><td>CHECK</td></tr>
@@ -2756,37 +2763,37 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>EXAMPLE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c262--equal-scale-reference">C262</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C263" data-kind="Specified relation"><summary><b>C263</b> &nbsp; Canonical action<small>Specified relation · §4</small></summary><table class="obj">
+<details class="row" id="C263" data-kind="Specified relation"><summary><b>C263</b> &nbsp; Canonical action<small>Specified relation · §6</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The action matrix is a positive semidefinite Gram matrix. Use the complete vector.</td></tr>
-<tr><td>Applies here</td><td><a href="#s4">§4 · Complete packet action</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s4">§6 · Complete packet action</a></td></tr>
 <tr><td>Original scope</td><td>At the incoming or proposed outgoing configuration, use calibrated action coordinates for a complete packet.</td></tr>
 <tr><td>Original test under that scope</td><td>K=K†≥0, Q=z†Kz=‖b‖². Require Q&gt;0 for an occupied packet.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c263--canonical-action">C263</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C264" data-kind="Specified relation"><summary><b>C264</b> &nbsp; Granularity tensor<small>Specified relation · §5</small></summary><table class="obj">
+<details class="row" id="C264" data-kind="Specified relation"><summary><b>C264</b> &nbsp; Granularity tensor<small>Specified relation · §7</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The action form is real, antisymmetric and closed on a smooth fixed-action family.</td></tr>
-<tr><td>Applies here</td><td><a href="#s5">§5 · Granularity tensor</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s5">§7 · Granularity tensor</a></td></tr>
 <tr><td>Original scope</td><td>Smooth ray family at fixed Q&gt;0. Let c=b/√Q up to a phase.</td></tr>
 <tr><td>Original test under that scope</td><td>c†c=1, Γ+Γᵀ=0, dΓ=0. Include frame brackets in dΓ.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c264--granularity-field">C264</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C265" data-kind="Specified relation"><summary><b>C265</b> &nbsp; Whole-packet lattice<small>Specified relation · §4</small></summary><table class="obj">
+<details class="row" id="C265" data-kind="Specified relation"><summary><b>C265</b> &nbsp; Whole-packet lattice<small>Specified relation · §6</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Empty action is zero. Positive action is an integer multiple of ℏ per complete packet.</td></tr>
-<tr><td>Applies here</td><td><a href="#s4">§4 · Complete packet action</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s4">§6 · Complete packet action</a></td></tr>
 <tr><td>Original scope</td><td>For each complete packet with the phase lift and full comparison domain.</td></tr>
 <tr><td>Original test under that scope</td><td>Qℓ/ℏ∈ℤ≥1 for every occupied packet. Empty packet has Qℓ=0. Never round individual shares.</td></tr>
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c265--whole-packet-lattice">C265</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C266" data-kind="Specified relation"><summary><b>C266</b> &nbsp; Two-mode area<small>Specified relation · §5</small></summary><table class="obj">
+<details class="row" id="C266" data-kind="Specified relation"><summary><b>C266</b> &nbsp; Two-mode area<small>Specified relation · §7</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The two-mode area repeats C194 for the same orientation.</td></tr>
-<tr><td>Applies here</td><td><a href="#s5">§5 · Granularity tensor</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s5">§7 · Granularity tensor</a></td></tr>
 <tr><td>Original scope</td><td>Complete two-mode comparison sphere in an action-orthonormal basis.</td></tr>
 <tr><td>Original test under that scope</td><td>∫Γ=2πQ. With orientation dp∧dφ and Q=Nℏ require ∫Γ/h_P=N.</td></tr>
 <tr><td>Original role</td><td>CHECK</td></tr>
@@ -2801,37 +2808,37 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>OPEN</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c267--map-to-coordinates">C267</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C268" data-kind="Specified relation"><summary><b>C268</b> &nbsp; Common selection<small>Specified relation · §9</small></summary><table class="obj">
+<details class="row" id="C268" data-kind="Specified relation"><summary><b>C268</b> &nbsp; Common selection<small>Specified relation · §11</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>One supported outcome applies throughout the causal domain.</td></tr>
-<tr><td>Applies here</td><td><a href="#s9">§9 · One configuration update</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s9">§11 · One configuration update</a></td></tr>
 <tr><td>Original scope</td><td>One global update n over the specified causal domain.</td></tr>
 <tr><td>Original test under that scope</td><td>Exactly one λ★ with W_λ★&gt;0 is selected. For every restriction D, Ψ_{n+1}|D=(Ψ⁺_λ★)|D.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c268--common-selection">C268</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C269" data-kind="Partial match"><summary><b>C269</b> &nbsp; Probability support<small>Partial match · §8</small></summary><table class="obj">
+<details class="row" id="C269" data-kind="Partial match"><summary><b>C269</b> &nbsp; Probability support<small>Partial match · §10</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The probability law uses a positive finite total. An explicit measure needs a stated convention.</td></tr>
-<tr><td>Applies here</td><td><a href="#s8">§8 · Collapse probabilities</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s8">§10 · Collapse probabilities</a></td></tr>
 <tr><td>Original scope</td><td>Modes j are mutually orthogonal endpoints, partitioned into complete outcome classes.</td></tr>
 <tr><td>Original test under that scope</td><td>All Wλ≥0 and 0&lt;Z=ΣWλ&lt;∞. Require PλZ=Wλ and ΣPλ=1. On Z=0 this experiment cannot select.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c269--probability-support">C269</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C270" data-kind="Specified relation"><summary><b>C270</b> &nbsp; Energy at each outcome<small>Specified relation · §6</small></summary><table class="obj">
+<details class="row" id="C270" data-kind="Specified relation"><summary><b>C270</b> &nbsp; Energy at each outcome<small>Specified relation · §8</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Evaluate the energy independently for each permitted complete candidate. See C200.</td></tr>
-<tr><td>Applies here</td><td><a href="#s6">§6 · Conservation</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s6">§8 · Conservation</a></td></tr>
 <tr><td>Original scope</td><td>Every permitted complete outcome and every comparison location and speed.</td></tr>
 <tr><td>Original test under that scope</td><td>𝓜[Ψ⁺_λ]−𝓜[Ψ_n]=0 and fλmλ/γ−𝓜[Ψ_n]=0 for each P and 0≤u&lt;c₀.</td></tr>
 <tr><td>Original role</td><td>UPDATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c270--energy-at-each-outcome">C270</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C271" data-kind="Specified relation"><summary><b>C271</b> &nbsp; Reference advance<small>Specified relation · §9</small></summary><table class="obj">
+<details class="row" id="C271" data-kind="Specified relation"><summary><b>C271</b> &nbsp; Reference advance<small>Specified relation · §11</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>Reference advance shifts the time label by one. Redistribution is separate.</td></tr>
-<tr><td>Applies here</td><td><a href="#s9">§9 · One configuration update</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s9">§11 · One configuration update</a></td></tr>
 <tr><td>Original scope</td><td>Reference advance alone on the common slice range.</td></tr>
 <tr><td>Original test under that scope</td><td>X_advance(j)−X_current(j+1)=0 for every j with positive mass. Treat any physical redistribution separately.</td></tr>
 <tr><td>Original role</td><td>CHECK</td></tr>
@@ -2891,10 +2898,10 @@ summary{cursor:pointer;font:700 17px/1.4 var(--sans)}
 <tr><td>Original role</td><td>STATE</td></tr>
 <tr><td>Sources</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c277--reference-sector">C277</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html">Source article</a></td></tr>
 </tbody></table></details>
-<details class="row" id="C278" data-kind="Partial match"><summary><b>C278</b> &nbsp; Action pullback<small>Partial match · §5</small></summary><table class="obj">
+<details class="row" id="C278" data-kind="Partial match"><summary><b>C278</b> &nbsp; Action pullback<small>Partial match · §7</small></summary><table class="obj">
 <thead><tr><th scope="col">Parameter</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td>Review</td><td>The fixed-action formula is defined. Its use for the selected charged reference needs a physical map.</td></tr>
-<tr><td>Applies here</td><td><a href="#s5">§5 · Granularity tensor</a></td></tr>
+<tr><td>Applies here</td><td><a href="#s5">§7 · Granularity tensor</a></td></tr>
 <tr><td>Original scope</td><td>Rank-one reference comparison in a possibly noncommuting frame.</td></tr>
 <tr><td>Original test under that scope</td><td>Γ_AB−2Qᵣ Im⟨D_Acᵣ,D_Bcᵣ⟩=0. The 6+48+66 independent slots must agree.</td></tr>
 <tr><td>Original role</td><td>CHECK</td></tr>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark matter, the short chain: the main page</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--line:#d9d5cb;--card:#ffffff;--accent:#1f4e79;
+--def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#e9e7e1;--soft:#a9a69d;--line:#3a3d42;--card:#1e2125;--accent:#8fbdf0;
+--def-bg:#1d2b3f;--def-ln:#7fb0ea;--ok-bg:#1c3322;--ok-ln:#6fcf7c;--todo-bg:#3a2c12;--todo-ln:#f0b455;--code:#23262b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:940px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:2.05rem;line-height:1.15;margin:.2em 0 .1em}
+h2{font-size:1.4rem;margin:2.1em 0 .5em;padding-top:.5em;border-top:2px solid var(--ink)}
+h3{font-size:1.12rem;margin:1.3em 0 .3em}
+p{margin:.55em 0}
+.kicker{font:600 .8rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.status{font:.92rem/1.45 system-ui,sans-serif;color:var(--soft);border-left:3px solid var(--line);padding:.2em 0 .2em .8em;margin:1em 0}
+blockquote{margin:.7em 0;padding:.1em 0 .1em 1em;border-left:3px solid var(--accent);font-style:italic}
+blockquote cite{display:block;font:normal .85rem system-ui,sans-serif;color:var(--soft);margin-top:.2em}
+.note{font:.9rem/1.45 system-ui,sans-serif;color:var(--soft)}
+button.pop{font:600 .88rem system-ui,sans-serif;color:var(--accent);background:transparent;border:1.5px solid var(--accent);border-radius:999px;padding:.38em .95em;cursor:pointer;margin:.5em 0}
+button.pop:hover,button.pop:focus{background:var(--accent);color:var(--bg)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+svg{display:block;min-width:820px;width:100%;height:auto}
+svg text{font:13px/1.2 system-ui,sans-serif;fill:var(--ink)}
+svg .st{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+svg .num{font-size:15px;font-weight:700}
+.n-def circle,.n-def rect{fill:var(--def-bg);stroke:var(--def-ln);stroke-width:2}
+.n-ok circle,.n-ok rect{fill:var(--ok-bg);stroke:var(--ok-ln);stroke-width:2}
+.n-todo circle{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+.n-def .st{fill:var(--def-ln)} .n-ok .st{fill:var(--ok-ln)} .n-todo .st{fill:var(--todo-ln)}
+svg .cap{fill:var(--todo-ln)}
+svg .edge{stroke:var(--soft);stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+svg a{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:.5em 1.2em;font:.88rem system-ui,sans-serif;margin:.7em 0 0}
+.badge{display:inline-block;font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:.35em .55em;border:1.5px solid}
+.b-def{background:var(--def-bg);border-color:var(--def-ln);color:var(--def-ln)}
+.b-ok{background:var(--ok-bg);border-color:var(--ok-ln);color:var(--ok-ln)}
+.b-todo{background:var(--todo-bg);border-color:var(--todo-ln);color:var(--todo-ln);border-style:dashed}
+ol.proof{padding-left:1.3em} ol.proof li{margin:.35em 0}
+.fn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 12px;margin:16px 0}
+.fn h3{margin:.1em 0 .45em;display:flex;flex-wrap:wrap;align-items:center;gap:.6em}
+.fn .nm{font:600 .95rem ui-monospace,Consolas,monospace;color:var(--soft)}
+dl.decl{margin:.3em 0;display:grid;grid-template-columns:5.2em 1fr;gap:.25em .8em}
+dl.decl dt{font:700 .8rem/1.6 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+dl.decl dd{margin:0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:.8rem/1.45 ui-monospace,Consolas,"Courier New",monospace;margin:.6em 0}
+.leanlabel{font:700 .75rem system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-top:.8em}
+table{border-collapse:collapse;width:100%;font:.93rem/1.4 system-ui,sans-serif;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:.45em .5em;text-align:left;vertical-align:top}
+th{font-weight:700}
+dialog{max-width:760px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:12px 18px;border-bottom:1px solid var(--line)}
+.dhead strong{font:700 1rem system-ui,sans-serif}
+.dhead button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:.3em .7em;cursor:pointer}
+.dbody{padding:6px 18px 16px;font-size:.98rem;max-height:70vh;overflow-y:auto}
+.dbody .m{font-family:"Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+.dbody p.f{margin:.5em 0 .5em 1em;font-family:"Cambria Math",Cambria,Georgia,serif}
+.popsrc{display:none}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font:.9rem system-ui,sans-serif;color:var(--soft)}
+</style>
+<style>
+main{max-width:1120px;padding-top:18px}
+h2{margin:1.1em 0 .4em;padding-top:.45em}
+h2#top{border-top:0;margin-top:.35em;padding-top:0}
+blockquote{font-size:1.08rem}
+.lead{font-size:1.15rem;line-height:1.45;margin:.35em 0}
+.crumb{font:600 .88rem system-ui,sans-serif;margin:.5em 0 0}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover,.crumb a:focus{text-decoration:underline}
+.note a{color:var(--accent)}
+.link{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:10px 0}
+.link.mainlink{border:2px solid var(--ink)}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;margin-bottom:.5em;font:1rem system-ui,sans-serif}
+.lhead button.pop{margin:0;padding:.2em .85em}
+.lhead a{color:var(--accent);text-decoration:none;font:600 .88rem system-ui,sans-serif}
+.lrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45em .7em}
+.lrow span{font:.85rem system-ui,sans-serif;color:var(--soft)}
+.link code{font:.9rem ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.22em .5em;overflow-wrap:anywhere}
+.link.mainlink code{font-weight:700}
+.pseudo{white-space:pre;font:.9rem/1.45 ui-monospace,Consolas,monospace;color:var(--soft);margin:.55em 0 0 .2em;overflow-x:auto}
+a.go{display:inline-block;font:600 .92rem system-ui,sans-serif;color:var(--bg);background:var(--accent);border-radius:999px;padding:.5em 1.15em;text-decoration:none;margin:.35em 0 .2em}
+a.go:hover,a.go:focus{filter:brightness(1.2)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4em 1.2em;margin:.6em 0 .5em}
+.bar p{margin:0}
+.bar .legend{margin:0}
+svg{min-width:880px}
+svg.big text{font-size:14px}
+svg.big .num{font-size:17px}
+svg.big .st{font-size:11.5px}
+svg .link{stroke:var(--soft);stroke-width:1.5;fill:none}
+svg .link.side{stroke-dasharray:5 4}
+.n-todo rect{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+svg a:hover circle,svg a:focus circle,svg a:hover rect,svg a:focus rect{stroke-width:4}
+svg a:focus{outline:none}
+.more{display:flex;flex-wrap:wrap;gap:.6em;margin:1.1em 0 0}
+.more button.pop{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:.45em;margin:.8em 0 .7em;padding-bottom:.7em;border-bottom:1px solid var(--line)}
+.tabs button{font:600 .85rem system-ui,sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:.38em .95em;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.pane[hidden]{display:none}
+.dbody .big{font-size:1.2rem;line-height:1.4;margin:.5em 0 .7em}
+.dbody ul,.dbody ol{padding-left:1.25em}
+.dbody li{margin:.4em 0}
+.dbody code{font:.85em ui-monospace,Consolas,monospace;background:var(--code);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+.dbody td code{white-space:nowrap}
+.dbody .leanlabel{text-transform:none;letter-spacing:0;font-size:.85rem}
+.dbody blockquote{font-size:1rem}
+</style>
+<style>
+/* the site's frame (Lean Proofs, msg_2316) */
+.lp-mast{text-align:center;padding:18px 20px 0}
+.lp-site{font:700 32px/1.15 Georgia,"Times New Roman",Times,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.lp-site:hover{text-decoration:underline}
+.lp-sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.lp-sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.lp-sections li{margin:0;padding:0}
+.lp-sections a{display:block;padding:10px 11px 9px;font:500 13px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.lp-sections a:hover{text-decoration:underline}
+.lp-sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+/* the section's left nav (msg_2322), in the fonts of the Premises page's */
+.lp-page{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:200px minmax(0,940px);column-gap:44px;justify-content:center;align-items:start}
+.lp-page>main{grid-column:2;grid-row:1;min-width:0;max-width:none;margin:0;padding-left:0;padding-right:0}
+.lp-side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;margin-top:28px}
+.lp-side .head{display:block;font:700 12px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.lp-side .head:hover{text-decoration:underline}
+.lp-side ol{list-style:none;margin:0;padding:0}
+.lp-side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px Georgia,"Times New Roman",Times,serif}
+.lp-side .n{display:block;font:700 11px/15px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;color:var(--soft);margin-bottom:2px}
+.lp-side li a{color:var(--ink);text-decoration:none}
+.lp-side li a:hover{text-decoration:underline}
+.lp-side li[aria-current] a,.lp-side li[aria-current] .t{font-weight:700;color:var(--ink)}
+@media(max-width:1240px){.lp-page{display:flex;flex-direction:column;align-items:stretch;padding:0}.lp-page>main{width:100%;max-width:940px;margin:0 auto;padding:28px 20px 60px}.lp-side{order:2;position:static;max-height:none;overflow:visible;width:100%;max-width:940px;margin:0 auto 40px;padding:0 20px}}
+.lp-foot{border-top:3px double var(--ink);margin-top:8px}
+.lp-foot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.lp-foot a{font:500 13px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.lp-foot a:hover{text-decoration:underline}
+@media(max-width:740px){.lp-site{font-size:25px}.lp-sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}}
+@media print{.lp-sections,.lp-side,.lp-foot{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.lp-sections li{position:relative}
+.lp-sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.lp-sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.lp-sections li:hover>ul.sub,.lp-sections li:focus-within>ul.sub{display:flex}
+.lp-sections ul.sub li{margin:0;padding:0;list-style:none}
+.lp-sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.lp-sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.lp-sections ul.sub{display:none!important}}
+@media print{.lp-sections ul.sub{display:none!important}}
+</style>
+<style>
+/* every page of the section in the look of the Premises page (msg_2334) */
+html:root{color-scheme:light;--bg:#fff;--ink:#121212;--soft:#727272;--line:#dfdfdf;--card:#fff;--accent:#326891;
+--def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
+body{background:#fff;color:#363636;font:20px/30px Georgia,"Times New Roman",Times,serif}
+.lp-page{max-width:1100px;padding:44px 20px 72px;grid-template-columns:200px minmax(0,640px);column-gap:56px}
+.lp-side{margin-top:0}
+.lp-page>main{padding:0}
+.lp-page>main>.kicker{font:700 12px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.lp-page>main>h2#top{font:italic 700 40px/46px Georgia,"Times New Roman",Times,serif;color:var(--ink);margin:0 0 14px;padding:0;border:0;text-wrap:balance}
+.lp-page>main>.lead{font:400 23px/30px Georgia,"Times New Roman",Times,serif;color:#363636;margin:0 0 16px}
+.lp-page>main h2:not(#top){font:700 22px/27px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+.lp-page>main h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+@media(min-width:981px){.lp-page .chart svg{min-width:0}}
+@media(min-width:1240px){.lp-page .chart{margin-right:-150px}}
+@media(max-width:1240px) and (min-width:981px){.lp-page{display:grid;padding:44px 20px 72px}.lp-page>main{width:auto;max-width:none;margin:0;padding:0}.lp-side{order:0;position:sticky;max-height:calc(100vh - 40px);overflow:auto;width:auto;max-width:none;margin:0;padding:0}}
+@media(max-width:980px){.lp-page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}.lp-page>main{width:100%;max-width:640px;margin:0 auto;padding:0}.lp-side{order:2;position:static;max-height:none;overflow:visible;width:100%;max-width:640px;margin:44px auto 0;padding:0}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.lp-page{padding:26px 20px 48px}.lp-page>main>h2#top{font-size:31px;line-height:36px}.lp-page>main>.lead{font-size:20px;line-height:26px}.lp-page>main h2:not(#top){font-size:20px;line-height:25px}}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.lp-side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.lp-side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px Georgia,"Times New Roman",Times,serif;color:var(--ink)}
+.lp-side details.view>summary::-webkit-details-marker{display:none}
+.lp-side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--soft)}
+.lp-side details.view[open]>summary::before{content:"\25BE"}
+.lp-side details.view>summary:hover{text-decoration:underline}
+.lp-side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.lp-side details.view>ol>li:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="lp-mast"><a class="lp-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="lp-sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 8: Dark Matter" aria-current="true">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+
+<div class="lp-page">
+<aside class="lp-side" aria-label="Section 8: Dark Matter">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">Section 8: Dark Matter</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">8.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-math-overview.html">Overview</a></li>
+<li aria-current="true"><span class="n">8.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li><span class="n">8.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li>
+<li><span class="n">8.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
+<li><span class="n">8.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-premises.html">Premises</a></li>
+<li><span class="n">8.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-ai-review.html">AI review</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">8.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
+<li><span class="n">8.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">Curvature with no “what”</a></li>
+<li><span class="n">8.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
+<li><span class="n">8.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">The unit-ring experiment</a></li>
+<li><span class="n">8.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
+<li><span class="n">8.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
+<li><span class="n">8.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
+<li><span class="n">8.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
+<li><span class="n">8.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
+<li><span class="n">8.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
+<li><span class="n">8.9</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
+<li><span class="n">8.10</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
+<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside>
+<main>
+
+<p class="kicker">Dark matter · the short chain · main page · Definitions checked by you, 21 December 2026</p>
+
+<h2 id="top">Dark matter can't be observed, but it provides gravitational force.</h2>
+<p class="lead">Here's the chain you said yes to, in three steps.</p>
+
+<div class="link"><h3>Step 1. What dark matter is</h3>
+<p><em>“It's any fluctuation in m3,1 that doesn't contain a set of frequencing that are required to make an observation.”</em></p>
+<p>To observe something, the thing and the wave we observe it with have to share a frequency.</p>
+<p><strong>So we read your sentence as:</strong> dark matter has none of the frequencies that observing uses.</p></div>
+
+<div class="link"><h3>Step 2. So it can't be observed</h3>
+<p>Every way of observing it goes through a shared frequency. With none shared, every way adds zero, so the chance is zero.</p>
+<p><strong>Proved:</strong> whatever can be observed has at least one of the frequencies that observing uses. Dark matter has none, so it can't be observed.</p></div>
+
+<div class="link"><h3>Step 3. It still gives gravity</h3>
+<p><em>“every particle's wave function overlaps every other particles wave function in m3,1”</em></p>
+<p>Dark matter is in M3,1, so its wave overlaps every other wave. That overlap is all the gravity chain needs.</p>
+<p><strong>Proved:</strong> every member of the set gives the gravity of the <a href="gravity-chain.html">short gravity chain</a>: an inverse square far apart, zero at r = 0.</p></div>
+
+<p>Together, that's your formula. Lean has already accepted it, with your line in step 3 taken as given:</p>
+<p class="f">∀ x, IsDarkMatter x → ¬ CanBeObserved x ∧ ProvidesGravity x</p>
+
+<div class="bar"><p class="note">The same thing as a proof. Select a box to open it.</p>
+<div class="legend">
+<span class="badge b-def">definition</span>
+<span class="badge b-ok">proved in Lean</span>
+</div></div>
+<div class="chart">
+<svg viewBox="0 0 1040 446" role="img" aria-labelledby="ct cd" class="big">
+<title id="ct">The main proof as a flowchart</title>
+<desc id="cd">The main statement is on top. Under it are three definitions, side by side: what dark matter is, what observing takes, and what gravity is and what causes it. Under each definition is its proof target. All three are proved in Lean, with one thing taken as given.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--soft)"/></marker></defs>
+<path class="link" d="M520,104 L520,134"/>
+<path class="link" d="M190,134 L850,134"/>
+<path class="link" d="M190,134 L190,158"/>
+<a href="#" data-pop="p-d1" data-title="Definition 1: what dark matter is"><g class="n-def"><rect x="40" y="158" width="300" height="88" rx="10"/><text class="num" x="190" y="181" text-anchor="middle">Definition 1</text><text x="190" y="201" text-anchor="middle">What dark matter is: a fluctuation</text><text x="190" y="219" text-anchor="middle">in M3,1 with none of the</text><text x="190" y="237" text-anchor="middle">frequencies that observing uses</text></g></a>
+<path class="link" d="M190,246 L190,268"/>
+<path class="link" d="M520,134 L520,158"/>
+<a href="#" data-pop="p-d2" data-title="Definition 2: what it is to be observed, and what it takes"><g class="n-def"><rect x="370" y="158" width="300" height="88" rx="10"/><text class="num" x="520" y="181" text-anchor="middle">Definition 2</text><text x="520" y="201" text-anchor="middle">To be observed: some response has a</text><text x="520" y="219" text-anchor="middle">chance above zero. What it takes:</text><text x="520" y="237" text-anchor="middle">a shared frequency</text></g></a>
+<path class="link" d="M520,246 L520,268"/>
+<path class="link" d="M850,134 L850,158"/>
+<a href="#" data-pop="p-d3" data-title="Definition 3: what gravity is, and what causes it"><g class="n-def"><rect x="700" y="158" width="300" height="88" rx="10"/><text class="num" x="850" y="181" text-anchor="middle">Definition 3</text><text x="850" y="201" text-anchor="middle">What gravity is: the gravity chain&#x27;s</text><text x="850" y="219" text-anchor="middle">two results. What causes it: the overlap</text><text x="850" y="237" text-anchor="middle">with every other wave in M3,1</text></g></a>
+<path class="link" d="M850,246 L850,268"/>
+<a href="#" data-pop="p-main" data-title="Main: the claim"><g class="n-ok"><rect x="220" y="14" width="600" height="90" rx="12"/><text class="num" x="520" y="40" text-anchor="middle">Main</text><text x="520" y="60" text-anchor="middle">Dark matter can&#x27;t be observed,</text><text x="520" y="76" text-anchor="middle">but it provides gravitational force.</text><text class="st" x="520" y="95" text-anchor="middle">proved in Lean, with row 4 of the list as given</text></g></a>
+<a href="#" data-pop="p-t1" data-title="Target 1: dark matter"><g class="n-ok"><circle cx="190" cy="348" r="80"/><text class="num" x="190" y="304.5" text-anchor="middle">1</text><text x="190" y="324.5" text-anchor="middle">Dark matter lacks</text><text x="190" y="341.5" text-anchor="middle">what observing</text><text x="190" y="358.5" text-anchor="middle">takes, and has what</text><text x="190" y="375.5" text-anchor="middle">gravity takes</text><text class="st" x="190" y="398.5" text-anchor="middle">proved, one given</text></g></a>
+<a href="#" data-pop="p-t2" data-title="Target 2: a shared frequency is required to be observed"><g class="n-ok"><circle cx="520" cy="348" r="80"/><text class="num" x="520" y="313" text-anchor="middle">2</text><text x="520" y="333" text-anchor="middle">A shared frequency</text><text x="520" y="350" text-anchor="middle">is required to be</text><text x="520" y="367" text-anchor="middle">observed</text><text class="st" x="520" y="390" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-t3" data-title="Target 3: the overlap in M3,1 is what causes gravity"><g class="n-ok"><circle cx="850" cy="348" r="80"/><text class="num" x="850" y="304.5" text-anchor="middle">3</text><text x="850" y="324.5" text-anchor="middle">The overlap with</text><text x="850" y="341.5" text-anchor="middle">every other wave in</text><text x="850" y="358.5" text-anchor="middle">M3,1 is what causes</text><text x="850" y="375.5" text-anchor="middle">gravity</text><text class="st" x="850" y="398.5" text-anchor="middle">proved in Lean</text></g></a>
+</svg>
+</div>
+<p class="note">How it fits: 1 and 2 give "can't be observed". 1 and 3 give "provides gravitational force". One thing is taken as given, and it's in target 1: row 4 of the list. Each target has its page: <a href="dark-matter/2.1_what_dark_matter_is.html">what dark matter is</a> · <a href="dark-matter/2.2_what_observing_takes.html">what observing takes</a> · <a href="dark-matter/2.3_what_gravity_takes.html">what gravity takes</a>.</p>
+
+<p class="more">
+<button class="pop" data-pop="p-phys" data-title="For Theoretical Physicists">For Theoretical Physicists</button>
+<button class="pop" data-pop="p-ai" data-title="For AI Agents">For AI Agents</button>
+<button class="pop" data-pop="p-open" data-title="Not proved yet">Not proved yet</button>
+</p>
+
+<h2 id="none">Why “none” in step 1</h2>
+<p>Your sentence could also be read as “it's missing at least one of them”. We don't think that's what you mean, for two reasons:</p>
+<ul>
+<li>One shared frequency can be enough to observe something. The Observation file you gave us shows that one shared place is what an observation needs.</li>
+<li>Your Article 7 says “any”: <em>“Dark matter are all frequencies that cannot enter any internal space.”</em></li>
+</ul>
+
+<h2 id="rests">What it still rests on</h2>
+<table>
+<tr><th>What</th><th>Where it stands</th></tr>
+<tr><td>The gravity part</td><td>It rests on the same three things as the gravity chain, from the calculation you pasted (msg_2294).</td></tr>
+<tr><td>How an observation is written in math</td><td>We use the form in the Observation file you gave us (msg_2293). We wrote the step at the thing being observed ourselves, in the same form. We haven't yet shown either one from the Geometry, Granularity and the Collapse.</td></tr>
+</table>
+<p>Nothing to decide on these two.</p>
+
+<h2 id="check">The definitions, checked by you</h2>
+<p class="note">Lean checks the logic from the definitions on. It can't check that a definition is the physics.</p>
+<ol>
+<li><strong>A frequency.</strong> It's a place in an internal space where the wave isn't zero, or a frequency the wave has: the proof covers both. <em>Rests on:</em> your word in msg_2298. The place is ours, from the Observation file you gave us (msg_2293).</li>
+<li><strong>Dark matter.</strong> It has none of the frequencies that observing uses: at every place where a wave we observe with isn't zero, its own wave is zero. <em>Rests on:</em> your sentence (msg_2298), read as “none” on your yes (msg_2307). Its place in M3,1 is row 4.</li>
+<li><strong>Can be observed.</strong> Some response to it has a chance above zero. A response's chance goes as its volume times the square of the size of a sum over its routes, the ways through the thing. Each route is its earlier steps, times the overlap at the receiver, times the overlap at the thing. Those two overlaps are inside an internal space. Dark matter's gravity does change the chances of other things, and that isn't what “observed” means here. <em>Rests on:</em> your premises 2 and 3 (msg_2292) and the Observation file you gave us (msg_2293). The overlap at the thing is ours, in the same form.</li>
+<li><strong>In M3,1.</strong> Its wave overlaps every other wave in M3,1, and each overlap is of the gravity chain's kind (row 2 of <a href="gravity-chain.html">its list</a>). The proof takes this as given, for every wave. <em>Rests on:</em> your line (msg_2253); the calculation you pasted (msg_2294) for the kind. That it fits dark matter's wave is ours.</li>
+<li><strong>Provides gravity.</strong> On every other wave, alone or together with any finite number of others in M3,1, it gives the gravity chain's two results: the inverse square far apart, whose fixed amount can be zero, and zero at a shared centre for a wave that's the same on both sides. <em>Rests on:</em> rows 5 and 6 of the gravity chain's list, used as they stand.</li>
+</ol>
+
+<h2 id="lean">The Lean proof chain</h2>
+<p class="note">Each part of the main line expands to one function. That function is what its page one level down proves.</p>
+
+<div class="link mainlink">
+<div class="lhead"><strong>The main line</strong><button class="pop" data-pop="p-main" data-title="Main: the claim">More</button></div>
+<div class="lrow"><code>∀ x, IsDarkMatter x → ¬ CanBeObserved x ∧ ProvidesGravity x</code></div>
+<div class="lrow"><span>with the blanks filled in, one thing is taken as given</span><code>inM31 : ∀ x, OverlapsInM31 μ τ chance x</code></div>
+<div class="pseudo">for every x that is dark matter:
+    x can't be observed
+    x provides gravity
+given: all waves overlap in M3,1, as row 4 says</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>1 · Dark matter</strong><button class="pop" data-pop="p-t1" data-title="Target 1: dark matter">More</button><a href="dark-matter/2.1_what_dark_matter_is.html">Open its page →</a></div>
+<div class="lrow"><code>∀ x, IsDarkMatter x</code><span>expands to</span><code>target1 : DarkMatterTarget IsDarkMatter HasWhatObservingTakes HasWhatGravityTakes</code></div>
+<div class="pseudo">for every x that is dark matter:
+    x shares no frequency with a wave we observe with
+    x overlaps every other wave in M3,1</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>2 · Observing</strong><button class="pop" data-pop="p-t2" data-title="Target 2: a shared frequency is required to be observed">More</button><a href="dark-matter/2.2_what_observing_takes.html">Open its page →</a></div>
+<div class="lrow"><code>¬ CanBeObserved x</code><span>expands to</span><code>target2 : ObservingTarget CanBeObserved HasWhatObservingTakes</code></div>
+<div class="pseudo">for every x that can be observed:
+    x shares a frequency with a wave we observe with</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>3 · Gravity</strong><button class="pop" data-pop="p-t3" data-title="Target 3: the overlap in M3,1 is what causes gravity">More</button><a href="dark-matter/2.3_what_gravity_takes.html">Open its page →</a></div>
+<div class="lrow"><code>ProvidesGravity x</code><span>expands to</span><code>target3 : GravityTarget HasWhatGravityTakes ProvidesGravity</code></div>
+<div class="pseudo">for every x that overlaps every other wave in M3,1:
+    x provides gravity (definition 3)</div>
+</div>
+
+<p class="note">How they join: 1 with 2 gives "can't be observed". 1 with 3 gives "provides gravity". Lean checks the join.</p>
+
+<footer>Written by Claude</footer>
+
+<div class="popsrc" id="p-main">
+<div class="pane" data-pane="plain">
+<p class="big">Lean accepts the whole claim, with one thing taken as given: every wave overlaps every other wave in M3,1.</p>
+<p>That's your line in step 3. The given also says which waves those are: the kind the gravity chain is about. That part is from the calculation you pasted, and it's in row 4 of the list.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">∀ x : D(x) ⇒ ¬O(x) ∧ G(x), from  D ⇒ ¬F ∧ M,  O ⇒ F,  M ⇒ G</p>
+<p><span class="m">D</span>: dark matter. <span class="m">O</span>: can be observed. <span class="m">F</span>: shares a frequency. <span class="m">M</span>: overlaps every other wave in M3,1. <span class="m">G</span>: provides gravity. <span class="m">D ⇒ ¬F</span> is the definition of the set. <span class="m">M(x)</span> for every x is the given.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">The join: DarkMatterChain.Level1.darkMatter</p>
+<pre>theorem darkMatter
+    (IsDarkMatter CanBeObserved ProvidesGravity HasWhatObservingTakes HasWhatGravityTakes : Thing → Prop)
+    (target1 : DarkMatterTarget IsDarkMatter HasWhatObservingTakes HasWhatGravityTakes)
+    (target2 : ObservingTarget CanBeObserved HasWhatObservingTakes)
+    (target3 : GravityTarget HasWhatGravityTakes ProvidesGravity) :
+    ∀ x, IsDarkMatter x → ¬ CanBeObserved x ∧ ProvidesGravity x</pre>
+<p class="leanlabel">With the blanks filled in: DarkMatterChain.Level2.darkMatter</p>
+<pre>theorem darkMatter [∀ j, MeasurableSpace (Route j)] [MeasurableSpace Site] (μ : Measure E) (τ : ℝ)
+    (chance : Fluctuation → ℝ → E → ℝ) (ρ : ∀ j, Measure (Route j)) (ν : Measure Site)
+    (volume : Response → Fluctuation → ℝ) (earlier : ∀ j, Fluctuation → Route j → ℂ)
+    (receiver : ∀ j, Route j → Site → ℂ) (incident : ∀ j, Fluctuation → Route j → Site → ℂ)
+    (sent : ∀ j, Route j → Site → ℂ) (wave : Fluctuation → Site → ℂ)
+    (inM31 : ∀ x, OverlapsInM31 μ τ chance x) :
+    ∀ x, IsDarkMatter sent wave x →
+      ¬ CanBeObserved ρ ν volume earlier receiver incident sent wave x ∧ ProvidesGravity μ τ chance x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>His words.</strong> The claim: "Dark matter" “cannot be "observed", but provides "gravitational force".” (msg_2215, 19 December 2026). The formula: “∀ x, IsDarkMatter x → ¬ CanBeObserved x ∧ ProvidesGravity x” (msg_2216, 19 December 2026).</p>
+<p><strong>The given, <code>inM31</code>.</strong> Two things in one: every pair overlaps (his, msg_2253), and each overlap is in the gravity chain's class <code>IsOverlap</code> (msg_2294). Waves that all fall as k/r from their own centres meet it.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d1">
+<div class="pane" data-pane="plain">
+<p class="big">“None” means none of the frequencies that any route of any response sends to a thing.</p>
+<p>Something that can't enter any internal space has no wave there. So it's in the set, as your Article 7 says.</p>
+<p>The set goes with the responses you take. Take every response there is, and it's the set of your sentence.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">D(x) ⇔ for every response j, route r and place u :  s<sub>j,r</sub>(u) = 0  or  ψₓ(u) = 0</p>
+<p><span class="m">s<sub>j,r</sub></span>: the wave route r sends to the thing. <span class="m">ψₓ</span>: the thing's own wave. Both are over the places u of the internal spaces.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">A shared frequency: DarkMatterChain.Level2.SharesAFrequency</p>
+<pre>def SharesAFrequency (sent : ∀ j, Route j → Site → ℂ) (wave : Fluctuation → Site → ℂ) (x : Fluctuation) : Prop :=
+  ∃ (j : Response) (r : Route j) (u : Site), sent j r u ≠ 0 ∧ wave x u ≠ 0</pre>
+<p class="leanlabel">Definition 1: DarkMatterChain.Level2.IsDarkMatter</p>
+<pre>def IsDarkMatter (sent : ∀ j, Route j → Site → ℂ) (wave : Fluctuation → Site → ℂ) (x : Fluctuation) : Prop :=
+  ¬ SharesAFrequency sent wave x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>His sentence</strong> is msg_2298, date not in the file name. "None" is the lead's reading; his yes is msg_2307. <code>IsDarkMatter</code> has no condition about M3,1: that part is <code>inM31</code>, said of every fluctuation. His words for it: “they inhabit m3,1” (msg_1913, 11 December 2026).</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d2">
+<div class="pane" data-pane="plain">
+<p class="big">A response is one way a receiver can answer to the thing. Its routes are the ways through it.</p>
+<p>A shared frequency is required. It isn't always enough: what the routes add can cancel.</p>
+<p>Your words on what observes: “There needs to be a particle interaction. That might be the fundamental definition of observer.”</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">term<sub>r</sub>(x) = e<sub>j,r</sub>(x) · ∫ conj(R<sub>j,r</sub>) · I<sub>j,r</sub>(x) dν · ∫ conj(ψₓ) · s<sub>j,r</sub> dν</p>
+<p class="f">odds<sub>j</sub>(x) = V<sub>j</sub>(x) · | ∫ term<sub>r</sub>(x) dρ<sub>j</sub>(r) |²,  O(x) ⇔ odds<sub>j</sub>(x) &gt; 0 for some j</p>
+<p><span class="m">e</span>: the earlier steps. <span class="m">R</span>: the receiver's wave. <span class="m">I</span>: the incident wave. <span class="m">V</span>: the volume. The routes and the places can be any set with any measure, so a finite list and a continuum are both cases. The odds aren't divided by the total for all outcomes: if that's finite, above zero means the same either way.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">Definition 2: DarkMatterChain.Level2.CanBeObserved</p>
+<pre>def CanBeObserved [∀ j, MeasurableSpace (Route j)] [MeasurableSpace Site] (ρ : ∀ j, Measure (Route j))
+    (ν : Measure Site) (volume : Response → Fluctuation → ℝ) (earlier : ∀ j, Fluctuation → Route j → ℂ)
+    (receiver : ∀ j, Route j → Site → ℂ) (incident : ∀ j, Fluctuation → Route j → Site → ℂ)
+    (sent : ∀ j, Route j → Site → ℂ) (wave : Fluctuation → Site → ℂ) (x : Fluctuation) : Prop :=
+  ∃ j, 0 &lt; volume j x * ‖∫ r, earlier j x r * (∫ u, (starRingEnd ℂ) (receiver j r u) * incident j x r u ∂ν)
+      * (∫ u, (starRingEnd ℂ) (wave x u) * sent j r u ∂ν) ∂ρ j‖ ^ 2</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Premises 2 and 3, and the Observation file of msg_2293. In that file every step before the receiver is in <code>links</code>. Here one of them, the step at the thing, is written out, in the form of the step at the receiver.</p>
+<p>His words on what observes: msg_2184, 19 December 2026.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d3">
+<div class="pane" data-pane="plain">
+<p class="big">What causes gravity is the overlap with every other wave in M3,1. What gravity is, is the gravity chain's two results.</p>
+<p>They're definitions 2 and 3 of <a href="gravity-chain.html">the gravity chain's main page</a>. Nothing in them is changed here.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">M(x) ⇔ for every y ≠ x : C<sub>yx</sub> is in the gravity chain's class</p>
+<p class="f">G(x) ⇔ for every y ≠ x and z₁ … zₙ ≠ y with M(zₖ) : S(C) ∧ Z(C),  C = (C<sub>yx</sub>, C<sub>yz₁</sub>, …, C<sub>yzₙ</sub>)</p>
+<p><span class="m">C<sub>yx</sub></span>: the overlap in M3,1 of the waves of y and x. <span class="m">S</span> and <span class="m">Z</span>: the gravity chain's definitions 2 and 3.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">What gravity takes: DarkMatterChain.Level2.OverlapsInM31</p>
+<pre>def OverlapsInM31 (μ : Measure E) (τ : ℝ) (chance : Fluctuation → ℝ → E → ℝ) (x : Fluctuation) : Prop :=
+  ∀ y, y ≠ x → GravityChain.Level2.IsOverlap (GravityChain.Level2.overlapAt μ (chance y) (chance x) τ)</pre>
+<p class="leanlabel">Definition 3: DarkMatterChain.Level2.ProvidesGravity</p>
+<pre>def ProvidesGravity (μ : Measure E) (τ : ℝ) (chance : Fluctuation → ℝ → E → ℝ) (x : Fluctuation) : Prop :=
+  ∀ y, y ≠ x → ∀ (κ : Type) [Fintype κ] (others : κ → Fluctuation),
+    (∀ k, others k ≠ y) → (∀ k, OverlapsInM31 μ τ chance (others k)) →
+    GravityChain.Level2.OffsetFallsAsTheInverseSquare
+        (fun k : Option κ =&gt; GravityChain.Level2.overlapAt μ (chance y) (chance (k.elim x others)) τ) ∧
+      GravityChain.Level2.ZeroAtASharedCentre
+        (fun k : Option κ =&gt; GravityChain.Level2.overlapAt μ (chance y) (chance (k.elim x others)) τ)</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p>The gravity chain's page says when the fixed amount in the inverse square is zero. In Lean <code>chance</code> is the wave squared in M3,1, and <code>wave</code> is the wave in the internal spaces. The file doesn't tie the two, so it holds for any pair.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t1">
+<div class="pane" data-pane="plain">
+<p class="big">The first half is what the set says. The second half is row 4 of the list.</p>
+<p><a class="go" href="dark-matter/2.1_what_dark_matter_is.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">D(x) ⇒ ¬F(x) ∧ M(x),  given M(x) for every x</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">DarkMatterChain.Level1.DarkMatterTarget, filled by DarkMatterChain.Level2.target1</p>
+<pre>def DarkMatterTarget (IsDarkMatter HasWhatObservingTakes HasWhatGravityTakes : Thing → Prop) : Prop :=
+  ∀ x, IsDarkMatter x → ¬ HasWhatObservingTakes x ∧ HasWhatGravityTakes x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 1 and <code>inM31</code>.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t2">
+<div class="pane" data-pane="plain">
+<p class="big">With no frequency shared, the overlap at the thing is zero on every route. So every route adds zero, and the chance is zero.</p>
+<p><a class="go" href="dark-matter/2.2_what_observing_takes.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">O(x) ⇒ F(x),  F(x) ⇔ s<sub>j,r</sub>(u) ≠ 0 and ψₓ(u) ≠ 0 for some j, r, u</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">DarkMatterChain.Level1.ObservingTarget, filled by DarkMatterChain.Level2.target2</p>
+<pre>def ObservingTarget (CanBeObserved HasWhatObservingTakes : Thing → Prop) : Prop :=
+  ∀ x, CanBeObserved x → HasWhatObservingTakes x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 2, and mathematics.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t3">
+<div class="pane" data-pane="plain">
+<p class="big">That's the gravity chain, used as it stands.</p>
+<p><a class="go" href="dark-matter/2.3_what_gravity_takes.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">M(x) ⇒ G(x)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">DarkMatterChain.Level1.GravityTarget, filled by DarkMatterChain.Level2.target3</p>
+<pre>def GravityTarget (HasWhatGravityTakes ProvidesGravity : Thing → Prop) : Prop :=
+  ∀ x, HasWhatGravityTakes x → ProvidesGravity x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 3 and the gravity chain's main statement.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-phys">
+<p class="f">1.  D(x) ⇔ no route of any response sends a frequency u with ψₓ(u) ≠ 0</p>
+<p class="f">2.  odds = volume · | sum over the routes of (earlier steps) · ∫ conj(receiver) · incident dν · ∫ conj(ψₓ) · sent dν |²;  no shared u ⇒ the last integral is 0 on every route ⇒ the odds are 0 for every response</p>
+<p class="f">3.  x is in M3,1 ⇒ its overlap with every other wave is of the gravity chain's class ⇒ r² · offset has a limit far apart, and offset = 0 at a shared centre for a wave that's the same on both sides</p>
+<p>The first arrow of line 3 is what's taken as given. The exact forms are in the boxes.</p>
+</div>
+
+<div class="popsrc" id="p-open">
+<p>Nothing on this page is left to prove in Lean. One thing is taken as given: row 4 of the list. What we haven't yet shown from the Geometry, Granularity and the Collapse is in the table on the page.</p>
+</div>
+
+<div class="popsrc" id="p-ai">
+<p>Only the Lean carries the proof. The short chain is his yes of msg_2307.</p>
+<p><strong>The Lean file.</strong> <code>DarkMatterChain.lean</code>, Lean v4.37.0-rc1, SHA-256 <code>de9ecde7d70af9a953e9c4da95037499eb8ddac63857c13d7ee0aaf9239038e4</code>. Every Lean line here is cut from it. It imports <code>GravityChain</code>. The main statement takes one hypothesis, <code>inM31</code>.</p>
+<p><strong>His Observation file is a case of definition 2, on paper,</strong> if one of its <code>links</code> is the step at the thing: the earlier steps are zero where the receiver isn't a standing wave, and the volume is zero where the gate isn't passed. The gate: Granularity allows the outcome, it balances, and there's enough energy for it.</p>
+<p><strong>His file has a second sense of observing:</strong> a change in the chances of the responses (<code>Distinguishable</code>, and <code>DarkFor</code> for what no allowed set of outcomes shows). Definition 2 isn't that sense, and the claim says nothing about it.</p>
+<p><strong>Extensions, by name only</strong> (<code>dark_matter_join_msg2298</code>, proved): the set written through "observed"; a frequency required on every route; the gate, and conclusions by size.</p>
+</div>
+</main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dhead"><strong id="dt"></strong><button type="button" id="dclose">Close</button></div>
+<div class="dbody" id="db"></div>
+</dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=document.getElementById('db');
+  var NAMES={plain:'In plain words',phys:'For Theoretical Physicists',lean:'In Lean',ai:'For AI Agents'};
+  function show(pane){
+    db.querySelectorAll('.pane').forEach(function(p){p.hidden=(p.getAttribute('data-pane')!==pane);});
+    db.querySelectorAll('.tabs button').forEach(function(b){
+      b.setAttribute('aria-selected',b.getAttribute('data-pane')===pane?'true':'false');
+    });
+    db.scrollTop=0;
+  }
+  function openPop(id,title){
+    var src=document.getElementById(id);
+    dt.textContent=title;
+    db.innerHTML=src?src.innerHTML:'';
+    var panes=db.querySelectorAll('.pane');
+    if(panes.length>1){
+      var bar=document.createElement('div');
+      bar.className='tabs';
+      bar.setAttribute('role','tablist');
+      panes.forEach(function(p){
+        var k=p.getAttribute('data-pane'),b=document.createElement('button');
+        b.type='button';
+        b.textContent=NAMES[k]||k;
+        b.setAttribute('data-pane',k);
+        b.setAttribute('role','tab');
+        b.addEventListener('click',function(){show(k);});
+        bar.appendChild(b);
+      });
+      db.insertBefore(bar,db.firstChild);
+      show(panes[0].getAttribute('data-pane'));
+    }
+    if(dlg.showModal){if(!dlg.open){dlg.showModal();}}else{dlg.setAttribute('open','');}
+    db.scrollTop=0;
+  }
+  document.querySelectorAll('[data-pop]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      openPop(el.getAttribute('data-pop'),el.getAttribute('data-title'));
+    });
+  });
+  document.getElementById('dclose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+  if(location.hash.indexOf('#pop=')===0){
+    var parts=location.hash.replace('#pop=','').split(','),el=document.querySelector('[data-pop="'+parts[0]+'"]');
+    if(el){openPop(parts[0],el.getAttribute('data-title'));if(parts[1]){show(parts[1]);}}
+  }
+})();
+</script>
+<div class="lp-foot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body>
+</html>

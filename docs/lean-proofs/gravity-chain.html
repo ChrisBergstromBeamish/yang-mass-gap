@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity from the overlap in M3,1: the main page</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1c1a;--soft:#5d5b55;--line:#d9d5cb;--card:#ffffff;--accent:#1f4e79;
+--def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--ink:#e9e7e1;--soft:#a9a69d;--line:#3a3d42;--card:#1e2125;--accent:#8fbdf0;
+--def-bg:#1d2b3f;--def-ln:#7fb0ea;--ok-bg:#1c3322;--ok-ln:#6fcf7c;--todo-bg:#3a2c12;--todo-ln:#f0b455;--code:#23262b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:940px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:2.05rem;line-height:1.15;margin:.2em 0 .1em}
+h2{font-size:1.4rem;margin:2.1em 0 .5em;padding-top:.5em;border-top:2px solid var(--ink)}
+h3{font-size:1.12rem;margin:1.3em 0 .3em}
+p{margin:.55em 0}
+.kicker{font:600 .8rem/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.status{font:.92rem/1.45 system-ui,sans-serif;color:var(--soft);border-left:3px solid var(--line);padding:.2em 0 .2em .8em;margin:1em 0}
+blockquote{margin:.7em 0;padding:.1em 0 .1em 1em;border-left:3px solid var(--accent);font-style:italic}
+blockquote cite{display:block;font:normal .85rem system-ui,sans-serif;color:var(--soft);margin-top:.2em}
+.note{font:.9rem/1.45 system-ui,sans-serif;color:var(--soft)}
+button.pop{font:600 .88rem system-ui,sans-serif;color:var(--accent);background:transparent;border:1.5px solid var(--accent);border-radius:999px;padding:.38em .95em;cursor:pointer;margin:.5em 0}
+button.pop:hover,button.pop:focus{background:var(--accent);color:var(--bg)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+svg{display:block;min-width:820px;width:100%;height:auto}
+svg text{font:13px/1.2 system-ui,sans-serif;fill:var(--ink)}
+svg .st{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+svg .num{font-size:15px;font-weight:700}
+.n-def circle,.n-def rect{fill:var(--def-bg);stroke:var(--def-ln);stroke-width:2}
+.n-ok circle,.n-ok rect{fill:var(--ok-bg);stroke:var(--ok-ln);stroke-width:2}
+.n-todo circle{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+.n-def .st{fill:var(--def-ln)} .n-ok .st{fill:var(--ok-ln)} .n-todo .st{fill:var(--todo-ln)}
+svg .cap{fill:var(--todo-ln)}
+svg .edge{stroke:var(--soft);stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+svg a{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:.5em 1.2em;font:.88rem system-ui,sans-serif;margin:.7em 0 0}
+.badge{display:inline-block;font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:.35em .55em;border:1.5px solid}
+.b-def{background:var(--def-bg);border-color:var(--def-ln);color:var(--def-ln)}
+.b-ok{background:var(--ok-bg);border-color:var(--ok-ln);color:var(--ok-ln)}
+.b-todo{background:var(--todo-bg);border-color:var(--todo-ln);color:var(--todo-ln);border-style:dashed}
+ol.proof{padding-left:1.3em} ol.proof li{margin:.35em 0}
+.fn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 12px;margin:16px 0}
+.fn h3{margin:.1em 0 .45em;display:flex;flex-wrap:wrap;align-items:center;gap:.6em}
+.fn .nm{font:600 .95rem ui-monospace,Consolas,monospace;color:var(--soft)}
+dl.decl{margin:.3em 0;display:grid;grid-template-columns:5.2em 1fr;gap:.25em .8em}
+dl.decl dt{font:700 .8rem/1.6 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+dl.decl dd{margin:0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font:.8rem/1.45 ui-monospace,Consolas,"Courier New",monospace;margin:.6em 0}
+.leanlabel{font:700 .75rem system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);margin-top:.8em}
+table{border-collapse:collapse;width:100%;font:.93rem/1.4 system-ui,sans-serif;margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:.45em .5em;text-align:left;vertical-align:top}
+th{font-weight:700}
+dialog{max-width:760px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:12px 18px;border-bottom:1px solid var(--line)}
+.dhead strong{font:700 1rem system-ui,sans-serif}
+.dhead button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:.3em .7em;cursor:pointer}
+.dbody{padding:6px 18px 16px;font-size:.98rem;max-height:70vh;overflow-y:auto}
+.dbody .m{font-family:"Cambria Math",Cambria,Georgia,serif;white-space:nowrap}
+.dbody p.f{margin:.5em 0 .5em 1em;font-family:"Cambria Math",Cambria,Georgia,serif}
+.popsrc{display:none}
+footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font:.9rem system-ui,sans-serif;color:var(--soft)}
+</style>
+<style>
+main{max-width:1120px;padding-top:18px}
+h2{margin:1.1em 0 .4em;padding-top:.45em}
+h2#top{border-top:0;margin-top:.35em;padding-top:0}
+blockquote{font-size:1.08rem}
+.lead{font-size:1.15rem;line-height:1.45;margin:.35em 0}
+.crumb{font:600 .88rem system-ui,sans-serif;margin:.5em 0 0}
+.crumb a{color:var(--accent);text-decoration:none}
+.crumb a:hover,.crumb a:focus{text-decoration:underline}
+.note a{color:var(--accent)}
+.link{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:10px 0}
+.link.mainlink{border:2px solid var(--ink)}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em;margin-bottom:.5em;font:1rem system-ui,sans-serif}
+.lhead button.pop{margin:0;padding:.2em .85em}
+.lhead a{color:var(--accent);text-decoration:none;font:600 .88rem system-ui,sans-serif}
+.lrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45em .7em}
+.lrow span{font:.85rem system-ui,sans-serif;color:var(--soft)}
+.link code{font:.9rem ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:.22em .5em;overflow-wrap:anywhere}
+.link.mainlink code{font-weight:700}
+.pseudo{white-space:pre;font:.9rem/1.45 ui-monospace,Consolas,monospace;color:var(--soft);margin:.55em 0 0 .2em;overflow-x:auto}
+a.go{display:inline-block;font:600 .92rem system-ui,sans-serif;color:var(--bg);background:var(--accent);border-radius:999px;padding:.5em 1.15em;text-decoration:none;margin:.35em 0 .2em}
+a.go:hover,a.go:focus{filter:brightness(1.2)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4em 1.2em;margin:.6em 0 .5em}
+.bar p{margin:0}
+.bar .legend{margin:0}
+svg{min-width:880px}
+svg.big text{font-size:14px}
+svg.big .num{font-size:17px}
+svg.big .st{font-size:11.5px}
+svg .link{stroke:var(--soft);stroke-width:1.5;fill:none}
+svg .link.side{stroke-dasharray:5 4}
+.n-todo rect{fill:var(--todo-bg);stroke:var(--todo-ln);stroke-width:2;stroke-dasharray:6 4}
+svg a:hover circle,svg a:focus circle,svg a:hover rect,svg a:focus rect{stroke-width:4}
+svg a:focus{outline:none}
+.more{display:flex;flex-wrap:wrap;gap:.6em;margin:1.1em 0 0}
+.more button.pop{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:.45em;margin:.8em 0 .7em;padding-bottom:.7em;border-bottom:1px solid var(--line)}
+.tabs button{font:600 .85rem system-ui,sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:.38em .95em;cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.pane[hidden]{display:none}
+.dbody .big{font-size:1.2rem;line-height:1.4;margin:.5em 0 .7em}
+.dbody ul,.dbody ol{padding-left:1.25em}
+.dbody li{margin:.4em 0}
+.dbody code{font:.85em ui-monospace,Consolas,monospace;background:var(--code);border-radius:4px;padding:.05em .3em;overflow-wrap:anywhere}
+.dbody td code{white-space:nowrap}
+.dbody .leanlabel{text-transform:none;letter-spacing:0;font-size:.85rem}
+.dbody blockquote{font-size:1rem}
+</style>
+<style>
+/* the site's frame (Lean Proofs, msg_2316) */
+.lp-mast{text-align:center;padding:18px 20px 0}
+.lp-site{font:700 32px/1.15 Georgia,"Times New Roman",Times,serif;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.lp-site:hover{text-decoration:underline}
+.lp-sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.lp-sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.lp-sections li{margin:0;padding:0}
+.lp-sections a{display:block;padding:10px 11px 9px;font:500 13px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.lp-sections a:hover{text-decoration:underline}
+.lp-sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+/* the section's left nav (msg_2322), in the fonts of the Premises page's */
+.lp-page{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:200px minmax(0,940px);column-gap:44px;justify-content:center;align-items:start}
+.lp-page>main{grid-column:2;grid-row:1;min-width:0;max-width:none;margin:0;padding-left:0;padding-right:0}
+.lp-side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;margin-top:28px}
+.lp-side .head{display:block;font:700 12px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.lp-side .head:hover{text-decoration:underline}
+.lp-side ol{list-style:none;margin:0;padding:0}
+.lp-side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px Georgia,"Times New Roman",Times,serif}
+.lp-side .n{display:block;font:700 11px/15px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.06em;color:var(--soft);margin-bottom:2px}
+.lp-side li a{color:var(--ink);text-decoration:none}
+.lp-side li a:hover{text-decoration:underline}
+.lp-side li[aria-current] a,.lp-side li[aria-current] .t{font-weight:700;color:var(--ink)}
+@media(max-width:1240px){.lp-page{display:flex;flex-direction:column;align-items:stretch;padding:0}.lp-page>main{width:100%;max-width:940px;margin:0 auto;padding:28px 20px 60px}.lp-side{order:2;position:static;max-height:none;overflow:visible;width:100%;max-width:940px;margin:0 auto 40px;padding:0 20px}}
+.lp-foot{border-top:3px double var(--ink);margin-top:8px}
+.lp-foot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.lp-foot a{font:500 13px/18px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);text-decoration:none}
+.lp-foot a:hover{text-decoration:underline}
+@media(max-width:740px){.lp-site{font-size:25px}.lp-sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}}
+@media print{.lp-sections,.lp-side,.lp-foot{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.lp-sections li{position:relative}
+.lp-sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.lp-sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.lp-sections li:hover>ul.sub,.lp-sections li:focus-within>ul.sub{display:flex}
+.lp-sections ul.sub li{margin:0;padding:0;list-style:none}
+.lp-sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.lp-sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.lp-sections ul.sub{display:none!important}}
+@media print{.lp-sections ul.sub{display:none!important}}
+</style>
+<style>
+/* every page of the section in the look of the Premises page (msg_2334) */
+html:root{color-scheme:light;--bg:#fff;--ink:#121212;--soft:#727272;--line:#dfdfdf;--card:#fff;--accent:#326891;
+--def-bg:#e7eef8;--def-ln:#2f5d92;--ok-bg:#e2f1e4;--ok-ln:#2c7a36;--todo-bg:#fff7e6;--todo-ln:#a86400;--code:#f3f1ea}
+body{background:#fff;color:#363636;font:20px/30px Georgia,"Times New Roman",Times,serif}
+.lp-page{max-width:1100px;padding:44px 20px 72px;grid-template-columns:200px minmax(0,640px);column-gap:56px}
+.lp-side{margin-top:0}
+.lp-page>main{padding:0}
+.lp-page>main>.kicker{font:700 12px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.lp-page>main>h2#top{font:italic 700 40px/46px Georgia,"Times New Roman",Times,serif;color:var(--ink);margin:0 0 14px;padding:0;border:0;text-wrap:balance}
+.lp-page>main>.lead{font:400 23px/30px Georgia,"Times New Roman",Times,serif;color:#363636;margin:0 0 16px}
+.lp-page>main h2:not(#top){font:700 22px/27px "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+.lp-page>main h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+@media(min-width:981px){.lp-page .chart svg{min-width:0}}
+@media(min-width:1240px){.lp-page .chart{margin-right:-150px}}
+@media(max-width:1240px) and (min-width:981px){.lp-page{display:grid;padding:44px 20px 72px}.lp-page>main{width:auto;max-width:none;margin:0;padding:0}.lp-side{order:0;position:sticky;max-height:calc(100vh - 40px);overflow:auto;width:auto;max-width:none;margin:0;padding:0}}
+@media(max-width:980px){.lp-page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}.lp-page>main{width:100%;max-width:640px;margin:0 auto;padding:0}.lp-side{order:2;position:static;max-height:none;overflow:visible;width:100%;max-width:640px;margin:44px auto 0;padding:0}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.lp-page{padding:26px 20px 48px}.lp-page>main>h2#top{font-size:31px;line-height:36px}.lp-page>main>.lead{font-size:20px;line-height:26px}.lp-page>main h2:not(#top){font-size:20px;line-height:25px}}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.lp-side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.lp-side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px Georgia,"Times New Roman",Times,serif;color:var(--ink)}
+.lp-side details.view>summary::-webkit-details-marker{display:none}
+.lp-side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--soft)}
+.lp-side details.view[open]>summary::before{content:"\25BE"}
+.lp-side details.view>summary:hover{text-decoration:underline}
+.lp-side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.lp-side details.view>ol>li:last-child{border-bottom:0}
+</style>
+</head>
+<body>
+<div class="lp-mast"><a class="lp-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="lp-sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces" aria-current="true">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+
+<div class="lp-page">
+<aside class="lp-side" aria-label="Section 7: Forces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Section 7: Forces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li aria-current="true"><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/index.html">Four force reconstructions</a></li>
+<li><span class="n">7.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/gravity-reconstruction.html">Gravity reconstruction</a></li>
+<li><span class="n">7.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/electromagnetic-reconstruction.html">Electromagnetic reconstruction</a></li>
+<li><span class="n">7.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/weak-reconstruction.html">Weak reconstruction</a></li>
+<li><span class="n">7.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/strong-reconstruction.html">Strong reconstruction</a></li>
+<li><span class="n">7.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/prompt.html">Prompt</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Four forces</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html">Gravity from overlaps</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-forces-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+</aside>
+<main>
+
+<p class="kicker">Gravity from the overlap · main page · Definitions checked by you, 21 December 2026</p>
+
+<h2 id="top">The overlap of two particles' wave functions in M3,1 gives gravity: an inverse square far apart, well defined at r = 0.</h2>
+<p class="lead">Here's the chain you said yes to, in three steps.</p>
+
+<div class="link"><h3>Step 1. The waves overlap</h3>
+<p><em>“every particle's wave function overlaps every other particles wave function in m3,1”</em></p>
+<p>The overlap is C = ∫ p₁ p₂ dV: at every place, multiply the two chances, then add it all up.</p>
+<p><strong>Proved:</strong> two waves that each fall as 1/r have an overlap that falls as 1/r.</p></div>
+
+<div class="link"><h3>Step 2. More space, more chance</h3>
+<p><em>“when you do the probability density function over curved space, the dx is longer, and the probability is larger there.”</em></p>
+<p>The overlap's curvature is the extra space. <em>“It's just the curvature.”</em></p>
+<p><strong>Proved:</strong> where there's more volume, the Collapse is more likely to pick that place, for the same share of the wave.</p></div>
+
+<div class="link"><h3>Step 3. So gravity is an inverse square, and it's zero at r = 0</h3>
+<p><em>“We'll end with an inverse equare law of gravity that is well defined at r=0.”</em></p>
+<p>The overlap goes as 1/r, so the way it changes from one side of the wave to the other goes as 1/r². That's what moves the centre of the chances.</p>
+<p><strong>Proved:</strong> far apart, the centre of the chances sits away from the centre of the wave by an amount that falls as 1/r². At a shared centre, for a wave that's the same on both sides, it's exactly zero.</p></div>
+
+<p>That's the whole chain. It holds for any wave with a finite number of outcomes and any finite number of other waves. Lean has already accepted it.</p>
+
+<div class="bar"><p class="note">The same thing as a proof. Select a box to open it.</p>
+<div class="legend">
+<span class="badge b-def">definition</span>
+<span class="badge b-ok">proved in Lean</span>
+</div></div>
+<div class="chart">
+<svg viewBox="0 0 1040 446" role="img" aria-labelledby="ct cd" class="big">
+<title id="ct">The main proof as a flowchart</title>
+<desc id="cd">The main statement is on top. Under it are three definitions, side by side: the overlap, the inverse square far apart, and well defined at r = 0. Under each definition is its proof target. All three are proved in Lean.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--soft)"/></marker></defs>
+<path class="link" d="M520,104 L520,134"/>
+<path class="link" d="M190,134 L850,134"/>
+<path class="link" d="M190,134 L190,158"/>
+<a href="#" data-pop="p-d1" data-title="Definition 1: what the overlap is"><g class="n-def"><rect x="40" y="158" width="300" height="88" rx="10"/><text class="num" x="190" y="181" text-anchor="middle">Definition 1</text><text x="190" y="201" text-anchor="middle">What the overlap is:</text><text x="190" y="219" text-anchor="middle">C = ∫ p₁ p₂ dV, in M3,1</text></g></a>
+<path class="link" d="M190,246 L190,268"/>
+<path class="link" d="M520,134 L520,158"/>
+<a href="#" data-pop="p-d2" data-title="Definition 2: what the inverse square far apart is"><g class="n-def"><rect x="370" y="158" width="300" height="88" rx="10"/><text class="num" x="520" y="181" text-anchor="middle">Definition 2</text><text x="520" y="201" text-anchor="middle">The inverse square far apart: the centre</text><text x="520" y="219" text-anchor="middle">of the chances is off the wave&#x27;s centre</text><text x="520" y="237" text-anchor="middle">by an amount that falls as 1/r²</text></g></a>
+<path class="link" d="M520,246 L520,268"/>
+<path class="link" d="M850,134 L850,158"/>
+<a href="#" data-pop="p-d3" data-title="Definition 3: what well defined at r = 0 is"><g class="n-def"><rect x="700" y="158" width="300" height="88" rx="10"/><text class="num" x="850" y="181" text-anchor="middle">Definition 3</text><text x="850" y="201" text-anchor="middle">Well defined at r = 0:</text><text x="850" y="219" text-anchor="middle">no offset at a shared centre</text></g></a>
+<path class="link" d="M850,246 L850,268"/>
+<a href="#" data-pop="p-main" data-title="Main: the claim"><g class="n-ok"><rect x="220" y="14" width="600" height="90" rx="12"/><text class="num" x="520" y="40" text-anchor="middle">Main</text><text x="520" y="60" text-anchor="middle">The overlap of two particles&#x27; wave functions in M3,1 gives</text><text x="520" y="76" text-anchor="middle">gravity: an inverse square far apart, well defined at r = 0.</text><text class="st" x="520" y="95" text-anchor="middle">proved in Lean, from the definitions on</text></g></a>
+<a href="#" data-pop="p-t1" data-title="Target 1: the overlap"><g class="n-ok"><circle cx="190" cy="348" r="80"/><text class="num" x="190" y="313" text-anchor="middle">1</text><text x="190" y="333" text-anchor="middle">The overlap falls</text><text x="190" y="350" text-anchor="middle">as 1/r, and is the</text><text x="190" y="367" text-anchor="middle">same on both sides</text><text class="st" x="190" y="390" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-t2" data-title="Target 2: falling as 1/r is what causes the inverse square"><g class="n-ok"><circle cx="520" cy="348" r="80"/><text class="num" x="520" y="313" text-anchor="middle">2</text><text x="520" y="333" text-anchor="middle">Falling as 1/r</text><text x="520" y="350" text-anchor="middle">is what causes the</text><text x="520" y="367" text-anchor="middle">inverse square</text><text class="st" x="520" y="390" text-anchor="middle">proved in Lean</text></g></a>
+<a href="#" data-pop="p-t3" data-title="Target 3: the same on both sides is what makes it zero at a shared centre"><g class="n-ok"><circle cx="850" cy="348" r="80"/><text class="num" x="850" y="304.5" text-anchor="middle">3</text><text x="850" y="324.5" text-anchor="middle">The same on both</text><text x="850" y="341.5" text-anchor="middle">sides is what makes</text><text x="850" y="358.5" text-anchor="middle">it zero at a</text><text x="850" y="375.5" text-anchor="middle">shared centre</text><text class="st" x="850" y="398.5" text-anchor="middle">proved in Lean</text></g></a>
+</svg>
+</div>
+<p class="note">How it fits: step 1 is target 1. Step 3 is targets 2 and 3. Step 2 says why the chances move. The proof uses the formula step 2 comes from (how the Collapse picks), not step 2's own result. Each target has its page: <a href="gravity/2.1_the_overlap.html">the overlap</a> · <a href="gravity/2.2_the_inverse_square.html">the inverse square</a> · <a href="gravity/2.3_a_shared_centre.html">a shared centre</a>.</p>
+
+<p class="more">
+<button class="pop" data-pop="p-phys" data-title="For Theoretical Physicists">For Theoretical Physicists</button>
+<button class="pop" data-pop="p-ai" data-title="For AI Agents">For AI Agents</button>
+<button class="pop" data-pop="p-open" data-title="Not proved yet">Not proved yet</button>
+</p>
+
+<h2 id="rests">Three things that still rest on the calculation you pasted (msg_2294)</h2>
+<table>
+<tr><th>What</th><th>Where it stands</th></tr>
+<tr><td>Each wave falls as 1/r</td><td>We use it. We haven't yet shown it from “a particle takes all possible paths”, and I haven't found it on file.</td></tr>
+<tr><td>The volume in the overlap has no curvature in it</td><td>We use the uncurved volume. We haven't yet shown the same result with the curved one.</td></tr>
+<tr><td>The extra space at a place comes from the whole overlap, added up everywhere, with the wave's centre at that place</td><td>We use it. It's step 3 of the pasted calculation, and it's what gives 1/r². We haven't yet shown it from the Geometry.</td></tr>
+</table>
+<p>Nothing to decide here. The proof starts from these three, and they're the next piece of physics once both chains are finished.</p>
+
+<h2 id="check">The definitions, checked by you</h2>
+<p class="note">Lean checks the logic from the definitions on. It can't check that a definition is the physics. What's mathematics only isn't listed.</p>
+<ol>
+<li><strong>The overlap.</strong> At every place, multiply the two chances, then add it all up over the volume, at one time. <em>Rests on:</em> the definition you pasted and your line under it (msg_2288); the Geometry; all possible paths.</li>
+<li><strong>Which waves.</strong> Each wave falls as 1/r from its own centre, at every distance. It's the same in opposite directions. The chance p in the overlap is the wave squared. The volume is the uncurved one. <em>Rests on:</em> the two waves k/r and the volume of the calculation you pasted (msg_2294).</li>
+<li><strong>How the Collapse picks.</strong> The Collapse's chance of an outcome is the wave squared there times the outcome's volume, over the total for all the outcomes. There's a finite number of them. <em>Rests on:</em> your third premise (your yes, msg_2292).</li>
+<li><strong>The volume of an outcome.</strong> It depends only on the whole overlap with every other wave, added up everywhere, with the wave's centre put at that outcome. With no overlap there's no extra volume. Close to no overlap, the extra volume goes in proportion to the overlap. <em>Rests on:</em> your words that every pair overlaps (msg_2253) and that it's just the curvature (msg_2296); step 3 of the calculation you pasted (msg_2294).</li>
+<li><strong>The inverse square far apart.</strong> The offset is the centre of the Collapse's chances minus the centre of the wave (the mean of its places). When all the others move away together by one number r, r² times the offset settles to a fixed amount, which can be zero. <em>Rests on:</em> 3 and 4; your words on what a force is (msg_925); "together, by one number" is mine.</li>
+<li><strong>Zero at a shared centre.</strong> With all the others at the shared centre, a wave that's the same in opposite directions has an offset of exactly zero. <em>Rests on:</em> 3 and 4; your words (msg_2142, msg_2182).</li>
+</ol>
+
+<h2 id="lean">The Lean proof chain</h2>
+<p class="note">Each part of the main line expands to one function. That function is what its page one level down proves.</p>
+
+<div class="link mainlink">
+<div class="lhead"><strong>The main line</strong><button class="pop" data-pop="p-main" data-title="Main: the claim">More</button></div>
+<div class="lrow"><code>∀ x, IsOverlap x → InverseSquareFarApart x ∧ ZeroAtASharedCentre x</code></div>
+<div class="pseudo">for every x that is the overlap of two waves in M3,1:
+    x gives the inverse square far apart
+    x gives no offset at a shared centre</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>1 · The overlap</strong><button class="pop" data-pop="p-t1" data-title="Target 1: the overlap">More</button><a href="gravity/2.1_the_overlap.html">Open its page →</a></div>
+<div class="lrow"><code>∀ x, IsOverlap x</code><span>expands to</span><code>target1 : OverlapTarget IsOverlap HasWhatInverseSquareTakes HasWhatSharedCentreTakes</code></div>
+<div class="pseudo">for every x that is the overlap of two waves in M3,1:
+    x falls as 1/r along every direction
+    x is the same on both sides</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>2 · The inverse square</strong><button class="pop" data-pop="p-t2" data-title="Target 2: falling as 1/r is what causes the inverse square">More</button><a href="gravity/2.2_the_inverse_square.html">Open its page →</a></div>
+<div class="lrow"><code>InverseSquareFarApart x</code><span>expands to</span><code>target2 : InverseSquareTarget HasWhatInverseSquareTakes InverseSquareFarApart</code></div>
+<div class="pseudo">for every x that falls as 1/r:
+    x gives the inverse square far apart (definition 2)</div>
+</div>
+
+<div class="link">
+<div class="lhead"><strong>3 · A shared centre</strong><button class="pop" data-pop="p-t3" data-title="Target 3: the same on both sides is what makes it zero at a shared centre">More</button><a href="gravity/2.3_a_shared_centre.html">Open its page →</a></div>
+<div class="lrow"><code>ZeroAtASharedCentre x</code><span>expands to</span><code>target3 : SharedCentreTarget HasWhatSharedCentreTakes ZeroAtASharedCentre</code></div>
+<div class="pseudo">for every x that is the same on both sides, and every wave that is too:
+    at a shared centre the offset is zero</div>
+</div>
+
+<p class="note">How they join: 1 with 2 gives the inverse square. 1 with 3 gives zero at a shared centre. Lean checks the join.</p>
+
+<footer>Written by Claude</footer>
+
+<div class="popsrc" id="p-main">
+<div class="pane" data-pane="plain">
+<p class="big">Lean accepts the whole claim, with nothing left to assume but the definitions.</p>
+<p>So the thing to check is whether the definitions are the physics. They're the six rows on the page.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">∀ C : O(C) ⇒ S(C) ∧ Z(C), from  O ⇒ A ∧ B,  A ⇒ S,  B ⇒ Z</p>
+<p><span class="m">C = (Cₖ)</span> is a finite family, one overlap for each other wave (<span class="m">O</span>, definition 1). <span class="m">A</span>: each falls as 1/r. <span class="m">B</span>: each is the same on both sides. <span class="m">S</span> and <span class="m">Z</span>: definitions 2 and 3.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">The join: GravityChain.Level1.gravity</p>
+<pre>theorem gravity
+    (IsOverlap InverseSquareFarApart ZeroAtASharedCentre HasWhatInverseSquareTakes HasWhatSharedCentreTakes : Thing → Prop)
+    (target1 : OverlapTarget IsOverlap HasWhatInverseSquareTakes HasWhatSharedCentreTakes)
+    (target2 : InverseSquareTarget HasWhatInverseSquareTakes InverseSquareFarApart)
+    (target3 : SharedCentreTarget HasWhatSharedCentreTakes ZeroAtASharedCentre) :
+    ∀ x, IsOverlap x → InverseSquareFarApart x ∧ ZeroAtASharedCentre x</pre>
+<p class="leanlabel">With the blanks filled in and nothing left to prove: GravityChain.Level2.gravityFromTheOverlap</p>
+<pre>theorem gravityFromTheOverlap {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
+    [BorelSpace E] {κ : Type} [Fintype κ] :
+    ∀ C : κ → E → ℝ, (∀ k, IsOverlap (C k)) → OffsetFallsAsTheInverseSquare C ∧ ZeroAtASharedCentre C</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>His words.</strong> The claim joins two sentences of his: “the overlap in the wave functions give rise to gravity” (msg_2253, 20 December 2026) and “We'll end with an inverse equare law of gravity that is well defined at r=0.” (msg_2142, 18 December 2026). Not in the chain: “we don't need clock rates and general relativity for gravity. We don't need 4πG either.” (msg_2140, 18 December 2026)</p>
+<p><strong>Premises.</strong> Three (his yes, msg_2292): the Geometry; a particle takes all possible paths; the Collapse picks by the wave squared times the physical volume.</p>
+<p><strong>The lead's wording.</strong> "The overlap's curvature is the extra space" words his answer “It's just the curvature.” (msg_2296), given to the lead's paragraph on why the volume at a place grows where two waves overlap.</p>
+<p><strong>What the statement is about.</strong> The Collapse's chances. From the chances to the motion is on file as derived, and isn't a statement of this file: <code>lead_chat/gravity_chain_msg2291/NEEDS.md</code>, step 9.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d1">
+<div class="pane" data-pane="plain">
+<p class="big">The overlap is one number for each place the other wave's centre can be: how much of the two waves sits in the same places.</p>
+<p>Your line on it: “It's just the overlap of the wave functions in m3,1 which is just x,y,t,z”</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">C(τ; R) = ∫ p₁(τ, x) · p₂(τ, x − R) dV(x),  p = |ψ|²</p>
+<p>For every t &gt; 0: <span class="m">|ψ(τ, t·x)| = |ψ(τ, x)|/t</span> and <span class="m">dV(t·x) = t³ dV(x)</span>. Both are the same at x and −x. For <span class="m">p = k²/|x|²</span> the pasted calculation gives <span class="m">C = π³k₁²k₂²/R</span>; the value isn't in the Lean file.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">GravityChain.Level2.overlap</p>
+<pre>def overlap {E : Type} [MeasurableSpace E] (μ : Measure E) (p₁ p₂ : ℝ → E → ℝ) (τ : ℝ) : ℝ :=
+  ∫ x, p₁ τ x * p₂ τ x ∂μ</pre>
+<p class="leanlabel">With the second wave's centre at R: GravityChain.Level2.overlapAt</p>
+<pre>def overlapAt {E : Type} [MeasurableSpace E] [AddGroup E] (μ : Measure E) (p₁ p₂ : ℝ → E → ℝ) (τ : ℝ)
+    (R : E) : ℝ :=
+  overlap μ p₁ (fun s x =&gt; p₂ s (x - R)) τ</pre>
+<p class="leanlabel">Which waves: GravityChain.Level2.IsOverlap</p>
+<pre>def IsOverlap [MeasurableSpace E] [BorelSpace E] (C : E → ℝ) : Prop :=
+  ∃ (μ : Measure E) (ψ₁ ψ₂ : ℝ → E → ℂ) (τ : ℝ),
+    (∀ t : ℝ, 0 &lt; t → Measure.map (fun x : E =&gt; t • x) μ = ENNReal.ofReal ((t ^ 3)⁻¹) • μ) ∧
+    Measure.map (fun x : E =&gt; -x) μ = μ ∧
+    (∀ (t : ℝ) (x : E), 0 &lt; t → ‖ψ₁ τ (t • x)‖ = t⁻¹ * ‖ψ₁ τ x‖) ∧
+    (∀ (t : ℝ) (x : E), 0 &lt; t → ‖ψ₂ τ (t • x)‖ = t⁻¹ * ‖ψ₂ τ x‖) ∧
+    (∀ x : E, ‖ψ₁ τ (-x)‖ = ‖ψ₁ τ x‖) ∧ (∀ x : E, ‖ψ₂ τ (-x)‖ = ‖ψ₂ τ x‖) ∧
+    C = overlapAt μ (fun s x =&gt; ‖ψ₁ s x‖ ^ 2) (fun s x =&gt; ‖ψ₂ s x‖ ^ 2) τ</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>His, and pasted.</strong> The formula in msg_2288 and the two waves k/r in msg_2294 stand in texts he pasted. The line under the formula is his.</p>
+<p><strong>Where his words ask for more than the class.</strong> The volume: “It's the overlap, but calculated in curved space.” (the numbered list of his words, entry W-0803, 5 November 2026), and the definition he pasted asks for the physical volume too (msg_2288). The causal boundary, where the result departs from 1/r: “That's fine and what we are hoping for.” (msg_2295). The class has the uncurved volume and no end at the boundary.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d2">
+<div class="pane" data-pane="plain">
+<p class="big">The offset is how far the centre of the chances sits from the centre of the wave.</p>
+<p>That's what a force is, in your words: “Forces are just the center of mass of a probability density function not in the same place as the center of mass.”</p>
+<p><strong>What sets its size.</strong> How fast the volume grows with the overlap, how strong the overlaps are, and how the wave is spread out. The strengths carry k₁²k₂². On fixing which power of each is the mass, you said: “It's totally fine to fix this.”</p>
+<p><strong>When the fixed amount is zero.</strong> When the volume's slope is zero where there's no overlap, or when the overlap changes the same way for every outcome.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">wᵢ = f( Σₖ Cₖ(r·uₖ − xᵢ) ),  D<sub>k,i</sub> = the derivative of Cₖ at uₖ along xᵢ</p>
+<p>Asked: f(0) = 1; f has a slope at 0 in the strict sense; each <span class="m">D<sub>k,i</sub></span> exists; <span class="m">Q = Σᵢ qᵢ ≠ 0</span>. Nothing is asked of f away from 0. The limit is on <a href="gravity/2.2_the_inverse_square.html">the inverse square's page</a>.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">How the Collapse picks: GravityChain.Level2.collapseOdds</p>
+<pre>def collapseOdds {ι : Type} [Fintype ι] (q w : ι → ℝ) (i : ι) : ℝ :=
+  q i * w i / ∑ j, q j * w j</pre>
+<p class="leanlabel">Step 2, more space, more chance (proved): GravityChain.Level2.largerVolumeLargerChance</p>
+<pre>theorem largerVolumeLargerChance {ι : Type} [Fintype ι] (q w : ι → ℝ) (i j : ι)
+    (hi : 0 &lt; q i) (hj : 0 &lt; q j) (hZ : 0 &lt; ∑ k, q k * w k) (h : w i &lt; w j) :
+    collapseOdds q w i * q j &lt; collapseOdds q w j * q i</pre>
+<p class="leanlabel">The volume of an outcome: GravityChain.Level2.volumeFactor</p>
+<pre>def volumeFactor {E κ : Type} [Fintype κ] (f : ℝ → ℝ) (C : κ → E → ℝ) (y : κ → E) : ℝ :=
+  f (∑ k, C k (y k))</pre>
+<p class="leanlabel">The centre of the wave: GravityChain.Level2.waveCentre</p>
+<pre>def waveCentre {ι : Type} [Fintype ι] (q : ι → ℝ) (x : ι → E) : E :=
+  (∑ i, q i)⁻¹ • ∑ i, q i • x i</pre>
+<p class="leanlabel">Definition 2: GravityChain.Level2.OffsetFallsAsTheInverseSquare</p>
+<pre>def OffsetFallsAsTheInverseSquare {κ : Type} [Fintype κ] (C : κ → E → ℝ) : Prop :=
+  ∀ (f : ℝ → ℝ) (f₁ : ℝ) (u : κ → E) (ι : Type) [Fintype ι] (q : ι → ℝ) (x : ι → E) (D : κ → ι → ℝ),
+    HasStrictDerivAt f f₁ 0 → f 0 = 1 →
+    (∀ k i, HasLineDerivAt ℝ (C k) (D k i) (u k) (x i)) → ∑ i, q i ≠ 0 →
+    Tendsto
+      (fun r : ℝ =&gt; r ^ 2 •
+        (∑ i, collapseOdds q (fun j =&gt; volumeFactor f C (fun k =&gt; r • u k - x j)) i • x i - waveCentre q x))
+      atTop
+      (𝓝 (-f₁ • ∑ i, ((∑ j, q j)⁻¹ * q i * ∑ k, D k i) • (x i - waveCentre q x)))</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p>The slope f′(0) is fixed too, by an observation: the lead's reading.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-d3">
+<div class="pane" data-pane="plain">
+<p class="big">What's zero is the offset, for a wave that's the same on both sides. Nothing is divided by r to get it.</p>
+<p>In your words: “ours is 0 at r=0”. It says nothing about the overlap's own value at the shared centre.</p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">x(σi) = −x(i), q(σi) = q(i)  ⇒  Σᵢ Pᵢ xᵢ − (Σᵢ qᵢ xᵢ)/Q = 0,  wᵢ = f( Σₖ Cₖ(−xᵢ) )</p>
+<p>for every f. Places are measured from the shared centre, and σ pairs each outcome with the one opposite.</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">GravityChain.Level2.ZeroAtASharedCentre</p>
+<pre>def ZeroAtASharedCentre {κ : Type} [Fintype κ] (C : κ → E → ℝ) : Prop :=
+  ∀ (f : ℝ → ℝ) (ι : Type) [Fintype ι] (q : ι → ℝ) (x : ι → E) (σ : Equiv.Perm ι),
+    (∀ i, x (σ i) = -x i) → (∀ i, q (σ i) = q i) →
+    ∑ i, collapseOdds q (fun j =&gt; volumeFactor f C (fun _ =&gt; -(x j))) i • x i - waveCentre q x = 0</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p>His words above are from msg_2182, 19 December 2026. The pairing σ is the writer's way of writing "the same on both sides".</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t1">
+<div class="pane" data-pane="plain">
+<p class="big">Each chance falls as 1/r². Two multiplied fall as 1/r⁴. Adding up over a volume gives back r³. That leaves 1/r.</p>
+<p><a class="go" href="gravity/2.1_the_overlap.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">O(C) ⇒ Cₖ(t·u) = Cₖ(u)/t for every t &gt; 0,  and  Cₖ(−R) = Cₖ(R)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">GravityChain.Level1.OverlapTarget, filled by GravityChain.Level2.target1</p>
+<pre>def OverlapTarget (IsOverlap HasWhatInverseSquareTakes HasWhatSharedCentreTakes : Thing → Prop) : Prop :=
+  ∀ x, IsOverlap x → HasWhatInverseSquareTakes x ∧ HasWhatSharedCentreTakes x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 1, and mathematics (a change of variable). It's the only target about the overlap.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t2">
+<div class="pane" data-pane="plain">
+<p class="big">If something falls smoothly as 1/r, its change from one outcome to the next falls as 1/r². The chances take that on.</p>
+<p><a class="go" href="gravity/2.2_the_inverse_square.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">Cₖ(t·u) = Cₖ(u)/t  ⇒  definition 2: r² · offset(r) has a limit as r → ∞</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">GravityChain.Level1.InverseSquareTarget, filled by GravityChain.Level2.target2</p>
+<pre>def InverseSquareTarget (HasWhatInverseSquareTakes InverseSquareFarApart : Thing → Prop) : Prop :=
+  ∀ x, HasWhatInverseSquareTakes x → InverseSquareFarApart x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 2, and mathematics. It doesn't name the overlap, so another chain can use it as it stands.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-t3">
+<div class="pane" data-pane="plain">
+<p class="big">If every outcome has an equal one opposite, the two have the same chance, and their places cancel.</p>
+<p><a class="go" href="gravity/2.3_a_shared_centre.html">Open its page →</a></p>
+</div>
+<div class="pane" data-pane="phys">
+<p class="f">Cₖ(−R) = Cₖ(R)  ⇒  definition 3: offset = 0 at a shared centre, for every wave with x(σi) = −x(i), q(σi) = q(i)</p>
+</div>
+<div class="pane" data-pane="lean">
+<p class="leanlabel">GravityChain.Level1.SharedCentreTarget, filled by GravityChain.Level2.target3</p>
+<pre>def SharedCentreTarget (HasWhatSharedCentreTakes ZeroAtASharedCentre : Thing → Prop) : Prop :=
+  ∀ x, HasWhatSharedCentreTakes x → ZeroAtASharedCentre x</pre>
+</div>
+<div class="pane" data-pane="ai">
+<p><strong>Rests on.</strong> Definition 3, and mathematics (symmetry). It doesn't name the overlap.</p>
+</div>
+</div>
+
+<div class="popsrc" id="p-phys">
+<p class="f">1.  C(R) = ∫ p₁(x) p₂(x − R) dV;  each wave falls as 1/r  ⇒  C(tR) = C(R)/t</p>
+<p class="f">2.  Pᵢ = qᵢ wᵢ / Σⱼ qⱼ wⱼ,  wᵢ = f( total overlap at i ),  f(0) = 1;  wᵢ &lt; wⱼ  ⇒  Pᵢ/qᵢ &lt; Pⱼ/qⱼ</p>
+<p class="f">3.  offset = Σᵢ Pᵢ xᵢ − c;  r² · offset → −f′(0) · Σᵢ (qᵢ/Q) (Σₖ D<sub>k,i</sub>) (xᵢ − c);  offset = 0 at a shared centre</p>
+<p><span class="m">qᵢ</span>: the wave's share at outcome i, at the place <span class="m">xᵢ</span>. <span class="m">Q = Σᵢ qᵢ</span>. <span class="m">c</span>: the wave's centre. <span class="m">D<sub>k,i</sub></span>: how the overlap with the other k changes along <span class="m">xᵢ</span>. The exact conditions are in the boxes.</p>
+</div>
+
+<div class="popsrc" id="p-open">
+<p>Nothing on this page is left to prove in Lean. What the next piece of physics is for is the table on the page.</p>
+</div>
+
+<div class="popsrc" id="p-ai">
+<p>Only the Lean carries the proof. The short chain is his yes of msg_2306.</p>
+<p><strong>The Lean file.</strong> <code>GravityChain.lean</code>, Lean v4.37.0-rc1, SHA-256 <code>b1d093d90a82bb07833aa2c1edd10aad0538375111c007a3ee53a75e2833359f</code>. Every Lean line here is cut from it. It imports the proofs D06.LC-1.1, 1.2, 2.3 and 3.1, each accepted by Lean with no hole and no added axiom.</p>
+<p><strong>Step 2 and the join.</strong> The join uses steps 1 and 3. Step 2 (<code>largerVolumeLargerChance</code>) is proved beside <code>collapseOdds</code>, the formula that definitions 2 and 3 are written with. It says why the chances move.</p>
+<p><strong>Extension, by name only:</strong> the long form of "toward the larger overlap" (<code>TowardTheLargerOverlap</code>, D06.LC-2.4, proved).</p>
+</div>
+</main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dhead"><strong id="dt"></strong><button type="button" id="dclose">Close</button></div>
+<div class="dbody" id="db"></div>
+</dialog>
+<script>
+(function(){
+  var dlg=document.getElementById('dlg'),dt=document.getElementById('dt'),db=document.getElementById('db');
+  var NAMES={plain:'In plain words',phys:'For Theoretical Physicists',lean:'In Lean',ai:'For AI Agents'};
+  function show(pane){
+    db.querySelectorAll('.pane').forEach(function(p){p.hidden=(p.getAttribute('data-pane')!==pane);});
+    db.querySelectorAll('.tabs button').forEach(function(b){
+      b.setAttribute('aria-selected',b.getAttribute('data-pane')===pane?'true':'false');
+    });
+    db.scrollTop=0;
+  }
+  function openPop(id,title){
+    var src=document.getElementById(id);
+    dt.textContent=title;
+    db.innerHTML=src?src.innerHTML:'';
+    var panes=db.querySelectorAll('.pane');
+    if(panes.length>1){
+      var bar=document.createElement('div');
+      bar.className='tabs';
+      bar.setAttribute('role','tablist');
+      panes.forEach(function(p){
+        var k=p.getAttribute('data-pane'),b=document.createElement('button');
+        b.type='button';
+        b.textContent=NAMES[k]||k;
+        b.setAttribute('data-pane',k);
+        b.setAttribute('role','tab');
+        b.addEventListener('click',function(){show(k);});
+        bar.appendChild(b);
+      });
+      db.insertBefore(bar,db.firstChild);
+      show(panes[0].getAttribute('data-pane'));
+    }
+    if(dlg.showModal){if(!dlg.open){dlg.showModal();}}else{dlg.setAttribute('open','');}
+    db.scrollTop=0;
+  }
+  document.querySelectorAll('[data-pop]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      openPop(el.getAttribute('data-pop'),el.getAttribute('data-title'));
+    });
+  });
+  document.getElementById('dclose').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+  if(location.hash.indexOf('#pop=')===0){
+    var parts=location.hash.replace('#pop=','').split(','),el=document.querySelector('[data-pop="'+parts[0]+'"]');
+    if(el){openPop(parts[0],el.getAttribute('data-title'));if(parts[1]){show(parts[1]);}}
+  }
+})();
+</script>
+<div class="lp-foot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body>
+</html>

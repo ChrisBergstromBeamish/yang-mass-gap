@@ -145,6 +145,8 @@ A reader’s guide to Sections 2 and 3: [START-HERE](https://chrisbergstrombeami
 
 4.7. **Bottom quark.** The bottom candidate's numerical specification. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/bottom-quark.html).
 
+4.8. **Premises.** What the quark pages take as given, sorted into the groups of 1.6 and 2.4. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/premises.html).
+
 ## Section 5: Standard Model
 
 Particle Reconstruction, seven linked articles.

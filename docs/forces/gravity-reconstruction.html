@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravity — Numerical Specification</title>
+
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+<style>main .trail{border-top:1px solid #888;margin-top:32px;padding-top:14px;font:600 14px/1.65 Arial,sans-serif}
+main .tag{color:#365b78;font:700 12px/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+main .proof{font:15px/1.45 Arial,sans-serif;margin:16px 0 22px}
+main .proof summary{cursor:pointer;color:#285775;font-weight:600;padding:5px 0}
+main .flag{display:inline-block;margin-top:4px;font:700 10.5px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.flag.input{color:#825010}.flag.fixed{color:#12644c}.flag.openq{color:#8b332b}
+main .obj.ledger td:first-child{width:31%;font-weight:600}
+main .obj.ledger td{padding-top:12px;padding-bottom:12px}
+main .obj.ledger td+td{font:17px/1.43 Georgia,serif}
+main .obj th,main .obj td,main .dm,main h1,main h2,main h3{overflow-wrap:anywhere}
+main table.obj th{width:auto;color:#202020}
+main table.obj td,main table.obj th{font-variant-numeric:tabular-nums}
+main table.obj.spec th,main table.obj.spec td{white-space:normal}
+main table.obj.spec th:first-child,main table.obj.spec td:first-child{width:auto}
+main table.obj.spec th,main table.obj.spec td{width:auto}
+main table.obj sub,main table.obj sup,main .dm sub,main .dm sup{line-height:0}
+main div.dm{max-width:100%;overflow:visible;line-height:1.5}
+main .experiment{padding:16px 18px 14px;margin:26px 0;border-top:2px solid #315c7c;border-bottom:1px solid #c0ced9;background:#f5f8fa;color:#1a3041}
+main .experiment h3{margin:0 0 8px}
+main .experiment p{font:16px/1.42 Georgia,serif;margin:5px 0 10px}
+main .actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+main .actions button{background:white;color:#234a68;border:1px solid #7795ac;border-radius:3px;padding:8px 10px;cursor:pointer;font:600 13px/1.35 Arial,sans-serif}
+main .actions button[aria-pressed=true]{background:#244965;border-color:#244965;color:white}
+main .experiment .obj td:first-child{width:30%}
+main .experiment .obj td:not(:first-child),main .experiment .obj th:not(:first-child){text-align:right;padding-right:0}
+main .experiment .obj{margin-bottom:10px}
+@media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
+@media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
+</style>
+<style>
+main .dm{font-family:Georgia,"Times New Roman",serif;font-size:21px}
+main table.obj.spec tr>:first-child{width:34%}
+main .trail button{border:0;background:none;padding:0;font:inherit;text-decoration:underline;cursor:pointer;color:var(--link)}
+main .trail button+button{margin-left:16px}
+main [contenteditable]{background:#f3f7fa;outline:1px solid #b8cbdc;outline-offset:-2px}
+main [contenteditable]:focus{outline:2px solid #326891}
+main [hidden]{display:none!important}
+main h2{scroll-margin-top:14px}
+main .trail a{margin-right:16px}
+@media(max-width:600px){main table.obj.paths tr>:first-child{width:27%}main table.obj.paths tr>:nth-child(2){width:29%}main .dm{font-size:18px}}
+@media print{main [contenteditable]{outline:0;background:none}main .trail{display:none}}
+</style>
+<style>
+main table.obj .key{display:block}
+main table.obj .flag{display:block;margin-top:2px;overflow-wrap:normal}
+main .flag.choice{color:#315c7c}
+main .flag:has(+select){display:none}
+main td select{display:block;max-width:100%;margin:4px 0 0;border:1px solid #7795ac;background:white;color:#234a68;font:12px/1.4 var(--sans)}
+main table.obj td,main table.obj th{padding-top:7px;padding-bottom:7px}
+main table.obj.loops tr>:first-child{width:27%}
+main table.obj.loops tr>:nth-child(2){width:19%}
+main table.obj.loops tr>:nth-child(3),main table.obj.loops tr>:nth-child(4){width:27%}
+main table.obj.loops td:not(:first-child){white-space:nowrap}
+main table.obj.loops tr>:last-child{padding-right:0}
+main table.obj.loops .total{display:block;font-weight:600}
+main .loops .caption2{display:block;font-weight:400;font-size:.9em}
+main table.obj.clusters tr>:nth-child(2){width:19%}
+main table.obj.clusters tr>:nth-child(3){width:47%}
+main table.obj td:first-child,main table.obj th:first-child{overflow-wrap:normal;hyphens:auto}
+main .trail{display:flex;flex-wrap:wrap;gap:8px 16px}
+main .trail button+button, main .trail a{margin:0}
+@media(max-width:600px){
+ main table.obj.loops tr>:first-child{width:27%}
+ main table.obj.loops tr>:nth-child(2){width:23%}
+ main table.obj.loops tr>:nth-child(3),main table.obj.loops tr>:nth-child(4){width:25%}
+ main table.obj .flag{font-size:9.5px;letter-spacing:.025em}
+ main table.obj.loops th,main table.obj.loops td{font-size:13.5px}
+ main table.obj td:first-child,main table.obj th:first-child{overflow-wrap:break-word}
+}
+@media print{
+ main header{margin-bottom:6pt;padding-bottom:6pt}
+ main div.dm{margin-bottom:5pt;font-size:14pt}
+ main table.obj td,main table.obj th{padding-top:3pt;padding-bottom:3pt}
+ main table.obj .flag{font-size:7.5pt;letter-spacing:.025em;margin-top:1pt}
+ main .flag:has(+select){display:block}
+ main td select{display:none}
+}
+</style><style>.matrix{display:inline-grid;grid-template-columns:1fr 1fr;gap:0.05em 0.7em;padding:0 .45em;border-inline:1px solid currentColor;border-radius:20%;text-align:center;vertical-align:middle}main [id]{scroll-margin-top:14px}main td:first-child .flag{line-height:1.3}main .trail{padding-bottom:8px}main table.obj td+td{overflow-wrap:anywhere}main table[class~="loops"] tr td{font-variant-numeric:tabular-nums}</style><style>
+.page.sheet{padding-top:37px;grid-template-columns:200px minmax(0,668px);column-gap:48px}
+.sheet[hidden]{display:none!important}
+.sheet header{margin:0;border:0;padding:0}
+.sheet h1{margin:0 0 20px}
+.sheet .sheets{display:flex;gap:0 19px;border-block:1px solid var(--line);flex-wrap:wrap;font:600 14px/1.45 var(--sans)}
+.sheets a{color:#315b79;text-decoration:none;padding:9px 0 7px;border-bottom:2px solid transparent}
+.sheets a[aria-current]{border-bottom-color:#151515;color:#151515}
+.sheets a:hover{text-decoration:underline}
+main .trail.controls{display:flex;border:0;margin:12px 0 15px;padding:0;gap:6px 18px;align-items:center;font:14px/1.45 var(--sans)}
+.controls button,.controls a{color:#265b7c;font:inherit;cursor:pointer}
+.controls button.edit{font-weight:700}
+.trail .openLink{margin-left:auto}
+.tip{color:#285671;background:#f1f6f8;padding:9px 12px;margin:0 0 12px;font:14px/1.5 var(--sans)}
+.sheet .dm{margin:0 0 20px;font:21px/1.5 var(--serif);white-space:pre-wrap}
+.sheet .obj{margin-top:10px;margin-bottom:16px}
+.sheet table.obj th,.sheet table.obj td{line-height:1.45}
+.sheet table.obj th:first-child,.sheet table.obj td:first-child{width:29%}
+.sheet table.obj.three{table-layout:fixed}
+.sheet table.obj.three td:not(:first-child),.sheet table.obj.three th:not(:first-child){width:35.5%}
+.sheet table.obj .key{font-weight:500;color:#161616}
+.sheet table.obj .flag{font-size:10px}
+.sheet main h2{margin-top:38px}
+.sheet main h3{margin-top:25px}
+main .proof{border-top:1px solid #cfd9de;padding:7px 0 0;margin:10px 0}
+main .proof[open] summary{color:#101010}
+main .proof>summary{color:#2b5873}
+.sheet main .obj td:first-child,.sheet main .obj th:first-child,.sheet main .obj th,.sheet main .obj td{overflow-wrap:anywhere}
+.sheet main .flag{overflow-wrap:normal}
+.sheet .links{border-top:1px solid var(--line);padding-top:14px}
+.sheet .credits{font:13px/1.5 var(--sans);margin-top:12px;color:#515151}
+.sheet .repeat{display:flex;gap:5px;margin:6px 0 0;flex-wrap:wrap}
+.sheet .repeat button{border:1px solid #a3b8c4;border-radius:3px;cursor:pointer;padding:3px 8px;font:600 14px/1.35 var(--sans);color:#225373;background:white}
+.sheet .repeat button:hover{background:#e5f4fa}
+.sheet .obj select{width:100%;min-width:0;max-width:152px;font-size:12px;padding:4px 1px}
+.sheet :is(select,button,summary,a):focus-visible{outline:2px solid #b35424;outline-offset:3px}
+.sheet [contenteditable]{white-space:pre-wrap}
+.sheet .obj .key[contenteditable]{min-height:1.45em}
+.sheet main .obj .flag:has(+select){display:none}
+.sheet .controls button:disabled{opacity:.5}
+@media(max-width:980px){.sheet.page{display:flex;padding-top:28px}.sheet .side{max-height:none}.sheet .side,.sheet main{max-width:668px}}
+@media(max-width:640px){.sheet .sheets{gap:0 15px;font-size:13px}.sheet h1{font-size:30px;line-height:1.13}.sheet .dm{font-size:18px;white-space:normal}.sheet .obj{table-layout:fixed}.sheet main table.obj th:first-child,.sheet main table.obj td:first-child{width:32%}.sheet main table.obj.three th:not(:first-child),.sheet main table.obj.three td:not(:first-child){width:34%}.sheet main table.obj td,.sheet main table.obj th{font-size:14px;padding:7px 6px 7px 0}.sheet main table.obj td:last-child,.sheet main table.obj th:last-child{padding-right:0}.sheet main table.obj .flag{font-size:9px}.sheet main .trail.controls{gap:8px 14px;font-size:13px}.sheet main .trail .openLink{margin-left:0}.sheet main .proof summary{font-size:14px}.sheet main h2{margin-top:32px}.sheet .obj select{font-size:11px}}
+@media(max-width:365px){.sheet.page{padding-inline:13px}.sheet main table.obj.three td,.sheet main table.obj.three th{font-size:13px}}
+@media print{.sheet.page{display:block;padding:0}.sheet .controls,.sheet .sheets,.sheet .tip,.sheet .repeat,.sheet .links,.sheet .obj select,.sheet .side{display:none!important}.sheet main .obj .flag:has(+select){display:block}.sheet main .obj td,.sheet main .obj th{font-size:9.8pt!important}.sheet .proof summary{break-after:avoid}.sheet main tr,.sheet .dm{break-inside:avoid}.sheet [contenteditable]{background:none;outline:0}.sheet main h2{margin-top:18pt}}
+</style>
+<style>
+.sheet .compare{margin:2px 0 20px}.sheet details.compare>summary{font-weight:600}
+.sheet .proof summary{line-height:1.4}.sheet main .trail.links{gap:6px 14px;margin-bottom:8px}
+.sheet .refs{font:13px/1.55 var(--sans);margin:10px 0 0;color:#555}
+.sheet .refs a{color:#275b7e;text-decoration:underline;text-underline-offset:2px}
+.sheet .flag{white-space:normal}.sheet .dm{overflow-wrap:anywhere}
+.sheet .side a[href$="-integrals"]{font-weight:600}
+.sheet .side li{display:flex;align-items:baseline;gap:6px;padding:8px 0 7px}.sheet .side .n{min-width:15px;margin:0}.sheet .side .view summary{padding:10px 0 7px}
+.sheet .side li a{line-height:1.3}.sheet main .dm{white-space:normal}.sheet .side .view summary{cursor:pointer}
+@media print{.sheet .refs{font-size:9pt}.sheet .refs a{color:inherit}.sheet .credits{display:none}.sheet .proof{break-inside:auto}.sheet .obj thead{display:table-header-group}.sheet h2,.sheet h3{break-after:avoid}}
+</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces" aria-current="true">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+
+<article class="page sheet" data-name="gravity" id="gravity-top"><aside class="side" aria-label="Section 7: Forces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Section 7: Forces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/index.html">Four force reconstructions</a></li>
+<li aria-current="page"><span class="n">7.3</span><span class="t">Gravity reconstruction</span></li>
+<li><span class="n">7.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/electromagnetic-reconstruction.html">Electromagnetic reconstruction</a></li>
+<li><span class="n">7.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/weak-reconstruction.html">Weak reconstruction</a></li>
+<li><span class="n">7.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/strong-reconstruction.html">Strong reconstruction</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Four forces</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html">Gravity from overlaps</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-forces-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+<details class="view" open><summary>Force reconstruction</summary><ol><li><a href="#gravity-base">Rests on</a></li><li><span class="n">1</span><a href="#gravity-where">Where</a></li><li><span class="n">2</span><a href="#gravity-when">When</a></li><li><span class="n">3</span><a href="#gravity-charge">Charge</a></li><li><span class="n">4</span><a href="#gravity-spin">Spin</a></li><li><span class="n">5</span><a href="#gravity-color">Color</a></li><li><span class="n">6</span><a href="#gravity-grains">Granularity</a></li><li><span class="n">7</span><a href="#gravity-overlap">Interaction overlap</a></li><li><span class="n">↳</span><a href="#gravity-carrier">Carrier and range</a></li><li><span class="n">8</span><a href="#gravity-result">Force and collapse</a></li><li><span class="n">↳</span><a href="#gravity-tests">Numerical test</a></li><li><span class="n">↳</span><a href="#gravity-integrals">Derivations</a></li><li><span class="n">↳</span><a href="#gravity-limits">What remains</a></li></ol></details>
+</aside><main><header><div class="tag">Interactions &amp; Forces &nbsp;·&nbsp; Math &nbsp;·&nbsp; Static mean force</div><h1>Gravity — Numerical Specification</h1></header><div class="trail controls"><button class="edit" type="button" aria-pressed="false">Edit a copy</button><button type="button" class="save">Save this HTML</button><button type="button" class="print">Print</button><a class="openLink" href="#gravity-tests">Numerical test ↓</a></div>
+<div class="tip" hidden>Edit a cell or change its status. Use + to copy a row and − to remove it. Save this HTML keeps the selected sheet and your edits.</div><div class="dm">F<sub>R</sub> = −G<sub>N</sub> m<sub>A</sub>m<sub>B</sub> M<sub>𝒞</sub>(R)/R²      ·      F(0) = 0</div><div id="gravity-base"><table class="obj"><thead><tr><th scope="col">Force object</th><th scope="col">Specification</th></tr></thead><tbody>
+<tr><td><span class="key">Gravity · G6–G7</span><span class="flag input">Input</span></td><td>M₃,₁ · two complete packets source one static geometry · all internal coordinates integrated out</td></tr>
+<tr><td><span class="key">Enclosed overlap</span><span class="flag fixed">Derived</span></td><td>M<sub>𝒞</sub>(R) = 4π∫₀<sup>R</sup> u²𝒞(u) du · fraction of relative offsets inside radius R · 𝒞 is the coincidence density</td></tr>
+<tr><td><span class="key">Exterior</span><span class="flag fixed">Derived</span></td><td>For packet radii a, b and R ≥ a+b, 𝒞(R) = 0 and M<sub>𝒞</sub>(R) = 1 · F<sub>R</sub> = −G<sub>N</sub>m<sub>A</sub>m<sub>B</sub>/R²</td></tr>
+<tr><td><span class="key">Observable</span><span class="flag fixed">Derived</span></td><td>Mean radial force on B [N] · positive outward · A receives the opposite force</td></tr>
+</tbody></table>
+</div><table class="obj"><thead><tr><th scope="col">Rests on</th><th scope="col">Model premises</th></tr></thead><tbody>
+<tr><td><span class="key">P1 · Geometry</span><span class="flag input">Input</span></td><td>X = (Ct, x) · ξ ∈ K = [U(1) × SU(2) × SU(3)]/H</td></tr>
+<tr><td><span class="key">P2 · D1</span><span class="flag input">Input</span></td><td>One local wave speed C · ∂ₜ²Ψ = C²(Δₓ + Δ<sub>K</sub>)Ψ for free scalars</td></tr>
+<tr><td><span class="key">U5 · Charge</span><span class="flag input">Input</span></td><td>n signed turns · q = n q₀ per grain of definite winding</td></tr>
+<tr><td><span class="key">G1 · Action</span><span class="flag input">Input</span></td><td>Action Q = Nℏ · N = 0, 1, 2, … · one test per complete packet</td></tr>
+<tr><td><span class="key">Paths · C0</span><span class="flag input">Input</span></td><td>Sum indistinguishable amplitudes before squaring · one joint replacement · ΔE<sub>total</sub> = 0 for each admitted outcome</td></tr>
+</tbody></table>
+<details class="proof"><summary>Fundamental units of measurement</summary><table class="obj"><thead><tr><th scope="col">Unit</th><th scope="col">Definition and scale</th></tr></thead><tbody>
+<tr><td><span class="key">Speed</span><span class="flag input">Input</span></td><td>C = 299,792,458 m/s</td></tr>
+<tr><td><span class="key">Action</span><span class="flag input">Input</span></td><td>h = 6.62607015 × 10⁻³⁴ J s · ℏ = h/(2π)</td></tr>
+<tr><td><span class="key">Charge</span><span class="flag choice">Choice</span></td><td>3q₀ ≔ e = 1.602176634 × 10⁻¹⁹ C · q₀ = 5.34058878 × 10⁻²⁰ C</td></tr>
+<tr><td><span class="key">Length</span><span class="flag choice">Choice</span></td><td>L₀ = R<sub>E</sub>/3 · R<sub>S</sub> = sR<sub>E</sub> · R<sub>C</sub> = uR<sub>E</sub> · s,u &gt; 0</td></tr>
+<tr><td><span class="key">Time and frequency</span><span class="flag fixed">Derived</span></td><td>T₀ = L₀/C · Ω₀ = 1/T₀ · f₀ = Ω₀/(2π)</td></tr>
+<tr><td><span class="key">Mass and energy</span><span class="flag fixed">Derived</span></td><td>M₀ = ℏ/(CL₀) · E₀ = ℏ/T₀ = M₀C²</td></tr>
+<tr><td><span class="key">Momentum and force</span><span class="flag fixed">Derived</span></td><td>p₀ = ℏ/L₀ · F₀ = E₀/L₀ = p₀/T₀ = ℏC/L₀²</td></tr>
+<tr><td><span class="key">Scaled variables</span><span class="flag fixed">Derived</span></td><td>x = R/L₀ · t/T₀ · U/E₀ · F<sub>R</sub>/F₀</td></tr>
+<tr><td><span class="key">Absolute scale</span><span class="flag openq">Not yet understood</span></td><td>Specify L₀ in meters and the datum that fixes it before reporting a force in newtons.</td></tr>
+</tbody></table>
+</details><details class="proof compare"><summary>Compare all four forces at the same packet width</summary><table class="obj"><thead><tr><th scope="col">Channel</th><th scope="col">One common numerical test</th></tr></thead><tbody>
+<tr><td><span class="key">Same packets</span><span class="flag choice">Choice</span></td><td>Nearly flat slice · independent Gaussian offsets · combined one-axis width σ = R = L₀ · y = R/σ · compare response laws at y = 1</td></tr>
+<tr><td><span class="key">Shared integral</span><span class="flag fixed">Derived</span></td><td>𝒞 = exp(−y²/2)/(2πσ²)<sup>3/2</sup> · M<sub>𝒞</sub> = 4π∫₀<sup>R</sup> s²𝒞(s) ds = 0.19874804 at y = 1</td></tr>
+<tr><td><span class="key">Gravity</span><span class="flag fixed">Derived</span></td><td>F<sub>R</sub> R²/(G<sub>N</sub>m<sub>A</sub>m<sub>B</sub>) = −M<sub>𝒞</sub> = −0.19874804 · use both mass couplings</td></tr>
+<tr><td><span class="key">Electric</span><span class="flag fixed">Derived</span></td><td>F<sub>R</sub>/(α<sub>E</sub> F₀) = −0.19874804 for +e and −e · reversing one charge changes the sign</td></tr>
+<tr><td><span class="key">Weak</span><span class="flag fixed">Derived</span></td><td>For matched spatial states, (−Δ₃+μ²)H<sub>μ</sub> = 4π𝒞 · −R²H<sub>μ</sub>′ = M<sub>𝒞</sub> − μ²∫₀<sup>R</sup> s²H<sub>μ</sub>(s) ds<br>μL₀ = 1 and 2/√3 give 0.12258921 and 0.11097534 before the vertex factors</td></tr>
+<tr><td><span class="key">Color comparison</span><span class="flag fixed">Derived</span></td><td>A spherical Poisson model multiplies M<sub>𝒞</sub> by the joint color eigenvalue · it gives finite work to infinity for R &gt; 0</td></tr>
+<tr><td><span class="key">Pair creation</span><span class="flag fixed">Derived</span></td><td>For the strong sheet’s derivative vertex with b = σ, g²/v² = √(π/2) (dM<sub>𝒞</sub>/dy)/27 = 0.02246410 · the shell weight controls mixing</td></tr>
+<tr><td><span class="key">Geometry test</span><span class="flag openq">Not yet understood</span></td><td>Derive the source, operator and response for each channel · a shared spatial profile leaves the relative couplings and range undetermined</td></tr>
+</tbody></table>
+</details><h2 id="gravity-where">1. Where — M₃</h2>
+<table class="obj"><thead><tr><th scope="col">Spatial data</th><th scope="col">Specification</th></tr></thead><tbody>
+<tr><td><span class="key">Static limit</span><span class="flag input">Input</span></td><td>Nearly Euclidean M₃ · fixed shapes · x<sub>B</sub> − x<sub>A</sub> = R R̂ · Φ → 0 at infinity</td></tr>
+<tr><td><span class="key">Packet measure</span><span class="flag input">Input</span></td><td>Integrate all internal and spectator coordinates · pᵢ d³x = χᵢ∥ψᵢ∥² dV<sub>h</sub> / ∫χᵢ∥ψᵢ∥² dV<sub>h</sub> · positive denominator</td></tr>
+<tr><td><span class="key">Independent offsets</span><span class="flag input">Input</span></td><td>Fixed bounded spherical pᵢ ≥ 0 · ∫pᵢ d³x = 1 · use the full admitted profiles before detector selection</td></tr>
+<tr><td><span class="key">Relative density</span><span class="flag fixed">Derived</span></td><td>𝒞(R) = ∫p<sub>A</sub>(x)p<sub>B</sub>(x−R R̂) d³x · [m⁻³]<br>∫𝒞 d³R = (∫p<sub>A</sub>)(∫p<sub>B</sub>) = 1 by translation and integration</td></tr>
+</tbody></table>
+<h2 id="gravity-when">2. When — M₁</h2>
+<table class="obj"><thead><tr><th scope="col">Time and waves</th><th scope="col">Specification</th></tr></thead><tbody>
+<tr><td><span class="key">Clock and paths</span><span class="flag input">Input</span></td><td>f = 1 + Φ/C² to first order · resting phase −mC²τ/ℏ · sum indistinguishable paths</td></tr>
+<tr><td><span class="key">Slow action</span><span class="flag fixed">Derived</span></td><td>−mC²∫dτ ≈ ∫(−mC² + m‖v‖²/2 − mΦ)dt</td></tr>
+<tr><td><span class="key">Envelope</span><span class="flag fixed">Derived</span></td><td>Remove the rest phase · iℏ∂ₜψ = [−ℏ²Δ₃/(2m) + mΦ]ψ for the slow scalar branch</td></tr>
+<tr><td><span class="key">Center response</span><span class="flag fixed">Derived</span></td><td>d⟨x⟩/dt = ⟨p⟩/m · [mΦ,−iℏ∇] = iℏm∇Φ · m d²⟨x⟩/dt² = −m⟨∇Φ⟩ between selections</td></tr>
+</tbody></table>
+<h2 id="gravity-charge">3. Charge — U(1)</h2>
+<table class="obj three"><thead><tr><th scope="col">Endpoint</th><th scope="col">A · before → after</th><th scope="col">B · before → after</th></tr></thead><tbody>
+<tr><td><span class="key">Winding</span><span class="flag choice">Choice</span></td><td>0 → 0</td><td>0 → 0</td></tr>
+<tr><td><span class="key">Charge</span><span class="flag fixed">Derived</span></td><td>0</td><td>0</td></tr>
+</tbody></table>
+<table class="obj"><thead><tr><th scope="col">Electric test</th><th scope="col">Joint configuration</th></tr></thead><tbody>
+<tr><td><span class="key">Balance</span><span class="flag fixed">Derived</span></td><td>Σ Δn = 0 · no signed charge enters the spatial marginal</td></tr>
+</tbody></table>
+<h2 id="gravity-spin">4. Spin — SU(2)</h2>
+<table class="obj three"><thead><tr><th scope="col">Endpoint</th><th scope="col">A · before → after</th><th scope="col">B · before → after</th></tr></thead><tbody>
+<tr><td><span class="key">Scalar harmonic</span><span class="flag choice">Choice</span></td><td>j = 1 · m<sub>L</sub> = κ = 0</td><td>j = 1 · m<sub>L</sub> = κ = 0</td></tr>
+<tr><td><span class="key">Operation</span><span class="flag choice">Choice</span></td><td>Identity</td><td>Identity</td></tr>
+</tbody></table>
+<table class="obj"><thead><tr><th scope="col">Spin test</th><th scope="col">Joint configuration</th></tr></thead><tbody>
+<tr><td><span class="key">Angular balance</span><span class="flag fixed">Derived</span></td><td>Spin profiles unchanged · R × p<sub>B</sub> = 0 for the radial pair</td></tr>
+<tr><td><span class="key">Scale</span><span class="flag choice">Choice</span></td><td>R<sub>S</sub> = √2 L₀ · harmonic indices p = s<sub>H</sub> = 0</td></tr>
+<tr><td><span class="key">D1 · rest</span><span class="flag fixed">Derived</span></td><td>Ω = √2 C/R<sub>S</sub> = 1/T₀ · a nonconstant neutral mode has positive rest frequency</td></tr>
+</tbody></table>
+<h2 id="gravity-color">5. Color — SU(3)</h2>
+<table class="obj three"><thead><tr><th scope="col">Endpoint</th><th scope="col">A · before → after</th><th scope="col">B · before → after</th></tr></thead><tbody>
+<tr><td><span class="key">Representation</span><span class="flag choice">Choice</span></td><td>Singlet → singlet</td><td>Singlet → singlet</td></tr>
+<tr><td><span class="key">Triality and C₂</span><span class="flag fixed">Derived</span></td><td>0 · 0</td><td>0 · 0</td></tr>
+</tbody></table>
+<table class="obj"><thead><tr><th scope="col">Color test</th><th scope="col">Joint configuration</th></tr></thead><tbody>
+<tr><td><span class="key">Both returns</span><span class="flag fixed">Derived</span></td><td>n + τ = κ + p + τ − s<sub>H</sub> = 0 at both ends</td></tr>
+</tbody></table>
+<h2 id="gravity-grains">6. Granularity and occupation</h2>
+<table class="obj"><thead><tr><th scope="col">Occupation</th><th scope="col">Complete packet</th></tr></thead><tbody>
+<tr><td><span class="key">Complete mass</span><span class="flag input">Input</span></td><td>mᵢ = E<sub>rest,i</sub>/C² · include internal and binding energy once · source mass equals responding mass in this test</td></tr>
+<tr><td><span class="key">Neutral example</span><span class="flag choice">Choice</span></td><td>Qᵢ = Nᵢℏ · Nᵢ ≥ 1 · common independent rest mode gives mᵢ = ΩQᵢ/C² = NᵢM₀</td></tr>
+<tr><td><span class="key">Amplitude control</span><span class="flag fixed">Derived</span></td><td>At fixed shape, increasing Nᵢ changes mᵢ while ∫pᵢ stays 1 · the mass product comes from the two energy couplings</td></tr>
+<tr><td><span class="key">C0 · selection</span><span class="flag input">Input</span></td><td>Use physical volume once · a realized replacement must conserve complete energy · include field and recoil</td></tr>
+</tbody></table>
+<details class="proof"><summary>G1 and G2 · action and tensor components</summary><table class="obj"><thead><tr><th scope="col">Granularity</th><th scope="col">Definition</th></tr></thead><tbody>
+<tr><td><span class="key">Action pairing</span><span class="flag input">Input</span></td><td>b = Uz · G = U†U · Q = z†Gz · identify null profiles first</td></tr>
+<tr><td><span class="key">G2 · Shape</span><span class="flag fixed">Derived</span></td><td>c†c = 1 · D<sub>A</sub>c = (I − cc†)∂<sub>A</sub>c · 𝒢<sub>AB</sub> = 2Q Im[(D<sub>A</sub>c)†D<sub>B</sub>c] at fixed Q &gt; 0</td></tr>
+<tr><td><span class="key">Independent pairs</span><span class="flag fixed">Derived</span></td><td>6 external + 48 mixed + 66 internal = 120<br>Mixed · 4 charge + 12 spin + 32 color per slot</td></tr>
+<tr><td><span class="key">Two profiles</span><span class="flag fixed">Derived</span></td><td>G₁₁ = G₂₂ = 1 · G₁₂ = ρ · G₂₁ = ρ*<br>Eigenvalues 1 ± ∣ρ∣ · ∣ρ∣ ≤ 1</td></tr>
+<tr><td><span class="key">Energy bridge</span><span class="flag input">Input</span></td><td>For independent positive-frequency oscillators E = Σᵣ ΩᵣQᵣ. Use the full Hamiltonian when modes interact.</td></tr>
+</tbody></table>
+</details><h2 id="gravity-overlap">7. Interaction overlap</h2>
+<table class="obj"><thead><tr><th scope="col">Matrix element</th><th scope="col">Joint wave and response</th></tr></thead><tbody>
+<tr><td><span class="key">G6 · source</span><span class="flag input">Input</span></td><td>ρᵢ = mᵢpᵢ · the full spatial spread sources the weak static field · G<sub>N</sub> is the measured coupling [m³ kg⁻¹ s⁻²]</td></tr>
+<tr><td><span class="key">Energy law</span><span class="flag input">Input</span></td><td>ℰ[Φ] = ∫[‖∇Φ‖²/(8πG<sub>N</sub>) + ρΦ] d³x · ρ = ρ<sub>A</sub>+ρ<sub>B</sub></td></tr>
+<tr><td><span class="key">Stationarity</span><span class="flag fixed">Derived</span></td><td>δℰ = ∫[ρ − Δ₃Φ/(4πG<sub>N</sub>)]δΦ d³x = 0 for arbitrary compact variations · Δ₃Φᵢ = 4πG<sub>N</sub>ρᵢ</td></tr>
+<tr><td><span class="key">Pair term</span><span class="flag fixed">Derived</span></td><td>On shell ℰ = ½∫ρΦ d³x · subtract isolated energies · U = ∫ρ<sub>B</sub>Φ<sub>A</sub> d³x = ∫ρ<sub>A</sub>Φ<sub>B</sub> d³x</td></tr>
+<tr><td><span class="key">Average over B</span><span class="flag fixed">Derived</span></td><td>F<sub>B</sub>(R) = −m<sub>B</sub>∫p<sub>B</sub>(y)∇Φ<sub>A</sub>(R+y)d³y · R denotes the separation vector here</td></tr>
+<tr><td><span class="key">G7 · divergence</span><span class="flag fixed">Derived</span></td><td>K = G<sub>N</sub>m<sub>A</sub>m<sub>B</sub> · ∇<sub>R</sub>·F<sub>B</sub> = −4πK𝒞(R) · coincidence sets the divergence</td></tr>
+<tr><td><span class="key">Integrate the ball</span><span class="flag fixed">Derived</span></td><td>4πR² F<sub>R</sub> = −4πK M<sub>𝒞</sub>(R) · spherical symmetry and regular center · no independent point source</td></tr>
+</tbody></table>
+<details class="proof"><summary>Linked returns, wavelengths and frequencies</summary><table class="obj"><thead><tr><th scope="col">Mode test</th><th scope="col">Permitted labels</th></tr></thead><tbody>
+<tr><td><span class="key">Directions</span><span class="flag input">Input</span></td><td>M₃,₁ has 4 coordinates · K has 1 + 3 + 8 = 12 · one 16D argument per participant</td></tr>
+<tr><td><span class="key">Right returns</span><span class="flag input">Input</span></td><td>n + τ ≡ 0 · κ + p + τ ≡ s<sub>H</sub> (mod 3)<br>κ = twice the right spin weight · p = direction weight · s<sub>H</sub> = twist · p = s<sub>H</sub> = 0 for scalars</td></tr>
+<tr><td><span class="key">Free scalar mode</span><span class="flag fixed">Derived</span></td><td>μ² = n²/R<sub>E</sub>² + j(j+1)/R<sub>S</sub>² + C₂(a,b)/R<sub>C</sub>²<br>C₂ = (a²+ab+b²+3a+3b)/3 · τ ≡ a−b (mod 3)</td></tr>
+<tr><td><span class="key">Frequency</span><span class="flag fixed">Derived</span></td><td>Ω = Cμ · ω² = Ω² + C²‖k‖² · f = ω/(2π)</td></tr>
+<tr><td><span class="key">Wavelength</span><span class="flag fixed">Derived</span></td><td>Closed path of length ℓ · harmonic m ≠ 0 · λ = ℓ/∣m∣ · m = 0 constant</td></tr>
+<tr><td><span class="key">Standing test</span><span class="flag fixed">Derived</span></td><td>J<sub>loop</sub> = Σₘ mQₘ · verify fixed nodes and flux separately. Record all shares on the whole packet.</td></tr>
+</tbody></table>
+</details><h3 id="gravity-carrier">Carrier and range</h3><table class="obj"><thead><tr><th scope="col">Response</th><th scope="col">Specification</th></tr></thead><tbody>
+<tr><td><span class="key">Static geometry</span><span class="flag input">Input</span></td><td>A single shared clock potential · no extra carrier occupation required for this calculation</td></tr>
+<tr><td><span class="key">Potential kernel</span><span class="flag fixed">Derived</span></td><td>H₀(R) = ∫𝒞(u)/‖R−u‖ d³u · [m⁻¹] · U = −K H₀ · −R²H₀′ = M<sub>𝒞</sub></td></tr>
+<tr><td><span class="key">Range</span><span class="flag fixed">Derived</span></td><td>𝒞 may vanish beyond a finite separation · the solution of the field equation extends beyond that separation</td></tr>
+<tr><td><span class="key">Time dependence</span><span class="flag openq">Not yet understood</span></td><td>The static equation fixes no update speed or radiation law</td></tr>
+</tbody></table>
+<h2 id="gravity-result">8. Force and collapse</h2>
+<table class="obj"><thead><tr><th scope="col">Output</th><th scope="col">Law and units</th></tr></thead><tbody>
+<tr><td><span class="key">Radial law</span><span class="flag fixed">Derived</span></td><td>F<sub>R</sub> = −K M<sub>𝒞</sub>(R)/R² for R &gt; 0 · attractive wherever M<sub>𝒞</sub> &gt; 0 · F<sub>B</sub> = −F<sub>A</sub></td></tr>
+<tr><td><span class="key">Shared center</span><span class="flag fixed">Derived</span></td><td>M<sub>𝒞</sub>(R) = 4π𝒞(0)R³/3 + o(R³) · F<sub>B</sub> = −4πK𝒞(0)R R̂/3 + o(R) · F<sub>B</sub>(0) = 0</td></tr>
+<tr><td><span class="key">Long distance</span><span class="flag fixed">Derived</span></td><td>M<sub>𝒞</sub> → 1 by normalization · lim R²F<sub>R</sub> = −K · exact outside compact supports</td></tr>
+<tr><td><span class="key">Energy check</span><span class="flag fixed">Derived</span></td><td>dU/dR = −F<sub>R</sub> · inward motion lowers U · a closed event must balance that change with all other energy changes</td></tr>
+<tr><td><span class="key">Same geometry as EM</span><span class="flag fixed">Derived</span></td><td>For the same fixed profiles, electrostatics replaces −K by q<sub>A</sub>q<sub>B</sub>/(4πβ<sub>E</sub>) in the radial law</td></tr>
+</tbody></table>
+<details class="proof"><summary>C0 · admissible paths and outcome weights</summary><table class="obj"><thead><tr><th scope="col">One selection</th><th scope="col">Complete configuration</th></tr></thead><tbody>
+<tr><td><span class="key">Admitted outcome</span><span class="flag input">Input</span></td><td>Aλ = 1 only for allowed returns, whole action and conserved total energy · include apparatus and recoil</td></tr>
+<tr><td><span class="key">Joint weight</span><span class="flag fixed">Derived</span></td><td>Wλ = Aλ wλ Σⱼ∣Σ<sub>ρ→j</sub> aρ∣² · j orthogonal endpoints · wλ ≥ 0 counted once</td></tr>
+<tr><td><span class="key">Probability</span><span class="flag fixed">Derived</span></td><td>Pλ = Wλ/Σσ Wσ · require 0 &lt; Σσ Wσ &lt; ∞</td></tr>
+<tr><td><span class="key">Reference energy</span><span class="flag fixed">Derived</span></td><td>U(R) = E<sub>joint</sub>(R) − E<sub>ref</sub> · same energy convention, each term once</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>Energy derivative in a moving basis</summary><table class="obj"><thead><tr><th scope="col">Stationary test</th><th scope="col">Action pairing G and energy matrix H</th></tr></thead><tbody>
+<tr><td><span class="key">One branch</span><span class="flag choice">Choice</span></td><td>H(R)v = E(R) G(R)v · H and G Hermitian · G positive after removing null profiles · v†Gv = 1</td></tr>
+<tr><td><span class="key">Derivative</span><span class="flag fixed">Derived</span></td><td>For a differentiable normalized eigenpair, dE/dR = v†(H′ − EG′)v. Differentiate the eigenvalue equation and cancel the v′ terms.</td></tr>
+<tr><td><span class="key">Force</span><span class="flag fixed">Derived</span></td><td>F<sub>R</sub> = −v†(H′ − EG′)v for an R-independent reference. Keep the G′ term for a moving basis.</td></tr>
+<tr><td><span class="key">Check</span><span class="flag fixed">Derived</span></td><td>G = I gives −v†H′v. For H = E*G with E* constant, F<sub>R</sub> = 0 even when G varies.</td></tr>
+<tr><td><span class="key">One-mode test</span><span class="flag choice">Choice</span></td><td>G = 1+x² · H = E₀(1+x) · x = R/L₀</td></tr>
+<tr><td><span class="key">At x = 1</span><span class="flag fixed">Derived</span></td><td>E = H/G = E₀ · v = 1/√2 · F<sub>R</sub> = +F₀/2<br>Dropping G′ would reverse the sign.</td></tr>
+</tbody></table>
+</details><h3 id="gravity-tests">Numerical test</h3><table class="obj"><thead><tr><th scope="col">Check</th><th scope="col">Illustrative inputs · conditional results</th></tr></thead><tbody>
+<tr><td><span class="key">Two equal balls</span><span class="flag choice">Choice</span></td><td>Radius b · t = R/b · F<sub>b</sub> = K/b² · p = 3/(4πb³) inside each ball · zero outside</td></tr>
+<tr><td><span class="key">Coincidence</span><span class="flag fixed">Derived</span></td><td>Intersection of two caps of height b−R/2 · 𝒞(R)/𝒞(0) = 1 − 3t/4 + t³/16 for 0 ≤ t ≤ 2</td></tr>
+<tr><td><span class="key">Enclosed fraction</span><span class="flag fixed">Derived</span></td><td>Integrate 3t²[1 − 3t/4 + t³/16] · M<sub>𝒞</sub> = t³ − 9t⁴/16 + t⁶/32 inside · 1 outside</td></tr>
+<tr><td><span class="key">At R = b</span><span class="flag fixed">Derived</span></td><td>𝒞/𝒞(0) = 5/16 · M<sub>𝒞</sub> = 15/32 · F<sub>R</sub>/F<sub>b</sub> = −15/32</td></tr>
+<tr><td><span class="key">At R = 2b, 4b</span><span class="flag fixed">Derived</span></td><td>Both have 𝒞 = 0 and M<sub>𝒞</sub> = 1 · F<sub>R</sub>/F<sub>b</sub> = −¼, −1/16 · doubling R quarters the pull</td></tr>
+<tr><td><span class="key">Gaussian test</span><span class="flag choice">Choice</span></td><td>σ² = σ<sub>A</sub>²+σ<sub>B</sub>² · u = R/σ · 𝒞 = exp(−u²/2)/(2πσ²)<sup>3/2</sup></td></tr>
+<tr><td><span class="key">Integrated test</span><span class="flag fixed">Derived</span></td><td>M<sub>𝒞</sub> = erf(u/√2) − √(2/π) u exp(−u²/2)<br>u = 1, 3, 5 gives 0.19874804, 0.97070911, 0.99998456</td></tr>
+<tr><td><span class="key">Center slope</span><span class="flag fixed">Derived</span></td><td>Gaussian F<sub>R</sub> ∼ −0.26596152 K R/σ³ · both shapes give zero at coincidence</td></tr>
+<tr><td><span class="key">Curved ruler test</span><span class="flag fixed">Derived</span></td><td>For dℓ = B(r) dr with B(r) = 1 + b/r, the exterior coordinate gradient at r = 4b gains a factor of 5/4 · the physical gradient divides by 5/4</td></tr>
+</tbody></table>
+<h3 id="gravity-integrals">Derivations and controls</h3>
+<details class="proof"><summary>Curved space · the earlier region balance</summary><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Derivation and test</th></tr></thead><tbody>
+<tr><td><span class="key">Radial gauge</span><span class="flag choice">Choice</span></td><td>dℓ = B(r) dr · sphere area 4πr² · dV<sub>h</sub> = B(r)r² dr dΩ · B &gt; 0 · r is areal radius</td></tr>
+<tr><td><span class="key">Curved source law</span><span class="flag input">Input</span></td><td>Δ<sub>h</sub>Φ = 4πG<sub>N</sub>ρ · regular center · M(r) = 4π∫₀<sup>r</sup> B(u)u²ρ(u) du</td></tr>
+<tr><td><span class="key">Surface integral</span><span class="flag fixed">Derived</span></td><td>[B r²]⁻¹ ∂ᵣ[(r²/B)∂ᵣΦ] = 4πG<sub>N</sub>ρ · r²∂<sub>ℓ</sub>Φ = G<sub>N</sub>M(r)</td></tr>
+<tr><td><span class="key">Localized probe</span><span class="flag fixed">Derived</span></td><td>F<sub>ℓ</sub> = −m∂<sub>ℓ</sub>Φ = −G<sub>N</sub>m M(r)/r² · B affects enclosed mass and ruler distance · the exterior denominator is area divided by 4π</td></tr>
+<tr><td><span class="key">Nonflat test</span><span class="flag choice">Choice</span></td><td>Outside the source let B = 1 + b/r · Φ(∞) = 0 · b &gt; 0</td></tr>
+<tr><td><span class="key">Check</span><span class="flag fixed">Derived</span></td><td>Φ = −G<sub>N</sub>M(1/r + b/(2r²)) · at r = 4b the coordinate derivative is 1.25 G<sub>N</sub>M/r² · division by B restores G<sub>N</sub>M/r²</td></tr>
+<tr><td><span class="key">Two extended bodies</span><span class="flag openq">Not yet understood</span></td><td>Translations in §7 require flat reference space · use a two-point Green function and a transport rule for extended sources on general h</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>Relativity · which clock measures the force?</summary><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Derivation and test</th></tr></thead><tbody>
+<tr><td><span class="key">Static trial</span><span class="flag choice">Choice</span></td><td>ds² = −C² f²dt² + dℓ² + r²dΩ² · f &gt; 0 · f(∞) = 1 · H<sub>∞</sub> = f√(m²C⁴+C²p<sub>ℓ</sub>²)</td></tr>
+<tr><td><span class="key">Release from rest</span><span class="flag fixed">Derived</span></td><td>At p<sub>ℓ</sub> = 0, dp<sub>ℓ</sub>/dt = −mC²∂<sub>ℓ</sub>f = F<sub>∞</sub> · dτₛ = fdt for a static reader · aₛ = −C²∂<sub>ℓ</sub> ln f</td></tr>
+<tr><td><span class="key">Spatial control</span><span class="flag fixed">Derived</span></td><td>If f = 1 everywhere, changing B alone gives zero acceleration at release in this static trial</td></tr>
+<tr><td><span class="key">Clock balance</span><span class="flag input">Input</span></td><td>Adopt Δ<sub>h</sub>f = 4πG<sub>N</sub>ρ/C² · Φ = C²(f−1) · F<sub>∞</sub> is conjugate to proper displacement at fixed reference time</td></tr>
+<tr><td><span class="key">Exterior</span><span class="flag fixed">Derived</span></td><td>L = G<sub>N</sub>M/C² · F<sub>∞</sub>/m = −C²L/r² · aₛ = −C²L/(fr²) · d²r/dt² = −C² f (∂ᵣf)/B² at release</td></tr>
+<tr><td><span class="key">Ruler test</span><span class="flag choice">Choice</span></td><td>Set B = 1/f as an extra choice · f(∞) = 1 · ff′ = L/r² implies f² = 1−2L/r for r &gt; 2L</td></tr>
+<tr><td><span class="key">At r = 10L</span><span class="flag fixed">Derived</span></td><td>f = 0.89442719 · in units C²/L the three accelerations F<sub>∞</sub>/m, aₛ and d²r/dt² are −0.010000, −0.01118034 and −0.008000</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>Can a single collapse reproduce the integrated force?</summary><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Derivation and test</th></tr></thead><tbody>
+<tr><td><span class="key">Two admitted records</span><span class="flag choice">Choice</span></td><td>Duration T · initial mean momentum zero · p<sub>B</sub> = ∓J R̂ with J &gt; 0 and p<sub>A</sub> = −p<sub>B</sub> · δ = P₊−P₋</td></tr>
+<tr><td><span class="key">Required odds</span><span class="flag fixed">Derived</span></td><td>−Jδ/T = −K M<sub>𝒞</sub>/R² ⇒ δ = TK M<sub>𝒞</sub>/(J R²) · P₊ = (1+δ)/2 · feasible only for δ ≤ 1</td></tr>
+<tr><td><span class="key">Same balls</span><span class="flag fixed">Derived</span></td><td>TK/(Jb²) = 1 · R = b gives δ = 15/32 and P₊ = 47/64 · R = 2b, 4b gives P₊ = 5/8, 17/32</td></tr>
+<tr><td><span class="key">Local test</span><span class="flag fixed">Derived</span></td><td>At R = 4b both candidate separations R ± b still have zero coincidence · equal local weights give 1/2 and miss 17/32</td></tr>
+<tr><td><span class="key">T13 · ideal tails</span><span class="flag fixed">Derived</span></td><td>With ideal 𝒞 = D/R, equal starting shares and additive weights 1+η𝒞, R &gt; d gives Δ = ηD d²/(R²−d²+ηDR) · R²Δ → ηDd² for mean inward step Δ</td></tr>
+<tr><td><span class="key">Scope</span><span class="flag fixed">Derived</span></td><td>The ideal overlap has infinite volume integral · the normalized G7 law integrates 𝒞 over a ball before evaluating the response</td></tr>
+<tr><td><span class="key">Admission</span><span class="flag openq">Not yet understood</span></td><td>A pair from exact rest needs an energy release for both recoils · a required probability is a test of the dynamics · never add the two forces</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>T13 · limits of weights that use only local coincidence</summary><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Derivation and test</th></tr></thead><tbody>
+<tr><td><span class="key">Hypotheses</span><span class="flag input">Input</span></td><td>Fixed d &gt; 0 · equal admitted shares · normalized radial 𝒞(r) → 0 · Δ is the mean inward step · continuous w &gt; 0 with finite w(0) &gt; 0</td></tr>
+<tr><td><span class="key">Log odds</span><span class="flag fixed">Derived</span></td><td>Δ(R) = d(w₊−w₋)/(w₊+w₋) with w± = w(𝒞(∣R∓d∣))<br>L(r) = log[w(𝒞(r))/w(0)] · L(r)−L(r+2d) = 2 atanh[Δ(r+d)/d] where Δ(r+d) is evaluated at separation r+d</td></tr>
+<tr><td><span class="key">Required tail</span><span class="flag fixed">Derived</span></td><td>If Δ(R) ≥ k/R² eventually for k &gt; 0, sum at r, r+2d, …<br>L(r) ≥ (2k/d) Σ<sub>n≥0</sub> (r+d+2nd)⁻² ≥ k/[d²(r+d)]</td></tr>
+<tr><td><span class="key">Contradiction</span><span class="flag fixed">Derived</span></td><td>If ∣L∣ ≤ A𝒞<sup>α</sup> near zero with α &gt; 0, then 𝒞(r) ≥ [k/(Ad²(r+d))]<sup>1/α</sup> at large r. Finite ∫r<sup>2+s</sup>𝒞 dr requires α &lt; 1/(3+s).</td></tr>
+<tr><td><span class="key">Threshold</span><span class="flag fixed">Derived</span></td><td>Normalization alone excludes α ≥ ⅓ · a finite second moment excludes α ≥ ⅕. The trial has α = ⅙. Compact packets give zero local shift beyond both supports.</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>T13 · a separate nonlinear local test</summary><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Derivation and test</th></tr></thead><tbody>
+<tr><td><span class="key">Alternate profile</span><span class="flag choice">Choice</span></td><td>p<sub>b</sub>(r) = 4b³/[π²(r²+b²)³] · ∫p<sub>b</sub> d³x = 1 · ⟨r²⟩ = 3b²</td></tr>
+<tr><td><span class="key">Exact overlap</span><span class="flag fixed">Derived</span></td><td>Fourier transform (1+bk) exp(−bk) · square and invert · 𝒞 = (8b³/π²)(R²+28b²)/(R²+4b²)⁴</td></tr>
+<tr><td><span class="key">Local response</span><span class="flag choice">Choice</span></td><td>S = [π²𝒞/(8b³)]<sup>1/6</sup> · w<sub>σ</sub> = exp[ℓS(∣R−σd∣)] · σ = ±1 · ℓ &gt; 0 · slope in 𝒞 diverges at zero</td></tr>
+<tr><td><span class="key">Large R</span><span class="flag fixed">Derived</span></td><td>S ∼ 1/R · equal base shares give δ = tanh[ℓ(S₊−S₋)/2] ∼ ℓd/R² · F<sub>R</sub> = −Jδ/T · a smooth additive response here gives order R⁻⁷</td></tr>
+<tr><td><span class="key">Kinematics</span><span class="flag choice">Choice</span></td><td>Eᵢ = √(mᵢ²C⁴+C²J²) · V = Σᵢ C²J/Eᵢ · d = VT · two opposite records of equal total energy · kinetic energy already present</td></tr>
+<tr><td><span class="key">Trial values</span><span class="flag choice">Choice</span></td><td>N<sub>A</sub> = 1 · N<sub>B</sub> = 3 · T = 16384 T₀ · V = C/16 · b = d = ℓ = 1024 L₀ · R = 4b</td></tr>
+<tr><td><span class="key">Test</span><span class="flag fixed">Derived</span></td><td>J/p₀ = 0.04691509 · K<sub>kin</sub>/E₀ = 0.00146672 · P₊ = 0.53117021 · F<sub>R</sub>/F₀ = −1.7850994 × 10⁻⁷</td></tr>
+<tr><td><span class="key">Discriminator</span><span class="flag openq">Not yet understood</span></td><td>At fixed J the radial momentum variance tends to J² as R → ∞ · the local response, reset and coupling require independent tests</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>T13 · a separate angular test using the G7 potential</summary><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Derivation and test</th></tr></thead><tbody>
+<tr><td><span class="key">Directional trial</span><span class="flag choice">Choice</span></td><td>Uniform unit n · Y = d n · trial separation R−Y · p<sub>B</sub> = −J n · p<sub>A</sub> = +J n · initially zero mean momentum</td></tr>
+<tr><td><span class="key">Ball potential</span><span class="flag fixed">Derived</span></td><td>Equal balls · t = R/b · bH₀ = 6/5 − t²/2 + 3t³/16 − t⁵/160 inside · 1/t outside · derivative from §8</td></tr>
+<tr><td><span class="key">Centered odds</span><span class="flag choice">Choice</span></td><td>Take density w = 1 + ℓ[H₀(R−Y)−⟨H₀(R−Y)⟩] relative to uniform directions · 0 &lt; ℓ ≤ 5b/6 ensures w ≥ 0 · ⟨w⟩ = 1</td></tr>
+<tr><td><span class="key">Angular integral</span><span class="flag fixed">Derived</span></td><td>B<sub>d</sub> is uniform probability density in a ball of radius d · divergence theorem on that ball gives ⟨Yw⟩ = −(ℓd²/3)∇(B<sub>d</sub>∗H₀)</td></tr>
+<tr><td><span class="key">Exact exterior</span><span class="flag fixed">Derived</span></td><td>R ≥ 2b+d · H₀ is harmonic across the averaging ball · ⟨n w⟩ = ℓd R̂/(3R²) · F<sub>R</sub> = −Jℓd/(3TR²)</td></tr>
+<tr><td><span class="key">Match test</span><span class="flag fixed">Derived</span></td><td>Recovery of G7 outside requires Jℓd/(3T) = K · the angular average smooths the interior</td></tr>
+<tr><td><span class="key">At d = b</span><span class="flag fixed">Derived</span></td><td>ℓ = b/2 · R = 4b gives ⟨n·R̂ w⟩ = 1/96 · at the origin the slope is 15/32 of the unsmoothed value</td></tr>
+<tr><td><span class="key">Selection</span><span class="flag openq">Not yet understood</span></td><td>Require energy and angular momentum balance per direction, including any compensating degrees of freedom · use as an alternative realization only</td></tr>
+</tbody></table>
+</details>
+<h3 id="gravity-limits">What remains</h3><table class="obj"><thead><tr><th scope="col">Status</th><th scope="col">Calibration and independent tests</th></tr></thead><tbody>
+<tr><td><span class="key">Inherited result</span><span class="flag input">Input</span></td><td>G6–G7 give the inverse-square exterior and regular center from the stated mass, clock and static energy rules</td></tr>
+<tr><td><span class="key">Common dynamics</span><span class="flag openq">Not yet understood</span></td><td>Recover those source and response rules from the joint 16D evolution · test G<sub>N</sub> independently of the shape</td></tr>
+<tr><td><span class="key">Single events</span><span class="flag openq">Not yet understood</span></td><td>Derive admitted outcomes and weights for a discrete realization of this mean</td></tr>
+<tr><td><span class="key">Beyond the limit</span><span class="flag openq">Not yet understood</span></td><td>Correlated or deformable sources need a joint response · a general curved slice needs its own Green function</td></tr>
+</tbody></table>
+<nav class="trail links" aria-label="Related specifications"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">Geometry</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">Collapse</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html">Charge</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html">Spin</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html">Color</a></nav><div class="refs"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html#source">Wave profile · G6</a> &nbsp;·&nbsp; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html#overlap">Gravity from overlaps · G7</a> &nbsp;·&nbsp; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity/2.2_the_inverse_square.html#p-i1">T13 · ideal tail</a> &nbsp;·&nbsp; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity/2.3_a_shared_centre.html#lean">Shared center</a></div><div class="credits">G6–G7 · Gravity from overlaps · Curved-space derivation §§6–8 · T13 selection tests</div></main></article>
+<script>
+(()=>{
+'use strict';
+const sheets=Array.from(document.querySelectorAll('.sheet'));
+const find=(a,q)=>a.querySelector(q);
+const label={input:'Input',fixed:'Derived',choice:'Choice',openq:'Not yet understood'};
+let active,opened=[];
+function show(){
+ const anchor=document.getElementById(location.hash.slice(1));
+ const sheet=anchor?.closest('.sheet')||sheets[0];
+ for(const a of sheets)a.hidden=a!==sheet;
+ active=sheet;
+ document.title=find(sheet,'h1').innerText;
+ if(anchor)anchor.scrollIntoView({block:'start'});
+}
+function enable(row){
+ const flag=find(row,'.flag'),name=find(row,'.key');
+ const select=document.createElement('select');select.setAttribute('aria-label','Status for '+name.innerText);
+ for(const [v,t] of Object.entries(label))select.add(new Option(t,v,false,flag.classList.contains(v)));
+ select.onchange=()=>{flag.className='flag '+select.value;flag.textContent=label[select.value]};
+ flag.after(select);
+ const bar=document.createElement('span');bar.className='repeat';select.after(bar);
+ for(const sign of ['+','−']){
+   const btn=document.createElement('button');btn.type='button';btn.textContent=sign;
+   btn.title=sign==='+'?'Duplicate row':'Remove row';
+   btn.setAttribute('aria-label',btn.title+' · '+name.textContent);
+   btn.onclick=()=>{
+     if(sign==='−'){
+       if(row.parentElement.rows.length===1){btn.title='Keep one row in this table';return}
+       row.remove();return;
+     }
+     const copy=row.cloneNode(true);copy.querySelectorAll('select,.repeat').forEach(e=>e.remove());
+     row.after(copy);enable(copy);find(copy,'.key').focus()
+   };
+   bar.appendChild(btn);
+ }
+ [name,...Array.from(row.cells).slice(1)].forEach(el=>el.setAttribute('contenteditable','plaintext-only'));
+}
+function reset(sheet){
+ sheet.querySelectorAll('.repeat,td select').forEach(e=>e.remove());
+ sheet.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+ const edit=find(sheet,'.edit');edit.textContent='Edit a copy';edit.setAttribute('aria-pressed','false');
+ find(sheet,'.tip').hidden=true
+}
+for(const s of sheets){
+ const edit=find(s,'.edit');
+ edit.onclick=()=>{
+   if(edit.getAttribute('aria-pressed')==='true'){reset(s);document.title=find(s,'h1').textContent;return}
+   s.querySelectorAll('main h1,main h2,main h3,main th,main .dm,main .tag,main summary').forEach(e=>e.setAttribute('contenteditable','plaintext-only'));
+   s.querySelectorAll('main tbody tr').forEach(enable);
+   edit.textContent='Done editing';edit.setAttribute('aria-pressed','true');find(s,'.tip').hidden=false
+ };
+ find(s,'.save').onclick=()=>{
+   const doc=document.documentElement.cloneNode(true);
+   doc.querySelectorAll('.sheet').forEach(el=>{if(el.dataset.name!==s.dataset.name)el.remove()});
+   const selected=find(doc,'.sheet');reset(selected);
+   find(selected,'.sheets')?.remove();selected.hidden=false;
+   const title=find(selected,'h1').textContent.trim()||'Force specification';
+   find(doc,'title').textContent=title;
+   const blob=new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'});
+   const link=document.createElement('a'),url=URL.createObjectURL(blob);
+   const n=s.dataset.name;link.href=url;link.download=n==='template'?'force-specification.html':n+'-reconstruction.html';
+   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ };
+ find(s,'.print').onclick=()=>window.print();
+}
+window.addEventListener('hashchange',show);
+window.addEventListener('beforeprint',()=>{opened=Array.from(active.querySelectorAll('main details:not([open])'));opened.forEach(e=>e.open=true)});
+window.addEventListener('afterprint',()=>{opened.forEach(e=>e.open=false);opened=[]});
+show();
+})();
+</script>
+
+
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

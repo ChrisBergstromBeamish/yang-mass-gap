@@ -199,6 +199,16 @@ The calculation checks of Section 6 (Check-the-calculations.py): [docs/from-quar
 
 7.1. **Gravity.** Gravity from the 16D overlap: joint modes, finite overlap, physical volume, collapse probabilities and motion of the wave centre. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
+7.2. **Four force reconstructions.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/index.html).
+
+7.3. **Gravity reconstruction.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/gravity-reconstruction.html).
+
+7.4. **Electromagnetic reconstruction.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/electromagnetic-reconstruction.html).
+
+7.5. **Weak reconstruction.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/weak-reconstruction.html).
+
+7.6. **Strong reconstruction.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/strong-reconstruction.html).
+
 ## Section 8: Dark Matter
 
 **Which numbers can we borrow?** Galaxy images and the microwave sky constrain the theory. Converting them to a cluster mass or a cosmic density uses additional equations. [Section 8.8](docs/bullet-cluster/bullet-cluster.html) keeps the reconstructed mass conditional. [Section 8.9](docs/dark-matter-abundance/dark-matter-abundance.html) uses the Planck fit as an example and explains what needs a new calculation.

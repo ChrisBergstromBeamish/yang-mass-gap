@@ -187,7 +187,7 @@ p.todo{font-size:14px;line-height:22px;color:#555}
 <main>
 <header><p class="tag">Section 2 · Internal Spaces · Math · 2.6</p>
 <h1>AI review</h1>
-<p class="lead">Claude's notes on <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean (2.5)</a>: how we know that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">2.4 Premises</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">1.5 Premises</a> hold every premise its statements take as given.</p></header>
+<p class="lead">Claude's notes on <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean (2.5)</a>: how we know that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">2.4 Premises</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">1.6 Premises</a> hold every premise its statements take as given.</p></header>
 
 <section>
 <h2>In short</h2>
@@ -195,8 +195,8 @@ p.todo{font-size:14px;line-height:22px;color:#555}
 <li>Lean accepts the file. Each of its eight statements rests only on Lean's three standard axioms. No step of a proof is taken as given.</li>
 <li>So what a statement takes as given is in two places: its hypotheses, and the definitions it is written in.</li>
 <li>Lean itself listed every definition of the file that the eight statements reach: 23 names. Each is in exactly one group below: the Geometry (P1), mathematics only, a label, 1.1's linked turns, or the charge calibration. None is left over.</li>
-<li>The hypotheses: T1 and T2 take a wave's three labels and that it isn't zero everywhere; T2 also takes that the wave is on the Geometry (<code>OnGeometry</code>). Those say which wave the statement is about. T3 takes E = ΩQ (1.5: energy and action, for one oscillator), Q = Nħ (G1 on 1.5), Ω = 2πf (what Ω means) and h ≠ 0 (not used).</li>
-<li>So 1.5 and 2.4 hold the full list for this file: P1 with 1.1's two linked turns, the charge calibration, G1, and E = ΩQ. The wave law D1 (one speed, 2.4 part 1) is in none of the statements: the file proves nothing about frequencies.</li>
+<li>The hypotheses: T1 and T2 take a wave's three labels and that it isn't zero everywhere; T2 also takes that the wave is on the Geometry (<code>OnGeometry</code>). Those say which wave the statement is about. T3 takes E = ΩQ (1.6: energy and action, for one oscillator), Q = Nħ (G1 on 1.6), Ω = 2πf (what Ω means) and h ≠ 0 (not used).</li>
+<li>So 1.6 and 2.4 hold the full list for this file: P1 with 1.1's two linked turns, the charge calibration, G1, and E = ΩQ. The wave law D1 (one speed, 2.4 part 1) is in none of the statements: the file proves nothing about frequencies.</li>
 </ol>
 </section>
 
@@ -313,7 +313,7 @@ end DepsAudit
 <h2>5. Every name in one group</h2>
 <table class="prem rev">
 <tr><th>Group</th><th>Where it stands</th><th>Names</th><th>The names</th></tr>
-<tr><td>P1: the 16 directions</td><td>Premise P1, the Geometry (1.1, 1.5): x, y, z, ct; charge's circle U(1); spin's SU(2); colour's SU(3)</td><td>6</td><td class="names"><code>Point16</code>, <code>Point16.mk</code>, <code>Point16.whereWhen</code>, <code>Point16.charge</code>, <code>Point16.spin</code>, <code>Point16.colour</code></td></tr>
+<tr><td>P1: the 16 directions</td><td>Premise P1, the Geometry (1.1, 1.6): x, y, z, ct; charge's circle U(1); spin's SU(2); colour's SU(3)</td><td>6</td><td class="names"><code>Point16</code>, <code>Point16.mk</code>, <code>Point16.whereWhen</code>, <code>Point16.charge</code>, <code>Point16.spin</code>, <code>Point16.colour</code></td></tr>
 <tr><td>MATH: the turns</td><td>Not a premise: mathematics on the groups of P1. S<sub>3</sub> and C<sub>8</sub> are the generators 2.2 and 2.3 name.</td><td>10</td><td class="names"><code>ζ</code>, <code>S3</code>, <code>spinTurn</code>, <code>spinTurnSU</code>, <code>C8</code>, <code>colourCentre</code>, <code>chargeTurn</code>, <code>turnCharge</code>, <code>turnSpin</code>, <code>turnColour</code></td></tr>
 <tr><td>LABEL: what n, κ and τ mean</td><td>Not a premise: definitions of the labels. τ as on 2.3 (the factor ζ<sup>τ</sup> under ζI<sub>3</sub>); n and κ count the other way round from 2.1's and 2.2's harmonics (finding 1)</td><td>3</td><td class="names"><code>HasCharge</code>, <code>HasSpinLabel</code>, <code>HasTriality</code></td></tr>
 <tr><td>LINK: 1.1's linked turns</td><td>P1 on 1.1: the identification by right multiplication with h<sub>E</sub> = (ζ, I<sub>2</sub>, ζI<sub>3</sub>) and h<sub>S</sub> = (1, diag(ζ, ζ<sup>−1</sup>), ζI<sub>3</sub>). The file leaves the power of ζI<sub>3</sub> free (s, s′); 1.1's turns are s = s′ = 1</td><td>3</td><td class="names"><code>linkE</code>, <code>linkS</code>, <code>OnGeometry</code></td></tr>
@@ -335,7 +335,7 @@ end DepsAudit
 <section>
 <h2>7. What this review did not do</h2>
 <ul>
-<li>It shows that 1.5 and 2.4 hold the full list for this file. It doesn't show that each premise is true.</li>
+<li>It shows that 1.6 and 2.4 hold the full list for this file. It doesn't show that each premise is true.</li>
 <li>Mathlib's definitions weren't followed (part 3).</li>
 <li>Claude wrote the task, 2.5 and this page; Codex wrote the Lean. A second Claude reader, who wrote none of it, checked both pages against the Lean.</li>
 </ul>

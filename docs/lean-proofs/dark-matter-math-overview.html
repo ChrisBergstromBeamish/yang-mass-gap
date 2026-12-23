@@ -181,7 +181,7 @@ details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
 <main>
 <header><p class="tag">Section 8 · Dark Matter · Math · 8.0</p>
 <h1>Overview</h1>
-<p class="lead">An outline of the dark matter section, to become a few paragraphs on how to find your way through it. Each step of the argument says where it is in the Lean file (6.3).</p></header>
+<p class="lead">An outline of the dark matter section, to become a few paragraphs on how to find your way through it. Each step of the argument says where it is in the Lean file (8.3).</p></header>
 
 <section>
 <h2>1. What dark matter is</h2>
@@ -195,8 +195,8 @@ details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
 <h2>2. The general idea</h2>
 <ul>
 <li>Gravity and observing read different parts of a wave.</li>
-<li><strong>Gravity reads where and when, M3,1.</strong> Take the wave squared, |ψ|², and add it up over the internal space (over its sample points, or as an integral; 6.4, DM-2). That gives a profile in M3,1. Gravity uses the overlap of two such profiles. Chris (msg_2288): “It's just the overlap of the wave functions in m3,1 which is just x,y,t,z”</li>
-<li><strong>Observing reads a source in one of three ways</strong> (6.4, DM-4 and DM-5):
+<li><strong>Gravity reads where and when, M3,1.</strong> Take the wave squared, |ψ|², and add it up over the internal space (over its sample points, or as an integral; 8.4, DM-2). That gives a profile in M3,1. Gravity uses the overlap of two such profiles. Chris (msg_2288): “It's just the overlap of the wave functions in m3,1 which is just x,y,t,z”</li>
+<li><strong>Observing reads a source in one of three ways</strong> (8.4, DM-4 and DM-5):
 <ul>
 <li>against a mode that changes along the internal directions (charge, spin and colour) and has no constant part (DM-3);</li>
 <li>through its average over the internal directions, when it is tagged as one of the four incoming kinds and the route is of that kind;</li>
@@ -213,10 +213,10 @@ details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
 <li><strong>The set G of sources that take part in gravity.</strong> A source is in G when its |ψ|², summed over the sample points of the internal space, is above zero at some place and time (<code>material</code>, line 2268).
 <ul>
 <li>Proved: this is the same as having an overlap above zero in M3,1 with another wave (<code>matter_iff_overlap</code>, line 1958; there the other wave can be the one equal to 1 everywhere, on a slice of one place). With integrals, the other wave is one the proof builds (<code>Continuum.matter_iff_potential</code>, line 2162).</li>
-<li>The file proves the overlap. The step from the overlap to gravity itself is the gravity chain, 10.1. Joining the two is DM-7 on 6.4.</li>
+<li>The file proves the overlap. The step from the overlap to gravity itself is the gravity chain, 7.1. Joining the two is DM-7 on 8.4.</li>
 </ul></li>
 <li><strong>The set O of sources that can be observed.</strong> A source is in O when it is in G, and some experiment of the list gives a direct report of it with odds above zero (<code>observable</code>, line 2269; <code>Direct</code>, line 2214; the list of experiments, <code>Catalogue</code>, line 2212).</li>
-<li><strong>O is a subset of G.</strong> This comes from the definition of O: the file defines O inside G. It isn't proved as a separate result. By the file's definitions, a source whose two parts cancel (u and −u) has a total wave of zero everywhere, so it isn't in G, yet route B can read the cross term of its parts. (This is read from the definitions; it was not run in Lean.) 6.4 lists it under DM-1.</li>
+<li><strong>O is a subset of G.</strong> This comes from the definition of O: the file defines O inside G. It isn't proved as a separate result. By the file's definitions, a source whose two parts cancel (u and −u) has a total wave of zero everywhere, so it isn't in G, yet route B can read the cross term of its parts. (This is read from the definitions; it was not run in Lean.) 8.4 lists it under DM-1.</li>
 </ol>
 <ul>
 <li><strong>As such, dark matter is the set D = G \ O:</strong> the sources that take part in gravity and are not observed (<code>dark</code>, line 2272).</li>
@@ -241,7 +241,7 @@ details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
 <section>
 <h2>5. What it takes to observe something</h2>
 <ul>
-<li>A direct report needs three things: the receiver is ready, the outcome comes through a route, and the receiver's label changes. The outcome must also be admitted (6.4, DM-5 and DM-6).</li>
+<li>A direct report needs three things: the receiver is ready, the outcome comes through a route, and the receiver's label changes. The outcome must also be admitted (8.4, DM-5 and DM-6).</li>
 <li>Every report comes by one of two routes (<code>two_routes</code>, line 2223):
 <ul>
 <li><strong>Route A:</strong> the route reads the source's wave against a mode of its own. A source tagged as the route's own kind is read through its average over the internal directions instead.</li>
@@ -264,15 +264,15 @@ details.more>summary{cursor:pointer;font-weight:600;padding:14px 0}
 <section>
 <h2>7. A map of the section</h2>
 <ul>
-<li><strong>Narrative:</strong> 6.0 What crossed the Bullet Cluster?, and the articles after it.</li>
+<li><strong>Narrative:</strong> 8.0 What crossed the Bullet Cluster?, and the articles after it.</li>
 <li><strong>Math:</strong>
 <ul>
-<li>6.0 Overview: this page.</li>
-<li>6.1 Dark Matter: Chris's page on the chain, with its definitions D1 to D5.</li>
-<li>6.2 Observation: Chris's page on the two routes to a standing wave, with P1 to P5.</li>
-<li>6.3 ObservationDark16D.lean: the Lean file itself. Lean accepts it.</li>
-<li>6.4 Premises: what the chain still takes as given, written so that each one can be closed.</li>
-<li>6.5 AI review: how we know 6.4 lists every premise.</li>
+<li>8.0 Overview: this page.</li>
+<li>8.1 Dark Matter: Chris's page on the chain, with its definitions D1 to D5.</li>
+<li>8.2 Observation: Chris's page on the two routes to a standing wave, with P1 to P5.</li>
+<li>8.3 ObservationDark16D.lean: the Lean file itself. Lean accepts it.</li>
+<li>8.4 Premises: what the chain still takes as given, written so that each one can be closed.</li>
+<li>8.5 AI review: how we know 8.4 lists every premise.</li>
 </ul></li>
 </ul>
 </section>

@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four forces · Geometry, carriers and particles</title>
+
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+<style>main .trail{border-top:1px solid #888;margin-top:32px;padding-top:14px;font:600 14px/1.65 Arial,sans-serif}
+main .tag{color:#365b78;font:700 12px/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+main .proof{font:15px/1.45 Arial,sans-serif;margin:16px 0 22px}
+main .proof summary{cursor:pointer;color:#285775;font-weight:600;padding:5px 0}
+main .flag{display:inline-block;margin-top:4px;font:700 10.5px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.flag.input{color:#825010}.flag.fixed{color:#12644c}.flag.openq{color:#8b332b}
+main .obj.ledger td:first-child{width:31%;font-weight:600}
+main .obj.ledger td{padding-top:12px;padding-bottom:12px}
+main .obj.ledger td+td{font:17px/1.43 Georgia,serif}
+main .obj th,main .obj td,main .dm,main h1,main h2,main h3{overflow-wrap:anywhere}
+main table.obj th{width:auto;color:#202020}
+main table.obj td,main table.obj th{font-variant-numeric:tabular-nums}
+main table.obj.spec th,main table.obj.spec td{white-space:normal}
+main table.obj.spec th:first-child,main table.obj.spec td:first-child{width:auto}
+main table.obj.spec th,main table.obj.spec td{width:auto}
+main table.obj sub,main table.obj sup,main .dm sub,main .dm sup{line-height:0}
+main div.dm{max-width:100%;overflow:visible;line-height:1.5}
+main .experiment{padding:16px 18px 14px;margin:26px 0;border-top:2px solid #315c7c;border-bottom:1px solid #c0ced9;background:#f5f8fa;color:#1a3041}
+main .experiment h3{margin:0 0 8px}
+main .experiment p{font:16px/1.42 Georgia,serif;margin:5px 0 10px}
+main .actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+main .actions button{background:white;color:#234a68;border:1px solid #7795ac;border-radius:3px;padding:8px 10px;cursor:pointer;font:600 13px/1.35 Arial,sans-serif}
+main .actions button[aria-pressed=true]{background:#244965;border-color:#244965;color:white}
+main .experiment .obj td:first-child{width:30%}
+main .experiment .obj td:not(:first-child),main .experiment .obj th:not(:first-child){text-align:right;padding-right:0}
+main .experiment .obj{margin-bottom:10px}
+@media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
+@media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
+</style>
+<style>
+main .dm{font-family:Georgia,"Times New Roman",serif;font-size:21px}
+main table.obj.spec tr>:first-child{width:34%}
+main .trail button{border:0;background:none;padding:0;font:inherit;text-decoration:underline;cursor:pointer;color:var(--link)}
+main .trail button+button{margin-left:16px}
+main [contenteditable]{background:#f3f7fa;outline:1px solid #b8cbdc;outline-offset:-2px}
+main [contenteditable]:focus{outline:2px solid #326891}
+main [hidden]{display:none!important}
+main h2{scroll-margin-top:14px}
+main .trail a{margin-right:16px}
+@media(max-width:600px){main table.obj.paths tr>:first-child{width:27%}main table.obj.paths tr>:nth-child(2){width:29%}main .dm{font-size:18px}}
+@media print{main [contenteditable]{outline:0;background:none}main .trail{display:none}}
+</style>
+<style>
+main table.obj .key{display:block}
+main table.obj .flag{display:block;margin-top:2px;overflow-wrap:normal}
+main .flag.choice{color:#315c7c}
+main .flag:has(+select){display:none}
+main td select{display:block;max-width:100%;margin:4px 0 0;border:1px solid #7795ac;background:white;color:#234a68;font:12px/1.4 var(--sans)}
+main table.obj td,main table.obj th{padding-top:7px;padding-bottom:7px}
+main table.obj.loops tr>:first-child{width:27%}
+main table.obj.loops tr>:nth-child(2){width:19%}
+main table.obj.loops tr>:nth-child(3),main table.obj.loops tr>:nth-child(4){width:27%}
+main table.obj.loops td:not(:first-child){white-space:nowrap}
+main table.obj.loops tr>:last-child{padding-right:0}
+main table.obj.loops .total{display:block;font-weight:600}
+main .loops .caption2{display:block;font-weight:400;font-size:.9em}
+main table.obj.clusters tr>:nth-child(2){width:19%}
+main table.obj.clusters tr>:nth-child(3){width:47%}
+main table.obj td:first-child,main table.obj th:first-child{overflow-wrap:normal;hyphens:auto}
+main .trail{display:flex;flex-wrap:wrap;gap:8px 16px}
+main .trail button+button, main .trail a{margin:0}
+@media(max-width:600px){
+ main table.obj.loops tr>:first-child{width:27%}
+ main table.obj.loops tr>:nth-child(2){width:23%}
+ main table.obj.loops tr>:nth-child(3),main table.obj.loops tr>:nth-child(4){width:25%}
+ main table.obj .flag{font-size:9.5px;letter-spacing:.025em}
+ main table.obj.loops th,main table.obj.loops td{font-size:13.5px}
+ main table.obj td:first-child,main table.obj th:first-child{overflow-wrap:break-word}
+}
+@media print{
+ main header{margin-bottom:6pt;padding-bottom:6pt}
+ main div.dm{margin-bottom:5pt;font-size:14pt}
+ main table.obj td,main table.obj th{padding-top:3pt;padding-bottom:3pt}
+ main table.obj .flag{font-size:7.5pt;letter-spacing:.025em;margin-top:1pt}
+ main .flag:has(+select){display:block}
+ main td select{display:none}
+}
+</style><style>.matrix{display:inline-grid;grid-template-columns:1fr 1fr;gap:0.05em 0.7em;padding:0 .45em;border-inline:1px solid currentColor;border-radius:20%;text-align:center;vertical-align:middle}main [id]{scroll-margin-top:14px}main td:first-child .flag{line-height:1.3}main .trail{padding-bottom:8px}main table.obj td+td{overflow-wrap:anywhere}main table[class~="loops"] tr td{font-variant-numeric:tabular-nums}</style><style>
+.page{grid-template-columns:198px minmax(0,698px);column-gap:50px}
+main .lead{font:normal 21px/1.4 var(--serif);margin:0 0 19px;color:#333}
+main header{padding:0 0 22px;margin:0}
+main h2{margin-top:37px}main .obj td,main .obj th{overflow-wrap:anywhere;line-height:1.48}
+main table.obj tbody tr>td:first-child,main .obj th:first-child{width:29%}
+main table.obj tbody tr>td:first-child .key{font-weight:600;color:#222}
+main .obj th{font-size:14px;color:#3d5361}
+main .flag.fail{color:#953947}main .flag{font-size:10px}
+main .math{display:block;font:21px/1.5 var(--serif);color:#133e53;text-align:center;overflow-wrap:anywhere;padding:16px 8px;margin:14px 0 18px;background:#f3f8fa;border-block:1px solid #cbdde6}
+main p.quick{font:18px/1.48 var(--serif);margin:15px 0 17px}
+.jump,.btnset,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.jump,.jump button,main button,select,.line,label,.caption,.lab,.refs,.check{font:14px/1.46 var(--sans)}
+.jump{gap:7px 20px}.jump a,.jump button,main button{font-weight:600;color:#185575}
+main button,select{background:white;border:1px solid #97b3c0;border-radius:3px;padding:6px 9px;cursor:pointer;max-width:100%}
+main button:hover{background:#e3f0f7}main button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #c05413;outline-offset:3px}
+main .proof{margin:12px 0 16px;border-block:1px solid #c8d7df}
+main .proof summary{padding:12px 0;cursor:pointer;color:#155374;font:600 15px/1.45 var(--sans)}
+main .proof[open] summary{color:#181818}
+main .proof[open] table{margin:0 0 10px}
+.lab,.check{background:#f4f8fa;border-top:2px solid #19546b;border-bottom:1px solid #b6cdd8;padding:16px 18px;margin:19px 0}
+.lab .cap{font-weight:bold;letter-spacing:.04em;font-size:12px;text-transform:uppercase;margin-bottom:15px;color:#184d63}
+.lab select{margin:0 0 6px 10px;min-width:50%;color:#111}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 12px;border-block:1px solid #c8d8e0;align-items:stretch}
+.values>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:10px 3px;color:#3d5361}
+.values b{color:#143f53;font:700 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.line{justify-content:space-between;gap:7px}.line output{font-weight:bold}
+#weakval,#cprob{color:#974310}
+input{accent-color:#175972}
+#r{width:100%;margin:12px 0;cursor:pointer}
+.btnset{margin-bottom:15px;gap:6px}
+.btnset button{font-size:13px;padding:6px 9px}
+#plot{display:block;width:100%;height:auto;margin:9px 0}
+.legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:13px}
+.legend span{display:inline-flex;align-items:center}
+.legend span:before{content:"";width:20px;height:0;border-top:3px solid #075d78;display:inline-block;margin-right:6px}
+.legend span:nth-child(2):before{border-color:#b75212}
+.legend span:nth-child(3):before{border-color:#684d9b}
+.legend span:nth-child(4):before{border-top:2px dashed #62737b}
+.lab .caption,.refs p,.check p{font:13px/1.46 var(--sans);margin:10px 0 4px;color:#3c505a}
+.check button{margin-top:9px}
+main pre{font:12px/1.5 monospace;white-space:pre;max-width:100%;max-height:450px;overflow:auto;padding:10px;background:#f4f8fa}
+sub,sup{line-height:0}
+main small{font:12px/1.4 var(--sans)}
+@media(max-width:750px){main .lead{font-size:19px}main p.quick{font-size:17px}main .math{font-size:18px}main .obj th{font-size:13px}main table.obj tbody tr>td:first-child,main .obj th:first-child{width:31%}main .flag{font-size:9px}.lab,.check{padding:12px 9px}.values>div{font-size:12px}.values b{font-size:19px}.lab select{display:block;margin:5px 0 0;width:100%;font-size:13px}.btnset button{padding:5px 6px;font-size:12px}.jump{gap:10px 15px}.legend{font-size:12px}}
+@media print{.jump,.btnset,.check button,#ops,#r,#code{display:none}.proof,.lab{break-inside:auto}main tr,.values,#plot{break-inside:avoid}main .obj td{font-size:10pt}#plot{max-width:460px}}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces" aria-current="true">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 7: Forces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Section 7: Forces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li aria-current="page"><span class="n">7.1</span><span class="t">Four forces</span></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html">Gravity from overlaps</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-forces-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+<details class="view" open><summary>Four forces</summary><ol><li><span class="n">1</span><a href="#map">One space per force?</a></li><li><span class="n">2</span><a href="#spin">The weak step</a></li><li><span class="n">3</span><a href="#modes">Which waves carry it?</a></li><li><span class="n">4</span><a href="#space">Gravity and electricity</a></li><li><span class="n">5</span><a href="#tension">Stretching a color link</a></li><li><span class="n">6</span><a href="#break">Creating the pair</a></li><li><span class="n">7</span><a href="#range">Between two singlets</a></li><li><span class="n">8</span><a href="#checks">Reconstruction tests</a></li><li><a href="#sources">Sources and calculations</a></li></ol></details>
+</aside><main id="top">
+<header><div class="tag">Interactions &amp; Forces &nbsp;·&nbsp; Working specification</div>
+<h1>Four forces, three internal spaces</h1>
+<p class="lead">The spin space can supply two candidate weak partners. Turning a down quark into an up quark also takes three turns on the charge circle.</p>
+<div class="jump"><a href="#spin">Spin calculation</a><a href="#break">String breaking</a><a href="#checks">Open tests</a><button id="expand" type="button" aria-expanded="false">Show all derivations</button></div></header><h2 id="map">1. One space per force?</h2><table class="obj"><thead><tr><th scope="col">Candidate</th><th scope="col">What the joint wave must carry</th></tr></thead><tbody>
+<tr><td><span class="key">Gravity · M₃,₁</span><span class="flag input">Input</span></td><td>Spatial profiles of complete packets. T13 changes the relative weights of possible centers of collapse. No internal charge is required.</td></tr>
+<tr><td><span class="key">Electric · U(1)</span><span class="flag fixed">Derived</span></td><td>A signed winding n supplies q = en/3 per grain under U5. Its spatial response can extend beyond the matter.</td></tr>
+<tr><td><span class="key">Color · SU(3)</span><span class="flag fixed">Derived</span></td><td>A quark and antiquark can share identical separate densities in a singlet or octet. The joint color wave distinguishes them.</td></tr>
+<tr><td><span class="key">Weak · spin alone</span><span class="flag fail">Fails this test</span></td><td>A spin-only operation preserves n. It gives exactly zero for d → u, where −1 must become +2.</td></tr>
+<tr><td><span class="key">Weak · linked step</span><span class="flag choice">Choice</span></td><td>Use a spin pattern to select the partner and the charge circle to supply the three missing turns. This keeps the original 12 internal directions.</td></tr>
+</tbody></table>
+<div class="math">V<sub>fi</sub>(X) = Σₐ B<sub>a</sub>(X) ⟨Y<sub>f</sub> | G<sub>a</sub> | Y<sub>i</sub>⟩<sub>K</sub></div><p class="quick">For one local interaction, B carries the spacetime dependence. G acts on the internal wave. Orthogonal coordinates have zero ordinary dot product. The operator in the overlap specifies what couples them.</p><details class="proof"><summary>Geometry, units and the full outcome</summary><table class="obj"><thead><tr><th scope="col">Rests on</th><th scope="col">Common inputs and conventions</th></tr></thead><tbody>
+<tr><td><span class="key">P1 · Where and what</span><span class="flag input">Input</span></td><td>X = (Ct, x) · ξ = (θ,S,U) ∈ K = [U(1) × SU(2) × SU(3)]/H · unit invariant volume on each K. Keep one argument per participant.</td></tr>
+<tr><td><span class="key">Linked returns</span><span class="flag input">Input</span></td><td>n + τ ≡ 0 and κ + p + τ ≡ s (mod 3). τ is color triality, κ twice the right spin weight, p the direction weight and s the twist. Ordinary scalars have p = s = 0.</td></tr>
+<tr><td><span class="key">P2 · D1 · U5</span><span class="flag input">Input</span></td><td>One local speed C. L₀ = R<sub>E</sub>/3 · T₀ = L₀/C · E₀ = ℏ/T₀ · q₀ = e/3. D1 is the free wave law. Each extension to a response must be stated.</td></tr>
+<tr><td><span class="key">G1 · collapse</span><span class="flag input">Input</span></td><td>Count z†Gz = N<sub>g</sub>ℏ once per occupied coherent packet. Enforce exchange, recoil and total energy on each complete outcome. Add amplitudes for indistinguishable paths before squaring.</td></tr>
+<tr><td><span class="key">Operator convention</span><span class="flag choice">Choice</span></td><td>Choose normalized internal waves. For dimensionless G, take B including the coupling in energy units in a Hamiltonian. For a pair use the full joint matrix element. A spacetime vector field also requires contraction with a current.</td></tr>
+<tr><td><span class="key">Different outputs</span><span class="flag fixed">Derived</span></td><td>A static energy branch gives F<sub>R</sub> = −dE/dR. An off-diagonal energy V gives a first-order amplitude −i∫V<sub>I</sub>dt/ℏ in the interaction picture. Neither a probability nor a mean offset has units of force.</td></tr>
+</tbody></table>
+</details><h2 id="spin">2. The weak step on the spin space</h2><div class="math">⟨u|[N,O<sub>S</sub>]|d⟩ = (2 − (−1)) ⟨u|O<sub>S</sub>|d⟩ = 0</div><table class="obj"><thead><tr><th scope="col">Test</th><th scope="col">Apply it to the existing quark rows</th></tr></thead><tbody>
+<tr><td><span class="key">Signed winding</span><span class="flag input">Input</span></td><td>Use z = exp(iθ), N = −i∂<sub>θ</sub>, N zⁿ = n zⁿ. The opposite sign convention for both z and N gives identical weights.</td></tr>
+<tr><td><span class="key">Strict rule</span><span class="flag fixed">Derived</span></td><td>An operator O<sub>S</sub> on spin alone commutes with N. Projecting onto allowed returns preserves this result because the projection also commutes with N.</td></tr>
+<tr><td><span class="key">Two endpoints</span><span class="flag fixed">Derived</span></td><td>d + ν → u + e⁻ has windings (−1,0) → (2,−3). Each participant changes winding. Both totals are −1. A separate spin-only operation at each end preserves too much.</td></tr>
+<tr><td><span class="key">What charge fixes</span><span class="flag fixed">Derived</span></td><td>For any pure three-step vertex W₊, [N,W₊] = 3W₊. Then A = z⁻³W₊ commutes with N. A local multiplication on the charge circle therefore has exactly the form W₊ = z³ A, with A independent of θ. The charge factor is fixed once the step is specified.</td></tr>
+<tr><td><span class="key">Current scalars</span><span class="flag input">Input</span></td><td>At j = ½, τ = 1, only κ = −1 survives. At fixed color and copy there is one ordinary spin doublet. A rotation-invariant operation within it is a multiple of I.</td></tr>
+<tr><td><span class="key">Existing T15 test</span><span class="flag choice">Choice</span></td><td>z³(1 − R<sub>π</sub>)/2 raises odd n, with R<sub>π</sub> = (−1)ⁿ. It works on the scalar charge tower. The half-turn is the extra partner rule.</td></tr>
+</tbody></table>
+<h3>Two patterns on the same spin space</h3><p class="quick">Allow a wave to carry a direction tangent to the spin space. For each ordinary spin projection, the linked turns leave two patterns. One is a gradient on that space. The other is perpendicular to all gradients.</p><table class="obj"><thead><tr><th scope="col">New trial</th><th scope="col">Spin one-forms · fixed left spin j = ½</th></tr></thead><tbody>
+<tr><td><span class="key">Domain change</span><span class="flag choice">Choice</span></td><td>Use spin-tangent one-forms only. This changes the active quark profiles and restricts the lepton profiles. The existing scalar quark files stay unchanged.</td></tr>
+<tr><td><span class="key">Count</span><span class="flag fixed">Derived</span></td><td>Right coefficient spin ½ times direction spin 1 gives ½ ⊕ 3/2. For quarks (τ,s) = (1,0) keep λ = κ+p = −1. For the proposed leptons (0,1) keep λ = +1. Each of the two representations contributes one row.</td></tr>
+<tr><td><span class="key">Two basis directions</span><span class="flag fixed">Derived</span></td><td>x = |κ = λ, p = 0⟩ along the axis fixed by the linked spin turn<br>y = |κ = −λ, p = 2λ⟩ in the circular direction</td></tr>
+<tr><td><span class="key">Two orthogonal waves</span><span class="flag fixed">Derived</span></td><td>E = (x − √2 y)/√3 · exact, or gradient<br>B = (√2 x + y)/√3 · coexact, or circulating<br>Both retain the same physical spin projection.</td></tr>
+<tr><td><span class="key">Axis overlap</span><span class="flag fixed">Derived</span></td><td>P∥ = |x⟩⟨x| · ⟨B|E⟩ = 0 · <b>⟨B|P∥|E⟩ = √2/3</b><br>The overall sign depends on basis phases.</td></tr>
+<tr><td><span class="key">Candidate vertex</span><span class="flag choice">Choice</span></td><td>Choose the axis projection and the orientation E → B. Normalize A = (3/√2) P<sub>B</sub> P∥ P<sub>E</sub>. The geometric factor fixes a relative matrix element. The force strength remains free.</td></tr>
+<tr><td><span class="key">Charged pair</span><span class="flag fixed">Derived</span></td><td>T₊ = z³ A · T₋ = T₊† · T₃ = (P<sub>B</sub> − P<sub>E</sub>)/2<br>T₊² = 0 · [T₊,T₋] = 2T₃ · [N,T₊] = 3T₊<br>Use T₊ ⊗ T₋ on the two participants.</td></tr>
+<tr><td><span class="key">Copy check</span><span class="flag fixed">Derived</span></td><td>Keep the fitted up and down copy vectors c and v. If the vertex preserves copies, ⟨u|T₊|d⟩ = c†v = V<sub>ud</sub>. The fitted magnitude 0.974330 gives 0.459304 before normalizing the axis overlap. Neither number is a decay rate.</td></tr>
+</tbody></table>
+<div class="lab" id="spin-test">
+<div class="cap">Try the d → u transition</div>
+<label for="ops">Internal operation</label>
+<select id="ops">
+<option value="both">Linked step · z³ Pᴮ P∥ Pᴱ</option>
+<option value="spin">Spin axis alone · P∥</option>
+<option value="electric">Charge shift alone · z³</option>
+<option value="flat">No operation · I</option>
+</select>
+<div class="values"><div>Charge factor <b id="wind">1</b></div><div>Spin factor <b id="spinweight">0.4714</b></div><div>With fitted copy <b id="weakval">0.4593</b></div></div>
+<div role="status" id="wstate">Both factors survive for the two proposed spin patterns.</div>
+</div>
+<table class="obj"><thead><tr><th scope="col">Three families</th><th scope="col">A precise version of the one-space idea</th></tr></thead><tbody>
+<tr><td><span class="key">One electric label</span><span class="flag fixed">Derived</span></td><td>Q = N/3 in units of e. Define Y = Q − T₃. Because [Q,T±] = ±T±, the operator Y commutes with the weak generators.</td></tr>
+<tr><td><span class="key">Three weak operations</span><span class="flag fixed">Derived</span></td><td>T₁ = (T₊+T₋)/2, T₂ = (T₊−T₋)/(2i) and T₃ act on the pattern pair. They commute with ordinary spatial spin rotations on this block.</td></tr>
+<tr><td><span class="key">Eight color operations</span><span class="flag fixed">Derived</span></td><td>The traceless color matrices commute with these operations on matched copies. The resulting generator families are U(1) for Y, SU(2) for the weak pair and SU(3) for color, at the level of their local algebras.</td></tr>
+<tr><td><span class="key">Physical identification</span><span class="flag openq">Not yet understood</span></td><td>The electric generator Q already combines two of those families. The count 1 + 3 + 8 is consistent with the twelve internal directions. Counting alone cannot identify each direction with a carrier.</td></tr>
+</tbody></table>
+<details class="proof"><summary>Derive the two modes and check what changed</summary><table class="obj"><thead><tr><th scope="col">Spin calculation</th><th scope="col">Round spin sphere of radius twice the metric scale</th></tr></thead><tbody>
+<tr><td><span class="key">Spectral choice</span><span class="flag choice">Choice</span></td><td>Extend the free wave operator to the positive Hodge Laplacian on spin one-forms. Here d and δ act only on spin. The scalar law by itself does not fix this extension.</td></tr>
+<tr><td><span class="key">Gradient fraction</span><span class="flag fixed">Derived</span></td><td>A unit j = ½ scalar f has ‖df‖² = 3/(4R<sub>S</sub>²). The axial derivative has squared norm 1/(4R<sub>S</sub>²). Hence the normalized E has axial fraction 1/3. Choose phases as above.</td></tr>
+<tr><td><span class="key">Complement</span><span class="flag fixed">Derived</span></td><td>The right weights of ½ ⊕ 3/2, doubled, are −3,−1,−1,1,1,3. The linked residue removes ±3. Orthogonality to df on the selected block gives δB = 0.</td></tr>
+<tr><td><span class="key">Frequencies</span><span class="flag fixed">Derived</span></td><td>Choose the orientation with curl η³ = η³/R<sub>S</sub> for the unit axial form η³. Then ⟨x,curl x⟩ = 1/R<sub>S</sub>. Curl is self-adjoint, preserves the block and kills E. Thus curl B = 3B/(2R<sub>S</sub>). The two Hodge eigenvalues are 3/(4R<sub>S</sub>²) and 9/(4R<sub>S</sub>²).</td></tr>
+<tr><td><span class="key">Local expression</span><span class="flag fixed">Derived</span></td><td>On this block P<sub>E</sub> = (4R<sub>S</sub>²/3)dδ, P<sub>B</sub> = I − P<sub>E</sub>. The projectors are local here. Restricting to this block is a separate spectral choice.</td></tr>
+<tr><td><span class="key">Select the tower</span><span class="flag choice">Choice</span></td><td>Π = [I + (−1)<sup>N</sup>(P<sub>B</sub> − P<sub>E</sub>)]/2 selects odd E and even B, recovering the T15 pairing. It commutes with T±. Conjugate the representation for antiparticles.</td></tr>
+<tr><td><span class="key">Independent check</span><span class="flag fixed">Derived</span></td><td>For fixed spectators, minimizing the sum of two free squared frequencies reduces to minimizing n² + (n+3)². Linked quarks pick −1,2 uniquely. Leptons tie between (−3,0) and (0,3). The minimization principle needs justification.</td></tr>
+<tr><td><span class="key">Change of basis</span><span class="flag fixed">Derived</span></td><td>With U = P<sub>E</sub> + z³P<sub>B</sub>, U†T₊U = A but U†NU = N + 3P<sub>B</sub>. Moving the charge shift into the charge readout keeps the same coupling between spaces.</td></tr>
+<tr><td><span class="key">Free masses</span><span class="flag fail">Fails this test</span></td><td>For Eₙ → Bₙ₊₃, ΔΩ²/C² = (6n+9)/R<sub>E</sub>² + 3/(2R<sub>S</sub>²). Reversing E and B flips the last term. One assignment with copy-independent radii gives identical spectra across generations.</td></tr>
+<tr><td><span class="key">Physical selection</span><span class="flag openq">Not yet understood</span></td><td>Derive the one-form domain, orientation, higher modes and left-handed action. Ordinary spin and spacetime chirality play different roles. A working ladder is only one constraint.</td></tr>
+</tbody></table>
+</details><h2 id="modes">3. Which waves carry the interaction?</h2><div class="math">L<sub>μ</sub> = −Δ₃ + μ² &emsp; G<sub>μ</sub>(R) = exp(−μR)/(4πR)</div><p class="quick">In a flat, static, linear response with unit source and decay at infinity, μ is an inverse length. An internal mode contributes only if both endpoints couple to it. A free particle requires a separate propagation and polarization test.</p><table class="obj"><thead><tr><th scope="col">Channel</th><th scope="col">Carrier test on the same geometry</th></tr></thead><tbody>
+<tr><td><span class="key">Photon · γ</span><span class="flag input">Input</span></td><td>The constant internal harmonic has μ = 0. A current coupled to a spacetime gauge field gives two transverse free polarizations. The static longitudinal solution carries no outgoing photon.</td></tr>
+<tr><td><span class="key">Charged transfer</span><span class="flag fixed">Derived</span></td><td>The shift z<sup>±3</sup> is a legal scalar harmonic with j = 0 and color singlet. D1 gives μ = 3/R<sub>E</sub> = 1/L₀. This is the lightest scalar at that winding, conditional on a nonzero projection.</td></tr>
+<tr><td><span class="key">Neutral transfer</span><span class="flag fail">Fails this test</span></td><td>An independent gapless scalar sourced by T₃ − aN couples to a proposed ν with n = 0 and T₃ = ½ for every a. It leaves a second long-range response.</td></tr>
+<tr><td><span class="key">W and Z on one axis</span><span class="flag fail">Fails this test</span></td><td>If both carriers use the spin axial one-form, μ²<sub>W</sub> = 1/R<sub>S</sub>² + 9/R<sub>E</sub>² and μ²<sub>Z</sub> = 1/R<sub>S</sub>². This gives W heavier than Z for every positive radius. The measured order is reversed. <a href="#refs">[2]</a></td></tr>
+<tr><td><span class="key">Gluon · g</span><span class="flag input">Input</span></td><td>Eight traceless color generators act on physical color. A spin-zero internal adjoint profile has C₂ = 3. A decay length inferred from that scalar profile cannot be assigned to a freely propagating gluon.</td></tr>
+<tr><td><span class="key">Gravity</span><span class="flag input">Input</span></td><td>T13 uses a spatial response and one joint collapse. It assumes no emitted particle for the stationary effect. Gravity is outside the Standard Model carrier list.</td></tr>
+</tbody></table>
+<details class="proof"><summary>One neutral combination can remain long-ranged</summary><table class="obj"><thead><tr><th scope="col">Mixing test</th><th scope="col">Independent trial based on the carrier notes</th></tr></thead><tbody>
+<tr><td><span class="key">Generator</span><span class="flag fixed">Derived</span></td><td>For the selected doublets, Y = N/3 − T₃ commutes with T±. It gives 1/6 for (d,u) and −1/2 for (e⁻,ν).</td></tr>
+<tr><td><span class="key">Extra background</span><span class="flag choice">Choice</span></td><td>Take a separate colorless scalar doublet with n = −3,0. Give its upper, electrically neutral member a constant amplitude h. This choice uses the charge-tower action on a background. It is not a D1 excitation or an occupied grain.</td></tr>
+<tr><td><span class="key">Restoring form</span><span class="flag fixed">Derived</span></td><td>For the generators T₁,T₂,T₃,Y and real coefficients a₁,a₂,a₃,b, the squared change of the background is h²[a₁² + a₂² + (a₃−b)²]/4. The sole neutral null generator is T₃ + Y = N/3.</td></tr>
+<tr><td><span class="key">Conditional gaps</span><span class="flag fixed">Derived</span></td><td>With positive gradient coefficients β<sub>T</sub>, β<sub>Y</sub> in consistent length units, μ²<sub>Z</sub> = h²(1/β<sub>T</sub> + 1/β<sub>Y</sub>)/4 and μ²<sub>W</sub> = h²/(4β<sub>T</sub>) for zero bare gaps. The neutral block has rank one.</td></tr>
+<tr><td><span class="key">Double-count test</span><span class="flag fixed">Derived</span></td><td>If the charged harmonic also contributes 1/L₀², then μ²<sub>W</sub> − [β<sub>Y</sub>/(β<sub>T</sub>+β<sub>Y</sub>)] μ²<sub>Z</sub> = 1/L₀². Keeping the measured ordering then needs 1/L₀² &lt; h²/(4β<sub>Y</sub>). Choose and justify a single kinetic law.</td></tr>
+<tr><td><span class="key">Remaining comparisons</span><span class="flag openq">Not yet understood</span></td><td>Derive the background and kinetic coefficients from the same action. Check chiral currents, the longitudinal modes of W and Z, the scalar excitation and at least one rate outside the fit.</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>Derive the range and check the source</summary><table class="obj"><thead><tr><th scope="col">Response</th><th scope="col">Rest frequency, static range and carrier</th></tr></thead><tbody>
+<tr><td><span class="key">Green function</span><span class="flag fixed">Derived</span></td><td>For R &gt; 0, (R G)″ = μ² R G. Decay at infinity and unit outward flux at R → 0 fix G<sub>μ</sub>. At a fixed frequency ω, use √(μ²−ω²/C²) below threshold. Above threshold a radiation condition is required.</td></tr>
+<tr><td><span class="key">Scalar control</span><span class="flag fixed">Derived</span></td><td>For pointwise matched d and u scalar profiles, the transition density has |n| = 3. The constant spin and color projection has magnitude |c†v|. The half-turn projector itself is a nonlocal operation on the electric circle.</td></tr>
+<tr><td><span class="key">One-form control</span><span class="flag fixed">Derived</span></td><td>For the proposed E and B, a plain scalar identity has zero integrated transition overlap. With the axial insertion and normalization in §2 the lowest scalar transfer becomes possible. Its propagation still requires the extra response postulate.</td></tr>
+<tr><td><span class="key">Full electromagnetism</span><span class="flag input">Input</span></td><td>For a common spacetime connection, source it with a conserved current J and couple through J<sup>μ</sup>A<sub>μ</sub>. Static charges test only one part. Moving charges, magnetic fields, radiation and recoil must use the same normalization.</td></tr>
+<tr><td><span class="key">Photon comparison</span><span class="flag openq">Not yet understood</span></td><td>Match the projected T14 action tensor to this response on the same independent source. A constant harmonic by itself fixes neither transversality nor coupling strength.</td></tr>
+</tbody></table>
+</details><h2 id="space">4. Gravity and electricity from two overlaps</h2><p class="quick">A normalized matter packet and its spatial response can have very different tails. The distinction decides whether the inverse-square law survives at large distances.</p><table class="obj"><thead><tr><th scope="col">Fixed profiles</th><th scope="col">Two nonnegative unit densities p₁, p₂ on a flat slice</th></tr></thead><tbody>
+<tr><td><span class="key">Matter overlap</span><span class="flag fixed">Derived</span></td><td>C₁₂(R) = ∫ p₁(x)p₂(x−R) d³x · ∫ C₁₂(R) d³R = 1. A positive 1/R tail extending to infinity violates this normalization.</td></tr>
+<tr><td><span class="key">Collapse limit</span><span class="flag fixed">Derived</span></td><td>For a fixed distribution of candidate offsets with finite first moment, T13’s additive local rule also rules out a nonzero 1/R² mean shift to infinity over a fixed solid angle.</td></tr>
+<tr><td><span class="key">Response overlap</span><span class="flag choice">Choice</span></td><td>Let a unit source spread isotropically over spheres in M₃. For each packet convolve its density with 1/(4πr²) to get a scalar A, or with r̂/(4πr²) to get an outward vector D. Each response has units m⁻².</td></tr>
+<tr><td><span class="key">One distance function</span><span class="flag fixed">Derived</span></td><td>H(R) = ∫ C₁₂(u)/|R−u| d³u<br>∫ A₁(x)A₂(x−R)d³x = (π/16) H(R)<br>∫ D₁(x)·D₂(x−R)d³x = H(R)/(4π)</td></tr>
+<tr><td><span class="key">Same Gaussian packets</span><span class="flag fixed">Derived</span></td><td>For p ∝ exp(−r²/b²), H(R) = erf[R/(√2 b)]/R. At R = 0, H = √(2/π)/b and H′ = 0. At large R, −H′ approaches 1/R².</td></tr>
+<tr><td><span class="key">Electrostatic energy</span><span class="flag input">Input</span></td><td>With the positive quadratic response of Document 05, U<sub>E</sub> = q₁q₂ H/(4πβ<sub>E</sub>). In SI vacuum units β<sub>E</sub> = ε₀. Count this cross term once. U5 fixes the charge unit. The electromagnetic scale requires its own calibration.</td></tr>
+<tr><td><span class="key">Gravitational odds</span><span class="flag choice">Choice</span></td><td>Test w = 1 + ℓ H with ℓ &gt; 0 a length. Outcomes nearer the other center gain weight. This modifies T13’s response while retaining its single collapse. A newton-valued force requires a time and momentum rule.</td></tr>
+</tbody></table>
+<details class="proof"><summary>Proof of the limit and of the shared radial function</summary><table class="obj"><thead><tr><th scope="col">Checks</th><th scope="col">Bounded, integrable profiles and isolated boundary</th></tr></thead><tbody>
+<tr><td><span class="key">T13 · baseline</span><span class="flag input">Input</span></td><td>Let X have the normalized admitted weights before the spatial correction, mean x̄. For one moving source keep the set of candidates and weights fixed. Use w = 1 + η C₁₂(R−X), η ≥ 0 in m³.</td></tr>
+<tr><td><span class="key">Integrated bound</span><span class="flag fixed">Derived</span></td><td>Δ(R) = η ⟨(X−x̄) C₁₂(R−X)⟩ / ⟨w⟩. Since ⟨w⟩ ≥ 1, integrate the norm and interchange the positive integrals to obtain ∫|Δ|d³R ≤ η ⟨|X−x̄|⟩. A 1/R² shift over every direction on [a,b] with coefficient at least k requires 4πk(b−a) ≤ η ⟨|X−x̄|⟩.</td></tr>
+<tr><td><span class="key">Scalar integral</span><span class="flag fixed">Derived</span></td><td>For a displacement r, ∫ d³x/(|x|² |x−r|²) = π³/|r|. Combine the denominators with t ∈ [0,1], translate x and use ∫ d³x/(|x|²+s²)² = π²/s with s = |r|√[t(1−t)]. Divide by (4π)² and average over both source positions.</td></tr>
+<tr><td><span class="key">Vector integral</span><span class="flag fixed">Derived</span></td><td>D = −∇[p ∗ (1/4πr)] with ∇·D = p. Integration by parts gives H/(4π) for the cross term. The scalar and vector constants have ratio π²/4. It is a normalization ratio, independent of physical force strengths.</td></tr>
+<tr><td><span class="key">Direct bridge</span><span class="flag fixed">Derived</span></td><td>−Δ<sub>R</sub> H = 4π C₁₂. For spherical overlap, −H′(R) = 4π∫₀<sup>R</sup> u² C₁₂(u) du / R². All the enclosed overlap contributes.</td></tr>
+<tr><td><span class="key">Scope</span><span class="flag input">Input</span></td><td>For correlated charges evaluate the product on the joint state before averaging. Two equally probable assignments (+e,−e) and (−e,+e) have zero separate means and pair product −e².</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>From a center shift to an acceleration · conditional test</summary><table class="obj"><thead><tr><th scope="col">One joint update</th><th scope="col">Spherical exterior · masses m₁, m₂ · M = m₁+m₂</th></tr></thead><tbody>
+<tr><td><span class="key">Offsets</span><span class="flag choice">Choice</span></td><td>At a free prediction with R = x₂−x₁ choose Y = d n̂ isotropically. Move center 1 by m₂Y/M and center 2 by −m₁Y/M. The center of mass stays fixed. At rest choose d ≤ C Δt.</td></tr>
+<tr><td><span class="key">Exact exterior</span><span class="flag fixed">Derived</span></td><td>Outside the support of a spherical C₁₂ by more than d, w = 1 + ℓ/|R−Y|. Angular averaging gives ⟨w⟩ = 1+ℓ/R and ⟨Yw⟩ = R̂ ℓd²/(3R²). Thus the relative inward shift is ℓd²/[3R(R+ℓ)].</td></tr>
+<tr><td><span class="key">Acceleration</span><span class="flag choice">Choice</span></td><td>If these offsets correct the next free center prediction at each time step Δt, divide the shift by Δt². Matching the distant Newtonian relative acceleration requires ℓd²/(3Δt²) = G<sub>N</sub>M.</td></tr>
+<tr><td><span class="key">Selection</span><span class="flag openq">Not yet understood</span></td><td>Derive d, Δt and ℓ, including mass scaling. The calculation assumes every direction has the stated base weight after energy checks. A direction-dependent energy veto changes the result. A common translation of both centers cannot do this job.</td></tr>
+</tbody></table>
+</details><h2 id="tension">5. What makes a color link cost energy?</h2><p class="quick">A local Gaussian overlap dies away as two quarks separate. By itself it cannot store an ever-growing amount of energy. The following trial lets the connecting wave change shape and strength.</p><table class="obj"><thead><tr><th scope="col">Connected sector</th><th scope="col">No pair creation in this calculation</th></tr></thead><tbody>
+<tr><td><span class="key">Test geometry</span><span class="flag choice">Choice</span></td><td>Hold two opposite sources a distance R apart in M₃. Track one reduced scalar flux D from one source to the other. Every transverse plane between the end sheets carries the same nonzero flux Φ.</td></tr>
+<tr><td><span class="key">Transport premise</span><span class="flag choice">Choice</span></td><td>This replaces a full color connection by a conserved projection. A general noncommuting field need not preserve it. It must be justified before applying the bound to physical quarks.</td></tr>
+<tr><td><span class="key">Geometric cost</span><span class="flag fixed">Derived</span></td><td>For a dimensionless response ψ(x,ξ) define χ(x) = Σₐ ‖Tₐψ‖²<sub>K</sub>. With the color metric of §2.3, χ = R<sub>C</sub>² ‖∇<sub>C</sub>ψ‖²<sub>K</sub>. A color constant has χ = 0. A normalized adjoint wave gives χ = 3 times its local squared amplitude.</td></tr>
+<tr><td><span class="key">Crucial choice</span><span class="flag choice">Choice</span></td><td>Set the coefficient for carrying flux to κχ with no constant term. Take κ, A &gt; 0. Carrying flux requires an excited color profile. Where χ = 0 require D = 0.</td></tr>
+<tr><td><span class="key">Trial energy density</span><span class="flag choice">Choice</span></td><td>e = |D|²/(2κχ) + Aχ/(2R<sub>C</sub>²) + (A/2) ‖∇ₓψ‖²<sub>K</sub><br>For dimensionless Φ, [D] = m⁻², [κ] = (J·m)⁻¹, [A] = J/m. Integrate e over space.</td></tr>
+<tr><td><span class="key">Any cross section</span><span class="flag fixed">Derived</span></td><td>The first two terms sum to at least c|D|, where c = √(A/κ)/R<sub>C</sub>. Each slice obeys ∫|D| d²x ≥ |Φ|. Integrating all slices gives the bound below. Here c is an energy per length, distinct from speed C.</td></tr>
+</tbody></table>
+<div class="math">E<sub>connected</sub>(R) ≥ σ R &emsp; σ = |Φ| √(A/κ) / R<sub>C</sub></div><p class="quick">The lower bound survives widening, bending or splitting the flux. No fixed tube radius was used. The argument depends on two premises, conserved flux and a vanishing response coefficient in the unexcited region.</p><table class="obj"><thead><tr><th scope="col">Try to break the result</th><th scope="col">Constraints on any common overlap rule</th></tr></thead><tbody>
+<tr><td><span class="key">Allow a constant</span><span class="flag fail">Fails this test</span></td><td>If β = β₀ + κχ with β₀ &gt; 0, a diffuse Coulomb field between smooth endpoints at ψ = 0 costs bounded energy as R grows. The linear lower bound then fails.</td></tr>
+<tr><td><span class="key">Give electricity the same law</span><span class="flag fail">Fails this test</span></td><td>If isolated electric flux also requires an excitation with the same two positive costs, it too acquires a linear separation cost. A successful model must explain why empty space supports an electric response.</td></tr>
+<tr><td><span class="key">Granularity check</span><span class="flag fixed">Derived</span></td><td>With fixed ∫χ d³x = Mχ, Cauchy–Schwarz gives E ≥ Φ²R²/(2κ Mχ). A linear branch requires an aggregate response whose integrated χ can grow. One fixed-amplitude harmonic cannot be assumed to supply it.</td></tr>
+<tr><td><span class="key">Color and the vacuum</span><span class="flag openq">Not yet understood</span></td><td>The adjoint carries zero triality. It contributes to χ but cannot by itself neutralize a quark. Derive the projected flux, the absence of a background term and the freely changing response from one carrier theory. Check the short-distance gluon dynamics too.</td></tr>
+</tbody></table>
+<details class="proof"><summary>Can the projected flux survive color rotations?</summary><table class="obj"><thead><tr><th scope="col">Transport test</th><th scope="col">Sufficient condition in a covariant description</th></tr></thead><tbody>
+<tr><td><span class="key">Source law</span><span class="flag choice">Choice</span></td><td>Assume a covariant divergence law ∇ᴬ·D = ρ in a common color bundle with invariant norm. Take a unit adjoint direction X and a signed axial coordinate f clipped at ±R/2. Assume the two end sheets have projected integrated charges ±Φ.</td></tr>
+<tr><td><span class="key">Test the law</span><span class="flag fixed">Derived</span></td><td>Covariant integration by parts bounds |∫⟨fX,ρ⟩| by sup‖∇ᴬ(fX)‖ ∫|D|. The left side equals |Φ|R. Because X is unit, ⟨X,∇ᴬX⟩ = 0.</td></tr>
+<tr><td><span class="key">Quantitative condition</span><span class="flag fixed">Derived</span></td><td>If sup‖∇ᴬX‖ ≤ k/R on the flux support, the same local cost gives E ≥ σR/√(1+k²/4). A parallel X recovers the scalar result.</td></tr>
+<tr><td><span class="key">Back to the geometry</span><span class="flag openq">Not yet understood</span></td><td>Compare X around different paths. General color transport need not admit such a direction. The test is sufficient and assumes a classical source description. A quantum singlet has zero one-point color charge.</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>A matching construction and the role of the color radius</summary><table class="obj"><thead><tr><th scope="col">Fixed adjoint</th><th scope="col">Sharp leading term within this reduced model</th></tr></thead><tbody>
+<tr><td><span class="key">Allowed wave</span><span class="flag choice">Choice</span></td><td>Take ψ = uY₈/√3 with u ≥ 0, one normalized adjoint coefficient Y₈, n = j = 0 and triality zero. Then χ = u² and the spatial cost is α|∇u|² with α = A/6. The internal adjoint index must be transported consistently.</td></tr>
+<tr><td><span class="key">Flux-free tail</span><span class="flag fixed">Derived</span></td><td>Where D = 0, variation of u gives (−Δ₃ + ξ⁻²)u = 0, ξ = √(2α/A) R<sub>C</sub> = R<sub>C</sub>/√3. This is a static response length in this sector. It coincides with C/Ω for the D1 adjoint harmonic.</td></tr>
+<tr><td><span class="key">Trial geometry</span><span class="flag choice">Choice</span></td><td>Take axial distance z ∈ [0,R], transverse position r, y = r/w(z). Use f(y) = exp(−|y|²/2)/√π. Its squared integral, second moment and integrated squared gradient on the plane are all one.</td></tr>
+<tr><td><span class="key">Divergence check</span><span class="flag fixed">Derived</span></td><td>Set D<sub>z</sub> = Φ f²/w² and D<sub>⊥</sub> = w′y D<sub>z</sub>. Then ∇·D = 0 in the slab and ∫D<sub>z</sub> d²r = Φ. Choose u² = |D<sub>z</sub>|/(κc). The flux is a trial in a minimization over all divergence-compatible fields.</td></tr>
+<tr><td><span class="key">Fixed ends</span><span class="flag fixed">Derived</span></td><td>Choose w² = w₀² + 2ξ min(z,R−z). The end sheets have the same fixed Gaussian width w₀. Outside the slab set D = 0 and taper u at bounded energy cost. The middle width grows like √R.</td></tr>
+<tr><td><span class="key">Upper estimate</span><span class="flag fixed">Derived</span></td><td>Above σR the transverse flux costs (σ/2)∫w′²dz. The spatial gradient costs α|Φ|/(κc) ∫(1+w′²)/w² dz. Using ∫w′²dz = ξ log(1+ξR/w₀²), ∫dz/w² = log(1+ξR/w₀²)/ξ and ∫w′²dz/w² ≤ ξ/w₀² gives E ≤ σR + σξ log(1+ξR/w₀²) + O(1).</td></tr>
+<tr><td><span class="key">Consequence</span><span class="flag fixed">Derived</span></td><td>The minimum divided by R tends to σ for these end sheets. The result neither fixes a tube radius nor ensures convergence of the force derivative.</td></tr>
+<tr><td><span class="key">Higher harmonics</span><span class="flag fail">Fails this test</span></td><td>A neutral (m,m) scalar has Casimir m(m+2). At fixed χ the spatial gradient cost for one such harmonic falls like 1/[m(m+2)]. The leading lower bound survives. The adjoint length and the correction below require a spectral restriction.</td></tr>
+</tbody></table>
+</details><details class="proof"><summary>Stronger check · the logarithmic term in the fixed adjoint sector</summary><table class="obj"><thead><tr><th scope="col">Dual lower bound</th><th scope="col">Same Gaussian end sheets, all space and exactly the three stated costs</th></tr></thead><tbody>
+<tr><td><span class="key">Claim</span><span class="flag fixed">Derived</span></td><td>For the infimum in this reduced sector, E = σ[R + ξ log(R/ξ)] + O(1) as R → ∞. Keep finite energy and the divergence constraint. Take positive Φ by orienting the axis.</td></tr>
+<tr><td><span class="key">Test function</span><span class="flag fixed">Derived</span></td><td>Put d = √(2α/κ) = cξ. For distances rᵢ from the two centers take tᵢ = √(rᵢ² + ℓ²), ℓ ≥ 4ξ, S = 1/t₁ + 1/t₂, W = r<sub>⊥</sub> S. Set φ = [c(t₁−t₂) + d log(t₁/t₂)]/2.</td></tr>
+<tr><td><span class="key">Gradient bound</span><span class="flag fixed">Derived</span></td><td>Use |∇tᵢ|² = 1−ℓ²/tᵢ² and |∇t₁+∇t₂|² ≥ |W|². Expanding gives |∇φ|²−c² ≤ −c²|W|²/4 + cd S − (c²ℓ²−d²)S²/4.</td></tr>
+<tr><td><span class="key">Transverse square</span><span class="flag fixed">Derived</span></td><td>Let m = κc²/8, b = √(αm), L = b/m = 2ξ and V = (1−LS)W. Since 0 ≤ LS ≤ 1, div<sub>⊥</sub> V ≥ 2S − S|W|² − 2LS² and m(|W|²−|V|²) ≥ bS|W|².</td></tr>
+<tr><td><span class="key">Integrate</span><span class="flag fixed">Derived</span></td><td>Expand ∫α|∇u+(b/α)Vu|² ≥ 0. It gives ∫(α|∇u|²+m|W|²u²) ≥ ∫(2bS−2bLS²)u². Use smooth truncations at infinity.</td></tr>
+<tr><td><span class="key">Combine</span><span class="flag fixed">Derived</span></td><td>Complete the D square against ∇φ. Since 2b = κcd/2 and κ(c²ℓ²−d²)/8 ≥ 2bL, the last two bounds imply E ≥ ∫D·∇φ. The source sheets give Φ times the difference of their mean φ values.</td></tr>
+<tr><td><span class="key">Endpoint error</span><span class="flag fixed">Derived</span></td><td>The gradient of φ is uniformly bounded. Replacing each sheet by its center changes the result by O(1), since the first transverse moment is fixed. The difference at the centers is cR + d log(R/ℓ) + O(1). The preceding upper estimate has the same coefficients.</td></tr>
+<tr><td><span class="key">Scope</span><span class="flag openq">Not yet understood</span></td><td>This is an analytic calculation for a reduced variational model. Its assumptions have not been derived from the non-Abelian field equations or verified in Lean.</td></tr>
+</tbody></table>
+</details><h2 id="break">6. What forms when the link breaks?</h2><div class="math">Q Q̄ &nbsp; → &nbsp; (Q q̄) + (q Q̄)</div><p class="quick">The stretched configuration can become more expensive than two color-neutral mesons. A new light pair supplies the two missing partners. A threshold calculation alone gives neither a creation point nor a time of breakup. <a href="#refs">[1]</a></p><table class="obj"><thead><tr><th scope="col">Reconstruct both sides</th><th scope="col">Example with fixed heavy sources Q and Q̄</th></tr></thead><tbody>
+<tr><td><span class="key">Flavor example</span><span class="flag choice">Choice</span></td><td>Give Q the bottom winding −1. With q = u the final pairs carry −1−2 = −3 and 2+1 = +3, or −e and +e. With d or s the two charges are zero. Each color pair uses δᵢⱼ/√3.</td></tr>
+<tr><td><span class="key">Geometric permission</span><span class="flag fixed">Derived</span></td><td>The new q and q̄ have opposite windings and trialities. Each 3 ⊗ 3̄ contains a singlet. With singlet Q Q̄ and singlet q q̄, the normalized color overlap with the two rearranged singlets is 1/3.</td></tr>
+<tr><td><span class="key">Why 1/3</span><span class="flag fixed">Derived</span></td><td>In a common frame contract δᵢⱼδₖₗ/3 with δᵢₗδₖⱼ/3. Three terms survive out of nine. This is a four-constituent recoupling after the pair exists. It gives no pair-creation probability.</td></tr>
+<tr><td><span class="key">Energy comparison</span><span class="flag input">Input</span></td><td>In the same reference convention compare E<sub>c</sub>(R) with T<sub>q</sub>(R) = E<sub>Qq̄</sub> + E<sub>qQ̄</sub> + U<sub>res</sub>(R). Include any external work, recoil and permitted spin and orbital channels. A bare cost 2m<sub>q</sub>C² misses the change in binding.</td></tr>
+<tr><td><span class="key">Threshold</span><span class="flag fixed">Derived</span></td><td>For a local linear fit E<sub>c</sub> = E<sub>end</sub>+σR and flat T, R<sub>b</sub> = (T−E<sub>end</sub>)/σ. For a curved branch solve E<sub>c</sub>(R) = T(R). With an asymptotic linear bound and a finite allowed threshold, the connected state eventually costs more.</td></tr>
+<tr><td><span class="key">Actual transition</span><span class="flag openq">Not yet understood</span></td><td>Compute g<sub>q</sub>(R) = ⟨two mesons|V<sub>pair</sub>|connected⟩ in an orthonormal basis. A fixed-slot operator that preserves constituent number gives zero between two and four matter slots. Include pair-changing dynamics and energy-conserving final states.</td></tr>
+</tbody></table>
+<h3>Two thresholds in a lattice calculation</h3><p class="quick">Move the sources apart. The rising line is the unbroken configuration. Two horizontal levels allow a light or strange pair. The solid curves show the energy levels when those configurations mix.</p><div class="lab" id="string-test">
+<div class="cap">Static sources &nbsp;·&nbsp; Numerical comparison [1]</div>
+<div class="line"><label for="r">Separation in femtometers</label><output for="r" id="dist">1.224 fm</output></div>
+<input type="range" min="0.707" max="1.606" step="0.001" value="1.224" id="r">
+<div class="btnset"><button type="button" data-r="0.800">Short link</button><button type="button" data-r="1.224">Light pair</button><button type="button" data-r="1.293">Strange pair</button><button type="button" data-r="1.550">Separated</button></div>
+<div class="line"><label><input id="mix" type="checkbox" checked> Mix channels</label><label><input type="checkbox" checked id="third"> Include strange</label></div>
+<svg viewBox="0 0 520 273" id="plot" aria-labelledby="plot-name plot-desc" role="img"><title id="plot-name">Energies across the two string-breaking thresholds</title><desc id="plot-desc">The lower eigenvalue approaches the energy of two separated mesons. Turn off mixing to show the crossings.</desc><g id="grid"></g><g id="curves"></g><g id="probe"></g></svg>
+<div class="legend"><span>Lowest</span><span>Second</span><span>Third</span><span>Unmixed</span></div>
+<div id="scores" class="values"><div>Connected<b id="cprob">—</b></div><div>Light pair<b id="lprob">—</b></div><div>Strange pair<b id="sprob">—</b></div></div>
+<div id="sstate" role="status">Components of the lowest energy state in the fitted basis.</div>
+<p class="caption">Vertical scale in lattice energy units. The weights describe the static state. They do not give the probability of pair production in a collision.</p>
+</div>
+<details class="proof"><summary>Reproduce the plot and distinguish data from predictions</summary><table class="obj"><thead><tr><th scope="col">External comparison [1]</th><th scope="col">Bulava et al. · lattice units · equations 4.1–4.4</th></tr></thead><tbody>
+<tr><td><span class="key">Published fit</span><span class="flag input">Input</span></td><td>Use x = R/a and dimensionless energies. a = 0.06426 fm. Matrix rows are (V, g₁, g₂), (g₁, T₁, 0), (g₂, 0, T₂) with V = −0.434 + 0.0229x, T₁ = 0.0019, T₂ = 0.0262, g₁ = 0.0154 and g₂ = 0.0080.</td></tr>
+<tr><td><span class="key">Rounded coefficients</span><span class="flag fixed">Derived</span></td><td>The diagonal crossings give R₁ ≈ 1.223 fm and R₂ ≈ 1.291 fm. With the unrounded fit the authors report 1.224 ± 0.015 fm and 1.293 ± 0.016 fm. These are specific to a simulation with pion mass about 280 MeV in natural units.</td></tr>
+<tr><td><span class="key">What the slope reads</span><span class="flag fixed">Derived</span></td><td>For a normalized nondegenerate eigenstate, ∂E/∂V = |c<sub>connected</sub>|². With constant thresholds and mixings only V varies. This ratio gives the slope relative to the unmixed line. It is a basis weight in the fitted model.</td></tr>
+<tr><td><span class="key">Control</span><span class="flag choice">Choice</span></td><td>Switching off mixing tests what the crossing alone does. The lower envelope changes branches. An initially connected state then stays connected under this diagonal Hamiltonian.</td></tr>
+<tr><td><span class="key">Independent prediction</span><span class="flag openq">Not yet understood</span></td><td>Use the model to compute both thresholds, the absolute tension and the mixings before comparison. The imported fit illustrates the test and supplies none of these predictions.</td></tr>
+</tbody></table>
+</details><h2 id="range">7. What remains between two singlets?</h2><table class="obj"><thead><tr><th scope="col">Three distances</th><th scope="col">They answer different questions</th></tr></thead><tbody>
+<tr><td><span class="key">Stretch a link</span><span class="flag fixed">Derived</span></td><td>σ measures the asymptotic energy per length on a connected branch. The bound in §5 does not predict at what separation the state changes.</td></tr>
+<tr><td><span class="key">Create a pair</span><span class="flag fixed">Derived</span></td><td>R<sub>b</sub> compares complete levels. Above crossing let Δ = E<sub>c</sub> − T &gt; 0 and δ = T − E₋. For two coupled levels δ(Δ+δ) = |g|².</td></tr>
+<tr><td><span class="key">Constant mixing</span><span class="flag fail">Fails this test</span></td><td>If E<sub>c</sub> is linear and g constant far beyond the crossing, E₋ − T ≈ −|g|²/(σR). Its force has a 1/R² tail. Even a plateau in energy cannot prove a short range. The local fit in §6 cannot be extrapolated to infer this tail.</td></tr>
+<tr><td><span class="key">A possible decay mechanism</span><span class="flag choice">Choice</span></td><td>Divide the link into N sections of length ℓ. Suppose each unchanged section has overlap η between connected and separated patterns, |η| &lt; 1. A local conversion at one section then contributes its amplitude times η<sup>N−1</sup>.</td></tr>
+<tr><td><span class="key">Sum all locations</span><span class="flag fixed">Derived</span></td><td>If every local amplitude is bounded by v in energy units, then |g| ≤ Nv|η|<sup>N−1</sup> for a common final state. Hence δ ≤ N²v²|η|<sup>2N−2</sup>/Δ. The direct energy correction is exponentially suppressed under this factorization. A multistep transition could evade it.</td></tr>
+<tr><td><span class="key">Separate singlets</span><span class="flag fixed">Derived</span></td><td>The residual force depends on the lightest mode both can exchange and on the permitted intermediate states. In low-energy nuclear physics the long-distance comparison is one-pion exchange. A pion is itself a color-singlet quark–antiquark state. <a href="#refs">[3]</a></td></tr>
+<tr><td><span class="key">Next physical test</span><span class="flag openq">Not yet understood</span></td><td>Reconstruct the lightest allowed spin-zero color singlet, its coupling to two nucleons and the interaction in distinct spin channels. Compare with one observable held out of calibration.</td></tr>
+</tbody></table>
+<details class="proof"><summary>Generalize the earlier six-quark calculation to any shape</summary><table class="obj"><thead><tr><th scope="col">Two qqq singlets</th><th scope="col">Fixed sites and one common color frame</th></tr></thead><tbody>
+<tr><td><span class="key">Pair operator</span><span class="flag input">Input</span></td><td>Kᵢⱼ = Σₐ TᵃᵢTᵃⱼ with tr(TᵃTᵇ) = δᵃᵇ/2. In q q̄ the singlet and octet factors are −4/3 and +1/6. In a qqq singlet each qq factor is −2/3. A sign is still needed for the energy coefficient.</td></tr>
+<tr><td><span class="key">Exact cancellation</span><span class="flag fixed">Derived</span></td><td>Let |0⟩ be the product of two ε/√6 singlets. Hₓ = Σ hᵢⱼ Kᵢⱼ across the groups. With P = I − uuᵀ/3, u = (1,1,1)ᵀ, ⟨0|Hₓ|0⟩ = 0 and v² = ‖Hₓ|0⟩‖² = ½‖PhP‖²<sub>F</sub>.</td></tr>
+<tr><td><span class="key">Derivation</span><span class="flag fixed">Derived</span></td><td>Within either singlet, ⟨TᵃᵢTᵇₖ⟩ = δᵃᵇPᵢₖ/4 by symmetry, the single-site trace and zero total color. The product of the two correlations gives 8/16. All hᵢⱼ = aᵢ + bⱼ cancel, even if unequal.</td></tr>
+<tr><td><span class="key">Beyond triangles</span><span class="flag fixed">Derived</span></td><td>Shift the two isolated singlet energies to zero. For v &gt; 0 compress to |0⟩ and Hₓ|0⟩/v. With second diagonal d the variational minimum obeys E<sub>min</sub> ≤ [d−√(d²+4v²)]/2 &lt; 0. Lower energy by itself does not fix the sign of its derivative.</td></tr>
+<tr><td><span class="key">Gap test</span><span class="flag fixed">Derived</span></td><td>If every orthogonal state in the same total singlet block costs at least Δ &gt; 0 after compression to the complement, eliminating that block gives −v²/Δ ≤ E<sub>min</sub> &lt; 0. An independently derived v ∝ exp(−R/ξ)/R then bounds the shift by a constant times exp(−2R/ξ)/R².</td></tr>
+<tr><td><span class="key">Unscreened control</span><span class="flag fixed">Derived</span></td><td>Try h = k/r for every pair with k &gt; 0. For parallel matched equilateral triangles of side a, v = k[1/R−1/√(R²+a²)], d = 3k[1/a−1/√(R²+a²)]. The earlier closed two-state block gives E₋ ∼ −ka⁵/(12R⁶) for large R. Singlet cancellation alone can leave a power law.</td></tr>
+<tr><td><span class="key">Electrostatic control</span><span class="flag input">Input</span></td><td>At fixed sites and charges, electricity shifts all color branches equally. In uud the equal-distance pair factors add to (4−2−2)/9 = 0. This cancels one pair energy sum. It does not cancel individual forces or the external charge +e.</td></tr>
+</tbody></table>
+</details><h2 id="checks">8. Tests for particle reconstruction</h2><table class="obj"><thead><tr><th scope="col">Read across the same state</th><th scope="col">What would change the conclusion?</th></tr></thead><tbody>
+<tr><td><span class="key">d ↔ u and e⁻ ↔ ν</span><span class="flag fixed">Derived</span></td><td>The three-unit winding step, the spin overlap and the preserved copy labels must work at both endpoints. A constant field on the charge circle gives zero for the charged transition.</td></tr>
+<tr><td><span class="key">One scalar per carrier</span><span class="flag fail">Fails this test</span></td><td>The photon and Z cannot be distinguished by their charge and color alone. The simple axial W and Z comparison reverses their observed order. A gap and a neutral eigenvector need a common derivation.</td></tr>
+<tr><td><span class="key">d and s thresholds</span><span class="flag fixed">Derived</span></td><td>The current free scalar D1 makes d, s and b degenerate. A color Hamiltonian blind to these copies cannot split d and s screening thresholds either. A measured splitting tests the generation and binding operators together.</td></tr>
+<tr><td><span class="key">Independent range test</span><span class="flag choice">Choice</span></td><td>If the lowest charged scalar and neutral adjoint responses both use D1, ξ<sub>color</sub>/ξ<sub>charged</sub> = √3 R<sub>C</sub>/R<sub>E</sub>. This compares two candidate static kernels. It is not a W-to-pion mass ratio.</td></tr>
+<tr><td><span class="key">Decisive geometric test</span><span class="flag openq">Not yet understood</span></td><td>Compute the response of the same empty state to an electric perturbation and to a transported color perturbation. A positive constant response in both sectors defeats the separation argument in §5.</td></tr>
+<tr><td><span class="key">Prediction boundary</span><span class="flag openq">Not yet understood</span></td><td>Determine the active profiles, vacuum law, energy calibration, pair-creation matrix element and allowed outcomes before fitting a particle. Keep one mass splitting, one transition rate and one separation curve independent.</td></tr>
+</tbody></table>
+<p class="quick"><b>Working rule.</b> Give each interaction a specific operation on the complete wave. The weak step can select a partner on spin space, but it must also transfer electric winding. The observed range depends on which modes can carry that change through space.</p><h3 id="sources">Sources and calculations</h3><div id="refs" class="refs"><p><b>Project inputs</b> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">Geometry</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html">Charge</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html">Spin</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html">Color</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Bosons-and-the-Higgs.html">Bosons and the Higgs</a></p><p>Saved project notes · T13 Gravity, lines 29–85 · T14 Electromagnetic, 17–62 · T15 Weak, 15–50 · T16 Strong, 34–57 · Documents 05–07 · up, down and bottom quark specifications · Particle Reconstruction template §§3, 7–8. The spin one-form vertex and color energy functional are proposals explored here.</p><p>[1] <a href="https://arxiv.org/pdf/1902.04006#page=7">Bulava et al., String breaking by light and strange quarks in QCD</a>, §§3–4. The plot uses the rounded fit, not individual lattice measurements.</p><p>[2] Particle Data Group (2024) · <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-standard-model.pdf">Electroweak model</a> · <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf">Quantum chromodynamics</a>.</p><p>[3] <a href="https://doi.org/10.1007/s00601-024-01918-0">Chiral Symmetry and Nuclear Interactions</a> · <a href="https://farside.ph.utexas.edu/teaching/em/lectures/node56.html">Electrostatic energy</a> · <a href="https://arxiv.org/abs/2605.05406">Hodge Laplacian on 1-forms of homogeneous 3-spheres</a>.</p></div><div class="check"><b>Reproduce the checks</b><p>Python 3 with NumPy. Tests the spin blocks, charged step, two spatial overlaps, color bound, singlet cancellation and three-level spectrum. These are algebraic and numerical checks. The physical premises remain separate.</p><button type="button" id="getfile">Save verification script</button></div><details class="proof"><summary>View the verification code</summary><pre id="code">&quot;&quot;&quot;Run with Python 3 and NumPy. All dimensional checks use scaled variables.
+No model parameter is inferred here. Assertions compare algebra, integrals and spectra.
+&quot;&quot;&quot;
+import itertools as it
+import math as m
+import numpy as np
+
+def check(a,b,eps=3e-11):
+    np.testing.assert_allclose(a,b,atol=eps,rtol=eps)
+
+# Couple coefficient spin 1/2 and one-form spin 1 independently.
+def spin(j):
+    w=np.arange(-j,j+1)
+    up=np.diag(np.sqrt((j-w[:-1])*(j+w[:-1]+1)),-1)
+    return [(up+up.T)/2,(up-up.T)/(2j),np.diag(w)]
+J,S=spin(.5),spin(1)
+K=[np.kron(a,np.eye(3))+np.kron(np.eye(2),b) for a,b in zip(J,S)]
+curl=np.eye(6)+sum(np.kron(a,b) for a,b in zip(J,S))
+lap=(sum(a@a for a in K)+.75*np.eye(6))/2
+axis=np.kron(np.eye(2),np.diag([0,1,0]))
+for w in (-1,1):
+    block=np.flatnonzero(np.isclose(2*K[2].diagonal(),w))
+    assert len(block)==2
+    restricted=lambda A:A[np.ix_(block,block)]
+    check(np.linalg.eigvalsh(restricted(lap)),[.75,2.25])
+    B=restricted(curl)/1.5
+    E=np.eye(2)-B
+    M=B@restricted(axis)@E
+    check(np.linalg.norm(M),m.sqrt(2)/3)
+    A=3*M/m.sqrt(2)
+    check(A@A,0)
+    check(A@A.conj().T,B)
+    check(A.conj().T@A,E)
+    check(A@A.conj().T-A.conj().T@A,B-E)
+    check(restricted(lap),.75*E+2.25*B)
+theta=np.arange(101)*2*m.pi/101
+for n in range(-10,11):
+    for d in [-3,0,3,6]:
+        a=np.exp(1j*n*theta)
+        check(np.vdot(np.exp(1j*(n+d)*theta),a*np.exp(3j*theta))/len(a),float(d==3))
+for b,c in it.product([.35,1.,2.4],repeat=2):
+    u=np.array([1/m.sqrt(b),-1/m.sqrt(c)])
+    check(np.linalg.eigvalsh(np.outer(u,u)/4),[0,(1/b+1/c)/4])
+print(&quot;Spin and weak checks passed. Raw overlap with fitted copy&quot;,m.sqrt(2)*.974330/3)
+
+# Independently integrate radial overlaps of two unit Gaussian sources at coincidence.
+# D(r) = enclosed mass/(4 pi r^2). For A, angular integration gives
+# A(r) = Dawson(r)/(2 pi r). Compute Dawson&#x27;s integral by quadrature.
+def quad(n,a,b):
+    z,w=np.polynomial.legendre.leggauss(n)
+    return a+(z+1)*(b-a)/2,w*(b-a)/2
+pi=m.pi
+r,w=quad(180,0,16)
+t,a=quad(160,0,1)
+A=(np.exp(-np.outer(r*r,1-t*t))@a)/(2*pi)
+D=(np.array([m.erf(x) for x in r])-2*r*np.exp(-r*r)/m.sqrt(pi))/(4*pi*r*r)
+# r&gt;16 asymptotic tail. Dawson(r) ~ (1+1/(2r^2)+3/(4r^4)+...)/(2r).
+coeff=[1.]
+for k in range(1,9):coeff.append(coeff[-1]*(2*k-1)/2)
+tail=sum(x/(2*i+1)/16**(2*i+1) for i,x in enumerate(np.convolve(coeff,coeff)))/(4*pi)
+av=4*pi*w@((r*A)**2)+tail
+dv=4*pi*w@((r*D)**2)+1/(4*pi*16)
+h0=m.sqrt(2/pi)
+check(av,pi*h0/16,3e-9)
+check(dv,h0/(4*pi),3e-9)
+z,w=quad(200,-1,1)
+for R in [1.1,2,5,20]:
+    t=1+0.7/np.sqrt(R*R+1-2*R*z)
+    check((w*z)@t/(w@t),.7/(3*R*(R+.7)))
+print(&quot;Spatial checks passed. Scalar and vector overlap at b=1&quot;,av,dv)
+
+# Tension, the widening trial and the sharper dual bound.
+rng=np.random.default_rng(1932)
+v=lambda:10**rng.uniform(-2,2,20000)
+kap,c,alpha,u,F=v(),v(),v(),v(),v()
+check(F**2/(2*kap*u*u)+kap*c*c*u*u/2,c*F+.5*(F/(np.sqrt(kap)*u)-np.sqrt(kap)*c*u)**2)
+d=np.sqrt(2*alpha/kap)
+ell=4*d/c
+R=ell*v()
+rho=ell*v()
+z=R*rng.uniform(-.5,1.5,len(R))
+t1=np.sqrt(rho*rho+z*z+ell*ell)
+t2=np.sqrt(rho*rho+(z-R)**2+ell*ell)
+S=1/t1+1/t2
+m0=kap*c*c/8
+b=np.sqrt(m0*alpha)
+L=b/m0
+V=(1-L*S)*rho*S
+div=2*(1-L*S)*S-(1-2*L*S)*rho**2*(t1**-3+t2**-3)
+p1,p2=(c+d/t1)/(2*t1),(c+d/t2)/(2*t2)
+grad2=((p1-p2)*rho)**2+(p1*z-p2*(z-R))**2
+res=(kap*(c*c-grad2)/2+b*div-m0*V*V)/(kap*c*c)
+assert res.min()&gt;-3e-13
+for R in [1.,5.,40.]:
+    z,w=quad(128,0,R/2)
+    xi=.8
+    area=1+2*xi*z
+    check(2*w@(xi**2/area),xi*m.log(1+xi*R))
+    check(2*w@(1/area),m.log(1+xi*R)/xi)
+    check(2*w@(xi**2/area**2),xi*(1-1/(1+xi*R)))
+print(&quot;Color variational checks passed. Sampled dual inequalities&quot;,len(res))
+
+# The color contraction for two different pairings of four slots.
+I=np.eye(3)
+check(np.sum(np.einsum(&#x27;ij,kl-&gt;ijkl&#x27;,I,I)*np.einsum(&#x27;il,kj-&gt;ijkl&#x27;,I,I))/9,1/3)
+def phase(q):
+    if len(set(q))&lt;3:return 0.
+    return (1 if q in [(0,1,2),(1,2,0),(2,0,1)] else -1)/m.sqrt(6)
+s=np.array([phase(q) for q in it.product(range(3),repeat=3)])
+state=np.kron(s,s).reshape([3]*6)
+P=I-np.ones((3,3))/3
+for n in range(60):
+    h=rng.normal(size=(3,3)) if n else rng.normal(size=(3,1))+rng.normal(size=(1,3))
+    f=sum(h[i,j]*(np.swapaxes(state,i,j+3)-state/3)/2 for i,j in it.product(range(3),repeat=2))
+    check(np.vdot(state,f),0)
+    check(np.vdot(f,f),np.linalg.norm(P@h@P)**2/2)
+print(&quot;Singlet checks passed. 60 cross-link matrices in 729 amplitudes&quot;)
+
+# Rounded parameters of Bulava et al., arXiv:1902.04006, eqs. 4.1-4.4.
+a=.06426
+slope=.0229/a
+def spectrum(x):
+    return np.linalg.eigh([[x*slope-.434,.0154,.008],[.0154,.0019,0],[.008,0,.0262]])
+print(&quot;Unmixed crossings, fm&quot;,[(.434+t)/slope for t in [.0019,.0262]])
+for x in np.linspace(.707,1.606,71):
+    e,U=spectrum(x)
+    check(U.T@U,np.eye(3))
+    check((spectrum(x+1e-6)[0]-spectrum(x-1e-6)[0])/(2e-6*slope),U[0]**2,2e-8)
+for x in [.8,1.224,1.293,1.55]:
+    e,U=spectrum(x)
+    print(&quot;R =&quot;,x,&quot;fm, energies&quot;,e,&quot;lower-state fractions&quot;,U[:,0]**2)
+print(&quot;All checks passed.&quot;)
+</pre></details></main><script>
+(()=>{
+ const get=id=>document.getElementById(id);
+ const all=[...document.querySelectorAll('details.proof')];
+ get('expand').onclick=()=>{const state=get('expand').getAttribute('aria-expanded')!=='true';
+   for(const d of all)d.open=state;
+   get('expand').textContent=state?'Hide derivations':'Show all derivations';get('expand').setAttribute('aria-expanded',state)};
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{let p=get(a.hash.slice(1));if(!p)return;for(;p;p=p.parentElement)if(p.localName==='details')p.open=true}));
+ const set=(k,v)=>get(k).textContent=v;
+ function weak(){
+   const v=get('ops').value,e=Number(v==='both'||v==='electric'),s=(v==='both'||v==='spin')?Math.SQRT2/3:0;
+   set('wind',e);set('spinweight',s.toFixed(4));set('weakval',(e*s*.974330).toFixed(4));
+   set('wstate',({both:'Both factors survive. This is the raw overlap before choosing the coupling.',spin:'The spin patterns couple, but the winding remains −1. The up row has winding +2.',electric:'The winding reaches +2. The untouched E pattern is orthogonal to B.',flat:'Both the winding and the spin patterns are orthogonal.'})[v])
+ }
+ get('ops').onchange=weak;weak();
+ const colors=['#075d78','#b75212','#684d9b'];
+ const xl=0.707,xh=1.606, ymin=-.21,ymax=.165;
+ const X=r=>53+449*(r-xl)/(xh-xl),Y=y=>24+203*(ymax-y)/(ymax-ymin);
+ const line=(x,y,a,b,stroke='#cedde2',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'"/>';
+ const label=(x,y,t,anc='middle')=>'<text x="'+x+'" y="'+y+'" font-size="13" fill="#263d4b" text-anchor="'+anc+'">'+t+'</text>';
+ let grid=label(53,15,'Energy','start')+label(274,268,'Separation (fm)');
+ for(const r of [.8,1,1.2,1.4,1.6])grid+=line(X(r),24,X(r),227)+label(X(r),246,r.toFixed(1));
+ for(const y of [-.2,-.1,0,.1,.15])grid+=line(53,Y(y),502,Y(y))+label(46,Y(y)+4,y.toFixed(2).replace('-','−'),'end');
+ get('grid').innerHTML=grid;
+ const V=r=>-.434+.0229*r/.06426;
+ function levels(r,mix,third){
+   const g=mix ? .0154 : 0,h=mix ? .008 : 0,n=third?3:2;
+   const A=[[V(r),g,h],[g,.0019,0],[h,0,.0262]],Q=[[1,0,0],[0,1,0],[0,0,1]];
+   for(let step=0;step<32;step++){
+     let p=0,q=1;
+     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>Math.abs(A[p][q])){p=i;q=j}
+     if(Math.abs(A[p][q])<1e-14)break;
+     const t=.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(t),s=Math.sin(t);
+     for(let k=0;k<n;k++){
+       const a=A[k][p],b=A[k][q];A[k][p]=a*c-b*s;A[k][q]=a*s+b*c;
+       const e=Q[k][p],f=Q[k][q];Q[k][p]=e*c-f*s;Q[k][q]=e*s+f*c
+     }
+     for(let k=0;k<n;k++){const a=A[p][k],b=A[q][k];A[p][k]=a*c-b*s;A[q][k]=a*s+b*c}
+   }
+   return A.slice(0,n).map((row,j)=>({e:row[j],w:Q.map(col=>col[j]**2)})).sort((a,b)=>a.e-b.e);
+ }
+ const calc=r=>levels(r,get('mix').checked,get('third').checked);
+ function draw(){
+   const r=+get('r').value,L=calc(r);
+   get('probe').innerHTML=line(X(r),24,X(r),227,'#273642','3 3')+L.map((t,i)=>'<circle cx="'+X(r)+'" cy="'+Y(t.e)+'" r="4.6" fill="'+colors[i]+'" stroke="white"/>').join('');
+   set('dist',r.toFixed(3)+' fm');
+   ['cprob','lprob','sprob'].forEach((id,j)=>set(id,j===2&&L.length===2?'Off':(100*L[0].w[j]).toFixed(1)+'%'));
+   const w=L[0].w;
+   set('sstate',get('mix').checked?(w[0]>.65?'The connected configuration dominates the lowest state.':(w[0]>.2?'The lowest state has substantial contributions from both configurations.':'The separated meson channels dominate the lowest state.')):'Mixing is zero. Energy ordering can change without transferring amplitude.');
+ }
+ function plot(){
+   const P=Array.from({length:431},(_,i)=>{const r=xl+(xh-xl)*i/430;return [X(r),calc(r)]});
+   let a=line(53,Y(V(xl)),502,Y(V(xh)),'#62737b','4 3');
+   for(const e of (get('third').checked?[.0019,.0262]:[.0019]))a+=line(53,Y(e),502,Y(e),'#62737b','4 3');
+   get('curves').innerHTML=a+P[0][1].map((_,j)=>'<path fill="none" stroke-width="2.5" stroke="'+colors[j]+'" d="'+P.map(([x,L],i)=>(i?'L':'M')+x.toFixed(3)+' '+Y(L[j].e).toFixed(3)).join(' ')+'"/>').join('');
+   document.querySelector('.legend span:nth-child(3)').style.display=get('third').checked?'':'none';draw()
+ }
+ get('r').oninput=draw;get('mix').onchange=plot;get('third').onchange=plot;
+ document.querySelectorAll('[data-r]').forEach(btn=>btn.onclick=()=>{get('r').value=btn.dataset.r;draw()});plot();
+ get('getfile').onclick=()=>{const url=URL.createObjectURL(new Blob([get('code').textContent],{type:'text/plain;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='verify_overlaps.py';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+ let old;window.addEventListener('beforeprint',()=>{old=all.map(d=>d.open);all.slice(0,-1).forEach(d=>d.open=true)});
+ window.addEventListener('afterprint',()=>{if(old)all.forEach((d,i)=>d.open=old[i])});
+})();
+</script>
+
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt — Forces</title>
+
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+<style>main .trail{border-top:1px solid #888;margin-top:32px;padding-top:14px;font:600 14px/1.65 Arial,sans-serif}
+main .tag{color:#365b78;font:700 12px/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+main .proof{font:15px/1.45 Arial,sans-serif;margin:16px 0 22px}
+main .proof summary{cursor:pointer;color:#285775;font-weight:600;padding:5px 0}
+main .flag{display:inline-block;margin-top:4px;font:700 10.5px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.flag.input{color:#825010}.flag.fixed{color:#12644c}.flag.openq{color:#8b332b}
+main .obj.ledger td:first-child{width:31%;font-weight:600}
+main .obj.ledger td{padding-top:12px;padding-bottom:12px}
+main .obj.ledger td+td{font:17px/1.43 Georgia,serif}
+main .obj th,main .obj td,main .dm,main h1,main h2,main h3{overflow-wrap:anywhere}
+main table.obj th{width:auto;color:#202020}
+main table.obj td,main table.obj th{font-variant-numeric:tabular-nums}
+main table.obj.spec th,main table.obj.spec td{white-space:normal}
+main table.obj.spec th:first-child,main table.obj.spec td:first-child{width:auto}
+main table.obj.spec th,main table.obj.spec td{width:auto}
+main table.obj sub,main table.obj sup,main .dm sub,main .dm sup{line-height:0}
+main div.dm{max-width:100%;overflow:visible;line-height:1.5}
+main .experiment{padding:16px 18px 14px;margin:26px 0;border-top:2px solid #315c7c;border-bottom:1px solid #c0ced9;background:#f5f8fa;color:#1a3041}
+main .experiment h3{margin:0 0 8px}
+main .experiment p{font:16px/1.42 Georgia,serif;margin:5px 0 10px}
+main .actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+main .actions button{background:white;color:#234a68;border:1px solid #7795ac;border-radius:3px;padding:8px 10px;cursor:pointer;font:600 13px/1.35 Arial,sans-serif}
+main .actions button[aria-pressed=true]{background:#244965;border-color:#244965;color:white}
+main .experiment .obj td:first-child{width:30%}
+main .experiment .obj td:not(:first-child),main .experiment .obj th:not(:first-child){text-align:right;padding-right:0}
+main .experiment .obj{margin-bottom:10px}
+@media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
+@media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
+</style>
+<style>
+main .dm{font-family:Georgia,"Times New Roman",serif;font-size:21px}
+main table.obj.spec tr>:first-child{width:34%}
+main .trail button{border:0;background:none;padding:0;font:inherit;text-decoration:underline;cursor:pointer;color:var(--link)}
+main .trail button+button{margin-left:16px}
+main [contenteditable]{background:#f3f7fa;outline:1px solid #b8cbdc;outline-offset:-2px}
+main [contenteditable]:focus{outline:2px solid #326891}
+main [hidden]{display:none!important}
+main h2{scroll-margin-top:14px}
+main .trail a{margin-right:16px}
+@media(max-width:600px){main table.obj.paths tr>:first-child{width:27%}main table.obj.paths tr>:nth-child(2){width:29%}main .dm{font-size:18px}}
+@media print{main [contenteditable]{outline:0;background:none}main .trail{display:none}}
+</style>
+<style>
+main table.obj .key{display:block}
+main table.obj .flag{display:block;margin-top:2px;overflow-wrap:normal}
+main .flag.choice{color:#315c7c}
+main .flag:has(+select){display:none}
+main td select{display:block;max-width:100%;margin:4px 0 0;border:1px solid #7795ac;background:white;color:#234a68;font:12px/1.4 var(--sans)}
+main table.obj td,main table.obj th{padding-top:7px;padding-bottom:7px}
+main table.obj.loops tr>:first-child{width:27%}
+main table.obj.loops tr>:nth-child(2){width:19%}
+main table.obj.loops tr>:nth-child(3),main table.obj.loops tr>:nth-child(4){width:27%}
+main table.obj.loops td:not(:first-child){white-space:nowrap}
+main table.obj.loops tr>:last-child{padding-right:0}
+main table.obj.loops .total{display:block;font-weight:600}
+main .loops .caption2{display:block;font-weight:400;font-size:.9em}
+main table.obj.clusters tr>:nth-child(2){width:19%}
+main table.obj.clusters tr>:nth-child(3){width:47%}
+main table.obj td:first-child,main table.obj th:first-child{overflow-wrap:normal;hyphens:auto}
+main .trail{display:flex;flex-wrap:wrap;gap:8px 16px}
+main .trail button+button, main .trail a{margin:0}
+@media(max-width:600px){
+ main table.obj.loops tr>:first-child{width:27%}
+ main table.obj.loops tr>:nth-child(2){width:23%}
+ main table.obj.loops tr>:nth-child(3),main table.obj.loops tr>:nth-child(4){width:25%}
+ main table.obj .flag{font-size:9.5px;letter-spacing:.025em}
+ main table.obj.loops th,main table.obj.loops td{font-size:13.5px}
+ main table.obj td:first-child,main table.obj th:first-child{overflow-wrap:break-word}
+}
+@media print{
+ main header{margin-bottom:6pt;padding-bottom:6pt}
+ main div.dm{margin-bottom:5pt;font-size:14pt}
+ main table.obj td,main table.obj th{padding-top:3pt;padding-bottom:3pt}
+ main table.obj .flag{font-size:7.5pt;letter-spacing:.025em;margin-top:1pt}
+ main .flag:has(+select){display:block}
+ main td select{display:none}
+}
+</style><style>.matrix{display:inline-grid;grid-template-columns:1fr 1fr;gap:0.05em 0.7em;padding:0 .45em;border-inline:1px solid currentColor;border-radius:20%;text-align:center;vertical-align:middle}main [id]{scroll-margin-top:14px}main td:first-child .flag{line-height:1.3}main .trail{padding-bottom:8px}main table.obj td+td{overflow-wrap:anywhere}main table[class~="loops"] tr td{font-variant-numeric:tabular-nums}</style><style>
+.page{grid-template-columns:198px minmax(0,698px);column-gap:50px}
+main .lead{font:normal 21px/1.4 var(--serif);margin:0 0 19px;color:#333}
+main header{padding:0 0 22px;margin:0}
+main h2{margin-top:37px}main .obj td,main .obj th{overflow-wrap:anywhere;line-height:1.48}
+main table.obj tbody tr>td:first-child,main .obj th:first-child{width:29%}
+main table.obj tbody tr>td:first-child .key{font-weight:600;color:#222}
+main .obj th{font-size:14px;color:#3d5361}
+main .flag.fail{color:#953947}main .flag{font-size:10px}
+main .math{display:block;font:21px/1.5 var(--serif);color:#133e53;text-align:center;overflow-wrap:anywhere;padding:16px 8px;margin:14px 0 18px;background:#f3f8fa;border-block:1px solid #cbdde6}
+main p.quick{font:18px/1.48 var(--serif);margin:15px 0 17px}
+.jump,.btnset,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.jump,.jump button,main button,select,.line,label,.caption,.lab,.refs,.check{font:14px/1.46 var(--sans)}
+.jump{gap:7px 20px}.jump a,.jump button,main button{font-weight:600;color:#185575}
+main button,select{background:white;border:1px solid #97b3c0;border-radius:3px;padding:6px 9px;cursor:pointer;max-width:100%}
+main button:hover{background:#e3f0f7}main button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #c05413;outline-offset:3px}
+main .proof{margin:12px 0 16px;border-block:1px solid #c8d7df}
+main .proof summary{padding:12px 0;cursor:pointer;color:#155374;font:600 15px/1.45 var(--sans)}
+main .proof[open] summary{color:#181818}
+main .proof[open] table{margin:0 0 10px}
+.lab,.check{background:#f4f8fa;border-top:2px solid #19546b;border-bottom:1px solid #b6cdd8;padding:16px 18px;margin:19px 0}
+.lab .cap{font-weight:bold;letter-spacing:.04em;font-size:12px;text-transform:uppercase;margin-bottom:15px;color:#184d63}
+.lab select{margin:0 0 6px 10px;min-width:50%;color:#111}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 12px;border-block:1px solid #c8d8e0;align-items:stretch}
+.values>div{display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:10px 3px;color:#3d5361}
+.values b{color:#143f53;font:700 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.line{justify-content:space-between;gap:7px}.line output{font-weight:bold}
+#weakval,#cprob{color:#974310}
+input{accent-color:#175972}
+#r{width:100%;margin:12px 0;cursor:pointer}
+.btnset{margin-bottom:15px;gap:6px}
+.btnset button{font-size:13px;padding:6px 9px}
+#plot{display:block;width:100%;height:auto;margin:9px 0}
+.legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:13px}
+.legend span{display:inline-flex;align-items:center}
+.legend span:before{content:"";width:20px;height:0;border-top:3px solid #075d78;display:inline-block;margin-right:6px}
+.legend span:nth-child(2):before{border-color:#b75212}
+.legend span:nth-child(3):before{border-color:#684d9b}
+.legend span:nth-child(4):before{border-top:2px dashed #62737b}
+.lab .caption,.refs p,.check p{font:13px/1.46 var(--sans);margin:10px 0 4px;color:#3c505a}
+.check button{margin-top:9px}
+main pre{font:12px/1.5 monospace;white-space:pre;max-width:100%;max-height:450px;overflow:auto;padding:10px;background:#f4f8fa}
+sub,sup{line-height:0}
+main small{font:12px/1.4 var(--sans)}
+@media(max-width:750px){main .lead{font-size:19px}main p.quick{font-size:17px}main .math{font-size:18px}main .obj th{font-size:13px}main table.obj tbody tr>td:first-child,main .obj th:first-child{width:31%}main .flag{font-size:9px}.lab,.check{padding:12px 9px}.values>div{font-size:12px}.values b{font-size:19px}.lab select{display:block;margin:5px 0 0;width:100%;font-size:13px}.btnset button{padding:5px 6px;font-size:12px}.jump{gap:10px 15px}.legend{font-size:12px}}
+@media print{.jump,.btnset,.check button,#ops,#r,#code{display:none}.proof,.lab{break-inside:auto}main tr,.values,#plot{break-inside:avoid}main .obj td{font-size:10pt}#plot{max-width:460px}}
+</style>
+<style>/* the site's premises rules (docs/internal-spaces/premises.html), for the dated line and the byline */
+div.prem{margin:0 0 22px}div.prem h3{margin:0 0 6px}div.m{font:16px/28px var(--serif);margin:8px 0 10px;padding:8px 16px;background:#f7f7f5;border-left:3px solid var(--line);overflow-x:auto}p.todo{font-size:14px;line-height:22px;color:#555}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces" aria-current="true">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 7: Forces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Section 7: Forces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/index.html">Four force reconstructions</a></li>
+<li><span class="n">7.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/gravity-reconstruction.html">Gravity reconstruction</a></li>
+<li><span class="n">7.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/electromagnetic-reconstruction.html">Electromagnetic reconstruction</a></li>
+<li><span class="n">7.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/weak-reconstruction.html">Weak reconstruction</a></li>
+<li><span class="n">7.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/strong-reconstruction.html">Strong reconstruction</a></li>
+<li aria-current="page"><span class="n">7.7</span><span class="t">Prompt</span></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Four forces</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html">Gravity from overlaps</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-forces-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+</aside><main id="top">
+<header><div class="tag">Forces &nbsp;·&nbsp; Prompt</div><h1>Redo the four force reconstructions from the start</h1></header>
+<p class="todo">22 December 2026. Written by Claude for Chris (msg_2396, msg_2397): the master prompt for the agents that rebuild the four force reconstructions, Math 7.2 to 7.6.</p>
+<p>You wrote four pages: "Gravity — Numerical Specification", "Electromagnetic Interaction — Numerical Specification", "Weak Interaction — Numerical Specification" and "Strong Interaction — Numerical Specification" (live at <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/index.html">https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/index.html</a>). They drifted into textbook physics. <strong>Redo all four completely, starting from blank pages.</strong> Don't repair the old rows; rebuild every row from the premises below. Keep the page template: the eight sections (Where, When, Charge, Spin, Color, Granularity and occupation, Interaction overlap, Force and collapse), the row labels and the numerical checks.</p>
+<h2>The author's words. They govern everything else in this prompt.</h2>
+<ul><li>"A force is the result of an overlap."
+</li><li>"We already have the law. It's not a law, it's just a geometric consequence of granularity and collapse over curved space."
+</li><li>"Forces are just the center of mass of a probability density function not in the same place as the center of mass."
+</li><li>"In general, I think that for all forces, it's the same mechanism... Here's the top level premise: It's just the probabilities from collapse."
+</li><li>"Collapse needs the overlap which causes the collapse to have a higher propability."
+</li><li>"The realization is that if collapse happens on space that has uneven cuvature, there is a higher probability it favours the higher curvature. Overlaps cause higher curvature. So, we NEED an overlap."
+</li><li>"Having the 2nd object curves space unevenly. So, when you do the probability density function over curved space, the dx is longer, and the probability is larger there."
+</li><li>On what makes an overlap become extra volume: "It's just the curvature. I think you're overthinking it."
+</li><li>The overlap, as already defined, and confirmed by the author: "Each particle has a probability distribution in shared spacetime." p₁ = |ψ₁|², p₂ = |ψ₂|², and "Their overlap at a particular time is" C = ∫ p₁(x,t) p₂(x,t) dV, where dV "represents physical volume in the geometry." His words on it: "It's just the overlap of the wave functions in m3,1 which is just x,y,t,z".
+</li><li>On gravity: "we showed that it's not an internal space. It's overlaps in m3,1. It's important to include m3,1 and not just m3."
+</li><li>"we don't need clock rates and general relativity for gravity. We don't need 4πG either."
+</li><li>"the strong and weak are from particle overlaps of the (a) particle - strong nuclear force, and (b) nucleus - weak nuclear force."
+</li><li>"Quarks would be standing waves, and the particles would be because of overlaps between the quarks."
+</li><li>"Energy is always conserved. It can't be released."
+</li><li>"A photon has energy and that's enough."
+</li></ul>
+<h2>What you build on, and nothing else</h2>
+<ol><li><strong>The Geometry:</strong> 16 directions. Where (x, y, z), when (ct), and 12 internal directions: 1 for electric charge, 3 for spin, 8 for colour. Section 1.1: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html</a>
+</li><li><strong>Granularity:</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html</a>
+</li><li><strong>The Collapse:</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html</a>
+</li><li><strong>The internal spaces:</strong> charge, spin and colour, at <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html">https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html</a> (spin.html and color.html beside it).
+</li><li><strong>Raw observations</strong>, used only as anchors that fix the size of a constant, each one with its source.
+</li><li><strong>The gravity chain</strong>, the model for all four forces: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html</a> with its level-2 pages 2.1 to 2.3. Its route:
+<ul><li>two densities overlap in M3,1;
+</li><li>the overlap curves space, and that curvature is the extra physical volume;
+</li><li>the collapse picks by the wave squared times the physical volume;
+</li><li>the centre of the density moves off the centre of the wave, and that offset is the force;
+</li><li>far apart, the offset falls as the inverse square, and at a shared centre it is exactly zero.
+</li></ul>
+</li></ol>
+<h2>What must not appear as a premise (each was on the old pages)</h2>
+<ul><li>A clock rate (f = 1 + Φ/C²), the energy ∫‖∇Φ‖²/(8πG), Poisson's equation with 4πG, the static exterior metric (f² = 1 − 2L/r), and G·m₁m₂/R² as a starting law. Newton's constant is at most a measured number, read at the end.
+</li><li>A force as the slope of a pair energy (F = −dU/dR), or as momentum per unit time. A force is the result of an overlap: the offset of the density's centre from the wave's centre.
+</li><li>The Maxwell action, the Lorenz gauge, retarded potentials, ε₀ as a response put in by hand.
+</li><li>Gauge couplings (g_T, g_Y), a background value (h), Yukawa kernels, the CKM angles, W and Z masses as inputs.
+</li><li>Gluon gauge fields from QCD, the ³P₀ pair model, a colour energy density chosen by hand, one-pion exchange.
+</li><li>Any premise taken from the narrative articles "Why the wave is squared" or "Gravity from overlaps". Their routes start from textbook equations. Use the author's two steps above instead.
+</li><li>A rule or a condition imposed by hand. The author: "We can never have a rule. A rule means we don't understand something." Where a step can't yet be derived, label it <strong>Not yet understood</strong> and say exactly what is missing.
+</li></ul>
+<h2>How to build each force</h2>
+<p>For each force, find which overlap causes it, and work it out on all 16 directions:</p>
+<ul><li><strong>Gravity:</strong> the overlap in M3,1. No internal space for gravity.
+</li><li><strong>Electric:</strong> the overlap that includes the charge direction. The author's word: "The electrostatic force is similar."
+</li><li><strong>Strong:</strong> the overlap inside a particle, between its quarks, in the colour directions.
+</li><li><strong>Weak:</strong> the overlap at the scale of the nucleus. Which internal directions it includes is for the Geometry to show. Derive it; don't choose it.
+</li></ul>
+<p>Then for each force:</p>
+<ol><li>Write the two densities on the Geometry, and the overlap C = ∫ p₁ p₂ dV.
+</li><li>Write how that overlap curves the space, and so the extra physical volume where they overlap.
+</li><li>Write the collapse odds over the curved space (the wave squared times the physical volume).
+</li><li>Write the offset of the density's centre from the wave's centre. That offset is the force.
+</li><li>Work out how the offset falls with distance and what it is at a shared centre. Give every step.
+</li><li>Fix each constant from one observation, with its source. Fixing a constant is allowed; a rule never is.
+</li></ol>
+<h2>How you work</h2>
+<ul><li><strong>Every calculation on all 16 directions.</strong> 4 D (M3,1) is allowed only for gravity's overlap, by the author's words above. Any step on fewer directions says which directions it holds on and what the 16-direction case still needs.
+</li><li><strong>No comparison with textbook results while deriving.</strong> Compare only at the end, in a separate section. Agreement with a textbook result is never evidence: it decides nothing.
+</li><li><strong>Don't reconcile with general relativity or the standard model, and don't editorialize against this physics.</strong> State what follows from the premises, and where and why it differs.
+</li><li><strong>Energy, never mass, in every equation.</strong>
+</li><li><strong>Full precision.</strong> Carry every digit of a source, with its uncertainty and unit; exact values stay exact; round only for display.
+</li><li><strong>Every definition traced.</strong> Say how it follows from the Geometry, Granularity or the Collapse. If it doesn't, say what it rests on and flag it.
+</li><li><strong>Labels:</strong>
+<ul><li><strong>Input:</strong> only the three objects, the author's quoted words, or a measured anchor with its source.
+</li><li><strong>Choice:</strong> a worked example's profile or test values. A Choice never carries a general result.
+</li><li><strong>Derived:</strong> every step shown.
+</li><li><strong>Not yet understood:</strong> exactly what is missing.
+</li><li>Never mark a textbook law Input.
+</li></ul>
+</li></ul>
+<h2>What to hand back</h2>
+<ol><li>The four pages, rebuilt, in the same template.
+</li><li>For each page, a list of every row of the old page and what happened to it (kept, rebuilt, or removed), with the reason.
+</li><li>The numerical checks, rerun for the new rows, with the results.
+</li><li>A short list of every step labelled Not yet understood, the most important first.
+</li></ol>
+<p class="note">Written by Claude</p>
+</main>
+
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

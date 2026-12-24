@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bare waves · Numerical specification</title>
-<meta name="description" content="Inputs, signs, units and numerical tests for the gravitational contribution of a bare wave.">
+<meta name="description" content="Calculate the four-joule contribution of a bare wave at zero displacement, then test how halving its rate changes the answer.">
 <style>
 :root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -232,53 +232,78 @@ main figcaption{font:15px/1.5 var(--sans);color:#405457;margin:8px 0}
 <li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
 </ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside><main data-page="specification">
 <header><div class="tag">8 · Dark matter  /  Numerical specification</div><h1>Bare waves · Numerical specification</h1><nav class="routes" aria-label="Other reading paths"><a href="bare-wave.html">Summary</a> <a href="bare-wave-derivation.html">Derivation</a></nav></header>
-<p data-claim="LOCAL REGION"><strong>Calculate the wave’s contribution in kilograms.</strong> Sum its energy in the selected region and divide by the square of the wave speed. Zero displacement alone tells you nothing about the rate or slope.</p>
-<div class="dm"><i>M</i><sub>q</sub>(R) = (1 / C²) ∫<sub>W</sub> <i>e</i><sub>K</sub> dμ</div>
+<!-- begin prose report -->
+<details id="prose-review" class="audit" data-review="244ac446312be2f3111274a892f602bde29c1e551c5cd3e7489189154dda9c39">
+<summary>AI Slop grade · 98/100 · Read the review</summary>
+<p>100 is best. This editorial score covers the numerical specification’s explanation. The mathematical checks are separate.</p>
+<p><strong>Question</strong> · How do you calculate a bare wave’s contribution in kilograms, even at zero displacement?</p>
+<p><strong>What the reader understood</strong> · Find how much a bare wave counts toward gravity in a region, even as its displacement passes through zero.</p>
+<p><strong>Independent reading</strong> · A bare wave has no attached matter wave. Every internal matter mode stays at zero with zero rate throughout the window. A detector feels the wave only through curvature. Use the free wave law on a static geometry with no boundary term. Within observer K’s causal boundary, keep all 16 directions per participant and all allowed joint configurations that put the chosen participant in the region. Combine coherent amplitudes first. Measure the rate before fixing the instant. Divide its square by the positive clock ratio f, add f times the squared spatial slopes scaled by C², then halve the sum. All twelve internal slopes vanish. Count curved volume and internal weight once. A rate or slope contributes wherever it persists over positive weight. In the example, 2 J/m³ across 2 m³ gives 4 J. Dividing by C² gives about 4.45 × 10⁻¹⁷ kg. Halving the rate leaves 1 J. Other energies can fall by the same amount the wave adds. The calculation leaves the existence and abundance of these waves open.</p>
+<table class="obj"><thead><tr><th>Test</th><th>Score</th><th>Reason and passage</th></tr></thead><tbody>
+<tr><th scope="row">Opening, explanation and conclusion</th><td>20/20</td><td>The opening asks for a number at zero displacement. The calculation gives it in joules and kilograms. The close returns to that amount and leaves the abundance open. <a href="#question">question</a> <a href="#numbers">numbers</a> <a href="#answer">answer</a></td></tr>
+<tr><th scope="row">One clear answer</th><td>10/10</td><td>The reader describes how to find the wave’s contribution to gravity when the displacement alone would suggest zero. <a href="#question">question</a> <a href="#approach">approach</a> <a href="#sum">sum</a></td></tr>
+<tr><th scope="row">Explanation and limits</th><td>20/20</td><td>The reader separates the detector condition from the empty matter test, keeps the clock factors and counts volume once. The reading explains both the fall from 4 J to 1 J and how another energy change can offset the wave. <a href="#bare">bare</a> <a href="#matter">matter</a> <a href="#object">object</a> <a href="#prepare">prepare</a> <a href="#internal">internal</a> <a href="#measure">measure</a> <a href="#formula">formula</a> <a href="#conditions">conditions</a> <a href="#results">results</a> <a href="#balance">balance</a> <a href="#offset">offset</a></td></tr>
+<tr><th scope="row">Staying on the question</th><td>20/20</td><td>The formula uses K’s clock and the three physical slopes as in the density claim. The regional proof requires positive weight where the wave varies. The article preserves that test and treats counting energy toward gravity as a model premise. It makes no claim that bare waves account for all dark matter. <a href="#bare">bare</a> <a href="#object">object</a> <a href="#internal">internal</a> <a href="#formula">formula</a> <a href="#measure">measure</a> <a href="#conditions">conditions</a> <a href="#balance">balance</a> <a href="#offset">offset</a> <a href="#answer">answer</a></td></tr>
+<tr><th scope="row">Cognitive efficiency</th><td>8/10</td><td>The reading identifies K’s joint configurations, the physical weights, the rate and slopes, the conversion to kilograms, the quartering test and the limits on interpreting the total. One lookup costs two efficiency points. </td></tr>
+<tr><th scope="row">Applying the result</th><td>10/10</td><td>With zero rate and f = 1/2, opposite slopes in separate regions each give 3 J/m³. Each part adds 9 J, so the amount is 18 J divided by C². This tests a spatial contribution with a different clock. <a href="#clock">clock</a> <a href="#slopes">slopes</a> <a href="#density">density</a> <a href="#formula">formula</a> <a href="#amount">amount</a></td></tr>
+<tr><th scope="row">Economy</th><td>10/10</td><td>The closest cut is the approach paragraph. It gives the reader a check to try before seeing the answer. The other short passages distinguish empty matter from a constant mode, explain the shortcut for uniform density and separate the wave’s entry from the total. <a href="#approach">approach</a> <a href="#matter">matter</a> <a href="#substitution">substitution</a> <a href="#results">results</a> <a href="#balance">balance</a> <a href="#offset">offset</a></td></tr>
+</tbody></table>
+<p><strong>Reasoning the reader needs</strong></p><ol><li>Use one observer’s permitted 16D configurations in the finite region and count their physical weights once.</li><li>Use the time rate and physical slopes. The bare wave has no internal slope.</li><li>Compute the density, add the weighted contributions and divide the energy by the square of the speed.</li><li>Reproduce the four-joule example and explain how a change in rate changes the answer.</li><li>Distinguish a wave’s own contribution from a change in the total or a measurement of dark matter.</li></ol>
+<p>The reader recovered 5 of 5 steps. Estimated load is 6 steps including 1 extra demands. The ratio is 5/6. These are editorial estimates.</p><ul><li><a href="#numbers">numbers</a> · The first 4 in the calculation sends the reader back to the rate row to check whether the clock factor is already included. Start the line with e = ½ |u|²/f before inserting 4 J/m³.</li></ul>
+<p><strong>Can a reader use it?</strong> In K’s bounded region, keep the same bare wave conditions but set the rate to zero and f to 1/2. Two parts of the allowed joint configurations each have physical weight 3 m³. The only spatial slopes point opposite ways, with C²|s₁|² = 12 J/m³ in each part. Do they cancel? What counts toward gravity? No. Square the slope in each part first. Each density is ½ × ½ × 12 = 3 J/m³. The parts each add 9 J, giving 18 J in all. The contribution is exactly 18 J / (299,792,458 m/s)².</p>
+<p><strong>Shortest explanation</strong> · A bare wave affects a detector only through curvature. In K’s bounded region, the static free wave law gives half the sum of |u|²/f and fC² times the squared spatial slopes. The internal slopes vanish. Count each allowed configuration’s physical weight once and divide the energy by C². At zero displacement a nonzero rate over positive weight can still contribute. The example gives 4 J. Other energies can offset it, and its abundance in nature remains unknown.</p>
+<p>The reviewer found no concealed reasoning gaps in this reading.</p>
+<p class="review">Review by Codex · independent numerical reader · Blind reading by Codex · independent numerical reader · <a href="bare-wave-specification-blind.json">Original reading</a> · <a href="bare-wave-specification-review.json">Review data</a> · <a href="bare-wave-plan.json">Claims and sources</a></p>
+</details>
+<script>
+(function(){
+  function revealReport(){
+    if (location.hash === '#prose-review') document.getElementById('prose-review').open = true;
+  }
+  revealReport();
+  window.addEventListener('hashchange',revealReport);
+})();
+</script>
+<!-- end prose report -->
+<article id="story">
+<p id="question" data-claim="LOCAL REGION GRAVITY">How much can a bare wave contribute to gravity at the instant its displacement is zero? In this example it carries <strong>4 joules</strong>. That counts as <strong>4.45 × 10⁻¹⁷ kg</strong> in the model’s gravity calculation.</p>
+<p id="approach" data-claim="LOCAL ENERGY">Measure how fast the wave passes through zero. We’ll use a patch of 2 m³, then halve the rate to check the answer.</p>
 <h2 id="validation">1. Validation</h2>
-<p><a href="bare-wave-derivation.html">Derivation</a></p>
-<p><a href="bare-wave-derivation.html#lean-proof-chain">Lean proof chain</a></p>
+<nav aria-label="Validation"><a href="bare-wave-derivation.html">Derivation</a><br>
+<a href="bare-wave-derivation.html#lean-proof-chain">Lean proof chain</a></nav>
 <h2 id="premises">2. Premises</h2>
-<table class="obj"><thead><tr><th scope="col">Input</th><th scope="col">What it supplies</th></tr></thead><tbody>
-<tr data-claim="BARE"><th scope="row">Bare wave</th><td>Only the spacetime wave is present. By definition its only influence on collapse is through curvature. Empty internal matter alone is insufficient.</td></tr>
-<tr data-claim="FREE"><th scope="row"><a href="schrodinger-derivation.html#D1">D1</a> and <a href="../tensors/schrodinger.html#sec-5-1">T03</a></th><td>Free quadratic dynamics without an added potential. Static product geometry, positive clock factor and physical rulers.</td></tr>
-<tr data-claim="GRAVITY"><th scope="row"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy">A3.1–3</a></th><td>Count every energy once, convert to common units and use the complete amount in the gravity law.</td></tr>
+<p id="bare" data-claim="BARE GRAVITY">A bare wave has no attached internal standing wave. By definition it affects a detector only through curvature. The model counts every energy once toward gravity.</p>
+<p id="matter" data-claim="BARE DOMAIN">To check that no matter is attached, verify that every internal matter mode has zero displacement and zero rate throughout the chosen spacetime window (<a href="../constraints/numerical-specification.html#C090">C090</a>). A constant occupied mode would fail that test.</p>
+<p id="object" data-claim="FREE DOMAIN">Use the <a href="schrodinger-derivation.html#D1">free-wave law</a> on a <a href="../tensors/schrodinger.html#sec-5-1">static geometry</a>. Choose one observer K, one instant and a bounded region R inside K’s causal boundary. Each participant has three spatial directions, time and twelve linked internal directions for charge, spin and colour.</p>
+<h2 id="inputs">3. What to measure</h2>
+<p id="prepare" data-claim="ENERGY DOMAIN">In K’s units, add coherent amplitudes before squaring. Normalize the displacement q to absorb the constant inertia. Take the time derivative before fixing the instant.</p>
+<table class="obj"><thead><tr id="columns" data-claim="ENERGY"><th scope="col">Symbol</th><th scope="col">Input</th></tr></thead><tbody>
+<tr id="speed" data-claim="FREE"><th scope="row">C</th><td>Wave speed. Use 299,792,458 m/s here.</td></tr>
+<tr id="clock" data-claim="DOMAIN"><th scope="row">f</th><td>Local clock rate relative to K, a positive ratio that may vary with position.</td></tr>
+<tr id="rate" data-claim="ENERGY"><th scope="row">u</th><td>Rate of change of q with K’s time. Here |u|²/f is 4 J/m³ throughout the patch.</td></tr>
+<tr id="slopes" data-claim="ENERGY"><th scope="row">s₁, s₂, s₃</th><td>Slopes along three perpendicular physical rulers. Each slope multiplied by C has the units of u. All three slopes are zero in this example.</td></tr>
+<tr id="internal" data-claim="DOMAIN"><th scope="row">d₁ … d₁₂</th><td>Internal slopes scaled by speed and inverse length. The wave is identical along all twelve directions, so each is zero.</td></tr>
 </tbody></table>
-<h2 id="object">3. The 16D state</h2>
-<p data-claim="BARE FREE">Choose one observer K, one time τ and a bounded domain strictly inside K’s causal boundary. Each participant has three spatial directions, one time direction and twelve linked internal directions for charge, spin and colour. Combine coherent amplitudes before squaring. Take time derivatives before fixing τ.</p>
-<p data-claim="DOMAIN">Let S contain the admitted joint configurations. Select participant i and a region R of the time slice. Use the set W of configurations in S for which i lies in R. Keep correlations among participants.</p>
-<h2 id="inputs">4. Inputs and units</h2>
-<table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Convention in K</th></tr></thead><tbody>
-<tr><th scope="row">C</th><td>Fixed positive speed. The SI example uses 299,792,458 m/s.</td></tr>
-<tr><th scope="row">f</th><td>Supplied dimensionless local clock rate relative to K. It may vary with place.</td></tr>
-<tr><th scope="row">q, u</th><td>External displacement with constant inertia absorbed into its normalization. Rate u = ∂<sub>t</sub>q. In the SI example |u|² has units J/m³.</td></tr>
-<tr><th scope="row">s₁, s₂, s₃</th><td>Spatial derivatives in a physical orthonormal basis. Each C s<sub>j</sub> has the units of u.</td></tr>
-<tr><th scope="row">d₁ … d₁₂</th><td>Internal derivatives scaled by internal speed and inverse length, in units of u. The external wave has the same value along each internal direction.</td></tr>
-<tr><th scope="row">μ</th><td>Supplied joint measure. Use curved physical volume and normalized internal measure once. In the example the remaining weight is normalized so μ(W) is in m³.</td></tr>
-<tr><th scope="row">B₀, B₁</th><td>Optional signed sums in joules of all other entries before and after including the wave.</td></tr>
-</tbody></table>
-<p>No parameter is fitted. Supply the state, its derivatives and the geometry independently of the requested result.</p>
-<h2 id="equations">5. Equations</h2>
-<div class="dm" data-claim="ENERGY"><i>e</i><sub>K</sub> = ½ [ |u|² / f + f ( C² ∑<sub>j=1…3</sub> |s<sub>j</sub>|² + ∑<sub>a=1…12</sub> |d<sub>a</sub>|² ) ]<br>
-E<sub>R</sub> = ∫<sub>W</sub> <i>e</i><sub>K</sub> dμ &nbsp; · &nbsp; M<sub>q</sub>(R) = E<sub>R</sub> / C²</div>
-<p>Use squared magnitudes for complex components. For a finite set, sum each value of <i>e</i><sub>K</sub> times its physical weight. Keep the clock factor inside the sum. The rate term already includes 1/f. Use the free-wave law with periodic or fixed boundaries that make the boundary terms vanish.</p>
-<h2 id="conditions">6. Conditions for using the test</h2>
-<ul data-claim="DOMAIN"><li>C &gt; 0 and f &gt; 0 throughout S at the selected place.</li>
-<li>All twelve d<sub>a</sub> vanish throughout S. Check the separate <a href="../constraints/numerical-specification.html#C090">empty matter condition</a> on the stated window.</li>
-<li>W is measurable and <i>e</i><sub>K</sub> is integrable on it.</li></ul>
-<p>Stop if a condition fails or is unknown. An unsupported input has no classification under this test.</p>
-<h2 id="results">7. Results</h2>
-<p data-claim="LOCAL">Locally, <i>e</i><sub>K</sub> is nonnegative. It is positive exactly where u or at least one s<sub>j</sub> is nonzero.</p>
-<p data-claim="REGION">Regionally, M<sub>q</sub>(R) is positive exactly when that set within W has positive μ measure. Otherwise it is zero. The total is unchanged exactly when B₁ − B₀ = −E<sub>R</sub>.</p>
-<h2 id="example">8. Numerical checks</h2>
-<p>At zero displacement set μ(W) = 2 m³, all spatial and internal derivatives to zero, and f positive and fixed. Supply the same rate term everywhere on W. Each row is a separate test.</p>
-<table class="obj"><thead><tr><th scope="col">Rate term |u|²/f</th><th scope="col">Density</th><th scope="col">Energy</th><th scope="col">Contribution</th></tr></thead><tbody>
-<tr><td>4 J/m³</td><td>2 J/m³</td><td>4 J</td><td>4.45 × 10<sup>−17</sup> kg</td></tr>
-<tr><td>1 J/m³</td><td>0.5 J/m³</td><td>1 J</td><td>1.11 × 10<sup>−17</sup> kg</td></tr>
-<tr><td>0 J/m³</td><td>0 J/m³</td><td>0 J</td><td>0 kg</td></tr>
-</tbody></table>
-<p>For the first row, ½ × 4 × 2 = 4 J. Divide by 299,792,458² in SI units and round to three significant figures. Halving u gives the second row. With f = 0 the test stops before division.</p>
-<h2 id="limits">9. Limits</h2>
-<p data-claim="LIMIT">These inputs test arithmetic. Producing an admitted physical wave, predicting what a particular instrument reads and determining the fraction of dark matter would each require additional evidence. See the <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#scope-and-checks">scope of the proof</a>.</p>
+<p id="measure" data-claim="DOMAIN REGION">Choose a participant. W contains all allowed joint configurations placing that participant in R. The measure μ counts curved volume and normalized internal weight once. With all other weights normalized, μ(W) = 2 m³.</p>
+<h2 id="equations">4. From rate to kilograms</h2>
+<p id="density" data-claim="ENERGY LOCAL">Compute the energy density e for each configuration. Sum the squared magnitudes of the three spatial and twelve internal slopes. Opposite slopes in different places both add energy.</p>
+<div class="dm" id="formula" data-claim="ENERGY">e = ½ [ |u|²/f + f ( C² Σⱼ |sⱼ|² + Σₐ |dₐ|² ) ]</div>
+<p id="sum" data-claim="REGION GRAVITY">Add the densities with their physical weights to get E in joules. Divide by C² to get M in kilograms.</p>
+<div class="dm" id="amount" data-claim="REGION">E = ∫<sub>W</sub> e dμ<br>
+M = E / C²</div>
+<p id="conditions" data-claim="DOMAIN">Use periodic or fixed boundaries with vanishing boundary terms. Require positive C and f, measurable W, integrable e on W and zero internal slopes on every allowed configuration. If f = 0, stop. The division is undefined.</p>
+<h2 id="example">5. A wave crossing zero</h2>
+<p id="substitution" data-claim="ENERGY REGION">Only the rate term remains. The density is uniform, so one multiplication replaces the integral.</p>
+<div class="dm" id="numbers" data-claim="ENERGY REGION">e = ½ × 4 J/m³ = 2 J/m³<br>
+E = 2 J/m³ × 2 m³ = 4 J<br>
+M = 4 J / (299,792,458 m/s)² ≈ 4.45 × 10⁻¹⁷ kg</div>
+<p id="results" data-claim="LOCAL REGION">Keep the clock, volume and zero slopes fixed. Halve u and the energy falls to a quarter because u is squared. That gives <strong>1 J</strong>. Set u to zero instead and the energy vanishes. Try both inputs in the <a href="bare-wave.html#example">calculator</a>.</p>
+<h2 id="limits">6. What the number means</h2>
+<p id="balance" data-claim="GRAVITY REGION">The wave contributes in this region exactly when its rate or a spatial slope is nonzero on a set of positive physical weight. With ordinary volume, a change at just one point adds nothing. A discrete outcome with positive weight can count.</p>
+<p id="offset" data-claim="REGION GRAVITY">Suppose the other entries in the region totalled 10 J before the wave was included. If they now total 6 J, the full account is 6 J + 4 J = 10 J. The wave contributes 4 J even though the total stays the same.</p>
+<p id="answer" data-claim="LIMIT REGION">For these inputs a wave at zero displacement contributes <strong>4.45 × 10⁻¹⁷ kg</strong>. Whether such waves exist in nature and how much dark matter they explain remain open.</p>
+</article>
+<nav class="routes" aria-label="Sources"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy">Model premises</a><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Claims/RegionalRequest.lean">Exact claim</a><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/Regional.lean">Lean proof</a><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#scope-and-checks">Proof limitations</a></nav>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

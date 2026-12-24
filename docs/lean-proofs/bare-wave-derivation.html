@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Why a bare wave can gravitate</title>
-<meta name="description" content="From the 16-dimensional free-wave energy to a positive contribution in a finite region. Includes the precise Lean statements and limits.">
+<meta name="description" content="Why a bare wave’s rate and slopes give positive energy, how that energy contributes to gravity and what the two Lean theorems establish.">
 <style>
 :root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -232,43 +232,77 @@ main figcaption{font:15px/1.5 var(--sans);color:#405457;margin:8px 0}
 <li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
 </ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside><main data-page="derivation">
 <header><div class="tag">8 · Dark matter  /  Derivation</div><h1>Why a bare wave can gravitate</h1><nav class="routes" aria-label="Other reading paths"><a href="bare-wave.html">Summary</a> <a href="bare-wave-specification.html">Numerical specification</a></nav></header>
-<p data-claim="CLASS"><strong>The wave can carry energy even when its displacement is zero.</strong> To see when it contributes to gravity, calculate the energy first. The definition of a bare wave settles the separate question of direct detection.</p>
-<h2 id="premises">What we assume</h2>
-<p data-claim="BARE">A bare wave has only a spacetime profile in M<sup>3,1</sup>. The model restricts its influence on collapse to curvature. With gravity held fixed, there is no direct detector response by definition. An empty matter state alone would be too weak. The <a href="../constraints/numerical-specification.html#C089">example of light</a> illustrates why, and <a href="../constraints/numerical-specification.html#C090">C090</a> specifies the test for empty attached matter, including both displacement and rate.</p>
-<p data-claim="FREE">Use the <a href="schrodinger-derivation.html#D1">D1 free-wave law</a> without an added potential and the <a href="../tensors/schrodinger.html#sec-5-1">static T03 geometry</a>. Choose one observer K and a bounded region strictly inside K’s causal boundary. A participant has three directions in space, time and twelve linked directions for charge, spin and colour. The state includes all sixteen.</p>
-<h2 id="argument">Why the wave contributes</h2>
-<h3>1. Put the energy in one observer’s units</h3>
-<p data-claim="ENERGY">Combine coherent amplitudes before squaring. Absorb the constant positive inertia into the normalization of the displacement q. Take its time derivative u = ∂<sub>t</sub>q before restricting the state to K’s time τ. Write s<sub>j</sub> for its three physical slopes and d<sub>a</sub> for its twelve internal derivatives, each scaled by its internal speed and inverse length.</p>
-<p>In the free law, the local kinetic term is half the square of the local rate u/f. The remaining energy is half the sum of the squared gradients with their speed factors. Multiplication by the positive local clock factor f converts both terms to K’s units. One power of f cancels in the kinetic term.</p>
-<div class="dm"><i>e</i><sub>K</sub> = ½ f [ |u/f|² + C² ∑<sub>j</sub> |s<sub>j</sub>|² + ∑<sub>a</sub> |d<sub>a</sub>|² ]<br>
-= ½ [ |u|² / f + f ( C² ∑<sub>j</sub> |s<sub>j</sub>|² + ∑<sub>a</sub> |d<sub>a</sub>|² ) ].</div>
-<h3>2. Check exactly when the density is positive</h3>
-<p data-claim="DOMAIN LOCAL">The external wave has the same value along every internal direction. Thus d<sub>a</sub> = 0 for every a throughout the admitted set S. Since f and C are positive, each remaining term is nonnegative. Their sum vanishes exactly when u and all three slopes vanish. This is the first <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Helpers/Density.lean">Lean result</a>.</p>
-<p>At a zero crossing, q can be zero while u is nonzero. Conversely, a stationary, spatially constant displacement contributes zero energy in this free law.</p>
-<h3>3. Find the energy in the region</h3>
-<p data-claim="DOMAIN">Choose participant i. For a region R, collect every allowed joint configuration w in which i is in R. Call this set W. No independence assumption separates i from its neighbours. The supplied joint measure μ includes curved physical volume and the normalized internal measure once.</p>
-<div class="dm">W = { w ∈ S ∣ place(i, w) ∈ R }<br>
-E<sub>R</sub> = ∫<sub>W</sub> <i>e</i><sub>K</sub> dμ.</div>
-<p data-claim="REGION">Assume W is measurable and the density is integrable on W. A nonnegative integrable function has zero integral exactly when it vanishes almost everywhere. Apply step 2 to identify the exceptional set. Dividing by C² preserves the sign, so the <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/Regional.lean">regional theorem</a> gives</p>
-<div class="dm">E<sub>R</sub> / C² &gt; 0 &nbsp; ⇔ &nbsp; μ({ w ∈ W ∣ u ≠ 0 or some s<sub>j</sub> ≠ 0 }) &gt; 0.</div>
-<p>With ordinary volume measure, a single point has zero weight. With discrete weights a single allowed configuration can count. The test works for both.</p>
-<h3>4. Count the wave once</h3>
-<p data-claim="GRAVITY">The <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy">conservation premises</a> count each energy once (A3.1) in common units (A3.2). A separate premise (A3.3) uses the complete amount in the gravity law. That is where the wave’s E<sub>R</sub> / C² acquires its gravitational meaning.</p>
-<p data-claim="REGION">Let B₀ and B₁ be the signed sums of all other entries in the same region before and after including the wave. Multiply both sides of the equality of totals by C² and rearrange.</p>
-<div class="dm">(B₁ + E<sub>R</sub>) / C² = B₀ / C² &nbsp; ⇔ &nbsp; B₁ − B₀ = −E<sub>R</sub>.</div>
-<p>For the <a href="bare-wave-specification.html#example">four-joule example</a>, a loss of four joules elsewhere in that account would leave the total unchanged. The wave’s own entry would still be positive.</p>
-<h3>5. Identify the dark sources this covers</h3>
-<p data-claim="CLASS">Let B be the admitted bare waves that pass step 3, G the sources that contribute to gravity and O the sources directly distinguishable at fixed gravity. Step 4 gives B ⊆ G. The definition gives B ∩ O = ∅. Therefore every member of B belongs to the dark class D.</p>
-<div class="dm">D = G ∖ O &nbsp; · &nbsp; B ⊆ D.</div>
-<h2 id="limits">What the argument leaves open</h2>
-<p data-claim="LIMIT">The inclusion would hold if D were exactly B. It would also hold if D contained additional sources. Deciding between those possibilities requires more information. The argument supplies no observation of a bare wave or estimate of its abundance.</p>
-<p>Identifying the regional energy with a curvature total also needs the model’s placement rule and stationary box law where they apply. A particular probe can have zero displacement. The calculation uses a static background and supplies no evolution law for curvature.</p>
+<!-- begin prose report -->
+<details id="prose-review" class="audit" data-review="ba705e95bf92f6fff1a0ee9d781eb635b6b1db8dfdfde488d715847fbe351961">
+<summary>AI Slop grade · 98/100 · Read the review</summary>
+<p>100 is best. This editorial score covers the derivation’s explanation. The mathematical checks are separate.</p>
+<p><strong>Question</strong> · Why can a bare wave contribute to gravity without a direct signal, and when is its contribution positive?</p>
+<p><strong>What the reader understood</strong> · When can a wave add to gravity while giving a detector no direct signal?</p>
+<p><strong>Independent reading</strong> · The model lets a bare wave affect a detector only through curvature. Having no attached matter alone would leave room for a signal, as light shows. On the fixed 16D geometry the wave is flat in all twelve internal directions. The free law gives energy by subtracting the Lagrangian from the squared local rate, so motion and spatial slope both add. In K’s units the positive clock rate divides the squared time rate and multiplies the slope term. Inside K’s causal boundary, either change must cover a set of positive physical weight. Counting each joint configuration with its physical volume once gives energy E. A separate premise gives gravity the share E/C², even if other energies fall by E. A dark reading cannot identify its source or tell us whether such waves occur in nature.</p>
+<table class="obj"><thead><tr><th>Test</th><th>Score</th><th>Reason and passage</th></tr></thead><tbody>
+<tr><th scope="row">Opening, explanation and conclusion</th><td>20/20</td><td>The opening asks how a silent wave can count toward gravity. The body explains silence and energy separately, then joins them. The close states the exact test and leaves existence and abundance open. <a href="#question">question</a> <a href="#bare">bare</a> <a href="#positive">positive</a> <a href="#support">support</a> <a href="#gravity">gravity</a> <a href="#inclusion">inclusion</a> <a href="#answer">answer</a></td></tr>
+<tr><th scope="row">One clear answer</th><td>10/10</td><td>The reader asks when a detector can miss a wave whose energy counts toward gravity and explains why a dark reading cannot identify it. <a href="#question">question</a> <a href="#bare">bare</a> <a href="#answer">answer</a></td></tr>
+<tr><th scope="row">Explanation and limits</th><td>20/20</td><td>The reader uses light to explain why the detector condition matters, follows the change of sign and the two clock factors, and distinguishes a positive share from a rise in the total. <a href="#light">light</a> <a href="#sign">sign</a> <a href="#clock">clock</a> <a href="#positive">positive</a> <a href="#measure">measure</a> <a href="#support">support</a> <a href="#gravity">gravity</a> <a href="#compensation">compensation</a> <a href="#inclusion">inclusion</a></td></tr>
+<tr><th scope="row">Staying on the question</th><td>20/20</td><td>The equations match the local and regional claims for the given rates, slopes and physical weights. The article names the separate gravity premise and keeps the conclusion one way. It makes no claim about a particular detector’s motion. <a href="#bare">bare</a> <a href="#setting">setting</a> <a href="#action">action</a> <a href="#conversion">conversion</a> <a href="#slopes">slopes</a> <a href="#positive">positive</a> <a href="#measure">measure</a> <a href="#support">support</a> <a href="#gravity">gravity</a> <a href="#compensation">compensation</a> <a href="#inclusion">inclusion</a> <a href="#answer">answer</a></td></tr>
+<tr><th scope="row">Cognitive efficiency</th><td>8/10</td><td>The reader links the detector condition to the definition and traces both energy terms through the clock conversion. The reading then explains which slopes survive, which regions count, how other losses can offset the gain and why the source remains uncertain. </td></tr>
+<tr><th scope="row">Applying the result</th><td>10/10</td><td>The reader changes the free law by adding a potential. Its lack of rate dependence explains why it survives the subtraction. The answer keeps the clock factor, the positive weight test and the independent condition for silence. <a href="#action">action</a> <a href="#sign">sign</a> <a href="#clock">clock</a> <a href="#support">support</a> <a href="#bare">bare</a></td></tr>
+<tr><th scope="row">Economy</th><td>10/10</td><td>The four-joule example is the easiest cut, yet it makes the difference between the wave’s share and the total concrete. The crossing, light and single-point examples each prevent a different misreading. The closing qualification rules out inferring a unique source. <a href="#crossing">crossing</a> <a href="#light">light</a> <a href="#support">support</a> <a href="#example">example</a> <a href="#inclusion">inclusion</a></td></tr>
+</tbody></table>
+<p><strong>Reasoning the reader needs</strong></p><ol><li>Direct silence at fixed curvature follows from the definition of a bare wave.</li><li>The free law and the clock conversion give a sum of squared rates and slopes in one observer’s units.</li><li>Uniformity in the twelve internal directions leaves time change or physical spatial slope as the test for local energy.</li><li>Positive energy in a region requires variation on a set with positive physical weight.</li><li>The model counts this energy toward gravity. An equal loss elsewhere can leave the total unchanged.</li><li>The argument identifies a possible class of dark sources. Its existence and abundance remain open.</li></ol>
+<p>The reader recovered 6 of 6 steps. Estimated load is 7 steps including 1 extra demands. The ratio is 6/7. These are editorial estimates.</p><ul><li><a href="#conversion">conversion</a> · The reader has to reconcile the real displacement in the first equation with the complex magnitudes used here. Move the sentence on real and imaginary parts from the next paragraph to just before this equation.</li></ul>
+<p><strong>Can a reader use it?</strong> Suppose the local law also subtracts a positive term V(q) independent of the rate. Could a bare wave that is momentarily still and flat across a region now contribute to gravity? Yes, if the wave is admitted and V(q) is integrable and positive over a set of positive weight. The rate derivative stays the same. Subtracting the new Lagrangian adds V(q) locally, so K counts f V(q) even where both kinds of change vanish. The original test needs the free law. The limit on direct detection still follows from the definition of a bare wave.</p>
+<p><strong>Shortest explanation</strong> · By definition a bare wave gives no direct signal at fixed curvature. In K’s bounded region the free law adds squared rates and slopes with positive clock factors. The internal slopes vanish. The model counts E/C² toward gravity, positive exactly when time change or spatial slope has positive physical weight. Other losses can cancel the gain. A dark reading alone cannot tell us whether such waves exist or how much they explain.</p>
+<p>The reviewer found no concealed reasoning gaps in this reading.</p>
+<p class="review">Review by Codex · independent derivation reader · Blind reading by Codex · independent derivation reader · <a href="bare-wave-derivation-blind.json">Original reading</a> · <a href="bare-wave-derivation-review.json">Review data</a> · <a href="bare-wave-plan.json">Claims and sources</a></p>
+</details>
+<script>
+(function(){
+  function revealReport(){
+    if (location.hash === '#prose-review') document.getElementById('prose-review').open = true;
+  }
+  revealReport();
+  window.addEventListener('hashchange',revealReport);
+})();
+</script>
+<!-- end prose report -->
+<article id="story">
+<p id="question" data-claim="CLASS BARE GRAVITY">How can a wave contribute to gravity yet give a detector no direct signal? <strong>Change in time and slope in space both carry energy.</strong> The model counts that energy toward gravity. The definition of a bare wave explains why it stays dark.</p>
+<h2 id="premises">What makes the wave dark?</h2>
+<p id="bare" data-claim="BARE">A bare wave has a spacetime profile with no internal standing wave attached. By definition, it can affect collapse only through curvature. Hold curvature fixed and the detector has no signal to read.</p>
+<p id="light" data-claim="BARE">Why specify that? Consider <a href="../constraints/numerical-specification.html#C089">light</a>. In this model light can reach a receiver despite having no attached matter in flight. The <a href="../constraints/numerical-specification.html#C090">empty matter test</a> alone cannot establish darkness.</p>
+<h2 id="argument">What carries the energy?</h2>
+<p id="crossing" data-claim="LOCAL">At a zero crossing, the displacement vanishes while the wave is moving. At a turning point, motion can stop while the slope remains.</p>
+<h3>1. Calculate the local energy</h3>
+<p id="setting" data-claim="FREE DOMAIN">Use one observer K and a bounded region inside K’s causal boundary. In the <a href="../tensors/schrodinger.html#sec-5-1">static geometry</a>, each participant has three spatial directions, time and twelve linked internal directions for charge, spin and colour. Add coherent amplitudes before squaring.</p>
+<p id="action" data-claim="FREE ENERGY">Normalize the real displacement q to absorb the constant inertia. Call its local rate v and the sum of squared, speed-scaled slopes H. The <a href="schrodinger-derivation.html#D1">free-wave law</a> gives a Lagrangian density L with no added potential.</p>
+<div class="dm" id="lagrangian" data-claim="ENERGY">L = ½ (v² − H)</div>
+<p id="sign" data-claim="ENERGY">Why does a slope add energy when H has a minus sign? To get energy, calculate v ∂L/∂v − L. Here ∂L/∂v = v. Subtracting L reverses the sign of H.</p>
+<div class="dm" id="local" data-claim="ENERGY">e<sub>local</sub> = v² − ½ (v² − H) = ½ (v² + H)</div>
+<h3>2. Put both terms in K’s units</h3>
+<p id="clock" data-claim="FREE ENERGY">Take the time derivative u = ∂<sub>t</sub>q before fixing the instant. If the local clock runs at a positive rate f relative to K, then v = u/f. Multiply the local energy by f to express it in K’s units. One factor of f cancels in the squared rate.</p>
+<div class="dm" id="conversion" data-claim="ENERGY">e = ½ f [ |u/f|² + H ] = ½ [ |u|²/f + f H ]</div>
+<p id="directions" data-claim="ENERGY DOMAIN">Measure the three slopes sⱼ with perpendicular physical rulers. C is the wave speed. Each internal derivative dₐ includes its speed and inverse length. Squared magnitudes add the energies of the real and imaginary parts.</p>
+<div class="dm" id="slopes" data-claim="ENERGY">H = C² Σⱼ |sⱼ|² + Σₐ |dₐ|²</div>
+<p id="positive" data-claim="LOCAL DOMAIN">A bare wave is constant along all twelve internal directions, so every dₐ is zero throughout the allowed set. With positive C and f the squares cannot cancel. Density is positive exactly where u or a spatial slope is nonzero.</p>
+<h3>3. Add up the energy in a region</h3>
+<p id="measure" data-claim="REGION DOMAIN">At one instant, choose a participant and a region R. W includes all allowed joint configurations with that participant in R, preserving correlations. The physical measure μ includes curved volume and the normalized internal measure once.</p>
+<div class="dm" id="integral" data-claim="REGION">E = ∫<sub>W</sub> e dμ</div>
+<p id="support" data-claim="REGION DOMAIN">On measurable W with integrable density e, no negative energy can offset a positive patch. The integral is positive exactly when the set where e is positive has nonzero weight. With ordinary volume a single point has zero weight. A single allowed outcome with positive discrete weight can count.</p>
+<h3>4. Count the wave’s share of gravity</h3>
+<p id="gravity" data-claim="GRAVITY REGION">The model counts each energy once in common units (A3.1 and A3.2). A separate premise, A3.3, includes that total in gravity. This gives the wave a share of <strong>E / C²</strong>.</p>
+<p id="balance" data-claim="REGION">Let B₀ and B₁ be the other energies added together before and after including the wave. Multiply by C² and rearrange to see when the total stays fixed.</p>
+<div class="dm" id="compensation" data-claim="REGION">(B₁ + E) / C² = B₀ / C² &nbsp; ⇔ &nbsp; B₁ − B₀ = −E</div>
+<p id="example" data-claim="REGION">For the <a href="bare-wave-specification.html#example">four-joule wave</a>, a loss of four joules from the other entries would leave the total unchanged. The wave’s own contribution is still positive.</p>
+<h2 id="limits">What have we shown?</h2>
+<p id="inclusion" data-claim="CLASS LIMIT">An admitted bare wave with positive energy in the region belongs to the dark class. The reverse does not follow. A gravitational reading without a direct signal leaves the source unidentified.</p>
+<p id="answer" data-claim="CLASS LIMIT LOCAL REGION">Under the free law on this fixed geometry, a bare wave contributes to gravity exactly when it changes in time or slopes across space over a set of positive physical weight. We have identified one possible source of dark matter. We still have to discover whether these waves exist in nature and how much dark matter they could explain.</p>
+</article>
 <h2 id="lean-proof-chain">Lean proof chain</h2>
-<p>Lean checks the two mathematical implications below on supplied data. The physical premises and the final class inclusion are recorded separately.</p>
-<table class="obj"><thead><tr><th scope="col">Step</th><th scope="col">Claim and evidence at revision 323a47a</th></tr></thead><tbody>
+<p>Lean verifies the local and regional tests for supplied data. The model supplies the energy law, the link to gravity and the definition of a bare wave. A positive contribution alone predicts no particular probe displacement.</p>
+<table class="obj"><thead><tr><th scope="col">Argument</th><th scope="col">Sources at 323a47a</th></tr></thead><tbody>
 <tr><th scope="row">1–2 · Density</th><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Claims/DensityRequest.lean">Definition and local claim</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Helpers/Density.lean">RegionalWave.localEnergy</a></td></tr>
 <tr><th scope="row">3–4 · Region and balance</th><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Claims/RegionalRequest.lean">Regional claim</a><br><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/Regional.lean">RegionalWave.regionalAmount</a></td></tr>
-<tr><th scope="row">4–5 · Interpretation</th><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy">Premises</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#what-a-future-observation-could-change">Inclusion and its converse</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#scope-and-checks">Scope and checks</a></td></tr>
+<tr><th scope="row">Interpretation</th><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy">Premises</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#what-a-future-observation-could-change">Why the converse is open</a> · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#scope-and-checks">Limitations</a></td></tr>
 </tbody></table>
 </main>
 </div>

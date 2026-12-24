@@ -351,7 +351,7 @@ body{overflow-wrap:anywhere}
 .ymg-story .toplinks{justify-content:flex-start;text-align:left;align-items:baseline;margin:16px 0 28px;padding:0;gap:6px 19px;border:0}
 .ymg-story .toplinks a{border:none;text-underline-offset:3px;white-space:nowrap}
 .ymg-story .toplinks a:hover,.ymg-story .toplinks a:focus-visible{color:#121212}
-#open-review.review-trigger{margin:0;padding:0;display:inline-block;width:auto;text-align:left;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
+#open-review.review-trigger{margin:0 0 0 auto;padding:0;display:inline-block;width:auto;text-align:right;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
 .ymg-story .toplinks #open-review:hover{color:var(--ymg-ink)}
 .ymg-story main>article>p.lead{max-width:640px;margin:0 auto 16px;font:1.1em/1.46 var(--ymg-serif);letter-spacing:normal}
 .ymg-story .routes{display:flex;flex-wrap:wrap;gap:10px 20px;padding:1.3rem 0;margin:2rem 0 0;border-top:1px solid var(--line);font:600 14px/1.5 var(--sans)}
@@ -376,11 +376,14 @@ main .dm sub,main .dm sup{line-height:0}
 @media(max-width:540px){
  .ymg-side .ymg-articles{justify-content:space-between;gap:0 8px}
  .ymg-articles .ymg-item{font-size:14px;line-height:18px}
- .ymg-story .toplinks{display:grid;grid-template-columns:auto auto;gap:10px 16px;justify-items:start;justify-content:start;font-size:13px}
- .ymg-story .toplinks a{white-space:normal}
  main table.obj th, main table.obj td{font-size:14px}
  .ymg-story .cover{padding-bottom:18px}
  .ymg-story .cover h1{margin:14px 0}
+}
+@media(max-width:690px){
+ .ymg-story .toplinks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;justify-items:start;font-size:13px}
+ .ymg-story .toplinks a{grid-column:1;white-space:normal}
+ .ymg-story .toplinks #open-review{grid-column:2;grid-row:1;justify-self:end;max-width:11em}
 }
 @media print{main .toplinks,main .routes{display:none}main .dm{break-inside:avoid}}
 
@@ -459,10 +462,10 @@ main .dm sub,main .dm sup{line-height:0}
 <div class="meta"><span>Geometry, Granularity and Collapse</span><span>24 December 2026</span><span>7 min</span></div>
 </header>
 <nav class="toplinks jump" aria-label="Reading options">
-<a id="open-review" class="review-trigger" href="#prose-review" aria-haspopup="dialog" aria-controls="prose-review" title="Read the review" aria-label="AI Slop grade · 96/100 · Read the review">AI Slop grade · 96/100</a>
 <a href="#lean-proof-chain">Lean proof chain</a>
 <a href="#download">Download and test</a>
 <a href="#reading">Related proofs</a>
+<a id="open-review" class="review-trigger" href="#prose-review" aria-haspopup="dialog" aria-controls="prose-review" title="Read the review" aria-label="AI Slop grade · 96/100 · Read the review">AI Slop grade · 96/100</a>
 </nav>
 <article id="story">
 <p id="opening" data-claim="GEOM RETURN">A wave can fit perfectly around a circle and still travel. What makes it stand still? In our simplest case, the wave comes back travelling the other way. When we combine the two visits equally, the part that survives has fixed nodes. We’ll identify exactly where that reversal enters the calculation.</p>

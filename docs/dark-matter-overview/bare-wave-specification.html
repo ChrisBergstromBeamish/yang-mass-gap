@@ -351,7 +351,7 @@ body{overflow-wrap:anywhere}
 .ymg-story .toplinks{justify-content:flex-start;text-align:left;align-items:baseline;margin:16px 0 28px;padding:0;gap:6px 19px;border:0}
 .ymg-story .toplinks a{border:none;text-underline-offset:3px;white-space:nowrap}
 .ymg-story .toplinks a:hover,.ymg-story .toplinks a:focus-visible{color:#121212}
-#open-review.review-trigger{margin:0;padding:0;display:inline-block;width:auto;text-align:left;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
+#open-review.review-trigger{margin:0 0 0 auto;padding:0;display:inline-block;width:auto;text-align:right;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
 .ymg-story .toplinks #open-review:hover{color:var(--ymg-ink)}
 .ymg-story main>article>p.lead{max-width:640px;margin:0 auto 16px;font:1.1em/1.46 var(--ymg-serif);letter-spacing:normal}
 .ymg-story .routes{display:flex;flex-wrap:wrap;gap:10px 20px;padding:1.3rem 0;margin:2rem 0 0;border-top:1px solid var(--line);font:600 14px/1.5 var(--sans)}
@@ -376,24 +376,18 @@ main .dm sub,main .dm sup{line-height:0}
 @media(max-width:540px){
  .ymg-side .ymg-articles{justify-content:space-between;gap:0 8px}
  .ymg-articles .ymg-item{font-size:14px;line-height:18px}
- .ymg-story .toplinks{display:grid;grid-template-columns:auto auto;gap:10px 16px;justify-items:start;justify-content:start;font-size:13px}
- .ymg-story .toplinks a{white-space:normal}
  main table.obj th, main table.obj td{font-size:14px}
  .ymg-story .cover{padding-bottom:18px}
  .ymg-story .cover h1{margin:14px 0}
 }
+@media(max-width:690px){
+ .ymg-story .toplinks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;justify-items:start;font-size:13px}
+ .ymg-story .toplinks a{grid-column:1;white-space:normal}
+ .ymg-story .toplinks #open-review{grid-column:2;grid-row:1;justify-self:end;max-width:11em}
+}
 @media print{main .toplinks,main .routes{display:none}main .dm{break-inside:avoid}}
 </style>
-<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
-.ymg-side details.ymg-view{display:block;margin:0;padding:0;border-bottom:1px solid var(--ymg-line)}
-.ymg-side details.ymg-view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--ymg-serif);color:var(--ymg-ink)}
-.ymg-side details.ymg-view>summary::-webkit-details-marker{display:none}
-.ymg-side details.ymg-view>summary::before{content:"\25B8";display:inline-block;width:16px;color:#727272}
-.ymg-side details.ymg-view[open]>summary::before{content:"\25BE"}
-.ymg-side details.ymg-view>summary:hover{text-decoration:underline}
-.ymg-side details.ymg-view>.ymg-articles{padding-left:16px;border-top:1px solid var(--ymg-line)}
-.ymg-side details.ymg-view>.ymg-articles>.ymg-item:last-child{border-bottom:0}
-</style><style id="dm-draft">/* msg_2441: pages still draft, greyed in the navigation; their links kept */.dm-draft{opacity:.45;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style id="dm-views">/* msg_2442: his pages' own + and - kept off the left list's two groups */.ymg-side details.ymg-view>summary::after{content:none}</style></head>
+</head>
 <body id="top"><!--ymg:start-->
 <div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
 <nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
@@ -416,34 +410,7 @@ main .dm sub,main .dm sup{line-height:0}
 <li class="ymg-item"><span class="ymg-number">8.0</span><a class="ymg-title" href="index.html">Overview</a></li>
 <li class="ymg-item" aria-current="page"><span class="ymg-number">8.1</span><a class="ymg-title" href="bare-wave-specification.html" aria-current="page">Numerical specification</a></li>
 <li class="ymg-item"><span class="ymg-number">8.2</span><a class="ymg-title" href="bare-wave-derivation.html">Derivation</a></li>
-</ol><details class="ymg-view" open><summary>Math</summary><ol class="ymg-articles">
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.0</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-math-overview.html">Overview</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark Matter</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-premises.html">Premises</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-ai-review.html">AI review</a></li>
-</ol></details>
-<details class="ymg-view"><summary>Narrative</summary><ol class="ymg-articles">
-<li class="ymg-item"><span class="ymg-number">8.0</span><a class="ymg-title" href="dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">Curvature with no “what”</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">The unit-ring experiment</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5a</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.7</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.9</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.10</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
-<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
-</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside>
+</ol></aside>
 <div class="ymg-story">
 <!--ymg:end--><main class="page" data-page="specification">
 <header class="cover">
@@ -453,10 +420,10 @@ main .dm sub,main .dm sup{line-height:0}
 <div class="meta"><span>Geometry, Granularity and Collapse</span><span>24 December 2026</span><span>4 min</span></div>
 </header>
 <nav class="toplinks jump" aria-label="Reading options">
-<a id="open-review" class="review-trigger" href="#prose-review" aria-haspopup="dialog" aria-controls="prose-review" title="Read the review" aria-label="AI Slop grade · 98/100 · Read the review">AI Slop grade · 98/100</a>
 <a href="bare-wave-derivation.html#lean-proof-chain">Lean proof chain</a>
 <a href="index.html#download">Download and test</a>
 <a href="index.html#reading">Related proofs</a>
+<a id="open-review" class="review-trigger" href="#prose-review" aria-haspopup="dialog" aria-controls="prose-review" title="Read the review" aria-label="AI Slop grade · 98/100 · Read the review">AI Slop grade · 98/100</a>
 </nav>
 <article id="story">
 <p id="question" data-claim="LOCAL REGION GRAVITY">How much can an isolated wave in spacetime contribute to gravity at the instant its displacement is zero? In this example it carries <strong>4 joules</strong>. That counts as <strong>4.45 × 10⁻¹⁷ kg</strong> in the model’s gravity calculation.</p>

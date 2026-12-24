@@ -1,173 +1,28 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Can a bare wave contribute to gravity?</title>
 <meta name="description" content="A wave can cross zero and still carry energy. See when the model counts it as a dark source, and try a four-joule example.">
-<style>
-:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
-.mast{text-align:center;padding:18px 20px 0}
-.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
-.site:hover{text-decoration:none}
-.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
-.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
-.sections li{margin:0;padding:0}
-.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
-.sections a:hover{text-decoration:underline}
-.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
-.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
-.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
-.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
-.side .head:hover{text-decoration:underline}
-.side ol{list-style:none;margin:0;padding:0}
-.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
-.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
-.side li a{color:var(--ink);text-decoration:none}
-.side li a:hover{text-decoration:underline}
-.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
-main{grid-column:2;grid-row:1;min-width:0}
-.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
-header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
-.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
-h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
-.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
-p{margin:0 0 16px}
-h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
-h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
-strong{font-weight:700}
-a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
-a:hover{text-decoration:none}
-ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
-math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
-.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
-.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
-.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
-.indent{padding-left:30px}.indent>:first-child{margin-top:0}
-.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
-section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
-footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
-.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
-.sitefoot{border-top:3px double var(--ink);margin-top:8px}
-.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
-.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
-.sitefoot a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
-@media(max-width:600px){.art{display:none}}
-@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
-@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
-/* appendices (APPENDIX_CONVENTION.md) */
-.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
-.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
-.appendix .stub{font-style:italic;color:#5a5a5a}
-table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
-table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
-table.chain th{font-weight:700}
-table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
-details.lean{margin:10px 0;border:1px solid #dfdfdf}
-details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
-details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
-@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
-details.lean pre code{font:inherit}
-.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
-.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
-table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
-table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
-table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-table.chain a:hover .seg{text-decoration:none}
-@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
-@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
-#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
-#appendix-0 .maintheorem{margin:0 0 24px}
-#appendix-0 .step{margin:0 0 24px}
-#appendix-0 .step>p{margin:0}
-#appendix-0 .step>.leanproof{margin-top:6px}
-#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
-#appendix-0 .id{white-space:nowrap}
-#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
-#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
-#appendix-0 a:hover .seg{text-decoration:none}
-@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
-
-/* sub nav items under a main nav item (msg_2339, msg_2340) */
-.sections li{position:relative}
-.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
-.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
-.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
-.sections ul.sub li{margin:0;padding:0;list-style:none}
-.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
-.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
-@media(max-width:740px){.sections ul.sub{display:none!important}}
-@media print{.sections ul.sub{display:none!important}}
-</style><style>
-table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
-table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
-table.obj th{font-weight:700}
-table.obj td:first-child{width:34%}
-table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
-table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
-table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
-table.prem th{font-weight:700}
-table.prem td:first-child{width:40%}
-table.prem td:nth-child(2){width:17%}
-table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
-/* his 16D Geometry page (11.1, msg_2325) */
-math[display=block]{font-size:1.3em;margin:4px 0 30px}
-table.obj th math,table.obj td math{font-size:1.08em}
-p.note{font-size:17px;line-height:26px}
-div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
-</style>
-<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
-.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
-.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
-.side details.view>summary::-webkit-details-marker{display:none}
-.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
-.side details.view[open]>summary::before{content:"\25BE"}
-.side details.view>summary:hover{text-decoration:underline}
-.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
-.side details.view>ol>li:last-child{border-bottom:0}
-</style>
-<style>
-main table.obj{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-main .dm{font:20px/1.5 var(--serif);overflow:visible;overflow-wrap:anywhere}
-main table.obj sup,main table.obj sub{line-height:0}
-main header .tag{color:var(--muted)}
-main .review{font:15px/22px var(--sans);margin:0 0 12px}
-@media(max-width:520px){main table.obj{font-size:14px;line-height:1.45}main table.obj td,main table.obj th{padding:7px 6px 7px 0}main table.obj td:first-child{width:31%}main .dm{font-size:17px}}
-@media print{main h2{margin:10pt 0 4pt;font-size:13pt;line-height:1.15}main table.obj,main .review{font-size:9.6pt;line-height:1.28;margin:4pt 0 6pt}main table.obj td,main table.obj th{padding:2.6pt 5pt 2.6pt 0}main .dm{font-size:12pt;margin:4pt 0}main tr{break-inside:avoid}main header{margin-bottom:7pt;padding-bottom:4pt}main #G2,main #G1,main #scope{break-before:page}}
-</style>
-<style>main .trail{border-top:1px solid #888;margin-top:32px;padding-top:14px;font:600 14px/1.65 Arial,sans-serif}
-main .tag{color:#365b78;font:700 12px/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
-main .proof{font:15px/1.45 Arial,sans-serif;margin:16px 0 22px}
-main .proof summary{cursor:pointer;color:#285775;font-weight:600;padding:5px 0}
-main .flag{display:inline-block;margin-top:4px;font:700 10.5px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
-.flag.input{color:#825010}.flag.fixed{color:#12644c}.flag.openq{color:#8b332b}
-main .obj.ledger td:first-child{width:31%;font-weight:600}
-main .obj.ledger td{padding-top:12px;padding-bottom:12px}
-main .obj.ledger td+td{font:17px/1.43 Georgia,serif}
-main .obj th,main .obj td,main .dm,main h1,main h2,main h3{overflow-wrap:anywhere}
-main table.obj th{width:auto;color:#202020}
-main table.obj td,main table.obj th{font-variant-numeric:tabular-nums}
-main table.obj.spec th,main table.obj.spec td{white-space:normal}
-main table.obj.spec th:first-child,main table.obj.spec td:first-child{width:auto}
-main table.obj.spec th,main table.obj.spec td{width:auto}
-main table.obj sub,main table.obj sup,main .dm sub,main .dm sup{line-height:0}
-main div.dm{max-width:100%;overflow:visible;line-height:1.5}
-main .experiment{padding:16px 18px 14px;margin:26px 0;border-top:2px solid #315c7c;border-bottom:1px solid #c0ced9;background:#f5f8fa;color:#1a3041}
-main .experiment h3{margin:0 0 8px}
-main .experiment p{font:16px/1.42 Georgia,serif;margin:5px 0 10px}
-main .actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-main .actions button{background:white;color:#234a68;border:1px solid #7795ac;border-radius:3px;padding:8px 10px;cursor:pointer;font:600 13px/1.35 Arial,sans-serif}
-main .actions button[aria-pressed=true]{background:#244965;border-color:#244965;color:white}
-main .experiment .obj td:first-child{width:30%}
-main .experiment .obj td:not(:first-child),main .experiment .obj th:not(:first-child){text-align:right;padding-right:0}
-main .experiment .obj{margin-bottom:10px}
-@media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
-@media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
-</style>
 
 <style>
-main{overflow-wrap:anywhere}
+:root{color-scheme:light;--ink:#172b2a;--teal:#075e58;--rule:#c7d8d5;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fdfcf9;color:var(--ink);font:clamp(18px,1.32vw,21px)/1.58 Georgia,serif}
+main{max-width:47rem;margin:0 auto;padding:clamp(20px,5vw,58px) max(18px,3vw) 72px;overflow-wrap:anywhere}
+header{border-top:4px solid var(--teal);padding-top:18px}
+header .tag{font:650 .83rem/1.45 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+h1{margin:.65rem 0 1.35rem;font-size:clamp(2rem,4.8vw,3.1rem);font-weight:500;line-height:1.09;letter-spacing:-.035em;text-wrap:balance}
+h2,h3{font:650 clamp(1.23rem,2vw,1.42rem)/1.28 var(--sans);margin:2.1rem 0 .65rem;letter-spacing:-.018em;text-wrap:balance}
+p,ol,ul{margin:.5rem 0 1rem}
+li+li{margin-top:.4rem}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}
+a:hover{color:#8a4327}a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #cb7436;outline-offset:4px}
+article>p:first-child{font-size:1.12em;line-height:1.48}
+header nav.routes{padding-top:1rem;border-top:1px solid var(--rule)}
+header nav.routes a{display:inline-block}
+main nav[aria-label="Validation"]{font:600 .96rem/1.9 var(--sans)}
+table.obj{margin:1rem 0}
+@media(max-width:540px){main{padding-inline:18px}main table.obj{table-layout:fixed}main table.obj th:first-child{width:30%}}
 main p{max-width:68ch}
 main .routes,.audit summary,.calc label{font:600 15px/1.55 var(--sans)}
 main .routes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0}
@@ -186,7 +41,7 @@ main .audit td:nth-child(2){white-space:nowrap}
 main .audit table{margin-bottom:16px}
 main .dm{background:#f1f6f5;color:#153e3d;padding:12px 14px;border-left:3px solid #28796b;margin:14px 0 20px;font-variant-numeric:tabular-nums}
 main .dm sub, main .dm sup{line-height:0}
-main .review,.side .n,main header .tag{color:#485963}
+main .review,main header .tag{color:#485963}
 main .calc{border:1px solid #b9d2cc;padding:18px;margin:20px 0}
 .calc input[type=range]{width:100%;accent-color:#156358}
 .calc output{display:block;font-variant-numeric:tabular-nums}
@@ -198,42 +53,10 @@ main figcaption{font:15px/1.5 var(--sans);color:#405457;margin:8px 0}
 @media print{main .audit,.calc form,main .routes{display:none}main .dm{break-inside:avoid}}
 </style>
 </head><body>
-<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
-<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html" title="Section 8: Dark Matter" aria-current="true">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
-<div class="page">
-<aside class="side" aria-label="Section 8: Dark Matter">
-<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">Section 8: Dark Matter</a>
-<details class="view" open><summary>Math</summary><ol>
-<li><span class="n">8.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-math-overview.html">Overview</a></li>
-<li><span class="n">8.1</span><a href="dark-matter.html">Dark Matter</a></li>
-<li><span class="n">8.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li>
-<li><span class="n">8.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
-<li><span class="n">8.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-premises.html">Premises</a></li>
-<li><span class="n">8.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-ai-review.html">AI review</a></li>
-</ol></details>
-<details class="view"><summary>Narrative</summary><ol>
-<li><span class="n">8.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
-<li><span class="n">8.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter/dark-matter.html">Curvature with no “what”</a></li>
-<li><span class="n">8.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
-<li><span class="n">8.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">The unit-ring experiment</a></li>
-<li><span class="n">8.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
-<li><span class="n">8.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
-<li><span class="n">8.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
-<li><span class="n">8.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
-<li><span class="n">8.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
-<li><span class="n">8.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
-<li><span class="n">8.9</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
-<li><span class="n">8.10</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
-<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
-<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
-<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
-<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
-<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
-<li><span class="n">More</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
-</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside><main data-page="summary">
-<header><div class="tag">8 · Dark matter  /  Summary</div><h1>Can a bare wave contribute to gravity?</h1><nav class="routes" aria-label="Other reading paths"><a href="bare-wave-specification.html">Numerical specification</a> <a href="bare-wave-derivation.html">Derivation</a></nav></header>
+<main data-page="summary">
+<header><div class="tag">Dark matter · Summary</div><h1>Can a bare wave contribute to gravity?</h1><nav class="routes" aria-label="Other reading paths"><a href="bare-wave-specification.html">Numerical specification</a> <a href="bare-wave-derivation.html">Derivation</a></nav></header>
 <!-- begin prose report -->
-<details id="prose-review" class="audit" data-review="08140696770355c8e5be6cf0d6ecfb0c2d65f90823037a0b542fad97392c9b41">
+<details id="prose-review" class="audit" data-review="45cbb9cbf10b53d14a64ed6c9e4e83a37b694ecd632d8b00c1d33033ccedaac6">
 <summary>AI Slop grade · 98/100 · Read the review</summary>
 <p>100 is best. This editorial score covers the summary’s explanation. The mathematical checks are separate.</p>
 <p><strong>Question</strong> · Can a wave with no direct effect on a detector still contribute to gravity? Explain why, and which waves this covers.</p>
@@ -315,6 +138,4 @@ main figcaption{font:15px/1.5 var(--sans);color:#405457;margin:8px 0}
 })();
 </script>
 </main>
-</div>
-<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
 </body></html>

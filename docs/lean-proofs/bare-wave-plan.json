@@ -1,139 +1,26 @@
 {
-  "slug": "bare-wave",
-  "author": "Codex · article writer",
-  "repository": "ChrisBergstromBeamish/lean-proofs",
-  "revision": "323a47a5c409f1482b22da7357977232acc5d9bb",
-  "pages": {
-    "summary": "bare-wave.html",
-    "specification": "bare-wave-specification.html",
-    "derivation": "bare-wave-derivation.html"
-  },
-  "reader_links": [
-    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy",
-    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Claims/RegionalRequest.lean",
-    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#scope-and-checks",
-    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/Regional.lean"
-  ],
+  "author": "Codex · article author",
+  "purpose": "How can a wave in spacetime contribute to a galaxy’s gravity without giving a receiver a direct signal?",
   "claims": {
-    "BARE": "Only a spacetime wave is present. Fixing curvature removes any direct effect on a receiver by definition.",
-    "FREE": "Use free dynamics D1, a static background T03, one observer and a finite region on the admitted 16D slice.",
-    "LOCAL": "Positive energy density is equivalent to a nonzero time rate or a nonzero physical spatial slope with vanishing internal derivatives.",
-    "REGION": "The regional amount is positive exactly for variation on a set of positive joint measure. An opposite change of other energy can offset the contribution.",
-    "GRAVITY": "A3 counts energy once in common units and assigns the complete amount to gravity.",
-    "LIMIT": "The result supplies a class under these conditions. It does not establish existence, uniqueness or abundance.",
-    "DOMAIN": "Use a measurable preimage, integrable density, positive speed and clock, and zero internal derivatives throughout the admitted domain.",
-    "ENERGY": "Evaluate the full free quadratic form in the common frame on supplied physical data.",
-    "CLASS": "The positive contribution and definition together give inclusion in the dark class."
+    "SETS": "A includes sources contributing to gravity. B includes sources capable in principle of a detector response at fixed gravity. D is A minus B in this model.",
+    "ENERGY": "For the admitted wave with free quadratic energy on fixed static geometry, a nonzero rate or spatial slope on a positive-measure set gives a positive regional energy and conversely. A3.3 gives its gravitational role.",
+    "INCLUSION": "All such positive-energy waves meet both tests. This neither proves they exist in nature nor identifies every dark source or its abundance.",
+    "GEOMETRY": "In our model, where and when label an event. The internal wave and its rate describe what is there. An internal coordinate can vary at a fixed event. The analogy with string theory concerns compact internal dimensions and particle properties.",
+    "WAVE": "For each event the wave is constant over the whole internal space. At fixed curvature, the candidate has no independent carrier or temporary interference route and no other direct effect. Experimental application depends on completeness of those modelled interactions.",
+    "GALAXY": "We can observe the motion of stars in galaxies and infer the additional gravitational pull. Observing a source directly is distinct from inferring it from that pull.",
+    "QUARK": "Our quark reconstruction uses orthogonal local directions for charge, spin and color, with global identifications, and obtains the inertial mass parameter from the combined mode frequency at rest. The geometry and calibration are model inputs.",
+    "PATHS": "All paths is shorthand for adding complex amplitudes for indistinguishable alternatives. The amplitudes interfere. Our construction investigates the internal patterns consistent with returning to the same point. It does not derive a unique geometry from interference alone.",
+    "STANDING": "For a closed internal loop under the specified direction exchange and coherent averaging, the persistent nonzero pattern is standing. Compactness alone permits a travelling component.",
+    "RECEIVER": "Direct detection calls for a possible receiver to distinguish two preparations at fixed curvature through a change in the probabilities of records. The selected receiver reads a balanced standing pattern, which cancels a spatially internal-constant input. A separate incident carrier or transient interference can also drive a response. A single lifted wave with neither has no direct response in this catalogue."
   },
-  "evidence": {
-    "BARE": {
-      "kind": "definition",
-      "file": "proof-chains/PREMISES.md",
-      "match": "a bare wave has only an external spacetime profile and affects collapse only through curvature"
-    },
-    "FREE": {
-      "kind": "premise",
-      "file": "proof-chains/PREMISES.md",
-      "match": "free quadratic dynamics D1 in the static T03 product geometry"
-    },
-    "LOCAL": {
-      "kind": "theorem",
-      "file": "proof-chains/Helpers/Density.lean",
-      "match": "theorem localEnergy : delta% densityRequest"
-    },
-    "REGION": {
-      "kind": "theorem",
-      "file": "proof-chains/Chains/Regional.lean",
-      "match": "theorem regionalAmount : delta% regionalRequest"
-    },
-    "GRAVITY": {
-      "kind": "premise",
-      "file": "proof-chains/PREMISES.md",
-      "match": "A3.3 assigns the complete amount to the gravity law"
-    },
-    "LIMIT": {
-      "kind": "limit",
-      "file": "proof-chains/Chains/BareWave.md",
-      "match": "the inclusion alone cannot establish that all dark sources are bare waves"
-    },
-    "DOMAIN": {
-      "kind": "premise",
-      "file": "proof-chains/Claims/RegionalRequest.lean",
-      "match": "MeasurableSet W → IntegrableOn e W μ"
-    },
-    "ENERGY": {
-      "kind": "definition",
-      "file": "proof-chains/Claims/DensityRequest.lean",
-      "match": "noncomputable def density"
-    },
-    "CLASS": {
-      "kind": "consequence",
-      "file": "proof-chains/Chains/BareWave.md",
-      "match": "The curvature-only definition gives"
-    }
-  },
-  "required": {
-    "summary": [
-      "BARE",
-      "FREE",
-      "LOCAL",
-      "REGION",
-      "GRAVITY",
-      "LIMIT"
-    ],
-    "specification": [
-      "BARE",
-      "FREE",
-      "LOCAL",
-      "REGION",
-      "GRAVITY",
-      "LIMIT",
-      "DOMAIN",
-      "ENERGY"
-    ],
-    "derivation": [
-      "BARE",
-      "FREE",
-      "LOCAL",
-      "REGION",
-      "GRAVITY",
-      "LIMIT",
-      "DOMAIN",
-      "ENERGY",
-      "CLASS"
-    ]
-  },
-  "readings": {
-    "summary": {
-      "purpose": "Can a wave with no direct effect on a detector still contribute to gravity? Explain why, and which waves this covers.",
-      "essential": [
-        "A bare wave affects a receiver only through curvature by definition.",
-        "In the free model a changing wave or spatial slope supplies positive energy, even at zero displacement.",
-        "For a regional contribution the changing or sloping part must have positive physical measure.",
-        "The model includes energy in gravity through the energy-to-gravity premise.",
-        "The result identifies one possible class and leaves other sources open."
-      ]
-    },
-    "specification": {
-      "purpose": "How do you calculate a bare wave’s contribution in kilograms, even at zero displacement?",
-      "essential": [
-        "Use one observer’s permitted 16D configurations in the finite region and count their physical weights once.",
-        "Use the time rate and physical slopes. The bare wave has no internal slope.",
-        "Compute the density, add the weighted contributions and divide the energy by the square of the speed.",
-        "Reproduce the four-joule example and explain how a change in rate changes the answer.",
-        "Distinguish a wave’s own contribution from a change in the total or a measurement of dark matter."
-      ]
-    },
-    "derivation": {
-      "purpose": "Why can a bare wave contribute to gravity without a direct signal, and when is its contribution positive?",
-      "essential": [
-        "Direct silence at fixed curvature follows from the definition of a bare wave.",
-        "The free law and the clock conversion give a sum of squared rates and slopes in one observer’s units.",
-        "Uniformity in the twelve internal directions leaves time change or physical spatial slope as the test for local energy.",
-        "Positive energy in a region requires variation on a set with positive physical weight.",
-        "The model counts this energy toward gravity. An equal loss elsewhere can leave the total unchanged.",
-        "The argument identifies a possible class of dark sources. Its existence and abundance remain open."
-      ]
-    }
-  }
+  "essential": [
+    "Distinguish the motion of stars from the unseen source of the pull. Take the part of A outside B.",
+    "Explain how an internal coordinate can distinguish what exists at a fixed place and time.",
+    "Use the quark example to distinguish the charge, spin and color spaces from the mass associated with a wave’s rest frequency.",
+    "Explain interference and why the return rule on an internal loop leaves a standing pattern. A wave in spacetime can lack that pattern.",
+    "Explain why a changing or sloping wave with positive physical weight contributes energy and, by the model’s gravity premise, belongs to A.",
+    "State the direct observation test at fixed curvature. A balanced internal receiver cancels a uniform input.",
+    "Identify why a single wave with no other signal or transient interference is outside B. Distinguish that case from internal uniformity alone.",
+    "Infer membership and distinguish a candidate class from existence, uniqueness or abundance in nature."
+  ]
 }

@@ -1,0 +1,71 @@
+{
+  "author": "Codex · article writer",
+  "purpose": "How do you calculate an isolated spacetime wave’s contribution in kilograms, even at zero displacement?",
+  "essential": [
+    "Use one observer’s permitted 16D configurations in the finite region and count their physical weights once.",
+    "Use the time rate and physical slopes. The isolated wave has no internal slope.",
+    "Compute the density, add the weighted contributions and divide the energy by the square of the speed.",
+    "Reproduce the four-joule example and explain how a change in rate changes the answer.",
+    "Distinguish a wave’s own contribution from a change in the total or a measurement of dark matter."
+  ],
+  "claims": {
+    "BARE": "Only a spacetime wave is present. Fixing curvature removes any direct effect on a receiver by definition.",
+    "FREE": "Use free dynamics D1, a static background T03, one observer and a finite region on the admitted 16D slice.",
+    "LOCAL": "Positive energy density is equivalent to a nonzero time rate or a nonzero physical spatial slope with vanishing internal derivatives.",
+    "REGION": "The regional amount is positive exactly for variation on a set of positive joint measure. An opposite change of other energy can offset the contribution.",
+    "GRAVITY": "A3 counts energy once in common units and assigns the complete amount to gravity.",
+    "LIMIT": "The result supplies a class under these conditions. It does not establish existence, uniqueness or abundance.",
+    "DOMAIN": "Use a measurable preimage, integrable density, positive speed and clock, and zero internal derivatives throughout the admitted domain.",
+    "ENERGY": "Evaluate the full free quadratic form in the common frame on supplied physical data."
+  },
+  "repository": "ChrisBergstromBeamish/lean-proofs",
+  "revision": "323a47a5c409f1482b22da7357977232acc5d9bb",
+  "reader_links": [
+    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy",
+    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Claims/RegionalRequest.lean",
+    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#scope-and-checks",
+    "https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/Regional.lean"
+  ],
+  "evidence": {
+    "BARE": {
+      "kind": "definition",
+      "file": "proof-chains/PREMISES.md",
+      "match": "a bare wave has only an external spacetime profile and affects collapse only through curvature"
+    },
+    "FREE": {
+      "kind": "premise",
+      "file": "proof-chains/PREMISES.md",
+      "match": "free quadratic dynamics D1 in the static T03 product geometry"
+    },
+    "LOCAL": {
+      "kind": "theorem",
+      "file": "proof-chains/Helpers/Density.lean",
+      "match": "theorem localEnergy : delta% densityRequest"
+    },
+    "REGION": {
+      "kind": "theorem",
+      "file": "proof-chains/Chains/Regional.lean",
+      "match": "theorem regionalAmount : delta% regionalRequest"
+    },
+    "GRAVITY": {
+      "kind": "premise",
+      "file": "proof-chains/PREMISES.md",
+      "match": "A3.3 assigns the complete amount to the gravity law"
+    },
+    "LIMIT": {
+      "kind": "limit",
+      "file": "proof-chains/Chains/BareWave.md",
+      "match": "the inclusion alone cannot establish that all dark sources are bare waves"
+    },
+    "DOMAIN": {
+      "kind": "premise",
+      "file": "proof-chains/Claims/RegionalRequest.lean",
+      "match": "MeasurableSet W → IntegrableOn e W μ"
+    },
+    "ENERGY": {
+      "kind": "definition",
+      "file": "proof-chains/Claims/DensityRequest.lean",
+      "match": "noncomputable def density"
+    }
+  }
+}

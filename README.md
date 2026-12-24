@@ -39,7 +39,9 @@ A photon leaves with 10.2 eV. At a redshift of 3 it brings a quarter of that ene
 
 ### Narrative
 
-1.0. **A particle takes all possible paths: a guide to the geometry.** *Written by Chris:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html).
+1.0. **Our Geometry.** [Overview](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html) · [Numerical specification](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/geometry-specification.html) · [Derivation](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/geometry-derivation.html) · [Lean foundations](https://github.com/ChrisBergstromBeamish/lean-proofs/blob/c90dc3cac473e38d149aaca35ebacbf07ed1cfb8/proof-chains/PREMISES.md#our-geometry)
+
+Chris’s earlier article, [A particle takes all possible paths](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/paths-and-interference.html), follows the interference argument in detail.
 
 1.1. **Where, when and what.** *Written by Chris:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html).
 

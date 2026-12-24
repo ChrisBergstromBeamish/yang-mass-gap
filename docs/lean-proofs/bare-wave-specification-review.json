@@ -1,13 +1,10 @@
 {
-  "reviewer": "Codex · independent numerical reader",
+  "reviewer": "Codex · independent specification reader",
   "role": "specification",
-  "page_versions": {
-    "specification": "672ada513d0cf1210444ec78feec4ffdeec029bdd13974cb274d7cd4ad1311c3"
-  },
-  "page_sha256": "d9dda668f72b974c875e4e1791c26beba88bad1f370884a1e6db6d3223928b9b",
-  "plan_sha256": "858d655f959ef3290300b889d70a4f11e2d28cfb01915c5c8b71b8d35f7e8c43",
-  "blind_sha256": "34af6d8743a84c7b3a152bd69e31cfc7d2c8f1cd9fa0bf573c1acbd7689f5fc2",
-  "shortest_explanation": "At zero displacement a bare wave can still be moving. In K’s bounded region, the static free-wave law counts the squared rate and physical slopes. The internal slopes vanish. Here the rate alone gives 2 J/m³ over 2 m³, so 4 J counts toward gravity. Dividing by C² gives about 4.45 × 10⁻¹⁷ kg. Other energy changes can offset it. The example leaves the existence and abundance of such waves open.",
+  "page_sha256": "721efa7f7a911b764714de1f845d2b02bcfe17ac40afe5e7fff41c0c9b01f542",
+  "plan_sha256": "067eca73315e549f78f389d63bc3a41795a25ae4dd6dbb9d4401c910759fc174",
+  "blind_sha256": "f8b0c55008cf15071acf82243f9cc80f5de53c47856f6a6f572057dbf874dcec",
+  "shortest_explanation": "For an isolated free spacetime wave, use one observer’s bounded region inside the causal boundary. The wave has no internal slope and affects a detector only through curvature. In the stated static geometry the squared time rate and physical spatial slopes carry energy even at zero displacement. Integrate the density over allowed joint configurations, counting physical volume and internal weight once, and divide by the speed squared. The contribution is positive exactly when variation has positive weight. Other energy changes can offset it. The example gives 4 J and leaves the existence and abundance of such waves open.",
   "gaps": [],
   "effort": {
     "recovered": [
@@ -18,11 +15,14 @@
       5
     ],
     "extra": [],
-    "why": "The reading uses one observer’s allowed 16D region, separates the rate from the slopes, weights each patch once and converts joules to kilograms. It recovers 4 J, the drop to 1 J and the distinction between a contribution and a net change. The table and equations use the same symbols throughout."
+    "why": "The reading identifies the permitted joint region and its measure, selects the rate and slopes, integrates and converts units, checks the rate change, and separates the contribution from the total and from observations. Each step answers a distinct question. The table supplies the inputs in order and the example carries the units through. Validation links are outside the extracted argument."
   },
   "checks": {
     "essay": {
       "points": 20,
+      "promise": "question",
+      "explain": "substitution",
+      "return": "answer",
       "evidence": [
         "question",
         "approach",
@@ -31,36 +31,36 @@
         "results",
         "answer"
       ],
-      "promise": "question",
-      "explain": "numbers",
-      "return": "answer",
-      "why": "The question asks for a number at zero displacement. The worked calculation produces it, the half-rate check tests it and the ending says what remains unknown."
+      "why": "The opening asks how a wave can count at zero displacement and gives a numerical answer. The worked example keeps the rate term and verifies that changing the rate changes the result. The close gives the same amount with its limits."
     },
     "purpose": {
       "points": 10,
       "evidence": [
         "question",
-        "sum",
+        "balance",
         "answer"
       ],
-      "why": "The reader identifies the task and obtains the amount that enters the model’s gravity calculation at a zero crossing."
+      "why": "The independent reading identifies both the calculation in kilograms and the test for when the wave contributes. The last paragraph leaves the observational question open."
     },
     "understanding": {
-      "points": 19,
+      "points": 20,
       "evidence": [
         "bare",
         "matter",
+        "object",
         "prepare",
-        "internal",
+        "measure",
+        "formula",
+        "conditions",
         "numbers",
         "results",
         "balance",
         "offset"
       ],
-      "why": "The reading explains why motion still counts, when a region contributes and how another entry can offset it. One point off because the reading retained the empty matter test but omitted the separate condition on detection. State beside that test that a bare wave affects detectors only through curvature by definition."
+      "why": "The reading distinguishes an empty matter state from the assumption about detection. It gives the domain, the order of differentiation and time selection, the clock factors, the weighted sum, and the failure at zero clock rate. It recovers both the positive weight test and compensation by other entries."
     },
     "drift": {
-      "points": 19,
+      "points": 18,
       "evidence": [
         "bare",
         "object",
@@ -70,31 +70,38 @@
         "offset",
         "answer"
       ],
-      "why": "The density, positive-weight test and 6 J + 4 J example match the cited results. The model supplies the link to gravity. One point off at “a static geometry”, which sounds broader than the linked premise. Specify the static product geometry assumed by the free-wave law."
+      "why": "The formula and regional test agree with the source, and the ending makes no claim of discovery or abundance. I deducted two points at object because the words static geometry leave the product geometry restriction implicit in the linked source. Name the static product geometry there and specify the free law without an added potential to make the scope explicit."
     },
     "transfer": {
       "points": 10,
       "evidence": [
-        "clock",
-        "rate",
         "measure",
         "formula",
-        "amount"
+        "amount",
+        "results",
+        "offset"
       ],
-      "why": "Two patches with equal squared rates and different clocks give 6 and 3 J/m³. Weighting them by 1 and 3 m³ gives 15 J, or about 1.67 × 10⁻¹⁶ kg. The answer applies only to the supplied patches."
+      "why": "The new case uses two different rates in one region and a partial offset. Weighting the two densities separately gives 1 J and 0.75 J. The wave contributes 1.75 J while the total rises by 0.75 J. The case assumes supplied inputs and makes no inference about abundance."
     },
     "deletion": {
       "points": 10,
       "evidence": [
         "approach",
         "matter",
+        "prepare",
+        "measure",
+        "formula",
+        "sum",
+        "amount",
         "substitution",
+        "numbers",
         "results",
         "balance",
-        "offset"
+        "offset",
+        "answer"
       ],
       "remove": [],
-      "why": "The brief preview is the closest cut. It tells the reader which measurement to change for the later check. The uniform-density sentence explains why multiplication works, and the last two examples distinguish positive weight from a change in the total."
+      "why": "The weakest candidate is approach. Cutting it would remove the early instruction to measure the crossing rate and the proposed check. Each input row defines a symbol or fixes a value. The prose around the formulas explains the units and why one multiplication works. The final examples distinguish a point of zero weight from a weighted outcome and an energy entry from a change in the total."
     }
   }
 }

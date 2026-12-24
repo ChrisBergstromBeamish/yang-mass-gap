@@ -1,103 +1,437 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bare waves · Numerical specification</title>
-<meta name="description" content="Calculate the four-joule contribution of a bare wave at zero displacement, then test how halving its rate changes the answer.">
-
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical specification · Dark Matter · Yang–Mills mass gap</title>
+<meta name="description" content="Calculate the energy of a wave as it passes through zero, then convert that energy to a mass.">
 <style>
-:root{color-scheme:light;--ink:#172b2a;--teal:#075e58;--rule:#c7d8d5;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{color-scheme:light;--paper:#fdfcf8;--ink:#172c2e;--teal:#0a5d55;--copper:#79502f;--line:#c6d6d2;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:#fdfcf9;color:var(--ink);font:clamp(18px,1.32vw,21px)/1.58 Georgia,serif}
-main{max-width:47rem;margin:0 auto;padding:clamp(20px,5vw,58px) max(18px,3vw) 72px;overflow-wrap:anywhere}
-header{border-top:4px solid var(--teal);padding-top:18px}
-header .tag{font:650 .83rem/1.45 var(--sans);text-transform:uppercase;letter-spacing:.1em}
-h1{margin:.65rem 0 1.35rem;font-size:clamp(2rem,4.8vw,3.1rem);font-weight:500;line-height:1.09;letter-spacing:-.035em;text-wrap:balance}
-h2,h3{font:650 clamp(1.23rem,2vw,1.42rem)/1.28 var(--sans);margin:2.1rem 0 .65rem;letter-spacing:-.018em;text-wrap:balance}
-p,ol,ul{margin:.5rem 0 1rem}
-li+li{margin-top:.4rem}
-a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.19em}
-a:hover{color:#8a4327}a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #cb7436;outline-offset:4px}
-article>p:first-child{font-size:1.12em;line-height:1.48}
-header nav.routes{padding-top:1rem;border-top:1px solid var(--rule)}
-header nav.routes a{display:inline-block}
-main nav[aria-label="Validation"]{font:600 .96rem/1.9 var(--sans)}
-table.obj{margin:1rem 0}
-@media(max-width:540px){main{padding-inline:18px}main table.obj{table-layout:fixed}main table.obj th:first-child{width:30%}}
-main p{max-width:68ch}
-main .routes,.audit summary,.calc label{font:600 15px/1.55 var(--sans)}
-main .routes{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0}
-main :is(h2,h3,p,details,section,article){scroll-margin-top:18px}
-main :target{outline:2px solid #99c4ba;outline-offset:4px}
-main .audit{margin:20px 0;border-block:1px solid #cbd7d5;padding:10px 0}
-.audit summary{color:#125e55;cursor:pointer}
-.audit[open] summary{margin-bottom:16px}
-main .audit p,main .audit li{font:16px/1.55 var(--sans)}
-main table.obj{width:100%;border-collapse:collapse}
-main table.obj th,main table.obj td{text-align:left;vertical-align:top;padding:10px 9px 10px 0;border-bottom:1px solid #d3ddda;font:16px/1.48 var(--sans)}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(1.125rem,1.5vw,1.26rem)/1.58 Georgia,"Times New Roman",serif;text-rendering:optimizeLegibility}
+main{width:min(calc(100% - 3.25rem),45rem);margin:auto;padding:clamp(1.7rem,5vw,4.45rem) 0 4rem}
+header{border-top:4px solid var(--teal);padding-top:1.12rem}
+.kicker{font:650 .8rem/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.88em}
+.kicker span{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor}
+h1,h2,h3{color:#12292b;text-wrap:balance;line-height:1.15}
+h1{font:500 clamp(2.5rem,6.5vw,4.25rem)/1.06 Georgia,serif;letter-spacing:-.048em;margin:.95rem 0 1.28rem}
+h2{font:500 clamp(1.68rem,3.5vw,2.17rem)/1.2 Georgia,serif;letter-spacing:-.032em;margin:2.25rem 0 .84rem}
+h3{font:680 1.17rem/1.34 var(--sans);color:var(--teal);letter-spacing:-.02em;margin:1.6rem 0 .53rem}
+p{margin:0 0 .93rem;text-wrap:pretty}
+p.lead{font-size:1.19em;line-height:1.44;letter-spacing:-.012em}
+strong{color:#113e3b}
+a{color:#005c56;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+a:hover{color:#844323}
+:focus-visible{outline:3px solid #ae662d;outline-offset:4px}
+:target{scroll-margin-top:1.5rem}
+article :is(p,h2,h3):target{background:#fff1bd}
+.model{display:grid;grid-template-columns:1.1fr 1fr;gap:1.35rem;align-items:center;border-block:1px solid var(--line);margin:1.1rem 0 1.18rem;padding:.8rem 0}
+.definitions p{display:grid;grid-template-columns:2.5rem auto;gap:.6rem;align-items:start;font:500 1.045rem/1.48 var(--sans);margin:0;padding-block:.95rem}
+.definitions p+p{border-top:1px solid #dee5df}
+.letter{font:italic 2.3rem/1 Georgia,serif;color:var(--teal);text-align:center}
+#observation .letter{color:var(--copper)}
+.venn{margin:0}
+.venn svg{display:block;width:100%;max-width:350px;height:auto;margin:auto}
+.identity,.math{font-variant-numeric:lining-nums tabular-nums;background:#eaf3ef;color:#113e3b;margin:1.2rem 0;padding:.85rem 1rem;line-height:1.42}
+.identity{text-align:center;font-size:1.27em;word-spacing:.075em}
+.identity strong{font-weight:500}
+.identity i{font-size:1.1em}
+#answer{margin-bottom:2.2rem}
+#conclusion{border-top:1px solid var(--line);padding-top:1.85rem}
+details{border-top:1px solid var(--line);padding:0}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.1rem;list-style:none;font:630 1.01rem/1.44 var(--sans);padding:1.15rem 0;color:var(--teal)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.45rem/1 var(--sans)}
+details[open]>summary::after{content:"−"}
+details[open]{padding-bottom:1rem}
+details p{font-size:.95em}
+.math{font-size:1.07em;border-left:3px solid var(--teal);overflow-wrap:anywhere}
+.math sub{font-size:.75em;vertical-align:sub}
+small,.source,.fine{font:400 .9rem/1.55 var(--sans);color:#445953}
+.trial{border:1px solid var(--line);padding:1.2rem 1.3rem;background:white;margin:1rem 0}
+.trial label,.trial output,.links,.trial button{font:570 .99rem/1.47 var(--sans)}
+.trial output{display:block;font-variant-numeric:tabular-nums;color:#134b47}
+.trial input{width:100%;margin:1.2rem 0 .3rem;accent-color:var(--teal);cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:#4b6162;font:500 .83rem var(--sans);margin-bottom:1rem}
+.trial button{margin-top:1rem;padding:.38rem .86rem;background:#f1f6f3;border:1px solid #97bcb6;border-radius:4px;color:#084a43;cursor:pointer}
+.trial button:hover{background:#d7eae4}
+.proof{padding-top:1.7rem;margin-top:0;border-top:1px solid var(--line)}
+.proof h2{font:650 1.2rem/1.3 var(--sans);margin:0 0 .75rem;letter-spacing:-.02em}
+.proof p{font-size:.94em}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding-block:.2rem 1.15rem}
+.audit{margin-top:1rem;color:#334747;border-bottom:1px solid var(--line)}
+.audit summary{font-size:.91rem}
+.audit :is(p,li,th,td){font:400 .925rem/1.5 var(--sans);overflow-wrap:anywhere}
+.audit .scores{width:100%;text-align:left;border-collapse:collapse;margin-bottom:1rem}
+.scores th,.scores td{border-bottom:1px solid var(--line);vertical-align:top;padding:.68rem .72rem .68rem 0}
+.scores th{width:25%;font-weight:640}.scores td:nth-child(2){white-space:nowrap}
+@media(max-width:660px){main{width:calc(100% - 2.4rem);padding-top:1.4rem}.model{display:block;padding-top:0}.definitions p{font-size:1rem;grid-template-columns:2rem 1fr;gap:.86rem;padding-block:.8rem}.venn svg{max-width:303px}.letter{font-size:2rem}h1{font-size:clamp(2.32rem,9vw,3.25rem)}.lead{font-size:1.12em}.identity{font-size:1.18em}.audit .scores,.scores tbody,.scores tr{display:block}.scores th,.scores td{display:inline-block;width:auto;border:none;padding:.5rem .55rem 0 0}.scores td:last-child{display:block;padding:.12rem 0 .67rem;border-bottom:1px solid var(--line)}.trial{padding:1rem}.math{font-size:.98em}}
+@media print{body{color:#172c2e;background:#fff;font-size:11.5pt}main{width:100%;padding:0}header{padding-top:.8rem}h1{font-size:35pt}h2{font-size:19pt;margin:1.2rem 0 .6rem}h2,h3,summary{break-after:avoid}.model,.math,.identity{break-inside:avoid}.model{display:grid}.trial,.audit,details:not([open]){display:none}.venn, .identity{print-color-adjust:exact}a{color:inherit}}
+.nowrap{white-space:nowrap}
+article sup,article sub,.sheet sub{font-size:.72em;line-height:0}
+.meaning{margin:1.5rem 0 1.65rem;padding:1.2rem 1.35rem 1rem;background:#eef5f1;border-left:3px solid var(--teal)}
+.meaning p+p{font-size:.963em}
+.term{text-decoration-style:dotted;text-underline-offset:.19em;text-decoration-thickness:1.5px;cursor:help}
+.term:is(:hover,[aria-expanded=true]){text-decoration-style:solid;background:#d5e8df}
+.usage{color:#425e56;font:500 .825rem/1.5 var(--sans)}
+.flag{color:#784f26;background:#f7efdf;font:600 .7rem/1.55 var(--sans);padding:.12em .45em;border:1px solid #e9d7b8;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+#reading{border-top:1px solid var(--line);margin-top:1.65rem;padding:1.45rem 0 .4rem}
+#reading h2{margin:0 0 .6rem;font-size:1.76rem}
+#reading h3{font:650 1.04rem/1.45 var(--sans);margin:1.35rem 0 .32rem}
+#reading :is(ul,table){font:450 .942rem/1.53 var(--sans);text-align:left}
+#reading ul{list-style:none;padding:0;margin:0 0 1.2rem}
+#reading li{padding:.24rem 0}
+.reading{border-collapse:collapse;table-layout:fixed;width:100%}
+.reading th,.reading td{border-bottom:1px solid #d6dfdb;padding:.58rem .45rem .58rem 0;vertical-align:top;font-weight:450}
+.reading thead th{font-weight:660;color:#334c46;font-size:.85rem;background:#ecf2ee}
+.reading th{padding-left:.57rem;width:56%}
+.reading td,.reading th+th{padding-left:.45rem;width:44%}
+.reading td a{font-variant-numeric:lining-nums}
+.sheet{display:none;background:var(--paper);color:var(--ink);width:min(32rem,calc(100vw - 24px));border:1px solid #99b6aa;border-top:3px solid var(--teal);border-radius:8px;box-shadow:0 12px 44px #142f2c2e,0 1px 3px #0a504b12;overscroll-behavior:contain}
+.sheet:target{display:block;max-width:100%}
+.enhanced .sheet{display:none;max-width:none;position:fixed;z-index:10;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+.enhanced .sheet.active{display:block}
+.sheet-head,.audit-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;position:sticky;top:0;z-index:1;background:var(--paper);padding:.6rem .75rem .6rem 1.05rem}
+.sheet-head h3{margin:0;font:500 1.5rem/1.24 Georgia,serif;color:var(--teal)}
+.dismiss{cursor:pointer;color:#174b45;background:transparent;border:1px solid #bfcec8;width:2.35rem;height:2.35rem;flex-shrink:0;font:400 1.55rem/1 var(--sans);border-radius:50%;display:grid;place-items:center;padding:0 0 .1em}
+.dismiss:hover{background:#dfede6}
+.sheet table{width:100%;table-layout:fixed;text-align:left;border-collapse:collapse;font:400 1rem/1.46 Georgia,serif}
+.sheet :is(td,th){border-block:1px solid #d4dfd9;padding:.61rem 1rem;vertical-align:top;overflow-wrap:anywhere}
+.sheet th{font:600 .841rem/1.48 var(--sans);color:#29483f}
+.sheet tr th:first-child{width:32%;padding-right:.1rem}
+.sheet thead{background:#edf4f0}
+.sheet .reference a{font:500 .88rem/1.5 var(--sans)}
+.sheet-link{padding:.84rem 1rem .97rem}
+.sheet .sheet-link a{font-weight:660;font-size:.918rem}
+
+
+dialog.audit{margin:auto;padding:0;width:min(54rem,calc(100vw - 2rem));max-width:none;max-height:87vh;max-height:87dvh;color:var(--ink);background:var(--paper);border:0;border-radius:9px;box-shadow:0 12px 62px #0f221e38;overscroll-behavior:contain}
+dialog.audit::backdrop{background:#102827a3}
+html:has(dialog[open]){overflow:hidden}
+.audit-top{border-bottom:1px solid var(--line);padding:.88rem 1.5rem}
+.audit-top h2{margin:0;font-size:1.63rem}
+.audit-body{padding:1.21rem 1.65rem}
+.audit-body h3{font-size:1rem;margin:1.42rem 0 .53rem}
+.audit .scores th,.audit .scores td{font-size:.875rem}
+.scores thead{color:var(--teal)}
+.scores thead th{font-weight:670;width:auto}
+.scores thead th:first-child{width:23%}
+.scores thead th:nth-child(2){width:11%}
+.passage{display:block;margin-top:.33rem;font-size:.79rem}
+.passage a{display:inline-block;margin-right:.54rem}
+.audit ol{padding-left:1.38rem}
+.audit li{margin-bottom:.38rem}
+@media(max-width:660px){.meaning{padding:1rem .9rem}.sheet :is(td,th){padding:.54rem .68rem}.sheet-head h3{font-size:1.28rem}.sheet th{font-size:.78rem}.sheet table{font-size:.95rem}.sheet tr th:first-child{width:34%}#reading table{font-size:.866rem}.reading thead th{font-size:.79rem}.reading th,.reading td{padding:.52rem .35rem}.audit-body{padding:1rem}.audit-top{padding:.62rem 1rem}.audit-top h2{font-size:1.28rem}.scores thead{display:none}.audit .scores td:nth-child(2){font-weight:620;color:var(--teal)}.review-trigger{font-size:.87rem}.review-trigger span:last-child{min-width:5.5rem}}
+@media print{.sheet,.review-trigger,.usage,dialog.audit{display:none!important}#reading,.meaning{break-inside:avoid}.term{color:inherit;text-decoration:none}}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;border-top:1px solid var(--line);padding-top:.8rem;margin:1.12rem 0 1.35rem;font:580 .855rem/1.55 var(--sans)}
+.jump a{text-decoration:none;border-bottom:1px solid #afc9c0}
+.proof h2,.reproduce h2,#reading h2{font:500 1.86rem/1.18 Georgia,serif;letter-spacing:-.025em;margin:0 0 .91rem}
+.reproduce{margin-top:1.85rem;padding-top:1.53rem;border-top:1px solid var(--line)}
+.chain{margin:1.1rem 0;padding-left:1.7rem}
+.chain li{padding-left:.33rem;margin-bottom:1.08rem}
+.chain li::marker{color:var(--teal);font:italic 1.19rem Georgia,serif}
+.chain h3,#testing h3{margin:.2rem 0 .38rem;font-size:1.03rem}
+.chain p,.reproduce p{font-size:.932em}
+.chain code,.reproduce code,.assumptions code{overflow-wrap:anywhere;font:500 .88em/1.42 Consolas,"Liberation Mono",monospace}
+.assumptions{border-left:3px solid #84a69a;background:#edf4ef;padding:.89rem 1rem;margin:1.25rem 0}
+.download{display:inline-flex;flex-wrap:wrap;gap:.3rem .66rem;align-items:center;border:1px solid var(--teal);border-radius:6px;color:white;background:var(--teal);padding:.73rem 1.1rem;text-decoration:none;font:600 1rem/1.32 var(--sans);margin:.2rem 0 1.32rem}
+.download:not(:focus):hover{color:#fff;background:#084a43}
+.download:focus{color:white}
+.download small{color:#ddf7ec;font-size:.79rem}
+.download span{font-size:1.3rem}
+.reproduce pre{background:#edf3f0;border-left:3px solid #679687;overflow-x:auto;padding:.87rem 1rem;margin:.75rem 0;font:450 1rem/1.52 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.reproduce pre code{font-size:1em}
+.reproduce details h3{margin-top:1.75rem!important}
+.reproduce li{font:500 .945rem/1.64 var(--sans);padding:.2rem 0}
+#reading table.reading{font-size:.895rem}
+#reading .reading :is(td,th){padding:.68rem .56rem;vertical-align:top;overflow-wrap:anywhere}
+#reading .reading th:first-child{width:38%}
+#reading .reading th:nth-child(2){width:32%}
+#reading .reading th:nth-child(3){width:30%}
+#reading .reading thead th{background:#e5efe9}
+#reading .reading td:nth-child(3){background:#f4f7f3}
+#reading .reading td:nth-child(3) a{font-weight:570}
+.tnote{margin-top:.77rem}
+@media(max-width:630px){
+#reading .reading, #reading .reading tbody, #reading .reading tr{display:block}
+#reading .reading tr{padding:.49rem 0;border-top:1px solid var(--line)}
+#reading .reading thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#reading .reading :is(td,th:first-child){width:100%;display:grid;grid-template-columns:minmax(6.14rem,32%) minmax(0,1fr);gap:.58rem;padding:.45rem .46rem;border:0}
+#reading .reading :is(td,th)::before{content:attr(data-label);font:620 .756rem/1.42 var(--sans);color:#395750;padding-top:.08rem}
+#reading table.reading{font-size:.9rem}
+.reproduce pre code{font-size:.875rem}
+.reproduce pre{padding:.68rem}
+.chain{padding-left:1.24rem}
+.download{padding:.71rem .85rem}
+.jump{gap:.26rem 1rem}}
+@media print{.jump,.download{display:none}.chain li,.reading tr,.reproduce pre{break-inside:avoid}}
+
+:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+
+
+.ymg-page { --ymg-width: 824px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story > .mast, .ymg-story > footer {
+    background: white; color: var(--ymg-text); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .page.rail, .ymg-story > footer > .page { width: 100% }
+  .ymg-story .rail a, .ymg-story .toplinks a { color: var(--ymg-link); text-decoration: underline }
+  .ymg-story .rail a:is([aria-current],:hover,:focus-visible) { color: var(--ymg-ink); background: #f3f3f3 }
+  .ymg-story .cover .sub { font: 400 1.15em/1.35 var(--ymg-serif); color: var(--ymg-text) }
+}
+
+
+.ymg-sections .ymg-tab{position:relative}
+.ymg-sections .ymg-tab:has(>.ymg-sub)>.ymg-tablink::after{content:"\25BE";margin-left:4px;font-size:10px}
+.ymg-sections .ymg-sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10)}
+.ymg-sections .ymg-tab:hover>.ymg-sub,.ymg-sections .ymg-tab:focus-within>.ymg-sub{display:block}
+.ymg-sections .ymg-sub .ymg-subitem{display:block;list-style:none;margin:0;padding:0}
+.ymg-sections .ymg-sub a{display:block;padding:7px 14px;white-space:nowrap;font:500 13px/16px var(--ymg-sans);color:var(--ymg-ink);text-decoration:none}
+.ymg-sections .ymg-sub a:hover{text-decoration:underline}
+.ymg-sections .ymg-sub .ymg-sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.ymg-sections .ymg-sub{display:none!important}}
+@media print{.ymg-sections .ymg-sub{display:none!important}}
+
+:root{--paper:#fff;--ink:#363636;--teal:#00665e}
+body{overflow-wrap:anywhere}
+.ymg-story .cover{border-top:none;padding-top:0}
+.ymg-story .cover h1{margin:20px 0 16px}
+.ymg-story .toplinks{justify-content:flex-start;text-align:left;align-items:baseline;margin:16px 0 28px;padding:0;gap:6px 19px;border:0}
+.ymg-story .toplinks a{border:none;text-underline-offset:3px;white-space:nowrap}
+.ymg-story .toplinks a:hover,.ymg-story .toplinks a:focus-visible{color:#121212}
+#open-review.review-trigger{margin:0;padding:0;display:inline-block;width:auto;text-align:left;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
+.ymg-story .toplinks #open-review:hover{color:var(--ymg-ink)}
+.ymg-story main>article>p.lead{max-width:640px;margin:0 auto 16px;font:1.1em/1.46 var(--ymg-serif);letter-spacing:normal}
+.ymg-story .routes{display:flex;flex-wrap:wrap;gap:10px 20px;padding:1.3rem 0;margin:2rem 0 0;border-top:1px solid var(--line);font:600 14px/1.5 var(--sans)}
+.ymg-story article>nav{max-width:640px;margin:0 auto 16px}
+.ymg-story article>nav a{color:var(--ymg-link)}
+main table.obj{width:100%;border-collapse:collapse;margin:24px auto}
+main table.obj th,main table.obj td{text-align:left;vertical-align:top;padding:10px 9px 10px 0;border-bottom:1px solid #d3ddda;font:16px/1.48 var(--ymg-sans)}
 main table.obj th{font-weight:600}
 main table.obj thead th{border-block:1px solid #234b48}
-main .audit table.obj th:first-child{width:24%}
-main .audit td:nth-child(2){white-space:nowrap}
-main .audit table{margin-bottom:16px}
-main .dm{background:#f1f6f5;color:#153e3d;padding:12px 14px;border-left:3px solid #28796b;margin:14px 0 20px;font-variant-numeric:tabular-nums}
-main .dm sub, main .dm sup{line-height:0}
-main .review,main header .tag{color:#485963}
-main .calc{border:1px solid #b9d2cc;padding:18px;margin:20px 0}
-.calc input[type=range]{width:100%;accent-color:#156358}
-.calc output{display:block;font-variant-numeric:tabular-nums}
-.calc button{background:#fff;font:600 14px var(--sans);padding:9px 12px;border:1px solid #408479;border-radius:4px;color:#16574f;cursor:pointer;margin:8px 0 0}
-main figure{margin:18px 0}
-main figure svg{width:100%;height:auto;display:block}
-main figcaption{font:15px/1.5 var(--sans);color:#405457;margin:8px 0}
-@media(max-width:540px){main table.obj th,main table.obj td{font-size:14px}main .audit table.obj{display:block}main .audit table.obj thead{display:none}main .audit table.obj :is(tbody,tr){display:block}main .audit table.obj :is(th,td){display:inline-block;width:auto!important;border:0;padding:4px 4px 0 0}main .audit table.obj td:last-child{display:block;border-bottom:1px solid #ccc;padding-bottom:8px}}
-@media print{main .audit,.calc form,main .routes{display:none}main .dm{break-inside:avoid}}
+main .dm{background:#f1f6f5;color:#153e3d;padding:12px 14px;border-left:3px solid #28796b;margin:14px auto 20px;font-variant-numeric:tabular-nums;max-width:640px}
+main .dm sub,main .dm sup{line-height:0}
+.ymg-story table a{color:var(--ymg-link)}
+.ymg-story .audit :is(th,td){overflow-wrap:anywhere}
+.ymg-story .sheet a.term{cursor:pointer}
+.ymg-story [id]{scroll-margin-top:24px}
+@media (width < 1100px){
+ .ymg-page .ymg-side{grid-area:1/1;margin:0 0 24px}
+ .ymg-story{grid-area:2/1}
+ .ymg-side .ymg-articles{display:flex;justify-content:flex-start;gap:0 24px;border-bottom:1px solid var(--ymg-line)}
+ .ymg-articles .ymg-item{border:0}
+}
+@media(max-width:540px){
+ .ymg-side .ymg-articles{justify-content:space-between;gap:0 8px}
+ .ymg-articles .ymg-item{font-size:14px;line-height:18px}
+ .ymg-story .toplinks{display:grid;grid-template-columns:auto auto;gap:10px 16px;justify-items:start;justify-content:start;font-size:13px}
+ .ymg-story .toplinks a{white-space:normal}
+ main table.obj th, main table.obj td{font-size:14px}
+ .ymg-story .cover{padding-bottom:18px}
+ .ymg-story .cover h1{margin:14px 0}
+}
+@media print{main .toplinks,main .routes{display:none}main .dm{break-inside:avoid}}
 </style>
-</head><body>
-<main data-page="specification">
-<header><div class="tag">Dark matter · Numerical specification</div><h1>Bare waves · Numerical specification</h1><nav class="routes" aria-label="Other reading paths"><a href="bare-wave.html">Summary</a> <a href="bare-wave-derivation.html">Derivation</a></nav></header>
-<!-- begin prose report -->
-<details id="prose-review" class="audit" data-review="c0165a1bd4e03812d019b1f456ba4aead868616d224fbb217430d87117baa961">
-<summary>AI Slop grade · 98/100 · Read the review</summary>
-<p>100 is best. This editorial score covers the numerical specification’s explanation. The mathematical checks are separate.</p>
-<p><strong>Question</strong> · How do you calculate a bare wave’s contribution in kilograms, even at zero displacement?</p>
-<p><strong>What the reader understood</strong> · Calculate how much a bare wave counts toward gravity as it passes through zero displacement.</p>
-<p><strong>Independent reading</strong> · The wave can still be moving. Check that every matter mode stays at zero with zero rate throughout the window. On a static geometry, add the amplitudes that can interfere, then take the rate in observer K’s time before fixing the instant. The free-wave law counts the squared rate divided by the positive clock ratio and the squared slopes, all with a factor of one half. The twelve internal slopes vanish here. With zero spatial slopes too, half of 4 J/m³ over 2 m³ gives 4 J. Dividing by the wave speed squared gives about 4.45 × 10⁻¹⁷ kg. Halving the rate leaves 1 J. A rate or spatial slope must persist over some positive physical weight to count. Count the energy once, even if other entries fall by the same amount. This calculation leaves the existence and abundance of such waves open.</p>
-<table class="obj"><thead><tr><th>Test</th><th>Score</th><th>Reason and passage</th></tr></thead><tbody>
-<tr><th scope="row">Opening, explanation and conclusion</th><td>20/20</td><td>The question asks for a number at zero displacement. The worked calculation produces it, the half-rate check tests it and the ending says what remains unknown. <a href="#question">question</a> <a href="#approach">approach</a> <a href="#substitution">substitution</a> <a href="#numbers">numbers</a> <a href="#results">results</a> <a href="#answer">answer</a></td></tr>
-<tr><th scope="row">One clear answer</th><td>10/10</td><td>The reader identifies the task and obtains the amount that enters the model’s gravity calculation at a zero crossing. <a href="#question">question</a> <a href="#sum">sum</a> <a href="#answer">answer</a></td></tr>
-<tr><th scope="row">Explanation and limits</th><td>19/20</td><td>The reading explains why motion still counts, when a region contributes and how another entry can offset it. One point off because the reading retained the empty matter test but omitted the separate condition on detection. State beside that test that a bare wave affects detectors only through curvature by definition. <a href="#bare">bare</a> <a href="#matter">matter</a> <a href="#prepare">prepare</a> <a href="#internal">internal</a> <a href="#numbers">numbers</a> <a href="#results">results</a> <a href="#balance">balance</a> <a href="#offset">offset</a></td></tr>
-<tr><th scope="row">Staying on the question</th><td>19/20</td><td>The density, positive-weight test and 6 J + 4 J example match the cited results. The model supplies the link to gravity. One point off at “a static geometry”, which sounds broader than the linked premise. Specify the static product geometry assumed by the free-wave law. <a href="#bare">bare</a> <a href="#object">object</a> <a href="#formula">formula</a> <a href="#conditions">conditions</a> <a href="#balance">balance</a> <a href="#offset">offset</a> <a href="#answer">answer</a></td></tr>
-<tr><th scope="row">Cognitive efficiency</th><td>10/10</td><td>The reading uses one observer’s allowed 16D region, separates the rate from the slopes, weights each patch once and converts joules to kilograms. It recovers 4 J, the drop to 1 J and the distinction between a contribution and a net change. The table and equations use the same symbols throughout. </td></tr>
-<tr><th scope="row">Applying the result</th><td>10/10</td><td>Two patches with equal squared rates and different clocks give 6 and 3 J/m³. Weighting them by 1 and 3 m³ gives 15 J, or about 1.67 × 10⁻¹⁶ kg. The answer applies only to the supplied patches. <a href="#clock">clock</a> <a href="#rate">rate</a> <a href="#measure">measure</a> <a href="#formula">formula</a> <a href="#amount">amount</a></td></tr>
-<tr><th scope="row">Economy</th><td>10/10</td><td>The brief preview is the closest cut. It tells the reader which measurement to change for the later check. The uniform-density sentence explains why multiplication works, and the last two examples distinguish positive weight from a change in the total. <a href="#approach">approach</a> <a href="#matter">matter</a> <a href="#substitution">substitution</a> <a href="#results">results</a> <a href="#balance">balance</a> <a href="#offset">offset</a></td></tr>
-</tbody></table>
-<p><strong>Reasoning the reader needs</strong></p><ol><li>Use one observer’s permitted 16D configurations in the finite region and count their physical weights once.</li><li>Use the time rate and physical slopes. The bare wave has no internal slope.</li><li>Compute the density, add the weighted contributions and divide the energy by the square of the speed.</li><li>Reproduce the four-joule example and explain how a change in rate changes the answer.</li><li>Distinguish a wave’s own contribution from a change in the total or a measurement of dark matter.</li></ol>
-<p>The reader recovered 5 of 5 essential steps. The reviewer counted no extra steps. The ratio of steps recovered to estimated total effort is 5/5.</p>
-<p><strong>Can a reader use it?</strong> Inside K’s causal boundary, take two separate patches of the same bare 16D wave at one instant. The displacement and all fifteen slopes vanish. The squared rate in K’s time is 6 J/m³ throughout. The patches have physical weights 1 m³ and 3 m³ and clock ratios 1/2 and 1 respectively. What do they contribute together at the page’s speed? The slower clock gives ½ × 6 ÷ (1/2) = 6 J/m³. The other gives 3 J/m³. Applying each weight once gives 6 × 1 + 3 × 3 = 15 J. The contribution is 15/89,875,517,873,681,764 kg, about 1.67 × 10⁻¹⁶ kg to three significant figures.</p>
-<p><strong>Shortest explanation</strong> · At zero displacement a bare wave can still be moving. In K’s bounded region, the static free-wave law counts the squared rate and physical slopes. The internal slopes vanish. Here the rate alone gives 2 J/m³ over 2 m³, so 4 J counts toward gravity. Dividing by C² gives about 4.45 × 10⁻¹⁷ kg. Other energy changes can offset it. The example leaves the existence and abundance of such waves open.</p>
-<p>The reviewer found no concealed reasoning gaps in this reading.</p>
-<p class="review">Review by Codex · independent numerical reader · Blind reading by Codex · independent numerical reader · <a href="bare-wave-specification-blind.json">Original reading</a> · <a href="bare-wave-specification-review.json">Review data</a> · <a href="bare-wave-plan.json">Claims and sources</a></p>
-</details>
-<script>
-(function(){
-  function revealReport(){
-    if (location.hash === '#prose-review') document.getElementById('prose-review').open = true;
-  }
-  revealReport();
-  window.addEventListener('hashchange',revealReport);
-})();
-</script>
-<!-- end prose report -->
+</head>
+<body id="top"><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="ymg-sn">2</span>Internal Spaces</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="ymg-sn">3</span>Antimatter</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="ymg-sn">4</span>Quark Reconstruction</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="ymg-sn">5</span>Standard Model</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="ymg-sn">6</span>New Particles</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="bare-wave.html" title="Section 8: Dark Matter" aria-current="true">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Dark Matter articles">
+<h2 class="ymg-heading"><span class="ymg-sectionlink">Section 8: Dark Matter</span></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">8.0</span><a class="ymg-title" href="bare-wave.html">Overview</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">8.1</span><a class="ymg-title" href="bare-wave-specification.html" aria-current="page">Numerical specification</a></li>
+<li class="ymg-item"><span class="ymg-number">8.2</span><a class="ymg-title" href="bare-wave-derivation.html">Derivation</a></li>
+</ol></aside>
+<div class="ymg-story">
+<!--ymg:end--><main class="page" data-page="specification">
+<header class="cover">
+<div class="eyebrow">Dark Matter &nbsp; / &nbsp; 8.1 &nbsp; · &nbsp; Numerical specification</div>
+<h1>Numerical specification</h1>
+<p class="sub">Calculate the energy of a wave as it passes through zero, then convert that energy to a mass.</p>
+<div class="meta"><span>Geometry, Granularity and Collapse</span><span>24 December 2026</span><span>4 min</span></div>
+</header>
+<nav class="toplinks jump" aria-label="Reading options">
+<a id="open-review" class="review-trigger" href="#prose-review" aria-haspopup="dialog" aria-controls="prose-review" title="Read the review" aria-label="AI Slop grade · 98/100 · Read the review">AI Slop grade · 98/100</a>
+<a href="bare-wave-derivation.html#lean-proof-chain">Lean proof chain</a>
+<a href="bare-wave.html#download">Download and test</a>
+<a href="bare-wave.html#reading">Related proofs</a>
+</nav>
 <article id="story">
-<p id="question" data-claim="LOCAL REGION GRAVITY">How much can a bare wave contribute to gravity at the instant its displacement is zero? In this example it carries <strong>4 joules</strong>. That counts as <strong>4.45 × 10⁻¹⁷ kg</strong> in the model’s gravity calculation.</p>
+<p id="question" data-claim="LOCAL REGION GRAVITY">How much can an isolated wave in spacetime contribute to gravity at the instant its displacement is zero? In this example it carries <strong>4 joules</strong>. That counts as <strong>4.45 × 10⁻¹⁷ kg</strong> in the model’s gravity calculation.</p>
 <p id="approach" data-claim="LOCAL ENERGY">Measure how fast the wave passes through zero. We’ll use a patch of 2 m³, then halve the rate to check the answer.</p>
 <h2 id="validation">1. Validation</h2>
 <nav aria-label="Validation"><a href="bare-wave-derivation.html">Derivation</a><br>
 <a href="bare-wave-derivation.html#lean-proof-chain">Lean proof chain</a></nav>
 <h2 id="premises">2. Premises</h2>
-<p id="bare" data-claim="BARE GRAVITY">A bare wave has no attached internal standing wave. By definition it affects a detector only through curvature. The model counts every energy once toward gravity.</p>
+<p id="bare" data-claim="BARE GRAVITY">The wave has no standing pattern in the compact internal spaces. In this isolated case it affects a detector only through curvature. The model counts every energy once toward gravity.</p>
 <p id="matter" data-claim="BARE DOMAIN">To check that no matter is attached, verify that every internal matter mode has zero displacement and zero rate throughout the chosen spacetime window (<a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md">C090</a>). A constant occupied mode would fail that test.</p>
-<p id="object" data-claim="FREE DOMAIN">Use the <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#where-the-energy-goes">free-wave law</a> on a <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#where-the-energy-goes">static geometry</a>. Choose one observer K, one instant and a bounded region R inside K’s causal boundary. Each participant has three spatial directions, time and twelve linked internal directions for charge, spin and colour.</p>
+<p id="object" data-claim="FREE DOMAIN">Use the <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#where-the-energy-goes">free-wave law</a> on a <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#where-the-energy-goes">static geometry</a>. Choose one observer K, one instant and a bounded region R inside K’s causal boundary. Each participant has three spatial directions, time and twelve linked internal directions for charge, spin and color.</p>
 <h2 id="inputs">3. What to measure</h2>
 <p id="prepare" data-claim="ENERGY DOMAIN">In K’s units, add coherent amplitudes before squaring. Normalize the displacement q to absorb the constant inertia. Take the time derivative before fixing the instant.</p>
 <table class="obj"><thead><tr id="columns" data-claim="ENERGY"><th scope="col">Symbol</th><th scope="col">Input</th></tr></thead><tbody>
@@ -127,5 +461,70 @@ M = 4 J / (299,792,458 m/s)² ≈ 4.45 × 10⁻¹⁷ kg</div>
 <p id="answer" data-claim="LIMIT REGION">For these inputs a wave at zero displacement contributes <strong>4.45 × 10⁻¹⁷ kg</strong>. Whether such waves exist in nature and how much dark matter they explain remain open.</p>
 </article>
 <nav class="routes" aria-label="Sources"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/PREMISES.md#bare-wave-energy">Model premises</a><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Claims/RegionalRequest.lean">Exact claim</a><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/Regional.lean">Lean proof</a><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/323a47a5c409f1482b22da7357977232acc5d9bb/proof-chains/Chains/BareWave.md#scope-and-checks">Proof limitations</a></nav>
-</main>
+<dialog id="prose-review" class="audit" aria-labelledby="grade-title" data-review="90769d78f6049a763372346995071660bdc2f94576c4622ffbccb969d26f44c0">
+<div class="audit-top"><h2 id="grade-title">AI Slop grade · 98/100</h2><button type="button" class="dismiss" aria-label="Close review" autofocus>×</button></div>
+<div class="audit-body">
+<p><strong>100 is best.</strong> This editorial score covers the article’s explanation. The mathematical checks are separate.</p>
+<p><strong>Question</strong> · How do you calculate an isolated spacetime wave’s contribution in kilograms, even at zero displacement?</p>
+<p><strong>What the reader understood</strong> · Calculate the energy and gravitational contribution of an isolated spacetime wave at a zero crossing, and decide when that contribution vanishes.</p>
+<p><strong>Independent reading</strong> · 1. The opening gives a prediction and a check by halving the rate. I see only the heading for Validation. 2. In the model, the wave affects a detector through curvature alone. Check every internal matter mode for zero value and zero rate over the window. The free wave lives on a static geometry with 16 directions per participant. Observer K fixes the time and bounded region inside the causal boundary. Count each energy once. 3. Combine coherent amplitudes before squaring, absorb inertia into the displacement, and differentiate before taking the time slice. Collect the rate, clock factor, speed and slopes on the joint configurations placing one participant in the region. Internal slopes vanish. The measure includes physical volume and normalized internal weights once. 4. For positive clock rate and speed, halve the sum of the squared rate divided by the clock factor and the clock factor times the sum of squared, scaled slopes. Integrate this density over the measurable set if it is integrable. Divide joules by speed squared for kilograms. A zero clock factor invalidates the formula. 5. With zero slopes, the supplied rate gives 2 joules per cubic metre. Two cubic metres give 4 joules or about 4.45 × 10⁻¹⁷ kilograms. Halving the rate leaves 1 joule. Stopping it leaves zero. 6. A rate or spatial slope must be nonzero on positive weight. A weighted discrete point can count. A fall in other energies can offset the contribution. These inputs establish neither the presence of these waves in nature nor their share of dark matter.</p>
+<table class="scores" aria-label="Seven writing checks"><thead><tr><th scope="col">Test</th><th scope="col">Score</th><th scope="col">Reason and passage</th></tr></thead><tbody><tr><th scope="row">Opening, explanation and conclusion</th><td>20/20</td><td>The opening asks how a wave can count at zero displacement and gives a numerical answer. The worked example keeps the rate term and verifies that changing the rate changes the result. The close gives the same amount with its limits.<span class="passage"><a href="#question">Question</a> <a href="#approach">Method</a> <a href="#substitution">Substitution</a> <a href="#numbers">Calculation</a> <a href="#results">Results</a> <a href="#answer">Answer</a></span></td></tr><tr><th scope="row">One clear answer</th><td>10/10</td><td>The independent reading identifies both the calculation in kilograms and the test for when the wave contributes. The last paragraph leaves the observational question open.<span class="passage"><a href="#question">Question</a> <a href="#balance">Balance</a> <a href="#answer">Answer</a></span></td></tr><tr><th scope="row">Explanation and limits</th><td>20/20</td><td>The reading distinguishes an empty matter state from the assumption about detection. It gives the domain, the order of differentiation and time selection, the clock factors, the weighted sum, and the failure at zero clock rate. It recovers both the positive weight test and compensation by other entries.<span class="passage"><a href="#bare">Isolation</a> <a href="#matter">Energy law</a> <a href="#object">Wave data</a> <a href="#prepare">Prepare</a> <a href="#measure">Physical weight</a> <a href="#formula">Formula</a> <a href="#conditions">Conditions</a> <a href="#numbers">Calculation</a> <a href="#results">Results</a> <a href="#balance">Balance</a> <a href="#offset">Offset</a></span></td></tr><tr><th scope="row">Staying on the question</th><td>18/20</td><td>The formula and regional test agree with the source, and the ending makes no claim of discovery or abundance. I deducted two points at object because the words static geometry leave the product geometry restriction implicit in the linked source. Name the static product geometry there and specify the free law without an added potential to make the scope explicit.<span class="passage"><a href="#bare">Isolation</a> <a href="#object">Wave data</a> <a href="#formula">Formula</a> <a href="#conditions">Conditions</a> <a href="#balance">Balance</a> <a href="#offset">Offset</a> <a href="#answer">Answer</a></span></td></tr><tr><th scope="row">Cognitive efficiency</th><td>10/10</td><td>The reading identifies the permitted joint region and its measure, selects the rate and slopes, integrates and converts units, checks the rate change, and separates the contribution from the total and from observations. Each step answers a distinct question. The table supplies the inputs in order and the example carries the units through. Validation links are outside the extracted argument.</td></tr><tr><th scope="row">Applying the result</th><td>10/10</td><td>The new case uses two different rates in one region and a partial offset. Weighting the two densities separately gives 1 J and 0.75 J. The wave contributes 1.75 J while the total rises by 0.75 J. The case assumes supplied inputs and makes no inference about abundance.<span class="passage"><a href="#measure">Physical weight</a> <a href="#formula">Formula</a> <a href="#amount">Amount</a> <a href="#results">Results</a> <a href="#offset">Offset</a></span></td></tr><tr><th scope="row">Economy</th><td>10/10</td><td>The weakest candidate is approach. Cutting it would remove the early instruction to measure the crossing rate and the proposed check. Each input row defines a symbol or fixes a value. The prose around the formulas explains the units and why one multiplication works. The final examples distinguish a point of zero weight from a weighted outcome and an energy entry from a change in the total.<span class="passage"><a href="#approach">Method</a> <a href="#matter">Energy law</a> <a href="#prepare">Prepare</a> <a href="#measure">Physical weight</a> <a href="#formula">Formula</a> <a href="#sum">Regional sum</a> <a href="#amount">Amount</a> <a href="#substitution">Substitution</a> <a href="#numbers">Calculation</a> <a href="#results">Results</a> <a href="#balance">Balance</a> <a href="#offset">Offset</a> <a href="#answer">Answer</a></span></td></tr></tbody></table>
+<h3>Reasoning the reader needs</h3>
+<ol><li>Use one observer’s permitted 16D configurations in the finite region and count their physical weights once.</li><li>Use the time rate and physical slopes. The isolated wave has no internal slope.</li><li>Compute the density, add the weighted contributions and divide the energy by the square of the speed.</li><li>Reproduce the four-joule example and explain how a change in rate changes the answer.</li><li>Distinguish a wave’s own contribution from a change in the total or a measurement of dark matter.</li></ol>
+<p>The reader recovered 5 of 5 essential steps. The reviewer counted no extra steps. The ratio of steps recovered to estimated total effort was 5/5.</p>
+
+<h3>Can a reader use it?</h3>
+<p>In the same 2 m³ region and at the same instant in K’s frame, suppose the clock and zero slopes are unchanged. The wave crosses zero at the original rate on configurations of weight 0.5 m³ and at half the rate on the remaining 1.5 m³. If the other entries fall by 1 J, how much does the wave contribute and how does the total change?</p><p>The first part contributes 2 × 0.5 = 1 J. Halving the rate divides the density by four, so the rest contributes 0.5 × 1.5 = 0.75 J. The wave contributes 1.75 J, or 1.75/C² kg using C in metres per second. The total rises by 0.75 J after the loss in the other entries.</p>
+<h3>Shortest explanation</h3>
+<p>For an isolated free spacetime wave, use one observer’s bounded region inside the causal boundary. The wave has no internal slope and affects a detector only through curvature. In the stated static geometry the squared time rate and physical spatial slopes carry energy even at zero displacement. Integrate the density over allowed joint configurations, counting physical volume and internal weight once, and divide by the speed squared. The contribution is positive exactly when variation has positive weight. Other energy changes can offset it. The example gives 4 J and leaves the existence and abundance of such waves open.</p>
+<p>The reviewer found no concealed reasoning gaps in this reading.</p>
+<p class="fine">Review by Codex · independent specification reader. The reader recorded the first reading before seeing the plan and proof.</p>
+</div></dialog>
+<script>
+(function(){
+ const find=id=>document.getElementById(id),report=find("prose-review"),trigger=find("open-review");
+  function review(){
+
+    if(!report.open){
+      if(typeof report.showModal==='function')report.showModal();
+      else{report.setAttribute('open','');report.scrollIntoView()}
+      report.scrollTop=0;
+    }
+  }
+  function closeReview(){
+    if(typeof report.close==='function')report.close();else report.removeAttribute('open');
+  }
+  trigger.addEventListener('click',e=>{e.preventDefault();review()});
+  report.querySelector('.dismiss').addEventListener('click',closeReview);
+  report.addEventListener('click',e=>{
+    if(e.target===report){
+      const r=report.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeReview();
+    }
+    const a=e.target.closest('a[href^="#"]');
+    if(a){
+      e.preventDefault();
+      const target=find(a.hash.slice(1));
+      closeReview();
+      if(target){
+        location.hash=a.hash;
+        target.setAttribute('tabindex','-1');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center'});
+      }
+    }
+  });
+  function fromHash(){
+    if(location.hash==='#prose-review')review();
+
+
+  }
+  fromHash();window.addEventListener('hashchange',fromHash);
+})();
+</script>
+</main></div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
 </body></html>

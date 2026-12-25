@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Charge — Numerical Specification</title>
-<meta name="description" content="Numerical specification of the internal charge circle, its allowed wavelengths, frequencies and packet action.">
+<meta name="description" content="Electric charge is the signed rotation of the wave in the charge dimension. Follow the winding, action and sign readings for one packet.">
 <style>
 :root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -192,7 +192,16 @@ main .experiment .obj{margin-bottom:10px}
 @media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
 @media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
 </style>
-</head><body>
+<style>
+main .lead#definition{font-size:clamp(21px,2.3vw,25px);line-height:1.32;margin:1em 0 .75em;color:#183d55}
+main .sources{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;padding:16px 0 17px;margin:24px 0;border-top:2px solid #315c7c;border-bottom:1px solid #bacbd7;font:16px/1.42 var(--serif)}
+main .sources strong{grid-column:1/-1;color:#365b78;font:700 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.09em;margin:0 0 3px}
+main .sources a{font:600 15px/1.5 var(--sans)}
+main .scope{font:15px/1.5 var(--sans);color:#435765}
+main #rotation,main #one-grain{background:#f3f7fa;border-left:3px solid #315c7c;padding:10px 8px;margin:19px 0;font-size:clamp(20px,3.1vw,25px)}
+main :target{scroll-margin-top:1.2rem}
+@media(max-width:460px){main .sources{gap:8px 13px;font-size:15px}main .sources a{font-size:14px}}
+</style></head><body>
 <div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
 <nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry" aria-current="true">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
 <div class="page">
@@ -217,122 +226,163 @@ main .experiment .obj{margin-bottom:10px}
 <li><span class="n">Guide</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/START-HERE.html">A reader&#x27;s guide to Sections 2 and 3</a></li>
 </ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-2-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
 <div class="side-group" style="margin-top:28px">
-<a class="head" href="../lean-proofs/11.1_the_geometry.html">Section 1: Our Geometry</a><ol>
-<li><span class="n">1.1</span><a href="../lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
-<li><span class="n">1.2</span><a href="../lean-proofs/11.2_granularity.html">Granularity</a></li>
-<li><span class="n">1.3</span><a href="../lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
+<a class="head" href="../three-objects/index.html">The three objects</a><ol>
+<li><a href="../three-objects/geometry.html">Geometry</a></li>
+<li><a href="../three-objects/granularity.html">Granularity</a></li>
+<li><a href="../three-objects/collapse.html">Collapse</a></li></ol></div>
+<div class="side-group" style="margin-top:24px"><a class="head" href="../lean-proofs/geometry-fixing.html">Further reading</a><ol>
 <li><span class="n">1.4</span><a href="../lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
 <li><span class="n">1.5</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
 <li><span class="n">1.6</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
-</ol></div></aside><main>
-<header><div class="tag">Section 2.1 &nbsp;·&nbsp; Internal Spaces</div><h1>Charge — Numerical Specification</h1></header><div class="dm">U(1) ≅ S¹ &nbsp;&nbsp; L<sub>E</sub> = 2πR<sub>E</sub></div><h2 id="validation">1. Validation</h2>
-<p>Derivation</p>
-<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">Lean proof chain</a></p>
+</ol></div></aside><main data-page="specification">
+<header><div class="tag">Section 2.1 &nbsp;·&nbsp; Internal Spaces</div><h1>Charge — Numerical Specification</h1></header>
+<article id="story"><p class="lead" id="definition" data-claim="DEFINITION"><strong>Electric charge is the signed rotation of the wave in the charge dimension.</strong></p>
+<p id="intro-1" data-claim="DEFINITION">Go once around the charge circle. For a wave with a definite winding, count how many turns its phase makes along the way. The direction sets the sign of that number, <i>n</i>. One grain at +3 carries +e. Reverse the winding to −3 and the same amount of action carries −e.</p>
+<div class="dm" id="one-grain" data-claim="DEFINITION">One grain &nbsp;·&nbsp; q = n e/3</div>
+<p id="intro-2" data-claim="DEFINITION">Here e is the positive elementary charge. For a packet made of orthogonal windings, each winding contributes in proportion to its share of the action. Equal shares turning in opposite directions give zero net charge. The packet still carries its full action.</p>
+<nav class="sources" aria-label="The three objects">
+<strong>The three objects</strong>
+<a href="../three-objects/geometry.html#links">Geometry</a><span>The charge circle and its linked turns</span>
+<a href="../three-objects/granularity.html#grain-total">Granularity</a><span>One complete packet and its action shares</span>
+<a href="../three-objects/collapse.html#records">Collapse</a><span>One complete outcome and what the detector records</span>
+</nav>
+<h2 id="validation">1. Validation</h2>
+<p id="validation-1" data-claim="SCOPE"><a href="#calibration">Derivation from the definition</a> &nbsp;·&nbsp; <a href="#pair">Opposite windings</a> &nbsp;·&nbsp; <a href="#signs">Sign measurements</a></p>
+<p class="scope" id="scope" data-claim="SCOPE"><a href="internal-spaces-lean.html">Lean proof chain</a> · Partial. The linked returns restrict the allowed windings. Electric charge is defined here. A particular instrument’s response requires a separate test. See <a href="#signs">what the detector can report</a>.</p>
 
 <h2 id="premises">2. Premises</h2>
-<h3>Fundamental Units of Measurement</h3><table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">Unit or reference</th></tr></thead><tbody>
-<tr><td>Speed</td><td>β = V/C &nbsp;·&nbsp; <span class="label">rest</span> 0 &nbsp;·&nbsp; <span class="label">light</span> |β| = 1</td></tr>
-<tr><td>Wave speed · <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>C = 299,792,458 m/s &nbsp;·&nbsp; all 15 spatial and internal directions</td></tr>
-<tr><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">charge pair ±3</a></td></tr>
-<tr><td>Time</td><td>T₀ = L₀/C</td></tr>
-<tr><td>Action</td><td>ℏ = h/(2π) &nbsp;·&nbsp; h = 6.62607015 × 10<sup>−34</sup> J s</td></tr>
-<tr><td>Energy</td><td>E₀ = ℏ/T₀</td></tr>
-<tr><td>Mass unit · conversion</td><td>M₀ = ℏ/(C L₀)</td></tr>
-<tr><td>Charge unit · <a href="../lean-proofs/our-geometry-premises.html#units">U5</a></td><td>q₀ &gt; 0 per positive winding per grain &nbsp;·&nbsp; q(n) = n q₀</td></tr>
-<tr><td>SI conversion · <a href="charge.html#calibration">2.1</a></td><td>3q₀ ≔ e = 1.602176634 × 10<sup>−19</sup> C<br>q₀ = 5.34058878 × 10<sup>−20</sup> C</td></tr>
-</tbody></table><h2 id="geometry">3. Charge — <span style="font-family:var(--serif)">U(1) ≅ S¹</span></h2><table class="obj"><thead><tr><th scope="col">Constant</th><th scope="col">Value</th></tr></thead><tbody>
-<tr><td>Dimensions</td><td>1</td></tr>
-<tr><td>Angular coordinate</td><td>0 ≤ θ &lt; 2π</td></tr>
-<tr><td>Radius</td><td>R<sub>E</sub> = 3L₀ &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">SI length to measure</a></td></tr>
-<tr><td>Line element</td><td>dℓ² = R<sub>E</sub>² dθ²</td></tr>
-<tr><td>Return angle</td><td>2π = 360°</td></tr>
-<tr><td>Circumference</td><td>L<sub>E</sub> = 2πR<sub>E</sub></td></tr>
-<tr><td>Normalized return length</td><td>1</td></tr>
-<tr><td>Normalized radius</td><td>1/(2π) ≈ 0.159155</td></tr>
-<tr><td>Linked return fraction</td><td>1/3</td></tr>
-<tr><td>Linked return angle</td><td>2π/3 = 120°</td></tr>
-<tr><td>Electric length on linked return</td><td>L<sub>E</sub>/3 = 2πR<sub>E</sub>/3</td></tr>
-<tr><td>Linked colour rotation</td><td>ζ I₃, &nbsp; ζ = exp(2πi/3)</td></tr>
+<p id="premises-1" data-claim="UNITS">Work inside observer K’s finite causal region. Each participant in the joint wave has an event (x, y, z, Ct), a charge angle θ<sub>E</sub>, three spin coordinates and eight color coordinates. To read a winding, vary that participant’s charge angle and hold every other coordinate fixed. Both linked turns must still hold for the full wave.</p>
+<h3>Fundamental Units of Measurement</h3><table class="obj"><thead><tr id="intro-3" data-claim="DEFINITION"><th scope="col">Quantity</th><th scope="col">Unit or reference</th></tr></thead><tbody>
+<tr id="intro-4" data-claim="DEFINITION"><td>Speed</td><td>β = V/C &nbsp;·&nbsp; <span class="label">rest</span> 0 &nbsp;·&nbsp; <span class="label">light</span> |β| = 1</td></tr>
+<tr id="intro-5" data-claim="DEFINITION"><td>Wave speed · <a href="../three-objects/geometry.html#event">P2</a></td><td>C = 299,792,458 m/s &nbsp;·&nbsp; all 15 spatial and internal directions</td></tr>
+<tr id="intro-6" data-claim="DEFINITION"><td>Length per radian</td><td>L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">charge pair ±3</a></td></tr>
+<tr id="intro-7" data-claim="DEFINITION"><td>Time</td><td>T₀ = L₀/C</td></tr>
+<tr id="intro-8" data-claim="DEFINITION"><td>Action</td><td>ℏ = h/(2π) &nbsp;·&nbsp; h = 6.62607015 × 10<sup>−34</sup> J s</td></tr>
+<tr id="intro-9" data-claim="DEFINITION"><td>Energy</td><td>E₀ = ℏ/T₀</td></tr>
+<tr id="intro-10" data-claim="DEFINITION"><td>Mass unit · conversion</td><td>M₀ = ℏ/(C L₀)</td></tr>
+<tr id="intro-11" data-claim="DEFINITION"><td>Charge unit · <a href="#calibration">U5</a></td><td>q₀ is the charge of one grain with one positive winding.</td></tr>
+<tr id="intro-12" data-claim="DEFINITION"><td>SI conversion · <a href="#calibration">2.1</a></td><td>3q₀ ≔ e = 1.602176634 × 10<sup>−19</sup> C<br>q₀ = 5.34058878 × 10<sup>−20</sup> C</td></tr>
+</tbody></table><h2 id="geometry">3. Charge — <span style="font-family:var(--serif)">U(1) ≅ S¹</span></h2>
+<p id="geometry-1" data-claim="CIRCLE"><a href="../three-objects/geometry.html#where">Geometry</a> assigns one circle to charge. Its circumference is L<sub>E</sub> = 2πR<sub>E</sub>.</p><table class="obj"><thead><tr id="geometry-2" data-claim="CIRCLE"><th scope="col">Constant</th><th scope="col">Value</th></tr></thead><tbody>
+<tr id="geometry-3" data-claim="CIRCLE"><td>Dimensions</td><td>1</td></tr>
+<tr id="geometry-4" data-claim="CIRCLE"><td>Angular coordinate</td><td>0 ≤ θ &lt; 2π</td></tr>
+<tr id="geometry-5" data-claim="CIRCLE"><td>Radius</td><td>R<sub>E</sub> = 3L₀ &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html#lengths">SI length to measure</a></td></tr>
+<tr id="geometry-6" data-claim="CIRCLE"><td>Line element</td><td>dℓ² = R<sub>E</sub>² dθ²</td></tr>
+<tr id="geometry-7" data-claim="CIRCLE"><td>Return angle</td><td>2π = 360°</td></tr>
+<tr id="geometry-8" data-claim="CIRCLE"><td>Circumference</td><td>L<sub>E</sub> = 2πR<sub>E</sub></td></tr>
+<tr id="geometry-9" data-claim="CIRCLE"><td>Normalized return length</td><td>1</td></tr>
+<tr id="geometry-10" data-claim="CIRCLE"><td>Normalized radius</td><td>1/(2π) ≈ 0.159155</td></tr>
+<tr id="geometry-11" data-claim="CIRCLE"><td>Linked return fraction</td><td>1/3</td></tr>
+<tr id="geometry-12" data-claim="CIRCLE"><td>Linked return angle</td><td>2π/3 = 120°</td></tr>
+<tr id="geometry-13" data-claim="CIRCLE"><td>Electric length on linked return</td><td>L<sub>E</sub>/3 = 2πR<sub>E</sub>/3</td></tr>
+<tr id="geometry-14" data-claim="CIRCLE"><td>Linked colour rotation</td><td>ζ I₃, &nbsp; ζ = exp(2πi/3)</td></tr>
 </tbody></table><h2 id="waves">4. Allowed wavelengths and frequencies</h2>
 
-<table class="obj"><thead><tr><th scope="col">Linked returns · <a href="../lean-proofs/11.1_the_geometry.html#links">1.1</a></th><th scope="col">Right multiplication, g ↦ gh</th></tr></thead><tbody>
-<tr><td>Cover · ζ = exp(2πi/3)</td><td>g = (exp(iθ<sub>E</sub>), S, U<sub>C</sub>) ∈ U(1) × SU(2) × SU(3)</td></tr>
-<tr><td>Charge and color</td><td>h<sub>E</sub> = (ζ, I₂, ζI₃)</td></tr>
-<tr><td>Spin and color</td><td>h<sub>S</sub> = (1, diag(ζ, ζ<sup>−1</sup>), ζI₃)</td></tr>
-<tr><td>Scalar on the quotient</td><td>H = ⟨h<sub>E</sub>, h<sub>S</sub>⟩ ≅ ℤ₃ × ℤ₃, &nbsp; Ψ(gh) = Ψ(g) &nbsp; (h ∈ H)</td></tr>
+<table class="obj"><thead><tr id="waves-1" data-claim="RETURNS"><th scope="col">Linked returns · <a href="../three-objects/geometry.html#links">Geometry</a></th><th scope="col">Right multiplication, g ↦ gh</th></tr></thead><tbody>
+<tr id="waves-2" data-claim="RETURNS"><td>Cover · ζ = exp(2πi/3)</td><td>g = (exp(iθ<sub>E</sub>), S, U<sub>C</sub>) ∈ U(1) × SU(2) × SU(3)</td></tr>
+<tr id="waves-3" data-claim="RETURNS"><td>Charge and color</td><td>h<sub>E</sub> = (ζ, I₂, ζI₃)</td></tr>
+<tr id="waves-4" data-claim="RETURNS"><td>Spin and color</td><td>h<sub>S</sub> = (1, diag(ζ, ζ<sup>−1</sup>), ζI₃)</td></tr>
+<tr id="waves-5" data-claim="RETURNS"><td>Scalar on the quotient</td><td>H = ⟨h<sub>E</sub>, h<sub>S</sub>⟩ ≅ ℤ₃ × ℤ₃, &nbsp; Ψ(gh) = Ψ(g) &nbsp; (h ∈ H)</td></tr>
 </tbody></table>
-<table class="obj "><thead><tr><th scope="col">Integer winding</th><th scope="col">Right returns</th></tr></thead><tbody>
-<tr><td>Harmonic</td><td>Yₙ = exp(inθ<sub>E</sub>). A full turn gives exp(2πin) = 1 ⇔ n ∈ ℤ.</td></tr>
-<tr><td>Rotation generator</td><td>−i∂<sub>θᴇ</sub> Yₙ = nYₙ</td></tr>
-<tr><td>Color and spin</td><td>τ ≡ a − b (mod 3), &nbsp; κ = 2m<sub>R</sub>, &nbsp; m<sub>R</sub> = −j, …, j</td></tr>
-<tr><td>Scalar phases</td><td>ζ<sup>n+τ</sup> = ζ<sup>κ+τ</sup> = 1 ⇔ n ≡ κ ≡ −τ (mod 3)</td></tr>
-<tr><td>Charge alone</td><td>j = 0, &nbsp; (a,b) = (0,0) ⇒ n ∈ 3ℤ</td></tr>
-<tr><td>Wavelength on the circle</td><td>λₙ = L<sub>E</sub>/|n| for n ≠ 0 &nbsp;·&nbsp; constant at n = 0</td></tr>
+<table class="obj "><thead><tr id="waves-6" data-claim="RETURNS"><th scope="col">Integer winding</th><th scope="col">Right returns</th></tr></thead><tbody>
+<tr id="waves-7" data-claim="RETURNS"><td>Harmonic</td><td>Yₙ = exp(inθ<sub>E</sub>). A full turn gives exp(2πin) = 1 ⇔ n ∈ ℤ.</td></tr>
+<tr id="waves-8" data-claim="RETURNS"><td>Rotation generator</td><td>−i∂<sub>θᴇ</sub> Yₙ = nYₙ</td></tr>
+<tr id="waves-9" data-claim="RETURNS"><td>Color and spin</td><td>τ ≡ a − b (mod 3), &nbsp; κ = 2m<sub>R</sub>, &nbsp; m<sub>R</sub> = −j, …, j</td></tr>
+<tr id="waves-10" data-claim="RETURNS"><td>Scalar phases</td><td>ζ<sup>n+τ</sup> = ζ<sup>κ+τ</sup> = 1 ⇔ n ≡ κ ≡ −τ (mod 3)</td></tr>
+<tr id="waves-11" data-claim="RETURNS"><td>Charge alone</td><td>j = 0, &nbsp; (a,b) = (0,0) ⇒ n ∈ 3ℤ</td></tr>
+<tr id="waves-12" data-claim="RETURNS"><td>Wavelength on the circle</td><td>λₙ = L<sub>E</sub>/|n| for n ≠ 0 &nbsp;·&nbsp; constant at n = 0</td></tr>
 </tbody></table>
-<h3 id="calibration">U5 · Charge from winding</h3><table class="obj"><thead><tr><th scope="col">Linked scalar modes</th><th scope="col">One grain with definite winding</th></tr></thead><tbody>
-<tr><td>One winding</td><td>z = exp(iθ<sub>E</sub>), &nbsp; F₋ = z⁻¹ S₂₂ (U<sub>C</sub>)₁₁<br>n = −1, &nbsp; j = ½, &nbsp; κ = −1, &nbsp; τ = 1</td></tr>
-<tr><td>Both turns cancel</td><td>h<sub>E</sub> gives ζ⁻¹ · 1 · ζ = 1<br>h<sub>S</sub> gives 1 · ζ⁻¹ · ζ = 1</td></tr>
-<tr><td>Every integer occurs</td><td>F₋(1,I₂,I₃) = 1. Its conjugate F₊ has n = +1. Multiplying 1, F₋ or F₊ by z<sup>3m</sup> gives 3m, 3m − 1 or 3m + 1 for m ∈ ℤ.</td></tr>
-<tr><td>Unit · <a href="../lean-proofs/our-geometry-premises.html#units">U5</a></td><td>Choose the positive orientation and assign q₀ to one positive winding.</td></tr>
-<tr><td>Additive readout · premise</td><td>YₘYₙ = Y<sub>m+n</sub>. Assume the charge reading depends only on the total winding and adds under this composition.</td></tr>
-<tr><td>Linear rule</td><td>q(m+n) = q(m) + q(n) ⇒ q(0) = 0, q(−n) = −q(n), q(n) = n q₀.</td></tr>
-<tr><td>Color-singlet step</td><td>τ = 0 forces n ∈ 3ℤ. The mode z³ passes both turns, so the smallest positive step in that sector is 3q₀.</td></tr>
-<tr><td>SI convention</td><td>Set 3q₀ ≔ e. Then q₀ = e/3 = 5.34058878 × 10<sup>−20</sup> C exactly. This choice requires no particle assignment.</td></tr></tbody></table>
-<details class="proof"><summary>Why a common phase connection would read n</summary><table class="obj "><thead><tr><th scope="col">Independent check</th><th scope="col">One possible coupling</th></tr></thead><tbody>
-<tr><td>Local change of phase</td><td>Under a change α(X) of the electric phase at each spacetime point, take ψₙ′ = exp(inα)ψₙ.</td></tr>
-<tr><td>One connection · input</td><td>Use the same comparison field B for every mode, B′ = B + dα. Write Dₙ = d − igₙB. The coefficient gₙ is unknown.</td></tr>
-<tr><td>Differentiate</td><td>Dₙ′ψₙ′ = exp(inα)[Dₙψₙ + i(n − gₙ)ψₙ dα].</td></tr>
-<tr><td>Covariance</td><td>Requiring the derivative to acquire just the same phase for all α forces gₙ = n. Thus a common connection would fix relative couplings without assuming additivity.</td></tr>
-<tr><td>Physical test</td><td>U5 gives q = q₀gₙ. Identifying B with the measured electromagnetic field requires a separate test.</td></tr>
+<h3 id="calibration">U5 · From signed rotation to charge</h3>
+<p id="calibration-1" data-claim="WINDING">Let Q be the action of the whole packet. For mutually orthogonal winding components bₘ of the full wave, Qₘ = ‖bₘ‖² is the action in winding m. Use the <a href="../three-objects/granularity.html#grain-action">packet’s action measure</a> throughout. Fix the positive direction and use zero winding as the phase reference.</p>
+<div class="dm" id="rotation" data-claim="WINDING">J<sub>E</sub> = Σₘ m Qₘ<br>q ≔ (q₀/ℏ) J<sub>E</sub></div>
+<p id="calibration-2" data-claim="WINDING">J<sub>E</sub> measures signed rotation in units of action. The factor q₀/ℏ expresses it in charge units. When one grain has a definite winding n, all its action is in that winding. Then J<sub>E</sub> = nℏ and q = n q₀.</p>
+<table class="obj"><thead><tr id="calibration-3" data-claim="WINDING"><th scope="col">Linked scalar modes</th><th scope="col">One grain with definite winding</th></tr></thead><tbody>
+<tr id="calibration-4" data-claim="WINDING"><td>One winding</td><td>z = exp(iθ<sub>E</sub>), &nbsp; F₋ = z⁻¹ S₂₂ (U<sub>C</sub>)₁₁<br>n = −1, &nbsp; j = ½, &nbsp; κ = −1, &nbsp; τ = 1</td></tr>
+<tr id="calibration-5" data-claim="WINDING"><td>Both turns cancel</td><td>h<sub>E</sub> gives ζ⁻¹ · 1 · ζ = 1<br>h<sub>S</sub> gives 1 · ζ⁻¹ · ζ = 1</td></tr>
+<tr id="calibration-6" data-claim="WINDING"><td>Every integer occurs</td><td>F₋(1,I₂,I₃) = 1. Its conjugate F₊ has n = +1. Multiplying 1, F₋ or F₊ by z<sup>3m</sup> gives 3m, 3m − 1 or 3m + 1 for m ∈ ℤ.</td></tr>
+<tr id="calibration-7" data-claim="WINDING"><td>Positive orientation</td><td>One positive winding in one grain defines q₀ &gt; 0. Reversing the winding reverses the charge.</td></tr>
+<tr id="calibration-8" data-claim="WINDING"><td>Adding winding numbers</td><td>YₘYₙ = Y<sub>m+n</sub>. If the combined label is allowed, one grain in that mode carries (m + n) q₀.</td></tr>
+<tr id="calibration-9" data-claim="WINDING"><td>Charge of one grain</td><td>q(0) = 0, q(−n) = −q(n), q(m+n) = q(m) + q(n). Each follows from q(n) = n q₀.</td></tr>
+<tr id="calibration-10" data-claim="WINDING"><td>Color-singlet step</td><td>τ = 0 forces n ∈ 3ℤ. The mode z³ passes both turns, so the smallest positive step in that sector is 3q₀.</td></tr>
+<tr id="calibration-11" data-claim="WINDING"><td>SI convention</td><td>Set 3q₀ ≔ e. Then q₀ = e/3 = 5.34058878 × 10<sup>−20</sup> C exactly. This choice requires no particle assignment.</td></tr></tbody></table>
+<details class="proof"><summary>Why a common phase connection would read n</summary><table class="obj "><thead><tr id="calibration-12" data-claim="WINDING"><th scope="col">Independent check</th><th scope="col">One possible coupling</th></tr></thead><tbody>
+<tr id="calibration-13" data-claim="WINDING"><td>Local change of phase</td><td>Under a change α(X) of the electric phase at each spacetime point, take ψₙ′ = exp(inα)ψₙ.</td></tr>
+<tr id="calibration-14" data-claim="WINDING"><td>One connection · input</td><td>Use the same comparison field B for every mode, B′ = B + dα. Write Dₙ = d − igₙB. The coefficient gₙ is unknown.</td></tr>
+<tr id="calibration-15" data-claim="WINDING"><td>Differentiate</td><td>Dₙ′ψₙ′ = exp(inα)[Dₙψₙ + i(n − gₙ)ψₙ dα].</td></tr>
+<tr id="calibration-16" data-claim="WINDING"><td>Covariance</td><td>Requiring the derivative to acquire just the same phase for all α forces gₙ = n. Thus a common connection would fix relative couplings without assuming additivity.</td></tr>
+<tr id="calibration-17" data-claim="WINDING"><td>Physical test</td><td>U5 gives q = q₀gₙ. Identifying B with the measured electromagnetic field requires a separate test.</td></tr>
 </tbody></table>
 </details>
-<table class="obj spec "><thead><tr><th scope="col">Color · m ∈ ℤ</th><th scope="col">Winding n</th><th scope="col">q/e</th></tr></thead><tbody>
-<tr><td>Singlet · τ = 0</td><td>3m</td><td>m</td></tr>
-<tr><td>Triplet · τ = 1</td><td>3m − 1</td><td>m − ⅓</td></tr>
-<tr><td>Antitriplet · τ = −1</td><td>3m + 1</td><td>m + ⅓</td></tr>
+<table class="obj spec "><thead><tr id="calibration-18" data-claim="WINDING"><th scope="col">Color · m ∈ ℤ</th><th scope="col">Winding n</th><th scope="col">q/e</th></tr></thead><tbody>
+<tr id="calibration-19" data-claim="WINDING"><td>Singlet · τ = 0</td><td>3m</td><td>m</td></tr>
+<tr id="calibration-20" data-claim="WINDING"><td>Triplet · τ = 1</td><td>3m − 1</td><td>m − ⅓</td></tr>
+<tr id="calibration-21" data-claim="WINDING"><td>Antitriplet · τ = −1</td><td>3m + 1</td><td>m + ⅓</td></tr>
 </tbody></table>
-<table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Fixed radii and common speed C</th></tr></thead><tbody>
-<tr><td>Free wave law · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> + <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ)Ψ &nbsp;·&nbsp; Δᵢ ≤ 0 includes Rᵢ<sup>−2</sup></td></tr>
-<tr><td>Joint basis</td><td>The three Laplacians commute and respect both turns. Products span the modes. A sum can mix them.</td></tr>
-<tr><td>Angular scales</td><td>rᵢ = C/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html">radius calibration</a></td></tr>
-<tr><td>At rest, Ω = 2πf</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>²</td></tr>
-<tr><td>Color Casimir</td><td>C₂(a,b) = (a² + ab + b² + 3a + 3b)/3</td></tr>
-<tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|²</td></tr>
+<table class="obj "><thead><tr id="calibration-22" data-claim="WINDING"><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Fixed radii and common speed C</th></tr></thead><tbody>
+<tr id="calibration-23" data-claim="WINDING"><td>Free wave law · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> + <a href="../three-objects/geometry.html#event">P2</a></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ)Ψ &nbsp;·&nbsp; Δᵢ ≤ 0 includes Rᵢ<sup>−2</sup></td></tr>
+<tr id="calibration-24" data-claim="WINDING"><td>Joint basis</td><td>The three Laplacians commute and respect both turns. Products span the modes. A sum can mix them.</td></tr>
+<tr id="calibration-25" data-claim="WINDING"><td>Angular scales</td><td>rᵢ = C/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html">radius calibration</a></td></tr>
+<tr id="calibration-26" data-claim="WINDING"><td>At rest, Ω = 2πf</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>²</td></tr>
+<tr id="calibration-27" data-claim="WINDING"><td>Color Casimir</td><td>C₂(a,b) = (a² + ab + b² + 3a + 3b)/3</td></tr>
+<tr id="calibration-28" data-claim="WINDING"><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|²</td></tr>
 </tbody></table>
-<table class="obj "><thead><tr><th scope="col">Charge alone at rest</th><th scope="col">Value under D1</th></tr></thead><tbody>
-<tr><td>Circle eigenvalue</td><td>−Δ<sub>E</sub>Yₙ = (n/R<sub>E</sub>)²Yₙ</td></tr>
-<tr><td>Angular frequency</td><td>Ωₙ = |n|C/R<sub>E</sub></td></tr>
-<tr><td>Frequency</td><td>fₙ = |n|C/L<sub>E</sub></td></tr>
+<table class="obj "><thead><tr id="calibration-29" data-claim="WINDING"><th scope="col">Charge alone at rest</th><th scope="col">Value under D1</th></tr></thead><tbody>
+<tr id="calibration-30" data-claim="WINDING"><td>Circle eigenvalue</td><td>−Δ<sub>E</sub>Yₙ = (n/R<sub>E</sub>)²Yₙ</td></tr>
+<tr id="calibration-31" data-claim="WINDING"><td>Angular frequency</td><td>Ωₙ = |n|C/R<sub>E</sub></td></tr>
+<tr id="calibration-32" data-claim="WINDING"><td>Frequency</td><td>fₙ = |n|C/L<sub>E</sub></td></tr>
 </tbody></table>
-<table class="obj spec "><thead><tr><th scope="col">Winding n</th><th scope="col">q/e</th><th scope="col">λₙ/L<sub>E</sub></th><th scope="col">fₙL<sub>E</sub>/C</th></tr></thead><tbody>
-<tr><td>0</td><td>0</td><td>Constant</td><td>0</td></tr>
-<tr><td>±3</td><td>±1</td><td>1/3</td><td>3</td></tr>
-<tr><td>±6</td><td>±2</td><td>1/6</td><td>6</td></tr>
-<tr><td>±9</td><td>±3</td><td>1/9</td><td>9</td></tr>
+<table class="obj spec "><thead><tr id="calibration-33" data-claim="WINDING"><th scope="col">Winding n</th><th scope="col">q/e</th><th scope="col">λₙ/L<sub>E</sub></th><th scope="col">fₙL<sub>E</sub>/C</th></tr></thead><tbody>
+<tr id="calibration-34" data-claim="WINDING"><td>0</td><td>0</td><td>Constant</td><td>0</td></tr>
+<tr id="calibration-35" data-claim="WINDING"><td>±3</td><td>±1</td><td>1/3</td><td>3</td></tr>
+<tr id="calibration-36" data-claim="WINDING"><td>±6</td><td>±2</td><td>1/6</td><td>6</td></tr>
+<tr id="calibration-37" data-claim="WINDING"><td>±9</td><td>±3</td><td>1/9</td><td>9</td></tr>
 </tbody></table>
 <h2 id="occupation">5. Granularity and occupation</h2>
-<table class="obj "><thead><tr><th scope="col">Packet · <a href="../lean-proofs/11.2_granularity.html">G1 and G2</a></th><th scope="col">Action and energy</th></tr></thead><tbody>
-<tr><td>Total action</td><td>Q = ‖Uz‖² = z<sup>†</sup>Kz = Nℏ, &nbsp; K = U<sup>†</sup>U</td></tr>
-<tr><td>Occupation</td><td>N = 0, 1, 2, … &nbsp;·&nbsp; a mode is present when its orthogonal amplitude is nonzero</td></tr>
-<tr><td>Empty packet</td><td>N = 0 ⇔ Uz = 0</td></tr>
-<tr><td>First admitted packet</td><td>N = 1 &nbsp;·&nbsp; Q = ℏ</td></tr>
-<tr><td>Equal orthogonal parts</td><td>N = 1 ⇒ Q₊ = Q₋ = ℏ/2</td></tr>
-<tr><td>One frequency Ω &gt; 0</td><td>If Q is oscillator action, E = ΩQ = Nhf. For several frequencies use E = Σᵣ ΩᵣQᵣ in independent modes.</td></tr>
+<table class="obj "><thead><tr id="occupation-1" data-claim="ACTION"><th scope="col">Packet · <a href="../three-objects/granularity.html#grain-action">Granularity</a></th><th scope="col">Action and energy</th></tr></thead><tbody>
+<tr id="occupation-2" data-claim="ACTION"><td>Total action</td><td>Q = ‖Uz‖² = z<sup>†</sup>Kz = Nℏ, &nbsp; K = U<sup>†</sup>U</td></tr>
+<tr id="occupation-3" data-claim="ACTION"><td>Occupation</td><td>N = 0, 1, 2, … &nbsp;·&nbsp; a mode is present when its orthogonal amplitude is nonzero</td></tr>
+<tr id="occupation-4" data-claim="ACTION"><td>Empty packet</td><td>N = 0 ⇔ Uz = 0</td></tr>
+<tr id="occupation-5" data-claim="ACTION"><td>Smallest positive action under G1</td><td>N = 1 gives Q = ℏ. A complete outcome must also pass <a href="../three-objects/collapse.html#one">the other admission tests</a>.</td></tr>
+<tr id="occupation-6" data-claim="ACTION"><td>Two equal orthogonal parts</td><td>If Q = ℏ and Q₊ = Q₋, then each part carries ℏ/2.</td></tr>
+<tr id="occupation-7" data-claim="ACTION"><td>One frequency Ω &gt; 0</td><td>If Q is oscillator action, E = ΩQ = Nhf. For several frequencies use E = Σᵣ ΩᵣQᵣ in independent modes.</td></tr>
 </tbody></table>
-<h3 id="pair">What cancels in a standing pair?</h3><table class="obj "><thead><tr><th scope="col">Two opposite windings</th><th scope="col">Same positive frequency, n &gt; 0</th></tr></thead><tbody>
-<tr><td>Allowed in one scalar sector</td><td>n + τ ≡ −n + τ ≡ 0 ⇒ τ ≡ n ≡ 0 (mod 3). Also require κ ≡ 0. Otherwise test a conjugate sector separately.</td></tr>
-<tr><td>Standing profile</td><td>A₊ exp(inθ<sub>E</sub>) + A₋ exp(−inθ<sub>E</sub>) with |A₊| = |A₋| &gt; 0 and fixed relative phase. Nodes are λₙ/2 apart.</td></tr>
-<tr><td>Action shares</td><td>Use positive-frequency amplitudes bₘ with orthogonal windings. Qₘ = ‖bₘ‖², &nbsp; Q = Σₘ Qₘ &gt; 0.</td></tr>
-<tr><td>Rotation of the amplitudes</td><td>cₘ(α) = exp(imα) bₘ/√Q. The lift is fixed by these phases and zero winding is the reference.</td></tr>
-<tr><td>Generator from G2</td><td>−iQ c<sup>†</sup>∂<sub>α</sub>c = Σₘ m Qₘ = n(Q₊ − Q₋) for the pair.</td></tr>
-<tr><td>Linear source coupling · input</td><td>q<sub>source</sub> = (q₀/ℏ) Σₘ m Qₘ. Equal shares cancel exactly in this signed source. The action and energy still add.</td></tr>
-<tr><td>One grain · resolved signs</td><td>For equally efficient orthogonal responses, both admitted, C4 gives P(±n) = Q<sub>±</sub>/ℏ. Equal shares give mean 0 and variance (n q₀)².</td></tr>
-<tr><td>Two definite packets</td><td>One grain at +3 and another at −3 have total charge 3q₀ − 3q₀ = 0 in every additive reading.</td></tr>
-<tr><td>Charged standing profile</td><td>Hold n fixed and put the nodes on another coordinate. Both parts keep the same winding and one grain reads n q₀.</td></tr>
-<tr><td>If every internal axis must have fixed nodes</td><td>A definite winding has |Yₙ| = 1 everywhere on the circle. Requiring equal opposite electric windings forces the signed source to vanish. This stronger standing-wave rule would exclude a nonzero signed source of this form.</td></tr>
+<h3 id="pair">What cancels in a standing pair?</h3><table class="obj "><thead><tr id="pair-1" data-claim="SIGNED"><th scope="col">Two opposite windings</th><th scope="col">Same positive frequency, n &gt; 0</th></tr></thead><tbody>
+<tr id="pair-2" data-claim="SIGNED"><td>Allowed in one scalar sector</td><td>n + τ ≡ −n + τ ≡ 0 ⇒ τ ≡ n ≡ 0 (mod 3). Also require κ ≡ 0. Otherwise test a conjugate sector separately.</td></tr>
+<tr id="pair-3" data-claim="SIGNED"><td>Standing profile</td><td>A₊ exp(inθ<sub>E</sub>) + A₋ exp(−inθ<sub>E</sub>) with |A₊| = |A₋| &gt; 0 and fixed relative phase. Nodes are λₙ/2 apart.</td></tr>
+<tr id="pair-4" data-claim="SIGNED"><td>Action shares</td><td>Use positive-frequency amplitudes bₘ with orthogonal windings. Qₘ = ‖bₘ‖², &nbsp; Q = Σₘ Qₘ &gt; 0.</td></tr>
+<tr id="pair-5" data-claim="SIGNED"><td>Rotation of the amplitudes</td><td>cₘ(α) = exp(imα) bₘ/√Q. The lift is fixed by these phases and zero winding is the reference.</td></tr>
+<tr id="pair-6" data-claim="SIGNED"><td>Signed rotation</td><td>J<sub>E</sub> = −iQ c<sup>†</sup>∂<sub>α</sub>c = Σₘ m Qₘ = n(Q₊ − Q₋) for this pair.</td></tr>
+<tr id="pair-7" data-claim="SIGNED"><td>Net charge · <a href="#rotation">definition</a></td><td>q = (q₀/ℏ) n(Q₊ − Q₋). Equal shares give q = 0. Their action and energy still add.</td></tr>
+<tr id="pair-8" data-claim="SIGNED"><td>One grain · <a href="#signs">resolved signs</a></td><td>When the two signs are resolved, the mean is zero for equal shares and the variance is (n q₀)². The conditions for this measurement appear below.</td></tr>
+<tr id="pair-9" data-claim="SIGNED"><td>Two definite packets</td><td>One grain at +3 and a second at −3 give +e − e = 0. Each packet has a definite sign.</td></tr>
+<tr id="pair-10" data-claim="SIGNED"><td>Charged standing profile</td><td>Hold n fixed and place the nodes on another coordinate. Both contributions have the same electric winding, so one grain carries n q₀.</td></tr>
+<tr id="pair-11" data-claim="SIGNED"><td>If every internal axis must have fixed nodes</td><td>A definite winding has |Yₙ| = 1 everywhere on the circle. A stronger rule requiring equal opposite electric shares on this circle would force the pair’s net charge to vanish.</td></tr>
 </tbody></table>
-<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry</a></div>
+<h3 id="signs">What does a sign measurement record?</h3>
+<p id="signs-1" data-claim="SIGNTEST">An ideal sign measurement distinguishes the two orthogonal components of the joint wave. Each sign retains its own component in full. Assume both complete outcomes pass the <a href="../three-objects/collapse.html#records">Collapse tests</a> and together exhaust the possibilities. With Q₊ + Q₋ = ℏ, the two probabilities are</p>
+<div class="dm" id="signs-2" data-claim="SIGNTEST">P(+n) = Q₊/ℏ &nbsp;·&nbsp; P(−n) = Q₋/ℏ</div>
+<p id="signs-3" data-claim="SIGNTEST">With equal shares at +3 and −3, the packet has zero net charge. Each sign, +e or −e, has probability ½. The mean is zero and the variance is e². A definite zero winding would have zero variance in an ideal charge measurement.</p>
+<p id="signs-4" data-claim="SIGNTEST">If the detector sometimes misses a sign but never mislabels one, equal positive efficiencies preserve these fractions <em>among the signs recorded</em>. Across all trials, include <a href="../three-objects/collapse.html#detector">no reading</a> as a possible result. A silent detector does not establish zero charge.</p>
+</article><div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry</a></div>
 </main>
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+<script>
+(function(){
+  if(location.protocol!=='file:') return;
+  const section="internal-spaces", root="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/";
+  if(location.pathname.includes('/docs/'+section+'/')) return;
+  const here=new URL('.',location.href);
+  for(const a of document.querySelectorAll('a[href]')){
+    const u=a.getAttribute('href');
+    if(!u || u.startsWith('#') || u.startsWith('data:') || a.hasAttribute('download')) continue;
+    const site=new URL(u,root+section+'/');
+    if(!site.href.startsWith(root)) continue;
+    const path=site.pathname.split('/').slice(-2).join('/');
+    if(['three-objects/granularity.html','three-objects/collapse.html','internal-spaces/charge.html'].includes(path)){
+      a.href=new URL(path.split('/')[1]+site.hash,here).href;
+    }else a.href=site.href;
+  }
+})();
+</script>
 </body></html>

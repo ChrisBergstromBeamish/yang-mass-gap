@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Higgs boson · Derivation · v2</title><style>.ymg-page { --ymg-width: 824px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story > .mast, .ymg-story > footer {
+    background: white; color: var(--ymg-text); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .page.rail, .ymg-story > footer > .page { width: 100% }
+  .ymg-story .rail a, .ymg-story .toplinks a { color: var(--ymg-link); text-decoration: underline }
+  .ymg-story .rail a:is([aria-current],:hover,:focus-visible) { color: var(--ymg-ink); background: #f3f3f3 }
+  .ymg-story .cover .sub { font: 400 1.15em/1.35 var(--ymg-serif); color: var(--ymg-text) }
+}
+
+
+.ymg-sections .ymg-tab{position:relative}
+.ymg-sections .ymg-tab:has(>.ymg-sub)>.ymg-tablink::after{content:"\25BE";margin-left:4px;font-size:10px}
+.ymg-sections .ymg-sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10)}
+.ymg-sections .ymg-tab:hover>.ymg-sub,.ymg-sections .ymg-tab:focus-within>.ymg-sub{display:block}
+.ymg-sections .ymg-sub .ymg-subitem{display:block;list-style:none;margin:0;padding:0}
+.ymg-sections .ymg-sub a{display:block;padding:7px 14px;white-space:nowrap;font:500 13px/16px var(--ymg-sans);color:var(--ymg-ink);text-decoration:none}
+.ymg-sections .ymg-sub a:hover{text-decoration:underline}
+.ymg-sections .ymg-sub .ymg-sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.ymg-sections .ymg-sub{display:none!important}}
+@media print{.ymg-sections .ymg-sub{display:none!important}}
+
+:root{--paper:#fff;--ink:#363636;--teal:#00665e}
+body{overflow-wrap:anywhere}
+.ymg-story .cover{border-top:none;padding-top:0}
+.ymg-story .cover h1{margin:20px 0 16px}
+.ymg-story .toplinks{justify-content:flex-start;text-align:left;align-items:baseline;margin:16px 0 28px;padding:0;gap:6px 19px;border:0}
+.ymg-story .toplinks a{border:none;text-underline-offset:3px;white-space:nowrap}
+.ymg-story .toplinks a:hover,.ymg-story .toplinks a:focus-visible{color:#121212}
+#open-review.review-trigger{margin:0 0 0 auto;padding:0;display:inline-block;width:auto;text-align:right;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
+.ymg-story .toplinks #open-review:hover{color:var(--ymg-ink)}
+.ymg-story main>article>p.lead{max-width:640px;margin:0 auto 16px;font:1.1em/1.46 var(--ymg-serif);letter-spacing:normal}
+.ymg-story .routes{display:flex;flex-wrap:wrap;gap:10px 20px;padding:1.3rem 0;margin:2rem 0 0;border-top:1px solid var(--line);font:600 14px/1.5 var(--sans)}
+.ymg-story article>nav{max-width:640px;margin:0 auto 16px}
+.ymg-story article>nav a{color:var(--ymg-link)}
+main table.obj{width:100%;border-collapse:collapse;margin:24px auto}
+main table.obj th,main table.obj td{text-align:left;vertical-align:top;padding:10px 9px 10px 0;border-bottom:1px solid #d3ddda;font:16px/1.48 var(--ymg-sans)}
+main table.obj th{font-weight:600}
+main table.obj thead th{border-block:1px solid #234b48}
+main .dm{background:#f1f6f5;color:#153e3d;padding:12px 14px;border-left:3px solid #28796b;margin:14px auto 20px;font-variant-numeric:tabular-nums;max-width:640px}
+main .dm sub,main .dm sup{line-height:0}
+.ymg-story table a{color:var(--ymg-link)}
+.ymg-story .audit :is(th,td){overflow-wrap:anywhere}
+.ymg-story .sheet a.term{cursor:pointer}
+.ymg-story [id]{scroll-margin-top:24px}
+@media (width < 1100px){
+ .ymg-page .ymg-side{grid-area:1/1;margin:0 0 24px}
+ .ymg-story{grid-area:2/1}
+ .ymg-side .ymg-articles{display:flex;justify-content:flex-start;gap:0 24px;border-bottom:1px solid var(--ymg-line)}
+ .ymg-articles .ymg-item{border:0}
+}
+@media(max-width:540px){
+ .ymg-side .ymg-articles{justify-content:space-between;gap:0 8px}
+ .ymg-articles .ymg-item{font-size:14px;line-height:18px}
+ main table.obj th, main table.obj td{font-size:14px}
+ .ymg-story .cover{padding-bottom:18px}
+ .ymg-story .cover h1{margin:14px 0}
+}
+@media(max-width:690px){
+ .ymg-story .toplinks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;justify-items:start;font-size:13px}
+ .ymg-story .toplinks a{grid-column:1;white-space:normal}
+ .ymg-story .toplinks #open-review{grid-column:2;grid-row:1;justify-self:end;max-width:11em}
+}
+@media print{main .toplinks,main .routes{display:none}main .dm{break-inside:avoid}}
+
+.wave-plot{max-width:640px;margin:1.6em auto 1.9em;padding:19px 0 17px;border-block:1px solid #bacdc8;break-inside:avoid}
+.ymg-story .wave-plot figcaption{font:17px/1.42 var(--ymg-serif);color:#343939}
+.wave-plot figcaption b{display:block;font:700 19px/1.25 var(--ymg-sans);color:#121212;margin-bottom:5px}
+.wave-plot svg{display:block;width:100%;margin:10px auto 4px}
+.knob{padding:14px 18px;background:#f0f6f4;color:#254744;font:15px/1.47 var(--ymg-sans)}
+.knob label{display:flex;justify-content:space-between;font-weight:700}
+.ymg-story .eqseparate{display:block;font-size:0;height:5px}
+.ymg-story .evidence .reading tr th{padding-right:8px}
+.ymg-story .evidence h3{font:bold 19px/1.3 var(--ymg-sans);margin:28px 0 8px}
+.ymg-story .evidence .reading{table-layout:fixed;width:100%}
+.ymg-story .evidence .reading tr>*{overflow-wrap:anywhere}
+.ymg-story .evidence .reading tbody td{vertical-align:top}
+.knob input{width:100%;margin:11px 0 10px;accent-color:#00645d}
+.knob output,.knob div{font-variant-numeric:tabular-nums}
+.stops{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.stops button{cursor:pointer;border:1px solid #83a9a1;padding:6px 9px;border-radius:4px;background:white;color:#164f49;font:600 13px/1.35 var(--ymg-sans)}
+.stops button:is(:hover,:focus-visible,[aria-pressed="true"]){color:white;background:#005c56}
+.ymg-story #story>p,.ymg-story #story>h2,.ymg-story #story>div.dm{overflow-wrap:break-word}
+.ymg-story .evidence{border-top:1px solid #c6d4cf;padding:22px 0 0;margin-top:38px}
+.ymg-story .evidence h2{margin-top:10px}
+.ymg-story .evidence .reading{font:15px/1.48 var(--ymg-sans)}
+.ymg-story .evidence .reading tbody th{font-weight:600}
+.ymg-story .evidence .reading td{padding-right:16px}
+.ymg-story .evidence .reading a{color:#245b85}
+.ymg-story .evidence .reading td a{overflow-wrap:anywhere}
+.ymg-story .evidence .reading td:last-child{padding-right:0}
+.ymg-story .evidence .reading th:first-child{width:24%}
+.ymg-story .evidence .reading th:nth-child(2){width:37%}
+.ymg-story .evidence p{font-size:17px;line-height:1.54}
+.ymg-story .evidence .fine{font:15px/1.46 var(--ymg-sans)}
+.ymg-story .evidence pre{white-space:pre-wrap;background:#eef5f2;line-height:1.65;padding:15px;font-size:15px}
+.ymg-story #reading ul{line-height:1.6}
+.ymg-story .audit h3{font-family:var(--ymg-sans)}
+.ymg-story .audit li{margin-bottom:8px}
+@media(max-width:550px){.knob{padding:11px}.stops button{font-size:12px;padding:6px}.wave-plot svg text{font-size:20px}
+.ymg-story .evidence .reading thead{display:none}
+.ymg-story .evidence .reading :is(tbody,tr,th,td){display:block;width:100%!important}
+.ymg-story .evidence .reading :is(th,td){padding:4px 0;border:0}
+.ymg-story .evidence .reading tr{border-bottom:1px solid #cbdbd4;padding:12px 0}
+.ymg-story .evidence .reading td:before{display:none}}
+@media print{.stops,.knob input{display:none}}
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+:root{--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--teal:#075e56;--warm:#884625;--rule:#cedbd6;--paper:#f5f8f5}
+a{color:#246086;text-underline-offset:3px}
+a:hover{color:var(--teal)}
+:focus-visible{outline:3px solid #bb6b2b;outline-offset:3px}
+.ymg-side .vset{margin:12px 0 8px 0;border-bottom:1px solid #e5e6e6}
+.ymg-side .vset>summary,.ymg-side .vold>summary{font:650 13px/1.4 var(--ymg-sans);color:#202724;cursor:pointer;padding:4px 1px 9px}
+.ymg-side .vset[open]>summary{color:var(--teal)}
+.ymg-side .ymg-item{grid-template-columns:37px minmax(0,1fr);font:400 13px/1.32 var(--ymg-sans);padding:3px 0 5px}
+.ymg-side .vold .ymg-item,.ymg-side .vold>summary,.ymg-side .vold .ymg-title{color:#878787}
+.ymg-side .vold .ymg-title:hover{color:#202020}
+.ymg-side .vold{margin-top:12px}.ymg-side .old-label{font:600 11px/1.5 var(--ymg-sans);text-transform:uppercase;letter-spacing:.08em;color:#666;margin:23px 0 8px}
+.ymg-side .ymg-item[aria-current] a{color:var(--teal)}
+.ymg-story{overflow-wrap:anywhere}.ymg-story main{width:100%;max-width:824px}
+main>header{max-width:700px;margin:auto;padding:0}
+.eyebrow,.tag, .number{font:700 12px/1.45 var(--sans);color:var(--teal);letter-spacing:.095em;text-transform:uppercase}
+.ymg-story main header h1{margin:12px 0 15px;text-wrap:balance}
+.ymg-story header .lead{margin:0 0 18px;text-wrap:pretty;color:#343d3b;font:400 23px/1.36 Georgia,serif}
+.ymg-story .jump{font:600 13px/1.45 var(--sans);border-block:1px solid #c4cfcc;padding:13px 0;margin:21px 0 12px;display:flex;align-items:flex-start;gap:13px;justify-content:space-between;flex-wrap:wrap}
+.jump .near,.jump .reviews,.tools,.routes{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:baseline}
+.jump .reviews{justify-content:flex-end;margin-left:auto}.jump .reviews a{color:var(--teal)}
+.tools,.routes{font:600 13px/1.5 var(--sans);margin:10px 0 24px}
+.tools .role{margin-left:auto;font-weight:500;color:#53645d}
+button,.btn{font:650 14px/1.4 var(--sans);border:1px solid #9eb8b0;border-radius:5px;background:white;color:var(--teal);cursor:pointer;padding:7px 11px}
+button:hover,.btn:hover{background:#eef5f1}
+#popup-toggle[aria-pressed=true]::before{content:"";display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:100%;margin-right:7px}
+h2{margin-block:36px 13px}h3{margin-block:24px 9px}
+.ymg-story main p{margin-block:0 15px}
+.ymg-story main section{margin:0 0 21px}
+.ymg-story main li{margin-bottom:7px}
+.math,.example,.bound,.panel,.terminal,.derivation,.snap,.whole{max-width:700px;margin:18px auto 24px}
+.ymg-story .example,.ymg-story .bound,.panel,.terminal,.whole,.derivation{padding:19px 22px;background:var(--paper);border-top:2px solid var(--teal)}
+.ymg-story :is(.example,.bound,.terminal,.panel,.whole) h2{margin-top:0}
+.ymg-story .bound{background:#fbf7f1;border-color:#9f6844}
+.bound .tag{color:var(--warm)}
+.ymg-story :is(.example,.bound,.terminal,.panel,.whole) p,.ymg-story main .why{font-size:18px;line-height:1.5;margin-top:7px;margin-bottom:6px}
+.math,.whole .eq,.derivation .eq{display:block;overflow-wrap:anywhere;color:#093f3b;font:500 21px/1.42 Cambria,Georgia,serif}
+.math{text-align:center;background:#f5f7f6;padding:16px}
+.scroll{overflow:auto;max-width:100%;margin:16px 0 23px}
+table{width:100%;border-collapse:collapse;text-align:left;font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #cdd6d4;vertical-align:top;padding:11px 12px;overflow-wrap:anywhere}
+th{font-weight:650}thead th{color:#28524b;background:#edf3f0}td:first-child{font-weight:600}
+.spec td:first-child{width:20%}.spec td:nth-child(2){width:32%;color:#193f3b}
+code,pre{font:13px/1.55 ui-monospace,Consolas,monospace}
+pre{overflow:auto;background:#f3f6f5;padding:15px;margin-block:7px 18px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;tab-size:2}
+.terminal pre{background:#173131;color:#f4f7f6}
+details.fold{max-width:700px;margin:9px auto;border-top:1px solid var(--rule);padding:11px 0}
+details.fold>summary,.source-list summary{font:650 15px/1.5 var(--sans);color:var(--teal);cursor:pointer}
+.source-list details{border-bottom:1px solid var(--rule);padding:10px 0}
+.source-list details:target,details:target{background:#fbf8ee}
+.source-list{max-width:740px;margin:19px auto}
+.ymg-story main :is(.small,.source-list .small,.panel .small),.small{font:14px/1.55 var(--sans);color:#53625e;max-width:700px;margin:10px auto}
+.whole,.terminal{background:#fafbf9}
+.whole{text-align:center}
+.whole a span{display:block}
+.whole a,.map a{text-decoration:none}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;list-style:none!important;max-width:100%!important;margin:12px 0!important;padding:0}
+.map li{border:1px solid #bbd2cb;border-radius:5px;display:flex;align-items:stretch;flex-direction:column;background:white}
+.map a{display:block;padding:12px 10px;flex:1;color:#113b37;font:650 15px/1.38 var(--sans)}
+.map a:hover,.whole a:hover,.map a:focus{background:#edf6f1}
+.map .tag{display:block;font-size:11px;margin-bottom:6px}
+.map code{display:block;margin-top:5px;color:#59716b;font-size:12px}
+.flow{text-align:center;font:600 15px/1.5 var(--sans);color:var(--teal);margin:10px auto}
+.flow:before{content:'↓';display:block;font-size:24px;margin-top:-5px}
+.ymg-story .derivation{background:white;padding:13px 0 5px}
+.ymg-story .derivation h3{margin:5px 0 8px}
+.ymg-story .derivation .eq{margin:9px 0;background:#f2f6f4;padding:11px 15px;font-size:19px}
+dl{display:grid;grid-template-columns:105px minmax(0,1fr);gap:5px 11px;font:15px/1.52 var(--sans);margin:12px auto}
+dt{font-weight:650;color:#17433e}dd{margin:0}dd code{font-size:14px}
+.readout{font:600 17px/1.48 var(--sans);color:#064d44;padding:9px 0 0}
+.control{display:flex;gap:9px 16px;flex-wrap:wrap;font:600 15px/1.5 var(--sans);align-items:center}
+.control input{accent-color:var(--teal);min-width:108px;width:100%;flex:1}.control label{display:flex;align-items:center;gap:8px}
+select{padding:6px;font:inherit;background:white;color:#17433e;border:1px solid #afbfba}
+figure{margin:14px auto;max-width:680px}svg{width:100%;height:auto;display:block}
+dialog{border:1px solid #bbc9c5;padding:0;max-width:min(710px,95vw);width:100%;max-height:86vh;background:white;color:#152d2a;box-shadow:0 12px 60px #1329253b}
+dialog::backdrop{background:#142e3061}
+.dtop{position:sticky;top:0;background:white;padding:12px 17px;border-bottom:1px solid var(--rule);font:650 16px/1.4 var(--sans);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dbody{padding:16px 22px;font:18px/1.5 Georgia,serif}.dbody h3{font:650 18px/1.35 var(--sans)}
+#hint{position:fixed;z-index:200;overflow:auto;max-height:50vh;width:min(435px,93vw);color:#15312e;background:white;border:1px solid #94afa6;border-top:3px solid var(--teal);box-shadow:0 12px 40px #13292529;padding:14px 17px;font:15px/1.5 var(--sans)}
+#hint p{margin:0 0 8px}#hint a{margin-right:9px}
+.routes{justify-content:space-between;border-top:1px solid #152e2e;padding-top:18px}
+@media(max-width:660px){.ymg-story main header h1{font-size:32px;line-height:1.12}.tools .role{margin-left:0}
+.ymg-story .jump{gap:11px}.jump .reviews{width:100%;justify-content:flex-end}
+.ymg-story .map{grid-template-columns:repeat(2,minmax(0,1fr))}.map a{font-size:14px}.spec{min-width:0}
+.spec thead{display:none}.spec tr,.spec td{display:block;width:100%!important;border:none;padding:3px 4px}.spec tr{border-bottom:1px solid var(--rule);padding:10px 4px}.spec td:nth-child(2){font-size:17px}
+.ymg-story .example,.ymg-story .bound,.panel,.terminal,.whole{padding:13px}
+dl{grid-template-columns:1fr;gap:2px}dd{margin:0 0 6px}td,th{font-size:14px;padding:7px}#hint{display:none}}
+@media print{.jump,.tools,.routes,button,dialog,#hint,.vold,.ymg-side{display:none!important}.scroll,pre{overflow:visible}.derivation,tr{break-inside:avoid}}
+
+.ymg-side .vreader .tip{font:12px/1.5 var(--ymg-sans);color:#4b5c55;display:block;padding:5px 0}.ymg-side .vreader .ymg-title{font:600 13px/1.4 var(--ymg-sans);color:#1d665d}
+.ymg-story .scroll table{margin:0}.ymg-story .ymg-article{max-width:100%}
+.ymg-story main>table{max-width:100%;display:block;overflow:auto}.ymg-story table caption{font:600 16px/1.4 var(--sans);text-align:left;padding:11px 0;color:#153b35}
+@media(max-width:600px){.ymg-story main>table{font-size:13px;width:100%;max-width:100%}.ymg-story main>table td,.ymg-story main>table th{min-width:95px} .ymg-story main .scroll table:not(.spec){min-width:390px}.ymg-story main .scroll{max-width:100%;overflow:auto}.ymg-story .map li{min-width:0}}
+
+</style></head><body id="top"><div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="ymg-sn">2</span>Internal Spaces</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="ymg-sn">3</span>Antimatter</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction" aria-current="true">Particle Construction</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="ymg-sn">4</span>Quark Reconstruction</a></li><li class="ymg-subitem"><a href="standard-model-v2.html"><span class="ymg-sn">5</span>Standard Model</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="ymg-sn">6</span>New Particles</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" id="section-nav" aria-label="Section articles"><h2 class="ymg-heading"><a class="ymg-sectionlink" href="standard-model-v2.html">Section 5 · Standard Model</a></h2><details class="vset"><summary>5.0 · The Standard Model and antimatter</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.0</span><a class="ymg-title" href="standard-model-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.0a</span><a class="ymg-title" href="standard-model-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.0b</span><a class="ymg-title" href="standard-model-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.1 · Electron and positron</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.1</span><a class="ymg-title" href="electron-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.1a</span><a class="ymg-title" href="electron-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.1b</span><a class="ymg-title" href="electron-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.2 · Muon and antimuon</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.2</span><a class="ymg-title" href="muon-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.2a</span><a class="ymg-title" href="muon-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.2b</span><a class="ymg-title" href="muon-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.3 · Tau and antitau</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.3</span><a class="ymg-title" href="tau-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.3a</span><a class="ymg-title" href="tau-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.3b</span><a class="ymg-title" href="tau-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.4 · Electron neutrino and antineutrino</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.4</span><a class="ymg-title" href="electron-neutrino-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.4a</span><a class="ymg-title" href="electron-neutrino-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.4b</span><a class="ymg-title" href="electron-neutrino-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.5 · Muon neutrino and antineutrino</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.5</span><a class="ymg-title" href="muon-neutrino-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.5a</span><a class="ymg-title" href="muon-neutrino-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.5b</span><a class="ymg-title" href="muon-neutrino-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.6 · Tau neutrino and antineutrino</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.6</span><a class="ymg-title" href="tau-neutrino-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.6a</span><a class="ymg-title" href="tau-neutrino-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.6b</span><a class="ymg-title" href="tau-neutrino-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.7 · Photon</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.7</span><a class="ymg-title" href="photon-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.7a</span><a class="ymg-title" href="photon-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.7b</span><a class="ymg-title" href="photon-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.8 · Gluons</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.8</span><a class="ymg-title" href="gluon-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.8a</span><a class="ymg-title" href="gluon-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.8b</span><a class="ymg-title" href="gluon-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.9 · W⁺ and W⁻</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.9</span><a class="ymg-title" href="w-boson-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.9a</span><a class="ymg-title" href="w-boson-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.9b</span><a class="ymg-title" href="w-boson-derivation-v2.html">Derivation</a></li></ol></details><details class="vset"><summary>5.10 · Z boson</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.10</span><a class="ymg-title" href="z-boson-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.10a</span><a class="ymg-title" href="z-boson-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item"><span class="ymg-number">5.10b</span><a class="ymg-title" href="z-boson-derivation-v2.html">Derivation</a></li></ol></details><details class="vset" open><summary>5.11 · Higgs boson</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.11</span><a class="ymg-title" href="higgs-boson-v2.html">Numerical specification</a></li><li class="ymg-item"><span class="ymg-number">5.11a</span><a class="ymg-title" href="higgs-boson-proof-chain-v2.html">Lean proof chain</a></li><li class="ymg-item" aria-current="page"><span class="ymg-number">5.11b</span><a class="ymg-title" href="higgs-boson-derivation-v2.html" aria-current="page">Derivation</a></li></ol></details><details class="vset vreader"><summary>All v2 sections</summary><div class="tip">For the complete offline set, extract all seven ZIPs into the same folder. Merge the two Internal Spaces folders. The links below use that layout.</div><ol class="ymg-articles"><li class="ymg-item"><a class="ymg-title" data-sibling href="../internal-spaces/charge-v2.html">Internal spaces</a></li><li class="ymg-item"><a class="ymg-title" data-sibling href="../internal-spaces/standing-waves-v2.html">Standing waves</a></li><li class="ymg-item"><a class="ymg-title" data-sibling href="../geometry-of-i/antimatter-v2.html">Antimatter</a></li><li class="ymg-item"><a class="ymg-title" data-sibling href="../forces/gravity-v2.html">Forces</a></li><li class="ymg-item"><a class="ymg-title" data-sibling href="../quark-reconstruction/up-quark-v2.html">Quarks</a></li><li class="ymg-item"><a class="ymg-title" data-sibling href="standard-model-v2.html">Standard Model</a></li><li class="ymg-item"><a class="ymg-title" data-sibling href="../dark-matter-overview/dark-matter-notes-v2.html">Dark matter notes</a></li></ol></details><div class="old-label">Previous drafts</div><details open class="vold"><summary>Earlier articles</summary><ol class="ymg-articles"><li class="ymg-item"><span class="ymg-number">5.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html" class="ymg-title" >Why three generations?</a></li><li class="ymg-item"><span class="ymg-number">5.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Particle-Reconstruction.html" class="ymg-title" >Can one geometry explain the quark generations?</a></li><li class="ymg-item"><span class="ymg-number">5.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Particle-Constraints.html" class="ymg-title" >Which particles does the geometry allow?</a></li><li class="ymg-item"><span class="ymg-number">5.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Lepton-Frequencies-and-Lengths.html" class="ymg-title" >Lepton frequencies and lengths</a></li><li class="ymg-item"><span class="ymg-number">5.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Six-Quarks.html" class="ymg-title" >Six quarks on one internal space</a></li><li class="ymg-item"><span class="ymg-number">5.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Bosons-and-the-Higgs.html" class="ymg-title" >The bosons and the Higgs field</a></li><li class="ymg-item"><span class="ymg-number">5.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Standard-Model-Reconstruction.html" class="ymg-title" >Reconstructing the Standard Model</a></li></ol></details></aside><div class="ymg-story"><main><header><div class="eyebrow">Standard Model &nbsp; / &nbsp; 5.11b &nbsp; · &nbsp; Derivation &nbsp; · &nbsp; v2 draft</div><h1>Higgs boson · Derivation</h1><p class="lead">What can a constant internal wave tell us about the Higgs?</p></header><nav class="jump" aria-label="Reading options"><div class="near"><a href="higgs-boson-proof-chain-v2.html">Lean proof chain</a><a href="#download">Download and test</a><a href="#reading">Related proofs</a></div>
+ <div class="reviews"><a href="#lean-review" data-dialog>Lean obfuscation review</a><a href="#prose-review" data-dialog>AI Slop grade · 95/100</a></div></nav>
+ <div class="tools"><button type="button" id="popup-toggle" aria-pressed="true">Popups on</button><a href="#section-nav">Section menu</a><a href="#conditions">Premises</a><a href="#limit">Limits</a><span class="role"><a href="higgs-boson-v2.html">Numerical specification</a></span></div><section id="story"><p>A neutral spin-zero singlet can return unchanged along every internal direction. A constant profile has exactly those labels. An energy built only from its internal derivatives would vanish.</p><p>The physical Higgs candidate is reconstructed from its decay products. In a two-photon channel the daughters each have zero electric winding. In a four-lepton channel two opposite pairs can give the same neutral sum. These totals constrain the parent’s charge under electric conservation.</p></section><p>In a spin-zero trial k is zero from the outset. A constant profile then passes the two returns. Its lack of variation is exactly what makes a derivative-only mass assignment fail.</p><details class="fold" id="domain"><summary>The 16D state and observer K</summary><div class="body"><p>Use one observer K and a single reference time inside K’s finite causal boundary. Each participant has one complete state with (x, y, z, Ct), one charge direction, three spin directions and eight color directions. Keep the other participants in the same joint state. This return or label test compares the same event. It needs no spatial volume integral. Here k is the right spin label κ. A row in the list of allowed weights refers to a right column in the spin matrix. The color phase label τ is distinct from the tau lepton. The convention reverses all three phase exponents together relative to the quark pages, so the divisibility tests agree. The extra direction weight p and prescribed return r must be specified separately.</p></div></details><section id="proof"><h2>Derivation from the Lean source</h2><div class="whole"><div class="tag">Compact expression</div><a data-hint data-dialog href="#step-bosonRows"><span class="eq">n = k = τ = 0    ·    H ↔ H</span></a><p class="small">Select a step for its explanation and source. The numbered steps show the reading order.</p></div><ol class="map"><li><a data-hint data-dialog href="#step-particleLift"><span class="tag">01 · Step</span>Return to the same point<code>particleLift</code></a></li><li><a data-hint data-dialog href="#step-particleWeights"><span class="tag">02 · Step</span>Read the change of the wave<code>particleWeights</code></a></li><li><a data-hint data-dialog href="#step-particleReturns"><span class="tag">03 · Step</span>Compare with the required phase<code>particleReturns</code></a></li><li><a data-hint data-dialog href="#step-conjugateReturns"><span class="tag">04 · Step</span>Reverse the internal phases<code>conjugateReturns</code></a></li><li><a data-hint data-dialog href="#step-particlePair"><span class="tag">05 · Step</span>Test the two trips separately<code>particlePair</code></a></li><li><a data-hint data-dialog href="#step-bosonRows"><span class="tag">06 · Result</span>Which scalar profile returns?<code>bosonRows</code></a></li></ol><div class="flow"><a href="#src-bosonRows">Main theorem</a> · ParticlesV2.bosonRows</div><p class="why snap">A spin-zero trial uses k = 0. With n = 0 it passes. No positive frequency follows from that equality.</p></section><section id="conditions"><h2>Premises and inputs</h2><ul><li>Geometry, P1 N9c–e and N16c′, INT-001, C037 and C189. At a fixed time in K, each participant has x, y, z, c₀t, one electric angle, three spin directions and eight colour directions. Compare the same joint state inside the finite causal boundary. No volume is integrated.</li><li>U5, INT-010–012 and C031. For one grain of definite winding the charge is Q = ne/3, with e = 1.602176634 × 10⁻¹⁹ C. The electric phase is exp(−inθ) and the colour phase is ζ^(−τ). This reverses all phase signs together relative to the quark articles, leaving the labels and both tests unchanged.</li><li>INT-007–009, C092 and C171. The proof tests a component with definite transformation weights and a nonzero value somewhere in the domain. A zero function obeys every return equation and cannot establish a label. The right spin row k is also written κ in the internal-space articles.</li><li>The Higgs specification §§3.1–3.4 gives CEN-0007, S126M and the interpretation of the daughter channels. The derivative energy and the comparison potential are separate assumptions.</li><li>The scalar profile is a trial representation of the internal labels. Its right row does not count physical polarization states. Identifying a force response or the physical Higgs requires additional dynamics.</li><li>Granularity and Collapse, CALC-05, CALC-06 and CALC-09–11. Test the entire packet once, including interference. The action condition z†U†Uz = Nℏ requires its own calibration under GRN-028. Closure leaves standing waves, conservation, correlations and a positive selection weight to be checked. No collapse or force response is calculated.</li></ul></section><section id="steps"><h2>Inputs, calculations and outputs</h2><div class="derivation" id="reason-particleLift"><div class="tag">01 &nbsp;·&nbsp; <a href="#src-particleLift">particleLift · L46–49</a></div><h3>Return to the same point</h3><div class="eq">ζ = exp(2πi/3)     Δ = diag(ζ, ζ⁻¹)
+(z, S, U) ↦ (ζᵇz, SΔᵃ, ζᵃ⁺ᵇU)</div><p class="why">Keep the event and the other participants fixed. A third-turn of spin carries a colour turn with it. A third-turn of the electric circle also carries a colour turn. The colour turns add. Three repetitions of either return restore the original matrices.</p><dl><dt>Inputs</dt><dd>An event inside K’s finite causal boundary and the complete internal point (z, S, U). Here z is the electric phase. The two integers a and b count the returns.</dd><dt>Pseudocode</dt><dd>Apply the electric turn 2πb/3, the spin turn 4πa/3 and the colour centre power a + b in one slot of the joint argument.</dd><dt>Output</dt><dd>A second representative of the same 16D point, still inside K’s domain. The exponents modulo three cover all nine choices.</dd></dl></div><div class="derivation" id="reason-particleWeights"><div class="tag">02 &nbsp;·&nbsp; <a href="#src-particleWeights">particleWeights · L54–62</a></div><h3>Read the change of the wave</h3><div class="eq">ψ′ = ζ⁻ᴸ ψ     L = a(k + p + τ) + b(n + τ)</div><p class="why">A weight tells us how the component changes when one internal direction turns. A directional wave also reads a displacement. Its direction can rotate with the coefficient, so their exponents add. The spin row k is a right-hand matrix index. It is separate from a measured spin projection.</p><dl><dt>Inputs</dt><dd>A joint component ψ(Y, x), electric winding n, spin row k, direction weight p and colour triality τ. Y contains every other participant, each with its own 16 coordinates.</dd><dt>Pseudocode</dt><dd>Specify the three separate transformation laws at every joint argument. Substitute the angles from the return and multiply their phase factors.</dd><dt>Output</dt><dd>The returned component equals the starting component times one phase. Its exponent includes colour on both trips.</dd></dl></div><div class="derivation" id="reason-particleReturns"><div class="tag">03 &nbsp;·&nbsp; <a href="#src-particleReturns">particleReturns · L66–68</a></div><h3>Compare with the required phase</h3><div class="eq">ψ′ = ζ⁻ᵃʳ ψ     M = L − ar</div><p class="why">An ordinary scalar must give the same value after the return. A twisted profile has a prescribed phase on the first trip. Write that phase as ζ⁻ʳ. The second trip has required phase one. A mismatch is the difference between the actual exponent and the prescribed exponent.</p><dl><dt>Inputs</dt><dd>The lifted joint component and the chosen integer r. Ordinary scalars have r = 0. The directional lepton proposal uses r = 1.</dd><dt>Pseudocode</dt><dd>Check the returned value against ζ raised to −ar times the starting value, for every event, spectator argument and pair of return counts.</dd><dt>Output</dt><dd>The test is an equality of wave values. No spatial volume or averaging enters this pointwise comparison.</dd></dl></div><div class="derivation" id="reason-conjugateReturns"><div class="tag">04 &nbsp;·&nbsp; <a href="#src-conjugateReturns">conjugateReturns · L75–91</a></div><h3>Reverse the internal phases</h3><div class="eq">ψ̄′ = ζᵃʳ ψ̄    ⇔    ψ′ = ζ⁻ᵃʳ ψ</div><p class="why">Complex conjugation reverses every phase on the orbit. Conjugating the required phase changes r to −r. Conjugating once more restores the initial equation, so the implication works both ways. This compares profiles at fixed events. It makes no claim about reversing time.</p><dl><dt>Inputs</dt><dd>ψ, its complex conjugate ψ̄, and the first-return weight r.</dd><dt>Pseudocode</dt><dd>Conjugate both sides of the return equation using the fact that the conjugate of ζ is its inverse.</dd><dt>Output</dt><dd>The conjugate profile passes exactly when the original does. Whether it represents a distinct particle needs separate evidence.</dd></dl></div><div class="derivation" id="reason-particlePair"><div class="tag">05 &nbsp;·&nbsp; <a href="#src-particlePair">particlePair · L95–138</a></div><h3>Test the two trips separately</h3><div class="eq">M = a(k + p + τ − r) + b(n + τ)
+3 ∣ (k + p + τ − r)    and    3 ∣ (n + τ)</div><p class="why">Choose any joint argument where the component is nonzero. Cancel its value and the required phase. A power of ζ equals one precisely when its exponent is divisible by three. Taking the two generators in turn gives the two conditions. Conversely, if both hold, every integer combination works, including at nodes of the wave.</p><dl><dt>Inputs</dt><dd>A component with the stated weights, nonzero somewhere inside K’s domain, and its required return r.</dd><dt>Pseudocode</dt><dd>Set (a, b) to (1, 0) and (0, 1). Then recombine the two divisible integers for arbitrary a and b.</dd><dt>Output</dt><dd>Both residues must vanish. Reversing n, k, p, τ and r reverses the signs of both mismatches and preserves divisibility.</dd></dl></div><div class="derivation" id="reason-bosonRows"><div class="tag">06 &nbsp;·&nbsp; <a href="#src-bosonRows">bosonRows · L158–164</a></div><h3>Which scalar profile returns?</h3><div class="eq">The profile returns    ⇔    k = 0   and   3 ∣ n</div><p class="why">The ordinary scalar trial has no extra direction or twist. The colour centre acts trivially on both a singlet and an octet. Of the possible spin-one right rows only zero is divisible by three. A spin-zero trial begins with that row alone.</p><dl><dt>Inputs</dt><dd>An ordinary profile with τ = p = r = 0 and k among −2, 0, 2. The spin and colour assignments are inputs.</dd><dt>Pseudocode</dt><dd>Apply the two-trip test and remove the two nonzero right rows. Check the conjugate using the same test.</dd><dt>Output</dt><dd>A spin-zero trial uses k = 0. With n = 0 it passes. No positive frequency follows from that equality.</dd></dl></div></section><h3>How the comparison introduces a positive energy</h3><p>For a radial displacement h around a background v, the assumed potential is λ(vh + h²/2)². Its quadratic term is λv²h². In the article’s canonical normalization the squared mass parameter is 2λv². Here h denotes a displacement. The return conditions determine neither λ nor v.</p><div class="example" id="example"><div class="tag">Worked example</div><p>At n = k = τ = p = r = 0 the returned phase is one for every a and b. A constant nonzero amplitude passes. A zero amplitude would also satisfy the equation, so the proof requires a nonzero value somewhere.</p></div><details class="fold" id="data"><summary>Check the inputs used in the example</summary><div class="body"><div class="scroll"><table class="spec"><thead><tr><th scope="col">Quantity</th><th scope="col">Value or test</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>Electric winding n</td><td>0</td><td>In units of the positive charge e, Q/e = n/3.</td></tr><tr><td>Physical assignment</td><td>Spin 0 · colour singlet</td><td>The physical neutral scalar H is distinguished from the full set of components used in the comparison model.</td></tr><tr><td>Ordinary scalar trial</td><td>τ = p = r = 0</td><td>Only the centre phase of the colour assignment enters this test.</td></tr><tr><td>Right spin row</td><td>k = 0</td><td>The first return requires 3 ∣ k. The second requires 3 ∣ n.</td></tr><tr><td>Conjugate</td><td>H ↔ H</td><td>The physical radial fluctuation is real in the comparison.</td></tr><tr><td>Constant profile</td><td>∂θψ = ∂Sψ = ∂Uψ = 0</td><td>Each internal directional derivative vanishes. A cost built solely from their squares is zero.</td></tr><tr><td>Higgs energy parameter</td><td>125.13 ± 0.11 GeV</td><td>The printed S126M average as used in the boson comparison. No internal length is fitted here.</td></tr><tr><td>Phase frequency if E = hf</td><td>(3.0256 ± 0.0027) × 10²⁵ Hz</td><td>For a single-frequency packet carrying one action grain, use 1 eV = 1.602176634 × 10⁻¹⁹ J and divide by h = 6.62607015 × 10⁻³⁴ J s. Both conversions are exact. The uncertainty is shown to two significant digits.</td></tr></tbody></table></div></div></details><section><h2>What follows</h2><p>The neutral scalar labels are compatible with the returns. The observed resonance energy needs an independent explanation.</p><div id="limit" class="bound"><div class="tag">Limit of the proof</div><p>The return theorem does not require that every neutral profile be constant. The zero-energy conclusion concerns the constant trial under a derivative-only energy law.</p></div></section><section id="download"><h2>Download and test</h2><div class="terminal"><p><a download="higgs-boson-lean-v2.zip" href="data:application/zip;base64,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">Download Lean source, derivation and detector report</a></p><p class="small">Extract the ZIP. With elan installed, run these commands inside the extracted folder. The pinned toolchain is Lean 4.37.0-rc1.</p><pre><code>lake update
+lake exe cache get
+lake build InternalSpaces
+lake env lean ParticlesV2.lean</code></pre><p class="small">Look for <code>ParticlesV2.bosonRows</code> in the axiom report. This build used propext, Classical.choice and Quot.sound. A successful check validates the implication with its stated inputs.</p></div></section><section id="proof-list"><h2>Read the exact Lean source</h2><p class="small">ParticlesV2.lean · SHA-256 137fc1cc3f2780c60515bdf97648c89f0ce5b51239f681f08a45f089c53be704</p><div class="source-list"><details id="src-particleLift"><summary>particleLift · lines 46–49</summary><div class="small">ParticlesV2.lean</div><pre><code>def particleLift (x : {u : Point16 // u.whereWhen ∈ K}) (a b : ℤ) :
+    {u : Point16 // u.whereWhen ∈ K} :=
+  ⟨turnColour (a + b) (turnSpin (4 * π * a / 3) (turnCharge (2 * π * b / 3) x.val)),
+    x.property⟩</code></pre></details><details id="src-particleWeights"><summary>particleWeights · lines 54–62</summary><div class="small">ParticlesV2.lean</div><pre><code>def particleWeights (ψ : (Fin m → {u : Point16 // u.whereWhen ∈ K}) →
+    {u : Point16 // u.whereWhen ∈ K} → ℂ) (n k p τ : ℤ) : Prop :=
+  ∀ Y x,
+    (∀ α : ℝ, ψ Y ⟨turnCharge α x.val, x.property⟩ =
+        Complex.exp (-I * n * α) * ψ Y x) ∧
+    (∀ β : ℝ, ψ Y ⟨turnSpin β x.val, x.property⟩ =
+        Complex.exp (-I * ((k + p : ℤ) : ℂ) * β / 2) * ψ Y x) ∧
+    (∀ d : ℤ, ψ Y ⟨turnColour d x.val, x.property⟩ =
+        ζ ^ (-(d * τ)) * ψ Y x)</code></pre></details><details id="src-particleReturns"><summary>particleReturns · lines 66–68</summary><div class="small">ParticlesV2.lean</div><pre><code>def particleReturns (ψ : (Fin m → {u : Point16 // u.whereWhen ∈ K}) →
+    {u : Point16 // u.whereWhen ∈ K} → ℂ) (r : ℤ) : Prop :=
+  ∀ Y x a b, ψ Y (particleLift x a b) = ζ ^ (-(a*r)) * ψ Y x</code></pre></details><details id="src-conjugateReturns"><summary>conjugateReturns · lines 75–91</summary><div class="small">ParticlesV2.lean</div><pre><code>theorem conjugateReturns (r : ℤ) :
+    particleReturns (fun Y x =&gt; star (ψ Y x)) (-r) ↔ particleReturns ψ r := by
+  have hz : star ζ = ζ⁻¹ := by
+    rw [Complex.star_def, ζ, ← Complex.exp_conj, ← Complex.exp_neg]
+    congr 1
+    norm_num [Complex.conj_I, map_ofNat]
+    ring
+  have flip (t : ℤ) (w : ℂ) :
+      star (ζ ^ t * w) = ζ ^ (-t) * star w := by
+    rw [star_mul, star_zpow₀, hz, inv_zpow, zpow_neg, mul_comm]
+  constructor
+  · intro h Y x a b
+    have e := congrArg star (h Y x a b)
+    simpa only [flip, star_star, mul_neg, neg_neg] using e
+  · intro h Y x a b
+    have e := congrArg star (h Y x a b)
+    simpa only [flip, mul_neg, neg_neg] using e</code></pre></details><details id="src-particlePair"><summary>particlePair · lines 95–138</summary><div class="small">ParticlesV2.lean</div><pre><code>theorem particlePair (n k p τ r : ℤ) (hw : particleWeights ψ n k p τ)
+    (hne : ∃ Y x, ψ Y x ≠ 0) :
+    (particleReturns ψ r ↔ 3 ∣ k + p + τ - r ∧ 3 ∣ n + τ) ∧
+    (particleReturns (fun Y x =&gt; star (ψ Y x)) (-r) ↔ particleReturns ψ r) := by
+  refine ⟨?_, conjugateReturns ψ r⟩
+  have hz : ζ ≠ 0 := Complex.exp_ne_zero _
+  have phase (Y x) (a b : ℤ) :
+      ψ Y (particleLift x a b) =
+      ζ ^ (-(a*r)) * ζ ^ (-(a*(k+p+τ-r) + b*(n+τ))) * ψ Y x := by
+    let u : {v : Point16 // v.whereWhen ∈ K} :=
+      ⟨turnCharge (2 * π * b / 3) x.val, x.property⟩
+    let v : {w : Point16 // w.whereWhen ∈ K} :=
+      ⟨turnSpin (4 * π * a / 3) u.val, u.property⟩
+    have charge : ψ Y u = ζ ^ (-(b*n)) * ψ Y x := by
+      rw [show ψ Y u = _ from (hw Y x).1 (2 * π * b / 3)]
+      rw [ζ, ← Complex.exp_intCast_mul]
+      push_cast
+      congr 2
+      ring
+    have spin : ψ Y v = ζ ^ (-(a*(k+p))) * ψ Y u := by
+      rw [show ψ Y v = _ from (hw Y u).2.1 (4 * π * a / 3)]
+      rw [ζ, ← Complex.exp_intCast_mul]
+      push_cast
+      congr 2
+      ring
+    change ψ Y ⟨turnColour (a+b) v.val, v.property⟩ = _
+    rw [(hw Y v).2.2, spin, charge, ← mul_assoc, ← mul_assoc,
+        ← zpow_add₀ hz, ← zpow_add₀ hz, ← zpow_add₀ hz]
+    congr 2
+    ring
+  constructor
+  · rintro h
+    obtain ⟨Y, x, hx⟩ := hne
+    have divs (a b : ℤ) : 3 ∣ a*(k+p+τ-r) + b*(n+τ) := by
+      have e := h Y x a b
+      rw [phase] at e
+      have d := mul_right_cancel₀ hx e
+      have e1 := mul_left_cancel₀ (zpow_ne_zero (-(a*r)) hz)
+        (d.trans (mul_one _).symm)
+      exact dvd_neg.mp ((F4.2.2 _).mp e1)
+    exact ⟨by simpa using divs 1 0, by simpa using divs 0 1⟩
+  · rintro ⟨hs, he⟩ Y x a b
+    have d := dvd_add (dvd_mul_of_dvd_right hs a) (dvd_mul_of_dvd_right he b)
+    rw [phase, (F4.2.2 _).mpr (dvd_neg.mpr d), mul_one]</code></pre></details><details id="src-bosonRows"><summary>bosonRows · lines 158–164</summary><div class="small">ParticlesV2.lean</div><pre><code>theorem bosonRows (n k : ℤ) (hw : particleWeights ψ n k 0 0)
+    (hne : ∃ Y x, ψ Y x ≠ 0) (hk : k = 0 ∨ k = 2 ∨ k = -2) :
+    (particleReturns ψ 0 ↔ k = 0 ∧ 3 ∣ n) ∧
+    (particleReturns (fun Y x =&gt; star (ψ Y x)) 0 ↔ particleReturns ψ 0) := by
+  obtain ⟨test, dual⟩ := particlePair ψ n k 0 0 0 hw hne
+  refine ⟨test.trans ?_, by simpa using dual⟩
+  omega</code></pre></details><details class="fold" id="upstream"><summary>Imported definitions and helpers</summary><div class="body"><p class="small">Pinned source · InternalSpaces.lean at 0c19a5bbb9. The downloaded package includes the complete file.</p><p class="small"><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L25-L29">Point16</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L32-L32">ζ</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L38-L39">spinTurn</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L45-L49">F4</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L53-L59">diagonal_unitary</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L62-L70">spinTurnSU</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L73-L82">colourCentre</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L85-L85">chargeTurn</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L88-L89">turnCharge</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L92-L93">turnSpin</a> · <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/0c19a5bbb95188aa3b2178806ce5f38df82bf81e/docs/internal-spaces/lean/InternalSpaces.lean#L96-L97">turnColour</a></p></div></details></div><details class="fold" id="entire"><summary>Full file with shared declarations and context</summary><div class="body"><pre><code>import InternalSpaces
+
+/-!
+Requires · Point16, the right turns and F4
+from docs/internal-spaces/lean/InternalSpaces.lean. Lean 4.37.0-rc1.
+K is the reporting observer&#x27;s finite causal region at the chosen reference time,
+symbolic as a subset of event coordinates x,y,z,c₀t. The argument Y keeps m
+other complete slots. Any participant can be the distinguished slot x. No
+factorization, spatial integration, odds, motion or frame change enters.
+
+Already proved · F4 characterizes powers of ζ. P1, N9c–e and N16c′ identify
+the right action. T1 covers untwisted scalar generators in the library&#x27;s
+opposite label convention. This article uses exp(−inθ) and ζ^(-τ), i.e. all character signs
+opposite to the positive-exponent convention in the quark articles.
+The resulting residues and labels n,k,τ agree in both conventions. See INT-001, INT-007–012,
+C031, C037, C092, C171, C189. The extra coframe weight p and twist r on h₁
+are conditional model choices (C064 and Standard-Model-Reconstruction,
+&quot;Why the third trip leaves three copies&quot;). No colour-basic restriction is
+assumed for the general character theorem. No inference of unitary colour
+invariance is made from triality alone.
+
+Proves here · G1–G7. The all-integer orbit test and its conjugate for a
+nonzero joint component, including directional profiles and arbitrary twist.
+The two further statements classify the requested spin rows over all integer
+windings. They require no location, number of spectators, scales, preferred
+mass matrix or state selection. G8–G10. Three general statements, no new
+specific proofs. Numerical substitutions are checks only. Independent
+generality and physical review are separate. This proof tests internal
+compatibility only, prior to the remaining packet and collapse tests.
+
+Exports · particlePair, leptonRows, bosonRows. All weights are dimensionless.
+CALC-01/02/03/04/13 apply throughout. CALC-05 supplies nonzero occupation
+when testing survivors. Fixed nodes, complete action, admission and selection
+are separate (CALC-05/06/08/09/10/11). No active force response is evaluated.
+-/
+
+namespace ParticlesV2
+noncomputable section
+open scoped Real
+open Complex (I)
+
+variable {m : ℕ} {K : Set (Fin 4 → ℝ)}
+
+/-- Rests on P1 N16c′. The electric, spin and centre changes are taken in
+one Point16. Each changes only internal data, preserving membership in K. -/
+def particleLift (x : {u : Point16 // u.whereWhen ∈ K}) (a b : ℤ) :
+    {u : Point16 // u.whereWhen ∈ K} :=
+  ⟨turnColour (a + b) (turnSpin (4 * π * a / 3) (turnCharge (2 * π * b / 3) x.val)),
+    x.property⟩
+
+/-- Rests on definite transformation weights, INT-007–011 and C031.
+For a directional component, its pulled-back coefficient includes the
+coframe contribution p. The wave is otherwise joint and unrestricted. -/
+def particleWeights (ψ : (Fin m → {u : Point16 // u.whereWhen ∈ K}) →
+    {u : Point16 // u.whereWhen ∈ K} → ℂ) (n k p τ : ℤ) : Prop :=
+  ∀ Y x,
+    (∀ α : ℝ, ψ Y ⟨turnCharge α x.val, x.property⟩ =
+        Complex.exp (-I * n * α) * ψ Y x) ∧
+    (∀ β : ℝ, ψ Y ⟨turnSpin β x.val, x.property⟩ =
+        Complex.exp (-I * ((k + p : ℤ) : ℂ) * β / 2) * ψ Y x) ∧
+    (∀ d : ℤ, ψ Y ⟨turnColour d x.val, x.property⟩ =
+        ζ ^ (-(d * τ)) * ψ Y x)
+
+/-- Rests on P1 N16b and N17a–c. A lift of h₁ has prescribed phase ζ^(-r),
+a lift of h₂ has prescribed phase one. This is a test on the entire orbit. -/
+def particleReturns (ψ : (Fin m → {u : Point16 // u.whereWhen ∈ K}) →
+    {u : Point16 // u.whereWhen ∈ K} → ℂ) (r : ℤ) : Prop :=
+  ∀ Y x a b, ψ Y (particleLift x a b) = ζ ^ (-(a*r)) * ψ Y x
+
+variable (ψ : (Fin m → {u : Point16 // u.whereWhen ∈ K}) →
+    {u : Point16 // u.whereWhen ∈ K} → ℂ)
+
+/-- Conjugation inverts the required phase on every linked return.
+The statement concerns the conjugate profile, without asserting a new species. -/
+theorem conjugateReturns (r : ℤ) :
+    particleReturns (fun Y x =&gt; star (ψ Y x)) (-r) ↔ particleReturns ψ r := by
+  have hz : star ζ = ζ⁻¹ := by
+    rw [Complex.star_def, ζ, ← Complex.exp_conj, ← Complex.exp_neg]
+    congr 1
+    norm_num [Complex.conj_I, map_ofNat]
+    ring
+  have flip (t : ℤ) (w : ℂ) :
+      star (ζ ^ t * w) = ζ ^ (-t) * star w := by
+    rw [star_mul, star_zpow₀, hz, inv_zpow, zpow_neg, mul_comm]
+  constructor
+  · intro h Y x a b
+    have e := congrArg star (h Y x a b)
+    simpa only [flip, star_star, mul_neg, neg_neg] using e
+  · intro h Y x a b
+    have e := congrArg star (h Y x a b)
+    simpa only [flip, mul_neg, neg_neg] using e
+
+/-- Every return of this nonzero component is correct exactly under both
+congruences. Every conjugate test has the identical verdict. -/
+theorem particlePair (n k p τ r : ℤ) (hw : particleWeights ψ n k p τ)
+    (hne : ∃ Y x, ψ Y x ≠ 0) :
+    (particleReturns ψ r ↔ 3 ∣ k + p + τ - r ∧ 3 ∣ n + τ) ∧
+    (particleReturns (fun Y x =&gt; star (ψ Y x)) (-r) ↔ particleReturns ψ r) := by
+  refine ⟨?_, conjugateReturns ψ r⟩
+  have hz : ζ ≠ 0 := Complex.exp_ne_zero _
+  have phase (Y x) (a b : ℤ) :
+      ψ Y (particleLift x a b) =
+      ζ ^ (-(a*r)) * ζ ^ (-(a*(k+p+τ-r) + b*(n+τ))) * ψ Y x := by
+    let u : {v : Point16 // v.whereWhen ∈ K} :=
+      ⟨turnCharge (2 * π * b / 3) x.val, x.property⟩
+    let v : {w : Point16 // w.whereWhen ∈ K} :=
+      ⟨turnSpin (4 * π * a / 3) u.val, u.property⟩
+    have charge : ψ Y u = ζ ^ (-(b*n)) * ψ Y x := by
+      rw [show ψ Y u = _ from (hw Y x).1 (2 * π * b / 3)]
+      rw [ζ, ← Complex.exp_intCast_mul]
+      push_cast
+      congr 2
+      ring
+    have spin : ψ Y v = ζ ^ (-(a*(k+p))) * ψ Y u := by
+      rw [show ψ Y v = _ from (hw Y u).2.1 (4 * π * a / 3)]
+      rw [ζ, ← Complex.exp_intCast_mul]
+      push_cast
+      congr 2
+      ring
+    change ψ Y ⟨turnColour (a+b) v.val, v.property⟩ = _
+    rw [(hw Y v).2.2, spin, charge, ← mul_assoc, ← mul_assoc,
+        ← zpow_add₀ hz, ← zpow_add₀ hz, ← zpow_add₀ hz]
+    congr 2
+    ring
+  constructor
+  · rintro h
+    obtain ⟨Y, x, hx⟩ := hne
+    have divs (a b : ℤ) : 3 ∣ a*(k+p+τ-r) + b*(n+τ) := by
+      have e := h Y x a b
+      rw [phase] at e
+      have d := mul_right_cancel₀ hx e
+      have e1 := mul_left_cancel₀ (zpow_ne_zero (-(a*r)) hz)
+        (d.trans (mul_one _).symm)
+      exact dvd_neg.mp ((F4.2.2 _).mp e1)
+    exact ⟨by simpa using divs 1 0, by simpa using divs 0 1⟩
+  · rintro ⟨hs, he⟩ Y x a b
+    have d := dvd_add (dvd_mul_of_dvd_right hs a) (dvd_mul_of_dvd_right he b)
+    rw [phase, (F4.2.2 _).mpr (dvd_neg.mpr d), mul_one]
+
+/-- Untwisted scalar obstruction and both orientations of the proposed
+spin-half directional component. A zero p can name either axial or electric
+coframe direction. No equality of masses or choice of flavour basis follows. -/
+theorem leptonRows (n k p r : ℤ) (hw : particleWeights ψ n k p 0)
+    (hne : ∃ Y x, ψ Y x ≠ 0) (hk : k = 1 ∨ k = -1)
+    (hp : p = 0 ∨ p = 2 ∨ p = -2) (hr : r = 0 ∨ r = 1 ∨ r = -1) :
+    (particleReturns ψ r ↔ 3 ∣ n ∧
+      ((r = 0 ∧ ((k = 1 ∧ p = 2) ∨ (k = -1 ∧ p = -2))) ∨
+       (r = 1 ∧ ((k = 1 ∧ p = 0) ∨ (k = -1 ∧ p = 2))) ∨
+       (r = -1 ∧ ((k = -1 ∧ p = 0) ∨ (k = 1 ∧ p = -2))))) ∧
+    (particleReturns (fun Y x =&gt; star (ψ Y x)) (-r) ↔ particleReturns ψ r) := by
+  obtain ⟨test, dual⟩ := particlePair ψ n k p 0 r hw hne
+  refine ⟨test.trans ?_, dual⟩
+  rcases hk with rfl | rfl &lt;;&gt; rcases hp with rfl | rfl | rfl &lt;;&gt;
+    rcases hr with rfl | rfl | rfl &lt;;&gt; norm_num
+
+/-- Ordinary scalar profile test in the triality-zero spin-zero or spin-one
+sector. It does not identify a physical carrier, polarization or mass. -/
+theorem bosonRows (n k : ℤ) (hw : particleWeights ψ n k 0 0)
+    (hne : ∃ Y x, ψ Y x ≠ 0) (hk : k = 0 ∨ k = 2 ∨ k = -2) :
+    (particleReturns ψ 0 ↔ k = 0 ∧ 3 ∣ n) ∧
+    (particleReturns (fun Y x =&gt; star (ψ Y x)) 0 ↔ particleReturns ψ 0) := by
+  obtain ⟨test, dual⟩ := particlePair ψ n k 0 0 0 hw hne
+  refine ⟨test.trans ?_, by simpa using dual⟩
+  omega
+
+end
+end ParticlesV2
+
+#print axioms ParticlesV2.particlePair
+#print axioms ParticlesV2.leptonRows
+#print axioms ParticlesV2.bosonRows
+</code></pre></div></details></section><section><h2>Step notes</h2><details class="fold" id="step-particleLift"><summary>01 · Return to the same point</summary><div class="body"><div class="blurb"><p>Keep the event and the other participants fixed. A third-turn of spin carries a colour turn with it. A third-turn of the electric circle also carries a colour turn. The colour turns add. Three repetitions of either return restore the original matrices.</p><p><a href="#src-particleLift">particleLift · L46–49</a> &nbsp; <a href="#src-bosonRows">Main theorem</a></p><p><a href="#src-particleLift">particleLift</a> · <a href="#src-particleWeights">particleWeights</a> · <a href="#src-particleReturns">particleReturns</a> · <a href="#src-conjugateReturns">conjugateReturns</a> · <a href="#src-particlePair">particlePair</a> · <a href="#src-bosonRows">bosonRows</a></p></div><div class="eq">ζ = exp(2πi/3)     Δ = diag(ζ, ζ⁻¹)
+(z, S, U) ↦ (ζᵇz, SΔᵃ, ζᵃ⁺ᵇU)</div><dl><dt>Inputs</dt><dd>An event inside K’s finite causal boundary and the complete internal point (z, S, U). Here z is the electric phase. The two integers a and b count the returns.</dd><dt>Pseudocode</dt><dd>Apply the electric turn 2πb/3, the spin turn 4πa/3 and the colour centre power a + b in one slot of the joint argument.</dd><dt>Output</dt><dd>A second representative of the same 16D point, still inside K’s domain. The exponents modulo three cover all nine choices.</dd></dl></div></details><details class="fold" id="step-particleWeights"><summary>02 · Read the change of the wave</summary><div class="body"><div class="blurb"><p>A weight tells us how the component changes when one internal direction turns. A directional wave also reads a displacement. Its direction can rotate with the coefficient, so their exponents add. The spin row k is a right-hand matrix index. It is separate from a measured spin projection.</p><p><a href="#src-particleWeights">particleWeights · L54–62</a> &nbsp; <a href="#src-bosonRows">Main theorem</a></p><p><a href="#src-particleLift">particleLift</a> · <a href="#src-particleWeights">particleWeights</a> · <a href="#src-particleReturns">particleReturns</a> · <a href="#src-conjugateReturns">conjugateReturns</a> · <a href="#src-particlePair">particlePair</a> · <a href="#src-bosonRows">bosonRows</a></p></div><div class="eq">ψ′ = ζ⁻ᴸ ψ     L = a(k + p + τ) + b(n + τ)</div><dl><dt>Inputs</dt><dd>A joint component ψ(Y, x), electric winding n, spin row k, direction weight p and colour triality τ. Y contains every other participant, each with its own 16 coordinates.</dd><dt>Pseudocode</dt><dd>Specify the three separate transformation laws at every joint argument. Substitute the angles from the return and multiply their phase factors.</dd><dt>Output</dt><dd>The returned component equals the starting component times one phase. Its exponent includes colour on both trips.</dd></dl></div></details><details class="fold" id="step-particleReturns"><summary>03 · Compare with the required phase</summary><div class="body"><div class="blurb"><p>An ordinary scalar must give the same value after the return. A twisted profile has a prescribed phase on the first trip. Write that phase as ζ⁻ʳ. The second trip has required phase one. A mismatch is the difference between the actual exponent and the prescribed exponent.</p><p><a href="#src-particleReturns">particleReturns · L66–68</a> &nbsp; <a href="#src-bosonRows">Main theorem</a></p><p><a href="#src-particleLift">particleLift</a> · <a href="#src-particleWeights">particleWeights</a> · <a href="#src-particleReturns">particleReturns</a> · <a href="#src-conjugateReturns">conjugateReturns</a> · <a href="#src-particlePair">particlePair</a> · <a href="#src-bosonRows">bosonRows</a></p></div><div class="eq">ψ′ = ζ⁻ᵃʳ ψ     M = L − ar</div><dl><dt>Inputs</dt><dd>The lifted joint component and the chosen integer r. Ordinary scalars have r = 0. The directional lepton proposal uses r = 1.</dd><dt>Pseudocode</dt><dd>Check the returned value against ζ raised to −ar times the starting value, for every event, spectator argument and pair of return counts.</dd><dt>Output</dt><dd>The test is an equality of wave values. No spatial volume or averaging enters this pointwise comparison.</dd></dl></div></details><details class="fold" id="step-conjugateReturns"><summary>04 · Reverse the internal phases</summary><div class="body"><div class="blurb"><p>Complex conjugation reverses every phase on the orbit. Conjugating the required phase changes r to −r. Conjugating once more restores the initial equation, so the implication works both ways. This compares profiles at fixed events. It makes no claim about reversing time.</p><p><a href="#src-conjugateReturns">conjugateReturns · L75–91</a> &nbsp; <a href="#src-bosonRows">Main theorem</a></p><p><a href="#src-particleLift">particleLift</a> · <a href="#src-particleWeights">particleWeights</a> · <a href="#src-particleReturns">particleReturns</a> · <a href="#src-conjugateReturns">conjugateReturns</a> · <a href="#src-particlePair">particlePair</a> · <a href="#src-bosonRows">bosonRows</a></p></div><div class="eq">ψ̄′ = ζᵃʳ ψ̄    ⇔    ψ′ = ζ⁻ᵃʳ ψ</div><dl><dt>Inputs</dt><dd>ψ, its complex conjugate ψ̄, and the first-return weight r.</dd><dt>Pseudocode</dt><dd>Conjugate both sides of the return equation using the fact that the conjugate of ζ is its inverse.</dd><dt>Output</dt><dd>The conjugate profile passes exactly when the original does. Whether it represents a distinct particle needs separate evidence.</dd></dl></div></details><details class="fold" id="step-particlePair"><summary>05 · Test the two trips separately</summary><div class="body"><div class="blurb"><p>Choose any joint argument where the component is nonzero. Cancel its value and the required phase. A power of ζ equals one precisely when its exponent is divisible by three. Taking the two generators in turn gives the two conditions. Conversely, if both hold, every integer combination works, including at nodes of the wave.</p><p><a href="#src-particlePair">particlePair · L95–138</a> &nbsp; <a href="#src-bosonRows">Main theorem</a></p><p><a href="#src-particleLift">particleLift</a> · <a href="#src-particleWeights">particleWeights</a> · <a href="#src-particleReturns">particleReturns</a> · <a href="#src-conjugateReturns">conjugateReturns</a> · <a href="#src-particlePair">particlePair</a> · <a href="#src-bosonRows">bosonRows</a></p></div><div class="eq">M = a(k + p + τ − r) + b(n + τ)
+3 ∣ (k + p + τ − r)    and    3 ∣ (n + τ)</div><dl><dt>Inputs</dt><dd>A component with the stated weights, nonzero somewhere inside K’s domain, and its required return r.</dd><dt>Pseudocode</dt><dd>Set (a, b) to (1, 0) and (0, 1). Then recombine the two divisible integers for arbitrary a and b.</dd><dt>Output</dt><dd>Both residues must vanish. Reversing n, k, p, τ and r reverses the signs of both mismatches and preserves divisibility.</dd></dl></div></details><details class="fold" id="step-bosonRows"><summary>06 · Which scalar profile returns?</summary><div class="body"><div class="blurb"><p>The ordinary scalar trial has no extra direction or twist. The colour centre acts trivially on both a singlet and an octet. Of the possible spin-one right rows only zero is divisible by three. A spin-zero trial begins with that row alone.</p><p><a href="#src-bosonRows">bosonRows · L158–164</a> &nbsp; <a href="#src-bosonRows">Main theorem</a></p><p><a href="#src-particleLift">particleLift</a> · <a href="#src-particleWeights">particleWeights</a> · <a href="#src-particleReturns">particleReturns</a> · <a href="#src-conjugateReturns">conjugateReturns</a> · <a href="#src-particlePair">particlePair</a> · <a href="#src-bosonRows">bosonRows</a></p></div><div class="eq">The profile returns    ⇔    k = 0   and   3 ∣ n</div><dl><dt>Inputs</dt><dd>An ordinary profile with τ = p = r = 0 and k among −2, 0, 2. The spin and colour assignments are inputs.</dd><dt>Pseudocode</dt><dd>Apply the two-trip test and remove the two nonzero right rows. Check the conjugate using the same test.</dd><dt>Output</dt><dd>A spin-zero trial uses k = 0. With n = 0 it passes. No positive frequency follows from that equality.</dd></dl></div></details></section><section id="reviews"><h2>Reviews</h2><details class="fold" id="lean-review"><summary>Lean obfuscation review</summary><div class="body"><p><strong>No flags</strong> · 0 errors and 0 warnings on <a href="#src-bosonRows">ParticlesV2.bosonRows</a>.</p><p>The strict detector traced 34 active declarations and recorded 528 dependencies outside the inspected modules. It checked the compiled target for structural warning signs. An independent statement of the intended physical claim was not supplied to the detector.</p><p>The return theorem does not require that every neutral profile be constant. The zero-energy conclusion concerns the constant trial under a derivative-only energy law.</p><p>Review the <a href="#conditions">premises</a> and <a href="#download">download the exact source and JSON report</a>. The report records the modules, assumptions and paths used.</p><a href="https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector">Lean Obfuscation Detector on GitHub</a></div></details><details class="fold" id="prose-review"><summary>AI Slop grade · 95/100</summary><div class="body"><p><strong>Independent reading</strong> · A constant neutral scalar passes the returns. Squared internal derivatives alone assign it zero energy.</p><div class="scroll"><table class=""><thead><tr><th scope="col">Prose check</th><th scope="col">Score</th></tr></thead><tbody><tr><td>Opening, explanation and conclusion</td><td>20 / 20</td></tr><tr><td>One clear purpose</td><td>10 / 10</td></tr><tr><td>Understanding and limits</td><td>19 / 20</td></tr><tr><td>Staying on the question</td><td>19 / 20</td></tr><tr><td>Cognitive efficiency</td><td>8 / 10</td></tr><tr><td>Applying the result</td><td>10 / 10</td></tr><tr><td>Economy</td><td>9 / 10</td></tr></tbody></table></div><p><strong>Try another case</strong> · Scale a nonzero constant profile by a factor of two. Its internal derivatives still vanish and the returns still pass.</p><p><strong>What remains unclear</strong> · A positive resonance energy requires another contribution. Closure alone does not force constancy.</p><p><strong>Editorial note</strong> · Cut the instruction to remove two spin-one rows from the derivation of this trial. Spin zero starts with k = 0 alone.</p><p class="small">100 is best. An independent AI reader assessed each route before editorial revisions. These provisional scores cover the submitted reading text. Some points raised here have since been clarified. The review note applies across the topic. It excludes the navigation, code listings and mathematical verification.</p><a href="https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector/tree/main/prose-review">Read the prose rubric</a></div></details></section><section id="reading"><h2>Related proofs</h2><div class="scroll"><table><thead><tr><th>Article</th><th>Numerical specification</th><th>Lean Proof</th></tr></thead><tbody><tr><td><a href="standard-model-v2.html">The Standard Model and antimatter</a></td><td><a href="standard-model-v2.html">Specification</a> · <a href="standard-model-derivation-v2.html">Derivation</a></td><td><a href="standard-model-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="electron-v2.html">Electron and positron</a></td><td><a href="electron-v2.html">Specification</a> · <a href="electron-derivation-v2.html">Derivation</a></td><td><a href="electron-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="muon-v2.html">Muon and antimuon</a></td><td><a href="muon-v2.html">Specification</a> · <a href="muon-derivation-v2.html">Derivation</a></td><td><a href="muon-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="tau-v2.html">Tau and antitau</a></td><td><a href="tau-v2.html">Specification</a> · <a href="tau-derivation-v2.html">Derivation</a></td><td><a href="tau-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="electron-neutrino-v2.html">Electron neutrino and antineutrino</a></td><td><a href="electron-neutrino-v2.html">Specification</a> · <a href="electron-neutrino-derivation-v2.html">Derivation</a></td><td><a href="electron-neutrino-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="muon-neutrino-v2.html">Muon neutrino and antineutrino</a></td><td><a href="muon-neutrino-v2.html">Specification</a> · <a href="muon-neutrino-derivation-v2.html">Derivation</a></td><td><a href="muon-neutrino-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="tau-neutrino-v2.html">Tau neutrino and antineutrino</a></td><td><a href="tau-neutrino-v2.html">Specification</a> · <a href="tau-neutrino-derivation-v2.html">Derivation</a></td><td><a href="tau-neutrino-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="photon-v2.html">Photon</a></td><td><a href="photon-v2.html">Specification</a> · <a href="photon-derivation-v2.html">Derivation</a></td><td><a href="photon-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="gluon-v2.html">Gluons</a></td><td><a href="gluon-v2.html">Specification</a> · <a href="gluon-derivation-v2.html">Derivation</a></td><td><a href="gluon-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="w-boson-v2.html">W⁺ and W⁻</a></td><td><a href="w-boson-v2.html">Specification</a> · <a href="w-boson-derivation-v2.html">Derivation</a></td><td><a href="w-boson-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="z-boson-v2.html">Z boson</a></td><td><a href="z-boson-v2.html">Specification</a> · <a href="z-boson-derivation-v2.html">Derivation</a></td><td><a href="z-boson-proof-chain-v2.html">Proof chain</a></td></tr><tr><td><a href="higgs-boson-v2.html">Higgs boson</a></td><td><a href="higgs-boson-v2.html">Specification</a> · <a href="higgs-boson-derivation-v2.html">Derivation</a></td><td><a href="higgs-boson-proof-chain-v2.html">Proof chain</a></td></tr></tbody></table></div><h3>Sources and earlier work</h3><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Standard-Model-Reconstruction.html#returns">Linked returns and the electric sign</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#s2">Geometric compatibility</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html#neutral">Matter and antimatter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#s4">Complete action and the one-grain condition</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Bosons-and-the-Higgs.html#boson-count">The scalar profile test for bosons</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Bosons-and-the-Higgs.html#breaking">The physical comparison</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Standard-Model-Reconstruction.html#inventory">Inventory and polarizations</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Bosons-and-the-Higgs.html#boson-data">The fitted boson inputs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">16D numerical specification</a></li></ul></section><nav class="routes"><a href="#top">↑ Back to top</a><a href="standard-model-v2.html">Next · The Standard Model and antimatter · Numerical specification →</a></nav></main></div></div>
+<div id="hint" hidden></div><dialog id="reader" aria-labelledby="dname"><div class="dtop"><span id="dname"></span><button id="close" type="button">Close</button></div><div class="dbody" id="dbody"></div></dialog><script>(()=>{
+'use strict';
+const q=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+const toggle=q("popup-toggle"), d=q("reader"), hint=q("hint"), db=q("dbody"), key='ymg.proofPopups.v1';
+let enabled=true, anchor, from, timer;
+try{enabled=localStorage.getItem(key)!=='off'}catch{}
+function hide(){clearTimeout(timer);hint.hidden=true}
+function sync(){
+ toggle.setAttribute('aria-pressed',String(enabled));
+ toggle.textContent=enabled?'Popups on':'Popups off';
+ if(!enabled){hide();if(d.open)d.close()}
+}
+sync();
+toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch{}sync()});
+function reveal(el){
+ if(!el)return;
+ for(let p=el;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+ el.scrollIntoView({block:'start'});
+}
+function openSheet(a){
+ const block=q(a.hash.slice(1));if(!block)return;
+ if(!enabled||!d.showModal){reveal(block);return}
+ from=a;hide();q('dname').textContent=block.querySelector('summary').innerText;
+ db.innerHTML=block.querySelector('.body').innerHTML;d.showModal();d.scrollTop=0;q('close').focus();
+}
+function hover(a){
+ if(!enabled||d.open||innerWidth<660)return;
+ clearTimeout(timer);anchor=a;
+ const el=q(a.hash.slice(1));hint.innerHTML=el.querySelector('.blurb').innerHTML;
+ hint.hidden=false;
+ const r=a.getBoundingClientRect(),w=hint.offsetWidth,h=hint.offsetHeight;
+ hint.style.left=Math.min(innerWidth-w-12,Math.max(10,r.left))+'px';
+ hint.style.top=Math.max(9,r.bottom+h+6<innerHeight?r.bottom+3:r.top-h-3)+'px';
+}
+function later(){clearTimeout(timer);timer=setTimeout(hide,270)}
+$$('a[data-dialog]').forEach(a=>{
+ a.addEventListener('click',e=>{if(enabled&&d.showModal){e.preventDefault();openSheet(a)}else reveal(q(a.hash.slice(1)))});
+ if(a.hasAttribute('data-hint')){
+ a.addEventListener('mouseenter',()=>hover(a));
+ a.addEventListener('focus',()=>hover(a));
+ a.addEventListener('mouseleave',later);a.addEventListener('blur',later);
+ }
+});
+hint.addEventListener('mouseenter',()=>clearTimeout(timer));hint.addEventListener('mouseleave',later);
+hint.addEventListener('focusin',()=>clearTimeout(timer));
+window.addEventListener('scroll',hide,{passive:true});window.addEventListener('resize',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+q('close').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('close',()=>{db.innerHTML='';if(from){const a=from;from=null;a.focus({preventScroll:true});hide()}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-dialog'))return;
+ if(d.open){from=null;d.close()}
+ hide();const el=q(a.hash.slice(1));if(el)reveal(el)
+});
+function hash(){let el=q(location.hash.slice(1));if(el){if(el.matches('details'))reveal(el);else if(el.closest('details'))reveal(el)}}
+window.addEventListener('hashchange',hash);hash();
+if(q('lab')){
+ const lab=q('lab'), update=()=>{
+ const value=id=>+q(id).value;
+ if(q('alpha')){
+ const a=value('alpha'),b=value('beta'),s=a+b;
+ q('aa').textContent=a+'°';q('bb').textContent=b+'°';
+ const x=2*Math.cos(s*Math.PI/180);
+ q('out').textContent='α + β = '+s+'°  ·  '+(Math.abs(x)<1e-9?'Node. The two terms cancel.':'Amplitude / u = '+x.toFixed(3)+'.');
+ const plot=(off,f)=>Array.from({length:181},(_,i)=>(i?'L':'M')+(35+i*3)+' '+(83-56*f(i*2+off)).toFixed(2)).join(' ');
+ q('signal').setAttribute('d',plot(0,v=>Math.cos(v*Math.PI/180)));
+ q('dot').setAttribute('cx',35+((s%360)+360)%360*1.5);q('dot').setAttribute('cy',83-28*x);
+ }else if(q('wind')){
+ const n=value('wind'),k=value('spin'),t=value('trial');
+ const yes=(x)=>x%3===0?'passes':'fails';
+ q('out').textContent='Charge + color = '+(n+t)+' · '+yes(n+t)+'. Spin + color = '+(k+t)+' · '+yes(k+t)+'. '+((n+t)%3===0&&(k+t)%3===0?'Both returns work. One grain gives '+(n%3?n+'/3':n/3)+' e.':'This scalar profile fails the return test.');
+ for(const [name,x]of [['left',n+t],['right',k+t]]){
+ const angle=2*Math.PI*x/3;
+ q(name).setAttribute('transform','rotate('+(x*120)+')');
+ q(name).setAttribute('stroke',x%3?'#aa4927':'#076558');
+ }
+ }else if(q('arep')){
+ let a=value('arep'),b=value('brep'),num=a*a+a*b+b*b+3*a+3*b;
+ q('out').textContent='τ ≡ '+((a-b)%3+3)%3+' (mod 3).   C₂ = '+(num%3?num+'/3':num/3)+'.   Ωᴄ = '+Math.sqrt(num/3).toFixed(3)+' × C/Rᴄ.';
+ }else if(q('n0')){
+ const n=value('n0'),m=value('n1'),t=value('factor');
+ const o=lab.dataset.kind;
+ q('out').textContent=o==='gravity'?'Before '+(m/(n+m)).toFixed(3)+' · After '+(t*m/(t*n+t*m)).toFixed(3)+' · No shift.':o==='weak'?'Δn = '+(m-n)+'. '+((m-n)%3?'A fixed triality cannot pass both electric returns.':'The difference is a multiple of three. A full transition requires more tests.'):o==='strong'?'Total triality ≡ '+(((n+m)%3+3)%3)+' (mod 3). Adding '+t+' octets leaves that remainder unchanged.': 'Mixed term 2nm = '+(2*n*m)+'. Reverse n to get '+(-2*n*m)+'.';
+ }
+ };
+ lab.addEventListener('input',update);lab.addEventListener('change',update);update();
+}
+})();
+</script></body></html>

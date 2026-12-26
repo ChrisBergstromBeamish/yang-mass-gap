@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When dark waves interfere · Dark Matter</title>
+<meta name="description" content="Interference can move energy and change collapse probabilities. See what happens at a wave node, at a reversal and in a closed system.">
+<style>
+:root{color-scheme:light;--paper:#fdfcf8;--ink:#172c2e;--teal:#0a5d55;--copper:#79502f;--line:#c6d6d2;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(1.125rem,1.5vw,1.26rem)/1.58 Georgia,"Times New Roman",serif;text-rendering:optimizeLegibility}
+main{width:min(calc(100% - 3.25rem),45rem);margin:auto;padding:clamp(1.7rem,5vw,4.45rem) 0 4rem}
+header{border-top:4px solid var(--teal);padding-top:1.12rem}
+.kicker{font:650 .8rem/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.88em}
+.kicker span{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor}
+h1,h2,h3{color:#12292b;text-wrap:balance;line-height:1.15}
+h1{font:500 clamp(2.5rem,6.5vw,4.25rem)/1.06 Georgia,serif;letter-spacing:-.048em;margin:.95rem 0 1.28rem}
+h2{font:500 clamp(1.68rem,3.5vw,2.17rem)/1.2 Georgia,serif;letter-spacing:-.032em;margin:2.25rem 0 .84rem}
+h3{font:680 1.17rem/1.34 var(--sans);color:var(--teal);letter-spacing:-.02em;margin:1.6rem 0 .53rem}
+p{margin:0 0 .93rem;text-wrap:pretty}
+p.lead{font-size:1.19em;line-height:1.44;letter-spacing:-.012em}
+strong{color:#113e3b}
+a{color:#005c56;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+a:hover{color:#844323}
+:focus-visible{outline:3px solid #ae662d;outline-offset:4px}
+:target{scroll-margin-top:1.5rem}
+article :is(p,h2,h3):target{background:#fff1bd}
+.model{display:grid;grid-template-columns:1.1fr 1fr;gap:1.35rem;align-items:center;border-block:1px solid var(--line);margin:1.1rem 0 1.18rem;padding:.8rem 0}
+.definitions p{display:grid;grid-template-columns:2.5rem auto;gap:.6rem;align-items:start;font:500 1.045rem/1.48 var(--sans);margin:0;padding-block:.95rem}
+.definitions p+p{border-top:1px solid #dee5df}
+.letter{font:italic 2.3rem/1 Georgia,serif;color:var(--teal);text-align:center}
+#observation .letter{color:var(--copper)}
+.venn{margin:0}
+.venn svg{display:block;width:100%;max-width:350px;height:auto;margin:auto}
+.identity,.math{font-variant-numeric:lining-nums tabular-nums;background:#eaf3ef;color:#113e3b;margin:1.2rem 0;padding:.85rem 1rem;line-height:1.42}
+.identity{text-align:center;font-size:1.27em;word-spacing:.075em}
+.identity strong{font-weight:500}
+.identity i{font-size:1.1em}
+#answer{margin-bottom:2.2rem}
+#conclusion{border-top:1px solid var(--line);padding-top:1.85rem}
+details{border-top:1px solid var(--line);padding:0}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.1rem;list-style:none;font:630 1.01rem/1.44 var(--sans);padding:1.15rem 0;color:var(--teal)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.45rem/1 var(--sans)}
+details[open]>summary::after{content:"−"}
+details[open]{padding-bottom:1rem}
+details p{font-size:.95em}
+.math{font-size:1.07em;border-left:3px solid var(--teal);overflow-wrap:anywhere}
+.math sub{font-size:.75em;vertical-align:sub}
+small,.source,.fine{font:400 .9rem/1.55 var(--sans);color:#445953}
+.trial{border:1px solid var(--line);padding:1.2rem 1.3rem;background:white;margin:1rem 0}
+.trial label,.trial output,.links,.trial button{font:570 .99rem/1.47 var(--sans)}
+.trial output{display:block;font-variant-numeric:tabular-nums;color:#134b47}
+.trial input{width:100%;margin:1.2rem 0 .3rem;accent-color:var(--teal);cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:#4b6162;font:500 .83rem var(--sans);margin-bottom:1rem}
+.trial button{margin-top:1rem;padding:.38rem .86rem;background:#f1f6f3;border:1px solid #97bcb6;border-radius:4px;color:#084a43;cursor:pointer}
+.trial button:hover{background:#d7eae4}
+.proof{padding-top:1.7rem;margin-top:0;border-top:1px solid var(--line)}
+.proof h2{font:650 1.2rem/1.3 var(--sans);margin:0 0 .75rem;letter-spacing:-.02em}
+.proof p{font-size:.94em}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding-block:.2rem 1.15rem}
+.audit{margin-top:1rem;color:#334747;border-bottom:1px solid var(--line)}
+.audit summary{font-size:.91rem}
+.audit :is(p,li,th,td){font:400 .925rem/1.5 var(--sans);overflow-wrap:anywhere}
+.audit .scores{width:100%;text-align:left;border-collapse:collapse;margin-bottom:1rem}
+.scores th,.scores td{border-bottom:1px solid var(--line);vertical-align:top;padding:.68rem .72rem .68rem 0}
+.scores th{width:25%;font-weight:640}.scores td:nth-child(2){white-space:nowrap}
+@media(max-width:660px){main{width:calc(100% - 2.4rem);padding-top:1.4rem}.model{display:block;padding-top:0}.definitions p{font-size:1rem;grid-template-columns:2rem 1fr;gap:.86rem;padding-block:.8rem}.venn svg{max-width:303px}.letter{font-size:2rem}h1{font-size:clamp(2.32rem,9vw,3.25rem)}.lead{font-size:1.12em}.identity{font-size:1.18em}.audit .scores,.scores tbody,.scores tr{display:block}.scores th,.scores td{display:inline-block;width:auto;border:none;padding:.5rem .55rem 0 0}.scores td:last-child{display:block;padding:.12rem 0 .67rem;border-bottom:1px solid var(--line)}.trial{padding:1rem}.math{font-size:.98em}}
+@media print{body{color:#172c2e;background:#fff;font-size:11.5pt}main{width:100%;padding:0}header{padding-top:.8rem}h1{font-size:35pt}h2{font-size:19pt;margin:1.2rem 0 .6rem}h2,h3,summary{break-after:avoid}.model,.math,.identity{break-inside:avoid}.model{display:grid}.trial,.audit,details:not([open]){display:none}.venn, .identity{print-color-adjust:exact}a{color:inherit}}
+.nowrap{white-space:nowrap}
+article sup,article sub,.sheet sub{font-size:.72em;line-height:0}
+.meaning{margin:1.5rem 0 1.65rem;padding:1.2rem 1.35rem 1rem;background:#eef5f1;border-left:3px solid var(--teal)}
+.meaning p+p{font-size:.963em}
+.term{text-decoration-style:dotted;text-underline-offset:.19em;text-decoration-thickness:1.5px;cursor:help}
+.term:is(:hover,[aria-expanded=true]){text-decoration-style:solid;background:#d5e8df}
+.usage{color:#425e56;font:500 .825rem/1.5 var(--sans)}
+.flag{color:#784f26;background:#f7efdf;font:600 .7rem/1.55 var(--sans);padding:.12em .45em;border:1px solid #e9d7b8;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+#reading{border-top:1px solid var(--line);margin-top:1.65rem;padding:1.45rem 0 .4rem}
+#reading h2{margin:0 0 .6rem;font-size:1.76rem}
+#reading h3{font:650 1.04rem/1.45 var(--sans);margin:1.35rem 0 .32rem}
+#reading :is(ul,table){font:450 .942rem/1.53 var(--sans);text-align:left}
+#reading ul{list-style:none;padding:0;margin:0 0 1.2rem}
+#reading li{padding:.24rem 0}
+.reading{border-collapse:collapse;table-layout:fixed;width:100%}
+.reading th,.reading td{border-bottom:1px solid #d6dfdb;padding:.58rem .45rem .58rem 0;vertical-align:top;font-weight:450}
+.reading thead th{font-weight:660;color:#334c46;font-size:.85rem;background:#ecf2ee}
+.reading th{padding-left:.57rem;width:56%}
+.reading td,.reading th+th{padding-left:.45rem;width:44%}
+.reading td a{font-variant-numeric:lining-nums}
+.sheet{display:none;background:var(--paper);color:var(--ink);width:min(32rem,calc(100vw - 24px));border:1px solid #99b6aa;border-top:3px solid var(--teal);border-radius:8px;box-shadow:0 12px 44px #142f2c2e,0 1px 3px #0a504b12;overscroll-behavior:contain}
+.sheet:target{display:block;max-width:100%}
+.enhanced .sheet{display:none;max-width:none;position:fixed;z-index:10;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+.enhanced .sheet.active{display:block}
+.sheet-head,.audit-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;position:sticky;top:0;z-index:1;background:var(--paper);padding:.6rem .75rem .6rem 1.05rem}
+.sheet-head h3{margin:0;font:500 1.5rem/1.24 Georgia,serif;color:var(--teal)}
+.dismiss{cursor:pointer;color:#174b45;background:transparent;border:1px solid #bfcec8;width:2.35rem;height:2.35rem;flex-shrink:0;font:400 1.55rem/1 var(--sans);border-radius:50%;display:grid;place-items:center;padding:0 0 .1em}
+.dismiss:hover{background:#dfede6}
+.sheet table{width:100%;table-layout:fixed;text-align:left;border-collapse:collapse;font:400 1rem/1.46 Georgia,serif}
+.sheet :is(td,th){border-block:1px solid #d4dfd9;padding:.61rem 1rem;vertical-align:top;overflow-wrap:anywhere}
+.sheet th{font:600 .841rem/1.48 var(--sans);color:#29483f}
+.sheet tr th:first-child{width:32%;padding-right:.1rem}
+.sheet thead{background:#edf4f0}
+.sheet .reference a{font:500 .88rem/1.5 var(--sans)}
+.sheet-link{padding:.84rem 1rem .97rem}
+.sheet .sheet-link a{font-weight:660;font-size:.918rem}
+
+
+dialog.audit{margin:auto;padding:0;width:min(54rem,calc(100vw - 2rem));max-width:none;max-height:87vh;max-height:87dvh;color:var(--ink);background:var(--paper);border:0;border-radius:9px;box-shadow:0 12px 62px #0f221e38;overscroll-behavior:contain}
+dialog.audit::backdrop{background:#102827a3}
+html:has(dialog[open]){overflow:hidden}
+.audit-top{border-bottom:1px solid var(--line);padding:.88rem 1.5rem}
+.audit-top h2{margin:0;font-size:1.63rem}
+.audit-body{padding:1.21rem 1.65rem}
+.audit-body h3{font-size:1rem;margin:1.42rem 0 .53rem}
+.audit .scores th,.audit .scores td{font-size:.875rem}
+.scores thead{color:var(--teal)}
+.scores thead th{font-weight:670;width:auto}
+.scores thead th:first-child{width:23%}
+.scores thead th:nth-child(2){width:11%}
+.passage{display:block;margin-top:.33rem;font-size:.79rem}
+.passage a{display:inline-block;margin-right:.54rem}
+.audit ol{padding-left:1.38rem}
+.audit li{margin-bottom:.38rem}
+@media(max-width:660px){.meaning{padding:1rem .9rem}.sheet :is(td,th){padding:.54rem .68rem}.sheet-head h3{font-size:1.28rem}.sheet th{font-size:.78rem}.sheet table{font-size:.95rem}.sheet tr th:first-child{width:34%}#reading table{font-size:.866rem}.reading thead th{font-size:.79rem}.reading th,.reading td{padding:.52rem .35rem}.audit-body{padding:1rem}.audit-top{padding:.62rem 1rem}.audit-top h2{font-size:1.28rem}.scores thead{display:none}.audit .scores td:nth-child(2){font-weight:620;color:var(--teal)}.review-trigger{font-size:.87rem}.review-trigger span:last-child{min-width:5.5rem}}
+@media print{.sheet,.review-trigger,.usage,dialog.audit{display:none!important}#reading,.meaning{break-inside:avoid}.term{color:inherit;text-decoration:none}}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;border-top:1px solid var(--line);padding-top:.8rem;margin:1.12rem 0 1.35rem;font:580 .855rem/1.55 var(--sans)}
+.jump a{text-decoration:none;border-bottom:1px solid #afc9c0}
+.proof h2,.reproduce h2,#reading h2{font:500 1.86rem/1.18 Georgia,serif;letter-spacing:-.025em;margin:0 0 .91rem}
+.reproduce{margin-top:1.85rem;padding-top:1.53rem;border-top:1px solid var(--line)}
+.chain{margin:1.1rem 0;padding-left:1.7rem}
+.chain li{padding-left:.33rem;margin-bottom:1.08rem}
+.chain li::marker{color:var(--teal);font:italic 1.19rem Georgia,serif}
+.chain h3,#testing h3{margin:.2rem 0 .38rem;font-size:1.03rem}
+.chain p,.reproduce p{font-size:.932em}
+.chain code,.reproduce code,.assumptions code{overflow-wrap:anywhere;font:500 .88em/1.42 Consolas,"Liberation Mono",monospace}
+.assumptions{border-left:3px solid #84a69a;background:#edf4ef;padding:.89rem 1rem;margin:1.25rem 0}
+.download{display:inline-flex;flex-wrap:wrap;gap:.3rem .66rem;align-items:center;border:1px solid var(--teal);border-radius:6px;color:white;background:var(--teal);padding:.73rem 1.1rem;text-decoration:none;font:600 1rem/1.32 var(--sans);margin:.2rem 0 1.32rem}
+.download:not(:focus):hover{color:#fff;background:#084a43}
+.download:focus{color:white}
+.download small{color:#ddf7ec;font-size:.79rem}
+.download span{font-size:1.3rem}
+.reproduce pre{background:#edf3f0;border-left:3px solid #679687;overflow-x:auto;padding:.87rem 1rem;margin:.75rem 0;font:450 1rem/1.52 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.reproduce pre code{font-size:1em}
+.reproduce details h3{margin-top:1.75rem!important}
+.reproduce li{font:500 .945rem/1.64 var(--sans);padding:.2rem 0}
+#reading table.reading{font-size:.895rem}
+#reading .reading :is(td,th){padding:.68rem .56rem;vertical-align:top;overflow-wrap:anywhere}
+#reading .reading th:first-child{width:38%}
+#reading .reading th:nth-child(2){width:32%}
+#reading .reading th:nth-child(3){width:30%}
+#reading .reading thead th{background:#e5efe9}
+#reading .reading td:nth-child(3){background:#f4f7f3}
+#reading .reading td:nth-child(3) a{font-weight:570}
+.tnote{margin-top:.77rem}
+@media(max-width:630px){
+#reading .reading, #reading .reading tbody, #reading .reading tr{display:block}
+#reading .reading tr{padding:.49rem 0;border-top:1px solid var(--line)}
+#reading .reading thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#reading .reading :is(td,th:first-child){width:100%;display:grid;grid-template-columns:minmax(6.14rem,32%) minmax(0,1fr);gap:.58rem;padding:.45rem .46rem;border:0}
+#reading .reading :is(td,th)::before{content:attr(data-label);font:620 .756rem/1.42 var(--sans);color:#395750;padding-top:.08rem}
+#reading table.reading{font-size:.9rem}
+.reproduce pre code{font-size:.875rem}
+.reproduce pre{padding:.68rem}
+.chain{padding-left:1.24rem}
+.download{padding:.71rem .85rem}
+.jump{gap:.26rem 1rem}}
+@media print{.jump,.download{display:none}.chain li,.reading tr,.reproduce pre{break-inside:avoid}}
+
+:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+
+
+.ymg-page { --ymg-width: 824px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story > .mast, .ymg-story > footer {
+    background: white; color: var(--ymg-text); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .page.rail, .ymg-story > footer > .page { width: 100% }
+  .ymg-story .rail a, .ymg-story .toplinks a { color: var(--ymg-link); text-decoration: underline }
+  .ymg-story .rail a:is([aria-current],:hover,:focus-visible) { color: var(--ymg-ink); background: #f3f3f3 }
+  .ymg-story .cover .sub { font: 400 1.15em/1.35 var(--ymg-serif); color: var(--ymg-text) }
+}
+
+
+.ymg-sections .ymg-tab{position:relative}
+.ymg-sections .ymg-tab:has(>.ymg-sub)>.ymg-tablink::after{content:"\25BE";margin-left:4px;font-size:10px}
+.ymg-sections .ymg-sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10)}
+.ymg-sections .ymg-tab:hover>.ymg-sub,.ymg-sections .ymg-tab:focus-within>.ymg-sub{display:block}
+.ymg-sections .ymg-sub .ymg-subitem{display:block;list-style:none;margin:0;padding:0}
+.ymg-sections .ymg-sub a{display:block;padding:7px 14px;white-space:nowrap;font:500 13px/16px var(--ymg-sans);color:var(--ymg-ink);text-decoration:none}
+.ymg-sections .ymg-sub a:hover{text-decoration:underline}
+.ymg-sections .ymg-sub .ymg-sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.ymg-sections .ymg-sub{display:none!important}}
+@media print{.ymg-sections .ymg-sub{display:none!important}}
+
+:root{--paper:#fff;--ink:#363636;--teal:#00665e}
+body{overflow-wrap:anywhere}
+.ymg-story .cover{border-top:none;padding-top:0}
+.ymg-story .cover h1{margin:20px 0 16px}
+.ymg-story .toplinks{justify-content:flex-start;text-align:left;align-items:baseline;margin:16px 0 28px;padding:0;gap:6px 19px;border:0}
+.ymg-story .toplinks a{border:none;text-underline-offset:3px;white-space:nowrap}
+.ymg-story .toplinks a:hover,.ymg-story .toplinks a:focus-visible{color:#121212}
+#open-review.review-trigger{margin:0 0 0 auto;padding:0;display:inline-block;width:auto;text-align:right;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
+.ymg-story .toplinks #open-review:hover{color:var(--ymg-ink)}
+.ymg-story main>article>p.lead{max-width:640px;margin:0 auto 16px;font:1.1em/1.46 var(--ymg-serif);letter-spacing:normal}
+.ymg-story .routes{display:flex;flex-wrap:wrap;gap:10px 20px;padding:1.3rem 0;margin:2rem 0 0;border-top:1px solid var(--line);font:600 14px/1.5 var(--sans)}
+.ymg-story article>nav{max-width:640px;margin:0 auto 16px}
+.ymg-story article>nav a{color:var(--ymg-link)}
+main table.obj{width:100%;border-collapse:collapse;margin:24px auto}
+main table.obj th,main table.obj td{text-align:left;vertical-align:top;padding:10px 9px 10px 0;border-bottom:1px solid #d3ddda;font:16px/1.48 var(--ymg-sans)}
+main table.obj th{font-weight:600}
+main table.obj thead th{border-block:1px solid #234b48}
+main .dm{background:#f1f6f5;color:#153e3d;padding:12px 14px;border-left:3px solid #28796b;margin:14px auto 20px;font-variant-numeric:tabular-nums;max-width:640px}
+main .dm sub,main .dm sup{line-height:0}
+.ymg-story table a{color:var(--ymg-link)}
+.ymg-story .audit :is(th,td){overflow-wrap:anywhere}
+.ymg-story .sheet a.term{cursor:pointer}
+.ymg-story [id]{scroll-margin-top:24px}
+@media (width < 1100px){
+ .ymg-page .ymg-side{grid-area:1/1;margin:0 0 24px}
+ .ymg-story{grid-area:2/1}
+ .ymg-side .ymg-articles{display:flex;justify-content:flex-start;gap:0 24px;border-bottom:1px solid var(--ymg-line)}
+ .ymg-articles .ymg-item{border:0}
+}
+@media(max-width:540px){
+ .ymg-side .ymg-articles{justify-content:space-between;gap:0 8px}
+ .ymg-articles .ymg-item{font-size:14px;line-height:18px}
+ main table.obj th, main table.obj td{font-size:14px}
+ .ymg-story .cover{padding-bottom:18px}
+ .ymg-story .cover h1{margin:14px 0}
+}
+@media(max-width:690px){
+ .ymg-story .toplinks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;justify-items:start;font-size:13px}
+ .ymg-story .toplinks a{grid-column:1;white-space:normal}
+ .ymg-story .toplinks #open-review{grid-column:2;grid-row:1;justify-self:end;max-width:11em}
+}
+@media print{main .toplinks,main .routes{display:none}main .dm{break-inside:avoid}}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.ymg-side details.ymg-view{display:block;margin:0;padding:0;border-bottom:1px solid var(--ymg-line)}
+.ymg-side details.ymg-view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--ymg-serif);color:var(--ymg-ink)}
+.ymg-side details.ymg-view>summary::-webkit-details-marker{display:none}
+.ymg-side details.ymg-view>summary::before{content:"\25B8";display:inline-block;width:16px;color:#727272}
+.ymg-side details.ymg-view[open]>summary::before{content:"\25BE"}
+.ymg-side details.ymg-view>summary:hover{text-decoration:underline}
+.ymg-side details.ymg-view>.ymg-articles{padding-left:16px;border-top:1px solid var(--ymg-line)}
+.ymg-side details.ymg-view>.ymg-articles>.ymg-item:last-child{border-bottom:0}
+</style><style id="dm-draft">/* msg_2441: pages still draft, greyed in the navigation; their links kept. msg_2443: a lighter grey */.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style id="dm-views">/* msg_2442: his pages' own + and - kept off the left list's two groups */.ymg-side details.ymg-view>summary::after{content:none}</style><style>
+.ymg-story .toplinks #open-review{margin-inline-start:auto;text-align:right}
+main .proofmap{--ka:#075c53;--kb:#834629;--soft:#f7f5ef;--edge:#c5ccc7;max-width:700px;margin:1.7rem auto 2rem;font:400 1rem/1.4 var(--sans);color:#192522;text-align:center;break-inside:avoid}
+.proofmap .mhead{display:flex;align-items:center;justify-content:center;gap:1.5rem;padding:1.1rem .6rem;background:#f6f6f1;border-block:1px solid var(--edge);flex-wrap:wrap}
+.proofmap .mhead>div{display:grid;gap:.35rem}
+.proofmap .cap,.proofmap .edge,.record .eyetag,.contract dt,.pm-sheet .cap,.proofmap figcaption,.jumpmap{font:580 .79rem/1.4 var(--sans);letter-spacing:.01em;color:#515e59}
+.proofmap .cap,.record .eyetag,.pm-sheet .cap{text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
+.proofmap .expr{font:italic 1.96rem/1.18 Georgia,serif;white-space:nowrap;letter-spacing:.04em}
+.proofmap a.term,main a.term.formula{color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:.23em;text-decoration-thickness:1px;border:0}
+.proofmap a.term:focus-visible,main .pm-sheet a:focus-visible,a.term.formula:focus-visible{outline:3px solid #bc7c3d;outline-offset:4px}
+.proofmap .bridge{color:#50615d;font-size:1.38rem}
+.proofmap .fork{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:.1rem}
+.proofmap .lane{--tone:var(--ka);--tint:#edf5f1;min-width:0;display:grid;grid-template-rows:auto 1fr auto 1fr auto}
+.proofmap .lane+.lane{--tone:var(--kb);--tint:#faf0e8}
+.lane .topic,.lane .node{color:var(--tone)!important;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:.78rem .75rem;gap:.29rem;background:var(--tint);text-decoration:none!important}
+.lane .topic{font:600 1.08rem/1.23 Georgia,serif;border-top:3px solid var(--tone)!important;min-height:6.1rem}
+.lane .node{border:1px solid var(--edge)!important;background:white;border-radius:4px;font:500 .98rem/1.35 var(--sans);min-height:6.3rem}
+.lane .topic b,.lane .node b{font:italic 1.54rem/1 Georgia,serif;text-decoration:underline dotted 1px;text-underline-offset:4px}
+.lane .topic:hover,.lane .node:hover,.proofmap .expr:hover{box-shadow:0 0 0 2px currentColor;border-radius:4px}
+.lane .edge{color:var(--tone);display:block;padding:.4rem .1rem}
+.lane .edge:before{content:"↓";font:400 1.16rem/1 var(--sans);margin-right:.38rem}
+.proofmap .outcome{padding:.9rem .4rem;border-block:1px solid var(--edge);background:#f6f6f1;font:normal 1.2rem/1.4 Georgia,serif}
+.proofmap figcaption{margin:.8rem auto;max-width:35rem;font-weight:400}
+.ymg-story main .pm-sheet{z-index:10003;text-align:left}
+.pm-sheet .note{padding:.25rem 1.15rem 1rem;font:normal 1.04rem/1.46 Georgia,serif}
+.pm-sheet .note p{margin:.25rem 0 .85rem}
+.pm-sheet .note a,main .linkset a,main .record a{overflow-wrap:anywhere}
+.pm-sheet .note .cap{margin:1rem 0 .3rem}
+.pm-sheet .note ul{list-style:none;padding:0;margin:.4rem 0;font:500 .9rem/1.6 var(--sans)}
+.pm-sheet .note li{border-top:1px solid #ddd;margin:0;padding:.36rem 0}
+.pm-sheet .note li a+ a{float:right}
+.pm-sheet .note details{font:500 .92rem/1.45 var(--sans);margin:1rem 0}
+main .record{border-top:1px solid #c4cfcb;margin:.2rem auto;max-width:670px;padding:.72rem 0}
+main .record summary{font:500 1rem/1.45 var(--sans);overflow-wrap:anywhere;cursor:pointer}
+.record .eyetag{display:inline-block;min-width:4.3rem;color:#226156}
+.contract{margin:.8rem 0;display:grid;grid-template-columns:6.1rem minmax(0,1fr);gap:.6rem .9rem;font:400 1rem/1.46 Georgia,serif}
+.contract dd,.contract dt{margin:0;overflow-wrap:anywhere}
+.contract dt{padding-top:.17rem}
+main .record pre,main .codebox{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f2;color:#152f2d;padding:.9rem;font:normal .82rem/1.55 Consolas,monospace;max-height:32rem;overflow:auto}
+main .jumpmap{display:flex;gap:10px 21px;flex-wrap:wrap;margin:1rem 0 1.75rem;line-height:1.65}
+main .technical{max-width:660px;margin:auto}
+.technical .math{overflow-wrap:anywhere;white-space:normal;padding:.8rem;background:#f5f6f2;font:normal 1.12rem/1.7 Georgia,serif}
+main .paperlink{display:block;width:fit-content;margin:.8rem 0;font:600 .92rem/1.4 var(--sans)}
+main .result-line{font:normal 1.15rem/1.45 Georgia,serif;border-left:3px solid #286456;padding-left:1rem}
+@media(max-width:560px){.proofmap .mhead{gap:.75rem}.proofmap .expr{font-size:1.53rem}.proofmap .bridge{display:none}.proofmap .fork{gap:.44rem}.lane .node,.lane .topic{font-size:.92rem;padding:.65rem .36rem;min-height:6.65rem}.lane .edge{font-size:.73rem}.contract{display:block}.contract dd{margin-bottom:.72rem}.pm-sheet .note li a+a{display:block;float:none}.proofmap .lane{grid-template-rows:7.25rem 1fr 3.3rem 1fr auto}}
+@media print{.record>*,.record:not([open])>*{display:block!important}.record pre{max-height:none!important}.proofmap .lane{break-inside:avoid}}
+</style><style>
+#popup-toggle{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:6px 13px;margin:0 0 16px;background:#fff;border:1px solid #a4b8b3;border-radius:22px;color:#164e46;cursor:pointer;font:600 .86rem/1.3 var(--sans)}
+#popup-toggle[hidden]{display:none}
+#popup-toggle:before{content:"";width:29px;height:17px;border-radius:12px;background:radial-gradient(circle at 8.5px 50%,white 5px,transparent 6px),#64716f}
+#popup-toggle[aria-pressed=true]:before{background:radial-gradient(circle at 20.5px 50%,white 5px,transparent 6px),#075c53}
+#popup-toggle:focus-visible{outline:3px solid #bc7c3d;outline-offset:3px}
+#popup-toggle:hover{background:#eef5f1}
+.no-popups .proofmap a.term{cursor:pointer}
+.no-popups dialog.audit[open]{position:static;max-height:none;width:100%;overflow:visible;box-shadow:none;margin:1rem auto}
+@media print{#popup-toggle{display:none}}
+</style>
+<style>.reader-plain{margin:1rem 0}.reader-plain summary{cursor:pointer;color:var(--teal);font:600 1rem/1.4 var(--sans)}.reader-plain details{border-top:1px solid var(--line);padding:.7rem 0}.reader-plain table{width:100%;text-align:left;font:400 1rem/1.5 var(--sans);overflow-wrap:anywhere;table-layout:fixed}.reader-plain table th{width:30%}.reader-plain table td{padding:.55rem}.reader-plain{display:none}.no-popups .reader-plain{display:block}.reader-plain li{overflow-wrap:anywhere}#popup-hint{margin-left:.75rem;font:500 .83rem/1.4 var(--sans)}</style>
+<style>
+.ymg-story .toplinks.jump{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:1rem;row-gap:.7rem}
+.ymg-story .toplinks.jump .near{grid-area:1/1;display:flex;align-items:baseline;flex-wrap:wrap;gap:.38rem 1.1rem}
+.ymg-story .toplinks.jump .review-pair{grid-area:1/2;justify-self:end;display:flex;justify-content:flex-end;align-items:baseline;gap:.43rem 1.15rem;flex-wrap:wrap}
+.ymg-story .toplinks.jump .review-pair a.review-trigger{display:inline-block;text-align:right;font-weight:700;max-width:none;width:auto;margin:0;padding:0;color:var(--teal);white-space:normal;text-decoration:underline;text-underline-offset:3px}
+.ymg-story .toplinks.jump .review-pair a.review-trigger:hover{color:#152e2d}
+.ymg-story .review-pair a:focus-visible,dialog.audit a:focus-visible,dialog.audit button:focus-visible{outline:3px solid #ad703c;outline-offset:4px}
+#lean-review .audit-body{overflow-wrap:anywhere;text-align:left}
+#lean-review .audit-body h3{margin:1.3rem 0 .5rem;text-align:left;line-height:1.28}
+#lean-review .audit-body li{margin:.5rem 0;line-height:1.5}
+#lean-review .audit-body p{margin:.7rem 0;line-height:1.52}
+#lean-review .audit-body .outcome-line{padding:.83rem 1rem;background:#eef5f1;border-left:3px solid #1e6c61}
+#lean-review .audit-body .audit-source{border-top:1px solid #c4d3cf;margin-top:1rem;padding-top:.72rem;font:550 .91rem/1.64 var(--sans)}
+#lean-review:not([open]){display:none}
+#lean-review .audit-body summary{font:600 .95rem/1.5 var(--sans);cursor:pointer}
+#lean-review code{font:500 .89em/1.45 Consolas,monospace;white-space:normal}
+#lean-review .audit-top h2{margin:0;text-align:left}
+.no-popups #lean-review .audit-top{position:static}
+@media(max-width:1100px){.ymg-story .toplinks.jump .review-pair{flex-direction:column;align-items:flex-end}}
+@media(max-width:720px){
+.ymg-story .toplinks.jump{grid-template-columns:minmax(0,1fr) minmax(0,47%);gap:.6rem .68rem}
+.ymg-story .toplinks.jump .near{flex-direction:column;align-items:flex-start;min-width:0}
+.ymg-story .toplinks.jump .near a{white-space:normal;text-align:left}
+.ymg-story .toplinks.jump .review-pair{min-width:0;overflow-wrap:anywhere}
+.ymg-story .toplinks.jump .review-pair a.review-trigger{max-width:100%}
+}
+@media print{.ymg-story .toplinks.jump{display:none!important}}
+</style>
+<style>.ymg-story main header.cover h1{font-size:clamp(2.05rem,4.35vw,3.35rem);text-wrap:balance;line-height:1.09;letter-spacing:-.023em}.cover .sub{text-wrap:balance}.no-popups .usage{display:none}</style>
+<style>
+.ymg-story main .model{max-width:675px;margin:1.15rem auto;padding:.8rem 0;display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:.7rem;border-block:1px solid #c1d3ce}
+.ymg-story main .model .definitions p{display:grid;grid-template-columns:1.8rem minmax(0,1fr);align-items:center;gap:.6rem;text-align:left;font:600 1rem/1.46 var(--sans);margin:0;padding:.94rem .16rem}
+.model .letter{font:italic 1.8rem/1 Georgia,serif;color:#0a5d55}
+.model #observation .letter{color:#79502f}.model .venn{margin:0}.model .venn svg{width:100%;max-width:340px;display:block;height:auto;margin:0 auto}
+.ymg-story .identity{white-space:normal}
+@media(max-width:570px){.ymg-story main .model{grid-template-columns:1fr}.ymg-story main .model .definitions p{padding:.62rem .12rem}.model .venn svg{max-width:287px}}
+</style><style>
+.ymg-story main .lab{max-width:685px;margin:1.6rem auto 1.8rem;padding:clamp(.85rem,3vw,1.45rem);border:1px solid #b6ceca;border-top:3px solid #16665c;background:#fbfcf9;color:#163632;text-align:left;font:500 .92rem/1.48 var(--sans);font-variant-numeric:tabular-nums}
+.ymg-story main .lab h2{margin:0;text-align:left;font:500 clamp(1.38rem,3vw,1.8rem)/1.16 Georgia,serif;letter-spacing:-.02em}
+.ymg-story main .lab .labtop,.plotlabel,.plotaxis,.slidelabel,.ends,.presets,.ramp{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.lab .labtop{margin-bottom:1.05rem}.lab .plotlabel{color:#0b6556;font-size:.88rem}.lab .plotlabel.energy,.lab .plotlabel.energy strong{color:#924112}
+.ymg-story main .lab figcaption,.ymg-story main .lab p,.ymg-story main .sources p{font:400 .91rem/1.55 var(--sans);text-align:left;margin:.82rem 0 0;color:#354e4e}
+.ymg-story main .lab .waveplot{display:block;margin:0;width:100%;height:auto;overflow:visible;max-width:none}
+.lab .plotaxis,.lab .ends,.lab .ramp{font-size:.78rem;color:#496261}.lab .plotaxis{padding:0 2%;margin-top:-.4rem}.lab .slidelabel{margin-top:1.1rem;color:#133934;font-weight:650}.lab .slidelabel output{font-size:1em}
+.ymg-story main .lab input[type=range]{width:100%;accent-color:#116b60;margin:.25rem 0;min-height:28px;cursor:pointer}
+.ymg-story main .lab button{font:600 .8rem/1.3 var(--sans);padding:.47rem .67rem;color:#075a50;border:1px solid #9cbbb1;background:#fff;border-radius:.22rem;cursor:pointer}
+.ymg-story main .lab button:hover,.ymg-story main .lab button:focus-visible{background:#dfefe9}
+.ymg-story main .lab #play{background:#075f56;color:white;border-color:#075f56}
+.lab .presets{justify-content:flex-start;margin-bottom:1.1rem}.lab .metrics{display:grid;grid-template-columns:1fr 1fr .74fr;gap:.86rem;border-block:1px solid #cadbd5;padding:.7rem 0;font-size:.8rem}
+.lab .metrics div{display:flex;flex-direction:column;justify-content:space-between}.lab .metrics b,.lab .maptext b{font:500 clamp(1.4rem,3vw,2.1rem)/1.36 Georgia,serif;letter-spacing:-.025em;color:#005b4e;display:block}
+.lab .metrics div:nth-child(2) b{color:#924112}.lab .mapflex{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1.1rem}.lab .mapframe canvas{display:block;width:100%;aspect-ratio:1/1;max-width:100%}
+.lab .ramp{margin-top:.4rem}.lab .ramp i{flex:1;background:linear-gradient(90deg,#fbf5dd,#86c7ad,#05463f);height:.55rem}
+.lab .maptext span,.lab .maptext strong{display:block;text-align:left}.lab .maptext span{font-size:.86rem}.lab .maptext strong{margin-bottom:.42rem}
+.ymg-story main .lab .maptext p{margin:.25rem 0 .7rem;color:#874417;font-weight:600}
+.budget,.track{height:.69rem;background:#e6dacc;overflow:hidden}.budget i,.track i{display:block;height:100%;background:#086960}
+.signals{margin:.9rem 0}.signals div:not(.track){display:grid;align-items:center;grid-template-columns:5rem 1fr 3.7rem;gap:.5rem;margin-bottom:.5rem}.signals b{text-align:right}.signals #down{background:#a8501e}
+.ymg-story main .sources{border-top:2px solid #c0d6cf;max-width:660px;margin:1.7rem auto 0}.ymg-story main .math{overflow-wrap:anywhere;max-width:660px;margin-inline:auto}
+@media(max-width:520px){.lab .metrics{grid-template-columns:1fr;font-size:.86rem}.lab .metrics div{flex-direction:row;align-items:center;gap:.6rem}.lab .mapflex{grid-template-columns:1fr}.lab .mapframe{max-width:250px;margin:auto}.lab .maptext{display:grid;grid-template-columns:1fr auto;align-items:center}.lab .budget,.lab .maptext p{grid-column:1/-1}.lab .maptext strong{margin:0}.lab .plotlabel{font-size:.8rem}}
+</style><style id="dm-mobile">
+@media screen and (max-width:900px){
+.ymg-page .ymg-side .ymg-articles{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:1.05rem;justify-content:flex-start;max-width:100%;scrollbar-width:thin}
+.ymg-page .ymg-side .ymg-articles .ymg-item{display:block;flex:0 0 auto!important;max-width:10.2rem;min-width:min-content!important;overflow-wrap:normal!important;word-break:normal;line-height:1.3}
+.ymg-page .ymg-side .ymg-articles .ymg-title{overflow-wrap:normal;word-break:normal}
+.ymg-page .ymg-side .ymg-view{max-width:100%}
+.ymg-story main.page .toplinks.jump .near{display:flex;flex-flow:row wrap;gap:.5rem 1rem}
+}
+</style></head>
+<body id="top"><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="ymg-sn">2</span>Internal Spaces</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="ymg-sn">3</span>Antimatter</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="ymg-sn">4</span>Quark Reconstruction</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="ymg-sn">5</span>Standard Model</a></li><li class="ymg-subitem"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="ymg-sn">6</span>New Particles</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../dark-matter-overview/index.html" title="Section 8: Dark Matter" aria-current="true">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Dark Matter articles">
+<h2 class="ymg-heading"><span class="ymg-sectionlink">Section 8: Dark Matter</span></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">8.0</span><a class="ymg-title" href="../dark-matter-overview/index.html">Overview</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">8.0b</span><a class="ymg-title" href="interference.html" aria-current="page">When dark waves interfere</a></li>
+<li class="ymg-item"><span class="ymg-number">8.1</span><a class="ymg-title" href="../dark-matter-overview/bare-wave-specification.html">Numerical specification</a></li>
+<li class="ymg-item"><span class="ymg-number">8.2</span><a class="ymg-title" href="../dark-matter-overview/bare-wave-derivation.html">Derivation</a></li>
+<li class="ymg-item"><span class="ymg-number">8.3</span><a class="ymg-title" href="../dark-matter-overview/bare-wave-proof-chain.html">Lean proof chain</a></li>
+</ol><details class="ymg-view" open><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Math</summary><ol class="ymg-articles">
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.0</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-math-overview.html">Overview</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="../lean-proofs/dark-matter-premises.html">Premises</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter-ai-review.html">AI review</a></li>
+</ol></details>
+<details class="ymg-view"><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Narrative</summary><ol class="ymg-articles">
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.0</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="dark-matter.html">Curvature with no “what”</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/toy-example/toy-example.html">The unit-ring experiment</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5a</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.6</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.7</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.8</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.9</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.10</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside>
+<div class="ymg-story">
+<!--ymg:end--><main class="page" data-page="summary">
+<header class="cover">
+<div class="eyebrow">Dark Matter &nbsp; / &nbsp; 8.0b</div>
+<h1>When dark waves interfere</h1>
+<p class="sub">A peak can disappear while the wave still carries energy.</p>
+<div class="meta"><span>Geometry, Granularity and Collapse</span><span>26 December 2026</span></div>
+</header>
+<nav class="toplinks jump" aria-label="Reading options"><div class="near"><a href="../dark-matter-overview/index.html">← Overview</a><a href="#plain">In plain words</a><a href="#physics">The physics</a><a href="#check">Check the calculation</a></div></nav>
+<article id="story">
+<p id="plain" class="lead">Watch one spot where two dark waves overlap. When their crests line up, a narrow peak grows. Half a beat later the two waves cancel at that spot. In a sequence of pictures, it could look as though a particle appeared and disappeared.</p>
+<p>There’s a way to tell what changed. Compare the wave’s squared amplitude with the energy in the same place. The two pictures tell different stories.</p>
+<figure id="experiment" class="lab" aria-labelledby="experiment-title">
+<div class="labtop"><h2 id="experiment-title">One beat, two readings</h2><button type="button" id="play">Play one beat</button></div>
+<div class="plotlabel"><strong>Wave intensity</strong><span>At centre &nbsp;<b id="ival">4.00</b></span></div>
+<svg class="waveplot" viewBox="0 0 640 138" role="img" aria-label="Position intensity in units of the spatial average"><rect x="172" y="6" width="296" height="116" fill="#e3efe7"/><path d="M24 93H616 M320 6V122" stroke="#8aaca6" stroke-dasharray="4 5"/><path d="M24 122H616" stroke="#698986"/><path id="intensityFill" fill="#218975" fill-opacity=".16"/><path id="intensityPlot" stroke="#006859" stroke-width="3.4" fill="none"/></svg>
+<div class="plotlabel energy"><strong>Energy density</strong><span>At centre &nbsp;<b id="eval">1.80</b></span></div>
+<svg class="waveplot" viewBox="0 0 640 138" role="img" aria-label="Local free energy in units of the spatial average"><rect x="172" y="6" width="296" height="116" fill="#f5eadc"/><path d="M24 64H616 M320 6V122" stroke="#bb9474" stroke-dasharray="4 5"/><path d="M24 122H616" stroke="#947352"/><path id="energyFill" fill="#c66322" fill-opacity=".16"/><path id="energyPlot" stroke="#a14b18" stroke-width="3.4" fill="none"/></svg>
+<div class="plotaxis"><span>−π</span><span>0 · centre</span><span>π</span></div>
+<div class="slidelabel"><label for="phase">Beat phase</label><output id="degrees" for="phase">0°</output></div>
+<input type="range" min="0" max="360" step="1" value="0" id="phase">
+<div class="presets"><button data-phase="0">Peaks align</button><button data-phase="90">Quarter beat</button><button data-phase="180">Centre cancels</button></div>
+<div class="metrics"><div>Position odds in the middle half<b id="odds">71.22%</b></div><div>Energy in the middle half<b id="energy">75.46%</b></div><div>Total energy in the patch<b>100%</b></div></div>
+<figcaption>Both curves use the same positions. Each dashed horizontal line marks its own spatial mean, set to 1. Shading marks the middle half of the patch. The odds use an ideal position reading. No telescope image is assumed.</figcaption>
+<noscript>At half a beat the centre intensity is zero, the centre energy density is 0.20 times the average and 24.54% of the energy is in the middle half.</noscript>
+</figure>
+<p>Choose <strong>Centre cancels</strong>. The intensity at the centre falls from 4 to 0. The energy density falls from 1.8 times the average to 0.2. Even as the waves cancel, the faster one is changing twice as fast as the slower one. Their rates fail to cancel.</p>
+<p>The concentration of energy moves. A local peak in the chance of finding the wave also moves. Neither observation counts new particles. In this model a particle claim needs a surviving, occupied packet that passes the granularity and collapse tests. A peak can fade without a packet being destroyed.</p>
+<h2 id="retention">Can collapse bring the wave back?</h2>
+<p><strong>Yes. A wave can turn and come back.</strong> Under <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/collapse.html#turn">A5</a>, collapse acts on the whole wave and its surroundings. The returning standing pattern must fit, the rest must absorb the change in momentum and the complete outcome must conserve energy. A returning outcome with positive weight can be selected.</p>
+<p>A turn points the wave back. A return takes it across the boundary again. Our proof asks whether that can happen. <strong>Physical return times are outside its scope.</strong> See <a href="#possible-return">the probability calculation</a> below. The slider asks a separate question. How much energy stays inside while the wave is away?</p>
+<figure class="lab" id="journey" aria-labelledby="journey-title">
+<div class="labtop"><h2 id="journey-title">How much can leave before the wave returns?</h2></div>
+<p>Start with 1 J inside the region and 3 J outside. Require at least 0.75 J inside at every reading. Let some energy leave, then let all of it return.</p>
+<div class="slidelabel"><label for="leaves">Energy that leaves</label><output for="leaves" id="sent">0.25 J</output></div>
+<input type="range" id="leaves" min="0" max="100" step="1" value="25" aria-valuetext="0.25 joules">
+<div class="signals" role="group" aria-label="Energy inside the region">
+<div><span>Start</span><div class="track"><i style="width:100%"></i></div><b>1.00 J</b></div>
+<div><span>Away</span><div class="track"><i id="remainBar" style="width:75%"></i></div><b id="remain">0.75 J</b></div>
+<div><span>Return</span><div class="track"><i style="width:100%"></i></div><b>1.00 J</b></div>
+</div>
+<p aria-live="polite"><strong id="limit">Exactly at the minimum.</strong> While the wave is away the rest holds <span id="outside">3.25 J</span>. The total is always 4 J.</p>
+<figcaption>The bars show how much of the starting 1 J is inside at each reading. The three readings test an energy budget. They give no probability or distance for a turn.</figcaption>
+</figure>
+<p>At 0.25 J the region just meets the minimum. Let 0.26 J leave and the region falls short by 0.01 J. Both histories end with 1 J inside. A return can restore the energy without erasing the earlier shortfall. <a href="#return-test">See the test for any number of readings.</a></p>
+<p>In the example above, the middle half always contains between <strong>24.54% and 75.46%</strong> of the wave energy. Over one full beat it holds half on average. The whole patch keeps its energy. The oscillation alone leaves no lasting surplus in the middle.</p>
+<p>We can also calculate what it takes for an excess to last. Change the pattern so that the two standing waves have the same frequency, one across the patch and one up it. Their relative phase can now stay fixed.</p>
+<figure class="lab stay" id="stationary">
+<div class="labtop"><h2>A steady concentration</h2></div>
+<div class="mapflex"><div class="mapframe"><canvas id="map" width="320" height="320" role="img" aria-label="Energy density across the square. The outlined central quarter is the test region."></canvas><div class="ramp"><span>0</span><i></i><span>2 × mean</span></div></div>
+<div class="maptext"><span>Energy in the central quarter</span><b id="core">35.13%</b>
+<div class="budget"><i id="bar"></i></div><p id="excess">+10.13 percentage points</p><span>Energy in the rest</span><strong id="outer">64.87%</strong><span>Closed total</span><strong>100%</strong></div></div>
+<div class="slidelabel"><label for="offset">Fixed phase difference</label><output id="offsetval" for="offset">0°</output></div>
+<input type="range" min="0" max="180" value="0" id="offset">
+<figcaption>Each slider position is a different stationary preparation. The central square occupies one quarter of the area. At 90° it holds exactly one quarter of the energy. Darker shading means more energy.</figcaption>
+</figure>
+<p>At zero phase difference, the central quarter holds <strong>35.13%</strong> of the energy. The surroundings hold 64.87%. The extra 10.13 percentage points in the centre come entirely from outside it. No energy has been created. Keeping that pattern through successive collapses would require the new configurations to preserve the concentration.</p>
+<p><a href="#phase-constraint">See how three aligned outcomes out of four raise the average at the centre.</a></p>
+<h2 id="detection">Does the turn reveal the wave?</h2>
+<p><strong>The observation premise applies during the turn too.</strong> In this model a direct transfer requires an internal frequency carried by the source. The isolated wave carries none. When this wave turns, whatever takes up its momentum does so through the one thing it shares with the rest, its overlap in M<sup>3,1</sup>. That is gravity, which the test holds fixed. A turn adds no direct signal.</p>
+<p>The model imposes momentum balance on the complete turning outcome. For an outward component with nonzero momentum <i>p</i> reversed to −<i>p</i>, the wave changes by −2<i>p</i>. The rest of the closed system must take up +2<i>p</i>. This concerns the travelling component. A whole standing pattern can already have zero net momentum. Its energy change belongs in the same calculation. More generally, for a turn from <i>p</i> to <i>p′</i>, the rest takes <i>p</i> − <i>p′</i>. A gravitational effect may be inferred from the motion of other matter.</p>
+<h3>What would a detector read?</h3>
+<p>Use an ordinary two-route experiment as a control. If the rest of the system ends in the same state either way, the waves can cancel. If the recoil leaves two completely distinguishable states, those alternatives cannot cancel each other, even if nobody reads the recoil.</p>
+<figure class="lab recoil"><div class="labtop"><h2>Can the routes be told apart?</h2></div>
+<p>Use a balanced, lossless two-output detector. Both routes have the same strength. Normalize the two recoil states using the joint physical measure. Assume no other record distinguishes the routes. The slider sets the overlap of those recoil states.</p>
+<div class="slidelabel"><label for="marker">Overlap of recoil states</label><output id="markertext" for="marker">0.60</output></div>
+<input type="range" id="marker" min="0" max="100" value="60">
+<div class="ends"><span>Distinct states</span><span>Same state</span></div>
+<div class="signals"><div><span>Aligned</span><div class="track"><i id="up"></i></div><b id="upVal">80%</b></div><div><span>Opposed</span><div class="track"><i id="down"></i></div><b id="downVal">20%</b></div></div>
+<figcaption>Chance of a reading at the same output in two matched phase settings. The visibility is <strong id="vis">60%</strong>. The two outputs together always have probability one.</figcaption></figure>
+<p>Changing the apparatus from identical recoil states to an overlap of 0.6 lowers the aligned reading from 100% to 80%. This 20 percentage point change measures the response to the apparatus setting. The dark wave has played no part in it.</p>
+<p>Now leave the apparatus at 0.6. Compare the readings with and without the isolated dark wave at fixed gravity. The observation premise leaves the incoming signals, recoil overlap and chance of silence unchanged. The aligned reading stays at 80%. The direct contrast is <strong>80% − 80% = 0</strong>. The same subtraction gives zero at every setting. A reproducible change under these controls would challenge the <a href="../lean-proofs/dark-matter-premises.html#gap-one">observation premise</a>.</p>
+<h2 id="physics">The physics</h2>
+<h3>Start with all sixteen directions</h3>
+<p>Use one observer K and a bounded patch strictly inside K’s causal boundary. At each time every participant has an event (x, y, z, Ct) and a point ξ on the linked internal space [U(1) × SU(2) × SU(3)] / H. The internal dimensions are 1 + 3 + 8. Keep the marker, momentum recipient and all companions together in the same configuration.</p>
+<p>For this calculation the external field q has the same value at every ξ. It passes both linked returns and the pure periods. Its twelve internal derivatives vanish. All attached matter amplitudes and their independent rates remain zero. An occupied constant matter mode would fail this test. The examples give relative amplitudes. A common nonzero rescaling leaves the displayed fractions unchanged. A physical preparation must independently satisfy the packet action test below.</p>
+<p>Use the static free-wave law on a flat patch with unit clock factor, orthonormal physical rulers and fixed internal scales. The examples use the special case of a common, normalized spectator distribution. At fixed event, integrate |q|² or the density below over the normalized internal fibre and the conditional companion measure. Each integral returns its own unchanged integrand, since that quantity is constant over those arguments. Intensity and energy density have different units. The remaining physical volume is dx dy dz. No second factor of volume is needed.</p>
+<div class="math">e = ½ [ |∂<sub>t</sub>q|² + C² (|∂<sub>x</sub>q|² + |∂<sub>y</sub>q|² + |∂<sub>z</sub>q|²) ]<br>P(R | patch) = ∫<sub>R</sub> |q|² dV / ∫<sub>patch</sub> |q|² dV</div>
+<p>The position formula assumes a position selection with equal eligibility across the patch and no additional position-dependent factor. It is conditional on that patch. The energy share uses e instead of |q|². The free-wave inputs specify profiles on a finite window. Whether collapse prepares and maintains them is a separate question.</p>
+<h3>Two frequencies give one beat</h3>
+<p>Take k &gt; 0, u = kx, θ = Ckt, ω = Ck and amplitude a ≠ 0. Use −π ≤ u ≤ π with fixed transverse area. Each cosine is the sum of two opposite spatial harmonics with equal amplitudes. Both terms obey the free law. Each is standing separately. Their two-frequency sum need not have fixed nodes. The slopes vanish at the two outer faces, so no free-wave energy flows across them. This is a property of these profiles, with no reflecting wall inferred for a galaxy.</p>
+<div class="math">q = a [ cos u exp(−iθ) + cos 2u exp(−2iθ) ]<br>|q|² / |a|² = cos² u + cos² 2u + 2 cos u cos 2u cos θ<br>2e / (|a|²ω²) = 5 + 4 cos u cos θ</div>
+<p>For energy, differentiating the second term brings down a factor of two. The two cross terms combine through cos u cos 2u + sin u sin 2u = cos u. At u = 0, θ = π the field vanishes and |∂<sub>t</sub>q| = |a|ω. At that instant there is still kinetic energy.</p>
+<p>Over the full interval each cosine square integrates to π and the mixed product integrates to zero. Over |u| ≤ π/2 the product integrates to 2/3 and cos u integrates to 2. Divide by the respective totals to get the two curves’ regional readings.</p>
+<div class="math">P(middle | patch) = ½ + 2 cos θ / (3π)<br>E<sub>middle</sub> / E<sub>patch</sub> = ½ + 4 cos θ / (5π)</div>
+<p>The signed outward power for the middle region is −dE<sub>middle</sub>/dt = 4ωE<sub>patch</sub> sin θ / (5π). Its integral over a beat is zero. These are propagation and interference results between updates. They do not schedule a collapse.</p>
+<h3>Two directions give a steady peak</h3>
+<p>For the second example put v = ky and use the same finite interval for u and v. The wave is constant over a finite depth in z. Fix the relative phase δ. Both standing modes have frequency ω.</p>
+<div class="math">q = a exp(−iθ) [ cos u + exp(iδ) cos v ]<br>e / (|a|²ω²) = 1 + cos u cos v cos δ</div>
+<p>The gradients point along different axes, so their cross term vanishes. The rate terms interfere. The full square has dimensionless area 4π² and zero integrated cross term. The central square has area π². Its integral of cos u cos v is 2 × 2 = 4. Thus</p>
+<div class="math">E<sub>centre</sub> / E<sub>patch</sub> = ¼ + cos δ / π²<br>P(centre | patch) = ¼ + 2 cos δ / π²</div>
+<p>For δ = 0, a position selection lands in the central quarter with probability 45.26%. If the same distribution holds at each collapse, the expected fraction of selections there is 45.26% for any finite sequence, by addition of the single-selection probabilities. Independence is unnecessary. The probability of staying there throughout depends on the joint history. The energy fraction is 35.13% at each time this aligned pattern holds. Stationary density alone does not establish zero local flow.</p>
+<h3 id="two-draws">Can a peak stay when the selected position changes?</h3>
+<p>Use the same stationary profile at two successive selections in the patch. Put p = ¼ + 2/π² ≈ 0.4526. Each time, the centre has probability p. Let s be the probability of a central selection both times. The four possible pairs of readings have probabilities</p>
+<div class="math">Inside both times &nbsp; s<br>Inside then outside &nbsp; p − s<br>Outside then inside &nbsp; p − s<br>Outside both times &nbsp; 1 − 2p + s</div>
+<p>All four numbers must be nonnegative. Here 0 ≤ s ≤ p, so the conditional chance of being inside at the second reading given an initial central selection, s/p, can range from 0 to 1 on the evidence of the two single-time distributions alone. At s = 0 the inside selections at the two times are disjoint. At s = p the two inside readings always agree. Neither comparison tracks a specific packet continuously between readings. Both have the same mean concentration. These are bounds from the available probabilities. The actual joint configurations still have to pass the physical tests. Even a wave that eventually reverses can still be outside at the second reading.</p>
+<h3 id="admission">What conservation requires of collapse</h3>
+<p>Use a complete candidate j, with a non-overlapping allocation between R and its remainder, including interaction, recoil and boundary entries in K’s units. Let Δ denote the change from the same initial state. A3 imposes exact closed energy balance on each candidate, even at zero probability. A spatial reversal also requires the separately imposed momentum balance.</p>
+<div class="math">ΔE<sub>R,j</sub> + ΔE<sub>rest,j</sub> = 0<br>Δp<sub>wave,j</sub> + Δp<sub>rest,j</sub> = 0</div>
+<p>A proposed increase of ε inside requires −ε outside. Without that compensation, reject the whole candidate before normalizing. Opposite errors in different outcomes cannot cancel one another. For instance, normalizing this different wave to 4 J and holding other entries fixed, the shift from the uniform-energy setting to the aligned setting would require +4/π² J in the centre and −4/π² J outside, about 0.4053 J each way. This compares candidate allocations, without selecting a mechanism to produce the change.</p>
+<p>Granularity acts on the complete packet after interference. Check Q = z†U†Uz = Nℏ including the cross terms. U must put the wave in action-calibrated coordinates and count the physical weight once. This requires the calibration in GRN-028. An occupied packet needs N ≥ 1. A local energy fraction need not be an integer number of grains of action. If a required compensating state fails that packet test, eliminate the proposed outcome. The energy equality alone fixes neither a grain size nor a collapse interval. If all candidates fail or cancel there is no draw.</p>
+<h3 id="phase-constraint">How often must the waves line up?</h3>
+<p>Suppose we want the central quarter to hold an average of <strong>1.20 J</strong> out of the same 4 J. This is a test value we chose to see what the calculation demands. The uniform share is 1 J. At the target, the centre gains 0.20 J on average and the surroundings lose the same amount.</p>
+<p>Start with the two extremes of the <a href="#stationary">steady pattern</a>. In an aligned outcome the centre holds 1 + 4/π² J. In an opposed outcome it holds 1 − 4/π² J. Let p<sub>+</sub> be the combined collapse probability of the aligned outcomes. This measures which whole pattern is selected, a different question from where a position reading lands within one pattern.</p>
+<div class="math">Mean central energy = [1 + (4/π²)(2p<sub>+</sub> − 1)] J<br>Mean ≥ 1.20 J &nbsp; exactly when<br>p<sub>+</sub> ≥ (1 + π²/20)/2 ≈ 74.674%.</div>
+<p><strong>With four equally likely outcomes, at least three must be aligned.</strong> Three give an average of 1.2026 J at the centre and 2.7974 J elsewhere. Two give 1 J and 3 J. Even when the mean passes the test, one opposed outcome would leave only 0.5947 J at the centre.</p>
+<p>For M equally likely outcomes, the minimum aligned count is ⌈M(1 + π²/20)/2⌉. If both phases must occur with positive probability, four is the smallest possible count in this example. Even two aligned outcomes out of three give just 1.1351 J. To guarantee 1.20 J on <em>every</em> draw, only the aligned pattern can have positive weight in this two-phase example. These must be genuinely distinct, orthogonal complete outcomes, with the same 4 J patch and all companion energy balanced. Rewriting a path several times cannot increase the count.</p>
+<p>For any mix of phases on this patch, replace 2p<sub>+</sub> − 1 by the weighted average Σ Wⱼ cos δⱼ / Σ Wⱼ. The same target requires this average to reach π²/20. This constrains the relative weights of the outcomes. It gives no absolute collapse interval or grain of action. To see whether the centre ever falls short, we need the next test.</p>
+<h3 id="four-readings">Can the average stay high while every history falls short?</h3>
+<p><strong>Yes.</strong> Follow four equally weighted histories through four readings. At each reading three are aligned and one is opposed. The central mean stays at 1.2026 J. Each patch still holds 4 J in total. Now change which history gets the low reading.</p>
+<ul><li><strong>The same one each time.</strong> Three histories keep at least 1.20 J at the centre through all four readings. The chance of passing all four is 75%.</li>
+<li><strong>A different one each time.</strong> Every history falls short once. The chance of passing all four is zero.</li></ul>
+<p>The arithmetic uses alternatives distinguished by complete records. It tests what the four separate averages can tell us. To decide which sequences collapse actually permits, we need the joint wave, including the balancing energy and momentum at each change.</p>
+<p>For any finite set of readings, let bⱼ be the chance of falling short at reading j, including histories that fell short earlier. The chance of <em>any</em> failure is at least the largest bⱼ and at most their sum or 1, whichever is smaller. Taking the remaining share gives</p>
+<div class="math">max(0, 1 − Σ bⱼ) ≤ P(pass every reading)<br>≤ 1 − max bⱼ.</div>
+<p>Here each bⱼ is ¼. The two examples reach both limits. A later turn can restore the energy. It cannot change a low reading already recorded.</p>
+<h3 id="return-test">The general test for retention</h3>
+<p>For each admissible outcome j, place every energy entry and find E<sub>R,j</sub>. With measure ν<sub>j</sub> and indistinguishable paths p to that complete endpoint, use W<sub>j</sub> = ν<sub>j</sub> |Σ<sub>p</sub> A<sub>jp</sub>|². Add the weights of orthogonal outcomes. Count the physical volume once. Normalize only for a finite positive Z = Σ W<sub>j</sub>. A single draw updates the entire configuration. At an active force response, the additional premise F0 requires recomputation at the same reference time before calculating odds.</p>
+<div class="math">Expected change inside R = Σ W<sub>j</sub> ΔE<sub>R,j</sub> / Z<br>Chance of falling below E<sub>min</sub> = Σ<sub>j with E<sub>R,j</sub> &lt; E<sub>min</sub></sub> W<sub>j</sub> / Z</div>
+<p>Start at or above the specified minimum. Retention with probability one at every cut of a finite run requires zero total share for a drop below that minimum at each reachable update, conditional on the earlier history. Continuous confinement also needs a bound between cuts. A positive share for one violating branch defeats that guarantee. At a given history, zero expected change in the next update means Σ W<sub>j</sub> ΔE<sub>R,j</sub> = 0. This allows individual losses. Imposing it on every history is stronger than keeping the average over an ensemble fixed.</p>
+<p>For each interval j, let F<sub>j</sub> be the net energy leaving R. Count inward flow negatively. Include the signed transfers between components if tracking only one component. Starting at or above the minimum, add the complete regional balances for a finite run of N intervals.</p>
+<div class="math">E<sub>R</sub>(n) = E<sub>R</sub>(0) − Σ<sub>0≤j&lt;n</sub> F<sub>j</sub><br>Every reading meets the minimum exactly when<br>max<sub>0≤n≤N</sub> Σ<sub>0≤j&lt;n</sub> F<sub>j</sub> ≤ E<sub>R</sub>(0) − E<sub>min</sub>.</div>
+<p>In the <a href="#journey">three readings above</a>, the largest cumulative loss must stay within 1 − 0.75 = 0.25 J. To test a sustained excess over a changing reference, subtract the reference energy from E<sub>R</sub> and the corresponding reference outflow from F<sub>j</sub> at every step. Apply the same bound with the minimum required <em>excess</em>.</p>
+<h3 id="possible-return">What makes a return possible?</h3>
+<p>Mark a boundary and start with a wave that has crossed outwards. Among the allowed complete histories, collect those in which it turns and crosses back inwards. Call this set R. For each distinct outcome, add the amplitudes of indistinguishable paths before squaring. Weight the result by physical volume once. Let W<sub>R</sub> be the sum of the weights for R and Z the total weight of all outcomes, with 0 &lt; Z &lt; ∞.</p>
+<div class="math">P(return) = W<sub>R</sub> / Z<br>Return is possible exactly when W<sub>R</sub> &gt; 0.</div>
+<p><strong>One example.</strong> Take two distinguishable, allowed histories with equal physical volume. In one, the wave crosses back. In the other, it stays outside over the interval considered. Give them total amplitudes 1 and 2 in common units. The weights are in the ratio 1 to 4, so the chance of return is 1/(1 + 4) = ⅕. That positive share is enough. The numbers illustrate the test. They give no measured rate for a galaxy.</p>
+<p>If the paths to the sole returning outcome have amplitudes +1 and −1 instead, they cancel. Its weight is zero. This is why the test uses the complete wave after interference.</p>
+<h3>How do repeated opportunities add up?</h3>
+<p>Start with an outgoing wave. At update k, among histories with no earlier reversal, let h<sub>k</sub> be the conditional probability of the first turn. Compute it from the admitted joint weights of histories that turn at this step divided by the total for those still unturned just before it. The surviving fraction is multiplied by 1 − h<sub>k</sub> at each step.</p>
+<div class="math">P(first turn by N) = 1 − ∏<sub>k=1…N</sub> (1 − h<sub>k</sub>)</div>
+<p>Stop once no unturned history remains. If a quarter turn at the first update and a third of those still going turn at the next, then 1 − (¾)(⅔) = ½ have turned. These are illustrative conditional shares. The calculation needs no independence assumption.</p>
+<p>For re-entry, start at a specified exit. Count the first inward crossing among histories still outside. For retention, use first breaches of the energy minimum and keep the product itself, which gives the probability of no breach. A later return cannot erase an earlier breach.</p>
+<p>These tests require consistent joint histories in K, or records that resolve the events in a complete configuration. A positive share suffices for possibility. A guaranteed return within the readings would require every history with positive weight to have crossed back. The possibility proof requires no such guarantee.</p>
+<h3>When is a change observable?</h3>
+<p>For the balanced apparatus above, let γ be the inner product of the two normalized recoil states. Include its phase in the scanned phase φ. Summing the two route vectors at each output gives P<sub>±</sub> = (1 ± |γ| cos φ)/2. The absolute fringe visibility is |γ| here. This formula assumes a stable, lossless, two-output experiment with equal strengths. Different records do not interfere merely because their labels are combined.</p>
+<p>For a general detector, compare each reported label s, including silence. At fixed gravity the two preparations are indistinguishable for this experiment exactly when W<sub>1</sub>(s) Z₀ = W<sub>0</sub>(s) Z₁ for every s, with both totals finite and positive. Include complete records over the whole window. Equal probabilities at separate instants can hide a change in correlations. A gravitationally induced response alone falls outside this direct test.</p>
+<h2 id="check">Check the calculation</h2>
+<p>Use the same aligned outcomes, volumes and apparatus readings. For two routes A and B at each label with both marker refinements giving the same reading X, form the orthogonal control and coherent comparison.</p>
+<div class="math">w₀ = ν (|A|² + |B|²) &nbsp; · &nbsp; w₁ = ν |A+B|²<br>Δw = 2ν Re(A B*)<br>m₁ − m₀ = Σ Δw (X − m₀) / Z₁</div>
+<p>Here m is the normalized mean of X. Set X to 1 for a record and 0 otherwise to obtain a probability, or use the placed regional energy. If the reading changes from X₀ to X₁ too, use X₀ in that expression and add Σ w₁ (X₁ − X₀) / Z₁. This extra term matters if a recoil shifts the energy or makes a new record. In the wave plots we calculate the energy directly from the changed field.</p>
+<p><strong>Scope of the check.</strong> The finite comparison and complementary energy changes are separate from the analytical examples. The examples do not establish a dark-wave population, an actual recoil interaction or a stable galactic halo. Their job is to separate a disappearing peak, a changing record and a conserved total.</p>
+</article>
+<div class="sources"><h3>Sources and checks</h3>
+<p><a href="../dark-matter-overview/bare-wave-specification.html">Free energy and the 4 J patch</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html#sec-5-1">Static free law T03</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/collapse.html">Collapse and reversal</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html#event">Recoil markers</a> · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Numerical specification</a></p>
+<p>Use C001–002, C046–047, C090, C097, C200, C203, C225, C230, C263, C265 and C268–270 in their stated domains. The calculation uses positive physical volume, a common clock and the complete packet action. The companion proof files and independent numerical checks are included in the accompanying files.</p><p><a href="../dark-matter-overview/index.html">← Back to the overview</a></p></div><script>
+(function(){
+"use strict";
+const id=x=>document.getElementById(x), pi=Math.PI, cos=Math.cos;
+const pct=x=>(100*x).toFixed(2)+'%', put=(k,s)=>{id(k).textContent=s};
+function plot(k,fn,max){
+ let line='';
+ for(let i=0;i<=360;i++){
+  let u=(i-180)*pi/180, y=122-116*fn(u)/max;
+  line+=(i?' L':'M')+(24+592*i/360).toFixed(2)+' '+y.toFixed(3);
+ }
+ id(k+'Plot').setAttribute('d',line);
+ id(k+'Fill').setAttribute('d',line+' L616 122 L24 122Z');
+}
+function beat(){
+ let phase=+id('phase').value,c=cos(phase*pi/180);
+ plot('intensity',u=>cos(u)**2+cos(2*u)**2+2*cos(u)*cos(2*u)*c,4);
+ plot('energy',u=>1+0.8*cos(u)*c,2);
+ put('ival',(2+2*c).toFixed(2));put('eval',(1+0.8*c).toFixed(2));put('degrees',phase+'°');
+ put('odds',pct(.5+2*c/(3*pi)));put('energy',pct(.5+4*c/(5*pi)));
+}
+let frame=0;
+function stop(){cancelAnimationFrame(frame);frame=0;put('play','Play one beat')}
+id('play').onclick=()=>{
+ if(frame){stop();return}
+ let start=performance.now();put('play','Pause');
+ function go(t){const elapsed=Math.max(0,t-start);id('phase').value=Math.min(360,Math.round(elapsed*360/7200));beat();
+ if(elapsed<7200)frame=requestAnimationFrame(go);else stop()}
+ frame=requestAnimationFrame(go)
+};
+id('phase').oninput=()=>{stop();beat()};
+document.querySelectorAll('[data-phase]').forEach(b=>b.onclick=()=>{stop();id('phase').value=b.dataset.phase;beat()});
+const canvas=id('map'),ctx=canvas.getContext('2d'),n=canvas.width,buf=ctx.createImageData(n,n);
+const U=Array.from({length:n},(_,x)=>cos(2*pi*((x+.5)/n-.5)));
+function stay(){
+ const a=+id('offset').value,c=cos(a*pi/180),f=.25+c/(pi*pi);
+ put('core',pct(f));put('outer',pct(1-f));put('offsetval',a+'°');id('bar').style.width=pct(f);
+ put('excess',(a===90?'0.00':(c>0?'+':'−')+Math.abs(100*(f-.25)).toFixed(2))+' percentage points');
+ const low=[251,245,221],mid=[134,199,173],high=[5,70,63];
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  let d=c*U[y]*U[x],t=Math.abs(d),target=d>0?high:low,j=4*(y*n+x);
+  for(let k=0;k<3;k++)buf.data[j+k]=mid[k]+(target[k]-mid[k])*t;
+  buf.data[j+3]=255;
+ }
+ ctx.putImageData(buf,0,0);ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeRect(n/4,n/4,n/2,n/2);
+ ctx.lineWidth=1.8;ctx.strokeStyle='#162c2e';ctx.strokeRect(n/4,n/4,n/2,n/2);
+}
+function journey(){
+ const n=+id('leaves').value;
+ const amount=k=>(k/100).toFixed(2)+' J';
+ put('sent',amount(n));put('outside',amount(300+n));put('remain',amount(100-n));
+ id('leaves').setAttribute('aria-valuetext',amount(n));
+ id('remainBar').style.width=(100-n)+'%';
+ id('remainBar').style.background=n>25?'#a8501e':'#086960';
+ put('limit',n>25?'Below the minimum by '+amount(n-25)+'.':n<25?'Above the minimum by '+amount(25-n)+'.':'Exactly at the minimum.');
+}
+id('leaves').oninput=journey;journey();
+function marker(){
+ const g=+id('marker').value/100;
+ put('markertext',g.toFixed(2));put('vis',Math.round(100*g)+'%');
+ for(let [k,f] of [['up',(1+g)/2],['down',(1-g)/2]]){
+  put(k+'Val',Math.round(f*1000)/10+'%');id(k).style.width=pct(f)
+ }
+}
+id('offset').oninput=stay;id('marker').oninput=marker;
+beat();stay();marker()
+})();
+</script></main></div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+</body></html>

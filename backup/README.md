@@ -7,6 +7,15 @@ Earlier versions of articles, kept as they were. The current articles are listed
 - **A particle takes all possible paths: a guide to the geometry.** *Summary:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/all-possible-paths/all-possible-paths.html).
 - **Where, when and what.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/where-when-what-geometry/where-when-what-geometry.html).
 
+## The numerical specifications before 27 December 2026
+
+The four pages as they stood before the additions of 27 December 2026. Each current page links its earlier version.
+
+- **16D Geometry — Numerical Specification.** [earlier](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/lean-proofs/11.1_the_geometry.html) · [current](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html)
+- **Charge — Numerical Specification.** [earlier](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/internal-spaces/charge.html) · [current](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html)
+- **Spin — Numerical Specification.** [earlier](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/internal-spaces/spin.html) · [current](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html)
+- **Color — Numerical Specification.** [earlier](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/internal-spaces/color.html) · [current](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html)
+
 ## The earlier Section 8
 
 **Mass gap from occupied “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/docs/mass-gap/MassGap.html).

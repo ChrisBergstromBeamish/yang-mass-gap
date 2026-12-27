@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fundamental Units of Measurement — Derivation</title>
+<meta name="description" content="Derivation for the Fundamental Units of Measurement: the units from three anchors, the overlap in all 16 directions, back and forward in time, and the stretch.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+/* appendices (APPENDIX_CONVENTION.md) */
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+/* his 16D Geometry page (11.1, msg_2325) */
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+<style>main .trail{border-top:1px solid #888;margin-top:32px;padding-top:14px;font:600 14px/1.65 Arial,sans-serif}
+main .tag{color:#365b78;font:700 12px/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+main .proof{font:15px/1.45 Arial,sans-serif;margin:16px 0 22px}
+main .proof summary{cursor:pointer;color:#285775;font-weight:600;padding:5px 0}
+main .flag{display:inline-block;margin-top:4px;font:700 10.5px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.flag.input{color:#825010}.flag.fixed{color:#12644c}.flag.openq{color:#8b332b}
+main .obj.ledger td:first-child{width:31%;font-weight:600}
+main .obj.ledger td{padding-top:12px;padding-bottom:12px}
+main .obj.ledger td+td{font:17px/1.43 Georgia,serif}
+main .obj th,main .obj td,main .dm,main h1,main h2,main h3{overflow-wrap:anywhere}
+main table.obj th{width:auto;color:#202020}
+main table.obj td,main table.obj th{font-variant-numeric:tabular-nums}
+main table.obj.spec th,main table.obj.spec td{white-space:normal}
+main table.obj.spec th:first-child,main table.obj.spec td:first-child{width:auto}
+main table.obj.spec th,main table.obj.spec td{width:auto}
+main table.obj sub,main table.obj sup,main .dm sub,main .dm sup{line-height:0}
+main div.dm{max-width:100%;overflow:visible;line-height:1.5}
+main .experiment{padding:16px 18px 14px;margin:26px 0;border-top:2px solid #315c7c;border-bottom:1px solid #c0ced9;background:#f5f8fa;color:#1a3041}
+main .experiment h3{margin:0 0 8px}
+main .experiment p{font:16px/1.42 Georgia,serif;margin:5px 0 10px}
+main .actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+main .actions button{background:white;color:#234a68;border:1px solid #7795ac;border-radius:3px;padding:8px 10px;cursor:pointer;font:600 13px/1.35 Arial,sans-serif}
+main .actions button[aria-pressed=true]{background:#244965;border-color:#244965;color:white}
+main .experiment .obj td:first-child{width:30%}
+main .experiment .obj td:not(:first-child),main .experiment .obj th:not(:first-child){text-align:right;padding-right:0}
+main .experiment .obj{margin-bottom:10px}
+@media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
+@media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
+</style>
+<style id="dm-draft">/* msg_2441: pages still draft, greyed in the navigation; their links kept. msg_2443: a lighter grey */.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style id="og-sets">/* msg_2455: the group titles of the three objects in the Our Geometry list */.ymg-side .set-title,.side .set-title,.lp-side .set-title{font:700 12px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.035em;color:#0a5d55;margin:1.35rem 0 .42rem;padding-top:.72rem;border-top:1px solid #c6d6d2}</style><style>
+.og-cal{margin:1.3rem auto;padding:1.15rem 1.3rem;border:1px solid #b8d6cb;border-left:5px solid #08685a;border-radius:4px;background:#f0f8f4;color:#183732;max-width:1100px;text-align:left;font:16px/1.55 system-ui,sans-serif;box-sizing:border-box}
+.og-cal a,.og-rows a{color:#065c52!important;text-decoration:underline;text-underline-offset:.16em}
+.og-cal b{color:#123e38}.og-cal p{margin:0 0 .55em;color:#183732;font:inherit}
+.og-cal p:last-child{margin-bottom:0}.og-cal .small{font-size:.9em}
+.og-rows .scroll{overflow:auto}.og-rows table.og-map{display:table;min-width:0;width:100%;border-collapse:collapse;line-height:1.5;font:15px/1.46 system-ui,sans-serif;text-align:left;table-layout:auto;white-space:normal}
+.og-rows .og-map :is(th,td){width:auto;text-align:left;padding:.86em .7em;vertical-align:top;white-space:normal;border:0;border-bottom:1px solid #bdcfcc;background:#fff;color:#173730}
+.og-rows .og-map :is(th,td):nth-child(1){width:29%}.og-rows .og-map :is(th,td):nth-child(2){width:26%}
+.og-rows .og-map thead th{background:#194e49;color:white}.og-rows span{display:block;font-weight:400;font-size:.93em;margin-top:.38em}
+@media(max-width:700px){.og-rows .og-map thead{display:none}.og-rows .og-map :is(tbody,th,td,tr){display:block!important;box-sizing:border-box;width:100%!important;border:0;padding:.25rem;margin:0}.og-rows .og-map tbody tr{padding:1em 0;border-bottom:1px solid #b0ccc6}.og-rows td:nth-child(2):before{content:'Geometry supplies · ';font-weight:bold}.og-rows td:nth-child(3):before{content:'To show · ';font-weight:bold}.og-cal{padding:1rem}}
+</style><style id="spec-27dec">/* 27 December 2026: the additions to the numerical specifications */
+main p.was{margin:.3rem 0 1.5rem;text-align:center;font:14px/1.5 system-ui,sans-serif;color:#555}
+main p.was a{color:#285775;text-decoration:underline;text-underline-offset:.16em}
+main table.obj.wide th,main table.obj.wide td{text-align:left;white-space:normal;width:auto}
+main table.obj.wide th:first-child,main table.obj.wide td:first-child{width:25%}
+main table.obj.wide th:nth-child(4),main table.obj.wide td:nth-child(4){width:16%}
+main table.obj .tbd{font-weight:700;white-space:nowrap}
+</style>
+<style id="units-27dec">/* 27 December 2026: column widths and the key on the Fundamental Units pages */
+main table.obj.wide.k-anchors th:nth-child(1){width:14%}main table.obj.wide.k-anchors th:nth-child(2){width:40%}main table.obj.wide.k-anchors th:nth-child(3){width:23%}main table.obj.wide.k-anchors th:nth-child(4){width:23%}
+main table.obj.wide.k-follow th:nth-child(1){width:19%}main table.obj.wide.k-follow th:nth-child(2){width:27%}main table.obj.wide.k-follow th:nth-child(3){width:31%}main table.obj.wide.k-follow th:nth-child(4){width:23%}
+main table.obj.wide.k-three th:nth-child(1){width:23%}main table.obj.wide.k-three th:nth-child(2){width:52%}main table.obj.wide.k-three th:nth-child(3){width:25%}
+main table.obj.wide.k-res th:nth-child(1){width:19%}main table.obj.wide.k-res th:nth-child(2){width:42%}main table.obj.wide.k-res th:nth-child(3){width:19%}main table.obj.wide.k-res th:nth-child(4){width:20%}
+main table.obj.wide.k-tbd th:nth-child(1){width:24%}main table.obj.wide.k-tbd th:nth-child(2){width:16%}main table.obj.wide.k-tbd th:nth-child(3){width:41%}main table.obj.wide.k-tbd th:nth-child(4){width:19%}
+main table.obj.wide.k-steps th:nth-child(1){width:19%}main table.obj.wide.k-steps th:nth-child(2){width:60%}main table.obj.wide.k-steps th:nth-child(3){width:21%}
+main p.key27{margin:.2rem 0 1rem;font:14px/1.5 system-ui,sans-serif;color:#555}
+main .nw{white-space:nowrap}
+main p.key27 a{color:#285775;text-decoration:underline;text-underline-offset:.16em}
+</style>
+</head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry" aria-current="true">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 1: Our Geometry">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">Section 1: Our Geometry</a>
+<ol>
+<li><span class="n">1.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">Overview</a></li>
+<li><span class="n">1.1a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/foundations-proof-chain.html">Lean proof chain</a></li>
+<li><span class="n">1.1b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/foundations-derivation.html">Derivation</a></li>
+<li><span class="n">1.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/geometry-specification.html">Numerical specification</a></li>
+<li><span class="n">1.2a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/six-points-proof-chain.html">Lean proof chain</a></li>
+<li><span class="n">1.2b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/six-points-derivation.html">Derivation</a></li>
+<li><span class="n">1.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/geometry-derivation.html">Standing waves</a></li>
+<li><span class="n">1.3a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/reversal-proof-chain.html">Lean proof chain</a></li>
+<li><span class="n">1.3b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/reversal-derivation.html">Derivation</a></li>
+</ol>
+<div class="side-group" style="margin-top:28px"><a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/geometry.html">The three objects</a><div class="set-title">Geometry</div><ol><li><span class="n">1.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/geometry.html">Overview</a></li><li><span class="n">1.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/geometry-proof-chain.html">Lean proof chain</a></li><li><span class="n">1.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/geometry-derivation.html">Derivation</a></li></ol><div class="set-title">Granularity</div><ol><li><span class="n">2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/granularity.html">Overview</a></li><li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/granularity-proof-chain.html">Lean proof chain</a></li><li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/granularity-derivation.html">Derivation</a></li></ol><div class="set-title">Collapse</div><ol><li><span class="n">3.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/collapse.html">Overview</a></li><li><span class="n">3.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/collapse-proof-chain.html">Lean proof chain</a></li><li><span class="n">3.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/collapse-derivation.html">Derivation</a></li></ol></div><div class="side-group" style="margin-top:28px"><a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/fundamental-units.html">Fundamental Units of Measurement</a><ol><li><span class="n">4.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/fundamental-units.html">Numerical specification</a></li><li aria-current="page"><span class="n">4.2</span><span class="t">Derivation</span></li><li><span class="n">4.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html">The Grain</a></li></ol></div><details class="view" open><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Math</summary><ol>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">The Geometry</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">The Collapse</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/our-geometry-premises.html">Premises</a></li>
+</ol></details>
+<details class="view"><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Narrative</summary><ol>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html">A particle takes all possible paths</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/where-when-what-geometry/where-when-what-geometry.html">Where, when and what</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-paths-and-mass/spin-paths-and-mass.html">Spin, paths and mass</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-schrodinger-test/the-schrodinger-test.html">The Schrödinger test</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/why-the-wave-is-squared/why-the-wave-is-squared.html">Why the wave is squared</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">1.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/granularity/granularity.html">Granularity</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-1-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+<div class="side-group" style="margin-top:28px">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">Section 2: Internal Spaces</a>
+<details class="view" open><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Math</summary><ol>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html">Charge</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html">Spin</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html">Color</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">Premises</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/ai-review.html">AI review</a></li>
+</ol></details>
+<details class="view"><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Narrative</summary><ol>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.0–2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">The Geometry Inside a Particle</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/charge-and-light/charge-and-light.html">The First Internal Space — Charge and Light</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html">The Second Internal Space — Spin and the Weak Interaction</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/colour-and-the-strong-interaction/colour-and-the-strong-interaction.html">The Third Internal Space — Colour and the Strong Interaction</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-quark-test/the-quark-test.html">The Quark Test</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html">Reconstructing a Quark</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html">Photon</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">Guide</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/START-HERE.html">A reader&#x27;s guide to Sections 2 and 3</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-2-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></div>
+<div class="side-group" style="margin-top:28px">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html">Section 3: Antimatter</a>
+<details class="view"><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Narrative</summary><ol>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html">Why Nature Uses Imaginary Numbers</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/02.html">The Geometry of a Quarter Turn</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/03.html">The Complete State of a Standing Wave</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/04.html">The Schrödinger Equation from Real Waves</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/05.html">The Meaning of Negative Energy</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/06.html">Matter and Antimatter — Opposite Internal Rotations</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/07.html">Annihilation and Pair Production</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">3.8</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/08.html">The Antimatter Test</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-3-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></div></aside>
+<main data-page="derivation">
+<header><div class="tag">Our Geometry &nbsp;·&nbsp; Derivation</div><h1>Fundamental Units of Measurement — Derivation</h1></header>
+<p class="was"><a href="fundamental-units.html">Fundamental Units of Measurement — Numerical Specification</a> &nbsp;·&nbsp; the specification these steps belong to</p>
+<p class="was">Worked out on 27 December 2026 &nbsp;·&nbsp; <a href="checks/units-and-grain-checks.txt">checked numerically</a> &nbsp;·&nbsp; no Lean proof</p>
+<h2 id="units">1. The units from three anchors</h2>
+<table class="obj wide k-steps"><thead><tr><th scope="col">Step</th><th scope="col">Statement</th><th scope="col">Uses</th></tr></thead><tbody>
+<tr><td>Given</td><td>The speed C. The action h, with ℏ = h/(2π). The charge circle of circumference L<sub>E</sub> = 2πR<sub>E</sub>.</td><td><a href="11.1_the_geometry.html#P2">P2</a> &nbsp;·&nbsp; <a href="11.2_granularity.html#G1">G1</a> &nbsp;·&nbsp; <a href="11.1_the_geometry.html#charge">1.1</a></td></tr>
+<tr><td>Waves that wind charge alone</td><td>For an ordinary scalar (χ = 1), j = 0 and (a,b) = (0,0) allow n in 3ℤ. A winding n ≠ 0 has the wavelength λ<sub>n</sub> = L<sub>E</sub>/|n| along the circle.</td><td><a href="../internal-spaces/charge.html">2.1 Charge</a> &nbsp;·&nbsp; <a href="11.1_the_geometry.html#choices">χ = 1</a></td></tr>
+<tr><td>Longest and shortest</td><td>The longest has |n| = 3: λ<sub>ref</sub> = L<sub>E</sub>/3. For every winding there is a shorter one, so there is no shortest.</td><td>U2</td></tr>
+<tr><td>Time</td><td>A free wavefront travels at C in every direction. One complete wavelength passes in τ<sub>ref</sub> = λ<sub>ref</sub>/C.</td><td>P2</td></tr>
+<tr><td>For one radian</td><td>L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 &nbsp;·&nbsp; T₀ = τ<sub>ref</sub>/(2π) = L₀/C</td><td>U2 &nbsp;·&nbsp; U3</td></tr>
+<tr><td>Energy</td><td>E₀ = ℏ/T₀ = h/τ<sub>ref</sub></td><td>U4</td></tr>
+<tr><td>Products</td><td>E₀τ<sub>ref</sub> = h &nbsp;·&nbsp; E₀T₀ = ℏ &nbsp;·&nbsp; E₀λ<sub>ref</sub> = hC &nbsp;·&nbsp; E₀L₀ = ℏC &nbsp;·&nbsp; λ<sub>ref</sub>/τ<sub>ref</sub> = L₀/T₀ = C</td><td>The three rows above</td></tr>
+<tr><td>Rest frequency</td><td>Ω² = C²[n²/R<sub>E</sub>² + j(j + 1)/R<sub>S</sub>² + C₂(a,b)/R<sub>C</sub>²]. The reference wave has Ω₃ = 3C/R<sub>E</sub> = 1/T₀. One grain on it has E = ℏΩ₃ = E₀.</td><td><a href="schrodinger-derivation.html#D1">D1</a> &nbsp;·&nbsp; P2</td></tr>
+<tr><td>Three anchors</td><td>C and h are exact. One length fixes λ<sub>ref</sub>, and every SI value above follows. Charge adds e. Multiplying that length by d &gt; 0 multiplies τ<sub>ref</sub> by d and divides E₀ by d. No product above changes.</td><td>The rows above</td></tr>
+<tr><td>The lowest rest wave</td><td>(ΩT₀)² = [n² + j(j + 1)/s² + C₂(a,b)/u²]/9 with s = R<sub>S</sub>/R<sub>E</sub> and u = R<sub>C</sub>/R<sub>E</sub>. The allowed labels obey n ≡ κ ≡ −τ (mod 3), with κ = 2m for some m from −j to j and τ ≡ a − b. The reference wave gives 1. The spin-only wave j = 1 gives 2/(9s²). The color-only wave (1,1) gives 1/(3u²). The mixed wave n = ∓1, j = ½, (1,0) or (0,1) gives [1 + 3/(4s²) + 4/(3u²)]/9. Every other allowed wave with Ω &gt; 0 lies above one of these four. Which of the four is lowest depends on s and u.</td><td>D1 &nbsp;·&nbsp; <a href="11.1_the_geometry.html#modes">1.1</a></td></tr>
+</tbody></table>
+<h2 id="overlap">2. The overlap in all 16 directions</h2>
+<table class="obj wide k-steps"><thead><tr><th scope="col">Step</th><th scope="col">Statement</th><th scope="col">Uses</th></tr></thead><tbody>
+<tr><td>Packet</td><td>A free packet in one clock, at fixed radii, with action Q &gt; 0 and finite energy E &gt; 0. Every occupied frequency is nonnegative. Mode i holds the action Q<sub>i</sub>. w<sub>i</sub> = Q<sub>i</sub>/Q, so every w<sub>i</sub> ≥ 0 and Σ<sub>i</sub> w<sub>i</sub> = 1. E = Σ<sub>i</sub> ω<sub>i</sub>Q<sub>i</sub>.</td><td><a href="../constraints/16d-constraints.html#c212--resolved-displacement">C212</a></td></tr>
+<tr><td>Displacement</td><td>x in M₃ and t in M₁. σ<sub>E</sub> along the charge circle, σ<sub>S</sub> along one unit generator of spin, σ<sub>C</sub> along one unit generator of color. Each σ is an arc length in metres: the angle is σ/R. The spin and color turns act by left multiplication. The identification by H acts by right multiplication, so a left turn is defined on the quotient.</td><td>The metric of <a href="11.1_the_geometry.html#charge">1.1</a></td></tr>
+<tr><td>Modes</td><td>The five displacements commute with each other and with the wave law. Take the modes in their joint eigenbasis. Mode i then has a wave vector k<sub>i</sub>, a winding n<sub>i</sub>, an eigenvalue μ<sub>i</sub> of the spin generator and an eigenvalue ν<sub>i</sub> of the color generator. Premise: the action pairing is unchanged by these displacements, so the joint eigenmodes are orthogonal in it and their actions add.</td><td>Free packet &nbsp;·&nbsp; D1</td></tr>
+<tr><td>Phase</td><td>φ<sub>i</sub> = k<sub>i</sub>·x + n<sub>i</sub>σ<sub>E</sub>/R<sub>E</sub> + μ<sub>i</sub>σ<sub>S</sub>/R<sub>S</sub> + ν<sub>i</sub>σ<sub>C</sub>/R<sub>C</sub> − ω<sub>i</sub>t &nbsp;·&nbsp; A = Σ<sub>i</sub> w<sub>i</sub> exp(iφ<sub>i</sub>)</td><td>C212 with the internal terms added</td></tr>
+<tr><td>Size of μ and ν</td><td>A unit generator is one member of an orthonormal set of generators. The squares of the set add up to the Casimir value. So μ<sub>i</sub>² ≤ j(j + 1) and ν<sub>i</sub>² ≤ C₂(a,b).</td><td>Algebra</td></tr>
+<tr><td>One mode</td><td>|k<sub>i</sub>·x + n<sub>i</sub>σ<sub>E</sub>/R<sub>E</sub> + μ<sub>i</sub>σ<sub>S</sub>/R<sub>S</sub> + ν<sub>i</sub>σ<sub>C</sub>/R<sub>C</sub>| ≤ √(‖k<sub>i</sub>‖² + n<sub>i</sub>²/R<sub>E</sub>² + μ<sub>i</sub>²/R<sub>S</sub>² + ν<sub>i</sub>²/R<sub>C</sub>²) · ‖ΔQ‖ ≤ (ω<sub>i</sub>/C) ‖ΔQ‖, with ‖ΔQ‖² = ‖x‖² + σ<sub>E</sub>² + σ<sub>S</sub>² + σ<sub>C</sub>². So |φ<sub>i</sub>| ≤ ω<sub>i</sub> d<sub>16</sub>/C with d<sub>16</sub> = ‖ΔQ‖ + C|t|.</td><td>Cauchy–Schwarz &nbsp;·&nbsp; D1 &nbsp;·&nbsp; the row above</td></tr>
+<tr><td>All modes</td><td>1 − |A| ≤ 1 − Re A = Σ<sub>i</sub> w<sub>i</sub>(1 − cos φ<sub>i</sub>) ≤ M Σ<sub>i</sub> w<sub>i</sub>|φ<sub>i</sub>| ≤ M (E/Q) d<sub>16</sub>/C, with M = max<sub>u&gt;0</sub> (1 − cos u)/u ≈ 0.724611.</td><td>The row above</td></tr>
+<tr><td>Result</td><td>|A| ≤ η implies M·E·d<sub>16</sub> ≥ (1 − η)·Q·C. With σ<sub>E</sub> = σ<sub>S</sub> = σ<sub>C</sub> = 0 this is C212.</td><td>The row above</td></tr>
+<tr><td>A one-grain packet with energy E₀</td><td>With Q = ℏ and E = E₀: |A| ≤ η implies d<sub>16</sub> ≥ (1 − η) ℏC/(M E₀) = (1 − η) L₀/M = 1.380050140 (1 − η) L₀.</td><td>E₀L₀ = ℏC</td></tr>
+</tbody></table>
+<h2 id="reversal">3. Back and forward in time</h2>
+<table class="obj wide k-steps"><thead><tr><th scope="col">Step</th><th scope="col">Statement</th><th scope="col">Uses</th></tr></thead><tbody>
+<tr><td>Reversal</td><td>Reverse the whole displacement: (x, σ<sub>E</sub>, σ<sub>S</sub>, σ<sub>C</sub>, t) ↦ (−x, −σ<sub>E</sub>, −σ<sub>S</sub>, −σ<sub>C</sub>, −t). Every φ<sub>i</sub> changes sign. The w<sub>i</sub> are real. So A becomes its complex conjugate.</td><td>Section 2</td></tr>
+<tr><td>Consequence</td><td>|A| is the same at the reversed displacement, and A = 0 there exactly when A = 0 here. Every test stated through |A| or through A = 0 holds with the same numbers back and forward.</td><td>The row above</td></tr>
+<tr><td>Inside a one-sided window</td><td>Let ‖ΔQ‖ ≤ C|t|. For every mode the part of φ<sub>i</sub> without t is at most (ω<sub>i</sub>/C)‖ΔQ‖ ≤ ω<sub>i</sub>|t| in size. So every φ<sub>i</sub> has the sign of −t, or is zero. Write u<sub>i</sub> = |φ<sub>i</sub>|. Then u<sub>i</sub> ≤ 2ω<sub>i</sub>|t|.</td><td>Section 2, one mode</td></tr>
+<tr><td>Zero overlap</td><td>A = 0 gives Σ<sub>i</sub> w<sub>i</sub> cos u<sub>i</sub> = 0 and Σ<sub>i</sub> w<sub>i</sub> sin u<sub>i</sub> = 0. For u ≥ 0, cos u ≥ 1 − (2/π)(u + sin u). So 0 ≥ 1 − (2/π) Σ<sub>i</sub> w<sub>i</sub>u<sub>i</sub>, which is Σ<sub>i</sub> w<sub>i</sub>u<sub>i</sub> ≥ π/2.</td><td>One sign for every phase</td></tr>
+<tr><td>The window bound</td><td>π/2 ≤ Σ<sub>i</sub> w<sub>i</sub>u<sub>i</sub> ≤ 2(E/Q)|t|. So E ≥ πQ/(4|t|) ≥ πQ/(4T) when 0 &lt; |t| ≤ T. With Q ≥ ℏ this is E ≥ πℏ/(4T) = h/(8T). The steps are the same for t &gt; 0 and for t &lt; 0, and they hold in all 16 directions.</td><td>The two rows above &nbsp;·&nbsp; <a href="../constraints/16d-constraints.html#c229--future-cone-window">C229</a> is the case t &gt; 0 in M₃</td></tr>
+<tr><td>Time alone</td><td>With ΔQ = 0, u<sub>i</sub> = ω<sub>i</sub>|t| and the same steps give E|t| ≥ πQ/2. For a one-grain packet with energy E₀, A(t) = 0 implies |t| ≥ πℏ/(2E₀) = (π/2) T₀ = τ<sub>ref</sub>/4. A single mode never reaches A = 0.</td><td><a href="../constraints/16d-constraints.html#c223--zero-at-one-location">C223</a></td></tr>
+</tbody></table>
+<h2 id="stretch">4. The stretch in all 16 directions</h2>
+<table class="obj wide k-steps"><thead><tr><th scope="col">Step</th><th scope="col">Statement</th><th scope="col">Uses</th></tr></thead><tbody>
+<tr><td>What the phase holds</td><td>Mode i enters φ<sub>i</sub> through ω<sub>i</sub>, k<sub>i</sub>, n<sub>i</sub>/R<sub>E</sub>, μ<sub>i</sub>/R<sub>S</sub> and ν<sub>i</sub>/R<sub>C</sub>.</td><td>Section 2</td></tr>
+<tr><td>What can change</td><td>n<sub>i</sub> is whole. μ<sub>i</sub> and ν<sub>i</sub> are eigenvalues of the two chosen generators and do not depend on the radii. The three internal terms can change only through the radii.</td><td>Whole windings</td></tr>
+<tr><td>Two Geometries</td><td>P1 and D1 hold the radii fixed, so this step compares two Geometries, each with its own fixed radii. It does not describe radii that change while a wave travels.</td><td><a href="11.1_the_geometry.html#choices">P1 &nbsp;·&nbsp; D1</a></td></tr>
+<tr><td>Radii and wave vectors together</td><td>Let k<sub>i</sub> ↦ k<sub>i</sub>/g and (R<sub>E</sub>, R<sub>S</sub>, R<sub>C</sub>) ↦ (gR<sub>E</sub>, gR<sub>S</sub>, gR<sub>C</sub>). Then ω<sub>i</sub>² = C²‖k<sub>i</sub>‖² + Ω<sub>i</sub>² is divided by g², so ω<sub>i</sub> ↦ ω<sub>i</sub>/g. Each phase obeys φ<sub>i</sub> after the stretch at (ΔQ, t) = φ<sub>i</sub> before it at (ΔQ/g, t/g). With unchanged shares, A<sub>r</sub>(ΔQ, t) = A<sub>e</sub>(ΔQ/g, t/g).</td><td>D1 &nbsp;·&nbsp; <a href="../constraints/16d-constraints.html#c220--physical-scale">C220</a></td></tr>
+<tr><td>No rest frequency</td><td>n = 0, j = 0 and (a,b) = (0,0) give Ω = 0 and ω = C‖k‖. The phase has no internal term. k ↦ k/g alone gives the same relation.</td><td>D1</td></tr>
+<tr><td>Radii held fixed</td><td>ω<sub>r</sub>² = Ω² + C²‖k‖²/g², while (ω<sub>e</sub>/g)² = Ω²/g² + C²‖k‖²/g². They are equal only when Ω = 0 or g = 1. So A<sub>r</sub>(X) = A<sub>e</sub>(X/g) fails for some X when an occupied mode has Ω &gt; 0 and g ≠ 1. At t = 0 no frequency enters, and the relation holds for a displacement in M₃. When all occupied modes share one frequency, A is one phase factor times a sum without t, and |A| obeys the relation.</td><td>D1</td></tr>
+<tr><td>The reference grain</td><td>When the radii stretch, L₀ = R<sub>E</sub>/3 ↦ gL₀. Then λ<sub>ref</sub>, τ<sub>ref</sub> and T₀ are multiplied by g and E₀ = ℏC/L₀ is divided by g. C, ℏ, q₀, s and u do not change.</td><td>Section 1</td></tr>
+</tbody></table>
+<h2 id="lookback">5. The proposed law, back and forward</h2>
+<table class="obj wide k-steps"><thead><tr><th scope="col">Step</th><th scope="col">Statement</th><th scope="col">Uses</th></tr></thead><tbody>
+<tr><td>Expression</td><td>For flat, direct light, r = CL and d = √2 L: g(L) = 1/√(1 − 2L²/H²) for 2L² &lt; H².</td><td><a href="../constraints/16d-constraints.html#c122--trial-direct-lookback">C122</a> &nbsp;·&nbsp; <a href="../constraints/16d-constraints.html#c136--test-the-assumed-transfer-law">C136</a> &nbsp;·&nbsp; a proposed law</td></tr>
+<tr><td>The interval enters as a square</td><td>The expression has the same value for an interval of the same size on either side of K’s present. Its smallest value is 1, at zero interval.</td><td>The row above</td></tr>
+<tr><td>What this does not show</td><td>It does not derive the law. It does not show that the law holds forward. The catalogue states the law for lookback. Both are To be determined.</td><td><a href="fundamental-units.html#tbd">Section 6 of the specification</a></td></tr>
+</tbody></table>
+<h2 id="checks">6. Numerical checks</h2>
+<table class="obj wide k-steps"><thead><tr><th scope="col">Section</th><th scope="col">What the program tests</th><th scope="col">Files</th></tr></thead><tbody>
+<tr><td>1</td><td>The products, on 2,000 random charge radii. Ω₃T₀ = 1. The longest charge-only wavelength. The spin-only and color-only values.</td><td rowspan="5"><a href="checks/units-and-grain-checks.py">The program</a> &nbsp;·&nbsp; <a href="checks/units-and-grain-checks.txt">its output</a></td></tr>
+<tr><td>2</td><td>The eigenvalue bounds for six color labels and five spin labels. The one-mode bound and the result on 20,000 random packets with displacements in all 16 directions.</td></tr>
+<tr><td>3</td><td>The conjugate under reversal. One sign for every phase inside both one-sided windows, on 20,000 cases. The inequality for cos u.</td></tr>
+<tr><td>4</td><td>The stretch with the radii, on 5,000 cases. The two cases with the radii held fixed.</td></tr>
+<tr><td>5</td><td>The five values of g and the same values at the opposite sign of the interval.</td></tr>
+</tbody></table>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

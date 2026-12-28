@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can a receiver read? · Dark matter</title>
+<meta name="description" content="Two ways of writing one wave give the same odds. Taking the wave away is a different experiment.">
+<style>
+:root{color-scheme:light;--paper:#fdfcf8;--ink:#172c2e;--teal:#0a5d55;--copper:#79502f;--line:#c6d6d2;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(1.125rem,1.5vw,1.26rem)/1.58 Georgia,"Times New Roman",serif;text-rendering:optimizeLegibility}
+main{width:min(calc(100% - 3.25rem),45rem);margin:auto;padding:clamp(1.7rem,5vw,4.45rem) 0 4rem}
+header{border-top:4px solid var(--teal);padding-top:1.12rem}
+.kicker{font:650 .8rem/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.88em}
+.kicker span{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor}
+h1,h2,h3{color:#12292b;text-wrap:balance;line-height:1.15}
+h1{font:500 clamp(2.5rem,6.5vw,4.25rem)/1.06 Georgia,serif;letter-spacing:-.048em;margin:.95rem 0 1.28rem}
+h2{font:500 clamp(1.68rem,3.5vw,2.17rem)/1.2 Georgia,serif;letter-spacing:-.032em;margin:2.25rem 0 .84rem}
+h3{font:680 1.17rem/1.34 var(--sans);color:var(--teal);letter-spacing:-.02em;margin:1.6rem 0 .53rem}
+p{margin:0 0 .93rem;text-wrap:pretty}
+p.lead{font-size:1.19em;line-height:1.44;letter-spacing:-.012em}
+strong{color:#113e3b}
+a{color:#005c56;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+a:hover{color:#844323}
+:focus-visible{outline:3px solid #ae662d;outline-offset:4px}
+:target{scroll-margin-top:1.5rem}
+article :is(p,h2,h3):target{background:#fff1bd}
+.model{display:grid;grid-template-columns:1.1fr 1fr;gap:1.35rem;align-items:center;border-block:1px solid var(--line);margin:1.1rem 0 1.18rem;padding:.8rem 0}
+.definitions p{display:grid;grid-template-columns:2.5rem auto;gap:.6rem;align-items:start;font:500 1.045rem/1.48 var(--sans);margin:0;padding-block:.95rem}
+.definitions p+p{border-top:1px solid #dee5df}
+.letter{font:italic 2.3rem/1 Georgia,serif;color:var(--teal);text-align:center}
+#observation .letter{color:var(--copper)}
+.venn{margin:0}
+.venn svg{display:block;width:100%;max-width:350px;height:auto;margin:auto}
+.identity,.math{font-variant-numeric:lining-nums tabular-nums;background:#eaf3ef;color:#113e3b;margin:1.2rem 0;padding:.85rem 1rem;line-height:1.42}
+.identity{text-align:center;font-size:1.27em;word-spacing:.075em}
+.identity strong{font-weight:500}
+.identity i{font-size:1.1em}
+#answer{margin-bottom:2.2rem}
+#conclusion{border-top:1px solid var(--line);padding-top:1.85rem}
+details{border-top:1px solid var(--line);padding:0}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.1rem;list-style:none;font:630 1.01rem/1.44 var(--sans);padding:1.15rem 0;color:var(--teal)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.45rem/1 var(--sans)}
+details[open]>summary::after{content:"−"}
+details[open]{padding-bottom:1rem}
+details p{font-size:.95em}
+.math{font-size:1.07em;border-left:3px solid var(--teal);overflow-wrap:anywhere}
+.math sub{font-size:.75em;vertical-align:sub}
+small,.source,.fine{font:400 .9rem/1.55 var(--sans);color:#445953}
+.trial{border:1px solid var(--line);padding:1.2rem 1.3rem;background:white;margin:1rem 0}
+.trial label,.trial output,.links,.trial button{font:570 .99rem/1.47 var(--sans)}
+.trial output{display:block;font-variant-numeric:tabular-nums;color:#134b47}
+.trial input{width:100%;margin:1.2rem 0 .3rem;accent-color:var(--teal);cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:#4b6162;font:500 .83rem var(--sans);margin-bottom:1rem}
+.trial button{margin-top:1rem;padding:.38rem .86rem;background:#f1f6f3;border:1px solid #97bcb6;border-radius:4px;color:#084a43;cursor:pointer}
+.trial button:hover{background:#d7eae4}
+.proof{padding-top:1.7rem;margin-top:0;border-top:1px solid var(--line)}
+.proof h2{font:650 1.2rem/1.3 var(--sans);margin:0 0 .75rem;letter-spacing:-.02em}
+.proof p{font-size:.94em}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding-block:.2rem 1.15rem}
+.audit{margin-top:1rem;color:#334747;border-bottom:1px solid var(--line)}
+.audit summary{font-size:.91rem}
+.audit :is(p,li,th,td){font:400 .925rem/1.5 var(--sans);overflow-wrap:anywhere}
+.audit .scores{width:100%;text-align:left;border-collapse:collapse;margin-bottom:1rem}
+.scores th,.scores td{border-bottom:1px solid var(--line);vertical-align:top;padding:.68rem .72rem .68rem 0}
+.scores th{width:25%;font-weight:640}.scores td:nth-child(2){white-space:nowrap}
+@media(max-width:660px){main{width:calc(100% - 2.4rem);padding-top:1.4rem}.model{display:block;padding-top:0}.definitions p{font-size:1rem;grid-template-columns:2rem 1fr;gap:.86rem;padding-block:.8rem}.venn svg{max-width:303px}.letter{font-size:2rem}h1{font-size:clamp(2.32rem,9vw,3.25rem)}.lead{font-size:1.12em}.identity{font-size:1.18em}.audit .scores,.scores tbody,.scores tr{display:block}.scores th,.scores td{display:inline-block;width:auto;border:none;padding:.5rem .55rem 0 0}.scores td:last-child{display:block;padding:.12rem 0 .67rem;border-bottom:1px solid var(--line)}.trial{padding:1rem}.math{font-size:.98em}}
+@media print{body{color:#172c2e;background:#fff;font-size:11.5pt}main{width:100%;padding:0}header{padding-top:.8rem}h1{font-size:35pt}h2{font-size:19pt;margin:1.2rem 0 .6rem}h2,h3,summary{break-after:avoid}.model,.math,.identity{break-inside:avoid}.model{display:grid}.trial,.audit,details:not([open]){display:none}.venn, .identity{print-color-adjust:exact}a{color:inherit}}
+.nowrap{white-space:nowrap}
+article sup,article sub,.sheet sub{font-size:.72em;line-height:0}
+.meaning{margin:1.5rem 0 1.65rem;padding:1.2rem 1.35rem 1rem;background:#eef5f1;border-left:3px solid var(--teal)}
+.meaning p+p{font-size:.963em}
+.term{text-decoration-style:dotted;text-underline-offset:.19em;text-decoration-thickness:1.5px;cursor:help}
+.term:is(:hover,[aria-expanded=true]){text-decoration-style:solid;background:#d5e8df}
+.usage{color:#425e56;font:500 .825rem/1.5 var(--sans)}
+.flag{color:#784f26;background:#f7efdf;font:600 .7rem/1.55 var(--sans);padding:.12em .45em;border:1px solid #e9d7b8;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+#reading{border-top:1px solid var(--line);margin-top:1.65rem;padding:1.45rem 0 .4rem}
+#reading h2{margin:0 0 .6rem;font-size:1.76rem}
+#reading h3{font:650 1.04rem/1.45 var(--sans);margin:1.35rem 0 .32rem}
+#reading :is(ul,table){font:450 .942rem/1.53 var(--sans);text-align:left}
+#reading ul{list-style:none;padding:0;margin:0 0 1.2rem}
+#reading li{padding:.24rem 0}
+.reading{border-collapse:collapse;table-layout:fixed;width:100%}
+.reading th,.reading td{border-bottom:1px solid #d6dfdb;padding:.58rem .45rem .58rem 0;vertical-align:top;font-weight:450}
+.reading thead th{font-weight:660;color:#334c46;font-size:.85rem;background:#ecf2ee}
+.reading th{padding-left:.57rem;width:56%}
+.reading td,.reading th+th{padding-left:.45rem;width:44%}
+.reading td a{font-variant-numeric:lining-nums}
+.sheet{display:none;background:var(--paper);color:var(--ink);width:min(32rem,calc(100vw - 24px));border:1px solid #99b6aa;border-top:3px solid var(--teal);border-radius:8px;box-shadow:0 12px 44px #142f2c2e,0 1px 3px #0a504b12;overscroll-behavior:contain}
+.sheet:target{display:block;max-width:100%}
+.enhanced .sheet{display:none;max-width:none;position:fixed;z-index:10;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+.enhanced .sheet.active{display:block}
+.sheet-head,.audit-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;position:sticky;top:0;z-index:1;background:var(--paper);padding:.6rem .75rem .6rem 1.05rem}
+.sheet-head h3{margin:0;font:500 1.5rem/1.24 Georgia,serif;color:var(--teal)}
+.dismiss{cursor:pointer;color:#174b45;background:transparent;border:1px solid #bfcec8;width:2.35rem;height:2.35rem;flex-shrink:0;font:400 1.55rem/1 var(--sans);border-radius:50%;display:grid;place-items:center;padding:0 0 .1em}
+.dismiss:hover{background:#dfede6}
+.sheet table{width:100%;table-layout:fixed;text-align:left;border-collapse:collapse;font:400 1rem/1.46 Georgia,serif}
+.sheet :is(td,th){border-block:1px solid #d4dfd9;padding:.61rem 1rem;vertical-align:top;overflow-wrap:anywhere}
+.sheet th{font:600 .841rem/1.48 var(--sans);color:#29483f}
+.sheet tr th:first-child{width:32%;padding-right:.1rem}
+.sheet thead{background:#edf4f0}
+.sheet .reference a{font:500 .88rem/1.5 var(--sans)}
+.sheet-link{padding:.84rem 1rem .97rem}
+.sheet .sheet-link a{font-weight:660;font-size:.918rem}
+
+
+dialog.audit{margin:auto;padding:0;width:min(54rem,calc(100vw - 2rem));max-width:none;max-height:87vh;max-height:87dvh;color:var(--ink);background:var(--paper);border:0;border-radius:9px;box-shadow:0 12px 62px #0f221e38;overscroll-behavior:contain}
+dialog.audit::backdrop{background:#102827a3}
+html:has(dialog[open]){overflow:hidden}
+.audit-top{border-bottom:1px solid var(--line);padding:.88rem 1.5rem}
+.audit-top h2{margin:0;font-size:1.63rem}
+.audit-body{padding:1.21rem 1.65rem}
+.audit-body h3{font-size:1rem;margin:1.42rem 0 .53rem}
+.audit .scores th,.audit .scores td{font-size:.875rem}
+.scores thead{color:var(--teal)}
+.scores thead th{font-weight:670;width:auto}
+.scores thead th:first-child{width:23%}
+.scores thead th:nth-child(2){width:11%}
+.passage{display:block;margin-top:.33rem;font-size:.79rem}
+.passage a{display:inline-block;margin-right:.54rem}
+.audit ol{padding-left:1.38rem}
+.audit li{margin-bottom:.38rem}
+@media(max-width:660px){.meaning{padding:1rem .9rem}.sheet :is(td,th){padding:.54rem .68rem}.sheet-head h3{font-size:1.28rem}.sheet th{font-size:.78rem}.sheet table{font-size:.95rem}.sheet tr th:first-child{width:34%}#reading table{font-size:.866rem}.reading thead th{font-size:.79rem}.reading th,.reading td{padding:.52rem .35rem}.audit-body{padding:1rem}.audit-top{padding:.62rem 1rem}.audit-top h2{font-size:1.28rem}.scores thead{display:none}.audit .scores td:nth-child(2){font-weight:620;color:var(--teal)}.review-trigger{font-size:.87rem}.review-trigger span:last-child{min-width:5.5rem}}
+@media print{.sheet,.review-trigger,.usage,dialog.audit{display:none!important}#reading,.meaning{break-inside:avoid}.term{color:inherit;text-decoration:none}}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;border-top:1px solid var(--line);padding-top:.8rem;margin:1.12rem 0 1.35rem;font:580 .855rem/1.55 var(--sans)}
+.jump a{text-decoration:none;border-bottom:1px solid #afc9c0}
+.proof h2,.reproduce h2,#reading h2{font:500 1.86rem/1.18 Georgia,serif;letter-spacing:-.025em;margin:0 0 .91rem}
+.reproduce{margin-top:1.85rem;padding-top:1.53rem;border-top:1px solid var(--line)}
+.chain{margin:1.1rem 0;padding-left:1.7rem}
+.chain li{padding-left:.33rem;margin-bottom:1.08rem}
+.chain li::marker{color:var(--teal);font:italic 1.19rem Georgia,serif}
+.chain h3,#testing h3{margin:.2rem 0 .38rem;font-size:1.03rem}
+.chain p,.reproduce p{font-size:.932em}
+.chain code,.reproduce code,.assumptions code{overflow-wrap:anywhere;font:500 .88em/1.42 Consolas,"Liberation Mono",monospace}
+.assumptions{border-left:3px solid #84a69a;background:#edf4ef;padding:.89rem 1rem;margin:1.25rem 0}
+.download{display:inline-flex;flex-wrap:wrap;gap:.3rem .66rem;align-items:center;border:1px solid var(--teal);border-radius:6px;color:white;background:var(--teal);padding:.73rem 1.1rem;text-decoration:none;font:600 1rem/1.32 var(--sans);margin:.2rem 0 1.32rem}
+.download:not(:focus):hover{color:#fff;background:#084a43}
+.download:focus{color:white}
+.download small{color:#ddf7ec;font-size:.79rem}
+.download span{font-size:1.3rem}
+.reproduce pre{background:#edf3f0;border-left:3px solid #679687;overflow-x:auto;padding:.87rem 1rem;margin:.75rem 0;font:450 1rem/1.52 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.reproduce pre code{font-size:1em}
+.reproduce details h3{margin-top:1.75rem!important}
+.reproduce li{font:500 .945rem/1.64 var(--sans);padding:.2rem 0}
+#reading table.reading{font-size:.895rem}
+#reading .reading :is(td,th){padding:.68rem .56rem;vertical-align:top;overflow-wrap:anywhere}
+#reading .reading th:first-child{width:38%}
+#reading .reading th:nth-child(2){width:32%}
+#reading .reading th:nth-child(3){width:30%}
+#reading .reading thead th{background:#e5efe9}
+#reading .reading td:nth-child(3){background:#f4f7f3}
+#reading .reading td:nth-child(3) a{font-weight:570}
+.tnote{margin-top:.77rem}
+@media(max-width:630px){
+#reading .reading, #reading .reading tbody, #reading .reading tr{display:block}
+#reading .reading tr{padding:.49rem 0;border-top:1px solid var(--line)}
+#reading .reading thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#reading .reading :is(td,th:first-child){width:100%;display:grid;grid-template-columns:minmax(6.14rem,32%) minmax(0,1fr);gap:.58rem;padding:.45rem .46rem;border:0}
+#reading .reading :is(td,th)::before{content:attr(data-label);font:620 .756rem/1.42 var(--sans);color:#395750;padding-top:.08rem}
+#reading table.reading{font-size:.9rem}
+.reproduce pre code{font-size:.875rem}
+.reproduce pre{padding:.68rem}
+.chain{padding-left:1.24rem}
+.download{padding:.71rem .85rem}
+.jump{gap:.26rem 1rem}}
+@media print{.jump,.download{display:none}.chain li,.reading tr,.reproduce pre{break-inside:avoid}}
+
+:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+
+
+.ymg-page { --ymg-width: 824px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story > .mast, .ymg-story > footer {
+    background: white; color: var(--ymg-text); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .page.rail, .ymg-story > footer > .page { width: 100% }
+  .ymg-story .rail a, .ymg-story .toplinks a { color: var(--ymg-link); text-decoration: underline }
+  .ymg-story .rail a:is([aria-current],:hover,:focus-visible) { color: var(--ymg-ink); background: #f3f3f3 }
+  .ymg-story .cover .sub { font: 400 1.15em/1.35 var(--ymg-serif); color: var(--ymg-text) }
+}
+
+
+.ymg-sections .ymg-tab{position:relative}
+.ymg-sections .ymg-tab:has(>.ymg-sub)>.ymg-tablink::after{content:"\25BE";margin-left:4px;font-size:10px}
+.ymg-sections .ymg-sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10)}
+.ymg-sections .ymg-tab:hover>.ymg-sub,.ymg-sections .ymg-tab:focus-within>.ymg-sub{display:block}
+.ymg-sections .ymg-sub .ymg-subitem{display:block;list-style:none;margin:0;padding:0}
+.ymg-sections .ymg-sub a{display:block;padding:7px 14px;white-space:nowrap;font:500 13px/16px var(--ymg-sans);color:var(--ymg-ink);text-decoration:none}
+.ymg-sections .ymg-sub a:hover{text-decoration:underline}
+.ymg-sections .ymg-sub .ymg-sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.ymg-sections .ymg-sub{display:none!important}}
+@media print{.ymg-sections .ymg-sub{display:none!important}}
+
+:root{--paper:#fff;--ink:#363636;--teal:#00665e}
+body{overflow-wrap:anywhere}
+.ymg-story .cover{border-top:none;padding-top:0}
+.ymg-story .cover h1{margin:20px 0 16px}
+.ymg-story .toplinks{justify-content:flex-start;text-align:left;align-items:baseline;margin:16px 0 28px;padding:0;gap:6px 19px;border:0}
+.ymg-story .toplinks a{border:none;text-underline-offset:3px;white-space:nowrap}
+.ymg-story .toplinks a:hover,.ymg-story .toplinks a:focus-visible{color:#121212}
+#open-review.review-trigger{margin:0 0 0 auto;padding:0;display:inline-block;width:auto;text-align:right;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
+.ymg-story .toplinks #open-review:hover{color:var(--ymg-ink)}
+.ymg-story main>article>p.lead{max-width:640px;margin:0 auto 16px;font:1.1em/1.46 var(--ymg-serif);letter-spacing:normal}
+.ymg-story .routes{display:flex;flex-wrap:wrap;gap:10px 20px;padding:1.3rem 0;margin:2rem 0 0;border-top:1px solid var(--line);font:600 14px/1.5 var(--sans)}
+.ymg-story article>nav{max-width:640px;margin:0 auto 16px}
+.ymg-story article>nav a{color:var(--ymg-link)}
+main table.obj{width:100%;border-collapse:collapse;margin:24px auto}
+main table.obj th,main table.obj td{text-align:left;vertical-align:top;padding:10px 9px 10px 0;border-bottom:1px solid #d3ddda;font:16px/1.48 var(--ymg-sans)}
+main table.obj th{font-weight:600}
+main table.obj thead th{border-block:1px solid #234b48}
+main .dm{background:#f1f6f5;color:#153e3d;padding:12px 14px;border-left:3px solid #28796b;margin:14px auto 20px;font-variant-numeric:tabular-nums;max-width:640px}
+main .dm sub,main .dm sup{line-height:0}
+.ymg-story table a{color:var(--ymg-link)}
+.ymg-story .audit :is(th,td){overflow-wrap:anywhere}
+.ymg-story .sheet a.term{cursor:pointer}
+.ymg-story [id]{scroll-margin-top:24px}
+@media (width < 1100px){
+ .ymg-page .ymg-side{grid-area:1/1;margin:0 0 24px}
+ .ymg-story{grid-area:2/1}
+ .ymg-side .ymg-articles{display:flex;justify-content:flex-start;gap:0 24px;border-bottom:1px solid var(--ymg-line)}
+ .ymg-articles .ymg-item{border:0}
+}
+@media(max-width:540px){
+ .ymg-side .ymg-articles{justify-content:space-between;gap:0 8px}
+ .ymg-articles .ymg-item{font-size:14px;line-height:18px}
+ main table.obj th, main table.obj td{font-size:14px}
+ .ymg-story .cover{padding-bottom:18px}
+ .ymg-story .cover h1{margin:14px 0}
+}
+@media(max-width:690px){
+ .ymg-story .toplinks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;justify-items:start;font-size:13px}
+ .ymg-story .toplinks a{grid-column:1;white-space:normal}
+ .ymg-story .toplinks #open-review{grid-column:2;grid-row:1;justify-self:end;max-width:11em}
+}
+@media print{main .toplinks,main .routes{display:none}main .dm{break-inside:avoid}}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.ymg-side details.ymg-view{display:block;margin:0;padding:0;border-bottom:1px solid var(--ymg-line)}
+.ymg-side details.ymg-view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--ymg-serif);color:var(--ymg-ink)}
+.ymg-side details.ymg-view>summary::-webkit-details-marker{display:none}
+.ymg-side details.ymg-view>summary::before{content:"\25B8";display:inline-block;width:16px;color:#727272}
+.ymg-side details.ymg-view[open]>summary::before{content:"\25BE"}
+.ymg-side details.ymg-view>summary:hover{text-decoration:underline}
+.ymg-side details.ymg-view>.ymg-articles{padding-left:16px;border-top:1px solid var(--ymg-line)}
+.ymg-side details.ymg-view>.ymg-articles>.ymg-item:last-child{border-bottom:0}
+</style><style id="dm-draft">/* msg_2441: pages still draft, greyed in the navigation; their links kept. msg_2443: a lighter grey */.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style id="dm-views">/* msg_2442: his pages' own + and - kept off the left list's two groups */.ymg-side details.ymg-view>summary::after{content:none}</style><style>
+.ymg-story .toplinks #open-review{margin-inline-start:auto;text-align:right}
+main .proofmap{--ka:#075c53;--kb:#834629;--soft:#f7f5ef;--edge:#c5ccc7;max-width:700px;margin:1.7rem auto 2rem;font:400 1rem/1.4 var(--sans);color:#192522;text-align:center;break-inside:avoid}
+.proofmap .mhead{display:flex;align-items:center;justify-content:center;gap:1.5rem;padding:1.1rem .6rem;background:#f6f6f1;border-block:1px solid var(--edge);flex-wrap:wrap}
+.proofmap .mhead>div{display:grid;gap:.35rem}
+.proofmap .cap,.proofmap .edge,.record .eyetag,.contract dt,.pm-sheet .cap,.proofmap figcaption,.jumpmap{font:580 .79rem/1.4 var(--sans);letter-spacing:.01em;color:#515e59}
+.proofmap .cap,.record .eyetag,.pm-sheet .cap{text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
+.proofmap .expr{font:italic 1.96rem/1.18 Georgia,serif;white-space:nowrap;letter-spacing:.04em}
+.proofmap a.term,main a.term.formula{color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:.23em;text-decoration-thickness:1px;border:0}
+.proofmap a.term:focus-visible,main .pm-sheet a:focus-visible,a.term.formula:focus-visible{outline:3px solid #bc7c3d;outline-offset:4px}
+.proofmap .bridge{color:#50615d;font-size:1.38rem}
+.proofmap .fork{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:.1rem}
+.proofmap .lane{--tone:var(--ka);--tint:#edf5f1;min-width:0;display:grid;grid-template-rows:auto 1fr auto 1fr auto}
+.proofmap .lane+.lane{--tone:var(--kb);--tint:#faf0e8}
+.lane .topic,.lane .node{color:var(--tone)!important;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:.78rem .75rem;gap:.29rem;background:var(--tint);text-decoration:none!important}
+.lane .topic{font:600 1.08rem/1.23 Georgia,serif;border-top:3px solid var(--tone)!important;min-height:6.1rem}
+.lane .node{border:1px solid var(--edge)!important;background:white;border-radius:4px;font:500 .98rem/1.35 var(--sans);min-height:6.3rem}
+.lane .topic b,.lane .node b{font:italic 1.54rem/1 Georgia,serif;text-decoration:underline dotted 1px;text-underline-offset:4px}
+.lane .topic:hover,.lane .node:hover,.proofmap .expr:hover{box-shadow:0 0 0 2px currentColor;border-radius:4px}
+.lane .edge{color:var(--tone);display:block;padding:.4rem .1rem}
+.lane .edge:before{content:"↓";font:400 1.16rem/1 var(--sans);margin-right:.38rem}
+.proofmap .outcome{padding:.9rem .4rem;border-block:1px solid var(--edge);background:#f6f6f1;font:normal 1.2rem/1.4 Georgia,serif}
+.proofmap figcaption{margin:.8rem auto;max-width:35rem;font-weight:400}
+.ymg-story main .pm-sheet{z-index:10003;text-align:left}
+.pm-sheet .note{padding:.25rem 1.15rem 1rem;font:normal 1.04rem/1.46 Georgia,serif}
+.pm-sheet .note p{margin:.25rem 0 .85rem}
+.pm-sheet .note a,main .linkset a,main .record a{overflow-wrap:anywhere}
+.pm-sheet .note .cap{margin:1rem 0 .3rem}
+.pm-sheet .note ul{list-style:none;padding:0;margin:.4rem 0;font:500 .9rem/1.6 var(--sans)}
+.pm-sheet .note li{border-top:1px solid #ddd;margin:0;padding:.36rem 0}
+.pm-sheet .note li a+ a{float:right}
+.pm-sheet .note details{font:500 .92rem/1.45 var(--sans);margin:1rem 0}
+main .record{border-top:1px solid #c4cfcb;margin:.2rem auto;max-width:670px;padding:.72rem 0}
+main .record summary{font:500 1rem/1.45 var(--sans);overflow-wrap:anywhere;cursor:pointer}
+.record .eyetag{display:inline-block;min-width:4.3rem;color:#226156}
+.contract{margin:.8rem 0;display:grid;grid-template-columns:6.1rem minmax(0,1fr);gap:.6rem .9rem;font:400 1rem/1.46 Georgia,serif}
+.contract dd,.contract dt{margin:0;overflow-wrap:anywhere}
+.contract dt{padding-top:.17rem}
+main .record pre,main .codebox{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f2;color:#152f2d;padding:.9rem;font:normal .82rem/1.55 Consolas,monospace;max-height:32rem;overflow:auto}
+main .jumpmap{display:flex;gap:10px 21px;flex-wrap:wrap;margin:1rem 0 1.75rem;line-height:1.65}
+main .technical{max-width:660px;margin:auto}
+.technical .math{overflow-wrap:anywhere;white-space:normal;padding:.8rem;background:#f5f6f2;font:normal 1.12rem/1.7 Georgia,serif}
+main .paperlink{display:block;width:fit-content;margin:.8rem 0;font:600 .92rem/1.4 var(--sans)}
+main .result-line{font:normal 1.15rem/1.45 Georgia,serif;border-left:3px solid #286456;padding-left:1rem}
+@media(max-width:560px){.proofmap .mhead{gap:.75rem}.proofmap .expr{font-size:1.53rem}.proofmap .bridge{display:none}.proofmap .fork{gap:.44rem}.lane .node,.lane .topic{font-size:.92rem;padding:.65rem .36rem;min-height:6.65rem}.lane .edge{font-size:.73rem}.contract{display:block}.contract dd{margin-bottom:.72rem}.pm-sheet .note li a+a{display:block;float:none}.proofmap .lane{grid-template-rows:7.25rem 1fr 3.3rem 1fr auto}}
+@media print{.record>*,.record:not([open])>*{display:block!important}.record pre{max-height:none!important}.proofmap .lane{break-inside:avoid}}
+</style><style>
+#popup-toggle{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:6px 13px;margin:0 0 16px;background:#fff;border:1px solid #a4b8b3;border-radius:22px;color:#164e46;cursor:pointer;font:600 .86rem/1.3 var(--sans)}
+#popup-toggle[hidden]{display:none}
+#popup-toggle:before{content:"";width:29px;height:17px;border-radius:12px;background:radial-gradient(circle at 8.5px 50%,white 5px,transparent 6px),#64716f}
+#popup-toggle[aria-pressed=true]:before{background:radial-gradient(circle at 20.5px 50%,white 5px,transparent 6px),#075c53}
+#popup-toggle:focus-visible{outline:3px solid #bc7c3d;outline-offset:3px}
+#popup-toggle:hover{background:#eef5f1}
+.no-popups .proofmap a.term{cursor:pointer}
+.no-popups dialog.audit[open]{position:static;max-height:none;width:100%;overflow:visible;box-shadow:none;margin:1rem auto}
+@media print{#popup-toggle{display:none}}
+</style>
+<style>.reader-plain{margin:1rem 0}.reader-plain summary{cursor:pointer;color:var(--teal);font:600 1rem/1.4 var(--sans)}.reader-plain details{border-top:1px solid var(--line);padding:.7rem 0}.reader-plain table{width:100%;text-align:left;font:400 1rem/1.5 var(--sans);overflow-wrap:anywhere;table-layout:fixed}.reader-plain table th{width:30%}.reader-plain table td{padding:.55rem}.reader-plain{display:none}.no-popups .reader-plain{display:block}.reader-plain li{overflow-wrap:anywhere}#popup-hint{margin-left:.75rem;font:500 .83rem/1.4 var(--sans)}</style>
+<style>
+.ymg-story .toplinks.jump{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:1rem;row-gap:.7rem}
+.ymg-story .toplinks.jump .near{grid-area:1/1;display:flex;align-items:baseline;flex-wrap:wrap;gap:.38rem 1.1rem}
+.ymg-story .toplinks.jump .review-pair{grid-area:1/2;justify-self:end;display:flex;justify-content:flex-end;align-items:baseline;gap:.43rem 1.15rem;flex-wrap:wrap}
+.ymg-story .toplinks.jump .review-pair a.review-trigger{display:inline-block;text-align:right;font-weight:700;max-width:none;width:auto;margin:0;padding:0;color:var(--teal);white-space:normal;text-decoration:underline;text-underline-offset:3px}
+.ymg-story .toplinks.jump .review-pair a.review-trigger:hover{color:#152e2d}
+.ymg-story .review-pair a:focus-visible,dialog.audit a:focus-visible,dialog.audit button:focus-visible{outline:3px solid #ad703c;outline-offset:4px}
+#lean-review .audit-body{overflow-wrap:anywhere;text-align:left}
+#lean-review .audit-body h3{margin:1.3rem 0 .5rem;text-align:left;line-height:1.28}
+#lean-review .audit-body li{margin:.5rem 0;line-height:1.5}
+#lean-review .audit-body p{margin:.7rem 0;line-height:1.52}
+#lean-review .audit-body .outcome-line{padding:.83rem 1rem;background:#eef5f1;border-left:3px solid #1e6c61}
+#lean-review .audit-body .audit-source{border-top:1px solid #c4d3cf;margin-top:1rem;padding-top:.72rem;font:550 .91rem/1.64 var(--sans)}
+#lean-review:not([open]){display:none}
+#lean-review .audit-body summary{font:600 .95rem/1.5 var(--sans);cursor:pointer}
+#lean-review code{font:500 .89em/1.45 Consolas,monospace;white-space:normal}
+#lean-review .audit-top h2{margin:0;text-align:left}
+.no-popups #lean-review .audit-top{position:static}
+@media(max-width:1100px){.ymg-story .toplinks.jump .review-pair{flex-direction:column;align-items:flex-end}}
+@media(max-width:720px){
+.ymg-story .toplinks.jump{grid-template-columns:minmax(0,1fr) minmax(0,47%);gap:.6rem .68rem}
+.ymg-story .toplinks.jump .near{flex-direction:column;align-items:flex-start;min-width:0}
+.ymg-story .toplinks.jump .near a{white-space:normal;text-align:left}
+.ymg-story .toplinks.jump .review-pair{min-width:0;overflow-wrap:anywhere}
+.ymg-story .toplinks.jump .review-pair a.review-trigger{max-width:100%}
+}
+@media print{.ymg-story .toplinks.jump{display:none!important}}
+</style>
+<style>.ymg-story main header.cover h1{font-size:clamp(2.05rem,4.35vw,3.35rem);text-wrap:balance;line-height:1.09;letter-spacing:-.023em}.cover .sub{text-wrap:balance}.no-popups .usage{display:none}</style>
+<style>
+.ymg-story main .model{max-width:675px;margin:1.15rem auto;padding:.8rem 0;display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:.7rem;border-block:1px solid #c1d3ce}
+.ymg-story main .model .definitions p{display:grid;grid-template-columns:1.8rem minmax(0,1fr);align-items:center;gap:.6rem;text-align:left;font:600 1rem/1.46 var(--sans);margin:0;padding:.94rem .16rem}
+.model .letter{font:italic 1.8rem/1 Georgia,serif;color:#0a5d55}
+.model #observation .letter{color:#79502f}.model .venn{margin:0}.model .venn svg{width:100%;max-width:340px;display:block;height:auto;margin:0 auto}
+.ymg-story .identity{white-space:normal}
+@media(max-width:570px){.ymg-story main .model{grid-template-columns:1fr}.ymg-story main .model .definitions p{padding:.62rem .12rem}.model .venn svg{max-width:287px}}
+</style><style id="dm-mobile">
+@media screen and (max-width:900px){
+.ymg-page .ymg-side .ymg-articles{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:1.05rem;justify-content:flex-start;max-width:100%;scrollbar-width:thin}
+.ymg-page .ymg-side .ymg-articles .ymg-item{display:block;flex:0 0 auto!important;max-width:10.2rem;min-width:min-content!important;overflow-wrap:normal!important;word-break:normal;line-height:1.3}
+.ymg-page .ymg-side .ymg-articles .ymg-title{overflow-wrap:normal;word-break:normal}
+.ymg-page .ymg-side .ymg-view{max-width:100%}
+.ymg-story main.page .toplinks.jump .near{display:flex;flex-flow:row wrap;gap:.5rem 1rem}
+}
+</style><style>
+.dm-key,.dm-lab{--dm-ink:#153d42;--dm-sea:#006e6a;--dm-amber:#d79240;--dm-rule:#b6d3cf;color:var(--dm-ink);line-height:1.48}
+.dm-key{border-left:4px solid var(--dm-sea);background:#edf6f4;padding:1rem 1.15rem;margin:1.5rem 0}
+.dm-key p:last-child,.dm-lab p:last-child{margin-bottom:0}
+.dm-label,.dm-routes{font:650 .86rem/1.55 var(--sans,system-ui);color:#00605e}
+.dm-label{text-transform:uppercase;font-size:.78rem;letter-spacing:.085em;margin-bottom:.65rem}
+.dm-routes{margin:1rem 0 1.55rem;display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;border-block:1px solid #b6d3cf;padding:.75rem 0}
+.dm-lab{padding:1.5rem 0;border-block:2px solid var(--dm-sea);margin:2.3rem auto}
+.dm-lab h2,.dm-lab h3{margin:.15rem 0 .75rem;text-align:left!important}
+.dm-lab h2{font-size:1.85rem}.dm-lab h3{font:650 1.18rem/1.3 var(--sans,system-ui)}
+.dm-lab .dm-panel{padding:1.15rem 1.3rem;border:1px solid var(--dm-rule);background:#f8fbfa;border-radius:.45rem;margin:1rem 0}
+.dm-panel p{font-size:1.05rem;line-height:1.47}
+.dm-lab label,.dm-lab .dm-row,.dm-line{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font:500 1rem/1.5 var(--sans,system-ui);font-variant-numeric:tabular-nums}
+.dm-row{border-bottom:1px solid #dce6e4;padding:.38rem 0}.dm-total,.dm-lab output{color:#005c57;font-weight:700}.dm-lab input[type=range]{width:100%;display:block;min-height:32px;margin:.25rem 0 .75rem;padding:0;accent-color:#006e6a;cursor:pointer}
+.dm-lab .dm-line{justify-content:center;font-size:1.32rem;background:#e6f2ef;padding:.65rem;margin-bottom:.45rem}.dm-lab .dm-note{font:400 .96rem/1.52 var(--sans,system-ui);margin-top:.9rem;color:#364d51}
+.dm-lab .dm-bar{width:100%;height:1rem;border-radius:4px;overflow:hidden;background:#d79240;margin-bottom:.4rem}
+#dm-fill{background:#006e6a;height:100%;width:50%}.dm-dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#006e6a;margin-right:.25em}.dm-dot.alt{background:#d79240}
+#dm-reset{background:white;color:#105452;border:1px solid #146860;border-radius:.3rem;padding:.55rem .8rem;font:600 .93rem/1.3 var(--sans,system-ui);cursor:pointer}
+.dm-lab :focus-visible,.dm-routes a:focus-visible{outline:3px solid #bc7520;outline-offset:3px}
+.dm-lab details{margin:.9rem 0}.dm-lab summary{cursor:pointer;color:#005f5a;font:600 1rem/1.4 var(--sans,system-ui)}.dm-lab .math,#space .math,#physics .math{overflow-wrap:anywhere;white-space:normal}
+#dm-scope summary{cursor:pointer;font-weight:650;color:#005f5a}#dm-scope{font:400 .98rem/1.5 var(--sans,system-ui);background:#f1f6f6;padding:1rem 1.1rem;border-radius:.32rem}
+#dm-scope p{margin:.55em 0;font-size:inherit;line-height:1.55}
+#dm-scope code,.audit-body code,.dm-lab code{overflow-wrap:anywhere}
+.review-pair{flex-wrap:wrap!important}
+@media(max-width:650px){.dm-lab .dm-panel{padding:1rem}.dm-lab .dm-row{font-size:.92rem}.dm-routes{display:grid;gap:.5rem}.dm-lab .dm-line{font-size:1.12rem}.dm-key{padding:.9rem}.review-pair .review-trigger{white-space:normal!important}}
+@media print{.dm-lab input,#dm-reset{display:none}.dm-panel,.dm-key{break-inside:avoid}}
+
+</style><style>/* Section 8 · readings and controls */
+@media screen and (width < 1100px){
+ .ymg-page .ymg-side{grid-area:2/1;margin:1.8rem 0 .5rem}
+ .ymg-page .ymg-story{grid-area:1/1}
+ .ymg-page .ymg-side .ymg-articles{flex-wrap:wrap;overflow:visible}
+ .ymg-page .ymg-side .ymg-articles .ymg-item{max-width:11rem;min-width:0!important}
+}
+@media screen and (min-width:1081px){
+.ymg-story main.dm28 .duo .dm-panel svg{margin-top:.45rem}
+}
+.ymg-story main.dm28 .dm-lab>p,.ymg-story main.dm28 .duo .dm-panel p{margin-left:0;margin-right:0}
+.ymg-story main.dm28 .duo .dm-panel h3{min-height:1.35em}
+.ymg-story main.dm28 .duo .dm-panel p:first-of-type{min-height:2.88em}
+.ymg-story main.dm28 .microbar #open-review.review-trigger{margin:0;text-align:left;font-weight:500}
+.ymg-story main.dm28 .microbar #popup-toggle{margin:0 0 0 auto;font-size:.82rem;min-height:34px;padding:.3rem .7rem}
+.ymg-story main.dm28 #story>p,.ymg-story main.dm28 #story>h2,.ymg-story main.dm28 #story>h3{margin-left:0;margin-right:auto;max-width:68ch}
+@media(max-width:700px){.ymg-story main.dm28 .microbar #popup-toggle{margin-left:0}.ymg-story main.dm28 .microbar{gap:.55rem 1rem}}
+.ymg-story main.dm28 .duo .dm-row span{text-align:left}
+.ymg-story main.dm28 .duo .dm-row strong{font-variant-numeric:tabular-nums}
+.ymg-story .page.dm28{--ocean:#005e59;--rust:#8b501e;--mist:#eff7f4;--rule:#bbd3cc;--softink:#425f62;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;min-width:0;overflow-wrap:break-word}
+.dm28 :is(h1,h2,h3,p,div,details,section){scroll-margin-top:1.4rem}
+.ymg-story main.dm28 .cover{padding:1.1rem 0 .95rem;text-align:left}
+.ymg-story main.dm28 .cover h1{text-wrap:balance;text-align:left;font:500 clamp(2.15rem,4vw,3.65rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:.5rem 0 .85rem;color:#12393c}
+.ymg-story main.dm28 .cover .sub{font:400 1.24rem/1.48 Georgia,serif;color:#234a4b;text-align:left;max-width:68ch;margin:.7rem 0}
+.ymg-story main.dm28 .cover .eyebrow,.dm28 .micro{font:700 .76rem/1.45 var(--sans);color:var(--ocean);text-transform:uppercase;letter-spacing:.095em;text-align:left}
+.ymg-story main.dm28 .cover .meta{justify-content:start;margin:.5rem 0 0}
+.ymg-story main.dm28 :is(.crossnav,.microbar){display:flex;align-items:center;gap:.4rem 1.35rem;flex-wrap:wrap;margin:1rem 0;font:600 .94rem/1.5 var(--sans)}
+.ymg-story main.dm28 .crossnav a{color:var(--ocean);text-underline-offset:4px}
+.ymg-story main.dm28 .microbar{font-size:.86rem;margin:.65rem 0;color:var(--softink)}
+.dm28 .microbar a{color:var(--softink);font-weight:500}
+.ymg-story main.dm28 :is(.dm-key,.box){border:0;border-left:4px solid var(--ocean);background:var(--mist);border-radius:0;padding:1.05rem 1.25rem;margin:1.35rem 0;line-height:1.55}
+.ymg-story main.dm28 .box.check{background:#fbf4e8;border-color:#ae6c31}
+.ymg-story main.dm28 .box.check .micro{color:#88420f}
+.dm28 :is(.box,.dm-key) p:last-child{margin-bottom:0}
+.ymg-story main.dm28 .dm-lab{margin:1.65rem 0 1.2rem;padding:1.25rem 0 1.05rem}
+.ymg-story main.dm28 .dm-lab h2{margin:.4rem 0 .65rem}
+.ymg-story main.dm28 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.9rem 0}
+.ymg-story main.dm28 .dm-panel{margin:0;display:flex;flex-direction:column;padding:1rem 1.1rem;border-radius:5px;min-width:0;background:#f6fbfa}
+.ymg-story main.dm28 .dm-panel:nth-child(2){background:#fdfaf3;border-color:#d8c4a7}
+.ymg-story main.dm28 .dm-panel h3{font:650 1.1rem/1.35 var(--sans);margin:0}
+.ymg-story main.dm28 .dm-panel p{margin:.45rem 0 .65rem;font:400 1.02rem/1.44 Georgia,serif}
+.ymg-story main.dm28 .dm-panel .dm-note{margin:.8rem 0 0;font:400 .91rem/1.5 var(--sans)}
+.ymg-story main.dm28 .dm-lab :is(.dm-row,label){font:500 .93rem/1.4 var(--sans);font-variant-numeric:tabular-nums;gap:.35rem}
+.dm28 .dm-row strong{white-space:nowrap}
+.dm28 .duo svg{display:block;width:100%;max-height:90px;min-height:60px;margin:auto 0 .6rem}
+.dm28 .dm-panel input[type=range]{margin:.1rem 0 .45rem;padding:0;min-width:0;accent-color:var(--ocean)}
+.dm28 .dm-panel .dm-bar{height:1.1rem;margin:.8rem 0;display:block}
+.ymg-story main.dm28 .dm-panel .dm-line{font:600 1.09rem/1.45 var(--sans);padding:.45rem;letter-spacing:.01em}
+.dm28 .duo .dm-hitbar{display:block;padding:.5rem 0;margin:0}
+.ymg-story main.dm28 .labfoot{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;font:550 .94rem/1.5 var(--sans)}
+.ymg-story main.dm28 details.secondary{border:1px solid var(--rule);padding:.9rem 1.1rem;border-radius:.25rem;margin:1rem 0;background:#fcfdfb}
+.ymg-story main.dm28 details.secondary>summary{font:640 1.02rem/1.5 var(--sans);color:var(--ocean);cursor:pointer}
+.ymg-story main.dm28 :is(p,li,summary,td,th){overflow-wrap:anywhere}
+.ymg-story main.dm28 .math{white-space:normal;font:400 1.1rem/1.75 Georgia,serif;text-align:left;padding:.85rem 1rem;border-left:3px solid var(--rule);background:#f2f6f5;word-break:normal;overflow-wrap:anywhere;max-width:100%;margin:.9rem 0}
+.ymg-story main.dm28 .math sub,.dm28 .math sup{font-size:.76em}
+.ymg-story main.dm28 .datum{width:100%;border-collapse:collapse;font:450 .96rem/1.42 var(--sans);font-variant-numeric:tabular-nums;margin:1rem 0;color:#133f40}
+.ymg-story main.dm28 .datum :is(td,th){padding:.65rem .6rem;border-bottom:1px solid var(--rule);text-align:right}
+.ymg-story main.dm28 .datum :is(td,th):first-child{text-align:left}
+.ymg-story main.dm28 .datum thead{background:var(--mist)}
+.ymg-story main.dm28 .datum caption{font:650 .95rem/1.45 var(--sans);text-align:left;margin:.5rem 0}
+.ymg-story main.dm28 .datum tbody th{font-weight:500}
+.ymg-story main.dm28 .datum tr.selected{background:#fff1d4}
+.dm28 a:focus-visible,.dm28 button:focus-visible,.dm28 summary:focus-visible{outline:3px solid #c68239;outline-offset:4px}
+.ymg-story main.dm28 .guide{display:block;padding:.85rem 0 .6rem;border-top:1px solid var(--rule);font:500 .98rem/1.48 var(--sans)}
+.ymg-story main.dm28 .guide span{display:block;font-weight:400;font-size:.93rem;color:var(--softink);margin:.14rem 0}
+.ymg-story main.dm28 .guide a{font-weight:650}
+.dm28 .monitor{display:flex;gap:.55rem;flex-wrap:wrap;margin:.85rem 0}
+.dm28 .monitor button{border:1px solid #34736e;border-radius:4px;background:#fff;color:var(--ocean);font:650 .95rem/1.4 var(--sans);cursor:pointer;padding:.6rem .85rem}
+.dm28 .monitor button[aria-pressed=true]{color:white;background:#005d56}
+.dm28 .reportout{display:block;color:#003f40;font:650 1.05rem/1.5 var(--sans);padding:.6rem 0}
+.dm28 .readbar{height:1.2rem;background:#dae5e3;display:block;overflow:hidden;border-radius:3px}
+.dm28 .readbar span{display:block;height:100%;background:#006e6a}
+.dm28 .codebox{overflow-wrap:anywhere;white-space:pre-wrap}
+.dm28 #popup-hint{position:static;display:none}
+.ymg-story main.dm28 h2{text-wrap:balance}
+@media(max-width:1080px){.ymg-story main.dm28 .duo{grid-template-columns:1fr}.dm28 .duo svg{max-height:100px}.ymg-story main.dm28 .duo .dm-panel{padding:1rem}}
+@media(max-width:570px){.ymg-story main.dm28 .cover h1{font-size:2.16rem}.ymg-story main.dm28 .cover .sub{font-size:1.14rem}.ymg-story main.dm28 :is(.box,.dm-key,details.secondary){padding:.85rem}.ymg-story main.dm28 .datum :is(th,td){padding:.5rem .3rem;font-size:.83rem}.ymg-story main.dm28 .crossnav{display:grid;gap:.45rem}.ymg-story main.dm28 .math{font-size:1rem;padding:.75rem}}
+@media print{.dm28 :is(.monitor,.crossnav,.microbar,.labfoot){display:none!important}.dm28 .math,.dm28 .datum,.dm28 .box{break-inside:avoid}.dm28 .duo{display:block!important}}
+</style></head>
+<body id="top"><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="../all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="../the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="ymg-sn">2</span>Internal Spaces</a></li><li class="ymg-subitem"><a href="../geometry-of-i/01.html"><span class="ymg-sn">3</span>Antimatter</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="../quark-reconstruction/index.html"><span class="ymg-sn">4</span>Quark Reconstruction</a></li><li class="ymg-subitem"><a href="../particle-reconstruction/index.html"><span class="ymg-sn">5</span>Standard Model</a></li><li class="ymg-subitem"><a href="../from-quarks-to-new-particles/index.html"><span class="ymg-sn">6</span>New Particles</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="index.html" title="Section 8: Dark Matter" aria-current="true">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Dark Matter articles">
+<h2 class="ymg-heading"><span class="ymg-sectionlink">Section 8: Dark Matter</span></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">8.0</span><a class="ymg-title" href="index.html">Overview</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">8.0a</span><a class="ymg-title" href="wave-and-receiver.html" aria-current="page">Wave and receiver</a></li>
+<li class="ymg-item"><span class="ymg-number">8.0b</span><a class="ymg-title" href="../dark-matter/interference.html">When dark waves interfere</a></li>
+<li class="ymg-item"><span class="ymg-number">8.0c</span><a class="ymg-title" href="gravity-and-return.html">Gravity and return</a></li>
+<li class="ymg-item"><span class="ymg-number">8.1</span><a class="ymg-title" href="bare-wave-specification.html">Numerical specification</a></li>
+<li class="ymg-item"><span class="ymg-number">8.2</span><a class="ymg-title" href="bare-wave-derivation.html">Derivation</a></li>
+<li class="ymg-item"><span class="ymg-number">8.3</span><a class="ymg-title" href="bare-wave-proof-chain.html">Lean proof chain</a></li>
+</ol><details class="ymg-view" open><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Math</summary><ol class="ymg-articles">
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.0</span><a class="ymg-title" href="../lean-proofs/dark-matter-math-overview.html">Overview</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="../lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="../lean-proofs/observation.html">Observation</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="../lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="../lean-proofs/dark-matter-premises.html">Premises</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="../lean-proofs/dark-matter-ai-review.html">AI review</a></li>
+</ol></details>
+<details class="ymg-view"><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Narrative</summary><ol class="ymg-articles">
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.0</span><a class="ymg-title" href="dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="../dark-matter/dark-matter.html">Curvature with no “what”</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="../dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="../toy-example/toy-example.html">The unit-ring experiment</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="../what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="../dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5a</span><a class="ymg-title" href="../dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.6</span><a class="ymg-title" href="../dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.7</span><a class="ymg-title" href="../dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.8</span><a class="ymg-title" href="../bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.9</span><a class="ymg-title" href="../dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.10</span><a class="ymg-title" href="../dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside>
+<div class="ymg-story">
+<!--ymg:end--><main class="page dm28" data-page="supplement">
+<header class="cover"><div class="eyebrow">Dark matter &nbsp; / &nbsp; 8.0 &nbsp; · &nbsp; Wave and receiver</div><h1>What can a receiver read?</h1><p class="sub">Two ways of writing one wave give the same odds. Taking the wave away is a different experiment.</p><div class="meta"><span>Geometry, Granularity and Collapse</span><span>28 December 2026</span></div></header><nav class="crossnav" aria-label="Reading paths"><a href="index.html">← Overview</a><a href="wave-and-receiver.html">Wave and receiver</a><a href="gravity-and-return.html">Gravity and return</a><a href="index.html#proof">Lean files</a></nav><nav class="microbar" aria-label="On this page"><a href="#projection">Find q</a><a href="#matter">Test the matter state</a><a href="#counter">Try the direct reader</a><a href="#direct">Compare records</a><a href="#controls">Check the experiments</a></nav>
+<article><h2 id="geometry">One wave, two questions</h2>
+<p>At a fixed event, is the wave uniform over the internal space? And are all of its matter modes empty? An occupied constant mode answers yes to the first question and no to the second.</p><p>Fix an event <i>X</i> = (<i>x</i>, <i>y</i>, <i>z</i>, <i>Ct</i>) in spacetime. Our model assigns to it a compact internal space <i>F</i>. The three factors below describe charge, spin and color, in that order.</p>
+<div class="math"><i>F</i> = [U(1) × SU(2) × SU(3)] / <i>H</i><br>dim <i>F</i> = 1 + 3 + 8 = 12</div>
+<p>Here <i>H</i> is a group of nine linked rotations. Dividing by <i>H</i> means that points related by any of those rotations represent the same internal point. For example, a third of a turn in charge together with a particular turn in color brings us back to the starting point. The number of independent directions stays the same.</p>
+<h3 id="invariant">The joint state and both returns</h3>
+<p data-claim="GEOMETRY WAVE">Work in one observer K’s finite causal region, in common units. For each participant keep Qᵢ = (xᵢ, yᵢ, zᵢ, Ctᵢ, gᵢ), with gᵢ = [z, S, U] in F and z = exp(iθ). Here z inside the brackets is the electric phase. Each argument has 4 + 1 + 3 + 8 directions. Write Y for <em>all</em> companion arguments, including any receiver or recoil partner. Hold Y fixed during a source test. This retains correlations.</p>
+<p data-claim="GEOMETRY">With ζ = exp(2πi/3), the two right turns are (ζ, I₂, ζI₃) and (1, diag(ζ,ζ⁻¹), ζI₃). Apply both to each argument. For an ordinary scalar with electric winding n, right spin weight κ and color triality τ they require n + τ ≡ κ + τ ≡ 0 modulo 3. The constant harmonic passes with all three labels zero. So do both electric waves n = ±3 with constant spin and color. Their balanced sum has six nodes around the charge circle. Its net charge can be zero while its internal pattern remains visible to a suitable comparison.</p>
+<h2 id="projection">What the average tells us</h2><p data-claim="GEOMETRY WAVE">For a scalar profile Ψ of the source, use the normalized invariant measure ν on the compact quotient. Define q by averaging just that source’s internal point. Apply the same operation to the independent rate in K, with the basis and measure fixed. This is the <a href="../constraints/16d-constraints.html#c030--one-event-many-profiles">constant-mode projection</a>.</p>
+<div class="math" data-claim="GEOMETRY WAVE">q(X,Y) = ∫<sub>F</sub> Ψ(X,g,Y) dν(g) &nbsp; · &nbsp; ∫<sub>F</sub> dν = 1<br>Ψ = q + η &nbsp; · &nbsp; ∫<sub>F</sub> η dν = 0<br>∫<sub>F</sub> |Ψ − a|² dν = ∫<sub>F</sub> |η|² dν + |q − a|²</div>
+<p data-claim="GEOMETRY WAVE">For any constant a the cross term vanishes because η has zero mean. Thus q is unique. The nonconstant part vanishes exactly when the first integral on the right is zero, up to sets of zero measure. For continuous profiles this holds everywhere. Test the rate too. The shorthand q(X) below holds Y fixed. Averaging the profile here extracts a coefficient. The physical joint weight enters the energy and collapse calculations separately.</p>
+
+<p>For the uniform candidate, Ψ(X,g,Y) = q(X,Y) everywhere and the rate has the same uniformity. The scalar q can still depend on the companions Y. The projection adds no new dynamical variable. A wave law must tell us which values and rates can actually occur.</p>
+<h2 id="matter">Test the matter data on the same history</h2><p data-claim="GEOMETRY WAVE">Start with one complete history ℋ. Let M[ℋ] denote the actual matter data obtained by restricting that history to the matter degrees of freedom. Use every independent component and a complete orthonormal basis Uₐ appropriate to it. Keep the basis fixed when taking the rate. For second-order data the <a href="../constraints/16d-constraints.html#c090--empty-internal-matter-state">C090 test</a> is</p>
+<div class="math" data-claim="WAVE">mₐ = ∫<sub>F</sub> Uₐ† M[ℋ] dν &nbsp; · &nbsp; vₐ = ∫<sub>F</sub> Uₐ† ∂<sub>t</sub>M[ℋ] dν<br>mₐ = vₐ = 0 &nbsp; for every a throughout the history.</div>
+<p data-claim="WAVE GEOMETRY">For square-integrable data, vanishing coefficients imply zero almost everywhere. Continuous data and rates then vanish everywhere because the invariant measure has full support. Otherwise check any required pointwise conditions separately.</p>
+<p data-claim="WAVE GEOMETRY"><strong>Try using the very same scalar as matter.</strong> If M[ℋ] = Ψ = q, then U₀ = 1 gives m₀ = q and v₀ = ∂<sub>t</sub>q. A nonzero value or rate fails the test. Subtracting the mean to define M would erase precisely the coefficient we need to check. A bare wave and an occupied constant matter mode with identical complete data cannot give different results.</p>
+
+<div class="box" id="existence"><div class="micro">The bare wave</div>
+<p>For our candidate, <strong>Ψ(<i>X</i>, <i>g</i>) = <i>q</i>(<i>X</i>) for every <i>g</i> in <i>F</i></strong> at every event. Here <i>q</i> is a separate external field written uniformly on the internal space. Every attached matter amplitude and its independent rate vanish throughout the history, including the turns. Occupying even the constant matter harmonic would fail C090. A zero crossing of the external field can still have a nonzero rate.</p>
+<p data-claim="WAVE GEOMETRY ENERGY">Apply the matter restriction to the same configuration at every event, including turns. The projection gives the uniform part of a specified wave. It introduces no extra field. <a href="../all-possible-paths/geometry-calibration.html#downstream">Open item · OG-D09</a></p></div>
+
+<p>When the matter equations have the form below, insert zero field and rate into their actual right-hand sides.</p>
+<div class="math">φ̈ₐ + Lₐφₐ = Fₐ(e, φ, φ̇) &nbsp; with &nbsp; Lₐ0 = 0<br>Zero solves these equations exactly when Fₐ(e, 0, 0) = 0 for all a.</div>
+<p class="fine"><a href="../dark-matter/dark-matter.html#existence">The full history test</a> · <a href="../all-possible-paths/geometry-calibration.html#downstream">OG-D09</a></p>
+<h2 id="counter">Can a uniform wave be read directly?</h2>
+<p><strong>A mathematical receiver can read it. The observation premise excludes that receiver.</strong> At a fixed event and fixed Y, take the same q at every internal point. A balanced linear receiver has weights that sum to zero. For a general kernel k the constant contribution depends on its mean.</p>
+<div class="math">∫<sub>F</sub> k(g) Ψ(X,g,Y) dν(g) = q(X,Y) ∫<sub>F</sub> k(g) dν(g)<br>Σⱼ wⱼ q = 0 &nbsp; if &nbsp; Σⱼ wⱼ = 0</div>
+<p>The uniform value q can be nonzero. A balanced comparison cancels it. A temporal frequency in q supplies no occupied internal mode.</p>
+<p>Now let the receiver compare its own occupied, normalized mode U with the result of multiplying that mode by q. This reads the uniform component directly.</p>
+<div class="math">∫<sub>F</sub> U* q U dν = q ∫<sub>F</sub> |U|² dν = q</div>
+<p>Here is a minimal version of that reader. Use two different orthogonal joint endpoints, one quiet and one with a record. Take both gate decisions to be yes and give them equal positive physical weight. Supply a reference amplitude 1 for silence and the dimensionless reading q for a record at the selected joint argument. Take the source constant on F and hold all companions fixed for the reading. These choices test the interface. They do not establish that the transfer is a physical one.</p>
+<div class="math">W(quiet) = 1 &nbsp; · &nbsp; W(record) = |q|²<br>P(quiet) = 1 / (1 + |q|²)</div>
+<table class="datum"><caption>One instrument, two preparations</caption><thead><tr><th scope="col">Source</th><th scope="col">Silence</th><th scope="col">Record</th></tr></thead><tbody><tr><th scope="row">No wave, q = 0</th><td>100%</td><td>0%</td></tr><tr><th scope="row">Uniform wave, q = 1</th><td>50%</td><td>50%</td></tr></tbody></table>
+<p>Rewriting 1 as ½ + ½ still gives 50% silence. The instrument obeys <code>same_total</code> and distinguishes the two preparations.</p>
+<p><strong>Why the premise matters.</strong> An occupied mode Y in the <em>receiver</em> differs from one in the source. If direct multiplication by q were allowed, a normalized mode would give ∫ Y* qY dν = q. A change relative to a reference could then be measured. Such a coupling would bypass the required internal frequency. The model excludes it here. The balanced sum alone cannot exclude it. C089 likewise supplies a separate physical transfer for a uniform link.</p>
+<p>There is also a model control. <a href="../constraints/16d-constraints.html#c089--empty-internal-state-and-detection">C089</a> supplies an electric link that can register at a receiver even with no matter excitation in flight. The link has an actual transfer mechanism.</p>
+<h2 id="direct">Which direct transfers are possible?</h2><p>Compare two physically possible preparations, one with the wave and one without. Match the apparatus, the background and the entire gravitational response. Include every relay and momentum recipient, and balance the energy of each complete system.</p>
+<div class="box"><div class="micro">The observation premise</div><p><strong>Follow the first possible transfer.</strong> Write I[ℋ] for the independently established transferable internal profiles and rates, including the physical modes of any carrier. Compute them from the actual preparation, transport and interaction. A split or carrier name supplies no such data. The observation premise says that, at fixed gravity, every direct dependence of the record law on the source passes through these inputs. This includes relays, quiet outcomes, admission and any change to relative weights. In particular a direct route that can read the uniform mean would need separate physical evidence.</p><div class="math" data-claim="RECEIVER">P<sub>ℋ</sub>(S) = Law<sub>instrument</sub>(S | background, gravity, I[ℋ])</div></div>
+<p data-claim="RECEIVER WAVE">The bare wave supplies none of the internal frequencies required at the first transfer. There is no independent carrier. At fixed gravity the available direct inputs therefore agree, I[ℋ<sub>q</sub>] = I[ℋ₀], after every shared record of positive probability. Substitution into the same response law gives equal probabilities for every record S. The observation premise gives this result for every allowed interaction. A balanced receiver illustrates one case. This is the step that places the wave outside B.</p>
+<p>The experiment was arbitrary. The frequency premise therefore rules out a direct record for this isolated class in every permitted experiment. One reproducible direct difference at fixed gravity would put the source in B. Conversely, the same direct inputs under the stated premise give equal record laws for every permitted instrument, including nonlinear ones. The <a href="../constraints/16d-constraints.html#c230--direct-observation">C230 test</a> includes the probability of silence.</p>
+<p class="fine"><a href="../constraints/16d-constraints.html#c230--direct-observation">Direct observation · C230</a> · <a href="../constraints/16d-constraints.html#c258--necessary-overlap-for-detection">Receiver overlap · C258</a> · <a href="../constraints/16d-constraints.html#c089--empty-internal-state-and-detection">An extra interaction · C089</a></p>
+<h3 id="weights">Check the whole distribution</h3><p data-claim="RECEIVER ENERGY"><strong>Before the draw.</strong> Check the whole packet once, Q = b†b = Nℏ, with b the total amplitude obtained by mapping the coherent coefficients into action units. N is a positive integer for an occupied packet and zero for an empty one. The map from coefficients to action units needs calibration (GRN-028). For each candidate, including one of zero weight, check linked returns, required standing, complete signed energy and recoil, and joint admission. Apply the separate same-time force premise F0 wherever active. A comparison requires two matched preparations and all the inputs to these checks.</p>
+<p><strong>Compare all records.</strong> Let Wᵢ(S) be the physical weight of outcomes giving any chosen set of records S, including a possible quiet reading. Combine amplitudes at identical endpoints before squaring and add weights for orthogonal alternatives. Let Zᵢ be the finite positive total for preparation i. The exact test for no direct difference is</p>
+<div class="math" data-claim="RECEIVER">wᵢ(j) = 1<sub>admitted</sub>(j) νᵢ(j) |Σ<sub>p→j</sub> Aᵢ(j,p)|²<br>Wᵢ(S) = Σ<sub>record(j) ∈ S</sub> wᵢ(j) &nbsp; · &nbsp; Zᵢ = Σⱼ wᵢ(j)<br>Pᵢ(S) = Wᵢ(S) / Zᵢ<br>P<sub>q</sub>(S) = P₀(S) &nbsp; ⇔ &nbsp; W<sub>q</sub>(S) Z₀ = W₀(S) Z<sub>q</sub></div>
+<p data-claim="RECEIVER">Here j specifies the entire joint endpoint. Include its physical factor νᵢ(j) once. Add paths to the identical endpoint before squaring. Add the weights of orthogonal alternatives even if they give the same reading. Collapse selects one complete outcome with positive support. For measurable records, replace each grouped sum by the measure of the outcomes giving that record. The two preparations may have different hidden outcomes.</p>
+
+<p>For discrete records r, the <a href="../constraints/16d-constraints.html#c230--direct-observation">C230</a> contrast is Δ = ½ Σᵣ |P<sub>q</sub>(r) − P₀(r)|. A single viable matched experiment with a persistent readable contrast Δ &gt; 0 puts the source in B. For the direct reader above Δ = ½ under its supplied rules. A missing physical input, an impossible matched control or a zero total leaves the comparison unresolved.</p><p>When admission tests, volume factors, incoming route terms and quiet amplitudes agree, every paired outcome has equal weight. Adding gives equal counts and totals. Even if the hidden outcomes differ, this same test works. The grouped weights must be proportional by the one factor Z<sub>q</sub>/Z₀. For instance, weights of 8 and 2 for a reading and silence give the same probabilities as 16 and 4. Raising only the quiet weight from 2 to 4 lowers the first probability from ⅘ to ⅔. A change in relative shares would be observable. With zero total there is no draw to compare.</p><p><strong>What about repeated turns?</strong> Count the entire sequence of readable outcomes as the record. If the joint update keeps the wave in this class, apply the argument after each shared record with positive probability. The conditional probabilities agree at every step. Multiplying them gives equal probabilities for the entire finite sequence. To see why separate snapshots are insufficient, compare two equally likely pairs of records. One experiment produces 00 or 11. Another produces 01 or 10. Both give a 50% chance of 1 at either reading. Only the first can give 00.</p>
+<h3 id="lean">Where Lean enters</h3>
+<p><a href="../lean-proofs/lean/total-wave-receiver/TotalReceiver.lean">TotalReceiver</a> takes a single joint wave with a fixed channel basis. For two encodings the sum must agree at each site in every channel, including any independent rate data. For removal, derive the two actual preparations and evaluate the gates, volumes and coherent paths again. Any dependence on q in one of those inputs can alter the odds. A missing gate decision means no distribution. A silent record is an outcome inside a distribution.</p>
+<p><a href="index.html#dm-scope">The original catalogue proof</a> uses separate components. The next Lean step is to connect <code>DarkMatter.candidate</code> to this receiver.</p>
+<h2 id="controls">The two experiments in full</h2><h3>1 &nbsp; Move a term between two summands</h3><p data-claim="WAVE RECEIVER">First keep the physical history ℋ fixed. Change the way one endpoint amplitude is written, from u + v to (u + d) + (v − d). Do it pointwise in all arguments and keep all initial data, rates and physical records identical. The sum, its norm, the whole packet action and the endpoint weight are unchanged. The cross term by itself can move.</p>
+<div class="math" data-claim="WAVE RECEIVER">|u + v|² = |u|² + |v|² + 2 Re(u* v)<br>(q,0) → (q/2,q/2) &nbsp; · &nbsp; cross term 0 → |q|²/2<br>whole intensity |q|² → |q|²</div>
+<p data-claim="RECEIVER">In the physical model the receiver acts on the complete configuration. Rewriting a coherent sum changes neither the physical carrier nor the allowed outcomes. Interference remains in the squared magnitude of the sum. A physical marker that leaves orthogonal records changes which paths can interfere.</p>
+<p>Use one K, a positive reference length L and two arguments Qₛ and Qᵣ, source and receiver. Each contains (x,y,z,Ct) and [exp(iθ), S, U]. In reference units take ‖<b>x</b>‖/L + |Ct|/L ≤ 2 for each argument within K’s causal region. The window is an illustration. Write ξ = x/L and t′ = Ct/L. On the marked source slot choose a bounded test pulse h(t′) = (1 + t′)(1 − t′²)² for |t′| ≤ 1, zero elsewhere.</p>
+<div class="math">Jᵣ = Re[exp(3iθᵣ) (Sᵣ)₁₁³ (Uᵣ)₁₁³]<br>Ψ(Qₛ,Qᵣ) = h(t′ₛ) [1 + (ξₛ − ξᵣ) Jᵣ / 8]</div>
+<p>Both linked turns preserve Jᵣ because the third roots of unity cube to one. Spin and color keep their full matrices. The source has no dependence on its own internal point, even for a fixed, nontrivial receiver. The pulse and its derivative with respect to t′ both equal 1 when t′ = 0. Choose ξₛ = ξᵣ there. For every share a the pieces aΨ and (1 − a)Ψ give the same sum and rate. Their cross term depends on a. The outline on the slider is a schematic of the fixed sum. The marked value sets the numerical readout. This is a test of the description only. No evolution or admission of that pulse is assumed.</p>
+
+<h3>2 &nbsp; Move the phase of a physical path</h3><p>In the second test, take the source profile 1 and two normalized receiver profiles Y₊ = √2 cos(3θᵣ), Y₋ = √2 sin(3θᵣ). Each passes both returns. With the invariant normalized fibre measure the profiles are orthogonal and each has squared norm one. They use the balanced ±3 pair with fixed nodes. Take a common normalized external factor on the finite slice and fixed remaining degrees of freedom. In this control their weight integrates to one. The readout distinguishes the two profiles.</p>
+<div class="math">Ψ<sub>out</sub> ∝ [(1 + e<sup>iδ</sup>)/2] Y₊ + [(1 − e<sup>iδ</sup>)/2] Y₋<br>P₊ = (1 + cos δ)/2 &nbsp; · &nbsp; P₋ = (1 − cos δ)/2</div>
+<p>Each probability comes from the square of the <em>sum</em> at that endpoint. They add to one. A distinguishable path marker would remove this interference when the marker is ignored. The example supplies the phase control and readout, with equal physical factors. It is a conditional calculation of weights, without an experimental claim about production, admission or transfer from the dark candidate.</p>
+
+<p>At δ = 0, π/2 and π the first output has probability 1, ½ and 0. The second accounts for silence at the first. The <a href="../lean-proofs/lean/total-wave-receiver/PhaseCheck.lean">Lean control</a> checks the two opposite signs at distinct joint sites. The slider interpolates with the formula above.</p>
+<p><a href="index.html#comparison">Run both experiments</a> · <a href="gravity-and-return.html">Next · How the wave gravitates and returns →</a></p><p class="fine"><a href="../constraints/numerical-specification.html">16D numerical specification</a> · <a href="../constraints/16d-constraints.html#c269--probability-support">Probability support · C269</a> · <a href="../all-possible-paths/geometry-calibration.html#downstream">Calibration · OG-D09</a></p></article></main></div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+</body></html>

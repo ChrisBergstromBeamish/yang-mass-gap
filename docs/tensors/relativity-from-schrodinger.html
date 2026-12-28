@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deriving Relativity from the Schrödinger Wave Function</title>
+<meta name="description" content="The clocks, rulers, motion and curvature of relativity, derived from the 16D wave equation and the conservation of energy, with the gaps listed.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+main{max-width:100%}
+div.dm{text-align:center;overflow-x:auto;padding:7px 1px 10px;margin:6px 0 16px;line-height:1.38;scrollbar-width:thin}
+.dm .katex{display:inline-block;min-width:max-content;vertical-align:middle;font-size:1.05em}
+.dm math[display=block]{margin:0 auto;font-size:1em}
+.katex annotation{display:none}
+mtable[columnalign="left left"] mtd{text-align:left}
+mtable mtd{padding:0.24em 0.38em}
+.dm.box .katex{padding:9px 13px;border:1px solid var(--ink)}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math}
+main p.note{font:17px/25px var(--serif);color:var(--text);margin:10px 0 17px}
+.tbl{margin:8px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.tbl table.obj{margin:3px 0 6px;width:100%}
+.tbl table.obj td:first-child{width:auto}
+.tbl table.obj tr>:last-child{padding-right:2px}
+.tbl table.obj tr>*{min-width:60px}
+.tbl table.obj tr>:first-child{min-width:80px}
+table.obj td math,table.obj th math{font-size:1.06em}
+table.obj tr:last-child td{border-bottom:1px solid var(--line)}
+table.obj td{overflow-wrap:normal}
+table.obj td .katex,table.obj th .katex{display:inline-block;vertical-align:middle}
+.tbl table.obj.review tr>:first-child{min-width:125px;width:25%}
+summary{cursor:pointer;font:600 15px/21px var(--sans);color:var(--link);padding:12px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+details+details{margin-top:-23px}details[open]>summary{color:var(--ink)}
+details .note{font-size:16px}
+.side .related{margin-top:24px}
+.side .related li{font-size:14px;padding:8px 0}
+.side .related .head{color:var(--muted)}
+.anchor{display:block;scroll-margin:20px}
+:target{scroll-margin-top:20px}
+@media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
+@media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
+</style>
+<style>h2,h3,details{scroll-margin-top:14px}main{min-width:0}main>.note .katex{max-width:100%}main p.note{overflow-wrap:anywhere}main .tbl th, main .tbl td{padding-right:13px}.proofnav{display:flex;flex-wrap:wrap;gap:5px 18px;font:500 14px/22px var(--sans);border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 18px}main .proofnav a{white-space:nowrap}.tbl table.obj th{vertical-align:bottom} .side .related li{padding:5px 0} @media(max-width:980px){.page{display:flex;flex-direction:column}.page>main{width:100%;order:1}.side{order:2;width:100%;max-height:none;position:static}}@media print{.proofnav{display:none}}</style><style>main .tbl table.obj td:first-child{width:auto} main .tbl tr th:first-child{min-width:7em} .tbl td,.tbl th{overflow-wrap:normal}main .tbl .katex{white-space:nowrap}main p.note .katex{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:1px 0}main p.note .katex math{padding:2px 0} main .proofnav a{white-space:normal}main h1{font:italic 700 40px/46px var(--serif);text-wrap:balance}main h2{font:700 22px/27px var(--sans);margin:44px 0 12px}main p.note{font-size:17px;line-height:26px}@media(max-width:620px){main h1{font-size:32px;line-height:37px}main .tbl table.obj{min-width:28em}main .dm .katex{font-size:17px}}@media print{main p.note .katex{overflow:visible}}</style><style>main .tbl td,main .tbl th{overflow-wrap:break-word} main .tbl table.obj{min-width:0}main .tbl td .katex{max-width:none}main .tbl td:first-child{min-width:8.4em}main .tbl .katex{white-space:nowrap}main>details>summary{font-weight:600}main .proofnav{row-gap:5px}main .proofnav a{white-space:nowrap}main #review{scroll-margin-top:1rem}main .dm.box .katex{max-width:none} @media(max-width:600px){main .tbl table.obj{min-width:27em}main .tbl tr:first-child>th:last-child{min-width:10em}} @media print{main .dm .katex{font-size:9.3pt}main>.dm{break-inside:avoid} main table.obj{max-width:100%} main .tbl .katex{white-space:normal}}</style><style>h3{margin-top:30px}table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;margin:18px 0 26px}table.cmp td,table.cmp th{font:16px/23px var(--sans);text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}table.cmp th:first-child{width:26%}table.c3 th:first-child{width:10%}table.c3 th:nth-child(2){width:46%}table.c4 th:first-child{width:12%}table.c4 th:nth-child(2){width:36%}table.c4 th:last-child{width:13%}table.cmp code{font-size:13px}header{border-bottom:0!important;padding-bottom:0!important}table.chain{table-layout:fixed;width:100%}table.chain th:first-child{width:50%}table.chain td,table.chain th{white-space:normal!important;padding-right:14px}.key{border:1px solid var(--line);padding:10px 8px}h2{border-top:1px solid var(--line);padding-top:26px}.eq{font:22px/32px Cambria,'Times New Roman',serif;text-align:center;color:var(--ink);margin:18px 0 22px;overflow-x:auto}.src{font:14px/21px var(--sans);color:var(--muted)}.src code{font-size:12.5px}main ol li{margin:0 0 4px}table.chain td,table.chain th{font-size:16px}.flow{text-align:center;margin:20px 0 28px;font:18px/26px Cambria,'Times New Roman',serif}.flow b,.flow span{display:block;max-width:520px;margin:0 auto;border:1px solid var(--line);padding:9px 12px;font-weight:400}.flow span{font-family:var(--sans);font-size:16px}.flow i{display:block;font:15px/28px var(--sans);color:var(--muted)}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity" aria-current="true">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 10: Relativity">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html">Section 10: Relativity</a>
+<ol>
+<li><span class="n">10.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-overview.html">Special Relativity: Overview</a></li>
+<li><span class="n">10.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html">Special Relativity</a></li>
+<li><span class="n">10.1a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-premises.html">Special Relativity: Premises</a></li>
+<li><span class="n">10.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html">General Relativity</a></li>
+<li><span class="n">10.2a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html">General Relativity: Derivation</a></li>
+<li><span class="n">10.2b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-lean.html">General Relativity: Lean Proof Chain</a></li>
+<li><span class="n">10.2c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html">The Test of Conservation</a></li>
+<li><span class="n">10.2d</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a></li>
+<li><span class="n">10.2e</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html">Schwarzschild’s Solution</a></li>
+<li><span class="n">10.2f</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html">Worked Example: Two High-Redshift Observations</a></li>
+<li><span class="n">10.2g</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html">Moving Bodies</a></li>
+<li aria-current="page"><span class="n">10.2h</span><span class="t">Relativity from the Schrödinger Wave Function</span></li>
+<li><span class="n">10.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html">Calculating Events Outside the Causal Boundary</a></li>
+<li><span class="n">10.3a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html">Outside the Causal Boundary: Derivation</a></li>
+<li><span class="n">10.3b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/after-infinity.html">What Comes After Infinity</a></li>
+<li><span class="n">10.3c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-lean.html">Outside the Causal Boundary: Lean Proof Chain</a></li>
+<li><span class="n">10.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html">No Shared Causal Boundary</a></li>
+<li><span class="n">10.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html">A shared tick</a></li>
+<li><span class="n">10.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-geometry.html">Moving geometry</a></li>
+<li><span class="n">10.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html">The Grain</a></li>
+</ol></aside>
+<main>
+<header><p class="tag">Relativity &middot; Derivation</p>
+<h1>Deriving Relativity from the Schrödinger Wave Function</h1></header>
+<p>This page takes the 16D wave equation and the conservation of energy, and derives the clocks, the rulers, the motion and the curvature of space from them. What it does not derive is listed under <a href="#gaps">Gaps</a>.</p>
+
+<h2 id="definitions">The two definitions of conservation</h2>
+<p><strong>Ours.</strong> The total energy &#8499; of a closed system, every kind added once, does not change. A reader with clock rate f and speed u reads it as m:</p>
+<div class="eq key">&#8499;(t<sub>2</sub>) = &#8499;(t<sub>1</sub>) &emsp; f m/γ(u) = &#8499;</div>
+<p><strong>Einstein's.</strong> The divergence of the source is zero, with the source read from his equations:</p>
+<div class="eq key">∇<sub>μ</sub>T<sup>μν</sup> = 0 &emsp; T<sup>μν</sup> = G<sup>μν</sup>/κ</div>
+<p>Every step below uses ours. His appears only in <a href="#s10">step 10</a>.</p>
+
+<h2 id="inputs">What goes in and what comes out</h2>
+<table class="chain"><tr><th style="width:62%">Goes in</th><th>Kind</th></tr>
+<tr><td>The 16D geometry and its wave equation (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html">Schrödinger, 6.1</a>)</td><td>Our geometry, our wave law</td></tr>
+<tr><td>f m/γ = &#8499; for every reader and every permitted outcome</td><td>Our conservation test</td></tr>
+<tr><td>What lowers a wave's squared clock is its overlap with the other waves, times their energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a>)</td><td>Our premise</td></tr>
+<tr><td>The Collapse picks by the wave squared times the volume. The volume factor at a place is 1/f</td><td>Our premise</td></tr>
+<tr><td>Forces act at once: every quantity is read on one moment (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-7-1">General Relativity, 9.1</a>)</td><td>Our premise</td></tr>
+<tr><td>One measured number, the strength G</td><td>Observed</td></tr></table>
+<table class="chain"><tr><th style="width:72%">Comes out</th><th>Where</th></tr>
+<tr><td>The clock is the rate of a standing wave: f = ω/Ω</td><td><a href="#s2">Step 2</a></td></tr>
+<tr><td>Nħω = f γ E<sub>0</sub>: the wave equation gives the conservation test</td><td><a href="#s3">Step 3</a></td></tr>
+<tr><td>Bodies and light follow the paths of the 16D metric</td><td><a href="#s4">Step 4</a></td></tr>
+<tr><td>Δ<sub>0</sub>f² = κε, from the overlap and again from conservation</td><td><a href="#s5">Step 5</a></td></tr>
+<tr><td>f² = 1 − 2G&#8499;/(c⁴r), and rulers stretched by 1/f</td><td><a href="#s5">Steps 5</a> and <a href="#s6">6</a></td></tr>
+<tr><td>The Collapse gives the same acceleration as the wave equation</td><td><a href="#s7">Step 7</a></td></tr>
+<tr><td>The curvature, in all 16 directions</td><td><a href="#s8">Step 8</a></td></tr></table>
+
+<h2 id="s1">1. The 16D wave equation</h2>
+<p class="src"><strong>Ours.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html">Schrödinger, 6.1</a>.</p>
+<p>One time direction, three outer directions with ruler h, and twelve internal ones: 1 for charge, 3 for spin, 8 for colour, with radii R<sub>a</sub>.</p>
+<div class="eq key">g<sub>IJ</sub> = diag( f², −h, −k ) &emsp; I, J = 0, …, 15</div>
+<div class="eq key">∂²q/∂t² + Aq = 0<br>A = −c² f div<sub>h</sub>( f grad<sub>h</sub> ) + f² v² L<sub>K</sub> &emsp; L<sub>K</sub> = −∑<sub>a</sub> R<sub>a</sub><sup>−2</sup>E<sub>a</sub>²</div>
+<p>For a standing wave in the internal directions L<sub>K</sub> is a number, and that number is the rest energy:</p>
+<div class="eq key">v² L<sub>K</sub> q = Ω² q &emsp; E<sub>0</sub> = ħΩ</div>
+<p>There is no separate term for rest energy in A. It is the wave's rate in the twelve internal directions.</p>
+<p><strong>Schrödinger's equation.</strong> Take out the rest rate, q = ψ e<sup>−iΩt</sup>. For slow waves ∂²ψ/∂t² is small against Ω ∂ψ/∂t, and</p>
+<div class="eq key">iħ ∂ψ/∂t = −((ħc)²/2E<sub>0</sub>) f div<sub>h</sub>( f grad<sub>h</sub>ψ ) + ½E<sub>0</sub>( f² − 1 )ψ</div>
+<p>The last term is gravity. Step 5 gives f² − 1 = −2G&#8499;/(c⁴r), so it is</p>
+<div class="eq">½E<sub>0</sub>( f² − 1 ) = −G&#8499;E<sub>0</sub>/(c⁴r)</div>
+
+<h2 id="s2">2. The clock is the rate of the wave</h2>
+<p class="src"><strong>Ours.</strong> Step 1 only.</p>
+<p>Let a standing wave have one rate ω, so Aq = ω²q. Multiply by q and add up over space with the wave's own measure dμ = dV<sub>h</sub>dν<sub>K</sub>/f. Integrate the first term by parts:</p>
+<div class="eq">ω² ∫q² dμ = ∫q Aq dμ<br>= ∫ f²( c²|grad<sub>h</sub>q|² + Ω²q² ) dμ</div>
+<p>Write ⟨ ⟩ for the average over the wave's own density. Divide by Ω²:</p>
+<div class="eq key">ω²/Ω² = ⟨f²⟩ + (c²/Ω²) ⟨f² |grad<sub>h</sub>q|²/q²⟩</div>
+<p>This is exact. The last term is the wave's own change from place to place. For the finite packet of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity, 7.5</a>, with inner radius a and outer scale Λ, it is about 2.47 (c/Ω)²/(aΛ). It is there without gravity too. For a wave at rest it is dropped, and the clock is</p>
+<div class="eq key">f = ω/Ω</div>
+<p>A particle's clock is the rate of its standing wave, over the rate it has where f = 1.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rate_is_the_form</code></a></p>
+
+<h2 id="s3">3. How the energy is accounted for</h2>
+<p class="src"><strong>Ours.</strong> The wave equation gives the conservation test.</p>
+<p>Let the wave move. Where f changes little over one wavelength, q ~ e<sup>i(κℓ − ωt)</sup>, with ℓ the reader's own length. Step 1 gives</p>
+<div class="eq">ω² = f²( Ω² + c²κ² )</div>
+<p>The speed of the packet on the reader's own clock and rulers is</p>
+<div class="eq">u = (1/f) ∂ω/∂κ = c²κ/√(Ω² + c²κ²)<br>1 − u²/c² = Ω²/(Ω² + c²κ²) = 1/γ²</div>
+<p>Put γ back into ω:</p>
+<div class="eq key">ω = f γ Ω</div>
+<p>Action comes in whole grains, Q = Nħ. Multiply by Nħ, with E<sub>0</sub> = NħΩ:</p>
+<div class="eq key">&#8499; = Nħω = f γ E<sub>0</sub></div>
+<p>In the geometry of one moment nothing in A depends on t, so ω does not change. N is whole, so it does not drift. So the energy is conserved, at every place and every speed:</p>
+<table class="chain"><tr><th style="width:40%">Where the energy is</th><th>In the wave</th></tr>
+<tr><td>Rest energy E<sub>0</sub></td><td>The rate Ω in the 12 internal directions</td></tr>
+<tr><td>Energy of motion (γ − 1)E<sub>0</sub></td><td>The change κ over the 3 outer directions</td></tr>
+<tr><td>The clock factor f</td><td>The same wave, read in the time of the whole system</td></tr>
+<tr><td>Space itself</td><td>None. All the energy is in the waves</td></tr></table>
+<p><strong>What each reader reads.</strong> The body moves and the reader is at rest: it reads m = γE<sub>0</sub> = &#8499;/f. The body is at rest, so &#8499; = fE<sub>0</sub>, and the reader moves at u: by special relativity at one place it reads m = γ(u)E<sub>0</sub> = γ(u)&#8499;/f. Both are the conservation test:</p>
+<div class="eq key">f m/γ(u) = &#8499; &emsp; u the speed of the reader</div>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rate_is_clock_times_gamma</code></a></p>
+
+<h2 id="s4">4. The motion</h2>
+<p class="src"><strong>Ours.</strong> Steps 1 and 3.</p>
+<p>A packet moves by dx<sup>i</sup>/dt = ∂ω/∂k<sub>i</sub> and dk<sub>i</sub>/dt = −∂ω/∂x<sup>i</sup>, with ω² = f²(Ω² + c²h<sup>ij</sup>k<sub>i</sub>k<sub>j</sub>). The phase along the path changes at the rate ω − k<sub>i</sub>v<sup>i</sup>:</p>
+<div class="eq">ω( ω − k<sub>i</sub>v<sup>i</sup> ) = f²Ω²<br>ω²( c²f² − h<sub>ij</sub>v<sup>i</sup>v<sup>j</sup> ) = c²f⁴Ω²</div>
+<p>Square the first and divide by the second:</p>
+<div class="eq key">( ω − k<sub>i</sub>v<sup>i</sup> )² c² = Ω²( c²f² − h<sub>ij</sub>v<sup>i</sup>v<sup>j</sup> )<br>phase = Ω ∫dτ &emsp; c²dτ² = g<sub>IJ</sub> dY<sup>I</sup>dY<sup>J</sup></div>
+<p>So the wave's phase is the time on the particle's own clock, and the path of steady phase is the path of steady ∫dτ. Relativity's interval is the phase of the wave. For light Ω = 0 and c²f² = h<sub>ij</sub>v<sup>i</sup>v<sup>j</sup>.</p>
+<p><strong>A body let go at rest.</strong> With k = 0 at the start, on its own clock and rulers:</p>
+<div class="eq key">a = −c² ∇ ln f</div>
+<p>ω stays the same as it falls, so</p>
+<div class="eq key">f γ = f(r<sub>0</sub>)</div>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>phase_is_the_interval</code></a></p>
+
+<h2 id="s5">5. The field equation</h2>
+<p class="src"><strong>Ours.</strong> Two routes to one equation.</p>
+<p><strong>Route one, the overlap.</strong> The wave of a particle falls as one over the distance (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">proved here</a>). So its density is p = A/r². With outer scale Λ and total 1, A = 1/(4πΛ). For two such waves at separation R, with R far below Λ, the overlap in M<sub>3,1</sub> is</p>
+<div class="eq">C(R) = ∫ p<sub>1</sub>p<sub>2</sub> dV = π³A²/R = π/(16Λ²R)</div>
+<p>By the premise, the other wave's energy &#8499; lowers the squared clock by its overlap:</p>
+<div class="eq">1 − f² = K &#8499; C(R)</div>
+<p>K is one number for all waves. The measured strength fixes it:</p>
+<div class="eq key">K = 32GΛ²/(πc⁴) &emsp;⇒&emsp; f² = 1 − 2G&#8499;/(c⁴R)</div>
+<p>Each wave is spread over the whole causal boundary. Yet its overlap acts as one point amount at its center, because</p>
+<div class="eq">Δ<sub>0</sub>(1/R) = −4πδ(R)</div>
+<p>With κ = 8πG/c⁴ and ε the energy per unit volume, so that &#8499; = ∫ε dV<sub>0</sub>:</p>
+<div class="eq key">Δ<sub>0</sub> f² = κ ε</div>
+<p><strong>Route two, conservation.</strong> The test gives, for every region V of a still arrangement (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s3">10.2a, step 3</a>),</p>
+<div class="eq">(c⁴/4πG) ∫<sub>V</sub> Δ<sub>h</sub>f dV<sub>h</sub> = &#8499;<sub>V</sub></div>
+<p>Take the rulers of step 6: stretched by 1/f along the force and unchanged across it. Then dV<sub>h</sub> = dV<sub>0</sub>/f and, for any f(x, y, z),</p>
+<div class="eq">Δ<sub>h</sub>f = f ∂<sub>i</sub>( (1/f) · f² ∂<sub>i</sub>f ) = f ∂<sub>i</sub>( ½∂<sub>i</sub>f² ) = ½ f Δ<sub>0</sub>f²</div>
+<p>Put both in:</p>
+<div class="eq">(c⁴/8πG) ∫<sub>V</sub> Δ<sub>0</sub>f² dV<sub>0</sub> = &#8499;<sub>V</sub> &emsp;⇔&emsp; Δ<sub>0</sub>f² = κε</div>
+<p>The two routes give the same equation. Two things that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#inputs">10.2a</a> puts in for readers at rest come out here. Where there is no energy, Δ<sub>h</sub>f = 0, because 1/R has no Laplacian there. And f² falls as 1/R because the waves do.</p>
+<p><strong>It is linear in f².</strong> So the lowering of the squared clock adds, body by body:</p>
+<div class="eq key">f² = 1 − ∑<sub>b</sub> 2G&#8499;<sub>b</sub>/(c⁴R<sub>b</sub>)</div>
+<p>A body leaves out its own term. For one body and a light probe this is exact. For several bodies it is shown here to first order in G (<a href="#gaps">gaps 1 to 3</a>).</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>strength_of_the_overlap</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>same_flux_through_every_sphere</code></a></p>
+
+<h2 id="s6">6. The rulers</h2>
+<p class="src"><strong>Ours.</strong> From the Collapse's volume factor, and again from the falling body.</p>
+<p>The volume at a place is 1/f times the reference volume. Around a round body the circles keep their size, because r is the area radius. So all of the 1/f is along r. With n the unit direction of the force:</p>
+<div class="eq key">h<sub>ij</sub> = δ<sub>ij</sub> + (1/f² − 1) n<sub>i</sub>n<sub>j</sub> &emsp; √(det h) = 1/f</div>
+<div class="eq key">c²dτ² = f²c²dt² − dr²/f² − r²dΩ² − k(dξ, dξ) &emsp; f² = 1 − 2G&#8499;/(c⁴r)</div>
+<p><strong>The falling body agrees.</strong> By step 4 it has f γ = f(r<sub>0</sub>). From far away f(r<sub>0</sub>) = 1, so γ = 1/f. A length dr on the ruler of the reader at rest is dr/f, and the falling body measures it shorter by γ:</p>
+<div class="eq">(dr/f)/γ = dr</div>
+<p>It keeps the ruler it left with. This is what conservation gave in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a>.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rulers_volume_is_inverse_clock</code></a></p>
+
+<h2 id="s7">7. The Collapse gives the same motion</h2>
+<p class="src"><strong>Ours.</strong> The Collapse's rule, the volume of step 6, and two readings that are stated in <a href="#gaps">gap 6</a>.</p>
+<p>Two outcomes at +d and −d along the force have equal shares of the wave and volumes w<sub>+</sub> and w<sub>−</sub>. The mean place is off center by</p>
+<div class="eq">δ = d( w<sub>+</sub> − w<sub>−</sub> )/( w<sub>+</sub> + w<sub>−</sub> )</div>
+<p>Put w = 1/f. As the spread gets small,</p>
+<div class="eq key">δ/d² → w′/w = −(ln f)′</div>
+<p>Per tick τ = ħ/E, the wave equation spreads the wave by 2Dτ with D = c²ħ/(2E):</p>
+<div class="eq">d² = 2Dτ = c²ħ²/E² = (cτ)²</div>
+<p>E drops out. Read δ as the change per tick of the step the center makes:</p>
+<div class="eq key">a = δ/τ² = −c² ∇ ln f</div>
+<p>This is the acceleration of step 4. The wave equation and the Collapse agree, for every energy. So bodies of every energy fall alike.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>two_outcome_offset</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>offset_is_clock_step</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>spread_per_tick</code></a></p>
+
+<h2 id="s8">8. The curvature in 16D</h2>
+<p class="src"><strong>Ours.</strong> From f = ω/Ω.</p>
+<p>The clock curvature is the second change of the clock from place to place (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s2">10.2a, step 2</a>). The clock is the wave's rate, so the curvature is the second change of the wave's rate:</p>
+<div class="eq key">𝒦<sub>IJ</sub> = D<sub>I</sub>D<sub>J</sub> f / f = D<sub>I</sub>D<sub>J</sub> ω / ω</div>
+<p>For f² = 1 − s/r with s = 2G&#8499;/c⁴, along the reader's own unit directions:</p>
+<div class="eq">𝒦<sub>rr</sub> = −s/r³ &emsp; 𝒦<sub>θθ</sub> = 𝒦<sub>φφ</sub> = s/(2r³)<br>𝒦<sub>rr</sub> + 𝒦<sub>θθ</sub> + 𝒦<sub>φφ</sub> = 0 &emsp; 𝒦<sub>Ia</sub> = 0 for the 12 internal directions a</div>
+<p>The internal directions have a curvature of their own. From the commutators of the generators, along each unit direction:</p>
+<table class="chain"><tr><th>Direction</th><th>Number</th><th>Ricci curvature</th></tr>
+<tr><td>Time and outer space, empty place around one still, round body</td><td>4</td><td>0</td></tr>
+<tr><td>Charge</td><td>1</td><td>0</td></tr>
+<tr><td>Spin</td><td>3</td><td>1/(2R<sub>S</sub>²)</td></tr>
+<tr><td>Colour</td><td>8</td><td>3/(4R<sub>C</sub>²)</td></tr></table>
+<p>These are the same at every place. They are the geometry in which the rest rate Ω of step 1 lives.</p>
+
+<h2 id="s8b">9. Checks</h2>
+<h3>9.1 Observations</h3>
+<p>One round body, the Sun, with G&#8499;/c² = 1.32712440 × 10<sup>20</sup> m³/s². The paths are those of step 4.</p>
+<table class="chain"><tr><th style="width:36%"></th><th>This page</th><th>Observed</th></tr>
+<tr><td>Turn of Mercury's orbit, per century</td><td>42.9807″</td><td>42.9799 ± 0.0009″ (<a href="https://doi.org/10.3847/1538-3881/aa5be2">Park et al., 2017</a>)</td></tr>
+<tr><td>Delay of radio past the Sun, share above that of flat rulers</td><td>1</td><td>1 + (2.1 ± 2.3) × 10<sup>−5</sup> (<a href="https://doi.org/10.1038/nature01997">Bertotti et al., 2003</a>)</td></tr>
+<tr><td>Bending of light at the Sun's edge</td><td>1.7512″</td><td>The delay above fixes the same number</td></tr>
+<tr><td>Redshift from the Sun's surface to far away</td><td>636 m/s</td><td>638 ± 6 m/s (<a href="https://arxiv.org/abs/2009.10558">González Hernández et al., 2020</a>)</td></tr></table>
+<h3>9.2 A body made of one wave</h3>
+<p>Many grains share one standing wave q = χ(r) e<sup>−iωt</sup>, and the wave makes the clocks that it lives in. Its energy and pushes come from the wave equation. With Y = dr/dℓ:</p>
+<div class="eq">ρ = ω²χ²/f² + Y²χ′² + Ω²χ²<br>p = ω²χ²/f² + Y²χ′² − Ω²χ²<br>p<sub>⊥</sub> = ω²χ²/f² − Y²χ′² − Ω²χ²</div>
+<p>Put these into the balance that conservation gives in 10.2a. The wave equation meets it exactly:</p>
+<div class="eq key">dp/dr = −(ρ + p) f′/f + 2(p<sub>⊥</sub> − p)/r</div>
+<p>Solved together with the law of 10.2a inside a body, in units G = c = ħ = Ω = 1:</p>
+<table class="chain"><tr><th>χ at the center</th><th>&#8499;</th><th>ω</th><th>d&#8499;/dN from two neighboring bodies</th></tr>
+<tr><td>0.02</td><td>0.53299</td><td>0.93650</td><td>0.93621, where ω = 0.93621</td></tr>
+<tr><td>0.05</td><td>0.63214</td><td>0.86149</td><td>0.86097, where ω = 0.86096</td></tr></table>
+<div class="eq key">d&#8499; = ħω dN</div>
+<p>Each grain added brings the whole body its own ħω, to the precision shown. For χ = 0.02, N = 0.54310 and Nω = 0.50861, which is not &#8499;. To first order that sum takes in the effect of each pair of grains twice. The complete energy takes it once.</p>
+
+<h2 id="s10">10. Comparison with Einstein's equations</h2>
+<p class="src">Einstein's equations appear only here. No step above uses them.</p>
+<table class="chain"><tr><th style="width:22%"></th><th>Ours</th><th>Textbook</th></tr>
+<tr><td>Empty place, in 16D</td><td>No energy. Ricci is 0 along the outer directions, 1/(2R<sub>S</sub>²) along spin, 3/(4R<sub>C</sub>²) along colour</td><td>One number for every direction, R<sub>IJ</sub> = λg<sub>IJ</sub>. 0 and 1/(2R<sub>S</sub>²) cannot both be λ</td></tr>
+<tr><td>The equation for the clock of a still arrangement</td><td>Δ<sub>0</sub>f² = κε. Linear: the lowerings of f² add</td><td>Not linear. Solutions do not add</td></tr>
+<tr><td>What sets the clock</td><td>The overlap of the waves</td><td>The stress and energy at each place</td></tr>
+<tr><td>Rest energy</td><td>The wave's rate in the 12 internal directions</td><td>Put in from outside</td></tr>
+<tr><td>A body and its own wave</td><td>It leaves out its own term</td><td>The whole source acts on every part</td></tr>
+<tr><td>A change of the arrangement</td><td>At once, on one moment</td><td>Waits for light</td></tr>
+<tr><td>Clocks and rulers</td><td>Set by the waves. Empty space holds no energy</td><td>Have a motion of their own, which can hold energy</td></tr>
+<tr><td>Outside one round, still body, in the 4 outer directions</td><td>f² = 1 − 2G&#8499;/(c⁴r)</td><td>The same</td></tr></table>
+<p><strong>They do not agree, and in 16D they cannot.</strong> His equations for empty space, with any constant λ, ask for the same Ricci curvature along every direction. Our outer directions have 0 and our spin directions have 1/(2R<sub>S</sub>²). To keep his equations with λ = 0 he would need this energy in every empty place:</p>
+<div class="eq">(1/2κ)( 3/(2R<sub>S</sub>²) + 6/R<sub>C</sub>² )</div>
+<p>Ours has none there. All the energy is in the waves, and the curvature of the internal directions is part of the geometry, not an energy.</p>
+<p>In the last row the two give the same clock and rulers. The four observations in 9.1 are all of that kind, so they do not tell the two apart.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>no_constant_for_all_directions</code></a></p>
+
+<h2 id="gaps">Gaps</h2>
+<p>These are not derived on this page.</p>
+<ol>
+<li><strong>Several heavy bodies, beyond first order.</strong> If one complete energy &#8499; sets every clock, f<sub>a</sub> = ∂&#8499;/∂E<sub>a</sub>, then for two still bodies ∂f<sub>a</sub>/∂E<sub>b</sub> = ∂f<sub>b</sub>/∂E<sub>a</sub>. To first order in g = 2G/(c⁴R) every rule below passes. To second order none does. The numbers are ( ∂f<sub>a</sub>/∂E<sub>b</sub> − ∂f<sub>b</sub>/∂E<sub>a</sub> )/g² for rest energies 1 and 3, with R held fixed:
+<table class="chain"><tr><th>Rule</th><th>Energy used for the other body</th><th>Left over</th></tr>
+<tr><td>Lowerings of f² add</td><td>f<sub>b</sub>E<sub>b</sub></td><td>−1.00</td></tr>
+<tr><td>Lowerings of f² add</td><td>E<sub>b</sub></td><td>−0.50</td></tr>
+<tr><td>Extra volumes add</td><td>f<sub>b</sub>E<sub>b</sub></td><td>+0.50</td></tr>
+<tr><td>Extra volumes add</td><td>E<sub>b</sub></td><td>+1.00</td></tr></table></li>
+<li><strong>Which length stays the same.</strong> Adding energy changes the rulers. Holding R fixed in gap 1 is a choice. What stays fixed has to come from the conservation test, and it is not worked out.</li>
+<li><strong>The rulers between two bodies.</strong> Step 6 gives them around one round body. Between two bodies the rule "1/f along the force" is not derived. It also cannot be the equal scaling of all three directions that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-2-3">General Relativity, 4.3</a> uses as a model rule.</li>
+<li><strong>The strength.</strong> K = 32GΛ²/(πc⁴) contains the outer scale Λ of a wave. G is measured, not derived. If Λ is the size of the causal boundary, then G is tied to that size.</li>
+<li><strong>The overlap acts as a whole.</strong> Step 5 uses the overlap added up over all space, with the wave's center at R. Read place by place, 1 − f² = K&#8499;p would make f² negative within r = √( 8G&#8499;Λ/(π²c⁴) ) of a body. So the premise is about the whole overlap. Why it acts as a whole is not derived. The overlap is also taken with uncurved volume and with waves that fall as 1/r all the way to Λ.</li>
+<li><strong>The tick.</strong> Step 7 takes τ = ħ/E, which is a proposed value (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html">One Collapse, Several Clocks, 4</a>), and reads the offset as a change of the step per tick. Neither is derived. Step 4 does not need them.</li>
+<li><strong>The wave equation itself.</strong> Whole grains and linked returns do not pick this wave law or say which wave is occupied (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html">Schrödinger, 10</a>).</li>
+<li><strong>Inside a body.</strong> 9.2 uses the law that conservation gives in 10.2a, with its premise for moving readers. The overlap route has not been worked out inside a body.</li>
+<li><strong>The 2017 merger and pairs of stars.</strong> What came with the light and moved the detector arms, and what holds the energy that leaves a pair of stars, including the binary pulsar, are to be determined (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s6">Moving Bodies, 6</a>).</li>
+</ol>
+
+<h2 id="lean">Lean proof chain</h2>
+<table class="chain"><tr><th style="width:9%">Step</th><th style="width:55%">What is proved</th><th>Theorem</th></tr>
+<tr><td>2</td><td>The squared rate is the form over the action</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rate_is_the_form</code></a></td></tr>
+<tr><td>3</td><td>ω = fγΩ</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rate_is_clock_times_gamma</code></a></td></tr>
+<tr><td>4</td><td>The phase along the path is the interval</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>phase_is_the_interval</code></a></td></tr>
+<tr><td>5</td><td>With f² = 1 − s/r, r² d(f²)/dr is the same through every sphere</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>same_flux_through_every_sphere</code></a></td></tr>
+<tr><td>5</td><td>The overlap gives 2G/(c⁴R) for exactly one K</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>strength_of_the_overlap</code></a></td></tr>
+<tr><td>6</td><td>Stretched by 1/f along one direction, the volume is 1/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rulers_volume_is_inverse_clock</code></a></td></tr>
+<tr><td>7</td><td>The offset of two outcomes, and its limit</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>two_outcome_offset</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>offset_is_clock_step</code></a></td></tr>
+<tr><td>7</td><td>The spread per tick is (cτ)²</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>spread_per_tick</code></a></td></tr>
+<tr><td>10</td><td>No one constant serves the outer and the spin directions</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>no_constant_for_all_directions</code></a></td></tr></table>
+
+<h2 id="scope">Scope</h2>
+<table class="chain"><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Step 2</td><td>The identity is exact for a real standing wave. In Lean it is proved for any linear law on a space with an inner product</td></tr>
+<tr><td>Steps 3 and 4</td><td>Where f changes little over one wavelength</td></tr>
+<tr><td>Step 5</td><td>Exact for one body and a light probe, by the premise on overlaps, for R far below Λ. First order in G for several bodies. Still arrangements</td></tr>
+<tr><td>Step 6</td><td>One round body</td></tr>
+<tr><td>Step 7</td><td>In the limit of a small spread, with the two readings of gap 6</td></tr>
+<tr><td>Step 8</td><td>Around one round body. The internal numbers for fixed radii</td></tr>
+<tr><td>Checks</td><td>Steps 2 to 6 and 8 by computer algebra. 9.1 and 9.2 by numerical solution. The Lean files have not had an independent review yet</td></tr></table>
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer></main></div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

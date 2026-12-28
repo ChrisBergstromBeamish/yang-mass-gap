@@ -184,7 +184,8 @@ details .note{font-size:16px}
 </ol></aside>
 <main>
 <header><p class="tag">Relativity &middot; Derivation</p>
-<h1>General Relativity from the Conservation of Energy</h1></header>
+<h1>General Relativity from the Conservation of Energy</h1>
+<p><em>All of Einstein's equations for a round, still body, inside and outside. For every still arrangement, all of them in empty space.</em></p></header>
 
 <h2 id="definitions">The two definitions of conservation</h2>
 <p><strong>Ours.</strong> The total energy of a closed system, every kind added once, does not change. Energy cannot be created or destroyed. At any two moments:</p>
@@ -212,6 +213,25 @@ details .note{font-size:16px}
 <p>Neither total changes, so both tests pass. A force that waits a time τ also equals a force that acts at once, because the places are the same:</p>
 <div class="eq">x(t − τ) = x(t) &emsp;⇒&emsp; F[x(t − τ)] = F[x(t)]</div>
 <p>In case 2 observers at different places still read different numbers, m = &#8499;/f. Once something moves in a field the metric changes in time, and the two definitions part by the right side above. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html#s5">The Test of Conservation, step 5</a> works an example.</p>
+
+<h2 id="inputs">What goes in and what comes out</h2>
+<table class="chain">
+<tr><th>Goes in</th><th>Kind</th></tr>
+<tr><td>The complete energy &#8499; is conserved, with the work of every push in it</td><td>Our definition</td></tr>
+<tr><td>Special relativity at one place</td><td>Observed</td></tr>
+<tr><td>a r² → G&#8499;/c² far away</td><td>Observed</td></tr>
+<tr><td>Where a reader finds no energy, it finds no clock curvature. This is for every reader, at rest or moving</td><td>Our premise</td></tr>
+</table>
+<table class="chain">
+<tr><th>Comes out</th><th>Where</th></tr>
+<tr><td>The clock, m = &#8499;/f, and c²∇f = f a</td><td><a href="#s1">Step 1</a></td></tr>
+<tr><td>R<sub>αβ</sub> = 0 in empty space, for every still arrangement</td><td><a href="#s3">Step 3</a></td></tr>
+<tr><td>Y = f and f² = 1 − 2G&#8499;/(c⁴r) outside a round body</td><td><a href="#s7">Step 7</a></td></tr>
+<tr><td>Y² + 2raY/c² = 1 + κr²p inside it, and the balance dp/dr that holds it still</td><td><a href="#s7">Step 7</a></td></tr>
+<tr><td>One law for every reader inside it: clock curvature = ½κ(energy + pushes that reader reads)</td><td><a href="#s7">Step 7</a></td></tr>
+<tr><td>All of Einstein's equations for that body</td><td><a href="#s9">Step 9</a></td></tr>
+</table>
+<p>One more premise gives forces that act at once. It is stated next, and steps 1 to 8 do not use it.</p>
 
 <h2 id="instant">Forces are instantaneous</h2>
 <p class="src">Ours. From one premise and the conservation test.</p>
@@ -310,7 +330,7 @@ details .note{font-size:16px}
 
 <p><strong>Every reader.</strong> The test of step 1 holds for every place and every speed. A reader with speed βc reads the energy in V as</p>
 <div class="eq">m = γ&#8499;<sub>V</sub>/f</div>
-<p>In an empty region &#8499;<sub>V</sub> = 0, so every reader reads zero, at rest or moving. The second input then holds for each of them. A reader with direction u in time and space reads the clock curvature R<sub>αβ</sub>u<sup>α</sup>u<sup>β</sup>. For a reader at rest this is Δ<sub>h</sub>f/f. So where there is no energy:</p>
+<p>In an empty region &#8499;<sub>V</sub> = 0, so every reader reads zero, at rest or moving. This is the test. The second input is about any reader: where it finds no energy, it finds no clock curvature. It names no special reader, so it holds for each of them. A reader with direction u in time and space reads the clock curvature R<sub>αβ</sub>u<sup>α</sup>u<sup>β</sup>. For a reader at rest this is Δ<sub>h</sub>f/f. So where there is no energy:</p>
 <div class="eq key">R<sub>αβ</sub>u<sup>α</sup>u<sup>β</sup> = 0 &emsp; for every u slower than light</div>
 <p>Use the axes of the reader at rest, and take these u:</p>
 <div class="eq">u = (1, 0, 0, 0): &ensp; R<sub>00</sub> = 0<br>u = (2, ±1, 0, 0): &ensp; 4R<sub>00</sub> ± 4R<sub>01</sub> + R<sub>11</sub> = 0 &ensp;⇒&ensp; R<sub>01</sub> = R<sub>11</sub> = 0<br>u = (2, 1, 1, 0): &ensp; 2R<sub>12</sub> = 0</div>
@@ -465,6 +485,15 @@ details .note{font-size:16px}
 <div class="eq key">db/dr = ½κr²ρ &emsp; Y² = 1 − 2b/r<br>(1/f) df/dr = (b/r² + ½κrp)/Y²<br>dp/dr = −(ρ + p)(1/f) df/dr</div>
 <p>Given how ρ depends on p for the material, these fix the whole star. Every line comes from the test and the two inputs of step 3.</p>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/RoundBody.lean"><code>layer_with_push</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>added_energy_outward</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/RoundBody.lean"><code>ruler_line_with_push</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>balance_identity</code></a></p>
+<p><strong>The same law for every reader.</strong> Work out the two curvatures inside the body from the lines above, with p<sub>⊥</sub> the push across r:</p>
+<div class="eq">R<sub>00</sub> = ½κ(ρ + p + 2p<sub>⊥</sub>) &emsp; R<sub>nn</sub> = ½κ(ρ + p − 2p<sub>⊥</sub>)</div>
+<p>A reader moving along r at speed βc finds γ²(R<sub>00</sub> + β²R<sub>nn</sub>). By special relativity at one place, it reads its own energy density and pushes:</p>
+<div class="eq">ρ<sub>u</sub> = γ²(ρ + β²p) &emsp; p<sub>u</sub> = γ²(p + β²ρ) &emsp; p<sub>⊥</sub> unchanged</div>
+<p>Use γ²(1 − β²) = 1:</p>
+<div class="eq">γ²(R<sub>00</sub> + β²R<sub>nn</sub>) = ½κ[ γ²(1 + β²)(ρ + p) + 2p<sub>⊥</sub> ]</div>
+<div class="eq key">clock curvature a reader finds = ½κ( ρ<sub>u</sub> + p<sub>u</sub> + 2p<sub>⊥</sub> )</div>
+<p>Each reader finds ½κ times the energy and the pushes that it reads itself. It is one law for every reader. Where a reader reads no energy and no push, it finds zero. That is step 3 in empty space, so the outside and the inside follow the same law.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>same_law_for_every_reader</code></a></p>
 <p><strong>Example.</strong> G&#8499;<sub>in</sub>/c⁴ = 0.01, Gσ/c⁴ = 0.15, r<sub>s</sub> = 1:</p>
 <div class="eq">f<sub>0</sub> = √(1 − 0.02) = 0.989949<br>f<sub>1</sub> = f<sub>0</sub> − 0.15 = 0.839949<br>N = 0.839949/0.989949 = 0.848477</div>
 <p><strong>The volume.</strong> With one factor s for every outer length, and R the reference radius:</p>
@@ -481,7 +510,7 @@ details .note{font-size:16px}
 <p>The totals agree for every function f(r; &#8499;). The test passes them all, so it does not choose how gravity falls off with distance. The two inputs do.</p>
 
 <h2 id="s9">9. Comparison with the textbook</h2>
-<p class="src">Einstein's equations appear here only to be compared. Nothing above uses them, except steps 4 and 6, which are about his test and his equations.</p>
+<p class="src">Einstein's equations appear here only to be compared. Steps 4 and 6 are about his test and his equations. No other step takes his equations as given.</p>
 <table class="cmp">
 <tr><th></th><th>Ours</th><th>Textbook</th></tr>
 <tr><td>Conservation</td><td>&#8499; the same at every moment, f m/γ = &#8499;</td><td>∇<sub>μ</sub>T<sup>μν</sup> = 0</td></tr>
@@ -517,10 +546,12 @@ details .note{font-size:16px}
 <div class="eq key">G(θ, θ) = G(φ, φ) = κp<sub>⊥</sub></div>
 <p>So for a round, still body the test gives every one of his equations, inside and outside. This is for a body with every part at rest.</p>
 <p>An earlier version of this page left out that work. It gave the line without κr²p and said the two do not agree. That holds only where p = 0, and there they agree.</p>
+<p><strong>In empty space.</strong> His equation is R<sub>αβ</sub> = 0. Our second input, read by every reader, says the same thing about a still arrangement. We state it about energy: no energy, no clock curvature. Inside a round body the law for every reader is not put in. It comes out of the energy (step 7).</p>
+<p><strong>Earlier work.</strong> That a still star makes its total energy stationary is known: Harrison, Thorne, Wakano and Wheeler (1965), quoted in <a href="https://arxiv.org/abs/1710.00754">On “hard stars” in general relativity</a>. Einstein's equation as one statement about energy and pushes, for every reader: <a href="https://arxiv.org/abs/gr-qc/0103044">Baez and Bunn, The Meaning of Einstein's Equation</a>. Both start from his equations. This page starts from the conservation of energy.</p>
 <h3>9.4 When something moves</h3>
 <p>In the textbook a change of a force waits a time r/c. For the two particles above, the waiting force gives</p>
 <div class="eq">gain = 100 [ 1/0.99 − 1 ] − 100 [ 1 − 1/1.01 ] = 0.020002 J</div>
-<p>The textbook gives the space between the particles an energy of its own, which would have to hold exactly this difference. Whether his equations give it that amount has not been calculated. Ours has no such energy, so the force acts at once. If nothing moves while light crosses, the two forces are equal. That is case 2.</p>
+<p>The textbook gives the space between the particles an energy of its own, which would have to hold exactly this difference. Whether his equations give it that amount has not been calculated. Ours has no such energy, so the force acts at once. The rule for empty space parts here too. In ours the clocks at a moment are set by where things are at that moment, so the rule is read on the arrangement of that moment. The textbook also puts the changes in time into R<sub>αβ</sub> = 0, and then a change of gravity travels at c. If nothing moves while light crosses, the two forces are equal. That is case 2.</p>
 <h3 id="s12">9.5 The cycle on a full solution of Einstein's equations</h3>
 <p>Take a round, still body of constant energy density ρ and radius R<sub>b</sub>, with b = G&#8499;/c⁴. Inside:</p>
 <div class="eq">κρ = 6b/R<sub>b</sub>³<br>Y² = 1 − 2br²/R<sub>b</sub>³ &emsp; Y<sub>b</sub> = √(1 − 2b/R<sub>b</sub>)<br>f = ½(3Y<sub>b</sub> − Y)<br>p = ρ (Y − Y<sub>b</sub>)/(3Y<sub>b</sub> − Y)</div>
@@ -550,10 +581,12 @@ details .note{font-size:16px}
 <tr><td>The shrinking orbit of PSR B1913+16</td><td>To be determined. The energy leaves the pair, and by our premise something other than empty space holds it. What holds it, and the rate, are not yet worked out (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s4">details</a>)</td></tr>
 <tr><td>Gravity's share from motion acts with no delay</td><td>To be determined. The test gives equal delays for the two shares</td></tr>
 <tr><td>a r&sup2; &rarr; G&#8499;/c&sup2; far away</td><td>Observed</td></tr>
-<tr><td>No clock curvature where there is no energy</td><td>Our premise. By the test it holds for every reader, at rest or moving. For still arrangements</td></tr>
+<tr><td>No clock curvature where there is no energy</td><td>Our premise, about any reader, at rest or moving. In empty space it has the same content as Einstein's equation</td></tr>
 <tr><td>&gamma;(u), and lengths along the motion</td><td>Special relativity at one place</td></tr>
 <tr><td>Clock, rulers and balance of a round body with every part at rest, inside and outside</td><td>From the test and the two inputs of step 3, in <a href="#s7">7</a></td></tr>
-<tr><td>R<sub>αβ</sub> = 0 where there is no energy</td><td>From the test for every reader, in <a href="#s3">3</a>. For every still arrangement, round or not</td></tr>
+<tr><td>R<sub>αβ</sub> = 0 where there is no energy</td><td>From the test, which gives every reader zero energy, and our premise, in <a href="#s3">3</a>. For every still arrangement, round or not</td></tr>
+<tr><td>One law for every reader inside a round, still body</td><td>Derived in <a href="#s7">7</a>. The last step is in Lean</td></tr>
+<tr><td>The rule for empty space while parts move</td><td>Ours: on the arrangement of each moment, because forces act at once. The textbook adds the changes in time, and changes of gravity then travel at c. The two predict different things (<a href="#faq7">question 7</a>)</td></tr>
 <tr><td>Equal stretching of the outer lengths</td><td>Derived for round bodies in <a href="#s7">7</a>. Otherwise a model rule</td></tr>
 <tr><td>J = 1 + &eta;<sub>V</sub> &sum;<sub>a</sub> p<sub>a</sub>, used on the General Relativity and Gravity pages</td><td>A model rule. Not derived from the test, and not used here</td></tr>
 <tr><td>The law of step 3 while parts move</td><td>To be determined</td></tr>
@@ -575,7 +608,7 @@ details .note{font-size:16px}
 <h3>3. Is the instantaneous force assumed or derived?</h3>
 <p>It is derived from four premises. One of them is that the bodies hold all the energy and momentum, and the space between them holds none. The textbook does not accept that premise. The premises and every step are in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a>.</p>
 <h3>4. Does the test choose the rulers, or is Y = f put in?</h3>
-<p>The test chooses them. It holds for every reader, at rest or moving. In empty space there is no energy, so each of them reads zero. The reader at rest gives R<sub>00</sub> = 0. A reader moving along r then gives R<sub>nn</sub> = 0, and the sum is</p>
+<p>It is not put in. The test holds for every reader, at rest or moving. In empty space there is no energy, so each of them reads zero energy, and by our second input zero clock curvature. The reader at rest gives R<sub>00</sub> = 0. A reader moving along r then gives R<sub>nn</sub> = 0, and the sum is</p>
 <div class="eq key">d ln(f/Y)/dr = 0 &emsp;⇒&emsp; Y = f</div>
 <p>No statement about a falling ruler is put in. It comes out: a body let go at rest at any r<sub>0</sub> has Yγ = Y(r<sub>0</sub>), so it keeps the ruler of the observer it left. An earlier version argued from the falling body's own ruler, and only for a body from far away. That argument was not complete. Every step is in <a href="#s7">7</a>.</p>
 <p>An observation agrees. With Y = 1 − γ<sub>1</sub>b/r far away, ours has γ<sub>1</sub> = 1 and the pair with Y = 1 has γ<sub>1</sub> = 0. Radio signals passing the Sun gave γ<sub>1</sub> = 1 + (2.1 ± 2.3) × 10<sup>−5</sup> (<a href="https://doi.org/10.1038/nature01997">Bertotti, Iess and Tortora, 2003</a>).</p>
@@ -583,6 +616,12 @@ details .note{font-size:16px}
 <p>Yes, for a round star with every part at rest. Step 7 includes the work of the pushes and gives Y² + 2raY/c² = 1 + κr²p. The same test gives the balance that holds the star still, dp/dr = −(ρ + p)(1/f) df/dr.</p>
 <h3>6. What about the orbit of the binary pulsar?</h3>
 <p>The orbit of PSR B1913+16 shrinks, so energy leaves the pair. By conservation something holds that energy, and by our premise it is not empty space. What holds it, and the rate, are to be determined. The textbook's rate agrees with the measured one to 0.9983 ± 0.0016 (<a href="https://arxiv.org/abs/1606.02744">Weisberg and Huang, 2016</a>).</p>
+<h3 id="faq7">7. Does the rule for empty space hold while parts move? Then would changes of gravity travel at c?</h3>
+<p>It holds at each moment, on the arrangement of that moment. Forces act at once, so the clocks at t are set by where things are at t (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s5">Forces, step 5</a>). Changes of gravity do not wait for light.</p>
+<p>The textbook's form also contains the changes in time. A change of gravity then travels at c, and empty space has to hold energy on the way. Our premise is that empty space holds none, and with it a late force creates energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s2">Forces, step 2</a>). So that form cannot be ours.</p>
+<p>The two can be told apart: does a body at rest respond to a change before light could cross? To be determined in ours: &#8499;<sub>V</sub> while parts move, which moment a moving reader uses, and what holds the energy that leaves the pulsar pair.</p>
+<h3>8. Does a moving reader inside a star follow the same rule?</h3>
+<p>Yes. Inside, a moving reader reads pushes as well as energy. Energy alone, scaled by γ², would give R<sub>nn</sub> = 0, and that is wrong. With the pushes that the reader itself reads, every reader finds ½κ(ρ<sub>u</sub> + p<sub>u</sub> + 2p<sub>⊥</sub>). For equal pushes this gives R<sub>nn</sub> = ½κ(ρ − p), as it should. The steps are at the end of <a href="#s7">7</a>.</p>
 <footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer></main></div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
 </body></html>

@@ -327,6 +327,8 @@ The calculation checks of Section 9 (Check-Examples.py): [docs/cosmology/](https
 
 10.2f. **Worked Example: Two High-Redshift Observations.** Two observed redshifts against 𝓜/f, Schwarzschild’s solution and one fixed number. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html).
 
+10.2g. **Moving Bodies.** The conservation test in a granular universe, one step at a time: passing readers, a causal boundary that moves through an object, and a step that conserves energy and momentum. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html).
+
 10.3. **Calculating Events Outside the Causal Boundary.** Intermediate frames, the signed clock and radial photon momentum through a regular coordinate chart. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html).
 
 10.3a. **Outside the Causal Boundary: Derivation.** A worked example, then the conversion between frames across a causal boundary. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html).

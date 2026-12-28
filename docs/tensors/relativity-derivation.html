@@ -173,6 +173,7 @@ details .note{font-size:16px}
 <li><span class="n">10.2d</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a></li>
 <li><span class="n">10.2e</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html">Schwarzschild’s Solution</a></li>
 <li><span class="n">10.2f</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html">Worked Example: Two High-Redshift Observations</a></li>
+<li><span class="n">10.2g</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html">Moving Bodies</a></li>
 <li><span class="n">10.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html">Calculating Events Outside the Causal Boundary</a></li>
 <li><span class="n">10.3a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html">Outside the Causal Boundary: Derivation</a></li>
 <li><span class="n">10.3b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/after-infinity.html">What Comes After Infinity</a></li>
@@ -228,7 +229,7 @@ details .note{font-size:16px}
 <tr><td>R<sub>αβ</sub> = 0 in empty space, for every still arrangement</td><td><a href="#s3">Step 3</a></td></tr>
 <tr><td>Y = f and f² = 1 − 2G&#8499;/(c⁴r) outside a round body</td><td><a href="#s7">Step 7</a></td></tr>
 <tr><td>Y² + 2raY/c² = 1 + κr²p inside it, and the balance dp/dr that holds it still</td><td><a href="#s7">Step 7</a></td></tr>
-<tr><td>One law for every reader inside it: clock curvature = ½κ(energy + pushes that reader reads)</td><td><a href="#s7">Step 7</a></td></tr>
+<tr><td>One law for every reader inside it, moving in any direction: clock curvature = ½κ(energy + pushes that reader reads)</td><td><a href="#s7">Step 7</a></td></tr>
 <tr><td>All of Einstein's equations for that body</td><td><a href="#s9">Step 9</a></td></tr>
 </table>
 <p>One more premise gives forces that act at once. It is stated next, and steps 1 to 8 do not use it.</p>
@@ -492,8 +493,14 @@ details .note{font-size:16px}
 <p>Use γ²(1 − β²) = 1:</p>
 <div class="eq">γ²(R<sub>00</sub> + β²R<sub>nn</sub>) = ½κ[ γ²(1 + β²)(ρ + p) + 2p<sub>⊥</sub> ]</div>
 <div class="eq key">clock curvature a reader finds = ½κ( ρ<sub>u</sub> + p<sub>u</sub> + 2p<sub>⊥</sub> )</div>
+<p><strong>Moving in any direction.</strong> Across r, the third curvature comes from the same lines. With (1 − Y²)/r² the curvature of the sphere:</p>
+<div class="eq">R<sub>θθ</sub> = −𝒦<sub>θθ</sub> + C + (1 − Y²)/r² = ½κ(ρ − p)</div>
+<p>Let the motion make an angle α with r. The push at rest along it is P = p cos²α + p<sub>⊥</sub> sin²α. The other two pushes add to p + 2p<sub>⊥</sub> − P, and the motion does not change them. The reader reads</p>
+<div class="eq">ρ<sub>u</sub> = γ²(ρ + β²P) &emsp; P<sub>u</sub> = γ²(P + β²ρ)</div>
+<div class="eq key">γ²[ R<sub>00</sub> + β²(R<sub>nn</sub> cos²α + R<sub>θθ</sub> sin²α) ]<br>= ½κ[ ρ<sub>u</sub> + P<sub>u</sub> + (p + 2p<sub>⊥</sub> − P) ]</div>
+<p>α = 0 is the line before. For α = 90° the push along the motion is p<sub>⊥</sub>. The other two are p and p<sub>⊥</sub>.</p>
 <p>Each reader finds ½κ times the energy and the pushes that it reads itself. It is one law for every reader. Where a reader reads no energy and no push, it finds zero. That is step 3 in empty space, so the outside and the inside follow the same law.</p>
-<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>same_law_for_every_reader</code></a></p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>same_law_for_every_reader</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>same_law_in_every_direction</code></a></p>
 <p><strong>Example.</strong> G&#8499;<sub>in</sub>/c⁴ = 0.01, Gσ/c⁴ = 0.15, r<sub>s</sub> = 1:</p>
 <div class="eq">f<sub>0</sub> = √(1 − 0.02) = 0.989949<br>f<sub>1</sub> = f<sub>0</sub> − 0.15 = 0.839949<br>N = 0.839949/0.989949 = 0.848477</div>
 <p><strong>The volume.</strong> With one factor s for every outer length, and R the reference radius:</p>
@@ -551,7 +558,7 @@ details .note{font-size:16px}
 <h3>9.4 When something moves</h3>
 <p>In the textbook a change of a force waits a time r/c. For the two particles above, the waiting force gives</p>
 <div class="eq">gain = 100 [ 1/0.99 − 1 ] − 100 [ 1 − 1/1.01 ] = 0.020002 J</div>
-<p>The textbook gives the space between the particles an energy of its own, which would have to hold exactly this difference. Whether his equations give it that amount has not been calculated. Ours has no such energy, so the force acts at once. The rule for empty space parts here too. In ours the clocks at a moment are set by where things are at that moment, so the rule is read on the arrangement of that moment. The textbook also puts the changes in time into R<sub>αβ</sub> = 0, and then a change of gravity travels at c. If nothing moves while light crosses, the two forces are equal. That is case 2.</p>
+<p>The textbook gives the space between the particles an energy of its own, which would have to hold exactly this difference. Whether his equations give it that amount has not been calculated. Ours has no such energy, so the force acts at once. The rule for empty space parts here too. In ours it is read on one step, with the changes in time that steady motion makes in that step. Every reader then finds zero, and a change of speed acts everywhere at the next step (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html">Moving Bodies</a>). The textbook holds R<sub>αβ</sub> = 0 through every change of speed, and then a change of gravity travels at c. If nothing moves while light crosses, the two forces are equal. That is case 2.</p>
 <h3 id="s12">9.5 The cycle on a full solution of Einstein's equations</h3>
 <p>Take a round, still body of constant energy density ρ and radius R<sub>b</sub>, with b = G&#8499;/c⁴. Inside:</p>
 <div class="eq">κρ = 6b/R<sub>b</sub>³<br>Y² = 1 − 2br²/R<sub>b</sub>³ &emsp; Y<sub>b</sub> = √(1 − 2b/R<sub>b</sub>)<br>f = ½(3Y<sub>b</sub> − Y)<br>p = ρ (Y − Y<sub>b</sub>)/(3Y<sub>b</sub> − Y)</div>
@@ -585,11 +592,12 @@ details .note{font-size:16px}
 <tr><td>&gamma;(u), and lengths along the motion</td><td>Special relativity at one place</td></tr>
 <tr><td>Clock, rulers and balance of a round body with every part at rest, inside and outside</td><td>From the test and the two inputs of step 3, in <a href="#s7">7</a></td></tr>
 <tr><td>R<sub>αβ</sub> = 0 where there is no energy</td><td>From the test, which gives every reader zero energy, and our premise, in <a href="#s3">3</a>. For every still arrangement, round or not</td></tr>
-<tr><td>One law for every reader inside a round, still body</td><td>Derived in <a href="#s7">7</a>. The last step is in Lean</td></tr>
-<tr><td>The rule for empty space while parts move</td><td>Ours: on the arrangement of each moment, because forces act at once. The textbook adds the changes in time, and changes of gravity then travel at c. The two predict different things (<a href="#faq7">question 7</a>)</td></tr>
+<tr><td>One law for every reader inside a round, still body, moving in any direction</td><td>Derived in <a href="#s7">7</a>. The last step is in Lean</td></tr>
+<tr><td>The rule for empty space while parts move</td><td>Ours: on each step, with the changes in time that steady motion makes in it. Changes of speed act at the next step. The textbook holds the rule through those changes too, and changes of gravity then travel at c. The two predict different things (<a href="#faq7">question 7</a>). For one body, exact. For several, while gravity is weak (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html">Moving Bodies</a>)</td></tr>
 <tr><td>Equal stretching of the outer lengths</td><td>Derived for round bodies in <a href="#s7">7</a>. Otherwise a model rule</td></tr>
 <tr><td>J = 1 + &eta;<sub>V</sub> &sum;<sub>a</sub> p<sub>a</sub>, used on the General Relativity and Gravity pages</td><td>A model rule. Not derived from the test, and not used here</td></tr>
-<tr><td>The law of step 3 while parts move</td><td>To be determined</td></tr>
+<tr><td>The law of step 3 while parts move</td><td>For a body in steady motion: the same law, read by a passing reader. For parts whose speeds change: energy and momentum hold at every step when U is set by distance (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s5">Moving Bodies, 5</a>). The clocks and rulers of such parts in strong gravity: to be determined</td></tr>
+<tr><td>Rulers far from bodies whose speeds change</td><td>To be determined. The merger of 2017 limits the answer (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s6">Moving Bodies, 6</a>)</td></tr>
 <tr><td>Steps 4 to 9</td><td>Worked in the outer 4D. The linked theorems are proved in Lean. Steps 7 to 9 are worked by hand and checked by computer algebra. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-lean.html">Lean proof chain</a></td></tr>
 </table>
 <h2 id="faq">Questions</h2>
@@ -617,11 +625,17 @@ details .note{font-size:16px}
 <h3>6. What about the orbit of the binary pulsar?</h3>
 <p>The orbit of PSR B1913+16 shrinks, so energy leaves the pair. By conservation something holds that energy, and by our premise it is not empty space. What holds it, and the rate, are to be determined. The textbook's rate agrees with the measured one to 0.9983 ± 0.0016 (<a href="https://arxiv.org/abs/1606.02744">Weisberg and Huang, 2016</a>).</p>
 <h3 id="faq7">7. Does the rule for empty space hold while parts move? Then would changes of gravity travel at c?</h3>
-<p>It holds at each moment, on the arrangement of that moment. Forces act at once, so the clocks at t are set by where things are at t (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s5">Forces, step 5</a>). Changes of gravity do not wait for light.</p>
-<p>The textbook's form also contains the changes in time. A change of gravity then travels at c, and empty space has to hold energy on the way. Our premise is that empty space holds none, and with it a late force creates energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s2">Forces, step 2</a>). So that form cannot be ours.</p>
-<p>The two can be told apart: does a body at rest respond to a change before light could cross? To be determined in ours: &#8499;<sub>V</sub> while parts move, which moment a moving reader uses, and what holds the energy that leaves the pulsar pair.</p>
+<p>It holds in every step, for every reader. The universe is granular and moves from one joint configuration to the next. Inside a step each body moves steadily, and the rule includes the changes in time which that motion makes. For a passing reader, or for bodies that pass each other, while gravity is weak:</p>
+<div class="eq">∇²Φ − (1/c²)∂²Φ/∂t² = 0</div>
+<p>Φ is centered on where each body is now. Without the change in time a passing reader would be left with (v²/c²)∂²Φ/∂x². An earlier version of this answer left it out, and that was a mistake (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s1">Moving Bodies, 1 and 2</a>).</p>
+<p>Changes of a force do not travel at c. Speeds change between one step and the next, and the force changes everywhere at that step. Our premise is that empty space holds no energy, and with it a late force creates energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s5">Moving Bodies, 5</a>).</p>
+<p>All readers use the same list of steps. Two kicks in one step have different labels on a moving reader's own clocks, γvD/c² apart. If it adds up step by step, its total is γ&#8499; at every step. If it adds up at its own moments, energy or momentum goes missing in between (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s4">Moving Bodies, 4</a>).</p>
+<p>The two theories can be told apart: does a body at rest respond to a change before light could cross?</p>
 <h3>8. Does a moving reader inside a star follow the same rule?</h3>
-<p>Yes. Inside, a moving reader reads pushes as well as energy. Energy alone, scaled by γ², would give R<sub>nn</sub> = 0, and that is wrong. With the pushes that the reader itself reads, every reader finds ½κ(ρ<sub>u</sub> + p<sub>u</sub> + 2p<sub>⊥</sub>). For equal pushes this gives R<sub>nn</sub> = ½κ(ρ − p), as it should. The steps are at the end of <a href="#s7">7</a>.</p>
+<p>Yes. Inside, a moving reader reads pushes as well as energy. Energy alone, scaled by γ², would give R<sub>nn</sub> = 0, and that is wrong. With the pushes that the reader itself reads, every reader finds ½κ times its own energy and pushes, in any direction of motion. For equal pushes this gives R<sub>nn</sub> = ½κ(ρ − p), as it should. The steps are at the end of <a href="#s7">7</a>.</p>
+<h3 id="faq9">9. Two neutron stars merged in 2017, and the signal came with the light. How can forces act at once?</h3>
+<p>The gravitational signal and the gamma rays arrived 1.74 seconds apart after about 130 million years (<a href="https://arxiv.org/abs/1710.05834">Abbott et al., 2017</a>). So what the detectors recorded left with the light and moved at the speed of light. The force at once is not that signal. It is set by where the stars are. At the detectors its change would move the arms by a share of about 4 × 10<sup>−95</sup>, and the recorded share was about 10<sup>−22</sup>.</p>
+<p>Two things are to be determined in ours: what holds the energy that left the pair, and how rulers that far away change when the stars change speed. The recorded time limits the second. The numbers are in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s6">Moving Bodies, 6</a>.</p>
 <footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer></main></div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
 </body></html>

@@ -192,7 +192,7 @@ details .note{font-size:16px}
 <tr><td>P1</td><td>&#8499;, the complete energy, is the same at every moment</td><td>Ours</td></tr>
 <tr><td>P2</td><td>Work converted by f equals the change of converted energy</td><td>Ours</td></tr>
 <tr><td>P3</td><td>a r² → G&#8499;/c² far away</td><td>Observed</td></tr>
-<tr><td>P4</td><td>No clock curvature where there is no energy</td><td>Ours</td></tr>
+<tr><td>P4</td><td>No clock curvature where there is no energy, for every reader, at rest or moving. For still arrangements</td><td>Ours</td></tr>
 <tr><td>P5</td><td>Special relativity at one place</td><td>Observed</td></tr>
 <tr><td>P6</td><td>The bodies hold all the energy and momentum</td><td>Ours. Used only for forces at once</td></tr></table>
 <h2 id="flow">2. The chain</h2>
@@ -214,7 +214,12 @@ details .note{font-size:16px}
 <tr><td>5</td><td>The measured reading passes for our clock, and fails for others</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>reading_passes</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>fixed_number_fails</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>exponential_clock_fails</code></a></td><td>None</td></tr>
 <tr><td>6</td><td>Neither test gives Einstein's six space–space equations</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean"><code>conservation_and_bianchi_do_not_give_einstein</code></a></td><td>None</td></tr>
 <tr><td>7</td><td>F + r dF/dr = 1 has only the solutions 1 − α/r</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/SchwarzschildSolution.lean"><code>one_constant</code></a></td><td>None</td></tr>
-<tr><td>7</td><td>f γ = 1 and Y γ = 1 give Y = f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/RoundBody.lean"><code>falling_body_gives_ruler</code></a></td><td>P1, P5</td></tr>
+<tr><td>3</td><td>If every reader slower than light reads zero, R<sub>αβ</sub> = 0</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>zero_for_every_reader</code></a></td><td>P4</td></tr>
+<tr><td>7</td><td>Then f/Y is the same at every r. Computed from the metric</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>clock_over_ruler_constant</code></a></td><td>P4</td></tr>
+<tr><td>7</td><td>With both 1 far away, Y = f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a></td><td>P3, P4</td></tr>
+<tr><td>7</td><td>A body let go at any r<sub>0</sub> has Yγ = Y(r<sub>0</sub>)</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>falling_from_any_place</code></a></td><td>P1, P5</td></tr>
+<tr><td>7</td><td>Energy added at r, followed outward to the surface</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>added_energy_outward</code></a></td><td>P1</td></tr>
+<tr><td>7</td><td>Moving the layers: the change of &#8499; is the integral of ξ times the balance</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>balance_identity</code></a></td><td>P1</td></tr>
 <tr><td>7</td><td>With the work of the push, a layer's converted energy changes by (ρ + p) dV dY</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/RoundBody.lean"><code>layer_with_push</code></a></td><td>P1</td></tr>
 <tr><td>7</td><td>Y² + 2raY/c² = 1 + κr²p</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/RoundBody.lean"><code>ruler_line_with_push</code></a></td><td>None</td></tr>
 <tr><td>9.2</td><td>Each observer in Schwarzschild's solution holds &#8499;/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/Schwarzschild.lean"><code>schwarzschild_exterior_amount_over_clock</code></a></td><td>P3</td></tr>
@@ -222,11 +227,11 @@ details .note{font-size:16px}
 <h2 id="open">4. Not in Lean</h2>
 <table class="chain"><tr><th>Item</th><th>Status</th></tr>
 <tr><td>Step 2 and the reduction from 16D to 4D</td><td>Worked by hand</td></tr>
-<tr><td>Step 7: the falling body's own ruler measures the step dr</td><td>Argued in words. Changing its ruler would take energy, and nothing supplies any. <code>falling_body_gives_ruler</code> takes it as its hypothesis</td></tr>
-<tr><td>Step 7: the shells, and the sum over the layers outside r</td><td>Worked by hand and checked by computer algebra. The work of one layer and the final line are in Lean</td></tr>
+<tr><td>Step 7: the change of one layer when it is moved, and the choice of ξ in the last line of the balance</td><td>Worked by hand and checked by computer algebra and by adding up 8,000 layers</td></tr>
+<tr><td>Step 7: the shells that do not push on each other</td><td>Worked by hand and checked by computer algebra</td></tr>
 <tr><td>Step 8, and the constant-density body of 9.5</td><td>Worked by hand and checked by computer algebra</td></tr>
 <tr><td>The law while parts move</td><td>To be determined</td></tr></table>
 <p>Every theorem above uses only Lean's three standard axioms: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
-<footer><p class="byline">Written by Claude</p></footer></main></div>
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer></main></div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
 </body></html>

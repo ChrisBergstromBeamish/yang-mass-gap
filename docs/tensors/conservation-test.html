@@ -209,16 +209,18 @@ details .note{font-size:16px}
 <div class="eq">df/dr = b/(r²√(1 − 2b/r)) = b/(r²Y)<br>r² Y df/dr = b</div>
 <p>The second row, which puts one fixed number in every observer's law:</p>
 <div class="eq">df/dr = b/r²<br>r² Y df/dr = b(1 − b/r) ≠ b</div>
-<p>These readings are from observers at rest. Two rows pass. The test holds for a moving reader too, f m/γ = &#8499;, so now let a body fall.</p>
-<p><strong>The falling body.</strong> It is let go at rest far away, with rest energy E<sub>0</sub>. Nothing does work on it, so its converted energy does not change:</p>
-<div class="eq">f γ E<sub>0</sub> = E<sub>0</sub> &emsp;⇒&emsp; γ = 1/f</div>
-<p>Changing its ruler would take energy, and nothing supplies any. So it keeps its ruler and measures the step dr. The observer at rest measures dℓ = γ dr:</p>
-<div class="eq key">Y γ = 1 &emsp;⇒&emsp; Y = f</div>
-<table class="cmp"><tr><th>Clock and ruler</th><th>γ = 1/f at r = 4b</th><th>Y γ at r = 4b</th><th>At rest</th><th>Falling</th></tr>
-<tr><td>f = Y = √(1 − 2b/r)</td><td>1.4142</td><td>1</td><td>Passes</td><td>Passes</td></tr>
-<tr><td>f = 1 − b/r, Y = 1</td><td>1.3333</td><td>1.3333</td><td>Passes</td><td>Fails</td></tr></table>
-<p>The two parts together leave one pair. At rest: r²Y df/dr = b. Falling: Y = f. So</p>
+<p>These readings are from observers at rest. Two rows pass. The test holds for a moving reader too, m = γ&#8499;/f, so now let the reader move.</p>
+<p><strong>A moving reader in empty space.</strong> The energy there is zero, so every reader reads γ · 0/f = 0. The clock curvature is set by the energy, so each reads zero clock curvature too (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s3">10.2a, step 3</a>). A reader moving along r at speed βc reads</p>
+<div class="eq">γ²( R<sub>00</sub> + β²R<sub>nn</sub> )<br>R<sub>00</sub> + R<sub>nn</sub> = (2Y²/r)[ (1/f) df/dr − (1/Y) dY/dr ]</div>
+<p>R<sub>00</sub> = 0 for both rows that pass at rest. So the moving reader needs f/Y to be the same at every r:</p>
+<table class="cmp"><tr><th>Clock and ruler</th><th>f/Y</th><th>R<sub>nn</sub></th><th>R<sub>nn</sub> at r = 4b</th><th>At rest</th><th>Moving</th></tr>
+<tr><td>f = Y = √(1 − 2b/r)</td><td>1</td><td>0</td><td>0</td><td>Passes</td><td>Passes</td></tr>
+<tr><td>f = 1 − b/r, Y = 1</td><td>1 − b/r</td><td>2b/[r²(r − b)]</td><td>1/(24b²)</td><td>Passes</td><td>Fails</td></tr></table>
+<p>The two parts together leave one pair. At rest: r²Y df/dr = b. Moving: Y = f, because both are 1 far away. So</p>
 <div class="eq key">f df/dr = b/r² &emsp;⇒&emsp; f² = Y² = 1 − 2b/r</div>
+<p><strong>A falling body.</strong> Let go at rest at any r<sub>0</sub>, it has f γ = f(r<sub>0</sub>). With Y = f:</p>
+<div class="eq key">Y γ = Y(r<sub>0</sub>)</div>
+<p>It keeps the ruler of the observer it left. From r<sub>0</sub> = 8b that is √(1 − 2/8) = 0.866 at every r.</p>
 
 <h2 id="s2">2. Einstein's test</h2>
 <p class="src">Textbook.</p>
@@ -276,8 +278,9 @@ details .note{font-size:16px}
 <tr><td>1</td><td>One fixed number fails</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>fixed_number_fails</code></a></td></tr>
 <tr><td>1</td><td>f = e<sup>−b/r</sup> fails</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>exponential_clock_fails</code></a></td></tr>
 <tr><td>1</td><td>f = 1 − b/r with Y = 1 passes at rest</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>second_clock_passes</code></a></td></tr>
-<tr><td>1</td><td>It fails for the falling body</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/RoundBody.lean"><code>second_clock_fails_falling</code></a></td></tr>
-<tr><td>1</td><td>Falling: f γ = 1 and Y γ = 1 give Y = f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/RoundBody.lean"><code>falling_body_gives_ruler</code></a></td></tr>
+<tr><td>1</td><td>If every reader moving along r reads zero, f/Y is the same at every r. Computed from the metric</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>clock_over_ruler_constant</code></a></td></tr>
+<tr><td>1</td><td>With f and Y both 1 far away, Y = f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a></td></tr>
+<tr><td>1</td><td>Falling from any r<sub>0</sub>: Yγ = Y(r<sub>0</sub>)</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>falling_from_any_place</code></a></td></tr>
 <tr><td>1</td><td>General: f m = &#8499; holds exactly when every law holds &#8499;/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean"><code>conservedOn_iff_law_holds_amountRead</code></a></td></tr>
 <tr><td>2</td><td>T = G/κ passes for every metric</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean"><code>gr_test_passes_every_metric</code></a></td></tr>
 <tr><td>2</td><td>ρa/c² is zero only with ρ = 0 or a = 0</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>dust_at_rest_fails</code></a></td></tr>
@@ -290,10 +293,10 @@ details .note{font-size:16px}
 <tr><td>&#8499; is the same at every moment</td><td>Our premise</td></tr>
 <tr><td>a r² = G m/c² in each observer's law</td><td>Observed far away. In each observer's law, our premise</td></tr>
 <tr><td>Step 1, the four clocks</td><td>For a round, still body. Proved in Lean</td></tr>
-<tr><td>Step 1, the falling body measures the step dr</td><td>Argued in words from the conservation of energy. The Lean theorem takes it as its hypothesis</td></tr>
+<tr><td>Step 1, no clock curvature where there is no energy, for every reader</td><td>Our premise, read by every reader as the test requires. For still arrangements</td></tr>
 <tr><td>Step 2, the divergence of the dust, and step 3</td><td>Worked by hand and checked by computer algebra. Not in Lean</td></tr>
 <tr><td>Step 5, from the metric to d(s³ρ) = −3s²p ds</td><td>Worked by hand and checked by computer algebra. The rest is in Lean</td></tr>
 <tr><td>Where the other 50 J is in our account of radiation in a growing space</td><td>To be determined</td></tr></table>
-<footer><p class="byline">Written by Claude</p></footer></main></div>
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer></main></div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
 </body></html>

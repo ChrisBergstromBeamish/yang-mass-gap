@@ -317,9 +317,25 @@ The calculation checks of Section 9 (Check-Examples.py): [docs/cosmology/](https
 
 10.2a. **General Relativity: Derivation.** The two definitions of conservation, where they agree, and general relativity derived from ours in 16D and 4D, with the textbook compared separately. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html).
 
-10.3. **Intermediate frames.** Intermediate frames, the signed clock and radial photon momentum through a regular coordinate chart. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html).
+10.2b. **General Relativity: Lean Proof Chain.** The premises, the chain and the Lean theorem behind each step of 10.2a. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-lean.html).
 
-10.4. **The Causal Boundary.** Receiver-dependent causal reach on the 16D geometry. The grain, two matched crests, the possible domain over all times and four numerical examples. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html).
+10.2c. **The Test of Conservation.** Our test and Einstein’s, what each can show, and where his allows the total energy to change. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html).
+
+10.2d. **Forces Have to be Instantaneous.** From four stated premises: a late force creates energy and momentum. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html).
+
+10.2e. **Schwarzschild’s Solution.** The full solution in compact form and in his own variables, and where its one constant belongs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html).
+
+10.2f. **Worked Example: Two High-Redshift Observations.** Two observed redshifts against 𝓜/f, Schwarzschild’s solution and one fixed number. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html).
+
+10.3. **Calculating Events Outside the Causal Boundary.** Intermediate frames, the signed clock and radial photon momentum through a regular coordinate chart. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html).
+
+10.3a. **Outside the Causal Boundary: Derivation.** A worked example, then the conversion between frames across a causal boundary. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html).
+
+10.3b. **What Comes After Infinity.** A photon past the edge on A’s clock: infinite time, two places at one time and two solutions. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/after-infinity.html).
+
+10.3c. **Outside the Causal Boundary: Lean Proof Chain.** The premises, the chain and the Lean theorem behind each step of 10.3a and 10.3b. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-lean.html).
+
+10.4. **No Shared Causal Boundary.** Receiver-dependent causal reach on the 16D geometry. The grain, two matched crests, the possible domain over all times and four numerical examples. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html).
 
 10.5. **A shared tick.** Common action, joint selections, moving boundaries and the proposed tick interval. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html).
 

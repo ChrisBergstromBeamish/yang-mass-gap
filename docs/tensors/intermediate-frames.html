@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Beyond the Causal Boundary — Numerical Specification</title>
+<title>Calculating Events Outside the Causal Boundary — Numerical Specification</title>
 <meta name="description" content="Intermediate frames, the signed clock and radial photon momentum through a regular coordinate chart.">
 <style>
 :root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -181,15 +181,23 @@ details .note{font-size:16px}
 <li><span class="n">10.1a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-premises.html">Special Relativity: Premises</a></li>
 <li><span class="n">10.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html">General Relativity</a></li>
 <li><span class="n">10.2a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html">General Relativity: Derivation</a></li>
-<li aria-current="page"><span class="n">10.3</span><span class="t">Intermediate frames</span></li>
-<li><span class="n">10.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html">The Causal Boundary</a></li>
+<li><span class="n">10.2b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-lean.html">General Relativity: Lean Proof Chain</a></li>
+<li><span class="n">10.2c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html">The Test of Conservation</a></li>
+<li><span class="n">10.2d</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a></li>
+<li><span class="n">10.2e</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html">Schwarzschild’s Solution</a></li>
+<li><span class="n">10.2f</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html">Worked Example: Two High-Redshift Observations</a></li>
+<li aria-current="page"><span class="n">10.3</span><span class="t">Calculating Events Outside the Causal Boundary</span></li>
+<li><span class="n">10.3a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html">Outside the Causal Boundary: Derivation</a></li>
+<li><span class="n">10.3b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/after-infinity.html">What Comes After Infinity</a></li>
+<li><span class="n">10.3c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-lean.html">Outside the Causal Boundary: Lean Proof Chain</a></li>
+<li><span class="n">10.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html">No Shared Causal Boundary</a></li>
 <li><span class="n">10.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html">A shared tick</a></li>
 <li><span class="n">10.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-geometry.html">Moving geometry</a></li>
 <li><span class="n">10.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html">The Grain</a></li>
-</ol><div class="related"><a class="head" href="#review">References</a><ol><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">The 16D geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Constraints</a></li><li><a href="#review">Sources and checks</a></li></ol></div></aside><main><header><h1>Beyond the Causal Boundary — Numerical Specification</h1></header><nav aria-label="On this page" class="proofnav"><a href="#sec-1">Reach</a><a href="#sec-2">Clock</a><a href="#sec-3">16D crossing</a><a href="#sec-4">Frames</a><a href="#sec-5">Momentum</a></nav>
+</ol><div class="related"><a class="head" href="#review">References</a><ol><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">The 16D geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">Granularity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Constraints</a></li><li><a href="#review">Sources and checks</a></li></ol></div></aside><main><header><h1>Calculating Events Outside the Causal Boundary — Numerical Specification</h1></header><nav aria-label="On this page" class="proofnav"><a href="#sec-1">Reach</a><a href="#sec-2">Clock</a><a href="#sec-3">16D crossing</a><a href="#sec-4">Frames</a><a href="#sec-5">Momentum</a></nav>
 <h2 id="validation">1. Validation</h2>
-<p>Derivation</p>
-<p>Lean proof chain</p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html">Derivation</a></p>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-lean.html">Lean proof chain</a></p>
 
 <h2 id="premises">2. Premises</h2>
 <p>To be written.</p>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>General Relativity: Lean Proof Chain</title>
+<meta name="description" content="The Lean proofs behind the derivation of general relativity from the conservation test, step by step.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1200px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 11px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item (msg_2339, msg_2340) */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+main{max-width:100%}
+div.dm{text-align:center;overflow-x:auto;padding:7px 1px 10px;margin:6px 0 16px;line-height:1.38;scrollbar-width:thin}
+.dm .katex{display:inline-block;min-width:max-content;vertical-align:middle;font-size:1.05em}
+.dm math[display=block]{margin:0 auto;font-size:1em}
+.katex annotation{display:none}
+mtable[columnalign="left left"] mtd{text-align:left}
+mtable mtd{padding:0.24em 0.38em}
+.dm.box .katex{padding:9px 13px;border:1px solid var(--ink)}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math}
+main p.note{font:17px/25px var(--serif);color:var(--text);margin:10px 0 17px}
+.tbl{margin:8px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.tbl table.obj{margin:3px 0 6px;width:100%}
+.tbl table.obj td:first-child{width:auto}
+.tbl table.obj tr>:last-child{padding-right:2px}
+.tbl table.obj tr>*{min-width:60px}
+.tbl table.obj tr>:first-child{min-width:80px}
+table.obj td math,table.obj th math{font-size:1.06em}
+table.obj tr:last-child td{border-bottom:1px solid var(--line)}
+table.obj td{overflow-wrap:normal}
+table.obj td .katex,table.obj th .katex{display:inline-block;vertical-align:middle}
+.tbl table.obj.review tr>:first-child{min-width:125px;width:25%}
+summary{cursor:pointer;font:600 15px/21px var(--sans);color:var(--link);padding:12px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+details+details{margin-top:-23px}details[open]>summary{color:var(--ink)}
+details .note{font-size:16px}
+.side .related{margin-top:24px}
+.side .related li{font-size:14px;padding:8px 0}
+.side .related .head{color:var(--muted)}
+.anchor{display:block;scroll-margin:20px}
+:target{scroll-margin-top:20px}
+@media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
+@media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
+</style>
+<style>h2,h3,details{scroll-margin-top:14px}main{min-width:0}main>.note .katex{max-width:100%}main p.note{overflow-wrap:anywhere}main .tbl th, main .tbl td{padding-right:13px}.proofnav{display:flex;flex-wrap:wrap;gap:5px 18px;font:500 14px/22px var(--sans);border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 18px}main .proofnav a{white-space:nowrap}.tbl table.obj th{vertical-align:bottom} .side .related li{padding:5px 0} @media(max-width:980px){.page{display:flex;flex-direction:column}.page>main{width:100%;order:1}.side{order:2;width:100%;max-height:none;position:static}}@media print{.proofnav{display:none}}</style><style>main .tbl table.obj td:first-child{width:auto} main .tbl tr th:first-child{min-width:7em} .tbl td,.tbl th{overflow-wrap:normal}main .tbl .katex{white-space:nowrap}main p.note .katex{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:1px 0}main p.note .katex math{padding:2px 0} main .proofnav a{white-space:normal}main h1{font:italic 700 40px/46px var(--serif);text-wrap:balance}main h2{font:700 22px/27px var(--sans);margin:44px 0 12px}main p.note{font-size:17px;line-height:26px}@media(max-width:620px){main h1{font-size:32px;line-height:37px}main .tbl table.obj{min-width:28em}main .dm .katex{font-size:17px}}@media print{main p.note .katex{overflow:visible}}</style><style>main .tbl td,main .tbl th{overflow-wrap:break-word} main .tbl table.obj{min-width:0}main .tbl td .katex{max-width:none}main .tbl td:first-child{min-width:8.4em}main .tbl .katex{white-space:nowrap}main>details>summary{font-weight:600}main .proofnav{row-gap:5px}main .proofnav a{white-space:nowrap}main #review{scroll-margin-top:1rem}main .dm.box .katex{max-width:none} @media(max-width:600px){main .tbl table.obj{min-width:27em}main .tbl tr:first-child>th:last-child{min-width:10em}} @media print{main .dm .katex{font-size:9.3pt}main>.dm{break-inside:avoid} main table.obj{max-width:100%} main .tbl .katex{white-space:normal}}</style><style>h3{margin-top:30px}table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;margin:18px 0 26px}table.cmp td,table.cmp th{font:16px/23px var(--sans);text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}table.cmp th:first-child{width:26%}table.c3 th:first-child{width:10%}table.c3 th:nth-child(2){width:46%}table.c4 th:first-child{width:12%}table.c4 th:nth-child(2){width:36%}table.c4 th:last-child{width:13%}table.cmp code{font-size:13px}header{border-bottom:0!important;padding-bottom:0!important}table.chain{table-layout:fixed;width:100%}table.chain th:first-child{width:50%}table.chain td,table.chain th{white-space:normal!important;padding-right:14px}.key{border:1px solid var(--line);padding:10px 8px}h2{border-top:1px solid var(--line);padding-top:26px}.eq{font:22px/32px Cambria,'Times New Roman',serif;text-align:center;color:var(--ink);margin:18px 0 22px;overflow-x:auto}.src{font:14px/21px var(--sans);color:var(--muted)}.src code{font-size:12.5px}main ol li{margin:0 0 4px}table.chain td,table.chain th{font-size:16px}.flow{text-align:center;margin:20px 0 28px;font:18px/26px Cambria,'Times New Roman',serif}.flow b,.flow span{display:block;max-width:520px;margin:0 auto;border:1px solid var(--line);padding:9px 12px;font-weight:400}.flow span{font-family:var(--sans);font-size:16px}.flow i{display:block;font:15px/28px var(--sans);color:var(--muted)}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity" aria-current="true">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 10: Relativity">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html">Section 10: Relativity</a>
+<ol>
+<li><span class="n">10.0</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-overview.html">Special Relativity: Overview</a></li>
+<li><span class="n">10.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html">Special Relativity</a></li>
+<li><span class="n">10.1a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity-premises.html">Special Relativity: Premises</a></li>
+<li><span class="n">10.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html">General Relativity</a></li>
+<li><span class="n">10.2a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html">General Relativity: Derivation</a></li>
+<li aria-current="page"><span class="n">10.2b</span><span class="t">General Relativity: Lean Proof Chain</span></li>
+<li><span class="n">10.2c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html">The Test of Conservation</a></li>
+<li><span class="n">10.2d</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a></li>
+<li><span class="n">10.2e</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html">Schwarzschild’s Solution</a></li>
+<li><span class="n">10.2f</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html">Worked Example: Two High-Redshift Observations</a></li>
+<li><span class="n">10.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html">Calculating Events Outside the Causal Boundary</a></li>
+<li><span class="n">10.3a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-derivation.html">Outside the Causal Boundary: Derivation</a></li>
+<li><span class="n">10.3b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/after-infinity.html">What Comes After Infinity</a></li>
+<li><span class="n">10.3c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-lean.html">Outside the Causal Boundary: Lean Proof Chain</a></li>
+<li><span class="n">10.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/causal-boundary.html">No Shared Causal Boundary</a></li>
+<li><span class="n">10.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html">A shared tick</a></li>
+<li><span class="n">10.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-geometry.html">Moving geometry</a></li>
+<li><span class="n">10.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/the-grain.html">The Grain</a></li>
+</ol></aside>
+<main>
+<header><p class="tag">Relativity &middot; Lean</p>
+<h1>General Relativity: Lean Proof Chain</h1></header>
+
+<p>The proofs behind <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html">10.2a, General Relativity: Derivation</a>. Each theorem links to its Lean file. Only the Lean statement carries the result.</p>
+<h2 id="premises">1. Premises</h2>
+<table class="cmp c3"><tr><th>Name</th><th>Premise</th><th>Kind</th></tr>
+<tr><td>P1</td><td>&#8499;, the complete energy, is the same at every moment</td><td>Ours</td></tr>
+<tr><td>P2</td><td>Work converted by f equals the change of converted energy</td><td>Ours</td></tr>
+<tr><td>P3</td><td>a r² → G&#8499;/c² far away</td><td>Observed</td></tr>
+<tr><td>P4</td><td>No clock curvature where there is no energy</td><td>Ours</td></tr>
+<tr><td>P5</td><td>Special relativity at one place</td><td>Observed</td></tr>
+<tr><td>P6</td><td>The bodies hold all the energy and momentum</td><td>Ours. Used only for forces at once</td></tr></table>
+<h2 id="flow">2. The chain</h2>
+<div class="flow"><span>P1, P2</span><i>↓</i><b>Clock step: c²∇f = f a</b><i>↓</i><b>ln(f<sub>B</sub>/f<sub>A</sub>) = (1/c²)∫a · dr</b><i>↓</i><b>f m = &#8499; exactly when m = &#8499;/f</b><i>↓ with P3, P4</i><b>(c⁴/4πG)∫Δ<sub>h</sub>f dV = &#8499;<sub>V</sub></b><i>↓</i><b>(c⁴/4πG)∫(R<sub>00</sub>/f) dV = &#8499;<sub>V</sub></b></div>
+<h2 id="steps">3. The proofs</h2>
+<table class="cmp c4"><tr><th>Step</th><th>What is proved</th><th>Theorem</th><th>Uses</th></tr>
+<tr><td>Top</td><td>One number for all observers exactly when f · dr between them is zero</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean"><code>fixed_amount_conserved_iff_fdr_zero</code></a></td><td>P2, P5</td></tr>
+<tr><td>Top</td><td>The force is set by the places at that moment</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>at_once_from_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/Instantaneous.lean"><code>no_memory</code></a></td><td>P1, P6</td></tr>
+<tr><td>Top</td><td>A late force breaks conservation</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>delayed_law_breaks_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>delayed_law_breaks_momentum</code></a></td><td>P1, P6</td></tr>
+<tr><td>1</td><td>c²∇f = f a, and its integral</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean"><code>clockStep_from_conservation</code></a></td><td>P1, P2</td></tr>
+<tr><td>1</td><td>The integral does not depend on the path</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean"><code>clock_paths_from_conservation</code></a></td><td>P1, P2</td></tr>
+<tr><td>1</td><td>Clock rates and readings between any two places</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean"><code>bridge_between_two_places</code></a></td><td>P1, P2, P5</td></tr>
+<tr><td>3</td><td>Conservation through every box is the same as the clock curvature law</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean"><code>conserved_iff_clock_curvature_totals</code></a></td><td>P1</td></tr>
+<tr><td>3</td><td>The same with R<sub>00</sub></td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean"><code>conserved_iff_ricci_totals</code></a></td><td>P1</td></tr>
+<tr><td>4</td><td>Einstein's test, with T = G/κ, passes for every metric</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean"><code>gr_test_passes_every_metric</code></a></td><td>None</td></tr>
+<tr><td>4</td><td>It passes where one fixed number is not conserved</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean"><code>gr_test_passes_and_amount_not_conserved</code></a></td><td>None</td></tr>
+<tr><td>4, 5</td><td>One scale gives a gain in a cycle. Converted by f, the cycle gives zero</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean"><code>constant_runs_a_machine_that_creates_energy</code></a></td><td>P2</td></tr>
+<tr><td>5</td><td>f m = &#8499; exactly when each law holds &#8499;/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean"><code>conservedOn_iff_law_holds_amountRead</code></a></td><td>P1</td></tr>
+<tr><td>5</td><td>The measured reading passes for our clock, and fails for others</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>reading_passes</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>fixed_number_fails</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>exponential_clock_fails</code></a></td><td>None</td></tr>
+<tr><td>6</td><td>Neither test gives Einstein's six space–space equations</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean"><code>conservation_and_bianchi_do_not_give_einstein</code></a></td><td>None</td></tr>
+<tr><td>7</td><td>F + r dF/dr = 1 has only the solutions 1 − α/r</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/SchwarzschildSolution.lean"><code>one_constant</code></a></td><td>None</td></tr>
+<tr><td>9.2</td><td>Each observer in Schwarzschild's solution holds &#8499;/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Instances/Schwarzschild.lean"><code>schwarzschild_exterior_amount_over_clock</code></a></td><td>P3</td></tr>
+<tr><td>9.1</td><td>The fixed number leaves a source where there is none</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/SchwarzschildSolution.lean"><code>slip_leaves_a_source</code></a></td><td>None</td></tr></table>
+<h2 id="open">4. Not in Lean</h2>
+<table class="chain"><tr><th>Item</th><th>Status</th></tr>
+<tr><td>Step 2 and the reduction from 16D to 4D</td><td>Worked by hand</td></tr>
+<tr><td>Step 7: Y = f outside a body, and the shells inside it</td><td>Worked by hand and checked by computer algebra</td></tr>
+<tr><td>Step 8, and the constant-density body of 9.5</td><td>Worked by hand and checked by computer algebra</td></tr>
+<tr><td>The law while parts move</td><td>To be determined</td></tr></table>
+<p>Every theorem above uses only Lean's three standard axioms: <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<footer><p class="byline">Written by Claude</p></footer></main></div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

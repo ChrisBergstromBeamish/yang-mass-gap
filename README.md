@@ -315,7 +315,7 @@ The calculation checks of Section 9 (Check-Examples.py): [docs/cosmology/](https
 
 10.2. **General Relativity.** 16D metric, curvature, clock ratios and wave propagation. Two independent rates recover the clock and volume. Includes a consistency test for correlated packets. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html).
 
-10.2a. **General Relativity: Derivation.** The conservation test in 16D, the 16D and 4D equations, and Einstein's test beside ours, with every step worked. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html).
+10.2a. **General Relativity: Derivation.** The two definitions of conservation, where they agree, and general relativity derived from ours in 16D and 4D, with the textbook compared separately. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html).
 
 10.3. **Intermediate frames.** Intermediate frames, the signed clock and radial photon momentum through a regular coordinate chart. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html).
 

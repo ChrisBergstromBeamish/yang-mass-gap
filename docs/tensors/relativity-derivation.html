@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>General Relativity from the Conservation of Energy</title>
-<meta name="description" content="The conservation test in 16D, the 16D and 4D equations, and Einstein's test beside ours, with every step worked.">
+<meta name="description" content="The two definitions of conservation, where they agree, and general relativity derived from ours in 16D and 4D, with the textbook compared separately.">
 <style>
 :root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -156,7 +156,7 @@ details .note{font-size:16px}
 @media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
 @media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
 </style>
-<style>h2,h3,details{scroll-margin-top:14px}main{min-width:0}main>.note .katex{max-width:100%}main p.note{overflow-wrap:anywhere}main .tbl th, main .tbl td{padding-right:13px}.proofnav{display:flex;flex-wrap:wrap;gap:5px 18px;font:500 14px/22px var(--sans);border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 18px}main .proofnav a{white-space:nowrap}.tbl table.obj th{vertical-align:bottom} .side .related li{padding:5px 0} @media(max-width:980px){.page{display:flex;flex-direction:column}.page>main{width:100%;order:1}.side{order:2;width:100%;max-height:none;position:static}}@media print{.proofnav{display:none}}</style><style>main .tbl table.obj td:first-child{width:auto} main .tbl tr th:first-child{min-width:7em} .tbl td,.tbl th{overflow-wrap:normal}main .tbl .katex{white-space:nowrap}main p.note .katex{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:1px 0}main p.note .katex math{padding:2px 0} main .proofnav a{white-space:normal}main h1{font:italic 700 40px/46px var(--serif);text-wrap:balance}main h2{font:700 22px/27px var(--sans);margin:44px 0 12px}main p.note{font-size:17px;line-height:26px}@media(max-width:620px){main h1{font-size:32px;line-height:37px}main .tbl table.obj{min-width:28em}main .dm .katex{font-size:17px}}@media print{main p.note .katex{overflow:visible}}</style><style>main .tbl td,main .tbl th{overflow-wrap:break-word} main .tbl table.obj{min-width:0}main .tbl td .katex{max-width:none}main .tbl td:first-child{min-width:8.4em}main .tbl .katex{white-space:nowrap}main>details>summary{font-weight:600}main .proofnav{row-gap:5px}main .proofnav a{white-space:nowrap}main #review{scroll-margin-top:1rem}main .dm.box .katex{max-width:none} @media(max-width:600px){main .tbl table.obj{min-width:27em}main .tbl tr:first-child>th:last-child{min-width:10em}} @media print{main .dm .katex{font-size:9.3pt}main>.dm{break-inside:avoid} main table.obj{max-width:100%} main .tbl .katex{white-space:normal}}</style><style>header{border-bottom:0!important;padding-bottom:0!important}table.chain{table-layout:fixed;width:100%}table.chain th:first-child{width:50%}table.chain td,table.chain th{white-space:normal!important;padding-right:14px}.key{border:1px solid var(--line);padding:10px 8px}h2{border-top:1px solid var(--line);padding-top:26px}.eq{font:22px/32px Cambria,'Times New Roman',serif;text-align:center;color:var(--ink);margin:18px 0 22px;overflow-x:auto}.src{font:14px/21px var(--sans);color:var(--muted)}.src code{font-size:12.5px}main ol li{margin:0 0 4px}table.chain td,table.chain th{font-size:16px}</style></head><body>
+<style>h2,h3,details{scroll-margin-top:14px}main{min-width:0}main>.note .katex{max-width:100%}main p.note{overflow-wrap:anywhere}main .tbl th, main .tbl td{padding-right:13px}.proofnav{display:flex;flex-wrap:wrap;gap:5px 18px;font:500 14px/22px var(--sans);border-bottom:1px solid var(--line);padding:0 0 12px;margin:0 0 18px}main .proofnav a{white-space:nowrap}.tbl table.obj th{vertical-align:bottom} .side .related li{padding:5px 0} @media(max-width:980px){.page{display:flex;flex-direction:column}.page>main{width:100%;order:1}.side{order:2;width:100%;max-height:none;position:static}}@media print{.proofnav{display:none}}</style><style>main .tbl table.obj td:first-child{width:auto} main .tbl tr th:first-child{min-width:7em} .tbl td,.tbl th{overflow-wrap:normal}main .tbl .katex{white-space:nowrap}main p.note .katex{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;overflow-y:hidden;padding:1px 0}main p.note .katex math{padding:2px 0} main .proofnav a{white-space:normal}main h1{font:italic 700 40px/46px var(--serif);text-wrap:balance}main h2{font:700 22px/27px var(--sans);margin:44px 0 12px}main p.note{font-size:17px;line-height:26px}@media(max-width:620px){main h1{font-size:32px;line-height:37px}main .tbl table.obj{min-width:28em}main .dm .katex{font-size:17px}}@media print{main p.note .katex{overflow:visible}}</style><style>main .tbl td,main .tbl th{overflow-wrap:break-word} main .tbl table.obj{min-width:0}main .tbl td .katex{max-width:none}main .tbl td:first-child{min-width:8.4em}main .tbl .katex{white-space:nowrap}main>details>summary{font-weight:600}main .proofnav{row-gap:5px}main .proofnav a{white-space:nowrap}main #review{scroll-margin-top:1rem}main .dm.box .katex{max-width:none} @media(max-width:600px){main .tbl table.obj{min-width:27em}main .tbl tr:first-child>th:last-child{min-width:10em}} @media print{main .dm .katex{font-size:9.3pt}main>.dm{break-inside:avoid} main table.obj{max-width:100%} main .tbl .katex{white-space:normal}}</style><style>h3{margin-top:30px}table.cmp{width:100%;table-layout:fixed;border-collapse:collapse;margin:18px 0 26px}table.cmp td,table.cmp th{font:16px/23px var(--sans);text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);white-space:normal}table.cmp th:first-child{width:26%}header{border-bottom:0!important;padding-bottom:0!important}table.chain{table-layout:fixed;width:100%}table.chain th:first-child{width:50%}table.chain td,table.chain th{white-space:normal!important;padding-right:14px}.key{border:1px solid var(--line);padding:10px 8px}h2{border-top:1px solid var(--line);padding-top:26px}.eq{font:22px/32px Cambria,'Times New Roman',serif;text-align:center;color:var(--ink);margin:18px 0 22px;overflow-x:auto}.src{font:14px/21px var(--sans);color:var(--muted)}.src code{font-size:12.5px}main ol li{margin:0 0 4px}table.chain td,table.chain th{font-size:16px}</style></head><body>
 <div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
 <nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity" aria-current="true">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li></ul></nav>
 <div class="page">
@@ -178,7 +178,52 @@ details .note{font-size:16px}
 <header><p class="tag">Relativity &middot; Derivation</p>
 <h1>General Relativity from the Conservation of Energy</h1></header>
 
-<h2>1. The conservation test in 16D</h2>
+<h2 id="definitions">The two definitions of conservation</h2>
+<p><strong>Ours.</strong> The total energy of a closed system, every kind added once, does not change. Energy cannot be created or destroyed. At any two moments:</p>
+<div class="eq">&#8499;(t<sub>2</sub>) = &#8499;(t<sub>1</sub>)</div>
+<p>Each observer reads this energy with its own clock. With clock rate f and speed u, it reads m:</p>
+<div class="eq key">f m/γ(u) = &#8499; &emsp; so &emsp; m = γ(u) &#8499;/f</div>
+<p><strong>Einstein's.</strong> The divergence of the source is zero, with the source read from his equations:</p>
+<div class="eq key">∇<sub>μ</sub>T<sup>μν</sup> = 0 &emsp; T<sup>μν</sup> = G<sup>μν</sup>/κ</div>
+<p>The energy of the source is then written as one fixed number in every observer's law:</p>
+<div class="eq">m = &#8499; &emsp; for every observer</div>
+<p><strong>The difference.</strong> For observers at rest, subtract the two readings:</p>
+<div class="eq key">m<sub>ours</sub> − m<sub>Einstein</sub> = &#8499;/f − &#8499; = &#8499;(1/f − 1)</div>
+<p>Our test can fail: it compares energies at two moments and between observers. His cannot. ∇<sub>μ</sub>T<sup>μν</sup> = 0 holds for every geometry (step 4), so it does not show whether the energy changed.</p>
+
+<h3 id="agree">Where the two agree</h3>
+<p><strong>1. The integral of f · dr is zero everywhere.</strong> Here the f in f · dr is the holding force per unit energy, a/c². Between every two observers P and Q at rest:</p>
+<div class="eq">ln[ f(Q)/f(P) ] = (1/c²) ∫<sub>P</sub><sup>Q</sup> a · dr = 0<br>f(Q) = f(P) = 1<br>m = &#8499;/1 = &#8499;</div>
+<p>Both definitions give the same number. An observer moving relative to the others is not in this case. Work set it in motion, and that work is also f · dr.</p>
+<p><strong>2. There is no motion in a field.</strong> Nothing moves, so dr = 0 and no work is done:</p>
+<div class="eq">dW = (E/c²) a · dr = 0<br>dm/dt = 0 &emsp; d&#8499;/dt = 0</div>
+<p>Neither total changes, so both tests pass. A force that waits a time τ also equals a force that acts at once, because the places are the same:</p>
+<div class="eq">x(t − τ) = x(t) &emsp;⇒&emsp; F[x(t − τ)] = F[x(t)]</div>
+<p>In case 2 the readings themselves still differ by &#8499;(1/f − 1). They agree that nothing changed. Once something moves in a field, the two part. Step 4 gives the size of the difference.</p>
+
+<h2 id="instant">Forces are instantaneous</h2>
+<p class="src">Ours. From the conservation test.</p>
+<p>Let U be the potential energy, set by where the particles are, and K their energy of motion. Particle i has velocity v<sub>i</sub> and feels the force F<sub>i</sub>, which does not depend on the velocities:</p>
+<div class="eq">dK/dt = ∑<sub>i</sub> F<sub>i</sub> · v<sub>i</sub> &emsp; dU/dt = ∑<sub>i</sub> ∇<sub>i</sub>U(x(t)) · v<sub>i</sub></div>
+<p>The total is the same at every moment:</p>
+<div class="eq">d(K + U)/dt = ∑<sub>i</sub> [ F<sub>i</sub> + ∇<sub>i</sub>U(x(t)) ] · v<sub>i</sub> = 0</div>
+<p>This holds for every choice of the velocities, so each bracket is zero:</p>
+<div class="eq key">F<sub>i</sub>(t) = −∇<sub>i</sub>U(x(t)) &emsp; Δt<sub>force</sub> = 0</div>
+<p>The force is set by where everything is now, not by where it was.</p>
+<p><strong>Example.</strong> Two particles at rest, a distance L apart, with U = −k/r and k/L = 100 J. A hand moves A away by 0.01L. Before light can cross, it moves B toward A by 0.01L. They end at rest, L apart.</p>
+<div class="eq">A's move, put in: &ensp; 100 − 100/1.01 = 0.990099 J</div>
+<p>B's move with the force at once. The distance goes from 1.01L to L:</p>
+<div class="eq">taken out: &ensp; 100 − 100/1.01 = 0.990099 J<br>gain: &ensp; 0.990099 − 0.990099 = 0</div>
+<p>B's move with a force that waits. B still feels A at its old place, so the distance goes from L to 0.99L:</p>
+<div class="eq">taken out: &ensp; 100/0.99 − 100 = 1.010101 J<br>gain: &ensp; 1.010101 − 0.990099 = 0.020002 J</div>
+<p>The waiting force creates energy. The force at once does not.</p>
+<p><strong>Gravity's two shares.</strong> When bodies fall, the energy of motion rises by K and gravity's own share falls by K. If they acted outside after delays τ<sub>1</sub> and τ<sub>2</sub>, the energy read outside would change by</p>
+<div class="eq">K(t − τ<sub>1</sub>) − K(t − τ<sub>2</sub>) = 0 &emsp;⇒&emsp; τ<sub>1</sub> = τ<sub>2</sub></div>
+<p>The two shares act outside together. In every step below, f, the rulers and &#8499; are read at one moment t.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>at_once_from_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>delayed_law_breaks_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>circumstance_implies_no_motion</code></a>; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html">Thought experiments: the four requirements</a>. This takes the particles and the hand to hold all the energy.</p>
+
+<h2 id="s1">1. The conservation test in 16D</h2>
+<p class="src">Ours.</p>
 <p>Coordinates: time, three outer directions, and twelve internal ones (1 charge, 3 spin, 8 color).</p>
 <div class="eq">Y = (ct, x, y, z, &theta;, S<sub>1&hellip;3</sub>, C<sub>1&hellip;8</sub>)</div>
 <p>&#8499; is the complete energy of a closed system, every kind added once. For every allowed outcome &lambda;:</p>
@@ -201,17 +246,15 @@ details .note{font-size:16px}
 <div class="eq">f(A) &epsilon;<sub>A</sub> = f(B) &epsilon;<sub>B</sub> &emsp;&rArr;&emsp; &epsilon;<sub>B</sub> = &epsilon;<sub>A</sub> f(A)/f(B)</div>
 <p class="src"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-1">General Relativity, 3</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-3">5</a>; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html#s6">16D Constraints, 8</a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean"><code>clockStep_from_conservation</code></a></p>
 
-<h2>2. The 16D equations</h2>
+<h2 id="s2">2. The 16D equations</h2>
+<p class="src">Ours. From the test of step 1.</p>
 <p>Clock, from the test with u = 0:</p>
 <div class="eq">f(P) = &#8499; / m(P, 0)</div>
-<p>Volume, from the normalized wave profiles p<sub>a</sub> of all N sources:</p>
-<div class="eq">J = 1 + &eta;<sub>V</sub> &sum;<sub>a</sub> p<sub>a</sub> &emsp; &int; p<sub>a</sub> dV<sub>0</sub> = 1</div>
-<p>This is the model rule for J. <a href="#s9">Section 9</a> compares it with the rulers of step 6. The rest of steps 2 to 5 holds for any J.</p>
 <p>J is the ratio of the actual outer volume to the reference volume. Let every outer length stretch by one factor s, so h = s&sup2;h<sub>0</sub>:</p>
 <div class="eq">J = &radic;(det h / det h<sub>0</sub>) = &radic;(s<sup>6</sup>) = s&sup3;<br>s = J<sup>1/3</sup> &emsp; h = J<sup>2/3</sup>h<sub>0</sub></div>
 <p>With k the internal ruler:</p>
 <div class="eq key">g<sub>IJ</sub> = diag( f&sup2;, &minus;J<sup>2/3</sup>h<sub>0</sub>, &minus;k ) &emsp; I, J = 0, &hellip;, 15</div>
-<p><strong>Check with two clocks.</strong> Clock i passes the same place at coordinate speed v<sub>i</sub>. From c&sup2;d&tau;&sup2; = g<sub>IJ</sub>dY<sup>I</sup>dY<sup>J</sup>, with d<sub>i</sub> = d&tau;<sub>i</sub>/dt and s<sub>i</sub> = v<sub>i</sub>&sup2;/c&sup2;:</p>
+<p><strong>J from the test.</strong> Two clocks give both f and J. Clock i passes the same place at coordinate speed v<sub>i</sub>. From c&sup2;d&tau;&sup2; = g<sub>IJ</sub>dY<sup>I</sup>dY<sup>J</sup>, with d<sub>i</sub> = d&tau;<sub>i</sub>/dt and s<sub>i</sub> = v<sub>i</sub>&sup2;/c&sup2;. By the test each rate is a ratio of energies, d<sub>i</sub> = f/&gamma;<sub>i</sub> = &#8499;/m<sub>i</sub>:</p>
 <div class="eq">d<sub>1</sub>&sup2; = f&sup2; &minus; J<sup>2/3</sup>s<sub>1</sub><br>d<sub>2</sub>&sup2; = f&sup2; &minus; J<sup>2/3</sup>s<sub>2</sub></div>
 <p>Subtract, then put the result back:</p>
 <div class="eq">d<sub>1</sub>&sup2; &minus; d<sub>2</sub>&sup2; = J<sup>2/3</sup>(s<sub>2</sub> &minus; s<sub>1</sub>)<br>J<sup>2/3</sup> = (d<sub>1</sub>&sup2; &minus; d<sub>2</sub>&sup2;)/(s<sub>2</sub> &minus; s<sub>1</sub>)<br>f&sup2; = (s<sub>2</sub>d<sub>1</sub>&sup2; &minus; s<sub>1</sub>d<sub>2</sub>&sup2;)/(s<sub>2</sub> &minus; s<sub>1</sub>)</div>
@@ -223,7 +266,8 @@ details .note{font-size:16px}
 <div class="eq key">&#119974;<sub>IJ</sub> = D<sub>I</sub>D<sub>J</sub> f / f</div>
 <p class="src"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-2-3">General Relativity, 4.3</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-3-3">5.3</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-4">6</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-7">10.2</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-9">11</a></p>
 
-<h2>3. 16D to 4D</h2>
+<h2 id="s3">3. 16D to 4D</h2>
+<p class="src">Ours. From the test, with two inputs.</p>
 <p>f and J do not depend on the internal coordinates &xi;, and k does not depend on place. For any internal index &xi; and any space index I:</p>
 <div class="eq">&part;<sub>&xi;</sub>f = 0, &part;<sub>&xi;</sub>J = 0 &emsp;&rArr;&emsp; D<sub>I</sub>D<sub>&xi;</sub>f = 0 &emsp;&rArr;&emsp; &#119974;<sub>I&xi;</sub> = 0</div>
 <p>So the trace over 15 directions is the trace over the outer three (i, j = 1, 2, 3):</p>
@@ -234,19 +278,25 @@ details .note{font-size:16px}
 <div class="eq">&int;<sub>V&times;K</sub> &Delta;<sub>h</sub>f dV<sub>h</sub> d&nu;<sub>K</sub> = &int;<sub>V</sub> &Delta;<sub>h</sub>f dV<sub>h</sub> &middot; &int;<sub>K</sub> d&nu;<sub>K</sub><br>= &int;<sub>V</sub> &Delta;<sub>h</sub>f dV<sub>h</sub> &emsp; since &int;<sub>K</sub> d&nu;<sub>K</sub> = 1</div>
 <p>The 4D geometry is the time and outer blocks:</p>
 <div class="eq key">g<sub>4D</sub> = diag( f&sup2;, &minus;h ) &emsp; h = J<sup>2/3</sup>h<sub>0</sub></div>
-<p><strong>The 4D equation.</strong> The law of gravity on the boundary of a region V, with &#8499;<sub>V</sub> the complete energy inside, for still arrangements:</p>
-<div class="eq">&#8750;<sub>&part;V</sub> f a &middot; dA = 4&pi;G &#8499;<sub>V</sub>/c&sup2;</div>
-<p>Substitute f a = c&sup2;&nabla;f from step 1:</p>
-<div class="eq">c&sup2; &#8750;<sub>&part;V</sub> &nabla;f &middot; dA = 4&pi;G &#8499;<sub>V</sub>/c&sup2;</div>
-<p>Use the divergence theorem:</p>
-<div class="eq">&#8750;<sub>&part;V</sub> &nabla;f &middot; dA = &int;<sub>V</sub> &nabla;&middot;&nabla;f dV<sub>h</sub> = &int;<sub>V</sub> &Delta;<sub>h</sub>f dV<sub>h</sub></div>
-<p>Multiply by c&sup2;/4&pi;G:</p>
+<p><strong>The two inputs.</strong> First, observed: far from any isolated arrangement,</p>
+<div class="eq">f &rarr; 1 &emsp; a r&sup2; &rarr; G&#8499;/c&sup2;</div>
+<p>Second, our premise: the curvature is determined by the energy inside. Where there is no energy, the trace of the clock curvature is zero:</p>
+<div class="eq">q<sup>IJ</sup>&#119974;<sub>IJ</sub> = &Delta;<sub>h</sub>f/f = 0</div>
+<p><strong>The 4D equation.</strong> Take V around the whole arrangement, and a far sphere S. By step 1, f a = c&sup2;&nabla;f. There is no energy between V and S, so the divergence theorem gives</p>
+<div class="eq">&#8750;<sub>S</sub> f a &middot; dA &minus; &#8750;<sub>&part;V</sub> f a &middot; dA = c&sup2; &int; &Delta;<sub>h</sub>f dV<sub>h</sub> = 0</div>
+<p>On the far sphere the first input gives the value:</p>
+<div class="eq">&#8750;<sub>&part;V</sub> f a &middot; dA = 4&pi;r&sup2; (G&#8499;/c&sup2;)/r&sup2; = 4&pi;G&#8499;/c&sup2;</div>
+<p>Write the left side as a volume integral and multiply by c&sup2;/4&pi;G:</p>
+<div class="eq">c&sup2; &int;<sub>V</sub> &Delta;<sub>h</sub>f dV<sub>h</sub> = 4&pi;G&#8499;/c&sup2;<br>(c&#8308;/4&pi;G) &int;<sub>V</sub> &Delta;<sub>h</sub>f dV<sub>h</sub> = &#8499;</div>
+<p>Integrals add over regions, so for any region V this gives its share &#8499;<sub>V</sub>, and the shares add to &#8499;. An empty region gets zero:</p>
 <div class="eq key">(c&#8308;/4&pi;G) &int;<sub>V</sub> &Delta;<sub>h</sub>f dV<sub>h</sub> = &#8499;<sub>V</sub> &emsp; for every V</div>
+<p>This is for still arrangements. Every quantity is read at the same moment.</p>
 <p>From step 2, trace R<sup>I</sup><sub>0J0</sub> over I = J to get the Ricci curvature:</p>
 <div class="eq key">R<sub>00</sub> = R<sup>i</sup><sub>0i0</sub> = f D<sub>i</sub>D<sup>i</sup>f = f &Delta;<sub>h</sub>f<br>(c&#8308;/4&pi;G) &int;<sub>V</sub> (R<sub>00</sub>/f) dV<sub>h</sub> = &#8499;<sub>V</sub></div>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean"><code>conserved_iff_clock_curvature_totals</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean"><code>conserved_iff_ricci_totals</code></a></p>
 
-<h2>4. Einstein's test, and the machine</h2>
+<h2 id="s4">4. Einstein's test, and the machine</h2>
+<p class="src">Textbook: his test. The cycle then uses both definitions.</p>
 <p>Einstein's test, with his source read from his equations:</p>
 <div class="eq">&nabla;<sub>&mu;</sub>T<sup>&mu;&nu;</sup> = 0 &emsp; T<sup>&mu;&nu;</sup> = G<sup>&mu;&nu;</sup>/&kappa; &emsp; &kappa; = 8&pi;G/c&#8308;</div>
 <p>For every smooth metric the curvature satisfies the Bianchi identity:</p>
@@ -271,7 +321,8 @@ details .note{font-size:16px}
 <div class="eq">W = ln 2 &minus; 1 + 1/2 = 0.693147 &minus; 0.5 = 0.193147 J per cycle</div>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean"><code>gr_test_passes_every_metric</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean"><code>gr_test_passes_and_amount_not_conserved</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean"><code>constant_runs_a_machine_that_creates_energy</code></a></p>
 
-<h2>5. The 4D law passes</h2>
+<h2 id="s5">5. The 4D law passes</h2>
+<p class="src">Ours.</p>
 <p>Divide the equation of step 3 by f(P). The left side is the energy in the law of the observer at P:</p>
 <div class="eq key">m<sub>V</sub>(P) = (1/f(P)) (c&#8308;/4&pi;G) &int;<sub>V</sub> &Delta;<sub>h</sub>f dV<sub>h</sub> = &#8499;<sub>V</sub>/f(P)<br>f(P) m<sub>V</sub>(P) = &#8499;<sub>V</sub></div>
 <p>This is the test of step 1 at u = 0. Now the cycle of step 4, each reading converted by f. The top-up is made at B:</p>
@@ -282,7 +333,8 @@ details .note{font-size:16px}
 <div class="eq">f(P) &#8499; = &#8499; &emsp;&rArr;&emsp; f(P) = 1 at every P<br>&rArr;&emsp; &int;<sub>A</sub><sup>B</sup> a &middot; dr = c&sup2; ln(1/1) = 0 between all of them</div>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CircumstancesCounterexamples.lean"><code>constant_runs_a_machine_that_creates_energy</code></a>, part (0); <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean"><code>fixed_amount_conserved_iff_fdr_zero</code></a>. The last line is for observers at rest.</p>
 
-<h2>6. Einstein's derivation with our test</h2>
+<h2 id="s6">6. Einstein's derivation with our test</h2>
+<p class="src">Textbook: his equations. Our test then replaces his.</p>
 <p>Einstein's equations, for g<sub>4D</sub> = diag(f&sup2;, &minus;h), energy density &rho; and stresses S<sub>ij</sub>:</p>
 <div class="eq">R<sub>&mu;&nu;</sub> = &kappa;( T<sub>&mu;&nu;</sub> &minus; &frac12; g<sub>&mu;&nu;</sub>T )<br>T<sub>00</sub> = f&sup2;&rho; &emsp; T<sub>0i</sub> = 0 &emsp; T<sub>ij</sub> = S<sub>ij</sub><br>T = g<sup>&mu;&nu;</sup>T<sub>&mu;&nu;</sub> = &rho; &minus; tr S</div>
 <p><strong>Time&ndash;time.</strong></p>
@@ -293,32 +345,24 @@ details .note{font-size:16px}
 <div class="eq key">(c&#8308;/4&pi;G) &int;<sub>V</sub> (R<sub>00</sub>/f) dV<sub>h</sub> = &#8499;<sub>V</sub></div>
 <p><strong>Time&ndash;space.</strong> For a still arrangement with no time&ndash;space entry in the metric:</p>
 <div class="eq">R<sub>0i</sub> = 0 = &kappa;T<sub>0i</sub></div>
-<p><strong>Space&ndash;space.</strong> Neither test gives these six equations. Compare the rulers for a round, still arrangement. Let r be the area radius, &#8467; the length along r, and Y = dr/d&#8467;. From step 1, a = c&sup2;(Y/f) df/dr.</p>
-<p><strong>Ours.</strong> The energy inside r acts as one point source, with step clock f<sub>s</sub> and strength &mu;. A body falling freely from rest has &gamma; = 1/f<sub>s</sub>. Its ruler along the motion gives d&#8467;/dr = &gamma;, so Y = f<sub>s</sub>, and</p>
-<div class="eq">a = c&sup2; (Y/f<sub>s</sub>) df<sub>s</sub>/dr = c&sup2; df<sub>s</sub>/dr</div>
-<p>The law of step 3 for the point source is f<sub>s</sub> a r&sup2; = c&sup2;&mu;:</p>
-<div class="eq">f<sub>s</sub> df<sub>s</sub>/dr = &mu;/r&sup2;<br>&frac12; d(f<sub>s</sub>&sup2;)/dr = &mu;/r&sup2;<br>f<sub>s</sub>&sup2; = Y&sup2; = 1 &minus; 2&mu;/r</div>
-<p>From the same law, &mu; = Y a r&sup2;/c&sup2;. Eliminate &mu;:</p>
-<div class="eq key">Y&sup2; + 2raY/c&sup2; = 1</div>
-<p><strong>His.</strong> With n the unit direction along r, G(n, n) is the sum of the clock curvatures across n, minus the curvature of the sphere:</p>
-<div class="eq">&#119974;<sub>&theta;&theta;</sub> = &#119974;<sub>&phi;&phi;</sub> = (Y/r)(Y/f) df/dr = Ya/(c&sup2;r)<br>K<sub>sphere plane</sub> = (1 &minus; Y&sup2;)/r&sup2;<br>G(n, n) = 2Ya/(c&sup2;r) &minus; (1 &minus; Y&sup2;)/r&sup2;</div>
-<p>Set G(n, n) = &kappa;p, with p = S(n, n) the stress along r, and multiply by r&sup2;:</p>
-<div class="eq key">Y&sup2; + 2raY/c&sup2; = 1 + &kappa;r&sup2;p</div>
-<p><strong>Outside the body</strong> p = 0, so both ruler equations are the same. Step 3 on a sphere of radius r:</p>
-<div class="eq">4&pi;r&sup2; f a = 4&pi;G&#8499;/c&sup2; &emsp;&rArr;&emsp; f a r&sup2; = G&#8499;/c&sup2;</div>
-<p>Write b = G&#8499;/c&#8308; and w = Y/f. Substituting a = c&sup2;b/(f r&sup2;) in both equations:</p>
-<div class="eq">Y df/dr = b/r&sup2; &emsp;&rArr;&emsp; f df/dr = b/(w r&sup2;)<br>f&sup2;w&sup2; + 2bw/r = 1</div>
-<p>Differentiate the second line with respect to r:</p>
-<div class="eq">2w&sup2; f df/dr + 2f&sup2;w dw/dr + (2b/r) dw/dr &minus; 2bw/r&sup2; = 0<br>2bw/r&sup2; + ( 2f&sup2;w + 2b/r ) dw/dr &minus; 2bw/r&sup2; = 0<br>dw/dr = 0</div>
-<p>So w is constant. As r &rarr; &infin;, f &rarr; 1 and Y &rarr; 1, so w = 1 and Y = f. Put w = 1 into f&sup2;w&sup2; + 2bw/r = 1:</p>
-<div class="eq key">f&sup2; = 1 &minus; 2G&#8499;/(c&#8308;r)</div>
-<p><strong>Inside the body</strong> subtract the two ruler equations. At the same r, his side is larger by</p>
-<div class="eq">&kappa;r&sup2;p</div>
-<p>so with every part at rest the rulers differ wherever p &ne; 0. <a href="#s11">Section 11</a> gives the case where p comes from moving parts.</p>
+<p><strong>Space&ndash;space.</strong> Neither test gives these six equations. <a href="#s7">Step 7</a> gets our rulers from the test, and <a href="#s9">step 9</a> compares them with his.</p>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean"><code>conserved_iff_ricci_totals</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/DoesNotImply.lean"><code>conservation_and_bianchi_do_not_give_einstein</code></a></p>
 
-<h2 id="s7">7. The energy inside r as one point source</h2>
-<p>A round, still arrangement, with every part at rest. Put a thin shell of rest energy σ at radius r<sub>s</sub> around contents of energy &#8499;<sub>in</sub>. Each piece dσ is converted with the clock already there:</p>
+<h2 id="s7">7. The rulers around a body</h2>
+<p class="src">Ours. From the conservation test and the law of step 3.</p>
+<p>A round, still arrangement. Let r be the area radius, ℓ the length along r, and Y = dr/dℓ. From step 1, a = c²(Y/f) df/dr.</p>
+<p><strong>Outside the body.</strong> Let a body of rest energy E<sub>0</sub> go at rest at infinite distance. Nothing does work on it, so its converted energy does not change:</p>
+<div class="eq">f γ E<sub>0</sub> = E<sub>0</sub> &emsp;⇒&emsp; γ = 1/f</div>
+<p>It feels no force, so it keeps its own ruler and measures the step dr. The observer at rest there measures dℓ = γ dr:</p>
+<div class="eq key">Y = dr/dℓ = 1/γ = f</div>
+<p>Put Y = f into a, and then into the law of step 3 on a sphere:</p>
+<div class="eq">a = c² (f/f) df/dr = c² df/dr<br>f a r² = G&#8499;/c²<br>f df/dr = G&#8499;/(c⁴r²)</div>
+<p>Integrate from r to infinite distance, where f = 1:</p>
+<div class="eq">½(1 − f²) = G&#8499;/(c⁴r)</div>
+<div class="eq key">f² = Y² = 1 − 2G&#8499;/(c⁴r)</div>
+<p>From the same law, G&#8499;/c⁴ = f a r²/c² = Y a r²/c². Eliminate &#8499;:</p>
+<div class="eq key">Y² + 2raY/c² = 1</div>
+<p><strong>Add a shell.</strong> Every part is at rest. Put a thin shell of rest energy σ at radius r<sub>s</sub> around contents of energy &#8499;<sub>in</sub>. Each piece dσ is converted with the clock already there:</p>
 <div class="eq">d&#8499; = f(r<sub>s</sub>; &#8499;) dσ<br>∫<sub>&#8499;<sub>in</sub></sub><sup>&#8499;<sub>tot</sub></sup> d&#8499;/f(r<sub>s</sub>; &#8499;) = σ</div>
 <p>Keep σ fixed and vary &#8499;<sub>in</sub>. Write f<sub>0</sub> for the clock before the shell and f<sub>1</sub> after it:</p>
 <div class="eq">d&#8499;<sub>tot</sub>/f<sub>1</sub>(r<sub>s</sub>) − d&#8499;<sub>in</sub>/f<sub>0</sub>(r<sub>s</sub>) = 0<br>d&#8499;<sub>tot</sub>/d&#8499;<sub>in</sub> = f<sub>1</sub>(r<sub>s</sub>)/f<sub>0</sub>(r<sub>s</sub>) = N</div>
@@ -341,99 +385,61 @@ details .note{font-size:16px}
 <div class="eq">a r² = G m/c² &emsp;⇒&emsp; a<sub>1</sub> = a<sub>0</sub></div>
 <p>From step 1, a = c²(Y/f) df/dr. The factor N cancels in (1/f) df/dr:</p>
 <div class="eq">Y<sub>1</sub> = a<sub>1</sub>/[c² (1/f<sub>1</sub>) df<sub>1</sub>/dr] = a<sub>0</sub>/[c² (1/f<sub>0</sub>) df<sub>0</sub>/dr] = Y<sub>0</sub></div>
-<p><strong>Build the body from the inside out.</strong> When r is the surface, everything is inside r, and step 6 gives the ruler of one point source:</p>
+<p><strong>Build the body from the inside out.</strong> When r is the surface, everything is inside r, and the line above holds:</p>
 <div class="eq">Y² + 2raY/c² = 1</div>
 <p>Each later shell keeps r, a and Y. So the same line holds at every r in the finished body:</p>
 <div class="eq key">Y² + 2raY/c² = 1 &emsp; f(r) = n(r) Y(r)</div>
 <p>Here n(r) is the product of the factors N of the shells outside r. With nothing inside, a = 0 and Y = 1.</p>
 <p><strong>Example.</strong> G&#8499;<sub>in</sub>/c⁴ = 0.01, Gσ/c⁴ = 0.15, r<sub>s</sub> = 1:</p>
 <div class="eq">f<sub>0</sub> = √(1 − 0.02) = 0.989949<br>f<sub>1</sub> = f<sub>0</sub> − 0.15 = 0.839949<br>N = 0.839949/0.989949 = 0.848477</div>
+<p><strong>The volume.</strong> With one factor s for every outer length, and R the reference radius:</p>
+<div class="eq">s²(dR² + R²dΩ²) = dr²/Y² + r²dΩ²<br>sR = r &emsp; s dR = dr/Y<br>dR/R = dr/(rY)</div>
+<p>This has a solution for every Y &gt; 0, so around a round body the outer lengths do stretch equally, and J follows from Y:</p>
+<div class="eq key">ln R = ∫ dr/(rY) &emsp; J = s³ = (r/R)³</div>
 
-<h2 id="s8">8. Equal stretching</h2>
-<p><strong>Round arrangements.</strong> The ruler of step 6 is dr²/Y² + r²dΩ². Look for a flat radius R and one factor s:</p>
-<div class="eq">s²(dR² + R²dΩ²) = dr²/Y² + r²dΩ²</div>
-<p>Match the two parts, then divide:</p>
-<div class="eq">sR = r &emsp; s dR = dr/Y<br>dR/R = dr/(rY)</div>
-<p>This has a solution for every Y &gt; 0. So the three outer lengths stretch equally:</p>
-<div class="eq key">ln R = ∫ dr/(rY) &emsp; s = r/R &emsp; J = s³ = (r/R)³</div>
-<p><strong>Outside the body</strong> Y² = 1 − 2b/r, with b = G&#8499;/c⁴. Take R/r → 1 as r → ∞:</p>
-<div class="eq">R = ½[ r − b + √(r² − 2br) ]<br>r = R(1 + b/2R)²</div>
-<div class="eq key">J = (1 + b/2R)⁶</div>
-<p>Check, by differentiating:</p>
-<div class="eq">Y = √(1 − 2b/r) = (1 − b/2R)/(1 + b/2R)<br>dr/dR = (1 + b/2R)(1 − b/2R) = rY/R</div>
-<p><strong>Any still arrangement, first order.</strong> Source a has rest energy ε<sub>a</sub>, b<sub>a</sub> = Gε<sub>a</sub>/c⁴, and flat distance R<sub>a</sub> from the reader. Alone it gives</p>
-<div class="eq">s = (1 + b<sub>a</sub>/2R<sub>a</sub>)² = 1 + b<sub>a</sub>/R<sub>a</sub> + …<br>h = s²h<sub>0</sub> = (1 + 2b<sub>a</sub>/R<sub>a</sub>) h<sub>0</sub> + …</div>
-<p>At first order the changes add. Each one multiplies the same h<sub>0</sub>, so the sum does too:</p>
-<div class="eq key">h = (1 + 2 ∑<sub>a</sub> b<sub>a</sub>/R<sub>a</sub>) h<sub>0</sub> &emsp; J = 1 + 3 ∑<sub>a</sub> b<sub>a</sub>/R<sub>a</sub></div>
-<p><strong>Any still arrangement, all orders.</strong> A ruler has 6 entries. Three are used up by the choice of coordinates:</p>
-<div class="eq">6 − 3 = 3 free functions &emsp; equal stretching has 1</div>
-<p>The other two are zero in the round case. In general they stay a model rule beyond first order.</p>
-
-<h2 id="s9">9. The rulers of step 2 and step 6, and η<sub>V</sub></h2>
-<p>Put the two volumes side by side, outside a round body of N sources:</p>
-<div class="eq">step 2: &ensp; J − 1 = η<sub>V</sub> ∑<sub>a</sub> p<sub>a</sub><br>step 6: &ensp; J − 1 = (1 + b/2R)⁶ − 1 ≥ 3b/R</div>
-<p>Suppose they are equal from R<sub>0</sub>, outside the body, to X. Integrate each side over that region. Step 2 gives at most</p>
-<div class="eq">∫ η<sub>V</sub> ∑<sub>a</sub> p<sub>a</sub> dV<sub>0</sub> ≤ η<sub>V</sub> N</div>
-<p>Step 6 gives at least</p>
-<div class="eq">∫<sub>R<sub>0</sub></sub><sup>X</sup> (3b/R) 4πR² dR = 6πb(X² − R<sub>0</sub>²)</div>
-<p>So</p>
-<div class="eq key">X² ≤ R<sub>0</sub>² + η<sub>V</sub>N/(6πb)</div>
-<p>The two rulers cannot agree at every distance, for any constant η<sub>V</sub>.</p>
-<p><strong>Light past the Sun.</strong> Far from the body, step 3 gives f = 1 − b/R. Light moves at the coordinate speed c f/J<sup>1/3</sup>, so</p>
-<div class="eq">J<sup>1/3</sup>/f = 1 + kb/R + …<br>J = 1: k = 1 &emsp; J = 1 + 3b/R: k = 2</div>
-<p>Light passing at distance d turns by</p>
-<div class="eq">θ = ∫<sub>−∞</sub><sup>∞</sup> kbd/(x² + d²)<sup>3/2</sup> dx = 2kb/d</div>
-<p>For the Sun b = 1.4766 km and d = 695,700 km. If every profile in step 2 ends inside the Sun, J = 1 outside:</p>
-<div class="eq">step 2: &ensp; θ = 0.8756″<br>step 6: &ensp; θ = 1.7512″</div>
-<p>The measured value is 1.75″. It selects step 6.</p>
-<p><strong>The volume that agrees.</strong> Spread each source of section 8 over its profile p<sub>a</sub>, with x the reader's place:</p>
-<div class="eq key">J(x) = 1 + (3G/c⁴) ∑<sub>a</sub> ε<sub>a</sub> ∫ p<sub>a</sub>(y)/|x − y| dV<sub>0</sub>(y)</div>
-<p>It still adds over the sources. Use ∇²(1/|x − y|) = −4πδ³(x − y):</p>
-<div class="eq">∇²J = −(12πG/c⁴) ∑<sub>a</sub> ε<sub>a</sub> p<sub>a</sub></div>
-<p>So the profile p<sub>a</sub> sets ∇²J, not J − 1. In place of the constant η<sub>V</sub> each source has its own coefficient, fixed by its energy:</p>
-<div class="eq key">12πGε<sub>a</sub>/c⁴</div>
-<p>This is for still sources, at first order in their energies. For a round body at any order, J = (r/R)³ from section 8.</p>
-
-<h2 id="s10">10. The law on the boundary of V</h2>
-<p><strong>What conservation leaves open.</strong> Let f(r; &#8499;) be any clock around a round body. Add two small shells, ε<sub>1</sub> at r<sub>1</sub> and ε<sub>2</sub> at r<sub>2</sub> &gt; r<sub>1</sub>. Write f<sub>i</sub> = f(r<sub>i</sub>; &#8499;) and f′<sub>2</sub> = ∂f<sub>2</sub>/∂&#8499;. Inner shell first:</p>
+<h2 id="s8">8. What the test leaves open</h2>
+<p class="src">Ours.</p>
+<p>Step 3 uses two inputs. This shows that the test alone does not replace them. Let f(r; &#8499;) be any clock around a round body. Add two small shells, ε<sub>1</sub> at r<sub>1</sub> and ε<sub>2</sub> at r<sub>2</sub> &gt; r<sub>1</sub>. Write f<sub>i</sub> = f(r<sub>i</sub>; &#8499;) and f′<sub>2</sub> = ∂f<sub>2</sub>/∂&#8499;. Inner shell first:</p>
 <div class="eq">&#8499; + ε<sub>1</sub>f<sub>1</sub> + ε<sub>2</sub> f(r<sub>2</sub>; &#8499; + ε<sub>1</sub>f<sub>1</sub>)<br>= &#8499; + ε<sub>1</sub>f<sub>1</sub> + ε<sub>2</sub>f<sub>2</sub> + ε<sub>1</sub>ε<sub>2</sub> f<sub>1</sub>f′<sub>2</sub></div>
-<p>Outer shell first. By section 7 it multiplies the clock at r<sub>1</sub> by N:</p>
+<p>Outer shell first. By step 7 it multiplies the clock at r<sub>1</sub> by N:</p>
 <div class="eq">N = f(r<sub>2</sub>; &#8499; + ε<sub>2</sub>f<sub>2</sub>)/f<sub>2</sub> = 1 + ε<sub>2</sub>f′<sub>2</sub><br>&#8499; + ε<sub>2</sub>f<sub>2</sub> + ε<sub>1</sub>N f<sub>1</sub> = &#8499; + ε<sub>1</sub>f<sub>1</sub> + ε<sub>2</sub>f<sub>2</sub> + ε<sub>1</sub>ε<sub>2</sub> f<sub>1</sub>f′<sub>2</sub></div>
-<p>The totals agree for every function f(r; &#8499;). Conservation passes them all, so it does not choose the law. Two inputs do.</p>
-<p><strong>Input 1, observed.</strong> Far from any isolated arrangement:</p>
-<div class="eq">f → 1 &emsp; a r² → G&#8499;/c²</div>
-<p><strong>Input 2.</strong> Where there is no energy, the trace of the clock curvature is zero:</p>
-<div class="eq">q<sup>IJ</sup>𝒦<sub>IJ</sub> = Δ<sub>h</sub>f/f = 0</div>
-<p><strong>The law from the two.</strong> Take V around the whole arrangement and a far sphere S. Between them there is no energy, so by the divergence theorem and step 1</p>
-<div class="eq">∮<sub>S</sub> f a · dA − ∮<sub>∂V</sub> f a · dA = c² ∫ Δ<sub>h</sub>f dV<sub>h</sub> = 0</div>
-<p>On the far sphere input 1 gives the value:</p>
-<div class="eq key">∮<sub>∂V</sub> f a · dA = 4πr² (G&#8499;/c²)/r² = 4πG&#8499;/c²</div>
-<p>Now divide the space into regions V<sub>1</sub>, V<sub>2</sub>, …. Integrals add, so</p>
-<div class="eq">&#8499;<sub>V<sub>i</sub></sub> = (c⁴/4πG) ∫<sub>V<sub>i</sub></sub> Δ<sub>h</sub>f dV<sub>h</sub> &emsp; ∑<sub>i</sub> &#8499;<sub>V<sub>i</sub></sub> = &#8499;</div>
-<p>An empty region gets zero, and the shares add to the conserved total. For part of an arrangement, this line says which share of &#8499; lies in V.</p>
+<p>The totals agree for every function f(r; &#8499;). The test passes them all, so it does not choose how gravity falls off with distance. The two inputs do.</p>
 
-<h2 id="s11">11. Parts in motion</h2>
-<p>Work at first order in each source's energy. Every part moves at its own constant velocity. Let k = 4πG/c⁴.</p>
-<p><strong>One still source.</strong> From sections 8 and 9, with U = b/R:</p>
-<div class="eq">f = 1 − U &emsp; h = (1 + 2U) h<sub>0</sub></div>
-<p>The curvature has a time–time part and a space part:</p>
-<div class="eq">R<sub>00</sub> = f Δ<sub>h</sub>f = −∇²U<br>R<sub>ij</sub> = R<sub>ij</sub>[h] − D<sub>i</sub>D<sub>j</sub>f/f<br>= (−∂<sub>i</sub>∂<sub>j</sub>U − δ<sub>ij</sub>∇²U) + ∂<sub>i</sub>∂<sub>j</sub>U = −δ<sub>ij</sub>∇²U</div>
-<p>With ∇²U = −4πb δ³ and b = Gε/c⁴:</p>
-<div class="eq">R<sub>00</sub> = kε δ³ &emsp; R<sub>ij</sub> = kε δ<sub>ij</sub> δ³ &emsp; R<sub>0i</sub> = 0</div>
-<p><strong>Read it from a frame where the source moves.</strong> The speed is u along n, and β = u/c. Primes mark the source's own frame:</p>
-<div class="eq">x′<sup>0</sup> = γ(x<sup>0</sup> − βx) &emsp; x′ = γ(x − βx<sup>0</sup>)</div>
-<div class="eq">R<sub>00</sub> = γ²(R′<sub>00</sub> + β²R′<sub>nn</sub>) = kε γ²(1 + β²) δ′³<br>R<sub>nn</sub> = γ²(R′<sub>nn</sub> + β²R′<sub>00</sub>) = kε γ²(1 + β²) δ′³<br>R<sub>⊥⊥</sub> = kε δ′³</div>
-<p>Integrate at one moment. The length along the motion gives ∫δ′³ dV = 1/γ:</p>
-<div class="eq">∫ R<sub>00</sub> dV = kεγ(1 + β²)</div>
-<p>The energy is E = γε and the momentum is p = Eu/c², so p · u = Eβ². Add over all the parts:</p>
-<div class="eq key">(c⁴/4πG) ∫<sub>V</sub> R<sub>00</sub> dV = ∑<sub>a in V</sub> (E<sub>a</sub> + p<sub>a</sub> · u<sub>a</sub>)</div>
-<p>At rest p · u = 0 and this is step 3. The space part, using γ²(1 + β²) = 1 + 2γ²β², is</p>
-<div class="eq">(c⁴/4πG) ∫<sub>V</sub> R<sub>ij</sub> dV = ∑<sub>a in V</sub> [ (E<sub>a</sub> − p<sub>a</sub> · u<sub>a</sub>) δ<sub>ij</sub> + 2p<sub>a,i</sub>u<sub>a,j</sub> ]</div>
-<p><strong>Compare with step 6.</strong> For freely moving parts tr S is the density of ∑ p · u, so f(ρ + tr S) gives the same total at this order. For the rulers:</p>
-<div class="eq">G(n, n) = R<sub>nn</sub> + ½(R<sub>00</sub> − ∑<sub>i</sub>R<sub>ii</sub>)<br>(c⁴/4πG) ∫<sub>V</sub> G(n, n) dV = ∑<sub>a</sub> [ (E − p · u) + 2p<sub>n</sub>u<sub>n</sub> + ½(E + p · u) − ½(3E − p · u) ]<br>= 2 ∑<sub>a</sub> p<sub>n</sub>u<sub>n</sub></div>
-<p>Per volume this is G(n, n) = κp, with p the stress from the motion. So the term κr²p of step 6 is in our rulers too when p comes from moving parts. The difference in step 6 is for parts at rest, where p comes from the forces that hold them.</p>
-
-<h2 id="s12">12. The cycle on a full solution of Einstein's equations</h2>
+<h2 id="s9">9. Comparison with the textbook</h2>
+<p class="src">Einstein's equations appear here only to be compared. Nothing above uses them, except steps 4 and 6, which are about his test and his equations.</p>
+<table class="cmp">
+<tr><th></th><th>Ours</th><th>Textbook</th></tr>
+<tr><td>Conservation</td><td>&#8499; the same at every moment, f m/γ = &#8499;</td><td>∇<sub>μ</sub>T<sup>μν</sup> = 0</td></tr>
+<tr><td>Can the test fail?</td><td>Yes</td><td>No. It holds for every geometry</td></tr>
+<tr><td>Energy in each observer's law</td><td>m = &#8499;/f</td><td>One fixed number, &#8499;</td></tr>
+<tr><td>A change of a force</td><td>At once</td><td>Waits for light</td></tr>
+<tr><td>What sets the clock</td><td>The complete energy &#8499;<sub>V</sub></td><td>∫ f(ρ + tr S) dV, energy and stresses</td></tr>
+<tr><td>Rulers outside a round, still body</td><td>Y² + 2raY/c² = 1</td><td>The same</td></tr>
+<tr><td>Rulers inside it</td><td>Y² + 2raY/c² = 1</td><td>Y² + 2raY/c² = 1 + κr²p</td></tr>
+</table>
+<h3>9.1 Change only the definition</h3>
+<p>Keep every line of step 7 outside the body. Change only the energy in the observer's law. Ours, m = &#8499;/f:</p>
+<div class="eq">a r² = G m/c² = G&#8499;/(f c²)<br>f df/dr = G&#8499;/(c⁴r²)<br>f² = 1 − 2G&#8499;/(c⁴r)</div>
+<p>One fixed number, m = &#8499;:</p>
+<div class="eq">a r² = G&#8499;/c²<br>df/dr = G&#8499;/(c⁴r²)<br>f = 1 − G&#8499;/(c⁴r)</div>
+<p>Square the second and subtract:</p>
+<div class="eq key">f²<sub>fixed</sub> − f²<sub>ours</sub> = [ G&#8499;/(c⁴r) ]²</div>
+<p>They do not agree because the second leaves out the change of clock between observers. The difference goes to zero only as r → ∞, where f → 1. That is case 1. The second line is not the textbook's finished solution, which is in 9.2. It shows what the fixed number does by itself.</p>
+<h3>9.2 Outside a still body</h3>
+<p>The textbook solution there is also f² = Y² = 1 − 2G&#8499;/(c⁴r). Its equations with no source are</p>
+<div class="eq">R<sub>00</sub> = 0: &ensp; r² Y df/dr = constant<br>G(n, n) = 0: &ensp; Y² + 2raY/c² = 1</div>
+<p>These are our two lines of step 7. The first says the same as our second input in step 3: no clock curvature where there is no energy. Nothing moves and there is no stress outside, so none of the differences in the table enters the clock or the rulers. The number each observer puts in its law still differs: &#8499;/f against &#8499;.</p>
+<h3>9.3 Inside a still body</h3>
+<p>With n the unit direction along r, his G(n, n) is the sum of the clock curvatures across n, minus the curvature of the sphere:</p>
+<div class="eq">𝒦<sub>θθ</sub> = 𝒦<sub>φφ</sub> = (Y/r)(Y/f) df/dr = Ya/(c²r)<br>K<sub>sphere plane</sub> = (1 − Y²)/r²<br>G(n, n) = 2Ya/(c²r) − (1 − Y²)/r²</div>
+<p>His equation is G(n, n) = κp, with p the stress along r. Multiply by r²:</p>
+<div class="eq key">textbook: &ensp; Y² + 2raY/c² = 1 + κr²p<br>ours: &ensp; Y² + 2raY/c² = 1</div>
+<p>They do not agree because he sets the whole curvature tensor equal to a source that holds the stresses. That is a further premise. Neither definition of conservation gives it (step 6). Ours uses only the energy inside r. This is for a body with every part at rest.</p>
+<h3>9.4 When something moves</h3>
+<p>In the textbook a change of a force waits a time r/c. For the two particles above, the waiting force gives</p>
+<div class="eq">gain = 100 [ 1/0.99 − 1 ] − 100 [ 1 − 1/1.01 ] = 0.020002 J</div>
+<p>The textbook gives the space between the particles an energy of its own, which would have to hold exactly this difference. Whether his equations give it that amount has not been calculated. Ours has no such energy, so the force acts at once. If nothing moves while light crosses, the two forces are equal. That is case 2.</p>
+<h3 id="s12">9.5 The cycle on a full solution of Einstein's equations</h3>
 <p>Take a round, still body of constant energy density ρ and radius R<sub>b</sub>, with b = G&#8499;/c⁴. Inside:</p>
 <div class="eq">κρ = 6b/R<sub>b</sub>³<br>Y² = 1 − 2br²/R<sub>b</sub>³ &emsp; Y<sub>b</sub> = √(1 − 2b/R<sub>b</sub>)<br>f = ½(3Y<sub>b</sub> − Y)<br>p = ρ (Y − Y<sub>b</sub>)/(3Y<sub>b</sub> − Y)</div>
 <p>Outside, f² = Y² = 1 − 2b/r and ρ = p = 0.</p>
@@ -448,24 +454,26 @@ details .note{font-size:16px}
 <div class="eq">Y<sub>b</sub> = √(1 − 5/9) = 2/3<br>f<sub>A</sub> = ½(3 · 2/3 − 1) = 1/2 &emsp; f<sub>B</sub> = 1<br>p<sub>A</sub> = ρ(1 − 2/3)/(2 − 1) = ρ/3</div>
 <p>Step 1 holds in this solution, so along the path</p>
 <div class="eq">y = (1/c²) ∫<sub>A</sub><sup>B</sup> a · dr = ln(f<sub>B</sub>/f<sub>A</sub>) = ln 2</div>
-<p>Run the cycle of step 4 with ε = 1 J and a box small enough to leave f unchanged. First add every reading with one scale:</p>
+<p>This is the textbook's solution, not ours. Run the cycle of step 4 with ε = 1 J and a box small enough to leave f unchanged. First add every reading with one scale:</p>
 <div class="eq key">W = ε(y − 1 + e<sup>−y</sup>) = ln 2 − ½ = 0.193147 J per cycle</div>
 <p>Then convert each reading with f, on the same solution:</p>
 <div class="eq key">W = ε(f<sub>B</sub> − f<sub>A</sub>) − f<sub>B</sub>ε(1 − f<sub>A</sub>/f<sub>B</sub>) = ½ − ½ = 0</div>
 <p>∇<sub>μ</sub>T<sup>μν</sup> = 0 holds in both sums, so his test does not tell them apart. The test of step 1 does. The gain comes from reading the energy as one fixed number. With m = &#8499;/f his solution gives zero.</p>
 
-<h2>Scope</h2>
+<h2 id="scope">Scope</h2>
 <table class="chain">
 <tr><th>Item</th><th>Status</th></tr>
-<tr><td>The energy inside r as one point source</td><td>Derived in <a href="#s7">7</a>, for round arrangements with every part at rest</td></tr>
-<tr><td>Equal stretching of the outer lengths</td><td>Derived in <a href="#s8">8</a>, for round arrangements at every order and for any still arrangement at first order. Otherwise a model rule</td></tr>
-<tr><td>The rulers of step 2 against step 6</td><td>Compared in <a href="#s9">9</a>. They do not agree at every distance</td></tr>
-<tr><td>&eta;<sub>V</sub></td><td>No constant value agrees with step 6. <a href="#s9">Section 9</a> gives the coefficient that does, at first order</td></tr>
-<tr><td>The law on the boundary of V</td><td>Derived in <a href="#s10">10</a> from two inputs: the far law, observed, and no clock curvature where there is no energy</td></tr>
-<tr><td>Parts in motion</td><td>Derived in <a href="#s11">11</a>, at first order in each source's energy, for constant velocities</td></tr>
-<tr><td>Parts in motion, higher orders, and the energy of the forces that hold or turn them</td><td>To be determined</td></tr>
-<tr><td>The cycle on a full solution of Einstein's equations</td><td>Shown in <a href="#s12">12</a>. With m = &#8499;/f it gives zero</td></tr>
-<tr><td>Steps 4 to 12</td><td>Worked in the outer 4D. The linked parts of steps 1 to 6 are proved in Lean. Sections 7 to 12 are not in Lean</td></tr>
+<tr><td>The clock, m = &#8499;/f, and the work integral</td><td>From the test</td></tr>
+<tr><td>Forces act at once</td><td>From the test, for every force set by where things are, if the particles and the hand hold all the energy</td></tr>
+<tr><td>Gravity's share from motion acts with no delay</td><td>To be determined. The test gives equal delays for the two shares</td></tr>
+<tr><td>a r&sup2; &rarr; G&#8499;/c&sup2; far away</td><td>Observed</td></tr>
+<tr><td>No clock curvature where there is no energy</td><td>Our premise</td></tr>
+<tr><td>&gamma;(u), and lengths along the motion</td><td>Special relativity at one place</td></tr>
+<tr><td>Rulers of a round body with every part at rest</td><td>From the test and the law of step 3, in <a href="#s7">7</a></td></tr>
+<tr><td>Equal stretching of the outer lengths</td><td>Derived for round bodies in <a href="#s7">7</a>. Otherwise a model rule</td></tr>
+<tr><td>J = 1 + &eta;<sub>V</sub> &sum;<sub>a</sub> p<sub>a</sub>, used on the General Relativity and Gravity pages</td><td>A model rule. Not derived from the test, and not used here</td></tr>
+<tr><td>The law of step 3 while parts move</td><td>To be determined</td></tr>
+<tr><td>Steps 4 to 9</td><td>Worked in the outer 4D. The linked theorems are proved in Lean. Steps 7 to 9 are worked by hand and checked by computer algebra</td></tr>
 </table>
 <footer><p class="byline">Written by Claude</p></footer></main></div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>

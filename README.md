@@ -423,6 +423,8 @@ When does an interaction become an observation? The proof chain, its four intera
 
 **Theory names.** The textbook name of each theory beside the name of ours, and where ours is. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/theory-names.html).
 
+**Premises.** What we put in, once each, with its mathematics and where it is worked out. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html).
+
 **Physics catalog.** Premises, definitions and results of our physics by stable ID: the places on this site that treat each one, and its Lean declarations. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html).
 
 ---

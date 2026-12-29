@@ -419,6 +419,10 @@ When does an interaction become an observation? The proof chain, its four intera
 
 15.1. **Start Here: All Energy Makes Gravity; Forces Set by Position Can't Wait.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html). Its check: [closed_box_check.py](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check.py) and [its output](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check_output.txt).
 
+## Housekeeping
+
+**Physics catalog.** Premises, definitions and results of our physics by stable ID: the places on this site that treat each one, and its Lean declarations. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html).
+
 ---
 
 [Backup: earlier versions of articles](https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/)

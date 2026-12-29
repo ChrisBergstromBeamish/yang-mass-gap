@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A dark wave that stays with its galaxy · Dark matter</title>
+<meta name="description" content="What holds a dark wave in a galaxy, what sets its rest frequency, and the orbit speeds it gives in 147 galaxies.">
+<style>
+:root{color-scheme:light;--paper:#fdfcf8;--ink:#172c2e;--teal:#0a5d55;--copper:#79502f;--line:#c6d6d2;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(1.125rem,1.5vw,1.26rem)/1.58 Georgia,"Times New Roman",serif;text-rendering:optimizeLegibility}
+main{width:min(calc(100% - 3.25rem),45rem);margin:auto;padding:clamp(1.7rem,5vw,4.45rem) 0 4rem}
+header{border-top:4px solid var(--teal);padding-top:1.12rem}
+.kicker{font:650 .8rem/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.88em}
+.kicker span{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor}
+h1,h2,h3{color:#12292b;text-wrap:balance;line-height:1.15}
+h1{font:500 clamp(2.5rem,6.5vw,4.25rem)/1.06 Georgia,serif;letter-spacing:-.048em;margin:.95rem 0 1.28rem}
+h2{font:500 clamp(1.68rem,3.5vw,2.17rem)/1.2 Georgia,serif;letter-spacing:-.032em;margin:2.25rem 0 .84rem}
+h3{font:680 1.17rem/1.34 var(--sans);color:var(--teal);letter-spacing:-.02em;margin:1.6rem 0 .53rem}
+p{margin:0 0 .93rem;text-wrap:pretty}
+p.lead{font-size:1.19em;line-height:1.44;letter-spacing:-.012em}
+strong{color:#113e3b}
+a{color:#005c56;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em}
+a:hover{color:#844323}
+:focus-visible{outline:3px solid #ae662d;outline-offset:4px}
+:target{scroll-margin-top:1.5rem}
+article :is(p,h2,h3):target{background:#fff1bd}
+.model{display:grid;grid-template-columns:1.1fr 1fr;gap:1.35rem;align-items:center;border-block:1px solid var(--line);margin:1.1rem 0 1.18rem;padding:.8rem 0}
+.definitions p{display:grid;grid-template-columns:2.5rem auto;gap:.6rem;align-items:start;font:500 1.045rem/1.48 var(--sans);margin:0;padding-block:.95rem}
+.definitions p+p{border-top:1px solid #dee5df}
+.letter{font:italic 2.3rem/1 Georgia,serif;color:var(--teal);text-align:center}
+#observation .letter{color:var(--copper)}
+.venn{margin:0}
+.venn svg{display:block;width:100%;max-width:350px;height:auto;margin:auto}
+.identity,.math{font-variant-numeric:lining-nums tabular-nums;background:#eaf3ef;color:#113e3b;margin:1.2rem 0;padding:.85rem 1rem;line-height:1.42}
+.identity{text-align:center;font-size:1.27em;word-spacing:.075em}
+.identity strong{font-weight:500}
+.identity i{font-size:1.1em}
+#answer{margin-bottom:2.2rem}
+#conclusion{border-top:1px solid var(--line);padding-top:1.85rem}
+details{border-top:1px solid var(--line);padding:0}
+summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.1rem;list-style:none;font:630 1.01rem/1.44 var(--sans);padding:1.15rem 0;color:var(--teal)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.45rem/1 var(--sans)}
+details[open]>summary::after{content:"−"}
+details[open]{padding-bottom:1rem}
+details p{font-size:.95em}
+.math{font-size:1.07em;border-left:3px solid var(--teal);overflow-wrap:anywhere}
+.math sub{font-size:.75em;vertical-align:sub}
+small,.source,.fine{font:400 .9rem/1.55 var(--sans);color:#445953}
+.trial{border:1px solid var(--line);padding:1.2rem 1.3rem;background:white;margin:1rem 0}
+.trial label,.trial output,.links,.trial button{font:570 .99rem/1.47 var(--sans)}
+.trial output{display:block;font-variant-numeric:tabular-nums;color:#134b47}
+.trial input{width:100%;margin:1.2rem 0 .3rem;accent-color:var(--teal);cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:#4b6162;font:500 .83rem var(--sans);margin-bottom:1rem}
+.trial button{margin-top:1rem;padding:.38rem .86rem;background:#f1f6f3;border:1px solid #97bcb6;border-radius:4px;color:#084a43;cursor:pointer}
+.trial button:hover{background:#d7eae4}
+.proof{padding-top:1.7rem;margin-top:0;border-top:1px solid var(--line)}
+.proof h2{font:650 1.2rem/1.3 var(--sans);margin:0 0 .75rem;letter-spacing:-.02em}
+.proof p{font-size:.94em}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding-block:.2rem 1.15rem}
+.audit{margin-top:1rem;color:#334747;border-bottom:1px solid var(--line)}
+.audit summary{font-size:.91rem}
+.audit :is(p,li,th,td){font:400 .925rem/1.5 var(--sans);overflow-wrap:anywhere}
+.audit .scores{width:100%;text-align:left;border-collapse:collapse;margin-bottom:1rem}
+.scores th,.scores td{border-bottom:1px solid var(--line);vertical-align:top;padding:.68rem .72rem .68rem 0}
+.scores th{width:25%;font-weight:640}.scores td:nth-child(2){white-space:nowrap}
+@media(max-width:660px){main{width:calc(100% - 2.4rem);padding-top:1.4rem}.model{display:block;padding-top:0}.definitions p{font-size:1rem;grid-template-columns:2rem 1fr;gap:.86rem;padding-block:.8rem}.venn svg{max-width:303px}.letter{font-size:2rem}h1{font-size:clamp(2.32rem,9vw,3.25rem)}.lead{font-size:1.12em}.identity{font-size:1.18em}.audit .scores,.scores tbody,.scores tr{display:block}.scores th,.scores td{display:inline-block;width:auto;border:none;padding:.5rem .55rem 0 0}.scores td:last-child{display:block;padding:.12rem 0 .67rem;border-bottom:1px solid var(--line)}.trial{padding:1rem}.math{font-size:.98em}}
+@media print{body{color:#172c2e;background:#fff;font-size:11.5pt}main{width:100%;padding:0}header{padding-top:.8rem}h1{font-size:35pt}h2{font-size:19pt;margin:1.2rem 0 .6rem}h2,h3,summary{break-after:avoid}.model,.math,.identity{break-inside:avoid}.model{display:grid}.trial,.audit,details:not([open]){display:none}.venn, .identity{print-color-adjust:exact}a{color:inherit}}
+.nowrap{white-space:nowrap}
+article sup,article sub,.sheet sub{font-size:.72em;line-height:0}
+.meaning{margin:1.5rem 0 1.65rem;padding:1.2rem 1.35rem 1rem;background:#eef5f1;border-left:3px solid var(--teal)}
+.meaning p+p{font-size:.963em}
+.term{text-decoration-style:dotted;text-underline-offset:.19em;text-decoration-thickness:1.5px;cursor:help}
+.term:is(:hover,[aria-expanded=true]){text-decoration-style:solid;background:#d5e8df}
+.usage{color:#425e56;font:500 .825rem/1.5 var(--sans)}
+.flag{color:#784f26;background:#f7efdf;font:600 .7rem/1.55 var(--sans);padding:.12em .45em;border:1px solid #e9d7b8;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+#reading{border-top:1px solid var(--line);margin-top:1.65rem;padding:1.45rem 0 .4rem}
+#reading h2{margin:0 0 .6rem;font-size:1.76rem}
+#reading h3{font:650 1.04rem/1.45 var(--sans);margin:1.35rem 0 .32rem}
+#reading :is(ul,table){font:450 .942rem/1.53 var(--sans);text-align:left}
+#reading ul{list-style:none;padding:0;margin:0 0 1.2rem}
+#reading li{padding:.24rem 0}
+.reading{border-collapse:collapse;table-layout:fixed;width:100%}
+.reading th,.reading td{border-bottom:1px solid #d6dfdb;padding:.58rem .45rem .58rem 0;vertical-align:top;font-weight:450}
+.reading thead th{font-weight:660;color:#334c46;font-size:.85rem;background:#ecf2ee}
+.reading th{padding-left:.57rem;width:56%}
+.reading td,.reading th+th{padding-left:.45rem;width:44%}
+.reading td a{font-variant-numeric:lining-nums}
+.sheet{display:none;background:var(--paper);color:var(--ink);width:min(32rem,calc(100vw - 24px));border:1px solid #99b6aa;border-top:3px solid var(--teal);border-radius:8px;box-shadow:0 12px 44px #142f2c2e,0 1px 3px #0a504b12;overscroll-behavior:contain}
+.sheet:target{display:block;max-width:100%}
+.enhanced .sheet{display:none;max-width:none;position:fixed;z-index:10;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+.enhanced .sheet.active{display:block}
+.sheet-head,.audit-top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;position:sticky;top:0;z-index:1;background:var(--paper);padding:.6rem .75rem .6rem 1.05rem}
+.sheet-head h3{margin:0;font:500 1.5rem/1.24 Georgia,serif;color:var(--teal)}
+.dismiss{cursor:pointer;color:#174b45;background:transparent;border:1px solid #bfcec8;width:2.35rem;height:2.35rem;flex-shrink:0;font:400 1.55rem/1 var(--sans);border-radius:50%;display:grid;place-items:center;padding:0 0 .1em}
+.dismiss:hover{background:#dfede6}
+.sheet table{width:100%;table-layout:fixed;text-align:left;border-collapse:collapse;font:400 1rem/1.46 Georgia,serif}
+.sheet :is(td,th){border-block:1px solid #d4dfd9;padding:.61rem 1rem;vertical-align:top;overflow-wrap:anywhere}
+.sheet th{font:600 .841rem/1.48 var(--sans);color:#29483f}
+.sheet tr th:first-child{width:32%;padding-right:.1rem}
+.sheet thead{background:#edf4f0}
+.sheet .reference a{font:500 .88rem/1.5 var(--sans)}
+.sheet-link{padding:.84rem 1rem .97rem}
+.sheet .sheet-link a{font-weight:660;font-size:.918rem}
+
+
+dialog.audit{margin:auto;padding:0;width:min(54rem,calc(100vw - 2rem));max-width:none;max-height:87vh;max-height:87dvh;color:var(--ink);background:var(--paper);border:0;border-radius:9px;box-shadow:0 12px 62px #0f221e38;overscroll-behavior:contain}
+dialog.audit::backdrop{background:#102827a3}
+html:has(dialog[open]){overflow:hidden}
+.audit-top{border-bottom:1px solid var(--line);padding:.88rem 1.5rem}
+.audit-top h2{margin:0;font-size:1.63rem}
+.audit-body{padding:1.21rem 1.65rem}
+.audit-body h3{font-size:1rem;margin:1.42rem 0 .53rem}
+.audit .scores th,.audit .scores td{font-size:.875rem}
+.scores thead{color:var(--teal)}
+.scores thead th{font-weight:670;width:auto}
+.scores thead th:first-child{width:23%}
+.scores thead th:nth-child(2){width:11%}
+.passage{display:block;margin-top:.33rem;font-size:.79rem}
+.passage a{display:inline-block;margin-right:.54rem}
+.audit ol{padding-left:1.38rem}
+.audit li{margin-bottom:.38rem}
+@media(max-width:660px){.meaning{padding:1rem .9rem}.sheet :is(td,th){padding:.54rem .68rem}.sheet-head h3{font-size:1.28rem}.sheet th{font-size:.78rem}.sheet table{font-size:.95rem}.sheet tr th:first-child{width:34%}#reading table{font-size:.866rem}.reading thead th{font-size:.79rem}.reading th,.reading td{padding:.52rem .35rem}.audit-body{padding:1rem}.audit-top{padding:.62rem 1rem}.audit-top h2{font-size:1.28rem}.scores thead{display:none}.audit .scores td:nth-child(2){font-weight:620;color:var(--teal)}.review-trigger{font-size:.87rem}.review-trigger span:last-child{min-width:5.5rem}}
+@media print{.sheet,.review-trigger,.usage,dialog.audit{display:none!important}#reading,.meaning{break-inside:avoid}.term{color:inherit;text-decoration:none}}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;border-top:1px solid var(--line);padding-top:.8rem;margin:1.12rem 0 1.35rem;font:580 .855rem/1.55 var(--sans)}
+.jump a{text-decoration:none;border-bottom:1px solid #afc9c0}
+.proof h2,.reproduce h2,#reading h2{font:500 1.86rem/1.18 Georgia,serif;letter-spacing:-.025em;margin:0 0 .91rem}
+.reproduce{margin-top:1.85rem;padding-top:1.53rem;border-top:1px solid var(--line)}
+.chain{margin:1.1rem 0;padding-left:1.7rem}
+.chain li{padding-left:.33rem;margin-bottom:1.08rem}
+.chain li::marker{color:var(--teal);font:italic 1.19rem Georgia,serif}
+.chain h3,#testing h3{margin:.2rem 0 .38rem;font-size:1.03rem}
+.chain p,.reproduce p{font-size:.932em}
+.chain code,.reproduce code,.assumptions code{overflow-wrap:anywhere;font:500 .88em/1.42 Consolas,"Liberation Mono",monospace}
+.assumptions{border-left:3px solid #84a69a;background:#edf4ef;padding:.89rem 1rem;margin:1.25rem 0}
+.download{display:inline-flex;flex-wrap:wrap;gap:.3rem .66rem;align-items:center;border:1px solid var(--teal);border-radius:6px;color:white;background:var(--teal);padding:.73rem 1.1rem;text-decoration:none;font:600 1rem/1.32 var(--sans);margin:.2rem 0 1.32rem}
+.download:not(:focus):hover{color:#fff;background:#084a43}
+.download:focus{color:white}
+.download small{color:#ddf7ec;font-size:.79rem}
+.download span{font-size:1.3rem}
+.reproduce pre{background:#edf3f0;border-left:3px solid #679687;overflow-x:auto;padding:.87rem 1rem;margin:.75rem 0;font:450 1rem/1.52 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+.reproduce pre code{font-size:1em}
+.reproduce details h3{margin-top:1.75rem!important}
+.reproduce li{font:500 .945rem/1.64 var(--sans);padding:.2rem 0}
+#reading table.reading{font-size:.895rem}
+#reading .reading :is(td,th){padding:.68rem .56rem;vertical-align:top;overflow-wrap:anywhere}
+#reading .reading th:first-child{width:38%}
+#reading .reading th:nth-child(2){width:32%}
+#reading .reading th:nth-child(3){width:30%}
+#reading .reading thead th{background:#e5efe9}
+#reading .reading td:nth-child(3){background:#f4f7f3}
+#reading .reading td:nth-child(3) a{font-weight:570}
+.tnote{margin-top:.77rem}
+@media(max-width:630px){
+#reading .reading, #reading .reading tbody, #reading .reading tr{display:block}
+#reading .reading tr{padding:.49rem 0;border-top:1px solid var(--line)}
+#reading .reading thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#reading .reading :is(td,th:first-child){width:100%;display:grid;grid-template-columns:minmax(6.14rem,32%) minmax(0,1fr);gap:.58rem;padding:.45rem .46rem;border:0}
+#reading .reading :is(td,th)::before{content:attr(data-label);font:620 .756rem/1.42 var(--sans);color:#395750;padding-top:.08rem}
+#reading table.reading{font-size:.9rem}
+.reproduce pre code{font-size:.875rem}
+.reproduce pre{padding:.68rem}
+.chain{padding-left:1.24rem}
+.download{padding:.71rem .85rem}
+.jump{gap:.26rem 1rem}}
+@media print{.jump,.download{display:none}.chain li,.reading tr,.reproduce pre{break-inside:avoid}}
+
+:root{color-scheme:light;--ink:#17343d;--muted:#4b676c;--paper:#faf9f4;--panel:#ffffff;--line:#ccd9d5;--accent:#00665e;--soft:#eaf4ef;--gold:#914522;--grid:#a3b8b8;--deep:#65baab;--loop:#b05e16;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+.cover{padding:46px 0 26px;border-bottom:1px solid var(--line)}.eyebrow,.kicker{font:680 12px/1.45 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}.sub{font:clamp(20px,2.3vw,26px)/1.43 var(--serif);max-width:37em;color:#36545d;margin:0 0 15px}.meta,.muted,figcaption,caption{font:14px/1.52 var(--sans);color:var(--muted)}.meta{display:flex;flex-wrap:wrap;gap:7px 14px}.toplinks{display:flex;gap:5px 15px;flex-wrap:wrap;align-items:center;font:600 14px/1.48 var(--sans);margin:16px 0 28px}.toplinks a{text-decoration:none}.toplinks a:hover{text-decoration:underline}
+
+
+.ymg-page { --ymg-width: 824px }
+
+body:has(> .ymg-mast) {
+  --ymg-serif: Georgia, "Times New Roman", Times, serif;
+  --ymg-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ymg-ink: #121212;
+  --ymg-text: #363636;
+  --ymg-line: #dfdfdf;
+  --ymg-link: #326891;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  background: white;
+  color: var(--ymg-text);
+  font: 20px/30px var(--ymg-serif);
+}
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot),
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) :where(*) {
+  all: revert;
+  box-sizing: border-box;
+}
+.ymg-mast { text-align: center; padding: 18px 20px 0 }
+.ymg-mast .ymg-site {
+  font: 700 32px/1.15 var(--ymg-serif); letter-spacing: -.01em;
+  color: var(--ymg-ink); text-decoration: none;
+}
+nav.ymg-sections {
+  display: block; margin: 14px 0 0; padding: 0;
+  border-top: 1px solid var(--ymg-line); border-bottom: 3px double var(--ymg-ink);
+}
+.ymg-sections .ymg-tabs {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  max-width: 1200px; margin: 0 auto; padding: 0 12px;
+}
+.ymg-tabs .ymg-tab { list-style: none; margin: 0; padding: 0 }
+.ymg-tab .ymg-tablink {
+  display: block; width: auto; padding: 10px 11px 9px; white-space: nowrap;
+  font: 500 13px/16px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+.ymg-tablink[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--ymg-ink) }
+.ymg-page {
+  box-sizing: border-box; display: grid; justify-content: center; align-items: start;
+  grid-template-columns: 200px minmax(0, var(--ymg-width)); column-gap: 56px;
+  padding: 44px 20px 72px; margin: 0 auto;
+}
+.ymg-page .ymg-side {
+  grid-area: 1 / 1; position: sticky; top: 20px; max-height: calc(100vh - 40px);
+  overflow: auto; margin: 0; padding: 0; border: 0; background: white;
+}
+.ymg-side .ymg-heading { margin: 0; font: 700 12px/16px var(--ymg-sans) }
+.ymg-heading .ymg-sectionlink {
+  display: block; padding-bottom: 9px; border-bottom: 1px solid var(--ymg-ink);
+  color: var(--ymg-ink); text-decoration: none; font: inherit;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.ymg-side .ymg-articles { list-style: none; margin: 0; padding: 0 }
+.ymg-articles .ymg-item {
+  list-style: none; margin: 0; padding: 11px 0 10px;
+  border-bottom: 1px solid var(--ymg-line); font: 400 15px/20px var(--ymg-serif);
+}
+.ymg-item .ymg-number {
+  display: block; margin-bottom: 2px; color: #727272;
+  font: 700 11px/15px var(--ymg-sans); letter-spacing: .06em;
+}
+.ymg-item .ymg-title { color: var(--ymg-ink); text-decoration: none }
+.ymg-item[aria-current] .ymg-title { font-weight: 700 }
+.ymg-story { grid-area: 1 / 2; min-width: 0 }
+body > footer.ymg-sitefoot {
+  width: auto;
+  display: block; max-width: none; margin: 8px 0 0; padding: 0;
+  border-top: 3px double var(--ymg-ink);
+}
+.ymg-sitefoot .ymg-footlinks {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px;
+  max-width: 1100px; margin: 0 auto; padding: 16px 20px 28px;
+}
+.ymg-footlinks .ymg-footlink {
+  font: 500 13px/18px var(--ymg-sans); color: var(--ymg-ink); text-decoration: none;
+}
+:is(.ymg-sections,.ymg-side,.ymg-sitefoot) a:hover { text-decoration: underline }
+:is(.ymg-mast,.ymg-sections,.ymg-side,.ymg-sitefoot) a:focus-visible {
+  outline: 2px solid var(--ymg-link); outline-offset: -2px;
+}
+
+/* Keep prose at reading width inside pages that also need a larger drawing area. */
+@media screen {
+  .ymg-story > main { width: 100%; margin: 0 auto; padding: 0 }
+  .ymg-story :is(article,section,main) > :is(p:not([class]),h2,h3,h4,ul,ol,blockquote) {
+    max-width: 640px; margin-inline: auto;
+  }
+  .ymg-story :is(article,section,main) > p:not([class]) {
+    font: 20px/30px var(--ymg-serif); margin-block: 0 16px;
+  }
+  .ymg-story h1, .ymg-story :is(header,.heads,.opener,.hero) h1 {
+    color: var(--ymg-ink); font: italic 700 var(--ymg-head-size,40px)/var(--ymg-head-line,46px) var(--ymg-serif);
+    letter-spacing: normal; text-wrap: balance;
+  }
+  .ymg-story :is(h2,h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    color: var(--ymg-ink); font: 700 22px/27px var(--ymg-sans); letter-spacing: normal;
+  }
+  .ymg-story :is(h3,h4):not(:where(figure *,dialog *,.demo *,.lab *,.verdict *,.goal *)) {
+    font-size: 18px; line-height: 23px;
+  }
+  .ymg-story header :is(.deck,.lead) { font: 400 23px/30px var(--ymg-serif); color: var(--ymg-text) }
+  .ymg-story :is(main,article,section) > :is(ul,ol):not([class]) {
+    font-family: var(--ymg-serif); padding-inline-start: 24px;
+  }
+  .ymg-story :is(header .eyebrow,header .tag,div.chapter,.num,.section-no):not(.verdict *) {
+    font: 700 12px/16px var(--ymg-sans); text-transform: uppercase;
+    letter-spacing: .07em; color: var(--ymg-ink);
+  }
+  .ymg-story :is(p,li,blockquote,details,footer,header .mast,header .top,.quick,.pager) a:where(:not(.goal *,.key *,.verdict *,figure *,dialog *,nav *,.eq *,.foot *,.signoff *,.download)) {
+    color: var(--ymg-link); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 2px; overflow-wrap: anywhere;
+  }
+  .ymg-story blockquote { font-family: var(--ymg-serif); border-left: 2px solid var(--ymg-line) }
+  .ymg-story :is(table,td,th,caption) { font-family: var(--ymg-sans) }
+  .ymg-story :is(figcaption,.caption,.eq-caption):not(:where(.widget *,.panel *)) {
+    font: 400 15px/20px var(--ymg-serif); color: #595959; letter-spacing: normal;
+  }
+  .ymg-story .demo > figcaption:first-child { font: 700 18px/23px var(--ymg-sans); color: var(--ymg-ink) }
+  .ymg-story section + section { border-top-color: var(--ymg-line) }
+  .ymg-story > .s23rail {
+    background: white; color: var(--ymg-ink); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .s23rail > div { font-family: var(--ymg-sans) }
+  .ymg-story .s23rail > div > a:is(:link,:visited) { color: var(--ymg-link); background: white }
+  .ymg-story .s23rail > div > a > b { color: inherit }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) {
+    color: var(--ymg-ink); background: #f3f3f3; text-decoration: underline;
+  }
+  .ymg-story .s23rail > div > a:is(:hover,:focus-visible,[aria-current]) > b { color: inherit }
+}
+@media (width < 1100px) {
+  .ymg-page { grid-template-columns: minmax(0,var(--ymg-width)); padding: 32px 20px 56px }
+  .ymg-story { grid-area: 1 / 1 }
+  .ymg-page .ymg-side { grid-area: 2 / 1; position: static; max-height: none; overflow: visible; margin-top: 44px }
+}
+@media screen and (max-width: 740px) {
+  body:has(> .ymg-mast), .ymg-story :is(article,section,main) > p:not([class]) { font-size: 18px; line-height: 27px }
+  .ymg-mast .ymg-site { font-size: 25px }
+  .ymg-sections .ymg-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 0 8px }
+  .ymg-page { padding: 26px min(4vw,20px) 48px }
+  .ymg-page { --ymg-head-size: 31px; --ymg-head-line: 36px }
+  .ymg-story header :is(.deck,.lead) { font-size: 20px; line-height: 26px }
+}
+@media print {
+  .ymg-page { display: block; padding: 0 }
+  .ymg-page .ymg-side, nav.ymg-sections, body > footer.ymg-sitefoot { display: none }
+  body:has(> .ymg-mast) { font-size: 11pt; line-height: 1.5 }
+}
+
+@media screen {
+  .ymg-story > .mast, .ymg-story > footer {
+    background: white; color: var(--ymg-text); border-block: 1px solid var(--ymg-line);
+  }
+  .ymg-story .page.rail, .ymg-story > footer > .page { width: 100% }
+  .ymg-story .rail a, .ymg-story .toplinks a { color: var(--ymg-link); text-decoration: underline }
+  .ymg-story .rail a:is([aria-current],:hover,:focus-visible) { color: var(--ymg-ink); background: #f3f3f3 }
+  .ymg-story .cover .sub { font: 400 1.15em/1.35 var(--ymg-serif); color: var(--ymg-text) }
+}
+
+
+.ymg-sections .ymg-tab{position:relative}
+.ymg-sections .ymg-tab:has(>.ymg-sub)>.ymg-tablink::after{content:"\25BE";margin-left:4px;font-size:10px}
+.ymg-sections .ymg-sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10)}
+.ymg-sections .ymg-tab:hover>.ymg-sub,.ymg-sections .ymg-tab:focus-within>.ymg-sub{display:block}
+.ymg-sections .ymg-sub .ymg-subitem{display:block;list-style:none;margin:0;padding:0}
+.ymg-sections .ymg-sub a{display:block;padding:7px 14px;white-space:nowrap;font:500 13px/16px var(--ymg-sans);color:var(--ymg-ink);text-decoration:none}
+.ymg-sections .ymg-sub a:hover{text-decoration:underline}
+.ymg-sections .ymg-sub .ymg-sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.ymg-sections .ymg-sub{display:none!important}}
+@media print{.ymg-sections .ymg-sub{display:none!important}}
+
+:root{--paper:#fff;--ink:#363636;--teal:#00665e}
+body{overflow-wrap:anywhere}
+.ymg-story .cover{border-top:none;padding-top:0}
+.ymg-story .cover h1{margin:20px 0 16px}
+.ymg-story .toplinks{justify-content:flex-start;text-align:left;align-items:baseline;margin:16px 0 28px;padding:0;gap:6px 19px;border:0}
+.ymg-story .toplinks a{border:none;text-underline-offset:3px;white-space:nowrap}
+.ymg-story .toplinks a:hover,.ymg-story .toplinks a:focus-visible{color:#121212}
+#open-review.review-trigger{margin:0 0 0 auto;padding:0;display:inline-block;width:auto;text-align:right;border:0;font:inherit;font-weight:700;color:var(--teal);text-decoration:underline}
+.ymg-story .toplinks #open-review:hover{color:var(--ymg-ink)}
+.ymg-story main>article>p.lead{max-width:640px;margin:0 auto 16px;font:1.1em/1.46 var(--ymg-serif);letter-spacing:normal}
+.ymg-story .routes{display:flex;flex-wrap:wrap;gap:10px 20px;padding:1.3rem 0;margin:2rem 0 0;border-top:1px solid var(--line);font:600 14px/1.5 var(--sans)}
+.ymg-story article>nav{max-width:640px;margin:0 auto 16px}
+.ymg-story article>nav a{color:var(--ymg-link)}
+main table.obj{width:100%;border-collapse:collapse;margin:24px auto}
+main table.obj th,main table.obj td{text-align:left;vertical-align:top;padding:10px 9px 10px 0;border-bottom:1px solid #d3ddda;font:16px/1.48 var(--ymg-sans)}
+main table.obj th{font-weight:600}
+main table.obj thead th{border-block:1px solid #234b48}
+main .dm{background:#f1f6f5;color:#153e3d;padding:12px 14px;border-left:3px solid #28796b;margin:14px auto 20px;font-variant-numeric:tabular-nums;max-width:640px}
+main .dm sub,main .dm sup{line-height:0}
+.ymg-story table a{color:var(--ymg-link)}
+.ymg-story .audit :is(th,td){overflow-wrap:anywhere}
+.ymg-story .sheet a.term{cursor:pointer}
+.ymg-story [id]{scroll-margin-top:24px}
+@media (width < 1100px){
+ .ymg-page .ymg-side{grid-area:1/1;margin:0 0 24px}
+ .ymg-story{grid-area:2/1}
+ .ymg-side .ymg-articles{display:flex;justify-content:flex-start;gap:0 24px;border-bottom:1px solid var(--ymg-line)}
+ .ymg-articles .ymg-item{border:0}
+}
+@media(max-width:540px){
+ .ymg-side .ymg-articles{justify-content:space-between;gap:0 8px}
+ .ymg-articles .ymg-item{font-size:14px;line-height:18px}
+ main table.obj th, main table.obj td{font-size:14px}
+ .ymg-story .cover{padding-bottom:18px}
+ .ymg-story .cover h1{margin:14px 0}
+}
+@media(max-width:690px){
+ .ymg-story .toplinks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;justify-items:start;font-size:13px}
+ .ymg-story .toplinks a{grid-column:1;white-space:normal}
+ .ymg-story .toplinks #open-review{grid-column:2;grid-row:1;justify-self:end;max-width:11em}
+}
+@media print{main .toplinks,main .routes{display:none}main .dm{break-inside:avoid}}
+</style>
+<style>/* a section in two views, Narrative and Math (msg_2342, msg_2344, msg_2347) */
+.ymg-side details.ymg-view{display:block;margin:0;padding:0;border-bottom:1px solid var(--ymg-line)}
+.ymg-side details.ymg-view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--ymg-serif);color:var(--ymg-ink)}
+.ymg-side details.ymg-view>summary::-webkit-details-marker{display:none}
+.ymg-side details.ymg-view>summary::before{content:"\25B8";display:inline-block;width:16px;color:#727272}
+.ymg-side details.ymg-view[open]>summary::before{content:"\25BE"}
+.ymg-side details.ymg-view>summary:hover{text-decoration:underline}
+.ymg-side details.ymg-view>.ymg-articles{padding-left:16px;border-top:1px solid var(--ymg-line)}
+.ymg-side details.ymg-view>.ymg-articles>.ymg-item:last-child{border-bottom:0}
+</style><style id="dm-draft">/* msg_2441: pages still draft, greyed in the navigation; their links kept. msg_2443: a lighter grey */.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style id="dm-views">/* msg_2442: his pages' own + and - kept off the left list's two groups */.ymg-side details.ymg-view>summary::after{content:none}</style><style>
+.ymg-story .toplinks #open-review{margin-inline-start:auto;text-align:right}
+main .proofmap{--ka:#075c53;--kb:#834629;--soft:#f7f5ef;--edge:#c5ccc7;max-width:700px;margin:1.7rem auto 2rem;font:400 1rem/1.4 var(--sans);color:#192522;text-align:center;break-inside:avoid}
+.proofmap .mhead{display:flex;align-items:center;justify-content:center;gap:1.5rem;padding:1.1rem .6rem;background:#f6f6f1;border-block:1px solid var(--edge);flex-wrap:wrap}
+.proofmap .mhead>div{display:grid;gap:.35rem}
+.proofmap .cap,.proofmap .edge,.record .eyetag,.contract dt,.pm-sheet .cap,.proofmap figcaption,.jumpmap{font:580 .79rem/1.4 var(--sans);letter-spacing:.01em;color:#515e59}
+.proofmap .cap,.record .eyetag,.pm-sheet .cap{text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}
+.proofmap .expr{font:italic 1.96rem/1.18 Georgia,serif;white-space:nowrap;letter-spacing:.04em}
+.proofmap a.term,main a.term.formula{color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:.23em;text-decoration-thickness:1px;border:0}
+.proofmap a.term:focus-visible,main .pm-sheet a:focus-visible,a.term.formula:focus-visible{outline:3px solid #bc7c3d;outline-offset:4px}
+.proofmap .bridge{color:#50615d;font-size:1.38rem}
+.proofmap .fork{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:.1rem}
+.proofmap .lane{--tone:var(--ka);--tint:#edf5f1;min-width:0;display:grid;grid-template-rows:auto 1fr auto 1fr auto}
+.proofmap .lane+.lane{--tone:var(--kb);--tint:#faf0e8}
+.lane .topic,.lane .node{color:var(--tone)!important;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:.78rem .75rem;gap:.29rem;background:var(--tint);text-decoration:none!important}
+.lane .topic{font:600 1.08rem/1.23 Georgia,serif;border-top:3px solid var(--tone)!important;min-height:6.1rem}
+.lane .node{border:1px solid var(--edge)!important;background:white;border-radius:4px;font:500 .98rem/1.35 var(--sans);min-height:6.3rem}
+.lane .topic b,.lane .node b{font:italic 1.54rem/1 Georgia,serif;text-decoration:underline dotted 1px;text-underline-offset:4px}
+.lane .topic:hover,.lane .node:hover,.proofmap .expr:hover{box-shadow:0 0 0 2px currentColor;border-radius:4px}
+.lane .edge{color:var(--tone);display:block;padding:.4rem .1rem}
+.lane .edge:before{content:"↓";font:400 1.16rem/1 var(--sans);margin-right:.38rem}
+.proofmap .outcome{padding:.9rem .4rem;border-block:1px solid var(--edge);background:#f6f6f1;font:normal 1.2rem/1.4 Georgia,serif}
+.proofmap figcaption{margin:.8rem auto;max-width:35rem;font-weight:400}
+.ymg-story main .pm-sheet{z-index:10003;text-align:left}
+.pm-sheet .note{padding:.25rem 1.15rem 1rem;font:normal 1.04rem/1.46 Georgia,serif}
+.pm-sheet .note p{margin:.25rem 0 .85rem}
+.pm-sheet .note a,main .linkset a,main .record a{overflow-wrap:anywhere}
+.pm-sheet .note .cap{margin:1rem 0 .3rem}
+.pm-sheet .note ul{list-style:none;padding:0;margin:.4rem 0;font:500 .9rem/1.6 var(--sans)}
+.pm-sheet .note li{border-top:1px solid #ddd;margin:0;padding:.36rem 0}
+.pm-sheet .note li a+ a{float:right}
+.pm-sheet .note details{font:500 .92rem/1.45 var(--sans);margin:1rem 0}
+main .record{border-top:1px solid #c4cfcb;margin:.2rem auto;max-width:670px;padding:.72rem 0}
+main .record summary{font:500 1rem/1.45 var(--sans);overflow-wrap:anywhere;cursor:pointer}
+.record .eyetag{display:inline-block;min-width:4.3rem;color:#226156}
+.contract{margin:.8rem 0;display:grid;grid-template-columns:6.1rem minmax(0,1fr);gap:.6rem .9rem;font:400 1rem/1.46 Georgia,serif}
+.contract dd,.contract dt{margin:0;overflow-wrap:anywhere}
+.contract dt{padding-top:.17rem}
+main .record pre,main .codebox{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f2;color:#152f2d;padding:.9rem;font:normal .82rem/1.55 Consolas,monospace;max-height:32rem;overflow:auto}
+main .jumpmap{display:flex;gap:10px 21px;flex-wrap:wrap;margin:1rem 0 1.75rem;line-height:1.65}
+main .technical{max-width:660px;margin:auto}
+.technical .math{overflow-wrap:anywhere;white-space:normal;padding:.8rem;background:#f5f6f2;font:normal 1.12rem/1.7 Georgia,serif}
+main .paperlink{display:block;width:fit-content;margin:.8rem 0;font:600 .92rem/1.4 var(--sans)}
+main .result-line{font:normal 1.15rem/1.45 Georgia,serif;border-left:3px solid #286456;padding-left:1rem}
+@media(max-width:560px){.proofmap .mhead{gap:.75rem}.proofmap .expr{font-size:1.53rem}.proofmap .bridge{display:none}.proofmap .fork{gap:.44rem}.lane .node,.lane .topic{font-size:.92rem;padding:.65rem .36rem;min-height:6.65rem}.lane .edge{font-size:.73rem}.contract{display:block}.contract dd{margin-bottom:.72rem}.pm-sheet .note li a+a{display:block;float:none}.proofmap .lane{grid-template-rows:7.25rem 1fr 3.3rem 1fr auto}}
+@media print{.record>*,.record:not([open])>*{display:block!important}.record pre{max-height:none!important}.proofmap .lane{break-inside:avoid}}
+</style><style>
+#popup-toggle{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:6px 13px;margin:0 0 16px;background:#fff;border:1px solid #a4b8b3;border-radius:22px;color:#164e46;cursor:pointer;font:600 .86rem/1.3 var(--sans)}
+#popup-toggle[hidden]{display:none}
+#popup-toggle:before{content:"";width:29px;height:17px;border-radius:12px;background:radial-gradient(circle at 8.5px 50%,white 5px,transparent 6px),#64716f}
+#popup-toggle[aria-pressed=true]:before{background:radial-gradient(circle at 20.5px 50%,white 5px,transparent 6px),#075c53}
+#popup-toggle:focus-visible{outline:3px solid #bc7c3d;outline-offset:3px}
+#popup-toggle:hover{background:#eef5f1}
+.no-popups .proofmap a.term{cursor:pointer}
+.no-popups dialog.audit[open]{position:static;max-height:none;width:100%;overflow:visible;box-shadow:none;margin:1rem auto}
+@media print{#popup-toggle{display:none}}
+</style>
+<style>.reader-plain{margin:1rem 0}.reader-plain summary{cursor:pointer;color:var(--teal);font:600 1rem/1.4 var(--sans)}.reader-plain details{border-top:1px solid var(--line);padding:.7rem 0}.reader-plain table{width:100%;text-align:left;font:400 1rem/1.5 var(--sans);overflow-wrap:anywhere;table-layout:fixed}.reader-plain table th{width:30%}.reader-plain table td{padding:.55rem}.reader-plain{display:none}.no-popups .reader-plain{display:block}.reader-plain li{overflow-wrap:anywhere}#popup-hint{margin-left:.75rem;font:500 .83rem/1.4 var(--sans)}</style>
+<style>
+.ymg-story .toplinks.jump{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:1rem;row-gap:.7rem}
+.ymg-story .toplinks.jump .near{grid-area:1/1;display:flex;align-items:baseline;flex-wrap:wrap;gap:.38rem 1.1rem}
+.ymg-story .toplinks.jump .review-pair{grid-area:1/2;justify-self:end;display:flex;justify-content:flex-end;align-items:baseline;gap:.43rem 1.15rem;flex-wrap:wrap}
+.ymg-story .toplinks.jump .review-pair a.review-trigger{display:inline-block;text-align:right;font-weight:700;max-width:none;width:auto;margin:0;padding:0;color:var(--teal);white-space:normal;text-decoration:underline;text-underline-offset:3px}
+.ymg-story .toplinks.jump .review-pair a.review-trigger:hover{color:#152e2d}
+.ymg-story .review-pair a:focus-visible,dialog.audit a:focus-visible,dialog.audit button:focus-visible{outline:3px solid #ad703c;outline-offset:4px}
+#lean-review .audit-body{overflow-wrap:anywhere;text-align:left}
+#lean-review .audit-body h3{margin:1.3rem 0 .5rem;text-align:left;line-height:1.28}
+#lean-review .audit-body li{margin:.5rem 0;line-height:1.5}
+#lean-review .audit-body p{margin:.7rem 0;line-height:1.52}
+#lean-review .audit-body .outcome-line{padding:.83rem 1rem;background:#eef5f1;border-left:3px solid #1e6c61}
+#lean-review .audit-body .audit-source{border-top:1px solid #c4d3cf;margin-top:1rem;padding-top:.72rem;font:550 .91rem/1.64 var(--sans)}
+#lean-review:not([open]){display:none}
+#lean-review .audit-body summary{font:600 .95rem/1.5 var(--sans);cursor:pointer}
+#lean-review code{font:500 .89em/1.45 Consolas,monospace;white-space:normal}
+#lean-review .audit-top h2{margin:0;text-align:left}
+.no-popups #lean-review .audit-top{position:static}
+@media(max-width:1100px){.ymg-story .toplinks.jump .review-pair{flex-direction:column;align-items:flex-end}}
+@media(max-width:720px){
+.ymg-story .toplinks.jump{grid-template-columns:minmax(0,1fr) minmax(0,47%);gap:.6rem .68rem}
+.ymg-story .toplinks.jump .near{flex-direction:column;align-items:flex-start;min-width:0}
+.ymg-story .toplinks.jump .near a{white-space:normal;text-align:left}
+.ymg-story .toplinks.jump .review-pair{min-width:0;overflow-wrap:anywhere}
+.ymg-story .toplinks.jump .review-pair a.review-trigger{max-width:100%}
+}
+@media print{.ymg-story .toplinks.jump{display:none!important}}
+</style>
+<style>.ymg-story main header.cover h1{font-size:clamp(2.05rem,4.35vw,3.35rem);text-wrap:balance;line-height:1.09;letter-spacing:-.023em}.cover .sub{text-wrap:balance}.no-popups .usage{display:none}</style>
+<style>
+.ymg-story main .model{max-width:675px;margin:1.15rem auto;padding:.8rem 0;display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:.7rem;border-block:1px solid #c1d3ce}
+.ymg-story main .model .definitions p{display:grid;grid-template-columns:1.8rem minmax(0,1fr);align-items:center;gap:.6rem;text-align:left;font:600 1rem/1.46 var(--sans);margin:0;padding:.94rem .16rem}
+.model .letter{font:italic 1.8rem/1 Georgia,serif;color:#0a5d55}
+.model #observation .letter{color:#79502f}.model .venn{margin:0}.model .venn svg{width:100%;max-width:340px;display:block;height:auto;margin:0 auto}
+.ymg-story .identity{white-space:normal}
+@media(max-width:570px){.ymg-story main .model{grid-template-columns:1fr}.ymg-story main .model .definitions p{padding:.62rem .12rem}.model .venn svg{max-width:287px}}
+</style><style id="dm-mobile">
+@media screen and (max-width:900px){
+.ymg-page .ymg-side .ymg-articles{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:1.05rem;justify-content:flex-start;max-width:100%;scrollbar-width:thin}
+.ymg-page .ymg-side .ymg-articles .ymg-item{display:block;flex:0 0 auto!important;max-width:10.2rem;min-width:min-content!important;overflow-wrap:normal!important;word-break:normal;line-height:1.3}
+.ymg-page .ymg-side .ymg-articles .ymg-title{overflow-wrap:normal;word-break:normal}
+.ymg-page .ymg-side .ymg-view{max-width:100%}
+.ymg-story main.page .toplinks.jump .near{display:flex;flex-flow:row wrap;gap:.5rem 1rem}
+}
+</style><style>
+.dm-key,.dm-lab{--dm-ink:#153d42;--dm-sea:#006e6a;--dm-amber:#d79240;--dm-rule:#b6d3cf;color:var(--dm-ink);line-height:1.48}
+.dm-key{border-left:4px solid var(--dm-sea);background:#edf6f4;padding:1rem 1.15rem;margin:1.5rem 0}
+.dm-key p:last-child,.dm-lab p:last-child{margin-bottom:0}
+.dm-label,.dm-routes{font:650 .86rem/1.55 var(--sans,system-ui);color:#00605e}
+.dm-label{text-transform:uppercase;font-size:.78rem;letter-spacing:.085em;margin-bottom:.65rem}
+.dm-routes{margin:1rem 0 1.55rem;display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;border-block:1px solid #b6d3cf;padding:.75rem 0}
+.dm-lab{padding:1.5rem 0;border-block:2px solid var(--dm-sea);margin:2.3rem auto}
+.dm-lab h2,.dm-lab h3{margin:.15rem 0 .75rem;text-align:left!important}
+.dm-lab h2{font-size:1.85rem}.dm-lab h3{font:650 1.18rem/1.3 var(--sans,system-ui)}
+.dm-lab .dm-panel{padding:1.15rem 1.3rem;border:1px solid var(--dm-rule);background:#f8fbfa;border-radius:.45rem;margin:1rem 0}
+.dm-panel p{font-size:1.05rem;line-height:1.47}
+.dm-lab label,.dm-lab .dm-row,.dm-line{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font:500 1rem/1.5 var(--sans,system-ui);font-variant-numeric:tabular-nums}
+.dm-row{border-bottom:1px solid #dce6e4;padding:.38rem 0}.dm-total,.dm-lab output{color:#005c57;font-weight:700}.dm-lab input[type=range]{width:100%;display:block;min-height:32px;margin:.25rem 0 .75rem;padding:0;accent-color:#006e6a;cursor:pointer}
+.dm-lab .dm-line{justify-content:center;font-size:1.32rem;background:#e6f2ef;padding:.65rem;margin-bottom:.45rem}.dm-lab .dm-note{font:400 .96rem/1.52 var(--sans,system-ui);margin-top:.9rem;color:#364d51}
+.dm-lab .dm-bar{width:100%;height:1rem;border-radius:4px;overflow:hidden;background:#d79240;margin-bottom:.4rem}
+#dm-fill{background:#006e6a;height:100%;width:50%}.dm-dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#006e6a;margin-right:.25em}.dm-dot.alt{background:#d79240}
+#dm-reset{background:white;color:#105452;border:1px solid #146860;border-radius:.3rem;padding:.55rem .8rem;font:600 .93rem/1.3 var(--sans,system-ui);cursor:pointer}
+.dm-lab :focus-visible,.dm-routes a:focus-visible{outline:3px solid #bc7520;outline-offset:3px}
+.dm-lab details{margin:.9rem 0}.dm-lab summary{cursor:pointer;color:#005f5a;font:600 1rem/1.4 var(--sans,system-ui)}.dm-lab .math,#space .math,#physics .math{overflow-wrap:anywhere;white-space:normal}
+#dm-scope summary{cursor:pointer;font-weight:650;color:#005f5a}#dm-scope{font:400 .98rem/1.5 var(--sans,system-ui);background:#f1f6f6;padding:1rem 1.1rem;border-radius:.32rem}
+#dm-scope p{margin:.55em 0;font-size:inherit;line-height:1.55}
+#dm-scope code,.audit-body code,.dm-lab code{overflow-wrap:anywhere}
+.review-pair{flex-wrap:wrap!important}
+@media(max-width:650px){.dm-lab .dm-panel{padding:1rem}.dm-lab .dm-row{font-size:.92rem}.dm-routes{display:grid;gap:.5rem}.dm-lab .dm-line{font-size:1.12rem}.dm-key{padding:.9rem}.review-pair .review-trigger{white-space:normal!important}}
+@media print{.dm-lab input,#dm-reset{display:none}.dm-panel,.dm-key{break-inside:avoid}}
+
+</style><style>/* Section 8 · readings and controls */
+@media screen and (width < 1100px){
+ .ymg-page .ymg-side{grid-area:2/1;margin:1.8rem 0 .5rem}
+ .ymg-page .ymg-story{grid-area:1/1}
+ .ymg-page .ymg-side .ymg-articles{flex-wrap:wrap;overflow:visible}
+ .ymg-page .ymg-side .ymg-articles .ymg-item{max-width:11rem;min-width:0!important}
+}
+@media screen and (min-width:1081px){
+.ymg-story main.dm28 .duo .dm-panel svg{margin-top:.45rem}
+}
+.ymg-story main.dm28 .dm-lab>p,.ymg-story main.dm28 .duo .dm-panel p{margin-left:0;margin-right:0}
+.ymg-story main.dm28 .duo .dm-panel h3{min-height:1.35em}
+.ymg-story main.dm28 .duo .dm-panel p:first-of-type{min-height:2.88em}
+.ymg-story main.dm28 .microbar #open-review.review-trigger{margin:0;text-align:left;font-weight:500}
+.ymg-story main.dm28 .microbar #popup-toggle{margin:0 0 0 auto;font-size:.82rem;min-height:34px;padding:.3rem .7rem}
+.ymg-story main.dm28 #story>p,.ymg-story main.dm28 #story>h2,.ymg-story main.dm28 #story>h3{margin-left:0;margin-right:auto;max-width:68ch}
+@media(max-width:700px){.ymg-story main.dm28 .microbar #popup-toggle{margin-left:0}.ymg-story main.dm28 .microbar{gap:.55rem 1rem}}
+.ymg-story main.dm28 .duo .dm-row span{text-align:left}
+.ymg-story main.dm28 .duo .dm-row strong{font-variant-numeric:tabular-nums}
+.ymg-story .page.dm28{--ocean:#005e59;--rust:#8b501e;--mist:#eff7f4;--rule:#bbd3cc;--softink:#425f62;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;min-width:0;overflow-wrap:break-word}
+.dm28 :is(h1,h2,h3,p,div,details,section){scroll-margin-top:1.4rem}
+.ymg-story main.dm28 .cover{padding:1.1rem 0 .95rem;text-align:left}
+.ymg-story main.dm28 .cover h1{text-wrap:balance;text-align:left;font:500 clamp(2.15rem,4vw,3.65rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:.5rem 0 .85rem;color:#12393c}
+.ymg-story main.dm28 .cover .sub{font:400 1.24rem/1.48 Georgia,serif;color:#234a4b;text-align:left;max-width:68ch;margin:.7rem 0}
+.ymg-story main.dm28 .cover .eyebrow,.dm28 .micro{font:700 .76rem/1.45 var(--sans);color:var(--ocean);text-transform:uppercase;letter-spacing:.095em;text-align:left}
+.ymg-story main.dm28 .cover .meta{justify-content:start;margin:.5rem 0 0}
+.ymg-story main.dm28 :is(.crossnav,.microbar){display:flex;align-items:center;gap:.4rem 1.35rem;flex-wrap:wrap;margin:1rem 0;font:600 .94rem/1.5 var(--sans)}
+.ymg-story main.dm28 .crossnav a{color:var(--ocean);text-underline-offset:4px}
+.ymg-story main.dm28 .microbar{font-size:.86rem;margin:.65rem 0;color:var(--softink)}
+.dm28 .microbar a{color:var(--softink);font-weight:500}
+.ymg-story main.dm28 :is(.dm-key,.box){border:0;border-left:4px solid var(--ocean);background:var(--mist);border-radius:0;padding:1.05rem 1.25rem;margin:1.35rem 0;line-height:1.55}
+.ymg-story main.dm28 .box.check{background:#fbf4e8;border-color:#ae6c31}
+.ymg-story main.dm28 .box.check .micro{color:#88420f}
+.dm28 :is(.box,.dm-key) p:last-child{margin-bottom:0}
+.ymg-story main.dm28 .dm-lab{margin:1.65rem 0 1.2rem;padding:1.25rem 0 1.05rem}
+.ymg-story main.dm28 .dm-lab h2{margin:.4rem 0 .65rem}
+.ymg-story main.dm28 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.9rem 0}
+.ymg-story main.dm28 .dm-panel{margin:0;display:flex;flex-direction:column;padding:1rem 1.1rem;border-radius:5px;min-width:0;background:#f6fbfa}
+.ymg-story main.dm28 .dm-panel:nth-child(2){background:#fdfaf3;border-color:#d8c4a7}
+.ymg-story main.dm28 .dm-panel h3{font:650 1.1rem/1.35 var(--sans);margin:0}
+.ymg-story main.dm28 .dm-panel p{margin:.45rem 0 .65rem;font:400 1.02rem/1.44 Georgia,serif}
+.ymg-story main.dm28 .dm-panel .dm-note{margin:.8rem 0 0;font:400 .91rem/1.5 var(--sans)}
+.ymg-story main.dm28 .dm-lab :is(.dm-row,label){font:500 .93rem/1.4 var(--sans);font-variant-numeric:tabular-nums;gap:.35rem}
+.dm28 .dm-row strong{white-space:nowrap}
+.dm28 .duo svg{display:block;width:100%;max-height:90px;min-height:60px;margin:auto 0 .6rem}
+.dm28 .dm-panel input[type=range]{margin:.1rem 0 .45rem;padding:0;min-width:0;accent-color:var(--ocean)}
+.dm28 .dm-panel .dm-bar{height:1.1rem;margin:.8rem 0;display:block}
+.ymg-story main.dm28 .dm-panel .dm-line{font:600 1.09rem/1.45 var(--sans);padding:.45rem;letter-spacing:.01em}
+.dm28 .duo .dm-hitbar{display:block;padding:.5rem 0;margin:0}
+.ymg-story main.dm28 .labfoot{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1rem;font:550 .94rem/1.5 var(--sans)}
+.ymg-story main.dm28 details.secondary{border:1px solid var(--rule);padding:.9rem 1.1rem;border-radius:.25rem;margin:1rem 0;background:#fcfdfb}
+.ymg-story main.dm28 details.secondary>summary{font:640 1.02rem/1.5 var(--sans);color:var(--ocean);cursor:pointer}
+.ymg-story main.dm28 :is(p,li,summary,td,th){overflow-wrap:anywhere}
+.ymg-story main.dm28 .math{white-space:normal;font:400 1.1rem/1.75 Georgia,serif;text-align:left;padding:.85rem 1rem;border-left:3px solid var(--rule);background:#f2f6f5;word-break:normal;overflow-wrap:anywhere;max-width:100%;margin:.9rem 0}
+.ymg-story main.dm28 .math sub,.dm28 .math sup{font-size:.76em}
+.ymg-story main.dm28 .datum{width:100%;border-collapse:collapse;font:450 .96rem/1.42 var(--sans);font-variant-numeric:tabular-nums;margin:1rem 0;color:#133f40}
+.ymg-story main.dm28 .datum :is(td,th){padding:.65rem .6rem;border-bottom:1px solid var(--rule);text-align:right}
+.ymg-story main.dm28 .datum :is(td,th):first-child{text-align:left}
+.ymg-story main.dm28 .datum thead{background:var(--mist)}
+.ymg-story main.dm28 .datum caption{font:650 .95rem/1.45 var(--sans);text-align:left;margin:.5rem 0}
+.ymg-story main.dm28 .datum tbody th{font-weight:500}
+.ymg-story main.dm28 .datum tr.selected{background:#fff1d4}
+.dm28 a:focus-visible,.dm28 button:focus-visible,.dm28 summary:focus-visible{outline:3px solid #c68239;outline-offset:4px}
+.ymg-story main.dm28 .guide{display:block;padding:.85rem 0 .6rem;border-top:1px solid var(--rule);font:500 .98rem/1.48 var(--sans)}
+.ymg-story main.dm28 .guide span{display:block;font-weight:400;font-size:.93rem;color:var(--softink);margin:.14rem 0}
+.ymg-story main.dm28 .guide a{font-weight:650}
+.dm28 .monitor{display:flex;gap:.55rem;flex-wrap:wrap;margin:.85rem 0}
+.dm28 .monitor button{border:1px solid #34736e;border-radius:4px;background:#fff;color:var(--ocean);font:650 .95rem/1.4 var(--sans);cursor:pointer;padding:.6rem .85rem}
+.dm28 .monitor button[aria-pressed=true]{color:white;background:#005d56}
+.dm28 .reportout{display:block;color:#003f40;font:650 1.05rem/1.5 var(--sans);padding:.6rem 0}
+.dm28 .readbar{height:1.2rem;background:#dae5e3;display:block;overflow:hidden;border-radius:3px}
+.dm28 .readbar span{display:block;height:100%;background:#006e6a}
+.dm28 .codebox{overflow-wrap:anywhere;white-space:pre-wrap}
+.dm28 #popup-hint{position:static;display:none}
+.ymg-story main.dm28 h2{text-wrap:balance}
+@media(max-width:1080px){.ymg-story main.dm28 .duo{grid-template-columns:1fr}.dm28 .duo svg{max-height:100px}.ymg-story main.dm28 .duo .dm-panel{padding:1rem}}
+@media(max-width:570px){.ymg-story main.dm28 .cover h1{font-size:2.16rem}.ymg-story main.dm28 .cover .sub{font-size:1.14rem}.ymg-story main.dm28 :is(.box,.dm-key,details.secondary){padding:.85rem}.ymg-story main.dm28 .datum :is(th,td){padding:.5rem .3rem;font-size:.83rem}.ymg-story main.dm28 .crossnav{display:grid;gap:.45rem}.ymg-story main.dm28 .math{font-size:1rem;padding:.75rem}}
+@media print{.dm28 :is(.monitor,.crossnav,.microbar,.labfoot){display:none!important}.dm28 .math,.dm28 .datum,.dm28 .box{break-inside:avoid}.dm28 .duo{display:block!important}}
+</style><style>/* 8.0e · equations and tables */
+.ymg-story main.dm28 .eqs{display:flex;flex-wrap:wrap;gap:.75rem 2.2rem;align-items:center;overflow-x:auto}
+.ymg-story main.dm28 .eqs .eq{display:block;max-width:100%}
+.ymg-story main.dm28 .eqs math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.05em;margin:0;text-align:left}
+.ymg-story main.dm28 .nb{white-space:nowrap}
+.ymg-story main.dm28 article>p sub{font-size:.7em;font-variant-numeric:lining-nums}
+.ymg-story main.dm28 article>p:first-child{margin-top:1.4rem}
+.ymg-story main.dm28 .steps :is(td,th){text-align:left;vertical-align:top}
+.ymg-story main.dm28 .steps tbody th{font-weight:650;width:25%}
+.ymg-story main.dm28 .steps td:nth-child(2){width:22%}
+</style><style>.ymg-story main.dm28 .wfig{margin:1.4rem 0 1.6rem}.wfig svg{display:block;width:100%;height:auto}.wfig svg text{font:500 14px var(--sans);fill:#4b6162}.wfig svg .nm{fill:#172c2e;font-weight:600}.wfig figcaption{margin-top:.5rem}.wkey{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;font:500 .93rem/1.5 var(--sans);color:#172c2e;margin-bottom:.4rem}.wkey i{display:inline-block;width:20px;height:3px;border-radius:2px;margin-right:.45rem;vertical-align:.22em}.ymg-story main.dm28 .steps :is(td,th){text-align:left}</style></head>
+<body id="top"><!--ymg:start-->
+<div class="ymg-mast"><a class="ymg-site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="ymg-sections" aria-label="Sections"><ul class="ymg-tabs">
+<li class="ymg-tab"><a class="ymg-tablink" href="../all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="../the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="ymg-sn">2</span>Internal Spaces</a></li><li class="ymg-subitem"><a href="../geometry-of-i/01.html"><span class="ymg-sn">3</span>Antimatter</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="ymg-sub"><li class="ymg-subitem"><a href="../quark-reconstruction/index.html"><span class="ymg-sn">4</span>Quark Reconstruction</a></li><li class="ymg-subitem"><a href="../particle-reconstruction/index.html"><span class="ymg-sn">5</span>Standard Model</a></li><li class="ymg-subitem"><a href="../from-quarks-to-new-particles/index.html"><span class="ymg-sn">6</span>New Particles</a></li></ul></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="index.html" title="Section 8: Dark Matter" aria-current="true">Dark Matter</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li>
+<li class="ymg-tab"><a class="ymg-tablink" href="../thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li>
+</ul></nav>
+<div class="ymg-page">
+<aside class="ymg-side" aria-label="Dark Matter articles">
+<h2 class="ymg-heading"><span class="ymg-sectionlink">Section 8: Dark Matter</span></h2>
+<ol class="ymg-articles">
+<li class="ymg-item"><span class="ymg-number">8.0</span><a class="ymg-title" href="index.html">Overview</a></li>
+<li class="ymg-item"><span class="ymg-number">8.0a</span><a class="ymg-title" href="wave-and-receiver.html">Wave and receiver</a></li>
+<li class="ymg-item"><span class="ymg-number">8.0b</span><a class="ymg-title" href="../dark-matter/interference.html">When dark waves interfere</a></li>
+<li class="ymg-item"><span class="ymg-number">8.0c</span><a class="ymg-title" href="gravity-and-return.html">Gravity and return</a></li>
+<li class="ymg-item"><span class="ymg-number">8.0d</span><a class="ymg-title" href="energy-to-star.html">From wave energy to a star</a></li>
+<li class="ymg-item" aria-current="page"><span class="ymg-number">8.0e</span><a class="ymg-title" href="waves-that-stay.html" aria-current="page">A dark wave that stays</a></li>
+<li class="ymg-item"><span class="ymg-number">8.1</span><a class="ymg-title" href="bare-wave-specification.html">Numerical specification</a></li>
+<li class="ymg-item"><span class="ymg-number">8.2</span><a class="ymg-title" href="bare-wave-derivation.html">Derivation</a></li>
+<li class="ymg-item"><span class="ymg-number">8.3</span><a class="ymg-title" href="bare-wave-proof-chain.html">Lean proof chain</a></li>
+</ol><details class="ymg-view" open><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Math</summary><ol class="ymg-articles">
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.0</span><a class="ymg-title" href="../lean-proofs/dark-matter-math-overview.html">Overview</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="../lean-proofs/dark-matter.html">Dark Matter</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="../lean-proofs/observation.html">Observation</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="../lean-proofs/observation-dark-16d-lean.html">ObservationDark16D.lean</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="../lean-proofs/dark-matter-premises.html">Premises</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="../lean-proofs/dark-matter-ai-review.html">AI review</a></li>
+</ol></details>
+<details class="ymg-view"><summary class="dm-draft" title="These pages are still draft. They will be edited or deleted">Narrative</summary><ol class="ymg-articles">
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.0</span><a class="ymg-title" href="dark-matter-overview.html">What crossed the Bullet Cluster?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.1</span><a class="ymg-title" href="../dark-matter/dark-matter.html">Curvature with no “what”</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.2</span><a class="ymg-title" href="../dark-frequencies/dark-frequencies.html">Can a frequency be dark?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.3</span><a class="ymg-title" href="../toy-example/toy-example.html">The unit-ring experiment</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.4</span><a class="ymg-title" href="../what-a-photon-is/what-a-photon-is.html">Can a photon ride on a dark wave?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5</span><a class="ymg-title" href="../dark-matter-inertia/dark-matter-inertia.html">How can a wave with no “what” have mass?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.5a</span><a class="ymg-title" href="../dark-matter-restoring-force/dark-matter-restoring-force.html">Can a wave supply its own restoring force?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.6</span><a class="ymg-title" href="../dark-matter-source/dark-matter-source.html">Can curvature sustain itself?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.7</span><a class="ymg-title" href="../dark-matter-sits-still/dark-matter-sits-still.html">When does a dark wave clump?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.8</span><a class="ymg-title" href="../bullet-cluster/bullet-cluster.html">Two circles in the Bullet Cluster</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.9</span><a class="ymg-title" href="../dark-matter-abundance/dark-matter-abundance.html">How much dark matter could there be?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">8.10</span><a class="ymg-title" href="../dark-matter-admissible/dark-matter-admissible.html">Does a dark wave change the Yang–Mills gap?</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../waves-that-fit/waves-that-fit.html">Waves that fit</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../three-resonant-frequencies/three-resonant-frequencies.html">Three resonant frequencies</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../paths-through-where-and-when/paths-through-where-and-when.html">A return through space and time</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../quantum-tunnelling/quantum-tunnelling.html">Quantum tunnelling</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../black-body-radiation/black-body-radiation.html">Black body radiation</a></li>
+<li class="ymg-item dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="ymg-number">More</span><a class="ymg-title" href="../larger-internal-space/larger-internal-space.html">A larger internal space</a></li>
+</ol></details><script>/* msg_2350, msg_2354: Math open, Narrative closed; a group you open or close stays so from page to page */(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-6-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script></aside>
+<div class="ymg-story">
+<!--ymg:end--><main class="page dm28" data-page="supplement">
+<header class="cover"><div class="eyebrow">Dark matter &nbsp; / &nbsp; 8.0 &nbsp; · &nbsp; A dark wave that stays</div><h1>A dark wave that stays with its galaxy</h1><p class="sub">What holds it, what sets its rest frequency, and the orbit speeds it gives.</p><div class="meta"><span>Geometry, Granularity and Collapse</span><span>29 December 2026</span></div></header><nav class="crossnav" aria-label="Reading paths"><a href="index.html">← Overview</a><a href="wave-and-receiver.html">Wave and receiver</a><a href="gravity-and-return.html">Gravity and return</a><a href="energy-to-star.html">From wave energy to a star</a></nav><nav class="microbar" aria-label="On this page"><a href="#s1">What a galaxy can hold</a><a href="#s2">Rest frequency</a><a href="#s3">Held waves</a><a href="#s4">NGC 3198</a><a href="#s5">147 galaxies</a><a href="#s6">Amount</a><a href="#s7">What carries each step</a><a href="#s8">Tests</a></nav>
+<article><p><strong>The dark waves that stay with a galaxy are the slow ones.</strong> Each is a standing wave in M<sup>3,1</sup> with a rest frequency ω₀, held by the galaxy’s own gravity. It loses nothing at each crossing, so it stays as long as the galaxy does.</p>
+<p>In NGC 3198 these waves give the measured orbit speeds from 2 to 44 kpc within 3.8 km/s rms, on speeds near 150 km/s. The amount of dark wave was set without using the galaxy’s speeds. The same calculation for 147 galaxies, with no number chosen for any of them, puts 77% of 2,696 measured speeds within 20%.</p>
+<p>The <a href="index.html">set C = A ∖ B</a> stays exactly as it is. A dark wave with no rest frequency is in the set too. It crosses a galaxy and leaves.</p>
+<table class="datum steps"><caption>What dark matter has to do</caption><thead><tr><th scope="col">What is seen</th><th scope="col">The slow dark wave</th></tr></thead><tbody>
+<tr><th scope="row">It stays around galaxies for billions of years</th><td>Held standing waves (§§1, 3)</td></tr>
+<tr><th scope="row">Orbit speeds stay level far out</th><td>Calculated for NGC 3198 and 146 other galaxies (§§4, 5)</td></tr>
+<tr><th scope="row">About five times as much as visible matter</th><td>One measured amount, put in once as the starting displacement (§6)</td></tr>
+<tr><th scope="row">It passes through in the Bullet Cluster</th><td>Held waves go with their galaxies. The gas is stopped (§6)</td></tr>
+<tr><th scope="row">It is slow enough for galaxies to form</th><td>Ripples longer than about 4 pc grow like cold matter (§6)</td></tr></tbody></table>
+<h2 id="s1">1. Which dark waves can a galaxy hold?</h2>
+<p>Take a uniform dark wave q, with all twelve internal slopes zero. Let f be the local clock rate in observer K’s time, with f = 1 far from the galaxy. The <a href="gravity-and-return.html">energy per volume</a>, with the rest frequency ω₀ of <a href="../dark-matter-inertia/dark-matter-inertia.html">8.5</a> inside the half-sum, is</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mi>K</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo stretchy="true" fence="true">[</mo><mrow><mfrac><mrow><mo stretchy="false" lspace="0" rspace="0">|</mo><msub><mo>∂</mo><mi>t</mi></msub><mi>q</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></mrow><mrow><mi>f</mi></mrow></mfrac><mo>+</mo><mi>f</mi><msup><mi>C</mi><mn>2</mn></msup><mo stretchy="false">‖</mo><msub><mo>∇</mo><mi>h</mi></msub><mi>q</mi><msup><mo stretchy="false">‖</mo><mn>2</mn></msup><mo>+</mo><mi>f</mi><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo stretchy="false" lspace="0" rspace="0">|</mo><mi>q</mi><msup><mo stretchy="false" lspace="0" rspace="0">|</mo><mn>2</mn></msup></mrow><mo stretchy="true" fence="true">]</mo></mrow><mo>.</mo></mrow><annotation encoding="application/x-tex">e_K=\frac12\left[\frac{|\partial_t q|^2}{f}+fC^2\|\nabla_h q\|^2+f\omega_0^2|q|^2\right].</annotation></semantics></math></span></div>
+<p>Rulers stretch by 1/f (<a href="../tensors/relativity-from-schrodinger.html">10.2h</a>), so the physical slope is f∇q and the physical volume is d³x/f³. Put both in and vary q.</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>f</mi><mn>4</mn></msup></mrow></mfrac><mspace width=".17em"/><msubsup><mo>∂</mo><mi>t</mi><mn>2</mn></msubsup><mi>q</mi><mo>=</mo><msup><mi>C</mi><mn>2</mn></msup><msup><mo>∇</mo><mn>2</mn></msup><mi>q</mi><mo>−</mo><mfrac><mrow><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><msup><mi>f</mi><mn>2</mn></msup></mrow></mfrac><mspace width=".17em"/><mi>q</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\frac{1}{f^4}\,\partial_t^2 q=C^2\nabla^2 q-\frac{\omega_0^2}{f^2}\,q .</annotation></semantics></math></span></div>
+<p>For one frequency ω this is</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mo>∇</mo><mn>2</mn></msup><mi>q</mi><mo>+</mo><msup><mi>K</mi><mn>2</mn></msup><mi>q</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\nabla^2 q+K^2 q=0,</annotation></semantics></math></span>
+<span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>C</mi><mn>2</mn></msup><msup><mi>K</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><msup><mi>ω</mi><mn>2</mn></msup></mrow><mrow><msup><mi>f</mi><mn>4</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow><mrow><msup><mi>f</mi><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">C^2K^2=\frac{\omega^2}{f^4}-\frac{\omega_0^2}{f^2}.</annotation></semantics></math></span></div>
+<p>Far from the galaxy f goes to 1 and C²K² goes to ω² − ω₀². There are two cases.</p>
+<p><strong>No rest frequency, ω₀ = 0.</strong> K² is positive everywhere. Far out q falls as 1/r, so every shell of the same thickness holds the same energy, without end. A finite amount of this wave can’t stand still around a galaxy, however strong the gravity. It leaves at speed C.</p>
+<p><strong>A rest frequency, and ω below it.</strong> Far out the wave dies away.</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>→</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>κ</mi><mi>r</mi></mrow></msup></mrow><mrow><mi>r</mi></mrow></mfrac><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">q\to\frac{e^{-\kappa r}}{r},</annotation></semantics></math></span>
+<span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>C</mi><mn>2</mn></msup><msup><mi>κ</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn><mo>.</mo></mrow><annotation encoding="application/x-tex">C^2\kappa^2=\omega_0^2-\omega^2&gt;0 .</annotation></semantics></math></span></div>
+<p>The energy is finite, and none of it crosses a distant sphere. The wave is held.</p>
+<p><strong>A dark wave stays with a galaxy exactly when ω &lt; ω₀.</strong> It needs a rest frequency.</p>
+<p>The numbers agree. Turning a part that moves at C through a circle of radius r takes an acceleration C²/r. The stars there show V²/r. For <span class="nb">V = 150 km/s</span> the ratio (C/V)² is 4.0 million. The <a href="gravity-and-return.html">20% example</a> shows that a return is possible. Staying is decided by ω₀.</p>
+<h2 id="s2">2. What sets the rest frequency?</h2>
+<p><strong>The twelve internal directions can’t.</strong> The turns of U(1) × SU(2) × SU(3) take any internal point to any other. A pattern that no turn changes is therefore the same at every internal point. Any other pattern changes under some turn of charge, spin or color, and that gives it internal frequencies an observation can use. So a dark wave is uniform there, and its internal frequency is zero.</p>
+<p><strong>The overlap in M<sup>3,1</sup> does.</strong> Two neighboring places whose squared readings differ cost energy ½g(a² − b²)². Write a = q + s and b = q − s, where s is a fast fluctuation. Then</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>g</mi><mspace width=".17em"/><mo stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>g</mi><mspace width=".17em"/><mo stretchy="false">(</mo><mn>4</mn><mi>q</mi><mi>s</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>8</mn><mi>g</mi><mspace width=".17em"/><msup><mi>s</mi><mn>2</mn></msup><msup><mi>q</mi><mn>2</mn></msup><mo>.</mo></mrow><annotation encoding="application/x-tex">\tfrac12 g\,(a^2-b^2)^2=\tfrac12 g\,(4qs)^2=8g\,s^2q^2 .</annotation></semantics></math></span></div>
+<p>This is a spring on q. A background of fast fluctuation with energy e per volume gives the slow wave the rest frequency proved in <a href="../dark-matter-restoring-force/dark-matter-restoring-force.html">8.5a</a>:</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><mn>4</mn><mi>g</mi><mi>e</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">\omega_0^2=4ge .</annotation></semantics></math></span></div>
+<p><strong>Gravity tells us which fast fluctuation.</strong> Let e be the energy per volume measured with the rulers and clock at each place. The local clock reads ω₀ = 2√(ge), and K reads fω₀. A slow packet released at rest near <span class="nb">f = 1</span> moves with</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>C</mi><mn>2</mn></msup><mo>∇</mo><mi mathvariant="normal">ln</mi><mo>&#x2061;</mo><mo stretchy="false">(</mo><mi>f</mi><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msup><mi>C</mi><mn>2</mn></msup><mo>∇</mo><mi mathvariant="normal">ln</mi><mo>&#x2061;</mo><mspace width=".17em"/><mi>f</mi><mo>−</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>C</mi><mn>2</mn></msup><mo>∇</mo><mi mathvariant="normal">ln</mi><mo>&#x2061;</mo><mspace width=".17em"/><mi>e</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">a=-C^2\nabla\ln(f\omega_0)=-C^2\nabla\ln f-\tfrac12 C^2\nabla\ln e .</annotation></semantics></math></span></div>
+<p>Suppose the fluctuation were made of free waves arriving from far away. In a galaxy their mean q² rises as 1/f². Their local rates, squared, add another 1/f².</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>e</mi><mo>=</mo><mfrac><mrow><msub><mi>e</mi><mo>∞</mo></msub></mrow><mrow><msup><mi>f</mi><mn>4</mn></msup></mrow></mfrac><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mi>a</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">+</mo><msup><mi>C</mi><mn>2</mn></msup><mo>∇</mo><mi mathvariant="normal">ln</mi><mo>&#x2061;</mo><mspace width=".17em"/><mi>f</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">e=\frac{e_\infty}{f^4}\quad\Rightarrow\quad a=+C^2\nabla\ln f .</annotation></semantics></math></span></div>
+<p>The dark wave would be pushed out exactly as hard as a star falls in. The Sagittarius dwarf galaxy’s two star streams show that dark and visible matter fall together, <a href="https://arxiv.org/abs/astro-ph/0606566">to within 10%</a>. So the fluctuation isn’t passing through. It belongs to every place.</p>
+<p class="result-line" id="grain-premise"><strong>Premise, carried by Granularity.</strong> The fast fluctuation that supplies the spring is part of the grain. Every place has the same e by its own rulers and clock.</p>
+<p>Then ∇e = 0, ω₀ is one constant, and the dark wave falls with <span class="nb">a = −C²∇ln f</span>. That is the acceleration of a star in <a href="../tensors/relativity-from-schrodinger.html#s4">10.2h, step 4</a>.</p>
+<p><strong>The value of ω₀ is measured.</strong> The stars in the smallest galaxies would be shaken apart by a wave with too low a rest frequency. If the slow wave is all of the dark matter, <a href="https://arxiv.org/abs/2203.05750">they require</a></p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ℏ</mi><msub><mi>ω</mi><mn>0</mn></msub><mo>&gt;</mo><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow></msup><mspace width=".3em"/><mi mathvariant="normal">eV</mi><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\hbar\omega_0&gt;3\times10^{-19}\ \mathrm{eV},</annotation></semantics></math></span>
+<span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>4</mn><mi>g</mi><mi>e</mi><mo>&gt;</mo><mn>2.1</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width=".3em"/><msup><mi mathvariant="normal">s</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup><mo>.</mo></mrow><annotation encoding="application/x-tex">4ge&gt;2.1\times10^{-7}\ \mathrm{s}^{-2}.</annotation></semantics></math></span></div>
+<p>That is at least one turn every 3.8 hours. If the tiny system Ursa Major III is a galaxy, <a href="https://arxiv.org/abs/2509.02781">the floor rises</a> to 8 × 10⁻¹⁸ eV. Above the floor the orbit speeds below no longer depend on ω₀.</p>
+<h2 id="s3">3. Standing waves held by a galaxy</h2>
+<p>In a galaxy 1 − f is about one part in a million. Write q as the real part of χ e<sup>−iω₀t</sup>, with χ changing slowly. The wave law becomes</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>i</mi><mspace width=".17em"/><msub><mo>∂</mo><mi>t</mi></msub><mi>χ</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mrow><msup><mi>C</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msub><mi>ω</mi><mn>0</mn></msub></mrow></mfrac><msup><mo>∇</mo><mn>2</mn></msup><mi>χ</mi><mo>+</mo><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>χ</mi><mo>.</mo></mrow><annotation encoding="application/x-tex">i\,\partial_t\chi=-\frac{C^2}{2\omega_0}\nabla^2\chi+\omega_0(f-1)\chi .</annotation></semantics></math></span></div>
+<p>Its held solutions are standing waves, one for each radial number n and angular numbers l and m.</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>χ</mi><mrow><mi>n</mi><mi>l</mi><mi>m</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>n</mi><mi>l</mi></mrow></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mspace width=".17em"/><msub><mi>Y</mi><mrow><mi>l</mi><mi>m</mi></mrow></msub><mspace width=".17em"/><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>i</mi><msub><mi>δ</mi><mrow><mi>n</mi><mi>l</mi></mrow></msub><mi>t</mi></mrow></msup><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\chi_{nlm}=R_{nl}(r)\,Y_{lm}\,e^{-i\delta_{nl}t},</annotation></semantics></math></span>
+<span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>δ</mi><mrow><mi>n</mi><mi>l</mi></mrow></msub><mo>&lt;</mo><mn>0</mn><mo>.</mo></mrow><annotation encoding="application/x-tex">\delta_{nl}&lt;0 .</annotation></semantics></math></span></div>
+<p><strong>The loss at each crossing is zero.</strong> In each of these waves the outgoing and incoming parts are equal, so no energy crosses any sphere. Each complete packet has action Nℏ and energy Nℏ(ω₀ + δ).</p>
+<p><strong>Who takes the push?</strong> The stars, the gas and the other dark waves, through the same overlap. At each turn the wave and the galaxy exchange equal and opposite momentum, and the total stays the same. The acceleration needed is V²/r, the same one a star needs at that distance.</p>
+<p><strong>Energy and position agree for these waves.</strong> <a href="energy-to-star.html#s7">8.0d</a> found that the two readings of one wave can differ. For one frequency ω the difference is</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mi>E</mi></msub><mo>−</mo><msub><mi>p</mi><mi>A</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>C</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>ω</mi><mn>2</mn></msup></mrow></mfrac><mspace width=".17em"/><msup><mo>∇</mo><mn>2</mn></msup><msub><mi>p</mi><mi>A</mi></msub><mo>.</mo></mrow><annotation encoding="application/x-tex">p_E-p_A=\frac{C^2}{4\omega^2}\,\nabla^2 p_A .</annotation></semantics></math></span></div>
+<p>At the floor for ω₀, over 1 kpc, that is one part in 10¹⁶. The amount inside a distance r is the total amount times the probability of finding the wave inside r.</p>
+<h2 id="s4">4. A real galaxy: NGC 3198</h2>
+<p>The visible matter and the dark waves add their accelerations. With ℳ(r) the dark amount inside r, a circular orbit has speed</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>V</mi><mn>2</mn></msup><mo>=</mo><msubsup><mi>V</mi><mrow><mi mathvariant="normal">gas</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mn>0.5</mn><mspace width=".17em"/><msubsup><mi>V</mi><mrow><mi mathvariant="normal">disk</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mn>0.7</mn><mspace width=".17em"/><msubsup><mi>V</mi><mrow><mi mathvariant="normal">bulge</mi></mrow><mn>2</mn></msubsup><mo>+</mo><mfrac><mrow><mi>G</mi><mi mathvariant="normal">ℳ</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mi>r</mi></mrow></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">V^2=V_{\mathrm{gas}}^2+0.5\,V_{\mathrm{disk}}^2+0.7\,V_{\mathrm{bulge}}^2+\frac{G\mathcal{M}(r)}{r}.</annotation></semantics></math></span></div>
+<p>The three visible terms are the <a href="https://doi.org/10.5281/zenodo.16284118">published SPARC values</a>. The factors 0.5 and 0.7 turn starlight into an amount of matter, in suns per solar light. They are the same for every galaxy.</p>
+<p><strong>The dark amount is set without the speeds.</strong> Matching the numbers of galaxies in the sky to the numbers of dark clouds gives <a href="https://arxiv.org/abs/1205.5807">the cloud for a galaxy with this much starlight</a>: 5.09 × 10¹¹ suns. The growth of cold clouds gives <a href="https://arxiv.org/abs/1402.7073">its profile</a>, with r<sub>s</sub> = 18.9 kpc:</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ρ</mi><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>ρ</mi><mi>s</mi></msub></mrow><mrow><mo stretchy="false">(</mo><mi>r</mi><mo>/</mo><msub><mi>r</mi><mi>s</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>/</mo><msub><mi>r</mi><mi>s</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">\rho(r)=\frac{\rho_s}{(r/r_s)(1+r/r_s)^2}.</annotation></semantics></math></span></div>
+<p>The slow wave grows by the same rule for every ripple longer than a few parsecs (<a href="../dark-matter-sits-still/dark-matter-sits-still.html#jeans">8.7</a>, and §6 below).</p>
+<p><strong>Then the cloud is built from the waves themselves.</strong> The calculation finds the held standing waves in the gravity of the visible matter and the cloud together, gives each energy its share, and adds up <span class="nb">|χ|²</span>. At a test value of 4 × 10⁻²³ eV that takes about 12.5 million standing waves. Doubling ω₀ twice, from 1 × 10⁻²³ eV, brings the speeds from 3.4 to 1.4 to 0.5 km/s from those of the smooth cloud. The real ω₀ is at least 7,500 times the last test value.</p>
+<figure class="wfig"><div class="wkey"><span><i style="background:#172c2e;border-radius:50%;width:9px;height:9px"></i>Measured</span><span><i style="background:#257de0"></i>Dark waves + visible matter</span><span><i style="background:#f47230"></i>Visible matter alone</span></div><svg viewBox="0 0 760 446" role="img" aria-label="Orbit speed against distance in NGC 3198. The measured speeds stay near 150 km/s out to 44 kpc. Visible matter alone falls to 65 km/s. Visible matter with the dark waves follows the measured speeds."><line x1="58" x2="642" y1="398.0" y2="398.0" stroke="#d9e2df"/><text x="49" y="402.5" text-anchor="end">0</text><line x1="58" x2="642" y1="337.7" y2="337.7" stroke="#d9e2df"/><text x="49" y="342.2" text-anchor="end">30</text><line x1="58" x2="642" y1="277.3" y2="277.3" stroke="#d9e2df"/><text x="49" y="281.8" text-anchor="end">60</text><line x1="58" x2="642" y1="217.0" y2="217.0" stroke="#d9e2df"/><text x="49" y="221.5" text-anchor="end">90</text><line x1="58" x2="642" y1="156.7" y2="156.7" stroke="#d9e2df"/><text x="49" y="161.2" text-anchor="end">120</text><line x1="58" x2="642" y1="96.3" y2="96.3" stroke="#d9e2df"/><text x="49" y="100.8" text-anchor="end">150</text><line x1="58" x2="642" y1="36.0" y2="36.0" stroke="#d9e2df"/><text x="49" y="40.5" text-anchor="end">180</text><text x="58.0" y="419" text-anchor="middle">0</text><text x="185.0" y="419" text-anchor="middle">10</text><text x="311.9" y="419" text-anchor="middle">20</text><text x="438.9" y="419" text-anchor="middle">30</text><text x="565.8" y="419" text-anchor="middle">40</text><text x="350.0" y="439" text-anchor="middle">Distance from the centre, kpc</text><text x="49" y="20" text-anchor="end">km/s</text><polyline fill="none" stroke="#f47230" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="62.1,308.0 66.1,293.3 70.2,285.7 74.3,280.4 78.4,278.2 82.5,279.7 86.4,274.2 90.6,271.6 94.7,271.5 98.8,264.6 102.9,254.1 106.9,243.7 110.9,233.7 115.1,226.5 119.2,219.4 123.4,213.6 127.3,208.1 131.4,203.2 135.4,198.8 139.6,195.2 143.6,194.2 147.6,195.9 160.1,202.3 172.8,207.7 185.5,209.7 198.2,209.8 211.0,210.2 236.4,216.3 262.0,227.6 288.2,235.4 312.5,239.2 338.8,244.0 363.1,248.4 389.4,251.2 415.5,253.2 439.9,256.6 466.0,260.6 490.4,262.8 516.6,263.7 542.8,264.6 567.1,265.3 593.4,264.8 617.6,267.9"/><polyline fill="none" stroke="#257de0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="62.1,301.2 66.1,277.9 70.2,260.8 74.3,246.9 78.4,236.8 82.5,230.5 86.4,220.3 90.6,212.4 94.7,206.9 98.8,197.4 102.9,185.6 106.9,174.6 110.9,163.9 115.1,155.3 119.2,147.1 123.4,140.0 127.3,133.4 131.4,127.4 135.4,121.8 139.6,116.9 143.6,114.1 147.6,113.3 160.1,111.9 172.8,110.2 185.5,106.8 198.2,102.7 211.0,99.2 236.4,96.7 262.0,98.3 288.2,98.5 312.5,97.5 338.8,97.4 363.1,97.8 389.4,97.6 415.5,97.4 439.9,98.2 466.0,99.5 490.4,100.2 516.6,100.5 542.8,101.0 567.1,101.5 593.4,101.6 617.6,103.4"/><g><title>0.32 kpc: measured 24 ± 36, with dark waves 48, visible matter alone 45 km/s</title><line x1="62.1" x2="62.1" y1="398.0" y2="276.7" stroke="#172c2e" stroke-width="1.2"/><circle cx="62.1" cy="348.9" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>0.64 kpc: measured 43 ± 16, with dark waves 60, visible matter alone 52 km/s</title><line x1="66.1" x2="66.1" y1="343.7" y2="278.1" stroke="#172c2e" stroke-width="1.2"/><circle cx="66.1" cy="310.9" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>0.96 kpc: measured 46 ± 16, with dark waves 68, visible matter alone 56 km/s</title><line x1="70.2" x2="70.2" y1="338.9" y2="274.1" stroke="#172c2e" stroke-width="1.2"/><circle cx="70.2" cy="306.5" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>1.28 kpc: measured 58 ± 15, with dark waves 75, visible matter alone 58 km/s</title><line x1="74.3" x2="74.3" y1="311.3" y2="249.4" stroke="#172c2e" stroke-width="1.2"/><circle cx="74.3" cy="280.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>1.61 kpc: measured 69 ± 8, with dark waves 80, visible matter alone 60 km/s</title><line x1="78.4" x2="78.4" y1="274.9" y2="244.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="78.4" cy="259.6" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>1.93 kpc: measured 77 ± 10, with dark waves 83, visible matter alone 59 km/s</title><line x1="82.5" x2="82.5" y1="264.1" y2="222.6" stroke="#172c2e" stroke-width="1.2"/><circle cx="82.5" cy="243.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>2.24 kpc: measured 82 ± 8, with dark waves 88, visible matter alone 62 km/s</title><line x1="86.4" x2="86.4" y1="249.4" y2="216.8" stroke="#172c2e" stroke-width="1.2"/><circle cx="86.4" cy="233.1" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>2.57 kpc: measured 87 ± 8, with dark waves 92, visible matter alone 63 km/s</title><line x1="90.6" x2="90.6" y1="238.5" y2="207.9" stroke="#172c2e" stroke-width="1.2"/><circle cx="90.6" cy="223.2" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>2.89 kpc: measured 98 ± 3, with dark waves 95, visible matter alone 63 km/s</title><line x1="94.7" x2="94.7" y1="207.8" y2="195.6" stroke="#172c2e" stroke-width="1.2"/><circle cx="94.7" cy="201.7" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>3.21 kpc: measured 100 ± 5, with dark waves 100, visible matter alone 66 km/s</title><line x1="98.8" x2="98.8" y1="207.6" y2="186.2" stroke="#172c2e" stroke-width="1.2"/><circle cx="98.8" cy="196.9" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>3.54 kpc: measured 107 ± 8, with dark waves 106, visible matter alone 72 km/s</title><line x1="102.9" x2="102.9" y1="197.9" y2="167.7" stroke="#172c2e" stroke-width="1.2"/><circle cx="102.9" cy="182.8" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>3.85 kpc: measured 113 ± 7, with dark waves 111, visible matter alone 77 km/s</title><line x1="106.9" x2="106.9" y1="185.5" y2="156.0" stroke="#172c2e" stroke-width="1.2"/><circle cx="106.9" cy="170.7" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>4.17 kpc: measured 117 ± 5, with dark waves 116, visible matter alone 82 km/s</title><line x1="110.9" x2="110.9" y1="173.2" y2="152.2" stroke="#172c2e" stroke-width="1.2"/><circle cx="110.9" cy="162.7" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>4.5 kpc: measured 119 ± 6, with dark waves 121, visible matter alone 85 km/s</title><line x1="115.1" x2="115.1" y1="170.1" y2="147.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="115.1" cy="158.7" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>4.82 kpc: measured 127 ± 5, with dark waves 125, visible matter alone 89 km/s</title><line x1="119.2" x2="119.2" y1="153.4" y2="131.7" stroke="#172c2e" stroke-width="1.2"/><circle cx="119.2" cy="142.6" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>5.15 kpc: measured 132 ± 4, with dark waves 128, visible matter alone 92 km/s</title><line x1="123.4" x2="123.4" y1="141.3" y2="123.8" stroke="#172c2e" stroke-width="1.2"/><circle cx="123.4" cy="132.5" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>5.46 kpc: measured 134 ± 2, with dark waves 132, visible matter alone 94 km/s</title><line x1="127.3" x2="127.3" y1="133.3" y2="123.8" stroke="#172c2e" stroke-width="1.2"/><circle cx="127.3" cy="128.5" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>5.78 kpc: measured 137 ± 1, with dark waves 135, visible matter alone 97 km/s</title><line x1="131.4" x2="131.4" y1="124.3" y2="120.7" stroke="#172c2e" stroke-width="1.2"/><circle cx="131.4" cy="122.5" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>6.1 kpc: measured 140 ± 3, with dark waves 137, visible matter alone 99 km/s</title><line x1="135.4" x2="135.4" y1="122.2" y2="110.7" stroke="#172c2e" stroke-width="1.2"/><circle cx="135.4" cy="116.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>6.43 kpc: measured 142 ± 1, with dark waves 140, visible matter alone 101 km/s</title><line x1="139.6" x2="139.6" y1="114.2" y2="110.7" stroke="#172c2e" stroke-width="1.2"/><circle cx="139.6" cy="112.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>6.74 kpc: measured 144 ± 1, with dark waves 141, visible matter alone 101 km/s</title><line x1="143.6" x2="143.6" y1="110.9" y2="105.9" stroke="#172c2e" stroke-width="1.2"/><circle cx="143.6" cy="108.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>7.06 kpc: measured 146 ± 2, with dark waves 142, visible matter alone 100 km/s</title><line x1="147.6" x2="147.6" y1="107.5" y2="101.2" stroke="#172c2e" stroke-width="1.2"/><circle cx="147.6" cy="104.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>8.04 kpc: measured 147 ± 3, with dark waves 142, visible matter alone 97 km/s</title><line x1="160.1" x2="160.1" y1="108.4" y2="96.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="160.1" cy="102.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>9.04 kpc: measured 148 ± 3, with dark waves 143, visible matter alone 95 km/s</title><line x1="172.8" x2="172.8" y1="106.4" y2="94.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="172.8" cy="100.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>10.04 kpc: measured 152 ± 2, with dark waves 145, visible matter alone 94 km/s</title><line x1="185.5" x2="185.5" y1="96.3" y2="88.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="185.5" cy="92.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>11.04 kpc: measured 155 ± 2, with dark waves 147, visible matter alone 94 km/s</title><line x1="198.2" x2="198.2" y1="90.3" y2="82.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="198.2" cy="86.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>12.05 kpc: measured 156 ± 2, with dark waves 149, visible matter alone 93 km/s</title><line x1="211.0" x2="211.0" y1="88.3" y2="80.2" stroke="#172c2e" stroke-width="1.2"/><circle cx="211.0" cy="84.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>14.05 kpc: measured 157 ± 2, with dark waves 150, visible matter alone 90 km/s</title><line x1="236.4" x2="236.4" y1="86.3" y2="78.2" stroke="#172c2e" stroke-width="1.2"/><circle cx="236.4" cy="82.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>16.07 kpc: measured 153 ± 2, with dark waves 149, visible matter alone 85 km/s</title><line x1="262.0" x2="262.0" y1="94.3" y2="86.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="262.0" cy="90.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>18.13 kpc: measured 153 ± 2, with dark waves 149, visible matter alone 81 km/s</title><line x1="288.2" x2="288.2" y1="94.3" y2="86.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="288.2" cy="90.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>20.05 kpc: measured 154 ± 2, with dark waves 149, visible matter alone 79 km/s</title><line x1="312.5" x2="312.5" y1="92.3" y2="84.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="312.5" cy="88.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>22.12 kpc: measured 153 ± 2, with dark waves 149, visible matter alone 77 km/s</title><line x1="338.8" x2="338.8" y1="94.3" y2="86.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="338.8" cy="90.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>24.03 kpc: measured 150 ± 2, with dark waves 149, visible matter alone 74 km/s</title><line x1="363.1" x2="363.1" y1="100.4" y2="92.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="363.1" cy="96.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>26.1 kpc: measured 149 ± 2, with dark waves 149, visible matter alone 73 km/s</title><line x1="389.4" x2="389.4" y1="102.4" y2="94.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="389.4" cy="98.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>28.16 kpc: measured 148 ± 2, with dark waves 149, visible matter alone 72 km/s</title><line x1="415.5" x2="415.5" y1="104.4" y2="96.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="415.5" cy="100.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>30.08 kpc: measured 146 ± 2, with dark waves 149, visible matter alone 70 km/s</title><line x1="439.9" x2="439.9" y1="108.4" y2="100.4" stroke="#172c2e" stroke-width="1.2"/><circle cx="439.9" cy="104.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>32.14 kpc: measured 147 ± 2, with dark waves 148, visible matter alone 68 km/s</title><line x1="466.0" x2="466.0" y1="106.4" y2="98.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="466.0" cy="102.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>34.06 kpc: measured 148 ± 2, with dark waves 148, visible matter alone 67 km/s</title><line x1="490.4" x2="490.4" y1="104.4" y2="96.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="490.4" cy="100.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>36.12 kpc: measured 148 ± 2, with dark waves 148, visible matter alone 67 km/s</title><line x1="516.6" x2="516.6" y1="104.4" y2="96.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="516.6" cy="100.4" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>38.19 kpc: measured 149 ± 2, with dark waves 148, visible matter alone 66 km/s</title><line x1="542.8" x2="542.8" y1="102.4" y2="94.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="542.8" cy="98.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>40.1 kpc: measured 150 ± 2, with dark waves 147, visible matter alone 66 km/s</title><line x1="567.1" x2="567.1" y1="100.4" y2="92.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="567.1" cy="96.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>42.17 kpc: measured 150 ± 3, with dark waves 147, visible matter alone 66 km/s</title><line x1="593.4" x2="593.4" y1="102.4" y2="90.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="593.4" cy="96.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><g><title>44.08 kpc: measured 149 ± 3, with dark waves 146, visible matter alone 65 km/s</title><line x1="617.6" x2="617.6" y1="104.4" y2="92.3" stroke="#172c2e" stroke-width="1.2"/><circle cx="617.6" cy="98.3" r="4" fill="#172c2e" stroke="#fdfcf8" stroke-width="1.5"/></g><text x="630" y="90" class="nm">Measured</text><text x="630" y="117" class="nm">Dark waves</text><text x="630" y="133" class="nm">+ visible</text><text x="630" y="273" class="nm">Visible alone</text></svg><figcaption>Orbit speeds in NGC 3198. Point at a dot to read its values.</figcaption></figure>
+<table class="datum"><caption>Orbit speeds in km/s</caption><thead><tr><th scope="col">Distance, kpc</th><th scope="col">Measured</th><th scope="col">Visible alone</th><th scope="col">Dark waves + visible</th></tr></thead><tbody><tr><th scope="row">2.2</th><td>82 ± 8</td><td>62</td><td>88</td></tr><tr><th scope="row">4.2</th><td>117 ± 5</td><td>82</td><td>116</td></tr><tr><th scope="row">6.1</th><td>140 ± 3</td><td>99</td><td>137</td></tr><tr><th scope="row">8.0</th><td>147 ± 3</td><td>97</td><td>142</td></tr><tr><th scope="row">10.0</th><td>152 ± 2</td><td>94</td><td>145</td></tr><tr><th scope="row">14.1</th><td>157 ± 2</td><td>90</td><td>150</td></tr><tr><th scope="row">20.1</th><td>154 ± 2</td><td>79</td><td>149</td></tr><tr><th scope="row">30.1</th><td>146 ± 2</td><td>70</td><td>149</td></tr><tr><th scope="row">40.1</th><td>150 ± 2</td><td>66</td><td>147</td></tr><tr><th scope="row">44.1</th><td>149 ± 3</td><td>65</td><td>146</td></tr></tbody></table>
+<p>Beyond 2 kpc the difference is 3.8 km/s rms over 37 points, and 8.2 km/s at most. The speeds stay level because the cloud’s amount keeps growing with distance. Inside 44 kpc the measured speeds need 5.5 times as much dark amount as visible.</p>
+<p>As a check, choose the cloud from the speeds instead. The best cloud has 4.7 × 10¹¹ suns, within 9% of the amount set beforehand.</p>
+<h2 id="s5">5. The same calculation for 147 galaxies</h2>
+<p>These are the SPARC galaxies with good data that are tilted at least 30° to our view, at every point whose speed is known to better than 10%. Nothing is chosen for any galaxy.</p>
+<figure class="wfig"><svg viewBox="0 0 620 560" role="img" aria-label="Calculated against measured orbit speed at the outermost measured point of 147 galaxies, from 20 to 330 km/s. Most points lie along the line of equal speeds. The fastest galaxies lie above it."><line x1="62" x2="604" y1="463.1" y2="463.1" stroke="#d9e2df"/><line y1="16" y2="508" x1="111.4" x2="111.4" stroke="#d9e2df"/><text x="53" y="467.6" text-anchor="end">20</text><text x="111.4" y="529" text-anchor="middle">20</text><line x1="62" x2="604" y1="347.9" y2="347.9" stroke="#d9e2df"/><line y1="16" y2="508" x1="238.4" x2="238.4" stroke="#d9e2df"/><text x="53" y="352.4" text-anchor="end">50</text><text x="238.4" y="529" text-anchor="middle">50</text><line x1="62" x2="604" y1="260.7" y2="260.7" stroke="#d9e2df"/><line y1="16" y2="508" x1="334.4" x2="334.4" stroke="#d9e2df"/><text x="53" y="265.2" text-anchor="end">100</text><text x="334.4" y="529" text-anchor="middle">100</text><line x1="62" x2="604" y1="173.6" y2="173.6" stroke="#d9e2df"/><line y1="16" y2="508" x1="430.4" x2="430.4" stroke="#d9e2df"/><text x="53" y="178.1" text-anchor="end">200</text><text x="430.4" y="529" text-anchor="middle">200</text><line x1="62" x2="604" y1="58.3" y2="58.3" stroke="#d9e2df"/><line y1="16" y2="508" x1="557.4" x2="557.4" stroke="#d9e2df"/><text x="53" y="62.8" text-anchor="end">500</text><text x="557.4" y="529" text-anchor="middle">500</text><line x1="62.0" y1="508.0" x2="604.0" y2="16.0" stroke="#4b6162" stroke-width="1.5" stroke-dasharray="6 4"/><text x="573.1" y="66.1" text-anchor="middle" class="nm">Equal</text><circle cx="112.1" cy="374.4" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>CamB: measured 20, calculated 40 km/s</title></circle><circle cx="182.9" cy="356.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>D512-2: measured 34, calculated 47 km/s</title></circle><circle cx="142.3" cy="368.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>D564-8: measured 25, calculated 43 km/s</title></circle><circle cx="257.2" cy="325.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>D631-7: measured 57, calculated 60 km/s</title></circle><circle cx="227.7" cy="348.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>DDO064: measured 46, calculated 50 km/s</title></circle><circle cx="225.3" cy="345.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>DDO154: measured 46, calculated 51 km/s</title></circle><circle cx="277.0" cy="299.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>DDO161: measured 66, calculated 74 km/s</title></circle><circle cx="243.8" cy="329.4" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>DDO168: measured 52, calculated 58 km/s</title></circle><circle cx="268.6" cy="301.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>DDO170: measured 62, calculated 72 km/s</title></circle><circle cx="414.3" cy="198.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>ESO079-G014: measured 178, calculated 165 km/s</title></circle><circle cx="350.1" cy="265.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>ESO116-G012: measured 112, calculated 96 km/s</title></circle><circle cx="270.6" cy="349.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>ESO444-G084: measured 63, calculated 49 km/s</title></circle><circle cx="492.0" cy="86.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>ESO563-G021: measured 312, calculated 399 km/s</title></circle><circle cx="308.8" cy="301.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F565-V2: measured 83, calculated 72 km/s</title></circle><circle cx="356.2" cy="249.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F568-3: measured 117, calculated 110 km/s</title></circle><circle cx="350.1" cy="286.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F568-V1: measured 112, calculated 82 km/s</title></circle><circle cx="384.9" cy="252.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F571-8: measured 144, calculated 107 km/s</title></circle><circle cx="310.1" cy="279.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F571-V1: measured 84, calculated 86 km/s</title></circle><circle cx="334.0" cy="257.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F574-1: measured 100, calculated 102 km/s</title></circle><circle cx="314.9" cy="282.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F583-1: measured 87, calculated 84 km/s</title></circle><circle cx="284.8" cy="291.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>F583-4: measured 70, calculated 78 km/s</title></circle><circle cx="279.1" cy="292.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>IC2574: measured 67, calculated 78 km/s</title></circle><circle cx="459.7" cy="127.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>IC4202: measured 247, calculated 288 km/s</title></circle><circle cx="185.7" cy="349.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>KK98-251: measured 34, calculated 49 km/s</title></circle><circle cx="347.6" cy="272.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0024: measured 110, calculated 91 km/s</title></circle><circle cx="314.3" cy="260.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0055: measured 86, calculated 100 km/s</title></circle><circle cx="320.4" cy="277.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0100: measured 90, calculated 88 km/s</title></circle><circle cx="343.8" cy="253.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0247: measured 107, calculated 106 km/s</title></circle><circle cx="403.8" cy="184.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0289: measured 165, calculated 183 km/s</title></circle><circle cx="327.0" cy="276.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0300: measured 95, calculated 88 km/s</title></circle><circle cx="441.1" cy="76.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0801: measured 216, calculated 431 km/s</title></circle><circle cx="435.9" cy="148.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC0891: measured 208, calculated 244 km/s</title></circle><circle cx="353.8" cy="254.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC1003: measured 115, calculated 105 km/s</title></circle><circle cx="399.5" cy="181.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC1090: measured 160, calculated 187 km/s</title></circle><circle cx="374.9" cy="244.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2403: measured 134, calculated 114 km/s</title></circle><circle cx="391.5" cy="180.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2683: measured 151, calculated 189 km/s</title></circle><circle cx="483.8" cy="110.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2841: measured 294, calculated 330 km/s</title></circle><circle cx="415.8" cy="179.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2903: measured 180, calculated 190 km/s</title></circle><circle cx="314.3" cy="303.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2915: measured 86, calculated 71 km/s</title></circle><circle cx="448.0" cy="89.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2955: measured 227, calculated 391 km/s</title></circle><circle cx="312.4" cy="287.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2976: measured 85, calculated 81 km/s</title></circle><circle cx="432.5" cy="132.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC2998: measured 203, calculated 278 km/s</title></circle><circle cx="279.5" cy="324.4" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3109: measured 67, calculated 60 km/s</title></circle><circle cx="389.6" cy="210.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3198: measured 149, calculated 149 km/s</title></circle><circle cx="434.5" cy="177.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3521: measured 206, calculated 194 km/s</title></circle><circle cx="405.4" cy="185.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3726: measured 167, calculated 182 km/s</title></circle><circle cx="242.7" cy="354.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3741: measured 52, calculated 48 km/s</title></circle><circle cx="351.3" cy="235.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3769: measured 113, calculated 123 km/s</title></circle><circle cx="407.1" cy="179.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3877: measured 169, calculated 192 km/s</title></circle><circle cx="405.4" cy="193.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3893: measured 167, calculated 171 km/s</title></circle><circle cx="378.0" cy="227.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3917: measured 137, calculated 131 km/s</title></circle><circle cx="403.8" cy="203.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3949: measured 165, calculated 157 km/s</title></circle><circle cx="440.5" cy="146.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3953: measured 215, calculated 247 km/s</title></circle><circle cx="374.9" cy="239.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3972: measured 134, calculated 118 km/s</title></circle><circle cx="454.0" cy="104.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC3992: measured 237, calculated 345 km/s</title></circle><circle cx="361.9" cy="234.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4010: measured 122, calculated 123 km/s</title></circle><circle cx="407.9" cy="180.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4013: measured 170, calculated 189 km/s</title></circle><circle cx="393.3" cy="176.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4051: measured 153, calculated 195 km/s</title></circle><circle cx="192.9" cy="350.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4068: measured 36, calculated 49 km/s</title></circle><circle cx="377.0" cy="222.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4085: measured 136, calculated 135 km/s</title></circle><circle cx="411.1" cy="162.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4088: measured 174, calculated 219 km/s</title></circle><circle cx="398.6" cy="194.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4100: measured 159, calculated 169 km/s</title></circle><circle cx="385.9" cy="207.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4138: measured 145, calculated 153 km/s</title></circle><circle cx="419.6" cy="162.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4157: measured 185, calculated 219 km/s</title></circle><circle cx="350.1" cy="244.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4183: measured 112, calculated 114 km/s</title></circle><circle cx="414.3" cy="172.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4217: measured 178, calculated 201 km/s</title></circle><circle cx="358.5" cy="225.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC4559: measured 119, calculated 132 km/s</title></circle><circle cx="469.4" cy="134.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC5005: measured 265, calculated 274 km/s</title></circle><circle cx="427.6" cy="155.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC5033: measured 196, calculated 231 km/s</title></circle><circle cx="409.5" cy="130.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC5055: measured 172, calculated 281 km/s</title></circle><circle cx="439.2" cy="80.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC5371: measured 213, calculated 420 km/s</title></circle><circle cx="318.9" cy="272.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC5585: measured 89, calculated 91 km/s</title></circle><circle cx="439.8" cy="119.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC5907: measured 214, calculated 307 km/s</title></circle><circle cx="479.5" cy="114.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC5985: measured 285, calculated 321 km/s</title></circle><circle cx="392.4" cy="216.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC6015: measured 152, calculated 142 km/s</title></circle><circle cx="459.1" cy="78.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC6195: measured 246, calculated 426 km/s</title></circle><circle cx="353.8" cy="244.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC6503: measured 115, calculated 114 km/s</title></circle><circle cx="456.8" cy="100.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC6674: measured 242, calculated 358 km/s</title></circle><circle cx="228.9" cy="411.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC6789: measured 47, calculated 30 km/s</title></circle><circle cx="399.5" cy="189.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC6946: measured 160, calculated 177 km/s</title></circle><circle cx="454.5" cy="104.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC7331: measured 238, calculated 347 km/s</title></circle><circle cx="321.0" cy="258.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC7793: measured 91, calculated 102 km/s</title></circle><circle cx="439.8" cy="181.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>NGC7814: measured 214, calculated 187 km/s</title></circle><circle cx="365.3" cy="248.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC00128: measured 125, calculated 110 km/s</title></circle><circle cx="310.0" cy="278.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC00191: measured 84, calculated 87 km/s</title></circle><circle cx="344.4" cy="267.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC00634: measured 108, calculated 94 km/s</title></circle><circle cx="292.5" cy="300.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC00731: measured 74, calculated 73 km/s</title></circle><circle cx="272.0" cy="312.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC00891: measured 64, calculated 66 km/s</title></circle><circle cx="256.3" cy="320.4" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC01281: measured 57, calculated 62 km/s</title></circle><circle cx="319.8" cy="286.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC02259: measured 90, calculated 81 km/s</title></circle><circle cx="501.1" cy="41.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC02487: measured 333, calculated 574 km/s</title></circle><circle cx="485.7" cy="54.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC02885: measured 298, calculated 517 km/s</title></circle><circle cx="416.6" cy="144.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC02916: measured 181, calculated 253 km/s</title></circle><circle cx="473.0" cy="89.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC02953: measured 272, calculated 389 km/s</title></circle><circle cx="443.6" cy="154.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC03205: measured 220, calculated 233 km/s</title></circle><circle cx="425.5" cy="165.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC03546: measured 193, calculated 214 km/s</title></circle><circle cx="364.2" cy="240.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC03580: measured 124, calculated 118 km/s</title></circle><circle cx="324.0" cy="284.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC04278: measured 93, calculated 83 km/s</title></circle><circle cx="322.1" cy="286.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC04325: measured 92, calculated 82 km/s</title></circle><circle cx="137.8" cy="401.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC04483: measured 24, calculated 33 km/s</title></circle><circle cx="293.2" cy="284.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC04499: measured 74, calculated 83 km/s</title></circle><circle cx="442.4" cy="120.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05253: measured 218, calculated 304 km/s</title></circle><circle cx="266.8" cy="306.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05414: measured 61, calculated 69 km/s</title></circle><circle cx="294.0" cy="298.4" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05716: measured 75, calculated 74 km/s</title></circle><circle cx="302.6" cy="307.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05721: measured 80, calculated 69 km/s</title></circle><circle cx="267.0" cy="287.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05750: measured 62, calculated 81 km/s</title></circle><circle cx="238.1" cy="344.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05764: measured 50, calculated 52 km/s</title></circle><circle cx="282.2" cy="298.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05829: measured 69, calculated 74 km/s</title></circle><circle cx="222.2" cy="330.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05918: measured 44, calculated 57 km/s</title></circle><circle cx="343.8" cy="267.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC05986: measured 107, calculated 95 km/s</title></circle><circle cx="316.1" cy="281.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06399: measured 88, calculated 85 km/s</title></circle><circle cx="308.9" cy="289.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06446: measured 83, calculated 79 km/s</title></circle><circle cx="433.2" cy="142.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06614: measured 204, calculated 256 km/s</title></circle><circle cx="313.0" cy="293.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06667: measured 86, calculated 77 km/s</title></circle><circle cx="437.9" cy="183.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06786: measured 211, calculated 184 km/s</title></circle><circle cx="464.1" cy="164.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06787: measured 255, calculated 215 km/s</title></circle><circle cx="293.4" cy="292.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06818: measured 74, calculated 78 km/s</title></circle><circle cx="348.9" cy="254.2" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06917: measured 111, calculated 105 km/s</title></circle><circle cx="305.4" cy="281.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06923: measured 81, calculated 85 km/s</title></circle><circle cx="345.1" cy="246.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06930: measured 108, calculated 112 km/s</title></circle><circle cx="345.1" cy="256.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC06983: measured 108, calculated 103 km/s</title></circle><circle cx="301.9" cy="272.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07089: measured 79, calculated 91 km/s</title></circle><circle cx="274.5" cy="270.4" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07125: measured 65, calculated 93 km/s</title></circle><circle cx="296.7" cy="285.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07151: measured 76, calculated 82 km/s</title></circle><circle cx="220.7" cy="387.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07232: measured 44, calculated 37 km/s</title></circle><circle cx="296.6" cy="287.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07261: measured 76, calculated 81 km/s</title></circle><circle cx="312.9" cy="273.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07323: measured 86, calculated 91 km/s</title></circle><circle cx="342.5" cy="297.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07399: measured 106, calculated 75 km/s</title></circle><circle cx="301.7" cy="273.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07524: measured 79, calculated 91 km/s</title></circle><circle cx="272.6" cy="325.6" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07603: measured 64, calculated 60 km/s</title></circle><circle cx="253.8" cy="310.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC07690: measured 56, calculated 67 km/s</title></circle><circle cx="310.7" cy="291.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC08286: measured 84, calculated 78 km/s</title></circle><circle cx="299.3" cy="294.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC08490: measured 78, calculated 76 km/s</title></circle><circle cx="257.7" cy="320.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC08550: measured 58, calculated 62 km/s</title></circle><circle cx="418.1" cy="200.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC08699: measured 183, calculated 161 km/s</title></circle><circle cx="232.7" cy="316.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC08837: measured 48, calculated 64 km/s</title></circle><circle cx="390.6" cy="183.9" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC09037: measured 150, calculated 184 km/s</title></circle><circle cx="449.2" cy="72.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC09133: measured 229, calculated 448 km/s</title></circle><circle cx="291.2" cy="284.1" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC10310: measured 73, calculated 83 km/s</title></circle><circle cx="469.9" cy="77.4" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC11455: measured 266, calculated 430 km/s</title></circle><circle cx="311.1" cy="242.5" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC11557: measured 84, calculated 116 km/s</title></circle><circle cx="311.0" cy="285.7" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC11820: measured 84, calculated 82 km/s</title></circle><circle cx="488.9" cy="144.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC11914: measured 305, calculated 252 km/s</title></circle><circle cx="446.8" cy="133.3" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC12506: measured 225, calculated 275 km/s</title></circle><circle cx="291.0" cy="285.0" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC12632: measured 73, calculated 82 km/s</title></circle><circle cx="331.6" cy="272.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGC12732: measured 98, calculated 91 km/s</title></circle><circle cx="255.3" cy="330.8" r="4.5" fill="#257de0" stroke="#fdfcf8" stroke-width="1.5"><title>UGCA442: measured 56, calculated 57 km/s</title></circle><text x="333" y="552" text-anchor="middle">Measured speed, km/s</text><text transform="translate(17 262) rotate(-90)" text-anchor="middle">Calculated speed, km/s</text></svg><figcaption>The speed at the outermost measured point of each galaxy, calculated with its dark waves. Point at a dot for the galaxy’s name.</figcaption></figure>
+<table class="datum"><caption>Calculated against measured speeds</caption><thead><tr><th scope="col">Calculation</th><th scope="col">Points within 20%</th><th scope="col">Outermost points within 20%</th><th scope="col">Spread in acceleration, dex</th></tr></thead><tbody>
+<tr><th scope="row">Visible matter alone</th><td>22%</td><td>1%</td><td>0.514</td></tr>
+<tr><th scope="row">With the grown dark waves</th><td>77%</td><td>72%</td><td>0.166</td></tr>
+<tr><th scope="row">One constant from NGC 3198, for the other 146</th><td>83%</td><td>85%</td><td>0.137</td></tr>
+<tr><th scope="row">The constant CH₀/2π, nothing chosen</th><td>84%</td><td>83%</td><td>0.134</td></tr></tbody></table>
+<p>The last two rows use the relation <a href="https://arxiv.org/abs/1609.05917">measured in these galaxies</a> between the acceleration g the stars show and the acceleration g<sub>v</sub> of the visible matter:</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><mfrac><mrow><msub><mi>g</mi><mi>v</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><msqrt><mrow><msub><mi>g</mi><mi>v</mi></msub><mo>/</mo><msub><mi>a</mi><mn>0</mn></msub></mrow></msqrt></mrow></msup></mrow></mfrac><mo>.</mo></mrow><annotation encoding="application/x-tex">g=\frac{g_v}{1-e^{-\sqrt{g_v/a_0}}}.</annotation></semantics></math></span></div>
+<p>All 147 galaxies together give a₀ = 1.16 × 10⁻¹⁰ m/s². NGC 3198 alone gives 0.97 × 10⁻¹⁰, and with that one constant the other 146 follow.</p>
+<p><strong>The slow waves bring in this scale by themselves.</strong> The grown clouds follow the same relation with a₀ = 1.59 × 10⁻¹⁰ m/s². That is 37% above the measured value, and no acceleration was put in. It comes from how much dark wave there is and how it gathers.</p>
+<p><strong>The size of the causal boundary gives it too.</strong> With H₀ = 67.4 km/s/Mpc,</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>C</mi><msub><mi>H</mi><mn>0</mn></msub></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi>C</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>π</mi><mspace width=".17em"/><mo stretchy="false">(</mo><mi>C</mi><mo>/</mo><msub><mi>H</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mn>1.04</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>10</mn></mrow></msup><mspace width=".3em"/><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup><mo>.</mo></mrow><annotation encoding="application/x-tex">\frac{CH_0}{2\pi}=\frac{C^2}{2\pi\,(C/H_0)}=1.04\times10^{-10}\ \mathrm{m}/\mathrm{s}^2.</annotation></semantics></math></span></div>
+<p>That is C² divided by the circumference of a boundary of radius C/H₀. It follows the 147 galaxies as closely as the best constant does, 0.134 dex against 0.133. This is a match of numbers. The derivation that joins it to the grown clouds comes next.</p>
+<p><strong>Where the clouds are off.</strong> In the 30 galaxies whose outermost speed is above 200 km/s, the calculated speeds run high, by 32% in the middle galaxy. The cloud’s amount is an average over every galaxy with that much starlight, and the biggest spirals have <a href="https://arxiv.org/abs/1812.05099">lighter clouds than that</a>. In the other 117 galaxies the middle one is 4% high, and 80% are within 20%. The calculation also leaves out how the visible matter rearranges the cloud as it settles, a step that <a href="https://arxiv.org/abs/2202.03421">matters</a>.</p>
+<p><strong>What doesn’t work.</strong> Suppose every visible body carried its own dark amount, growing in step with distance as its 1/r wave squared would. One length for all galaxies then gives a spread of 0.319 dex. The dark waves around a galaxy are waves of their own.</p>
+<h2 id="s6">6. The amount, the Bullet Cluster and the first galaxies</h2>
+<p><strong>The amount.</strong> The average today is <a href="https://arxiv.org/abs/1807.06209">measured</a>: 0.1200 against 0.0224, or 5.4 times the visible matter. In the model it is one number, the starting displacement X<sub>i</sub> of the slow wave. With <a href="../dark-matter-abundance/dark-matter-abundance.html#calibration">the formula of 8.9</a>, the whole amount at ω₀’s floor needs</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>≈</mo><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mn>16</mn></mrow></msup><mspace width=".3em"/><mi mathvariant="normal">GeV</mi><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">X_i\approx1.8\times10^{16}\ \mathrm{GeV},</annotation></semantics></math></span>
+<span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>∝</mo><msubsup><mi>ω</mi><mn>0</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msubsup><mo>.</mo></mrow><annotation encoding="application/x-tex">X_i\propto\omega_0^{-1/4}.</annotation></semantics></math></span></div>
+<p><strong>The Bullet Cluster.</strong> Each cluster’s held waves move with that cluster’s gravity. They meet the other cluster’s waves and gas only through the overlap in M<sup>3,1</sup>, so they pass through with the galaxies while the gas is stopped. <a href="dark-matter-overview.html">What crossed the Bullet Cluster?</a> follows the collision.</p>
+<p><strong>The first galaxies.</strong> A slow wave gathers like cold matter except in ripples shorter than</p>
+<div class="math eqs"><span class="eq"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>2</mn><mi>π</mi><msup><mrow><mo stretchy="true" fence="true">(</mo><mrow><mfrac><mrow><msup><mi>C</mi><mn>4</mn></msup></mrow><mrow><mn>16</mn><mi>π</mi><mi>G</mi><mi>ρ</mi><mspace width=".17em"/><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup></mrow></mfrac></mrow><mo stretchy="true" fence="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mn>4</mn></mrow></msup><mo>.</mo></mrow><annotation encoding="application/x-tex">\lambda=2\pi\left(\frac{C^4}{16\pi G\rho\,\omega_0^2}\right)^{1/4}.</annotation></semantics></math></span></div>
+<p>When matter began to gather, at redshift 3,400, this was 3.9 pc for ω₀ at its floor. A cloud that size holds about 4 × 10⁴ suns. Everything larger grows from the start.</p>
+<h2 id="s7">7. What carries each step?</h2>
+<table class="datum steps"><thead><tr><th scope="col">Step</th><th scope="col">Carried by</th><th scope="col">How</th></tr></thead><tbody>
+<tr><th scope="row">The wave is dark</th><td>Model premise, with Geometry</td><td>It has none of the internal frequencies an observation needs (<a href="energy-to-star.html#s12">8.0d</a>).</td></tr>
+<tr><th scope="row">It has a rest frequency</th><td>Model premise, in M<sup>3,1</sup></td><td>Neighbors whose squared readings differ cost energy. ω₀² = 4ge (<a href="../dark-matter-restoring-force/dark-matter-restoring-force.html">8.5a</a>, §2).</td></tr>
+<tr><th scope="row">The rest frequency is the same everywhere</th><td>Granularity</td><td>The fast fluctuation is part of the grain at every place (§2).</td></tr>
+<tr><th scope="row">It stays with a galaxy</th><td>Geometry</td><td>Below ω₀ the wave equation has held standing waves (§§1, 3).</td></tr>
+<tr><th scope="row">It moves the stars</th><td>The gravity chain</td><td>Its overlap in M<sup>3,1</sup> is gravity (<a href="../lean-proofs/gravity.html">Gravity</a>).</td></tr>
+<tr><th scope="row">How much there is</th><td>Measured</td><td>One starting displacement for the whole sky (§6).</td></tr></tbody></table>
+<h2 id="s8">8. Tests</h2>
+<ul>
+<li>Find a direct signal from this wave that isn’t gravity. The model says there is none, in any detector.</li>
+<li>Find dark and visible matter falling at different rates. The model says they fall together, because ω₀ is the same everywhere.</li>
+<li>Find a dark cloud lighter than 4 × 10⁴ suns that formed on its own. It raises the floor for ω₀, because the lightest cloud goes as ω₀<sup>−3/2</sup>.</li>
+<li>Take any galaxy with measured starlight and gas. §5 gives its orbit speeds.</li></ul>
+<h2 id="sources">Sources and checks</h2>
+<ul>
+<li>F. Lelli, S. McGaugh and J. Schombert, SPARC: <a href="https://doi.org/10.5281/zenodo.16284118">rotation data for 175 galaxies</a> (CC BY 4.0). The two figures use these data.</li>
+<li>S. McGaugh, F. Lelli and J. Schombert, <a href="https://arxiv.org/abs/1609.05917">The radial acceleration relation in rotationally supported galaxies</a>.</li>
+<li>N. Dalal and A. Kravtsov, <a href="https://arxiv.org/abs/2203.05750">Not so fuzzy</a>. The floor for ω₀, 99% confidence. S. May, N. Dalal and A. Kravtsov, <a href="https://arxiv.org/abs/2509.02781">Updated bounds on ultra-light dark matter from the tiniest galaxies</a>.</li>
+<li>M. Kesden and M. Kamionkowski, <a href="https://arxiv.org/abs/astro-ph/0606566">Galilean equivalence for galactic dark matter</a>.</li>
+<li>B. Moster, T. Naab and S. White, <a href="https://arxiv.org/abs/1205.5807">Galactic star formation and accretion histories</a>. The amount of each cloud. A. Dutton and A. Macciò, <a href="https://arxiv.org/abs/1402.7073">Cold dark matter haloes in the Planck era</a>. The profile of each cloud.</li>
+<li>P. Li and colleagues, <a href="https://arxiv.org/abs/2202.03421">The effect of adiabatic compression on dark matter halos</a>.</li>
+<li>L. Posti, F. Fraternali and A. Marasco, <a href="https://arxiv.org/abs/1812.05099">Peak star formation efficiency and no missing baryons in massive spirals</a>.</li>
+<li>Planck Collaboration, <a href="https://arxiv.org/abs/1807.06209">Planck 2018 results VI</a>. The average amounts and H₀.</li></ul>
+<p><strong>Run the numbers.</strong> <a href="checks/slow_wave.py">slow_wave.py</a> checks §§1–3 and 6. <a href="checks/galaxy_speeds.py">galaxy_speeds.py</a> gives §§4 and 5 for all the galaxies. <a href="checks/standing_wave_cloud.py">standing_wave_cloud.py</a> builds NGC 3198 from its standing waves. The <a href="checks/dark-wave-checks.txt">results</a> are on file. These steps have no Lean yet.</p>
+</article>
+</main></div></div>
+<footer class="ymg-sitefoot"><div class="ymg-footlinks">
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a>
+<a class="ymg-footlink" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a>
+</div></footer>
+</body></html>

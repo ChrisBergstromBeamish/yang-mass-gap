@@ -217,6 +217,8 @@ The calculation checks of Section 6 (Check-the-calculations.py): [docs/from-quar
 
 **Which numbers can we borrow?** Galaxy images and the microwave sky constrain the theory. Converting them to a cluster mass or a cosmic density uses additional equations. [Section 8.8](docs/bullet-cluster/bullet-cluster.html) keeps the reconstructed mass conditional. [Section 8.9](docs/dark-matter-abundance/dark-matter-abundance.html) uses the Planck fit as an example and explains what needs a new calculation.
 
+8.0e. **A dark wave that stays with its galaxy** What holds it, what sets its rest frequency, and the orbit speeds it gives in 147 galaxies. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/waves-that-stay.html).
+
 ### Narrative
 
 8.0. **What crossed the Bullet Cluster?** The introductory guide. A guide to the geometry, from a silent receiver to a collision between two clusters of galaxies. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/dark-matter-overview.html).

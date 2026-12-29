@@ -203,8 +203,9 @@ details .note{font-size:16px}
 <tr><td>Special relativity at one place: the γ in the test</td><td>Observed</td></tr>
 <tr><td>A wave has centers and a profile. Each outcome of the Collapse is one center, with the whole 1/r wave around it (Gravity, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">7</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6-5">7.5</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-10">11</a>)</td><td>Our premise</td></tr>
 <tr><td>The clock at a center is lowered by the overlap of the whole profile with the other waves, times their energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-5-3">Gravity, 6.3</a>)</td><td>Our premise</td></tr>
-<tr><td>The Collapse picks by the wave squared times the volume (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">Gravity, 7</a>)</td><td>Our premise</td></tr>
+<tr><td>The Collapse picks by the wave squared times the volume, with the volume used once (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">Gravity, 7</a>)</td><td>Our premise</td></tr>
 <tr><td>Forces act at once: every quantity is read on one moment (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-7-1">General Relativity, 9.1</a>)</td><td>Our premise</td></tr>
+<tr><td>Where there is no energy, no reader finds clock curvature (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s3">10.2a, step 3</a>). Used in route two of step 5 and in step 6</td><td>Our premise</td></tr>
 <tr><td>One measured number, the strength G</td><td>Observed</td></tr></table>
 <table class="chain"><tr><th style="width:72%">Comes out</th><th>Where</th></tr>
 <tr><td>The wave equation: conservation fixes how its rate depends on motion, clock and place</td><td><a href="#s1">Step 1</a></td></tr>
@@ -212,8 +213,9 @@ details .note{font-size:16px}
 <tr><td>Where the energy is, in the wave</td><td><a href="#s3">Step 3</a></td></tr>
 <tr><td>Bodies and light follow the paths of the 16D metric</td><td><a href="#s4">Step 4</a></td></tr>
 <tr><td>Δ<sub>0</sub>f² = κε, from the overlap and again from conservation. For one round body f² = 1 − 2G&#8499;/(c⁴r)</td><td><a href="#s5">Step 5</a></td></tr>
-<tr><td>The volume factor is 1/f, from the Collapse</td><td><a href="#s6">Step 6</a></td></tr>
-<tr><td>Rulers stretched by 1/f along the force</td><td><a href="#s7">Step 7</a></td></tr>
+<tr><td>One exact source inside a body too: ħω for each grain, times 1 + u²/c². Its total is &#8499;</td><td><a href="#source">Step 5</a></td></tr>
+<tr><td>Rulers stretched by 1/f along the force, and with them the volume 1/f</td><td><a href="#s6">Step 6</a></td></tr>
+<tr><td>The wave's motion and the Collapse's shift are one motion, taken once</td><td><a href="#s7">Step 7</a></td></tr>
 <tr><td>The curvature, in all 16 directions, for every reader</td><td><a href="#s8">Step 8</a></td></tr></table>
 
 <h2 id="s1">1. The 16D wave equation</h2>
@@ -256,13 +258,13 @@ details .note{font-size:16px}
 <div class="eq">K(X, X′) = ⟨X| e<sup>−iHε/ħ</sup> |X′⟩ &emsp; a<sub>ρ</sub> = K(X, X<sub>N−1</sub>) … K(X<sub>1</sub>, X<sub>0</sub>) χ<sub>0</sub>(X<sub>0</sub>)</div>
 <div class="eq">∑<sub>ρ→X</sub> a<sub>ρ</sub> φ(s) = ( e<sup>−iHε/ħ</sup> )<sup>N</sup> χ<sub>0</sub>(X) φ(s) = ( e<sup>−iHt/ħ</sup> χ<sub>0</sub> )(X) φ(s) &emsp; t = Nε</div>
 <div class="eq key">iħ ∂χ/∂t = Hχ &emsp; H = ħ√A acting on X</div>
-<p>So the sum over all paths of the center is the wave equation. This also gives the amplitudes a<sub>ρ</sub>, which <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-9">Gravity, 10</a> leaves open. The profile adds no energy of motion: at rest it has Δφ = 0 away from its center and the rate Ω of the rest energy alone (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">proved here</a>).</p>
+<p>So the sum over all paths of the center is the wave equation. H has the clock and the volume in it, so these a<sub>ρ</sub> have them too (<a href="#s7">step 7</a>). This also gives the amplitudes, which <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-9">Gravity, 10</a> leaves open. The profile adds no energy of motion: at rest it has Δφ = 0 away from its center and the rate Ω of the rest energy alone (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">proved here</a>).</p>
 <table class="chain"><tr><th style="width:24%"></th><th>Centers, χ(X)</th><th>Profile, φ(z − X)</th></tr>
 <tr><td>What it is</td><td>The share of each outcome, |χ|² = π</td><td>The wave around one center, |φ|² = p</td></tr>
 <tr><td>Size</td><td>As small as the packet</td><td>Falls as 1/r through the causal boundary</td></tr>
 <tr><td>What it does</td><td>Moves by H. Carries the energy (<a href="#s3">step 3</a>)</td><td>Overlaps the other waves (<a href="#s5">step 5</a>)</td></tr>
 <tr><td>In Gravity 7.5</td><td>+1 and −1, equal shares</td><td>1/r out to Λ = 10,000</td></tr>
-<tr><td>Used in</td><td>Steps 2, 3, 4, 6 and 9.2</td><td>Step 5</td></tr></table>
+<tr><td>Used in</td><td>Steps 2, 3, 4, 7 and 9.2</td><td>Step 5</td></tr></table>
 <p><strong>The clock belongs to a center.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-5-3">Gravity, 6.3</a> takes the overlap of the whole profile, centered at that outcome. So f is a function of X, as A needs.</p>
 
 <h2 id="s2">2. The clock is the rate of the wave</h2>
@@ -291,7 +293,7 @@ details .note{font-size:16px}
 <tr><td>Space itself</td><td>None. All the energy is in the waves</td></tr></table>
 <p><strong>Where the energy is.</strong> Every permitted outcome has the same total energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-7">Gravity, 8</a>). So each center X has the whole packet, with all of &#8499;, and it has it with the share |χ(X)|². The energy per unit volume follows the shares:</p>
 <div class="eq key">ε(X) = &#8499; |χ(X)|² &emsp; ∫ε dV<sub>0</sub> = &#8499;</div>
-<p>For a small packet that is a point amount at its center. For a body made of one wide wave (9.2) it is spread as the wave is. It is one rule.</p>
+<p>For a small packet that is a point amount at its center. &#8499; is already complete, so nothing is added to this ε. Inside a body made of one wide wave, <a href="#source">step 5</a> gives the exact form.</p>
 <p><strong>What each reader reads.</strong> The body moves and the reader is at rest: it reads m = γE<sub>0</sub> = &#8499;/f. The body is at rest, so &#8499; = fE<sub>0</sub>, and the reader moves at u: it reads m = γ(u)E<sub>0</sub> = γ(u)&#8499;/f. Both are the conservation test:</p>
 <div class="eq key">f m/γ(u) = &#8499; &emsp; u the speed of the reader</div>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rate_is_clock_times_gamma</code></a></p>
@@ -322,52 +324,76 @@ details .note{font-size:16px}
 <p>Use Δ<sub>0</sub>(1/|X − Y|) = −4πδ(X − Y), with κ = 8πG/c⁴:</p>
 <div class="eq key">Δ<sub>0</sub> f² = κ ε</div>
 <p>This ε is the energy of step 3, at the place where step 3 puts it. The 1/r profile fills the causal boundary and carries the overlap. The energy sits with the centers.</p>
+<p><strong>What the profile does.</strong> The 1/R comes from the 1/r of the profile, and the strength comes from the measured G. The profile holds no energy of its own and moves with its center. Its 1/r is what step 1 gives for a round wave at rest, away from its center:</p>
+<div class="eq">Aφ = Ω²φ, &ensp; f = 1 &emsp;⇒&emsp; Δφ = 0 &emsp;⇒&emsp; φ = √A<sub>Λ</sub>/r &emsp; A<sub>Λ</sub> = 1/(4πΛ)</div>
 <p><strong>Route two, conservation.</strong> The test gives, for every region V of a still arrangement (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s3">10.2a, step 3</a>), with no use of the overlap,</p>
 <div class="eq">(c⁴/4πG) ∫<sub>V</sub> Δ<sub>h</sub>f dV<sub>h</sub> = &#8499;<sub>V</sub></div>
-<p>With the rulers of step 7, dV<sub>h</sub> = dV<sub>0</sub>/f and, for any f(x, y, z),</p>
+<p>With the rulers of step 6, dV<sub>h</sub> = dV<sub>0</sub>/f and, for any f(x, y, z),</p>
 <div class="eq">Δ<sub>h</sub>f = f ∂<sub>i</sub>( (1/f) · f² ∂<sub>i</sub>f ) = f ∂<sub>i</sub>( ½∂<sub>i</sub>f² ) = ½ f Δ<sub>0</sub>f²</div>
 <p>Put both in:</p>
 <div class="eq">(c⁴/8πG) ∫<sub>V</sub> Δ<sub>0</sub>f² dV<sub>0</sub> = &#8499;<sub>V</sub> &emsp;⇔&emsp; Δ<sub>0</sub>f² = κε</div>
 <p>The two routes give the same equation, with the same energy in it.</p>
-<p><strong>It is linear in f².</strong> So the lowerings of the squared clock add, center by center and body by body. A body leaves out its own term:</p>
+<p id="source"><strong>One source, at every place.</strong> Inside a body the rulers are not 1/f, and the first form of route two is the one that holds, in the body's own volume:</p>
+<div class="eq key">Δ<sub>h</sub>f = ½κ ε<sub>h</sub> &emsp; ε<sub>h</sub> = f( ρ + tr p ) &emsp; ∫ε<sub>h</sub> dV<sub>h</sub> = &#8499;</div>
+<p>ρ is the energy density read at the place, tr p is the sum of the three pushes there, and f brings both to the time of the whole system (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a>). For a round standing wave χ(r) with rate ω, step 1 gives, with Y = dr/dℓ:</p>
+<div class="eq">ρ = ω²χ²/f² + Y²χ′² + Ω²χ²<br>p = ω²χ²/f² + Y²χ′² − Ω²χ²<br>p<sub>⊥</sub> = ω²χ²/f² − Y²χ′² − Ω²χ²</div>
+<p>Add ρ + p + 2p<sub>⊥</sub>. The slope χ′ drops out:</p>
+<div class="eq">f( ρ + p + 2p<sub>⊥</sub> ) = 4ω²χ²/f − 2fΩ²χ²</div>
+<p>The wave has n = 2ωχ²/(ħf) grains per unit of its own volume. Take out ħωn:</p>
+<div class="eq">f( ρ + p + 2p<sub>⊥</sub> ) = ħωn ( 2 − f²Ω²/ω² )</div>
+<p>By step 1, ω√(1 − u²/c²) = fΩ at each place, so f²Ω²/ω² = 1 − u²/c²:</p>
+<div class="eq key">ε<sub>h</sub> = ħω n ( 1 + u²/c² )</div>
+<p>That is the whole source. Each grain brings its own ħω, which has the clocks of the others in it, and u²/c² of that for the push of its own motion. In the outer tail fΩ is above ω, and there k² and u² are below zero. In <a href="#s92">9.2</a> the sum over the body is &#8499; to every digit shown.</p>
+<p>So there is one rule. ε<sub>h</sub> has each grain and each push in it once, and its total is &#8499;. The ε = &#8499;|χ|² of step 3 is that same total, spread by the shares. It has the pushes in it already.</p>
+<p><strong>Outside the bodies it is linear in f².</strong> There Δ<sub>0</sub>f² = 0, so the lowerings of the squared clock add, center by center and body by body. A body leaves out its own term:</p>
 <div class="eq key">f² = 1 − ∑<sub>b</sub> 2G&#8499;<sub>b</sub>/(c⁴R<sub>b</sub>)</div>
-<p id="pushes"><strong>The sum keeps the energy.</strong> Two bodies do not stay still by themselves. Something pushes them apart, and in 10.2a the pushes are in the source with the energy. Let U be the energy of all pairs, U = ∑ GE<sub>a</sub>E<sub>b</sub>/(c⁴R<sub>ab</sub>) with each pair once. Three amounts go in:</p>
+<p id="pushes"><strong>The sum keeps the energy.</strong> Two bodies do not stay still by themselves. Something pushes them apart, and the pushes are in ε<sub>h</sub> with the energy. Let U be the energy of all pairs, U = ∑ GE<sub>a</sub>E<sub>b</sub>/(c⁴R<sub>ab</sub>) with each pair once. Three amounts go in:</p>
 <div class="eq">rest energies: &ensp; ∑E<sub>a</sub><br>their clocks: &ensp; ∑(f<sub>a</sub> − 1)E<sub>a</sub> = −2U<br>the pushes: &ensp; ∫tr p dV = −∑<strong>x</strong><sub>a</sub> · <strong>F</strong><sub>a</sub> = +U</div>
 <p>The third line holds for any bodies held still in any arrangement, whatever holds them. Add the three:</p>
 <div class="eq key">∑E<sub>a</sub> − 2U + U = ∑E<sub>a</sub> − U = &#8499;</div>
 <p>A far reader finds the complete energy, with each pair in it once. This is to first order in G beyond the rest energies, for any number of bodies.</p>
-<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>strength_of_the_overlap</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>same_flux_through_every_sphere</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>pushes_add_the_pair_energy</code></a></p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>strength_of_the_overlap</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>same_flux_through_every_sphere</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>pushes_add_the_pair_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>source_of_a_wave</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>one_source_at_every_place</code></a></p>
 
-<h2 id="s6">6. The Collapse, and the volume at a place</h2>
-<p class="src"><strong>Ours.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">Gravity, 7</a>, with two readings that are stated in <a href="#gaps">gap 5</a>.</p>
-<p>The Gravity derivation gives the chance of each center from its share π<sub>i</sub> and its volume factor w<sub>i</sub>, and the offset of the mean:</p>
-<div class="eq key">P<sub>i</sub> = π<sub>i</sub>w<sub>i</sub>/⟨w⟩ &emsp; δ = Cov<sub>π</sub>(x, w)/⟨w⟩</div>
-<p>For two centers at +d and −d along the force, with equal shares:</p>
-<div class="eq">δ = d( w<sub>+</sub> − w<sub>−</sub> )/( w<sub>+</sub> + w<sub>−</sub> ) &emsp; δ/d² → w′/w &ensp; as d gets small</div>
-<p>Per tick τ = ħ/E, the wave equation spreads the wave by 2Dτ with D = c²ħ/(2E):</p>
-<div class="eq">d² = 2Dτ = c²ħ²/E² = (cτ)²</div>
-<p>E drops out. Read δ as the change per tick of the step the center makes:</p>
-<div class="eq">a = δ/τ² = c² w′/w</div>
-<p>The wave equation has already fixed the motion: a = −c²(ln f)′ in step 4. It is one motion, so the two are equal at every place:</p>
-<div class="eq">w′/w = −f′/f &emsp;⇒&emsp; (w f)′ = 0 &emsp;⇒&emsp; w f = 1</div>
-<p>since w = f = 1 far away.</p>
-<div class="eq key">w = 1/f</div>
-<p>The volume factor is derived. The square, 1/f², would give twice the acceleration, so it is ruled out.</p>
-<p><strong>The volume is used once.</strong> The shares π and the volume w are two different things. The share is the action at a center before the volume acts, π ∝ |b|²dμ. The 1/f in dμ belongs to it: it turns action per unit of the reader's time into action per unit of the system's time. The volume w then multiplies the share one time (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-8-2">General Relativity, 10.2</a>).</p>
-<p>It also answers a question that the Gravity page leaves open, how the volume depends on the source's energy. With step 5:</p>
+<h2 id="s6">6. The rulers, and the volume at a place</h2>
+<p class="src"><strong>Ours.</strong> From the conservation test, for every reader (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a>), and the rule that where there is no energy, no reader finds clock curvature. It uses no Collapse and no volume rule.</p>
+<p>Take a round body. r is the area radius, ℓ the length along r, and Y = dr/dℓ. Outside the body there is no energy, so every reader reads zero, at rest and moving along r at speed βc:</p>
+<div class="eq">at rest: &ensp; R<sub>00</sub> = 0<br>moving: &ensp; γ²( R<sub>00</sub> + β²R<sub>nn</sub> ) = 0<br>R<sub>00</sub> + R<sub>nn</sub> = (2Y²/r)[ f′/f − Y′/Y ] = 0</div>
+<div class="eq">d ln(f/Y)/dr = 0 &emsp; f = Y = 1 far away</div>
+<div class="eq key">Y = f &emsp; dℓ = dr/f</div>
+<p>Circles keep their size, because r is the area radius. So all of the stretch is along r. With n the unit direction of the force:</p>
+<div class="eq key">h<sub>ij</sub> = δ<sub>ij</sub> + (1/f² − 1) n<sub>i</sub>n<sub>j</sub></div>
+<div class="eq key">c²dτ² = f²c²dt² − dr²/f² − r²dΩ² − k(dξ, dξ) &emsp; f² = 1 − 2G&#8499;/(c⁴r)</div>
+<p><strong>The volume.</strong> Against the uncurved volume dV<sub>0</sub> with spheres of the same area:</p>
+<div class="eq key">w = dV<sub>h</sub>/dV<sub>0</sub> = √(det h) = 1/f</div>
+<p>So the volume factor of the Gravity derivation comes from conservation. With step 5 it also answers a question that the Gravity page leaves open, how the volume depends on the source's energy:</p>
 <div class="eq key">w = F(S) = ( 1 − K&#8499;S )<sup>−1/2</sup> = 1 + ½K&#8499;S + … &emsp; η<sub>V</sub> = ½K&#8499; = 16GΛ²&#8499;/(πc⁴)</div>
 <p>For small overlaps this is that page's additive rule, and its force: an inverse square far apart, and zero at a shared center.</p>
-<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>two_outcome_offset</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>offset_is_clock_step</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>spread_per_tick</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>volume_factor_is_inverse_clock</code></a></p>
+<p>A body that falls from far away has γ = 1/f and measures (dr/f)/γ = dr. It keeps the ruler it left with.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rulers_volume_is_inverse_clock</code></a></p>
 
-<h2 id="s7">7. The rulers</h2>
-<p class="src"><strong>Ours.</strong> From the volume of step 6. 10.2a gives the same rulers without the Collapse.</p>
-<p><strong>From the volume.</strong> The volume at a place is 1/f times the reference volume. Around a round body the circles keep their size, because r is the area radius. So all of the 1/f is along r. With n the unit direction of the force:</p>
-<div class="eq key">h<sub>ij</sub> = δ<sub>ij</sub> + (1/f² − 1) n<sub>i</sub>n<sub>j</sub> &emsp; √(det h) = 1/f</div>
-<div class="eq key">c²dτ² = f²c²dt² − dr²/f² − r²dΩ² − k(dξ, dξ) &emsp; f² = 1 − 2G&#8499;/(c⁴r)</div>
-<p><strong>From conservation.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a> has no Collapse and no volume rule in it. It lets every reader outside the body run the test, at rest and moving, and finds dr/dℓ = f. That is the same ruler:</p>
-<div class="eq">dℓ = dr/f</div>
-<p>A body that falls from far away then has γ = 1/f and measures (dr/f)/γ = dr. It keeps the ruler it left with.</p>
-<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rulers_volume_is_inverse_clock</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a></p>
+<h2 id="s7">7. The Collapse and the wave are one motion</h2>
+<p class="src"><strong>Ours.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">Gravity, 7</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-8">9</a>; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-8-3">General Relativity, 10.3</a>.</p>
+<p><strong>The volume is already in the wave.</strong> The Collapse picks by the wave squared times the physical volume. Step 1 keeps that same sum at 1 at all times:</p>
+<div class="eq key">|χ|² dV<sub>0</sub> = |b|² dμ = ( |b|²/f ) dV<sub>h</sub> &emsp; dV<sub>h</sub> = w dV<sub>0</sub></div>
+<p>|b|²/f is the wave squared, in the time of the whole system. The volume multiplies it one time. So |χ(X)|² is the chance of the center X, with the volume in it:</p>
+<div class="eq key">P(X) = |χ(X)|²</div>
+<p>Gravity 9 puts the volume in "once, absorbed here in the amplitudes". General Relativity 10.3 says to use w = 1 "if already included". It is included, so no factor is multiplied in again.</p>
+<p><strong>One motion.</strong> The clock is in H. H moves χ. The Collapse picks where χ is:</p>
+<div class="eq">mean of the picks = ∑<sub>X</sub> P(X) X = ⟨X⟩ &emsp; for every wave, at every time</div>
+<div class="eq key">a = −c² ∇ ln f &emsp; one time</div>
+<p>The wave equation by itself gives all of it. A packet at rest at r = 10, with s = 0.1 and spread 0.4, was run with H = ħ√A alone:</p>
+<table class="chain"><tr><th style="width:62%"></th><th>Result</th></tr>
+<tr><td>Acceleration from H, over that of step 4 at the middle</td><td>1.0045</td></tr>
+<tr><td>What the width of the packet adds, 1 + 3σ²/r²</td><td>1.0048</td></tr>
+<tr><td>Mean of the shares after t = 40</td><td>−0.4053</td></tr>
+<tr><td>Mean of 400,000 picks by those shares</td><td>−0.4057 ± 0.0008</td></tr></table>
+<p><strong>The offset is this same motion.</strong> Gravity 7 writes P as a share π without the volume, times the volume factor w:</p>
+<div class="eq">P = πw/⟨w⟩ &emsp; π ∝ P/w &emsp; δ = ⟨X⟩<sub>P</sub> − ⟨X⟩<sub>π</sub> = Cov<sub>π</sub>(X, w)/⟨w⟩</div>
+<p>For any number of centers with a small spread σ along the force, δ → σ² w′/w. Put in w = 1/f:</p>
+<div class="eq">δ = −σ² (ln f)′ = (σ²/c²) a</div>
+<div class="eq key">a = c² δ/σ² &emsp; F = (E<sub>0</sub>/c²) a = E<sub>0</sub> δ/σ²</div>
+<p>The force is the offset of the center of the chances. The wave equation gives a, and the offset gives the same a. It is one motion read in two ways, so the two are not added. No tick is used.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>volume_counted_once</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>two_outcome_offset</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>offset_of_any_centers</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>volume_slope_is_the_acceleration</code></a></p>
 
 <h2 id="s8">8. The curvature in 16D</h2>
 <p class="src"><strong>Ours.</strong> From f = ω/Ω.</p>
@@ -394,23 +420,33 @@ details .note{font-size:16px}
 <tr><td>Delay of radio past the Sun, share above that of flat rulers</td><td>1</td><td>1 + (2.1 ± 2.3) × 10<sup>−5</sup> (<a href="https://doi.org/10.1038/nature01997">Bertotti et al., 2003</a>)</td></tr>
 <tr><td>Bending of light at the Sun's edge</td><td>1.7512″</td><td>The delay above fixes the same number</td></tr>
 <tr><td>Redshift from the Sun's surface to far away</td><td>636 m/s</td><td>638 ± 6 m/s (<a href="https://arxiv.org/abs/2009.10558">González Hernández et al., 2020</a>)</td></tr></table>
-<h3>9.2 A body made of one wave</h3>
-<p>Many grains share one center wave q = χ(r) e<sup>−iωt</sup>, and it makes the clocks that it lives in. By step 3 its energy is spread as |χ|² is, and by step 5 that is the source. Bodies of this kind are known as boson stars (<a href="https://doi.org/10.1103/PhysRev.172.1331">Kaup, 1968</a>; <a href="https://doi.org/10.1103/PhysRev.187.1767">Ruffini and Bonazzola, 1969</a>). Its energy and pushes come from the wave equation. With Y = dr/dℓ:</p>
-<div class="eq">ρ = ω²χ²/f² + Y²χ′² + Ω²χ²<br>p = ω²χ²/f² + Y²χ′² − Ω²χ²<br>p<sub>⊥</sub> = ω²χ²/f² − Y²χ′² − Ω²χ²</div>
-<p>Put these into the balance that conservation gives in 10.2a. The wave equation meets it exactly:</p>
+<h3 id="s92">9.2 A body made of one wave</h3>
+<p>Many grains share one center wave q = χ(r) e<sup>−iωt</sup>, and it makes the clocks that it lives in. Its source is the ε<sub>h</sub> of <a href="#source">step 5</a>. Bodies of this kind are known as boson stars (<a href="https://doi.org/10.1103/PhysRev.172.1331">Kaup, 1968</a>; <a href="https://doi.org/10.1103/PhysRev.187.1767">Ruffini and Bonazzola, 1969</a>).</p>
+<p>Put the ρ, p and p<sub>⊥</sub> of step 5 into the balance that conservation gives in 10.2a. The wave equation meets it exactly:</p>
 <div class="eq key">dp/dr = −(ρ + p) f′/f + 2(p<sub>⊥</sub> − p)/r</div>
 <p>Solved together with the law of 10.2a inside a body, in units G = c = ħ = Ω = 1:</p>
-<table class="chain"><tr><th>χ at the center</th><th>&#8499;</th><th>ω</th><th>d&#8499;/dN from two neighboring bodies</th></tr>
-<tr><td>0.02</td><td>0.53299</td><td>0.93650</td><td>0.93621, where ω = 0.93621</td></tr>
-<tr><td>0.05</td><td>0.63214</td><td>0.86149</td><td>0.86097, where ω = 0.86096</td></tr></table>
+<table class="chain"><tr><th>χ at the center</th><th>&#8499;</th><th>Nħω</th><th>The pushes, ∫ħωn u²/c² dV<sub>h</sub></th><th>Sum</th></tr>
+<tr><td>0.005</td><td>0.31003</td><td>0.30645</td><td>0.00358</td><td>0.31003</td></tr>
+<tr><td>0.02</td><td>0.53299</td><td>0.50861</td><td>0.02438</td><td>0.53299</td></tr>
+<tr><td>0.05</td><td>0.63214</td><td>0.56169</td><td>0.07045</td><td>0.63214</td></tr></table>
+<div class="eq key">&#8499; = Nħω + the pushes</div>
+<p>The short form ε = &#8499;|χ|², put into Δ<sub>0</sub>f² = κε, is close even at the center of the body:</p>
+<table class="chain"><tr><th>χ at the center</th><th>1 − f² at the center, exact</th><th>With ε = &#8499;|χ|²</th></tr>
+<tr><td>0.005</td><td>0.0652</td><td>0.0653</td></tr>
+<tr><td>0.02</td><td>0.2381</td><td>0.2400</td></tr>
+<tr><td>0.05</td><td>0.5006</td><td>0.5140</td></tr></table>
+<p>It is within 3% in the strongest one. Far outside the body the two are the same.</p>
+<table class="chain"><tr><th>χ at the center</th><th>ω</th><th>d&#8499;/dN from two neighboring bodies</th></tr>
+<tr><td>0.02</td><td>0.93650</td><td>0.93621, where ω = 0.93621</td></tr>
+<tr><td>0.05</td><td>0.86149</td><td>0.86097, where ω = 0.86096</td></tr></table>
 <div class="eq key">d&#8499; = ħω dN</div>
-<p>Each grain added brings the whole body its own ħω, to the precision shown. For χ = 0.02, N = 0.54310 and Nω = 0.50861, which is not &#8499;. To first order that sum takes in the effect of each pair of grains twice. The complete energy takes it once.</p>
+<p>Each grain added brings the whole body its own ħω, to the precision shown.</p>
 
 <h2 id="s10">10. Comparison with Einstein's equations</h2>
 <p class="src">Einstein's equations appear only here. No step above uses them.</p>
 <table class="chain"><tr><th style="width:22%"></th><th>Ours</th><th>Textbook</th></tr>
 <tr><td>Empty place, in 16D</td><td>No energy. Ricci is 0 along the outer directions, 1/(2R<sub>S</sub>²) along spin, 3/(4R<sub>C</sub>²) along colour</td><td>One number for every direction, R<sub>IJ</sub> = λg<sub>IJ</sub>. 0 and 1/(2R<sub>S</sub>²) cannot both be λ</td></tr>
-<tr><td>The equation for the clock of a still arrangement</td><td>Δ<sub>0</sub>f² = κε, with the pushes in the source. Linear: the lowerings of f² add, and a far reader finds the complete energy (<a href="#pushes">step 5</a>)</td><td>Not linear. Solutions do not add</td></tr>
+<tr><td>The equation for the clock of a still arrangement</td><td>Δ<sub>h</sub>f = ½κε<sub>h</sub>, with every energy and every push in it once, and the total &#8499; (<a href="#source">step 5</a>). Outside the bodies Δ<sub>0</sub>f² = 0, and it is linear: the lowerings of f² add</td><td>Not linear. Solutions do not add</td></tr>
 <tr><td>What sets the clock</td><td>The overlap of the profiles, times the energy at the centers</td><td>The stress and energy at each place</td></tr>
 <tr><td>Rest energy</td><td>The wave's rate in the 12 internal directions</td><td>Put in from outside</td></tr>
 <tr><td>A body and its own wave</td><td>It leaves out its own term</td><td>The whole source acts on every part</td></tr>
@@ -433,11 +469,11 @@ details .note{font-size:16px}
 <tr><td>Extra volumes add</td><td>f<sub>b</sub>E<sub>b</sub></td><td>+0.50</td></tr>
 <tr><td>Extra volumes add</td><td>E<sub>b</sub></td><td>+1.00</td></tr></table></li>
 <li><strong>Which length stays the same.</strong> Adding energy changes the rulers. Holding R fixed in gap 1 is a choice. What stays fixed has to come from the conservation test, and it is not worked out.</li>
-<li><strong>The rulers between two bodies.</strong> Step 7 gives them around one round body. Between two bodies the rule "1/f along the force" is not derived. It also cannot be the equal scaling of all three directions that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-2-3">General Relativity, 4.3</a> uses as a model rule.</li>
+<li><strong>The rulers between two bodies.</strong> Step 6 gives them around one round body. Between two bodies the rule "1/f along the force" is not derived. It also cannot be the equal scaling of all three directions that <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-2-3">General Relativity, 4.3</a> uses as a model rule.</li>
 <li><strong>The strength.</strong> K = 32GΛ²/(πc⁴) contains the outer scale Λ of the profile. G is measured, not derived. If Λ is the size of the causal boundary, then G is tied to that size. The overlap is taken with uncurved volume and with profiles that fall as 1/r all the way to Λ.</li>
-<li><strong>The tick.</strong> Step 6 takes τ = ħ/E, which is a proposed value (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/shared-tick.html">One Collapse, Several Clocks, 4</a>), and reads the offset as a change of the step per tick. Neither is derived. 10.2a gives the same rulers without them.</li>
+<li><strong>How often the Collapse picks, and how wide the wave is after a pick.</strong> Neither is derived. The mean motion does not use them. The offset δ depends on the width σ, and a = c²δ/σ² does not (<a href="#s7">step 7</a>).</li>
 <li><strong>What conservation leaves open in the wave equation.</strong> Step 1 fixes the rate of every moving wave. It does not fix terms that contain the slope of f and are too small to act on a short wave, and it does not say which standing wave is occupied (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html">Schrödinger, 10</a>).</li>
-<li><strong>The pushes inside a body.</strong> Step 5 gives the part of the source that is energy, inside a body too. The part from the pushes is taken from 10.2a. It has not been derived from the overlap.</li>
+<li><strong>The inside of a body, from the overlap.</strong> The exact source inside a body comes from the wave equation and conservation (<a href="#source">step 5</a>). The overlap route gives it for centers that are apart, with the overlap taken in uncurved volume. The same with the overlap in curved volume is not derived.</li>
 <li><strong>The 2017 merger and pairs of stars.</strong> What came with the light and moved the detector arms, and what holds the energy that leaves a pair of stars, including the binary pulsar, are to be determined (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html#s6">Moving Bodies, 6</a>).</li>
 </ol>
 
@@ -448,13 +484,17 @@ details .note{font-size:16px}
 <h3>2. Is relativity already in the wave equation?</h3>
 <p>One piece goes in, the γ of special relativity at one place. It is observed, and it is in the test. The wave equation is then solved for, not assumed (<a href="#s1">step 1</a>). The clock f, the 1/r law, the volume and the rulers come after it.</p>
 <h3>3. Is the volume factor 1/f or 1/f²?</h3>
-<p>1/f. The wave's own motion fixes it (<a href="#s6">step 6</a>). The second 1/f in dμ is a change of time units inside the share, not a volume.</p>
+<p>1/f. Conservation fixes the rulers, and the rulers fix the volume (<a href="#s6">step 6</a>). The second 1/f in dμ is a change of time units, not a volume.</p>
 <h3>4. Are the rulers put in?</h3>
-<p>No. They come out of the volume in <a href="#s7">step 7</a>, and out of 10.2a, which does not use the Collapse.</p>
+<p>No. They come out of the conservation test, run by every reader (<a href="#s6">step 6</a>).</p>
 <h3>5. Do the internal directions break the rule for every reader?</h3>
 <p>No. The rule holds for every reader. No reader travels along an internal direction (<a href="#s8">step 8</a>).</p>
 <h3>6. Does adding the lowerings of f² break the conservation of energy?</h3>
 <p>No such break is shown. The numbers in gap 1 leave out the pushes that hold the bodies still. With them the total is the complete energy (<a href="#pushes">step 5</a>). What is left to work out is each body's own clock at the next order.</p>
+<h3>7. Does the wave move the body, or does the Collapse?</h3>
+<p>It is one event. The wave equation moves the chances, with the clock and the volume in it once, and the Collapse picks by those chances. It adds no second shift (<a href="#s7">step 7</a>). A volume used twice would double the fall.</p>
+<h3>8. Are the pushes in the source twice inside a body?</h3>
+<p>No. The source is ħωn(1 + u²/c²), and its total is &#8499;. Nothing is added to &#8499;|χ|², which has that same total (<a href="#source">step 5</a>, <a href="#s92">9.2</a>).</p>
 
 <h2 id="lean">Lean proof chain</h2>
 <table class="chain"><tr><th style="width:9%">Step</th><th style="width:55%">What is proved</th><th>Theorem</th></tr>
@@ -465,10 +505,14 @@ details .note{font-size:16px}
 <tr><td>5</td><td>With f² = 1 − s/r, r² d(f²)/dr is the same through every sphere</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>same_flux_through_every_sphere</code></a></td></tr>
 <tr><td>5</td><td>The overlap gives 2G/(c⁴R) for exactly one K</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>strength_of_the_overlap</code></a></td></tr>
 <tr><td>5</td><td>What the pushes add, for any bodies held still, is the energy of the pairs</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>pushes_add_the_pair_energy</code></a></td></tr>
-<tr><td>7</td><td>Stretched by 1/f along one direction, the volume is 1/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rulers_volume_is_inverse_clock</code></a></td></tr>
-<tr><td>6</td><td>The offset of two outcomes, and its limit</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>two_outcome_offset</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>offset_is_clock_step</code></a></td></tr>
-<tr><td>6</td><td>The spread per tick is (cτ)²</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>spread_per_tick</code></a></td></tr>
-<tr><td>6</td><td>The volume factor is the inverse of the clock</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>volume_factor_is_inverse_clock</code></a></td></tr>
+<tr><td>5</td><td>The energy and the pushes of a standing wave add up to ħωn(1 + u²/c²)</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>source_of_a_wave</code></a></td></tr>
+<tr><td>5</td><td>Inside a round body, r²Y f′ grows by ½κr²f(ρ + p + 2p<sub>⊥</sub>)/Y at every place</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>one_source_at_every_place</code></a></td></tr>
+<tr><td>6</td><td>Every reader reads zero outside, so dr/dℓ = f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a></td></tr>
+<tr><td>6</td><td>Stretched by 1/f along one direction, the volume is 1/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rulers_volume_is_inverse_clock</code></a></td></tr>
+<tr><td>7</td><td>Split into share and volume, the chance is the same chance</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>volume_counted_once</code></a></td></tr>
+<tr><td>7</td><td>The offset of two centers, and of any finite number of centers for a small spread</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>two_outcome_offset</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>offset_of_any_centers</code></a></td></tr>
+<tr><td>7</td><td>With w = 1/f the slope of ln w is −(ln f)′. A volume used twice gives twice that</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>volume_slope_is_the_acceleration</code></a></td></tr>
+<tr><td>7</td><td>The other way round: where the offset gives the acceleration at every place, w f is the same everywhere</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>volume_factor_is_inverse_clock</code></a></td></tr>
 <tr><td>10</td><td>No one constant serves the outer and the spin directions</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>no_constant_for_all_directions</code></a></td></tr></table>
 
 <h2 id="scope">Scope</h2>
@@ -477,9 +521,9 @@ details .note{font-size:16px}
 <tr><td>1.1, centers and profile</td><td>Centers, shares and the whole 1/r wave around each: Gravity, 7, 7.5 and 11. How the centers move: step 1. The profile is the one of a wave at rest</td></tr>
 <tr><td>Step 2</td><td>The identity is exact for a real standing wave. In Lean it is proved for any linear law on a space with an inner product</td></tr>
 <tr><td>Steps 3 and 4</td><td>Where f changes little over one wavelength</td></tr>
-<tr><td>Step 5</td><td>Exact for one body and a light probe, by the premise on overlaps, for R far below Λ. Several bodies: the total is shown to first order beyond the rest energies. Still arrangements</td></tr>
-<tr><td>Step 6</td><td>In the limit of a small spread, with the two readings of gap 5</td></tr>
-<tr><td>Step 7</td><td>One round body</td></tr>
+<tr><td>Step 5</td><td>The overlap route: by the premise on overlaps, for R far below Λ. One source at every place: exact for one round, still body. Several bodies: the total is shown to first order beyond the rest energies. Still arrangements</td></tr>
+<tr><td>Step 6</td><td>One round body. The volume 1/f is against the uncurved volume with spheres of the same area</td></tr>
+<tr><td>Step 7</td><td>One motion: for every wave. The offset: in the limit of a small spread. The chances P do not depend on how they are split into π and w</td></tr>
 <tr><td>Step 8</td><td>Around one round body. The internal numbers for fixed radii</td></tr>
 <tr><td>Checks</td><td>Steps 1 to 8 by computer algebra or numbers. 9.1 and 9.2 by numerical solution. The Lean files have not had an independent review yet</td></tr></table>
 

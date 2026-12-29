@@ -1,24 +1,61 @@
+turning_paths.py
+1. Every path, one at a time, against the step rule
+  16,384 paths; largest difference 3.8e-15; total probability - 1 = 2.2e-15
+2. The rate of a wave with wave number k, step 0.001
+  turn rate 5, k = 0: rate 5.0000, sqrt(omega0^2 + k^2) = 5.0000
+  turn rate 5, k = 3: rate 5.8309, sqrt(omega0^2 + k^2) = 5.8310
+  turn rate 5, k = 12: rate 13.0000, sqrt(omega0^2 + k^2) = 13.0000
+  turn rate 0, k = 3: rate 3.0000, sqrt(omega0^2 + k^2) = 3.0000
+3. Share of the wave inside r = 3 at times 0, 4, 8, ... 40 (a wave at C crosses that radius in 3)
+  turn rate    0: 1.0000 0.0126 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000  total 1.000000000000
+  turn rate   40: 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.9999 0.9999 0.9999 0.9999 0.9999  total 1.000000000000
+  turn rate   40, at times 0, 12, 24, ... 120: 1.0000 1.0000 0.9999 0.9999 0.9999 0.9999 0.9999 0.9999 0.9999 0.9999 0.9999
+4. The rate of the lowest held wave: all paths against the wave law of section 1
+  step 0.004: all paths 39.18851
+  step 0.002: all paths 39.18903
+  wave law            39.18984   (f omega0 at the middle 38.98718, omega0 40)
+5. Released at rest where a star falls with acceleration -C^2 dlnf/dx
+  turn rate 20: 0.998 of the acceleration of a star
+  turn rate 40: 0.993 of the acceleration of a star
+6. What else could turn the wave, against the measured floor for the turn rate
+  floor 4.56e-04 per s: 1/omega0 = 37 minutes, C/omega0 = 4.4 AU
+  gravity of the galaxy on a wave at C, at 150 km/s: (C/V)^2 = 3,994,467 times too weak
+  gravity of the dark waves on each other, NGC 3198 at 8 kpc, 3.4e-22 kg/m^3: at most sqrt(4 pi G rho) = 5.3e-16 per s, 8.6e+11 times too slow; it would take 248 kg/m^3
+  causal boundary at C/H0: 2.2e-18 per s, 2.1e+14 times too slow
+  term left out in a galaxy, (C/omega0)/r at 1 kpc: 2.1e-08
+7. A wave with rest energy hbar times 40, and paths that turn at another rate
+  turn rate 0.00 of E0/hbar: rate at rest -0.000, spread 40.000 of the Schrodinger wave
+  turn rate 0.50 of E0/hbar: rate at rest 0.500, spread 1.998 of the Schrodinger wave
+  turn rate 0.90 of E0/hbar: rate at rest 0.900, spread 1.111 of the Schrodinger wave
+  turn rate 0.99 of E0/hbar: rate at rest 0.990, spread 1.009 of the Schrodinger wave
+  turn rate 1.00 of E0/hbar: rate at rest 1.000, spread 0.998 of the Schrodinger wave
+  turn rate 1.01 of E0/hbar: rate at rest 1.010, spread 0.990 of the Schrodinger wave
+  turn rate 1.10 of E0/hbar: rate at rest 1.100, spread 0.906 of the Schrodinger wave
+  turn rate 2.00 of E0/hbar: rate at rest 2.000, spread 0.497 of the Schrodinger wave
+8. A turn rate that depends on place, omega0 / f^p by the local clock: acceleration against a star
+  p = -1.0: +1.984
+  p = -0.5: +1.489
+  p =  0.0: +0.993
+  p =  0.5: +0.497
+  p =  1.0: +0.000
+  p =  2.0: -0.993
+
 slow_wave.py
 1. A part of a wave that moves at C
   30 kpc takes 97,847 years, 102,200 crossings in 10 billion years; half stays only if the loss per crossing is below 1 in 147,444
   acceleration to turn it / acceleration of a star, (C/V)^2: V = 150 km/s 3,994,467; 220 km/s 1,856,932
 2. The rest frequency
-  3e-19 eV: 4.558e-04 rad/s, one turn in 3.83 hours, 4ge = 2.077e-07 per s^2, C/omega0 = 6.578e+11 m
-3. Free waves from far away inside a well: the mean of q^2 against 1/f^2 (then energy per volume goes as 1/f^4)
-  wave number    6: waves [1.1269 1.0632 1.0243]  1/f^2 [1.101  1.0595 1.0213]
-  wave number   12: waves [1.1069 1.0614 1.0235]  1/f^2 [1.101  1.0595 1.0213]
-  wave number   24: waves [1.1025 1.0622 1.0237]  1/f^2 [1.101  1.0595 1.0213]
-4. A slow packet released at rest where a star falls with acceleration -a (units C = 1)
-  same rest frequency at every place:         -1.006 a
-  rest frequency from free waves, omega0/f^2: +1.008 a
-5. Position and energy of one held standing wave: relative difference of the two densities (C/omega0)^2/(4 L^2)
+  3e-19 eV: 4.558e-04 rad/s, one full swing in 3.83 hours, C/omega0 = 6.578e+11 m
+3. A slow packet released at rest where a star falls with acceleration -a (units C = 1)
+  -1.007 a
+4. Position and energy of one held standing wave: relative difference of the two densities (C/omega0)^2/(4 L^2)
   L = 1.0 kpc: 1.1e-16
   L = 0.001 kpc: 1.1e-10
-6. The shortest ripple that could grow, 16 pi G rho omega0^2 = C^4 k^4, when growth in matter began (1+z = 3400)
+5. The shortest ripple that could grow, 16 pi G rho omega0^2 = C^4 k^4, when growth in matter began (1+z = 3400)
   1e-22 eV: 212 pc, 6.5e+09 suns
   3e-19 eV: 3.87 pc, 4e+04 suns
   8e-18 eV: 0.749 pc, 2.9e+02 suns
-7. Amounts: 0.1200/0.02237 = 5.364 ; starting displacement at 3e-19 eV 1.819e+16 GeV
+6. Amounts: 0.1200/0.02237 = 5.364 ; starting displacement at 3e-19 eV 1.819e+16 GeV
 
 galaxy_speeds.py
 galaxies 175  measured points 3391

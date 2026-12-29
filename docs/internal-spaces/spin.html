@@ -292,7 +292,7 @@ main table.obj .tbd{font-weight:700;white-space:nowrap}
 <tr><td>From L<sub>E</sub> and ℓ<sub>E+S</sub></td><td>R<sub>S</sub> = √(9ℓ<sub>E+S</sub>² − L<sub>E</sub>²)/(4π) &nbsp;·&nbsp; needs ℓ<sub>E+S</sub> &gt; L<sub>E</sub>/3</td></tr>
 <tr><td>Ratio from α = ℓ<sub>E+S</sub>/L<sub>E</sub></td><td>s = √(9α² − 1)/2 &nbsp;·&nbsp; α &gt; ⅓</td></tr>
 <tr><td>From three paired paths</td><td>L<sub>S</sub>² = 9(ℓ<sub>E+S</sub>² + ℓ<sub>S+C</sub>² − ℓ<sub>E+C</sub>²)/2 &nbsp;·&nbsp; the difference must be strictly positive &nbsp;·&nbsp; R<sub>S</sub> = L<sub>S</sub>/(4π)</td></tr>
-<tr><td>From a rest frequency &nbsp;·&nbsp; <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></td><td>R<sub>S</sub> = √2 C/Ω<sub>j</sub> at j = 1 &nbsp;·&nbsp; the measured rest angular frequency of the spin-only mode j = 1, n = κ = 0, color singlet</td></tr>
+<tr><td>From a rest frequency &nbsp;·&nbsp; <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></td><td>R<sub>S</sub> = √2 C/√(Ω<sub>j</sub>² − Ω₀²) at j = 1 &nbsp;·&nbsp; Ω₀ is the rest frequency of the uniform wave &nbsp;·&nbsp; Ω<sub>j</sub> is the measured rest angular frequency of the spin-only mode j = 1, n = κ = 0, color singlet</td></tr>
 <tr><td>Predicted, outside the fit</td><td>ℓ<sub>S+C</sub>² = ℓ<sub>E+S</sub>² + ℓ<sub>E+C</sub>² − 2L<sub>E</sub>²/9 &nbsp;·&nbsp; ℓ<sub>all</sub>² = ℓ<sub>E+S</sub>² + ℓ<sub>E+C</sub>² − L<sub>E</sub>²/9</td></tr>
 <tr><td>What the returns leave open</td><td>Multiplying all three radii by the same positive number preserves both ratios and every linked return. A measured absolute scale is indispensable.</td></tr>
 <tr><td>Every path and both ways to solve</td><td><a href="../lean-proofs/11.1_the_geometry.html#lengths">1.1 &nbsp;·&nbsp; Combined return lengths</a></td></tr>
@@ -318,10 +318,11 @@ main table.obj .tbd{font-weight:700;white-space:nowrap}
 <tr><td>Spin alone</td><td>(a, b) = (0, 0), &nbsp; n = 0, &nbsp; κ ∈ 3ℤ</td></tr>
 </tbody></table>
 <table class="obj "><thead><tr><th scope="col">Free modes · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a></th><th scope="col">Fixed radii and common speed C</th></tr></thead><tbody>
-<tr><td>Free wave law · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> + <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ)Ψ &nbsp;·&nbsp; Δᵢ ≤ 0 includes Rᵢ<sup>−2</sup></td></tr>
+<tr><td>Free wave law · <a href="../lean-proofs/schrodinger-derivation.html#D1">D1</a> + <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ − k₀²)Ψ &nbsp;·&nbsp; Δᵢ ≤ 0 includes Rᵢ<sup>−2</sup></td></tr>
+<tr><td>Rest constant</td><td>k₀² = 1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>² &nbsp;·&nbsp; <a href="../dark-matter-overview/waves-that-stay.html#rest-energy">derivation</a></td></tr>
 <tr><td>Joint basis</td><td>The three Laplacians commute and respect both turns. Products span the modes. A sum can mix them.</td></tr>
 <tr><td>Angular scales</td><td>rᵢ = C/Rᵢ, &nbsp; i ∈ {E, S, C} &nbsp;·&nbsp; <a href="../lean-proofs/geometry-fixing.html">radius calibration</a></td></tr>
-<tr><td>At rest, Ω = 2πf</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>²</td></tr>
+<tr><td>At rest, Ω = 2πf</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>² + Ω₀² &nbsp;·&nbsp; Ω₀² = r<sub>S</sub>²/4 + r<sub>C</sub>²</td></tr>
 <tr><td>Color Casimir</td><td>C₂(a,b) = (a² + ab + b² + 3a + 3b)/3</td></tr>
 <tr><td>Spatial wave vector k</td><td>ω² = Ω² + C²|k|²</td></tr>
 </tbody></table>
@@ -329,14 +330,16 @@ main table.obj .tbd{font-weight:700;white-space:nowrap}
 <table class="obj"><thead><tr><th scope="col">Spin alone · at rest</th><th scope="col">Round metric and free wave law</th></tr></thead><tbody>
 <tr><td>Squared wave number</td><td>k<sub>eff</sub>² = d(d + 2)/(2R<sub>S</sub>)² = j(j + 1)/R<sub>S</sub>²</td></tr>
 <tr><td>Spin wave speed</td><td>C &nbsp;·&nbsp; <a href="../lean-proofs/11.1_the_geometry.html#P2">P2</a></td></tr>
-<tr><td>Angular frequency</td><td>Ω<sub>j</sub>² = C² k<sub>eff</sub>²</td></tr>
-<tr><td>Frequency</td><td>f<sub>j</sub> = Ω<sub>j</sub>/(2π) = 2√(j(j + 1)) C/L<sub>S</sub></td></tr>
-<tr><td>Effective wavelength</td><td>λ<sub>j</sub> = 2π/k<sub>eff</sub> = L<sub>S</sub>/(2√(j(j + 1))) &nbsp; (j &gt; 0)</td></tr>
-</tbody></table><table class="obj spec"><thead><tr><th scope="col">Spin only j</th><th scope="col">Allowed κ</th><th scope="col">λ<sub>j</sub>/L<sub>S</sub></th><th scope="col">f<sub>j</sub>/(C/L<sub>S</sub>)</th></tr></thead><tbody>
-<tr><td>0</td><td>0</td><td><span class="label">Constant</span></td><td>0</td></tr>
-<tr><td>1</td><td>0</td><td>1/(2√2)</td><td>2√2</td></tr>
-<tr><td>3/2</td><td>±3</td><td>1/√15</td><td>√15</td></tr>
-<tr><td>2</td><td>0</td><td>1/(2√6)</td><td>2√6</td></tr>
+<tr><td>Spin space’s part of the rest constant</td><td>1/(4R<sub>S</sub>²) &nbsp;·&nbsp; <a href="../dark-matter-overview/waves-that-stay.html#rest-energy">derivation</a></td></tr>
+<tr><td>Spin term with its part of the constant</td><td>C²[k<sub>eff</sub>² + 1/(4R<sub>S</sub>²)] = (2j + 1)²C²/(4R<sub>S</sub>²)</td></tr>
+<tr><td>Turns in one full trip 4πR<sub>S</sub> at C</td><td>2j + 1 &nbsp;·&nbsp; whole for every j</td></tr>
+<tr><td>Rest frequency of the whole wave</td><td>Ω<sub>j</sub>² = (2j + 1)²C²/(4R<sub>S</sub>²) + C²/R<sub>C</sub>²</td></tr>
+<tr><td>Effective wavelength of k<sub>eff</sub></td><td>λ<sub>j</sub> = 2π/k<sub>eff</sub> = L<sub>S</sub>/(2√(j(j + 1))) &nbsp; (j &gt; 0)</td></tr>
+</tbody></table><table class="obj spec"><thead><tr><th scope="col">Spin only j</th><th scope="col">Allowed κ</th><th scope="col">λ<sub>j</sub>/L<sub>S</sub></th><th scope="col">Spin term f/(C/L<sub>S</sub>)</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td><span class="label">Constant</span></td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1/(2√2)</td><td>3</td></tr>
+<tr><td>3/2</td><td>±3</td><td>1/√15</td><td>4</td></tr>
+<tr><td>2</td><td>0</td><td>1/(2√6)</td><td>5</td></tr>
 </tbody></table>
 <table class="obj"><thead><tr><th scope="col" id="doublet">Color-singlet doublet</th><th scope="col">One flat complex line · additional premise</th></tr></thead><tbody>
 <tr><td>Allowed labels</td><td>j = ½, &nbsp; (a, b) = (0, 0), &nbsp; n = 3k, &nbsp; k ∈ ℤ</td></tr>
@@ -346,7 +349,7 @@ main table.obj .tbd{font-weight:700;white-space:nowrap}
 <tr><td>Invariant spin pairing</td><td>ε = iσ₂, &nbsp; A<sup>T</sup> ε A = ε, &nbsp; e<sub>+</sub> = (1, 0)<sup>T</sup></td></tr>
 <tr><td>Left doublet</td><td>ψ<sub>η</sub>(A<sup>−1</sup>S) = ψ<sub>Aη</sub>(S), &nbsp; m<sub>L</sub> = ±½</td></tr>
 <tr><td>Charge · N = 1</td><td>q = 3k q₀ = k e</td></tr>
-<tr><td>Free rest frequency</td><td>Ω² = 9k²(C/R<sub>E</sub>)² + (3/4)(C/R<sub>S</sub>)² &nbsp;·&nbsp; f = Ω/(2π)</td></tr>
+<tr><td>Free rest frequency</td><td>Ω² = 9k²(C/R<sub>E</sub>)² + (C/R<sub>S</sub>)² + (C/R<sub>C</sub>)² &nbsp;·&nbsp; f = Ω/(2π)</td></tr>
 <tr><td>Standing-wave test</td><td>This profile has a single winding and one right weight. Requiring opposite pairs on both axes would exclude it.</td></tr>
 </tbody></table><table class="obj "><thead><tr><th scope="col">Choice of boundary condition</th><th scope="col">Why one doublet survives</th></tr></thead><tbody>
 <tr><td>Minimal change</td><td>Keep the charge phase 1. Of the three spin phases 1, ζ, ζ⁻¹, the two nontrivial choices select κ = +1 or −1 respectively. Both leave the left doublet intact.</td></tr>

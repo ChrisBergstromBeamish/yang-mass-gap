@@ -237,7 +237,7 @@ main .trail button+button, main .trail a{margin:0}
 <table class="obj "><thead><tr><th scope="col">Rests on</th><th scope="col">Specification</th></tr></thead><tbody>
 <tr><td><span class="key">P1 · Geometry</span><span class="flag input">Input</span></td><td>K = [U(1) × SU(2) × SU(3)]/H · right returns</td></tr>
 <tr><td><span class="key">P2 · Wavefronts</span><span class="flag input">Input</span></td><td>C = 299,792,458 m/s locally in all 15 directions · 3 spatial + 12 internal</td></tr>
-<tr><td><span class="key">D1 · Free wave</span><span class="flag input">Input</span></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Δ<sub>K</sub>)Ψ · fixed radii</td></tr>
+<tr><td><span class="key">D1 · Free wave</span><span class="flag input">Input</span></td><td>∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Δ<sub>K</sub> − k₀²)Ψ · fixed radii<br>k₀² = 1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>² · <a href="../dark-matter-overview/waves-that-stay.html#rest-energy">derived</a></td></tr>
 <tr><td><span class="key">U5 · Charge</span><span class="flag input">Input</span></td><td>Additive winding readout · q(n) = n q₀ per grain</td></tr>
 <tr><td><span class="key">U5 · SI scale</span><span class="flag choice">Choice</span></td><td>3q₀ ≔ e · q₀ = e/3 = 5.34058878 × 10⁻²⁰ C</td></tr>
 <tr><td><span class="key">G1 · Whole packet</span><span class="flag input">Input</span></td><td>Q = Nℏ · N = 0, 1, 2, …</td></tr>
@@ -319,8 +319,8 @@ main .trail button+button, main .trail a{margin:0}
 <tr><td><span class="key">Intermode coupling</span><span class="flag fixed">Derived</span></td><td>D1 leaves these modes independent. Linked paths use the same three spaces.</td></tr>
 </tbody></table>
 <table class="obj "><thead><tr><th scope="col"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html">Free rest mode · D1</a></th><th scope="col">One grain</th></tr></thead><tbody>
-<tr><td><span class="key">Joint frequency</span><span class="flag fixed">Derived</span></td><td>Ω<sub>d</sub>² = Ω<sub>E</sub>² + Ω<sub>S</sub>² + Ω<sub>C</sub>²</td></tr>
-<tr><td><span class="key">Reference units</span><span class="flag fixed">Derived</span></td><td>(Ω<sub>d</sub>T₀)² = [1 + 3/(4s²) + 4/(3u²)]/9</td></tr>
+<tr><td><span class="key">Joint frequency</span><span class="flag fixed">Derived</span></td><td>Ω<sub>d</sub>² = Ω<sub>E</sub>² + Ω<sub>S</sub>² + Ω<sub>C</sub>² + Ω₀² · Ω₀ = Ck₀</td></tr>
+<tr><td><span class="key">Reference units</span><span class="flag fixed">Derived</span></td><td>(Ω<sub>d</sub>T₀)² = [1 + 1/s² + 7/(3u²)]/9</td></tr>
 <tr><td><span class="key">Effective wavelength</span><span class="flag fixed">Derived</span></td><td>λ<sub>eff</sub> = 2πC/Ω<sub>d</sub> · λ<sub>eff</sub>/L<sub>E</sub> = 1/(3Ω<sub>d</sub>T₀)</td></tr>
 <tr><td><span class="key">Action identification</span><span class="flag input">Input</span></td><td>Packet action Q = oscillator action E/Ω<sub>d</sub></td></tr>
 <tr><td><span class="key">Rest energy</span><span class="flag fixed">Derived</span></td><td>E<sub>d</sub> = ℏΩ<sub>d</sub></td></tr>
@@ -333,10 +333,10 @@ main .trail button+button, main .trail a{margin:0}
 </tbody></table>
 <table class="obj"><thead><tr><th scope="col">Equal scales</th><th scope="col">Down</th></tr></thead><tbody>
 <tr><td><span class="key">Illustration only</span><span class="flag choice">Choice</span></td><td>s = u = 1</td></tr>
-<tr><td><span class="key">(Ω<sub>d</sub>T₀)²</span><span class="flag fixed">Derived</span></td><td>37/108</td></tr>
-<tr><td><span class="key">m<sub>d</sub>/M₀</span><span class="flag fixed">Derived</span></td><td>√(37/108) ≈ 0.585314</td></tr>
-<tr><td><span class="key">f<sub>d</sub>T₀</span><span class="flag fixed">Derived</span></td><td>√(37/108)/(2π) ≈ 0.093156</td></tr>
-<tr><td><span class="key">λ<sub>eff</sub>/L<sub>E</sub></span><span class="flag fixed">Derived</span></td><td>√(12/37) ≈ 0.569495</td></tr>
+<tr><td><span class="key">(Ω<sub>d</sub>T₀)²</span><span class="flag fixed">Derived</span></td><td>13/27</td></tr>
+<tr><td><span class="key">m<sub>d</sub>/M₀</span><span class="flag fixed">Derived</span></td><td>√(13/27) ≈ 0.693889</td></tr>
+<tr><td><span class="key">f<sub>d</sub>T₀</span><span class="flag fixed">Derived</span></td><td>√(13/27)/(2π) ≈ 0.110436</td></tr>
+<tr><td><span class="key">λ<sub>eff</sub>/L<sub>E</sub></span><span class="flag fixed">Derived</span></td><td>√(3/13) ≈ 0.480384</td></tr>
 </tbody></table>
 <table class="obj" id="generation"><thead><tr><th scope="col"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Six-Quarks.html">Generations · §5.4</a></th><th scope="col">Three copies per charge · two laws</th></tr></thead><tbody>
 <tr><td><span class="key">Multiplicity · P1</span><span class="flag fixed">Derived</span></td><td>3 independent copies at fixed spin and charge</td></tr>

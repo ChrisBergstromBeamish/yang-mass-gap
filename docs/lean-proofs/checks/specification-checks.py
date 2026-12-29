@@ -181,34 +181,43 @@ check('C₂(1,1) = 3, C₂(1,0) = 4/3, C₂(0,0) = 0, C₂(3,0) = 6, C₂(2,2) =
       (C2(1, 1), C2(1, 0), C2(0, 0), C2(3, 0), C2(2, 2)) == (3, Fraction(4, 3), 0, 6, 8))
 check('C₂(a,b) = C₂(b,a): a conjugate mode has the same squared frequency',
       all(C2(a, b) == C2(b, a) for a in range(7) for b in range(7)))
-ok = True
+ok, tried = True, 0
 for _ in range(2000):
     RE, RS, RC = (10 ** random.uniform(-3, 3) for _ in range(3))
     c = 299792458.0
 
     def omega2(n, j, c2):
-        return c * c * (n * n / RE ** 2 + j * (j + 1) / RS ** 2 + c2 / RC ** 2)
+        return c * c * (n * n / RE ** 2 + (j + 0.5) ** 2 / RS ** 2 + (c2 + 1) / RC ** 2)    # rest constant 1/(4 RS²) + 1/RC² included
     A, B, D = math.sqrt(omega2(3, 0, 0)), math.sqrt(omega2(0, 1, 0)), math.sqrt(omega2(0, 0, 3))
-    ok &= close(3 * c / A, RE, 1e-9) and close(math.sqrt(2) * c / B, RS, 1e-9) and close(math.sqrt(3) * c / D, RC, 1e-9)
-    ok &= close(omega2(-1, 0.5, 4 / 3), A * A / 9 + 3 * B * B / 8 + 4 * D * D / 9, 1e-9)
-    ok &= close(A * RE / 3, c, 1e-9) and close(B * RS / math.sqrt(2), c, 1e-9) and close(D * RC / math.sqrt(3), c, 1e-9)
+    w2 = omega2(0, 0, 0)                                                      # Ω₀², the uniform wave
+    ok &= close(w2, c * c * (1 / (4 * RS ** 2) + 1 / RC ** 2), 1e-9) and close(w2, (3 * B * B + 8 * D * D) / 35, 1e-9)
+    ok &= 4 * B * B > D * D and 9 * D * D > B * B and A * A > w2
+    if w2 > 1e6 * 9 * c * c / RE ** 2 or min(4 * B * B - D * D, 9 * D * D - B * B) < 1e-5 * (B * B + D * D):
+        continue                                                              # a difference of nearly equal squares: not a fair test in floats
+    tried += 1
+    a_, b_, d_ = (math.sqrt(x * x - w2) for x in (A, B, D))
+    ok &= close(3 * c / a_, RE, 1e-7) and close(math.sqrt(2) * c / b_, RS, 1e-7) and close(math.sqrt(3) * c / d_, RC, 1e-7)
+    ok &= close(omega2(-1, 0.5, 4 / 3), A * A / 9 + 8 * B * B / 21 + 29 * D * D / 63, 1e-9)
     s, u, L0 = RS / RE, RC / RE, RE / 3
     T0 = L0 / c
-    ok &= close(math.sqrt(2) * A / (3 * B), s, 1e-9) and close(A / (math.sqrt(3) * D), u, 1e-9)
-    ok &= close(c / A, L0, 1e-9) and close(1 / A, T0, 1e-9) and close(A * T0, 1, 1e-9)
+    ok &= close(math.sqrt(2) * a_ / (3 * b_), s, 1e-7) and close(a_ / (math.sqrt(3) * d_), u, 1e-7)
+    ok &= close(c / a_, L0, 1e-7) and close(1 / a_, T0, 1e-7)
     n, j, c2 = random.choice((-4, -1, 0, 2, 3)), random.choice((0, 0.5, 1, 1.5)), float(C2(random.randint(0, 3), random.randint(0, 3)))
-    ok &= close(omega2(n, j, c2) * T0 * T0, (n * n + j * (j + 1) / s ** 2 + c2 / u ** 2) / 9, 1e-9)
+    ok &= close(omega2(n, j, c2) * T0 * T0, (n * n + (j + 0.5) ** 2 / s ** 2 + (c2 + 1) / u ** 2) / 9, 1e-9)
     LE, LS, L8, X, Y, Z, T = lengths(RE, RS, RC)
     al, de = X / LE, Y / LE
-    ok &= close(A * LE / (6 * PI * c), 1, 1e-9)
+    ok &= close(a_ * LE / (6 * PI * c), 1, 1e-7)
 check('radii from the rest frequencies A, B, D; the mixed triplet; the wave-speed equalities; model units', ok,
-      '2000 random radii')
+      '%d of 2000 random radii; the rest have squares too close for floats and are covered by the exact fractions' % tried)
 ok = True
 for _ in range(2000):
     # exact, in units with C = 1: squared radii as fractions
     e2, s2r, c2r = (Fraction(random.randint(1, 10 ** 6), random.randint(1, 10 ** 6)) for _ in range(3))
-    A2, B2, D2 = 9 / e2, 2 / s2r, 3 / c2r
-    ok &= A2 / 9 + 3 * B2 / 8 + 4 * D2 / 9 == 1 / e2 + Fraction(3, 4) / s2r + Fraction(4, 3) / c2r
+    W2 = Fraction(1, 4) / s2r + 1 / c2r                                        # the rest constant, Ω₀²
+    A2, B2, D2 = 9 / e2 + W2, 2 / s2r + W2, 3 / c2r + W2
+    ok &= W2 == (3 * B2 + 8 * D2) / 35 and (4 * B2 - D2) / 35 == Fraction(1, 4) / s2r and (9 * D2 - B2) / 35 == 1 / c2r
+    ok &= A2 / 9 + 8 * B2 / 21 + 29 * D2 / 63 == 1 / e2 + 1 / s2r + Fraction(7, 3) / c2r
+    A2, B2, D2 = A2 - W2, B2 - W2, D2 - W2
     ok &= (2 * A2 / (9 * B2), A2 / (3 * D2)) == (s2r / e2, c2r / e2)            # s², u²
     al2 = (1 + 4 * s2r / e2) / 9                                              # α² = (1 + 4s²)/9
     de2 = (1 + 12 * c2r / e2) / 9                                             # δ² = (1 + 12u²)/9

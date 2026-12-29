@@ -209,7 +209,22 @@ main h3{scroll-margin-top:12px}
       "title": "Standing waves",
       "standing_wave_compatibility_required_where_applicable": 1,
       "general_test": null,
-      "two_opposite_harmonics_only": "same nonzero frequency, opposite nonzero wave numbers, |a|=|b|&gt;0, fixed relative phase. Circuit must close separately."
+      "two_opposite_harmonics_only": "same nonzero frequency, opposite nonzero wave numbers, |a|=|b|&gt;0, fixed relative phase. Circuit must close separately.",
+      "rest_constant": {
+        "applies_to": "free scalar wave Ψ at fixed radii. Light has no such term.",
+        "law": "∂ₜ²Ψ = c₀²(Δₓ+Δ_E+Δ_S+Δ_C−k₀²)Ψ",
+        "k0_squared": "1/(4R_S²)+1/R_C²",
+        "rest_frequency": "Ω² = Ω₀²+c₀²[n²/R_E²+j(j+1)/R_S²+C₂(a,b)/R_C²], Ω₀ = c₀k₀",
+        "lowest": "Ω₀, the uniform wave n=j=0, (a,b)=(0,0)",
+        "test": "Start a pulse at one point. A straight path of length s in the 15 space directions arrives at time s/c₀. The wave is zero between arrivals.",
+        "Omega0_rad_per_s": null,
+        "rest_energy_J": null,
+        "needs": [
+          "R_S",
+          "R_C"
+        ],
+        "derivation": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/waves-that-stay.html#rest-energy"
+      }
     },
     "4": {
       "title": "Complete packet action",
@@ -305,6 +320,7 @@ main h3{scroll-margin-top:12px}
       "collapse_interval_s": null,
       "minimum_spatial_step_m": null,
       "positive_energy_floor_J": null,
+      "rest_energy_of_the_uniform_wave_J": null,
       "causal_domain": null,
       "ray_map": null,
       "interacting_action_pairing": null,
@@ -447,6 +463,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "STATE",
       "original_scope": "Free scalar, unit clock, zero spatial momentum, pure electric harmonic with constant spin and colour profile.",
       "catalogue_test": "Ω=2πv|n|/L for n≠0, hence Ω≥6πv/L in this sector. The one-loop bound 2πv/L is weaker.",
+      "with_rest_constant": "Ω² = (2πvn/L)² + Ω₀², Ω₀ = vk₀, n ∈ 3ℤ. The uniform wave n = 0 has Ω = Ω₀.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c009--single-loop-frequency",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html"
     },
@@ -460,6 +477,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Flat external geometry, positive branch, admitted internal eigenmode U of L_K with eigenvalue λ_K and one action unit.",
       "catalogue_test": "ω≥0, ω²−Ω²−c₀²|k|²=0 and E²−c₀²|p|²=(ℏΩ)². For Ω&gt;0 require m_kin=ℏΩ/c₀².",
+      "with_rest_constant": "Set Ω² = v²(λ_K+k₀²). Then Ω ≥ vk₀ &gt; 0 for every mode of Ψ. The tests keep their form. Light has no such term.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c010--external-motion",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html"
     },
@@ -512,6 +530,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "STATE",
       "original_scope": "Fixed-node branch with equal nonzero opposite amplitudes. Example uses T03 at rest with f=1, n=±3.",
       "catalogue_test": "𝒲₀Ψ=0 and Ψ(t,θ)=0 for all t at θ=(2m+1)π/6, m∈ℤ. The spatial profile is nonzero.",
+      "with_rest_constant": "Ω² = 9v²/R_E² + Ω₀². The nodes stay at the same places.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c014--standing-output",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html"
     },
@@ -1591,6 +1610,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Isolated free scalar branch, one grain, zero external momentum",
       "catalogue_test": "Require Ω₀²&gt;0 for m_kin=ℏΩ₀/c₀²&gt;0. The free constant mode fails this test and Ω₀=0 has no oscillator action normalization.",
+      "with_rest_constant": "The uniform wave passes: Ω₀² = v²k₀² &gt; 0, k₀² = 1/(4R_S²)+1/R_C². It needs no nonconstant mode and no extra restoring law. The value of Ω₀ waits on R_S and R_C.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c097--dark-rest-frequency",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-inertia/dark-matter-inertia.html"
     },
@@ -1760,6 +1780,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "EXAMPLE",
       "original_scope": "Real counterpropagating pair on a linked spin curve, equal internal frequencies and matched amplitudes",
       "catalogue_test": "[cos(β−Ωt)+cos(β+Ωt)]/2=cos β cos Ωt. Its nodes β=π/2 mod π stay fixed.",
+      "with_rest_constant": "Ω² = 2v²/R_S² + Ω₀². The nodes stay fixed at β = π/2 mod π.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c110--standing-pair",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/waves-that-fit/waves-that-fit.html"
     },
@@ -1825,6 +1846,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Single positive pure charge mode with n a positive multiple of three, fixed v and one complete action unit",
       "catalogue_test": "EₙL=hnv. Doubling this one scale halves Eₙ for the same n and v.",
+      "with_rest_constant": "Eₙ² = (hnv/L)² + (ℏΩ₀)². Doubling L alone quarters the first term only. Doubling all three radii halves Eₙ.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c115--length-scaling",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/larger-internal-space/larger-internal-space.html"
     },
@@ -2163,6 +2185,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Flat free scalar between updates, positive frequencies and finite energy.",
       "catalogue_test": "For support in W ≥ ωmin, ⟨b,Wb⟩ − ωmin Q ≥ 0.",
+      "with_rest_constant": "W² = −c₀²Δₓ + v²(L_K+k₀²) ≥ Ω₀². So ωmin = Ω₀ &gt; 0 passes for every free packet of Ψ. Its value waits on R_S and R_C.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c141--whole-wave-energy",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html"
     },
@@ -2176,6 +2199,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Neutral scalar n = 0, symmetric metric, no surviving colour-constant band under time filtering.",
       "catalogue_test": "Q ≥ ℏ and E − √3 ℏv/R_C ≥ 0 for every nonempty packet.",
+      "with_rest_constant": "E ≥ ℏ√(3v²/R_C²+Ω₀²) for every nonempty packet. The earlier bound still holds.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c142--neutral-scalar-floor",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/Cover-Letter.html"
     },
@@ -2254,6 +2278,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Symmetric free scalar law at zero external momentum. Exclude the full constant mode.",
       "catalogue_test": "Ωmin² = min{2ν_S²,9ν_E²,3ν_C²,M}. Equal ν gives 2ν².",
+      "with_rest_constant": "The uniform wave is lowest: Ω₀². The next is Ω₀² + min{2ν_S²,9ν_E²,3ν_C²,M}. Equal ν gives 5ν²/4 and 13ν²/4.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c148--four-scalar-candidates",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/frequencies.html"
     },
@@ -2267,6 +2292,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Minimize over colour-varying eigenmodes of the same free scalar metric.",
       "catalogue_test": "Ωcol² = min{3ν_C²,M}. Restricting n = 0 gives Ωcol² = 3ν_C².",
+      "with_rest_constant": "Ωcol² = Ω₀² + min{3ν_C²,M}. Restricting n = 0 gives 3ν_C² + Ω₀².",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c149--colour-active-candidates",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/frequencies.html"
     },
@@ -2293,6 +2319,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Closed linear shape space S invariant for all real times under the free propagation group. Apply to shapes before enforcing integer action.",
       "catalogue_test": "S ∩ ran(P_C) = {0} implies 1_[0,Ωcol)(W) S = {0} and ⟨b,Wb⟩ ≥ Ωcol Q for b ∈ S.",
+      "with_rest_constant": "W² and Ωcol² both gain Ω₀². The conclusion keeps its form.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c151--no-low-frequency-branch",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/bands.html"
     },
@@ -2358,6 +2385,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "One positive free harmonic at a unit clock and one complete grain.",
       "catalogue_test": "Set k = 0. E = ℏvκᵣ = hv/λeff = m_kin c₀², where h is Planck’s constant.",
+      "with_rest_constant": "E = ℏv√(κᵣ²+k₀²) = m_kin c₀², and λeff = 2πv/Ω.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c156--rest-mass-from-internal-length",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/length-to-mass.html"
     },
@@ -2462,6 +2490,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Free static flat branch between two global updates.",
       "catalogue_test": "q(t) = q(0)cos(Ωt)+q̇(0)sin(Ωt)/Ω if Ω &gt; 0. For Ω = 0 require q(t) = q(0)+tq̇(0).",
+      "with_rest_constant": "Ω² = c₀²|k|²+v²(λᵣ+k₀²). The case Ω = 0 does not occur for Ψ.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c164--reconstruction-from-one-slice",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/what-survives.html"
     },
@@ -2501,6 +2530,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "EXAMPLE",
       "original_scope": "Relax the symmetric colour metric, holding v and R_C fixed. Test the linked spectrum for 0 &lt; ε ≤ 1.",
       "catalogue_test": "Triplet eigenvalue ε(4/3)+4(1−ε)/3 = 4/3. Lowest neutral colour eigenvalue 3ε gives Ω = √(3ε)v/R_C.",
+      "with_rest_constant": "At ε = 1 the lowest neutral colour mode has Ω² = 3v²/R_C² + Ω₀². The constant is derived for the symmetric metric only. Its value for ε &lt; 1 is TBD.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c167--metric-ambiguity",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/colour-metric.html"
     },
@@ -2514,6 +2544,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "OPEN",
       "original_scope": "Require a common neutral colour-mode frequency floor in the C167 deformation family at fixed v,R_C &gt; 0.",
       "catalogue_test": "inf Ωneutral ≥ √(3ε₀)v/R_C iff inf ε ≥ ε₀ &gt; 0 within this family.",
+      "with_rest_constant": "Ω² = 3εv²/R_C² + Ω₀²(ε). Ω₀(ε) is TBD for ε &lt; 1, so the equivalence is open.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c168--uniform-metric-bound",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/colour-metric.html"
     },
@@ -2527,6 +2558,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "EXAMPLE",
       "original_scope": "Allow the full internal constant alongside neutral colour-changing modes on unbounded flat space.",
       "catalogue_test": "0 ≤ Eχ ≤ ℏc₀δ → 0. The full infimum is 0 even when the colour-difference edge is √3ℏv/R_C.",
+      "with_rest_constant": "Ωχ² = c₀²|k|²+Ω₀², so Eχ ≥ ℏΩ₀ &gt; 0. This branch no longer reaches zero.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c169--hidden-low-energy-branch",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/hidden-wave.html"
     },
@@ -2813,6 +2845,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Free scalar branch, flat outside, constant radii, common internal speed v, complete orthonormal internal eigenmodes.",
       "catalogue_test": "For every occupied mode, ω²−c₀²‖k‖²−Ωⱼ² = 0, Ωⱼ² ≥ 0. Ωⱼ² = v²λⱼ/R² for common scale R and dimensionless eigenvalue λⱼ. The constant profile has Ω₀ = 0.",
+      "with_rest_constant": "Ωⱼ² = v²(λⱼ/R²+k₀²). The constant profile has Ω₀² = v²k₀² &gt; 0.",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c191--internal-harmonic-reduction",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html"
     },
@@ -2826,6 +2859,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "EXAMPLE",
       "original_scope": "Equal generator scales R, k = 0, j = ½, colour triplet, surviving row κ = −1, selected pair n = −1,2.",
       "catalogue_test": "(Ω₋₁R/v)² = 37/12 and (Ω₂R/v)² = 73/12, each with 18 amplitudes. Ratio Ω₂/Ω₋₁ = √(73/37).",
+      "with_rest_constant": "(Ω₋₁R/v)² = 13/3 and (Ω₂R/v)² = 22/3. Ratio Ω₂/Ω₋₁ = √(22/13).",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c192--equal-scale-quark-frequencies",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html"
     },
@@ -3398,6 +3432,7 @@ main h3{scroll-margin-top:12px}
       "source_role": "CHECK",
       "original_scope": "Scalar branch on the symmetric linked product, unit clock, zero external momentum, v &gt; 0. Use j for spin, (a,b) for colour and n for electric winding.",
       "catalogue_test": "Require Ω²−v²[n²/R_E²+j(j+1)/R_S²+C₂/R_C²] = 0, with 2j,a,b nonnegative integers and n integral.",
+      "with_rest_constant": "Require Ω²−v²[n²/R_E²+j(j+1)/R_S²+C₂/R_C²+k₀²] = 0, k₀² = 1/(4R_S²)+1/R_C².",
       "catalogue": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/16d-constraints.html#c236--internal-metric-spectrum",
       "article": "https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/Internal-Spaces-Map.html"
     },

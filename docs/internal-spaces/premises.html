@@ -351,15 +351,16 @@ dV = [1 + η ∑<sub>i</sub> p<sub>i</sub>(x − R<sub>i</sub>)] dμ</div>
 </tbody></table>
 <h2 id="wave-test">1. Frequency and length checks</h2>
 <table class="obj spec"><thead><tr><th scope="col">Free rest mode</th><th scope="col">Labels</th><th scope="col">Angular frequency</th></tr></thead><tbody>
-<tr><td>Charge · A</td><td>n = 3, j = 0, singlet</td><td>A = 3C/R<sub>E</sub> = 1/T₀</td></tr>
-<tr><td>Spin · B</td><td>n = κ = 0, j = 1, singlet</td><td>B = √2 C/R<sub>S</sub></td></tr>
-<tr><td>Color · D</td><td>n = j = 0, octet (1,1)</td><td>D = √3 C/R<sub>C</sub></td></tr>
+<tr><td>Charge · A</td><td>n = 3, j = 0, singlet</td><td>A² = 9C²/R<sub>E</sub>² + Ω₀² = 1/T₀² + Ω₀²</td></tr>
+<tr><td>Spin · B</td><td>n = κ = 0, j = 1, singlet</td><td>B² = 2C²/R<sub>S</sub>² + Ω₀²</td></tr>
+<tr><td>Color · D</td><td>n = j = 0, octet (1,1)</td><td>D² = 3C²/R<sub>C</sub>² + Ω₀²</td></tr>
+<tr><td>Uniform wave</td><td>n = j = 0, singlet</td><td>Ω₀² = r<sub>S</sub>²/4 + r<sub>C</sub>² &nbsp;·&nbsp; <a href="../dark-matter-overview/waves-that-stay.html#rest-energy">derived</a></td></tr>
 </tbody></table>
 <table class="obj "><thead><tr><th scope="col">Independent test</th><th scope="col">Prediction under P1, P2 and D1</th></tr></thead><tbody>
-<tr><td>Fixed metric</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>². Orthogonal factors supply separate Laplacians. The linked turns restrict their allowed rows.</td></tr>
-<tr><td>Mixed triplet M</td><td>n = κ = −1, j = ½, (a,b) = (1,0), C₂ = 4/3.<br>M² = A²/9 + 3B²/8 + 4D²/9. A separate M tests the sum of the three terms.</td></tr>
-<tr><td>Wave speed P2</td><td>Use <a href="../lean-proofs/geometry-fixing.html#lengths">independent lengths</a> and the assigned frequencies.<br>A R<sub>E</sub>/3 = B R<sub>S</sub>/√2 = D R<sub>C</sub>/√3 = C. Radii fitted from A, B, D make these equalities automatic.</td></tr>
-<tr><td>Path ratios α, δ</td><td>α = ℓ<sub>E+S</sub>/L<sub>E</sub>, &nbsp; δ = ℓ<sub>E+C</sub>/L<sub>E</sub><br>B/A = 2√2 / [3√(9α² − 1)]<br>D/A = 2 / √(9δ² − 1)<br>A L<sub>E</sub> / (6πC) = 1</td></tr>
+<tr><td>Fixed metric</td><td>Ω² = n²r<sub>E</sub>² + j(j + 1)r<sub>S</sub>² + C₂(a,b)r<sub>C</sub>² + Ω₀². Orthogonal factors supply separate Laplacians. The linked turns restrict their allowed rows.</td></tr>
+<tr><td>Mixed triplet M</td><td>n = κ = −1, j = ½, (a,b) = (1,0), C₂ = 4/3.<br>M² = A²/9 + 8B²/21 + 29D²/63. A separate M tests the sum of the terms.</td></tr>
+<tr><td>Wave speed P2</td><td>Use <a href="../lean-proofs/geometry-fixing.html#lengths">independent lengths</a> and the assigned frequencies.<br>√(A² − Ω₀²) R<sub>E</sub>/3 = √(B² − Ω₀²) R<sub>S</sub>/√2 = √(D² − Ω₀²) R<sub>C</sub>/√3 = C, with Ω₀² = (3B² + 8D²)/35. Radii fitted from A, B, D make these equalities automatic.</td></tr>
+<tr><td>Path ratios α, δ</td><td>α = ℓ<sub>E+S</sub>/L<sub>E</sub>, &nbsp; δ = ℓ<sub>E+C</sub>/L<sub>E</sub><br>√[(B² − Ω₀²)/(A² − Ω₀²)] = 2√2 / [3√(9α² − 1)]<br>√[(D² − Ω₀²)/(A² − Ω₀²)] = 2 / √(9δ² − 1)<br>√(A² − Ω₀²) L<sub>E</sub> / (6πC) = 1</td></tr>
 </tbody></table>
 <section class="experiment" aria-labelledby="trial-name">
 <h3 id="trial-name">Vary the spin radius at fixed C</h3>
@@ -371,11 +372,12 @@ dV = [1 + η ∑<sub>i</sub> p<sub>i</sub>(x − R<sub>i</sub>)] dμ</div>
 </div>
 <div id="trial-result" aria-live="polite">
 <table class="obj"><thead><tr><th scope="col">Factor</th><th scope="col">Radius</th><th scope="col">Speed</th><th scope="col">Rest Ω</th></tr></thead>
-<tbody><tr><td>Charge A</td><td>1</td><td>1</td><td>3</td></tr>
-<tr><td>Spin B</td><td id="srad">1</td><td id="svel">1</td><td id="somega">1.414214</td></tr>
-<tr><td>Color D</td><td>1</td><td>1</td><td>1.732051</td></tr></tbody></table>
-<p><strong>Mixed triplet M &nbsp; <span id="mixed">1.755942</span></strong></p>
-<p id="meaning">Equal radii give M² = 1 + ¾ + 4/3 = 37/12.</p>
+<tbody><tr><td>Charge A</td><td>1</td><td>1</td><td id="aomega">3.201562</td></tr>
+<tr><td>Spin B</td><td id="srad">1</td><td id="svel">1</td><td id="somega">1.802776</td></tr>
+<tr><td>Color D</td><td>1</td><td>1</td><td id="domega">2.061553</td></tr>
+<tr><td>Uniform wave</td><td></td><td>1</td><td id="uomega">1.118034</td></tr></tbody></table>
+<p><strong>Mixed triplet M &nbsp; <span id="mixed">2.081666</span></strong></p>
+<p id="meaning">Equal radii give M² = 1 + ¾ + 4/3 + 5/4 = 13/3.</p>
 </div>
 </section>
 <script>
@@ -383,11 +385,12 @@ dV = [1 + η ∑<sub>i</sub> p<sub>i</sub>(x − R<sub>i</sub>)] dμ</div>
  const box=document.querySelector('.experiment'),buttons=box.querySelectorAll('button');
  const set=(id,t)=>document.getElementById(id).textContent=t;
  for(const b of buttons)b.addEventListener('click',()=>{
-  const r=Number(b.dataset.r),B=Math.SQRT2/r;
+  const r=Number(b.dataset.r),w=1/(4*r*r)+1;
   for(const x of buttons)x.setAttribute('aria-pressed',String(x===b));
-  set('srad',r);set('somega',B.toFixed(6));
-  set('mixed',Math.sqrt(1+3*B*B/8+4/3).toFixed(6));
-  set('meaning',r===1?'Equal radii give M² = 1 + ¾ + 4/3 = 37/12.':r===2?'Doubling the spin radius halves B. The spin term in M² falls to one quarter.':'Halving the spin radius doubles B. The spin term in M² grows fourfold.');
+  set('srad',r);set('somega',Math.sqrt(2/(r*r)+w).toFixed(6));
+  set('aomega',Math.sqrt(9+w).toFixed(6));set('domega',Math.sqrt(3+w).toFixed(6));set('uomega',Math.sqrt(w).toFixed(6));
+  set('mixed',Math.sqrt(1+3/(4*r*r)+4/3+w).toFixed(6));
+  set('meaning',r===1?'Equal radii give M² = 1 + ¾ + 4/3 + 5/4 = 13/3.':r===2?'Doubling the spin radius cuts both spin terms in M² to one quarter. The other two rows move with the constant.':'Halving the spin radius makes both spin terms in M² four times as large. The other two rows move with the constant.');
 });
 })();
 </script>

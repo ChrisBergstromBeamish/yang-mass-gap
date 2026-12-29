@@ -68,30 +68,45 @@ check('λref = LE/3, τref = λref/C = 2π T0, L0 = RE/3, E0 = h/τref = hbar/T0
       ok, '2,000 random charge radii')
 
 # ---------------------------------------------------------------- 3. the reference wave
+def rest2_T0(s, u):
+    """(Ω0 T0)^2 for the uniform wave: the rest constant k0^2 = 1/(4 RS^2) + 1/RC^2, exact."""
+    return (Fraction(1, 4) / (s * s) + 1 / Fraction(u * u)) / 9
+
+
 def omega2_T0(n, jj1, c2, s, u):
-    """(Ω T0)^2 for a rest mode: [n^2 + j(j+1)/s^2 + C2/u^2] / 9, exact."""
-    return (Fraction(n * n) + Fraction(jj1) / (s * s) + Fraction(c2) / (u * u)) / 9
+    """(Ω T0)^2 for a rest mode: [n^2 + j(j+1)/s^2 + C2/u^2] / 9 + (Ω0 T0)^2, exact."""
+    return (Fraction(n * n) + Fraction(jj1) / (s * s) + Fraction(c2) / (u * u)) / 9 + rest2_T0(s, u)
 
 
-check('reference wave n = ±3, j = 0, (a,b) = (0,0): Ω3 T0 = 1',
-      omega2_T0(3, 0, 0, Fraction(1), Fraction(1)) == 1 and omega2_T0(-3, 0, 0, Fraction(7, 5), Fraction(2, 9)) == 1)
+def above(n, jj1, c2, s, u):
+    """(Ω^2 − Ω0^2) T0^2: how far a rest mode lies above the uniform wave."""
+    return omega2_T0(n, jj1, c2, s, u) - rest2_T0(s, u)
+
+
+check('reference wave n = ±3, j = 0, (a,b) = (0,0): (Ω3^2 − Ω0^2) T0^2 = 1',
+      above(3, 0, 0, Fraction(1), Fraction(1)) == 1 and above(-3, 0, 0, Fraction(7, 5), Fraction(2, 9)) == 1)
+check('equal radii: the uniform wave has (Ω0 T0)^2 = 5/36 and the reference wave (Ω3 T0)^2 = 41/36',
+      rest2_T0(Fraction(1), Fraction(1)) == Fraction(5, 36) and omega2_T0(3, 0, 0, Fraction(1), Fraction(1)) == Fraction(41, 36))
+check('every rest mode with its constant: (Ω T0)^2 = [n^2 + (j + 1/2)^2/s^2 + (C2 + 1)/u^2] / 9',
+      all(omega2_T0(n, Fraction(t * (t + 2), 4), c, s, u) == (n * n + Fraction((t + 1) ** 2, 4) / (s * s) + (c + 1) / (u * u)) / 9
+          for n in range(-4, 5) for t in range(6) for c in (Fraction(0), Fraction(4, 3), Fraction(3)) for s in (Fraction(1, 2), Fraction(7, 5)) for u in (Fraction(3, 4), Fraction(2))))
 wl = [Fraction(1, abs(n)) for n in range(-60, 61) if n != 0 and n % 3 == 0]      # λn / LE for charge alone
 check('charge alone, n in 3Z: the longest wavelength is LE/3', max(wl) == Fraction(1, 3))
 check('charge alone: wavelengths LE/|n| fall below any bound as |n| grows',
       all(Fraction(1, 3 * m) < Fraction(1, 3 * (m - 1)) for m in range(2, 500)) and Fraction(1, 3 * 10 ** 9) < Fraction(1, 10 ** 9))
-spin_only = omega2_T0(0, 2, 0, Fraction(1), Fraction(1))
-check('equal radii: the spin-only mode j = 1 has (Ω T0)^2 = 2/9, Ω T0 = 0.4714045208',
+spin_only = above(0, 2, 0, Fraction(1), Fraction(1))
+check('equal radii: the spin-only mode j = 1 has (Ω^2 − Ω0^2) T0^2 = 2/9, whose root is √2/3 = 0.4714045208',
       spin_only == Fraction(2, 9) and sig10(math.sqrt(2) / 3) == '0.4714045208')
-check('equal radii: the color-only mode (1,1) has (Ω T0)^2 = 1/3; it lies below the reference wave when u > 1/√3 = 0.5773502692',
-      omega2_T0(0, 0, 3, Fraction(1), Fraction(1)) == Fraction(1, 3) and sig10(1 / math.sqrt(3)) == '0.5773502692'
-      and omega2_T0(0, 0, 3, Fraction(1), Fraction(57, 100)) > 1 > omega2_T0(0, 0, 3, Fraction(1), Fraction(58, 100)))
+check('equal radii: the color-only mode (1,1) has (Ω^2 − Ω0^2) T0^2 = 1/3; it lies below the reference wave when u > 1/√3 = 0.5773502692',
+      above(0, 0, 3, Fraction(1), Fraction(1)) == Fraction(1, 3) and sig10(1 / math.sqrt(3)) == '0.5773502692'
+      and above(0, 0, 3, Fraction(1), Fraction(57, 100)) > 1 > above(0, 0, 3, Fraction(1), Fraction(58, 100)))
 check('the spin-only mode j = 1 lies below the reference wave when s > √2/3',
-      omega2_T0(0, 2, 0, Fraction(47, 100), Fraction(1)) > 1 > omega2_T0(0, 2, 0, Fraction(48, 100), Fraction(1)))
+      above(0, 2, 0, Fraction(47, 100), Fraction(1)) > 1 > above(0, 2, 0, Fraction(48, 100), Fraction(1)))
 check('the mixed mode n = -1, j = 1/2, (1,0) lies below the reference wave when 3/(4 s^2) + 4/(3 u^2) < 8',
-      omega2_T0(-1, Fraction(3, 4), Fraction(4, 3), Fraction(47, 100), Fraction(577, 1000)) < 1
-      and omega2_T0(0, 2, 0, Fraction(47, 100), Fraction(577, 1000)) > 1 and omega2_T0(0, 0, 3, Fraction(47, 100), Fraction(577, 1000)) > 1,
-      'at s = 0.47, u = 0.577 it is %.4f while the spin-only and color-only modes are above 1'
-      % float(omega2_T0(-1, Fraction(3, 4), Fraction(4, 3), Fraction(47, 100), Fraction(577, 1000))))
+      above(-1, Fraction(3, 4), Fraction(4, 3), Fraction(47, 100), Fraction(577, 1000)) < 1
+      and above(0, 2, 0, Fraction(47, 100), Fraction(577, 1000)) > 1 and above(0, 0, 3, Fraction(47, 100), Fraction(577, 1000)) > 1,
+      'at s = 0.47, u = 0.577 it is %.4f above the uniform wave while the spin-only and color-only modes are more than 1 above it'
+      % float(above(-1, Fraction(3, 4), Fraction(4, 3), Fraction(47, 100), Fraction(577, 1000))))
 
 
 def allowed(n, twoj, a, b):
@@ -104,15 +119,17 @@ labels = [(n, twoj, a, b) for n in range(-7, 8) for twoj in range(0, 7) for a in
           if allowed(n, twoj, a, b) and (n, twoj, a, b) != (0, 0, 0, 0)]
 for _ in range(400):
     s, uu = Fraction(rng.randint(5, 400), 100), Fraction(rng.randint(5, 400), 100)
-    lowest = min(omega2_T0(n, Fraction(twoj * (twoj + 2), 4), Fraction(a * a + a * b + b * b + 3 * a + 3 * b, 3), s, uu)
+    ok &= all(omega2_T0(n, Fraction(twoj * (twoj + 2), 4), Fraction(a * a + a * b + b * b + 3 * a + 3 * b, 3), s, uu) > rest2_T0(s, uu)
+              for n, twoj, a, b in labels)
+    lowest = min(above(n, Fraction(twoj * (twoj + 2), 4), Fraction(a * a + a * b + b * b + 3 * a + 3 * b, 3), s, uu)
                  for n, twoj, a, b in labels)
     four = min(Fraction(1), Fraction(2) / (9 * s * s), Fraction(1) / (3 * uu * uu),
                (1 + Fraction(3, 4) / (s * s) + Fraction(4, 3) / (uu * uu)) / 9)
     ok &= lowest == four
-check('the lowest allowed rest mode is always one of four: (±3,0,(0,0)), (0,1,(0,0)), (0,0,(1,1)) or (∓1,1/2,(1,0) or (0,1))',
+check('the uniform wave is the lowest; the next allowed rest mode is always one of four: (±3,0,(0,0)), (0,1,(0,0)), (0,0,(1,1)) or (∓1,1/2,(1,0) or (0,1))',
       ok, '%d allowed labels, 400 random pairs s, u' % len(labels))
-check('which rest mode is lowest depends on s and u',
-      omega2_T0(0, 2, 0, Fraction(1, 3), Fraction(1)) > 1 > omega2_T0(0, 2, 0, Fraction(1), Fraction(1)),
+check('which rest mode comes next above the uniform wave depends on s and u',
+      above(0, 2, 0, Fraction(1, 3), Fraction(1)) > 1 > above(0, 2, 0, Fraction(1), Fraction(1)),
       'spin-only above the reference wave at s = 1/3, below it at s = 1')
 
 # ---------------------------------------------------------------- 4. weights of the generators
@@ -195,9 +212,9 @@ def packet(R_E, R_S, R_C):
 
 
 def freq(c, R_E, R_S, R_C):
-    """D1 with C = 1: ω^2 = |k|^2 + n^2/RE^2 + j(j+1)/RS^2 + C2/RC^2."""
+    """D1 with C = 1: ω^2 = |k|^2 + n^2/RE^2 + j(j+1)/RS^2 + C2/RC^2 + k0^2, k0^2 = 1/(4 RS^2) + 1/RC^2."""
     _, k, n, m, w, jj1, c2 = c
-    return math.sqrt(sum(x * x for x in k) + n * n / R_E ** 2 + jj1 / R_S ** 2 + c2 / R_C ** 2)
+    return math.sqrt(sum(x * x for x in k) + n * n / R_E ** 2 + (jj1 + 0.25) / R_S ** 2 + (c2 + 1) / R_C ** 2)
 
 
 def overlap(comps, radii, X, al):
@@ -270,7 +287,7 @@ c_rest = (1.0, [0.4, 0.0, 0.0], 3, 0.0, (0.0, 0.0), 0.0, 0.0)               # re
 w_e = freq(c_rest, 3.0, 3.0, 3.0)
 c_str = (1.0, [0.2, 0.0, 0.0], 3, 0.0, (0.0, 0.0), 0.0, 0.0)
 w_r = freq(c_str, 3.0, 3.0, 3.0)
-check('radii fixed, g = 2, a wave with rest frequency: ω is not ω/g', not close(w_r, w_e / 2) and close(w_r ** 2, 1.0 + 0.04),
+check('radii fixed, g = 2, a wave with rest frequency: ω is not ω/g', not close(w_r, w_e / 2) and close(w_r ** 2, 1.0 + 5 / 36 + 0.04),
       'ω_e = %.10f, ω_r = %.10f, ω_e/2 = %.10f' % (w_e, w_r, w_e / 2))
 pair_e = [(0.5, [0.4, 0.0, 0.0], 3, 0.0, (0.0, 0.0), 0.0, 0.0), (0.5, [-0.4, 0.0, 0.0], 3, 0.0, (0.0, 0.0), 0.0, 0.0)]
 pair_r = [(0.5, [0.2, 0.0, 0.0], 3, 0.0, (0.0, 0.0), 0.0, 0.0), (0.5, [-0.2, 0.0, 0.0], 3, 0.0, (0.0, 0.0), 0.0, 0.0)]
@@ -288,9 +305,10 @@ for _ in range(2000):
 check('radii fixed, g = 2, two modes ±k with one rest frequency: A_r(X) is not A_e(X/g), yet |A_r(X)| = |A_e(X/g)|',
       worst_A > 1.0 and worst_abs < 1e-12, 'largest difference of A: %.4f; of |A|: %.1e' % (worst_A, worst_abs))
 check('radii fixed, g = 2, t = 0 and a displacement in M3 alone: A_r(x) = A_e(x/g)', worst_t0 < 1e-12)
-c_ph = (1.0, [0.4, 0.0, 0.0], 0, 0.0, (0.0, 0.0), 0.0, 0.0)
-c_ph2 = (1.0, [0.2, 0.0, 0.0], 0, 0.0, (0.0, 0.0), 0.0, 0.0)
-check('radii fixed, g = 2, no rest frequency: ω is ω/g', close(freq(c_ph2, 3.0, 3.0, 3.0), freq(c_ph, 3.0, 3.0, 3.0) / 2))
+light = lambda k: math.sqrt(sum(x * x for x in k))                           # light: ω = C‖k‖, no rest constant
+check('radii fixed, g = 2, light, no rest frequency: ω is ω/g', close(light([0.2, 0.0, 0.0]), light([0.4, 0.0, 0.0]) / 2))
+c_un, c_un2 = (1.0, [0.4, 0.0, 0.0], 0, 0.0, (0.0, 0.0), 0.0, 0.0), (1.0, [0.2, 0.0, 0.0], 0, 0.0, (0.0, 0.0), 0.0, 0.0)
+check('radii fixed, g = 2, the uniform wave has a rest frequency: ω is not ω/g', not close(freq(c_un2, 3.0, 3.0, 3.0), freq(c_un, 3.0, 3.0, 3.0) / 2))
 
 # ---------------------------------------------------------------- 7. windows, back and forward
 check('cos u ≥ 1 − (2/π)(u + sin u) for u ≥ 0',

@@ -346,15 +346,17 @@ body > footer.ymg-sitefoot {
 <div class="math">P² = 9(X² + Y² − Z²)/2<br>S² = 9(X² + Z² − Y²)/2<br>V² = 9(Y² + Z² − X²)/2<br><strong>Reserved prediction</strong> &nbsp; T² = (X² + Y² + Z²)/2</div>
 <p>All three differences must be strictly positive. The coefficient matrix on the three period squares has determinant −2, so there is only one set of positive radii when these tests pass. Z now helps determine the scales, so it no longer counts as an independent test. A pure charge circumference and T can both test the reconstruction if measured separately.</p>
 <h3>Could frequencies fix the same radii?</h3>
-<p>Conditionally, yes. The free scalar wave law D1 is a separate model choice (C236). Use fixed scales, a common speed C = 299 792 458 m/s, K’s unit clock, zero extra frequency offset and a rest state in K. The spatial term C²|k|² vanishes at k = 0. The time rate Ω comes from all internal contributions.</p>
-<div class="math">Ω² = C² [n²/R<sub>E</sub>² + j(j+1)/R<sub>S</sub>² + C₂/R<sub>C</sub>²]</div>
+<p>Conditionally, yes. The free scalar wave law D1 is a separate model choice (C236). Use fixed scales, a common speed C = 299 792 458 m/s, K’s unit clock and a rest state in K. The law has one constant, k₀² = 1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>², <a href="../dark-matter-overview/waves-that-stay.html#rest-energy">fixed by speed C in all 15 directions</a>. The spatial term C²|k|² vanishes at k = 0. The time rate Ω comes from all internal contributions and this constant.</p>
+<div class="math">Ω² = Ω₀² + C² [n²/R<sub>E</sub>² + j(j+1)/R<sub>S</sub>² + C₂/R<sub>C</sub>²]<br>Ω₀² = C² [1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>²]</div>
 <p>Both return tests require n + τ ≡ κ + τ ≡ 0 modulo 3 for the ordinary scalar. Here n is the electric winding, κ the right spin weight, τ the color triality and C₂ the quadratic color eigenvalue. The following modes have κ = τ = 0. A, B and D must be independently identified angular frequencies in rad/s, measured in the same rest convention.</p>
 <div class="scroll"><table><thead><tr><th>Mode</th><th>Labels (n, j, C₂)</th><th>Radius</th><th>Measured Ω</th></tr></thead><tbody>
-<tr><th>A · Charge</th><td>(3, 0, 0)</td><td>3C/A</td><td>To be determined</td></tr>
-<tr><th>B · Spin</th><td>(0, 1, 0)</td><td>√2 C/B</td><td>To be determined</td></tr>
-<tr><th>D · Color octet</th><td>(0, 0, 3)</td><td>√3 C/D</td><td>To be determined</td></tr>
+<tr><th>A · Charge</th><td>(3, 0, 0)</td><td>3C/√(A² − Ω₀²)</td><td>To be determined</td></tr>
+<tr><th>B · Spin</th><td>(0, 1, 0)</td><td>√2 C/√(B² − Ω₀²)</td><td>To be determined</td></tr>
+<tr><th>D · Color octet</th><td>(0, 0, 3)</td><td>√3 C/√(D² − Ω₀²)</td><td>To be determined</td></tr>
 </tbody></table></div>
-<p>For an independent mixed triplet (n, κ, τ) = (−1, −1, 1), j = ½ and C₂ = 4/3, the predicted squared frequency is A²/9 + 3B²/8 + 4D²/9. Matching a frequency used to fix a radius provides no independent test.</p>
+<p>The two readings B and D fix the constant. Write x = C²/(4R<sub>S</sub>²) and y = C²/R<sub>C</sub>². Then Ω₀² = x + y, B² = 9x + y and D² = x + 4y. Solve for x and y:</p>
+<div class="math">x = (4B² − D²)/35, &nbsp; y = (9D² − B²)/35<br>Ω₀² = (3B² + 8D²)/35</div>
+<p>For an independent mixed triplet (n, κ, τ) = (−1, −1, 1), j = ½ and C₂ = 4/3, the predicted squared frequency is A²/9 + 8B²/21 + 29D²/63. Matching a frequency used to fix a radius provides no independent test.</p>
 <p>The n = 3 reference wavelength is λ<sub>ref</sub> = P/3. The reduced length L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 fixes a ratio only. The known electron is a spin-half state, whereas mode A has spin zero. A hypothetical neutral partner is an assumption and cannot determine the color radius. Tuning that radius to a gap we want to predict would make the comparison circular. Those shortcuts do not provide the required calibration.</p>
 <h3>What a physical reading requires</h3>
 <p>First show which profile is prepared and which physical returns it must satisfy. Test closure and standing separately. Check action once per whole packet with interference, Q = z†U†Uz = Nℏ, subject to the action calibration. Check complete energy and recoil in every candidate. For active forces apply F0, the separate zero-delay premise, before assigning weights. If any required input is unknown, the proposed reading remains unconfirmed.</p>
@@ -422,8 +424,11 @@ function run(){
  const value=(n,m=1)=>{const s=String(n),k=Math.min(16,s.length);return Number(s.slice(0,k)+'e'+(2*ex+s.length-k))/m};
  if(![a,b,d,test,tol].filter(t=>t!==null&&t!==0).every(t=>t>=1e-140&&t<=1e140))return status('Number outside calculation range. Rescale the readings to common units.',true);
  if(free){
-  P=6*pi*c/a; S=4*pi*root(2)*c/b; V=12*pi*c/d;
-  num=8n*aa+27n*bb+32n*dd;den=72n;
+  const x=4n*bb-dd,y=9n*dd-bb,z=35n*aa-3n*bb-8n*dd;
+  if(x<=0n||y<=0n||z<=0n)return status('No positive solution. 4B² must exceed D², 9D² must exceed B², and 35A² must exceed 3B² + 8D².',true);
+  P=6*pi*c/root(value(z,35)); S=2*pi*c/root(value(x,35)); V=4*pi*root(3)*c/root(value(y,35));
+  num=7n*aa+24n*bb+29n*dd;den=63n;
+  other=' · Uniform wave Ω₀ = '+fmt(root(value(3n*bb+8n*dd,35)))+' rad/s';
  }else if(mode==='pure'){
   if(9n*bb<=aa||9n*dd<=aa)return status('No positive solution. Both X and Y must exceed P/3.',true);
   P=a; S=root(value(9n*bb-aa)); V=root(value(9n*dd-aa)); num=9n*(bb+dd)-aa;den=9n;
@@ -458,7 +463,8 @@ function load(eq){
  const k=el('mode').value;el('unit').value='u';setMode();
  const x=eq?root(5):2,y=eq?root(13):3,z=eq?4:root(11);
  const E=3/(2*pi),S=eq?E:3*root(3)/(4*pi),V=eq?E:root(6)/(2*pi);
- const v=k==='pure'?[3,x,y]:k==='pairs'?[x,y,z]:[3*c/E,root(2)*c/S,root(3)*c/V];
+ const w=1/(4*S*S)+1/(V*V);
+ const v=k==='pure'?[3,x,y]:k==='pairs'?[x,y,z]:[c*root(9/(E*E)+w),c*root(2/(S*S)+w),c*root(3/(V*V)+w)];
  v.forEach((u,i)=>fields[i].value=String(u));example='Illustration only. '+(eq?'Equal':'Unequal')+' radii.'+(k==='freq'?' Synthetic rates use a 3 m circumference.':' The length u is arbitrary.');run();
 }
 el('mode').addEventListener('change',setMode);el('unit').addEventListener('change',setMode);

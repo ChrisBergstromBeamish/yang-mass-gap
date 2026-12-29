@@ -201,7 +201,7 @@ details .note{font-size:16px}
 <tr><td>The 16D geometry, with rest energy as the wave's rate in the 12 internal directions (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schrodinger.html">Schrödinger, 6.1</a>)</td><td>Our geometry</td></tr>
 <tr><td>f m/γ = &#8499; for every reader and every permitted outcome</td><td>Our conservation test</td></tr>
 <tr><td>Special relativity at one place: the γ in the test</td><td>Observed</td></tr>
-<tr><td>A wave has centers and a profile. Each outcome of the Collapse is one center (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">Gravity, 7</a>)</td><td>Our premise</td></tr>
+<tr><td>A wave has centers and a profile. Each outcome of the Collapse is one center, with the whole 1/r wave around it (Gravity, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">7</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6-5">7.5</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-10">11</a>)</td><td>Our premise</td></tr>
 <tr><td>The clock at a center is lowered by the overlap of the whole profile with the other waves, times their energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-5-3">Gravity, 6.3</a>)</td><td>Our premise</td></tr>
 <tr><td>The Collapse picks by the wave squared times the volume (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">Gravity, 7</a>)</td><td>Our premise</td></tr>
 <tr><td>Forces act at once: every quantity is read on one moment (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-7-1">General Relativity, 9.1</a>)</td><td>Our premise</td></tr>
@@ -240,16 +240,30 @@ details .note{font-size:16px}
 <div class="eq">½E<sub>0</sub>( f² − 1 ) = −G&#8499;E<sub>0</sub>/(c⁴r)</div>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>conservation_fixes_the_rate</code></a></p>
 <h3 id="cp">1.1 One wave: its centers and its profile</h3>
-<p class="src"><strong>Ours.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-5-3">Gravity, 6.3</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">7</a>.</p>
-<p>The Collapse picks one outcome, and each outcome i of the Gravity derivation is a center <strong>x</strong><sub>i</sub> of the wave, with its share π<sub>i</sub>. Around each center the wave has its standing profile, the interference of all its paths from there. So the wave has two arguments, the center X and the place z:</p>
+<p class="src"><strong>Ours.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6">Gravity, 7</a>, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6-5">7.5</a> and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-10">11</a>. Step 1 adds how the centers move.</p>
+<p><strong>The centers.</strong> The Collapse picks one outcome, and each outcome is a center X of the wave. Its amplitude is the sum over all paths ρ that end there, and its share is that sum squared (Gravity, 7, with one endpoint for each center):</p>
+<div class="eq key">χ(X) = ∑<sub>ρ→X</sub> a<sub>ρ</sub> &emsp; π(X) = |χ(X)|² &emsp; ∑<sub>X</sub> π(X) = 1</div>
+<p><strong>The profile.</strong> Around every center is the whole wave, falling as 1/r out to the outer scale Λ (Gravity, 7.5):</p>
+<div class="eq key">|φ(z − X)|² = p(z − X) = A/|z − X|² &emsp; A = 1/(4πΛ) &emsp; ∫p dV<sub>0</sub> = 1</div>
+<p><strong>Two centers.</strong> Gravity 11 writes this wave out for centers x<sub>+</sub> and x<sub>−</sub> with equal shares, there with a cube for φ. The internal modes u<sub>+</sub> and u<sub>−</sub> keep the two outcomes apart:</p>
+<div class="eq">(1/√2) φ(z − x<sub>+</sub>) u<sub>+</sub> + (1/√2) φ(z − x<sub>−</sub>) u<sub>−</sub></div>
+<p><strong>Any number of centers.</strong> Each center has its own amplitude in place of 1/√2, and the label X keeps the outcomes apart:</p>
 <div class="eq key">Ψ(X, z) = χ(X) φ(z − X)</div>
+<p><strong>Two sums of one wave.</strong> Add up |Ψ|² over the places z, or over the centers X:</p>
+<div class="eq key">∫|Ψ|² dV(z) = |χ(X)|² &emsp; the share of the center X<br>∫|Ψ|² dV(X) = ∫π(X) p(z − X) dV(X) &emsp; the density at the place z</div>
+<p>The Collapse picks by the first. The overlap of an outcome X is the profile around X times the second sum of every other wave, added up over the places z (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-5-3">Gravity, 6.3</a>, and <a href="#s5">step 5</a>).</p>
+<p><strong>What the wave equation moves.</strong> A step takes the whole wave from X′ to X, center and profile together. So s = z − X does not change in a step, and φ(s) comes out of the sum. Write the b of step 1 as χ, with |χ|² dV<sub>0</sub> = |b|² dμ (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity.html#sec-8-2">General Relativity, 10.2</a>), so the shares add up to 1 at all times. Take N short steps of length ε, each with the amplitude K that H gives:</p>
+<div class="eq">K(X, X′) = ⟨X| e<sup>−iHε/ħ</sup> |X′⟩ &emsp; a<sub>ρ</sub> = K(X, X<sub>N−1</sub>) … K(X<sub>1</sub>, X<sub>0</sub>) χ<sub>0</sub>(X<sub>0</sub>)</div>
+<div class="eq">∑<sub>ρ→X</sub> a<sub>ρ</sub> φ(s) = ( e<sup>−iHε/ħ</sup> )<sup>N</sup> χ<sub>0</sub>(X) φ(s) = ( e<sup>−iHt/ħ</sup> χ<sub>0</sub> )(X) φ(s) &emsp; t = Nε</div>
+<div class="eq key">iħ ∂χ/∂t = Hχ &emsp; H = ħ√A acting on X</div>
+<p>So the sum over all paths of the center is the wave equation. This also gives the amplitudes a<sub>ρ</sub>, which <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-9">Gravity, 10</a> leaves open. The profile adds no energy of motion: at rest it has Δφ = 0 away from its center and the rate Ω of the rest energy alone (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">proved here</a>).</p>
 <table class="chain"><tr><th style="width:24%"></th><th>Centers, χ(X)</th><th>Profile, φ(z − X)</th></tr>
 <tr><td>What it is</td><td>The share of each outcome, |χ|² = π</td><td>The wave around one center, |φ|² = p</td></tr>
 <tr><td>Size</td><td>As small as the packet</td><td>Falls as 1/r through the causal boundary</td></tr>
-<tr><td>What it does</td><td>Moves by A. Carries the energy</td><td>Overlaps the other waves</td></tr>
+<tr><td>What it does</td><td>Moves by H. Carries the energy (<a href="#s3">step 3</a>)</td><td>Overlaps the other waves (<a href="#s5">step 5</a>)</td></tr>
+<tr><td>In Gravity 7.5</td><td>+1 and −1, equal shares</td><td>1/r out to Λ = 10,000</td></tr>
 <tr><td>Used in</td><td>Steps 2, 3, 4, 6 and 9.2</td><td>Step 5</td></tr></table>
-<p>These are one wave. Every place z in it still has the 1/r wave of every center. The profile adds no energy of motion: at rest it has Δφ = 0 away from its center and the rate Ω of the rest energy alone (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">proved here</a>).</p>
-<p>The clock f belongs to a center. Gravity 6.3 sets it by the overlap of the whole profile, centered at that outcome. So f is a function of X, and the A above acts on χ(X).</p>
+<p><strong>The clock belongs to a center.</strong> <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-5-3">Gravity, 6.3</a> takes the overlap of the whole profile, centered at that outcome. So f is a function of X, as A needs.</p>
 
 <h2 id="s2">2. The clock is the rate of the wave</h2>
 <p class="src"><strong>Ours.</strong> Step 1 only.</p>
@@ -275,7 +289,7 @@ details .note{font-size:16px}
 <tr><td>Energy of motion (γ − 1)E<sub>0</sub></td><td>The change k<sub>ℓ</sub> of the center wave over the 3 outer directions</td></tr>
 <tr><td>The clock factor f</td><td>The same wave, read in the time of the whole system</td></tr>
 <tr><td>Space itself</td><td>None. All the energy is in the waves</td></tr></table>
-<p><strong>Where the energy is.</strong> A packet is whole. Each outcome of the Collapse has the whole packet, with all its energy, at one center. So the energy per unit volume follows the shares of the centers:</p>
+<p><strong>Where the energy is.</strong> Every permitted outcome has the same total energy (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-7">Gravity, 8</a>). So each center X has the whole packet, with all of &#8499;, and it has it with the share |χ(X)|². The energy per unit volume follows the shares:</p>
 <div class="eq key">ε(X) = &#8499; |χ(X)|² &emsp; ∫ε dV<sub>0</sub> = &#8499;</div>
 <p>For a small packet that is a point amount at its center. For a body made of one wide wave (9.2) it is spread as the wave is. It is one rule.</p>
 <p><strong>What each reader reads.</strong> The body moves and the reader is at rest: it reads m = γE<sub>0</sub> = &#8499;/f. The body is at rest, so &#8499; = fE<sub>0</sub>, and the reader moves at u: it reads m = γ(u)E<sub>0</sub> = γ(u)&#8499;/f. Both are the conservation test:</p>
@@ -429,7 +443,8 @@ details .note{font-size:16px}
 
 <h2 id="faq">Questions</h2>
 <h3>1. A small wave samples one place, and a 1/r wave fills the causal boundary. How can one wave do both?</h3>
-<p>It has centers and a profile (<a href="#cp">1.1</a>). Averaging f² over the profile would give a lowering of only s(1 + ln(Λ/R))/Λ. But the places in the profile are not the outcomes. The Collapse picks centers, so the average goes over the centers, and it is s/R exactly.</p>
+<p>It has centers and a profile (<a href="#cp">1.1</a>). <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html#sec-6-5">Gravity, 7.5</a> works one out in numbers. The centers are at +1 and −1, the 1/r wave around each goes out to 10,000, and the source is at 100. So 99% of the profile lies farther out than the source, and every outcome lies within 1 of the middle. The offset is 9.8226 × 10<sup>−5</sup>, 0.80% from the value with an exact 1/r overlap.</p>
+<p>The places in the profile are not the outcomes. Averaging f² over them would give a lowering of only s(1 + ln(Λ/R))/Λ. The Collapse picks centers, so the average goes over the centers, and it is s/R exactly.</p>
 <h3>2. Is relativity already in the wave equation?</h3>
 <p>One piece goes in, the γ of special relativity at one place. It is observed, and it is in the test. The wave equation is then solved for, not assumed (<a href="#s1">step 1</a>). The clock f, the 1/r law, the volume and the rulers come after it.</p>
 <h3>3. Is the volume factor 1/f or 1/f²?</h3>
@@ -459,7 +474,7 @@ details .note{font-size:16px}
 <h2 id="scope">Scope</h2>
 <table class="chain"><tr><th>Item</th><th>Status</th></tr>
 <tr><td>Step 1</td><td>The rate is the only solution for a wave that moves and has the rate Ω at rest. In Lean for f = 1. The symmetric form of A is the simplest one, see gap 6</td></tr>
-<tr><td>1.1, centers and profile</td><td>From the Gravity derivation, where each outcome is a center of the wave. Writing the two as one product is stated here</td></tr>
+<tr><td>1.1, centers and profile</td><td>Centers, shares and the whole 1/r wave around each: Gravity, 7, 7.5 and 11. How the centers move: step 1. The profile is the one of a wave at rest</td></tr>
 <tr><td>Step 2</td><td>The identity is exact for a real standing wave. In Lean it is proved for any linear law on a space with an inner product</td></tr>
 <tr><td>Steps 3 and 4</td><td>Where f changes little over one wavelength</td></tr>
 <tr><td>Step 5</td><td>Exact for one body and a light probe, by the premise on overlaps, for R far below Λ. Several bodies: the total is shown to first order beyond the rest energies. Still arrangements</td></tr>

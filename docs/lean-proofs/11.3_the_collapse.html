@@ -253,7 +253,7 @@ main .experiment .obj{margin-bottom:10px}
 <tbody>
 <tr><td>𝒟, Ψ</td><td>Causal domain and current configuration</td></tr>
 <tr><td>Λ, 𝒜</td><td>Complete candidates and admission test</td></tr>
-<tr><td>W, 𝒯</td><td>Weights and trigger</td></tr>
+<tr><td>W, 𝒯</td><td>Weights and the least step</td></tr>
 <tr><td>𝒮, 𝒰</td><td>One selection and its update</td></tr>
 <tr><td>𝒴</td><td>Conserved quantities, including total energy 𝓜</td></tr>
 </tbody></table>
@@ -350,14 +350,14 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Product metric in 16 directions</td><td>dμ₁₆ = √|det g₄| d⁴X dV<sub>K</sub>. The determinant factors into the external and internal blocks.</td></tr>
 <tr><td>Linked fibre</td><td>Take G = U(1) × SU(2) × SU(3) and K = G/H. Then ∫<sub>K</sub> F dV<sub>K</sub> = (1/9) ∫<sub>G</sub> (F ∘ π) dV<sub>G</sub>. The quotient map π covers each point nine times by local isometries.</td></tr>
 <tr><td>Normalization test</td><td>A nonzero stationary profile over infinite flat time has divergent spacetime norm if the spatial and internal norm stays positive and constant. A slice, finite window or other sampling rule is needed.</td></tr>
-<tr><td>Scope</td><td>Geometric volume alone doesn’t fix the distribution over complete configurations. The Collapse does: it picks by the wave squared times the physical volume. That is a premise.</td></tr>
+<tr><td>Scope</td><td>Geometric volume alone doesn’t fix the distribution over complete configurations. The Collapse does: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.PHYSICAL_VOLUME">the higher the curvature, the more likely the Collapse</a>. The odds of a place go with |Ψ|² dV, and dV is the physical volume there. That is a premise.</td></tr>
 </tbody></table>
 <h2 id="C5">8. Collapse timing</h2>
 <table class="obj">
 <thead><tr><th scope="col">Earliest permitted event · C5</th><th scope="col">Value</th></tr></thead>
 <tbody>
-<tr><td>Proposed trigger</td><td>Use elapsed time s on the chosen physical clock. Let B be the set of s &gt; 0 satisfying the trigger and 0 &lt; Z(s) &lt; ∞.</td></tr>
-<tr><td>Existence test</td><td>Select Δτ<sub>c</sub> = inf B only if inf B ∈ B. The set (0, 1) has infimum 0 and no first member.</td></tr>
+<tr><td>The least step</td><td>The Collapse happens <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.SEPARATE">in the finest way possible</a>. Let B be the set of s &gt; 0 that have a permitted outcome, 0 &lt; Z(s) &lt; ∞.</td></tr>
+<tr><td>Existence test</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.NEXT_STEP">There is always a next step</a>, and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.STEPS">the universe is fundamentally discrete</a>. So B has a first member at every n: Δτ<sub>c</sub> = min B.</td></tr>
 <tr><td>Spin analyser model</td><td>D(s) = ∫<sub>0</sub><sup>s</sup> W<sub>trigger</sub>(τ₀ + u) du. Use D(s) ≥ ℏ, with a nonnegative locally integrable rate measured in J.</td></tr>
 <tr><td>First crossing</td><td>If D reaches ℏ and a candidate is available at the first crossing, continuity gives D(Δτ<sub>c</sub>) = ℏ.</td></tr>
 <tr><td>Bounds</td><td>For 0 &lt; w<sub>min</sub> ≤ W<sub>trigger</sub> ≤ w<sub>max</sub>, the first crossing lies between ℏ/w<sub>max</sub> and ℏ/w<sub>min</sub>.</td></tr>
@@ -370,7 +370,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Elapsed time and rate</td><td>u = s/T₀, &nbsp; w(u) = W<sub>trigger</sub>(τ₀ + uT₀)/E₀</td></tr>
 <tr><td>First crossing</td><td>D(s)/ℏ = ∫<sub>0</sub><sup>u</sup> w(v) dv. The first u with integral 1 gives Δτ<sub>c</sub> = uT₀.</td></tr>
 <tr><td>Constant w &gt; 0</td><td>Δτ<sub>c</sub>/T₀ = 1/w. With identical resets and continued eligibility, the event rate is w/T₀.</td></tr>
-<tr><td>Scale check</td><td>For persistent candidates, w = 1 gives T₀ and w = 2 gives T₀/2. The same odds and total energy can fit either clock. Choosing units leaves the trigger law free.</td></tr>
+<tr><td>Scale check</td><td>For persistent candidates, w = 1 gives T₀ and w = 2 gives T₀/2. The same odds and total energy can fit either clock. The Collapse waits for neither: it takes the least s that has a permitted outcome.</td></tr>
 </tbody></table>
 <h2 id="C6">9. Outcome selection</h2>
 <div class="dm">F₀ = 0 &nbsp;·&nbsp; F<sub>k</sub> = Σ<sub>i≤k</sub> P<sub>i</sub> &nbsp;·&nbsp; 0 ≤ z &lt; 1</div>
@@ -422,21 +422,21 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Displacement</td><td>Δ<b>X</b>(j) = <b>X</b>(j + 1) − <b>X</b>(j)</td></tr>
 <tr><td>Velocity</td><td><b>v</b>(j) = Δ<b>X</b>(j)/δt. Therefore <b>v</b><sub>adv</sub>(j) = <b>v</b><sub>current</sub>(j + 1).</td></tr>
 <tr><td>Redistribution</td><td>If the selected update shifts the advanced centre by <b>r</b>(j), its velocity changes by [<b>r</b>(j + 1) − <b>r</b>(j)]/δt.</td></tr>
-<tr><td>Open</td><td>A momentum law and the relation between δt and the trigger clock in §8 need separate inputs.</td></tr>
+<tr><td>Open</td><td>A momentum law needs a separate input. The interval δt is the least step of §8.</td></tr>
 </tbody></table>
 <h2 id="C10">13. Minimum collapse separation</h2>
 <table class="obj">
 <thead><tr><th scope="col">C10 · Translation test</th><th scope="col">Flat four-coordinate chart X = (<b>x</b>, ct)</th></tr></thead>
 <tbody>
 <tr><td>Assumptions</td><td>A real profile f on ℝ⁴ has unit L² norm and square-integrable first derivatives. T<sub>δ</sub> f(X) = f(X + δ).</td></tr>
-<tr><td>Exclusion rule</td><td>Require |⟨f, T<sub>δ</sub> f⟩| ≤ η, with 0 ≤ η &lt; 1.</td></tr>
+<tr><td>Exclusion rule</td><td>⟨f, T<sub>δ</sub> f⟩ = 0, for every step δ ≠ 0 that Granularity permits: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.NOT_INTERFERE">a wave can’t interfere with itself</a>. The bounds below hold for any ceiling, |⟨f, T<sub>δ</sub> f⟩| ≤ η &lt; 1. Here η = 0.</td></tr>
 <tr><td>Sensitivity tensor</td><td>K<sub>AB</sub> = ∫ ∂<sub>A</sub>f ∂<sub>B</sub>f d⁴X. Symmetric, positive semidefinite, 10 independent entries, units m⁻².</td></tr>
 <tr><td>Lower estimate</td><td>‖T<sub>δ</sub> f − f‖² = 2 − 2⟨f, T<sub>δ</sub> f⟩ ≥ 2(1 − η).</td></tr>
 <tr><td>Upper estimate</td><td>Integrate δ · ∇f(X + sδ) from s = 0 to 1. Cauchy–Schwarz in s and translation invariance give ‖T<sub>δ</sub> f − f‖² ≤ δ<sup>T</sup>Kδ.</td></tr>
-<tr><td>Necessary bound</td><td>δ<sup>T</sup>Kδ ≥ 2(1 − η). Complete exclusion gives ≥ 2. Passing this bound alone cannot certify exclusion.</td></tr>
-<tr><td>Common bound</td><td>If λ<sub>max</sub>(K) ≤ B for every profile, then ‖δ‖ ≥ √[2(1 − η)/B] for B &gt; 0 in this Euclidean coordinate norm.</td></tr>
+<tr><td>Necessary bound</td><td>δ<sup>T</sup>Kδ ≥ 2(1 − η). With η = 0 it is ≥ 2. Passing this bound alone cannot certify exclusion.</td></tr>
+<tr><td>Common bound</td><td>If λ<sub>max</sub>(K) ≤ B for every profile, then ‖δ‖ ≥ √[2(1 − η)/B], and with η = 0 ‖δ‖ ≥ √(2/B), for B &gt; 0 in this Euclidean coordinate norm.</td></tr>
 <tr><td>Scaling test</td><td>For a smooth unit profile supported in the unit ball, f<sub>s</sub>(X) = s⁻² f(X/s) has unit norm and K<sub>s</sub> = K/s². A translation by 3s separates the supports. Taking s → 0 permits arbitrarily small shifts.</td></tr>
-<tr><td>Scope</td><td>A universal minimum needs a restriction on profiles. The chart norm also needs a physical interpretation before it can be used as a proper interval.</td></tr>
+<tr><td>Scope</td><td><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GRANULARITY.MINIMUM_DISTANCE">Granularity enforces a minimum distance</a>: ‖δ‖ ≥ ℓ &gt; 0. It rules out the profiles of the row above, with s → 0. The chart norm also needs a physical interpretation before it can be used as a proper interval.</td></tr>
 </tbody></table>
 <h2 id="open">14. Inputs for quantitative predictions</h2>
 <p class="note">The model takes collapse as fundamental. Predicting a particular outcome or interval requires the inputs below.</p>
@@ -444,18 +444,18 @@ main .experiment .obj{margin-bottom:10px}
 <thead><tr><th scope="col">Quantity</th><th scope="col">What remains to specify</th></tr></thead>
 <tbody>
 <tr><td>ℬ<sub>causal</sub>, 𝓡</td><td>Boundary data, identification of shared coordinates and phases, and global compatibility beyond ordinary field agreement.</td></tr>
-<tr><td>Λ, 𝒜, 𝒴</td><td>Responses, protected records, correlations, energy functional and any additional balances. A nonempty admitted set needs proof for the chosen model.</td></tr>
+<tr><td>Λ, 𝒜, 𝒴</td><td>Responses, protected records, correlations, energy functional and any additional balances. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.NEXT_STEP">There is always a next step</a>, so the admitted set is never empty.</td></tr>
 <tr><td>dμ₁₆, W</td><td>The Collapse picks by the wave squared times the physical volume. That is a <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.PHYSICAL_VOLUME">premise</a>, and it covers complete configurations. What remains to specify is that volume when several waves are in one configuration.</td></tr>
-<tr><td>𝒯, Δτ<sub>c</sub>, ν<sub>c</sub></td><td>Physical trigger, clock, action rate, earliest event and resets.</td></tr>
+<tr><td>𝒯, Δτ<sub>c</sub>, ν<sub>c</sub></td><td>The size of the least step.</td></tr>
 <tr><td>𝒰</td><td>The update outside the orthogonal model.</td></tr>
-<tr><td>η, ΔX<sub>min</sub></td><td>Permitted overlap, profile scale and physical displacement norm.</td></tr>
+<tr><td>ΔX<sub>min</sub></td><td>Profile scale and physical displacement norm.</td></tr>
 </tbody></table>
 <h2 id="example">15. Complete collapse operator</h2>
 <table class="obj">
 <thead><tr><th scope="col">Step</th><th scope="col">One configuration Ψ<sub>n</sub> supplies the inputs</th></tr></thead>
 <tbody>
 <tr><td>1 · Test each elapsed time s</td><td>Build Λ[Ψ<sub>n</sub>, s]. For each candidate compute the admission bit 𝒜<sub>λ</sub> and unfiltered weight d<sub>λ</sub>.</td></tr>
-<tr><td>2 · Find the event</td><td>Compute Z(s) = Σ 𝒜<sub>λ</sub> d<sub>λ</sub>. Use 𝒯[Ψ<sub>n</sub>] = min B when this minimum exists. Otherwise the rule specifies no next collapse.</td></tr>
+<tr><td>2 · Find the event</td><td>Compute Z(s) = Σ 𝒜<sub>λ</sub> d<sub>λ</sub>. Use 𝒯[Ψ<sub>n</sub>] = min B. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.NEXT_STEP">There is always a next step</a>, and <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.STEPS">the universe is fundamentally discrete</a>. So this minimum exists at every n.</td></tr>
 <tr><td>3 · Select once</td><td>At that event set P<sub>λ</sub> = 𝒜<sub>λ</sub> d<sub>λ</sub>/Z and draw λ<sub>★</sub> once: Prob(λ<sub>★</sub> = λ) = P<sub>λ</sub>.</td></tr>
 <tr><td>4 · Replace</td><td>Use the candidate tested at that event. Since P<sub>λ★</sub> &gt; 0, it passed C8, so 𝓜<sub>n+1</sub> = 𝓜<sub>n</sub>.</td></tr>
 </tbody></table>
@@ -469,7 +469,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Conditional probability</td><td>K(S) = (1/Z) Σ<sub>λ ∣ Yλ ∈ S</sub> 𝒜<sub>λ</sub> d<sub>λ</sub>, &nbsp; 0 &lt; Z ≤ 1. The bound follows from Σ d<sub>λ</sub> = 1 and 𝒜<sub>λ</sub> ∈ {0, 1}.</td></tr>
 <tr><td>Two exact checks</td><td>K(all candidates) = 1 by normalization. K({Y ∣ 𝓜[Y] = 𝓜[Ψ<sub>n</sub>]}) = 1 because C8 excludes every other candidate.</td></tr>
 <tr><td>Sufficient case for Z = 1</td><td>If Hψ = Eψ and every Π<sub>λ</sub> commutes with H, each nonzero projection passes C8. If all also pass the other tests, Z = Σ d<sub>λ</sub> = 1.</td></tr>
-<tr><td>One realized record</td><td>K gives the odds, and one draw picks the record (§9). Nothing fixes it beforehand. When Z = 0 the rule gives no transition.</td></tr>
+<tr><td>One realized record</td><td>K gives the odds, and one draw picks the record (§9). Nothing fixes it beforehand. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.NEXT_STEP">There is always a next step</a>, so Z &gt; 0 at the step that the Collapse takes.</td></tr>
 </tbody></table>
 <table class="obj">
 <thead><tr><th scope="col">Worked example</th><th scope="col">Two correlated records</th></tr></thead>
@@ -478,7 +478,7 @@ main .experiment .obj{margin-bottom:10px}
 <tr><td>Candidates</td><td>Λ = {00, 11}. The two records agree in every candidate. Independent choices could also produce 01 or 10.</td></tr>
 <tr><td>Energy test</td><td>Assign signal and reserve energies (E, 2E) in 00 and (3E, 0) in 11 with diagonal total H = 3E I. Both pass C8.</td></tr>
 <tr><td>Weights</td><td>𝒜 = (1, 1), W = (1/4, 3/4), Z = 1. Thus P = (1/4, 3/4).</td></tr>
-<tr><td>Clock</td><td>Choose w = 1, so W<sub>trigger</sub> = E₀. If these candidates persist, the first crossing occurs after T₀. The total energy 3E alone leaves w free.</td></tr>
+<tr><td>Clock</td><td>Choose w = 1, so W<sub>trigger</sub> = E₀. An analyser with this rate has its first crossing after T₀. The Collapse doesn't wait for it: it takes the least s that has a permitted outcome.</td></tr>
 <tr><td>Choice</td><td>Order 00 then 11. For z = 3/4 the selected interval is [1/4, 1). The new record is 11.</td></tr>
 <tr><td>Update</td><td>ψ<sup>+</sup> = Ξ₁₁, Q<sup>+</sup> = ℏ, 𝓜<sup>+</sup> = 3E. The next draw is a new one.</td></tr>
 </tbody></table>

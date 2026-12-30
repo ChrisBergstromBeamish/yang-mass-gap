@@ -329,7 +329,7 @@ The calculation checks of Section 9 (Check-Examples.py): [docs/cosmology/](https
 
 10.2f. **Worked Example: Two High-Redshift Observations.** Two observed redshifts against 𝓜/f, Schwarzschild’s solution and one fixed number. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/high-redshift.html).
 
-10.2g. **Moving Bodies.** The conservation test in a granular universe, one step at a time: passing readers, a causal boundary that moves through an object, and a step that conserves energy and momentum. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html).
+10.2g. **Moving Bodies.** The conservation test in a discrete universe, one step at a time: passing readers, a causal boundary that moves through an object, and a step that conserves energy and momentum. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/moving-bodies.html).
 
 10.2h. **Deriving Relativity from the Schrödinger Wave Function.** The clocks, the rulers, the motion and the curvature from the 16D wave equation and the conservation of energy, with the gaps listed. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-from-schrodinger.html).
 
@@ -417,7 +417,7 @@ When does an interaction become an observation? The proof chain, its four intera
 
 15.0. **Overview.** These are the thought experiments Chris used to create the theories on this site. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/overview.html).
 
-15.1. **Start Here: All Energy Makes Gravity; Forces Set by Position Can't Wait.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html). Its check: [closed_box_check.py](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check.py) and [its output](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check_output.txt).
+15.1. **Start Here: All Energy Makes Gravity; Forces Have to be Instantaneous.** [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html). Its check: [closed_box_check.py](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check.py) and [its output](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/closed_box_check_output.txt).
 
 ## Housekeeping
 

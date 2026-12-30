@@ -427,6 +427,8 @@ When does an interaction become an observation? The proof chain, its four intera
 
 **Laws.** Every law and formula, with its Lean and a link to its derivation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/laws.html).
 
+**Conjectures.** What we think is true and haven’t proven yet. Each one says what stands already, and what would prove it. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/conjectures.html).
+
 **Numbers and Anchors.** The anchors, the units and every number that follows from them. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/numbers-and-anchors.html).
 
 **Constraints.** The tests every wave has to pass. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/constraints.html).

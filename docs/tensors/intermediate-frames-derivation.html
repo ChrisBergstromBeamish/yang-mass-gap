@@ -189,8 +189,8 @@ details .note{font-size:16px}
 <h1>Calculating Events Outside the Causal Boundary: Derivation</h1></header>
 
 <h2 id="s1">1. Worked example</h2>
-<p class="src">Ours. The square of the clock rate is F(r) = f² = 1 − L/r, from <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a>, with L = 2G&#8499;/c⁴ = 1000.</p>
-<p>A is at 200 and sends a photon of energy E<sub>0</sub> outward. B is at 900. A's causal boundary is at 1000. D is at 1100, outside it. What energy does A calculate for the photon at D?</p>
+<p class="src">Ours. The square of the clock rate is F(r) = f² = 1 − r<sub>0</sub>/r, from <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a>, with r<sub>0</sub> = 2G&#8499;/c⁴ = 1000.</p>
+<p>A is at 200 and sends a photon of energy E<sub>0</sub> outward. B is at 900. The clock rate is zero at 1000. That surface isn't A's causal boundary: the least energy A can take in sets that one. Light sent from closer and closer to 1000 reaches A with an energy that goes to zero. So A's causal boundary lies inside 1000. D is at 1100, outside it. What energy does A calculate for the photon at D?</p>
 <div class="eq">F<sub>A</sub> = 1 − 1000/200 = −4<br>F<sub>B</sub> = 1 − 1000/900 = −1/9<br>F<sub>D</sub> = 1 − 1000/1100 = 1/11</div>
 <p><strong>B is inside A's boundary.</strong> A calculates it directly:</p>
 <div class="eq">(E<sub>B</sub>/E<sub>0</sub>)² = F<sub>A</sub>/F<sub>B</sub> = (−4)/(−1/9) = 36<br>E<sub>B</sub> = 6E<sub>0</sub></div>
@@ -198,7 +198,7 @@ details .note{font-size:16px}
 <div class="eq">(E<sub>D</sub>/E<sub>B</sub>)² = F<sub>B</sub>/F<sub>D</sub> = (−1/9)/(1/11) = −11/9<br>(E<sub>D</sub>/E<sub>0</sub>)² = 36 · (−11/9) = −44</div>
 <div class="eq key">E<sub>D</sub> = ±i√44 E<sub>0</sub> = ±6.633 i E<sub>0</sub></div>
 <p>There are two answers, and both are imaginary. D's own reading is one real number, 6.633E<sub>0</sub>.</p>
-<p><strong>Other frames between them.</strong> Move the two frames next to the boundary closer to it:</p>
+<p><strong>Other frames between them.</strong> Move the two frames next to 1000 closer to it:</p>
 <table class="cmp"><tr><th>Frames on each side</th><th>Inner reads</th><th>A calculates for the outer</th><th>A calculates for D</th></tr>
 <tr><td>900 and 1100</td><td>6.000 E<sub>0</sub></td><td>±6.633 i E<sub>0</sub></td><td>±6.633 i E<sub>0</sub></td></tr>
 <tr><td>990 and 1010</td><td>19.900 E<sub>0</sub></td><td>±20.100 i E<sub>0</sub></td><td>±6.633 i E<sub>0</sub></td></tr>
@@ -211,17 +211,17 @@ details .note{font-size:16px}
 <div class="eq">f<sub>P</sub>E<sub>P</sub> = f<sub>Q</sub>E<sub>Q</sub> &emsp;⇒&emsp; E<sub>Q</sub>/E<sub>P</sub> = f<sub>P</sub>/f<sub>Q</sub></div>
 <p>Inside one causal boundary the ratio comes from the integral of f · dr:</p>
 <div class="eq">f<sub>Q</sub>/f<sub>P</sub> = exp[ (1/c²) ∫<sub>P</sub><sup>Q</sup> a · dr ]</div>
-<p>Go from A to D through N frames, none of them on the boundary. Every f between the ends appears once above the line and once below it:</p>
+<p>Go from A to D through N frames, none of them where the clock rate is zero. Every f between the ends appears once above the line and once below it:</p>
 <div class="eq key">(f<sub>A</sub>/f<sub>1</sub>)(f<sub>1</sub>/f<sub>2</sub>) ⋯ (f<sub>N</sub>/f<sub>D</sub>) = f<sub>A</sub>/f<sub>D</sub></div>
 
-<h2 id="s3">3. Across the boundary</h2>
+<h2 id="s3">3. Across the place where the clock rate is zero</h2>
 <p>The law of 10.2a, step 7, fixes the square of the clock rate:</p>
-<div class="eq">F + r dF/dr = 1 &emsp;⇒&emsp; F = 1 − L/r</div>
-<p>F changes sign at r = L. For P and Q on opposite sides F<sub>P</sub>/F<sub>Q</sub> &lt; 0, and z² = F<sub>P</sub>/F<sub>Q</sub> has exactly two solutions:</p>
+<div class="eq">F + r dF/dr = 1 &emsp;⇒&emsp; F = 1 − r<sub>0</sub>/r</div>
+<p>F changes sign at r = r<sub>0</sub>. For P and Q on opposite sides F<sub>P</sub>/F<sub>Q</sub> &lt; 0, and z² = F<sub>P</sub>/F<sub>Q</sub> has exactly two solutions:</p>
 <div class="eq key">E<sub>Q</sub>/E<sub>P</sub> = ±i √(|F<sub>P</sub>|/|F<sub>Q</sub>|)</div>
 <p>The law gives the square only, so it does not prefer either sign.</p>
-<p><strong>The sign of F is needed.</strong> The signed F satisfies the law on both sides. Its size does not. For r &lt; L:</p>
-<div class="eq">F = 1 − L/r: &ensp; F + r dF/dr = (1 − L/r) + L/r = 1<br>|F| = L/r − 1: &ensp; |F| + r d|F|/dr = (L/r − 1) − L/r = −1</div>
+<p><strong>The sign of F is needed.</strong> The signed F satisfies the law on both sides. Its size does not. For r &lt; r<sub>0</sub>:</p>
+<div class="eq">F = 1 − r<sub>0</sub>/r: &ensp; F + r dF/dr = (1 − r<sub>0</sub>/r) + r<sub>0</sub>/r = 1<br>|F| = r<sub>0</sub>/r − 1: &ensp; |F| + r d|F|/dr = (r<sub>0</sub>/r − 1) − r<sub>0</sub>/r = −1</div>
 <p>So the calculation across the boundary uses F, and is imaginary. An observer's reading with its own clock uses |F|, and is real.</p>
 
 <h2 id="s4">4. Rulers across the boundary</h2>
@@ -229,8 +229,8 @@ details .note{font-size:16px}
 <div class="eq">read there: &ensp; dr/√|F| &emsp; calculated from across: &ensp; dr/f = ∓i dr/√|F|</div>
 
 <h2 id="s5">5. A frame that crosses</h2>
-<p class="src">The metric of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html#sec-3">10.3, section 5</a>, with b = |F|. The join at L is a model choice.</p>
-<p>No frame can be held at rest at r = L, where f = 0. A moving one can cross. Use u = ct − ∫dr/b:</p>
+<p class="src">The metric of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames.html#sec-3">10.3, section 5</a>, with b = |F|. The join at r<sub>0</sub> is a model choice.</p>
+<p>No frame can be held at rest at r = r<sub>0</sub>, where f = 0. A moving one can cross. Use u = ct − ∫dr/b:</p>
 <div class="eq">b(c dt)² − dr²/b = b(du + dr/b)² − dr²/b = b du² + 2du dr</div>
 <p>The photon moves at constant u:</p>
 <div class="eq">P<sup>u</sup> = 0 &emsp; P<sup>r</sup> = C/c &emsp; C = |f<sub>A</sub>|E<sub>0</sub> = 2E<sub>0</sub></div>
@@ -240,24 +240,24 @@ details .note{font-size:16px}
 <div class="eq">b(U<sup>u</sup>)² + 2U<sup>u</sup>U<sup>r</sup> = (e − w)/(e + w) + 2w/(e + w) = 1</div>
 <p>It reads the energy</p>
 <div class="eq key">E<sub>move</sub> = c g(P, U) = c P<sup>r</sup>U<sup>u</sup> = C/(e + w)</div>
-<p>At r = L, b = 0 and w = e. The reading is finite:</p>
-<div class="eq">E<sub>move</sub>(L) = C/(2e) = E<sub>0</sub>/2 &emsp; for e = 2</div>
+<p>At r = r<sub>0</sub>, b = 0 and w = e. The reading is finite:</p>
+<div class="eq">E<sub>move</sub>(r<sub>0</sub>) = C/(2e) = E<sub>0</sub>/2 &emsp; for e = 2</div>
 <table class="cmp"><tr><th>r</th><th>Held at rest, E/E<sub>0</sub></th><th>Moving, E/E<sub>0</sub></th></tr>
 <tr><td>900</td><td>6.000</td><td>0.50352</td></tr><tr><td>990</td><td>19.900</td><td>0.50032</td></tr><tr><td>1000</td><td>No frame at rest</td><td>0.50000</td></tr><tr><td>1010</td><td>20.100</td><td>0.50031</td></tr><tr><td>1100</td><td>6.633</td><td>0.50287</td></tr></table>
 
 <h2 id="s6">6. Comparison with the textbook</h2>
 <table class="cmp"><tr><th></th><th>Ours</th><th>Textbook</th></tr>
-<tr><td>F for r &gt; L</td><td>1 − L/r</td><td>The same</td></tr>
-<tr><td>An observer at rest at r &lt; L</td><td>Allowed, with clock √|F|</td><td>Not possible</td></tr>
-<tr><td>Light from r &lt; L</td><td>Can cross to r &gt; L</td><td>Cannot cross outward</td></tr>
+<tr><td>F for r &gt; r<sub>0</sub></td><td>1 − r<sub>0</sub>/r</td><td>The same</td></tr>
+<tr><td>An observer at rest at r &lt; r<sub>0</sub></td><td>Allowed, with clock √|F|</td><td>Not possible</td></tr>
+<tr><td>Light from r &lt; r<sub>0</sub></td><td>Can cross to r &gt; r<sub>0</sub></td><td>Cannot cross outward</td></tr>
 <tr><td>Whose boundary</td><td>Each observer has its own</td><td>One for all observers</td></tr>
 <tr><td>Values across it</td><td>Two complex solutions</td><td>One real solution, by a change of coordinates</td></tr></table>
-<p>They do not agree because the textbook keeps F = 1 − L/r in the metric for r &lt; L. There r becomes the time direction, so nothing can stay at one r. Ours keeps an observer at rest with a real clock √|F|. That is a premise. His equations read the metric with |F| as holding energy at r &lt; L, with G<sup>0</sup><sub>0</sub> = 2/r².</p>
+<p>They do not agree because the textbook keeps F = 1 − r<sub>0</sub>/r in the metric for r &lt; r<sub>0</sub>. There r becomes the time direction, so nothing can stay at one r. Ours keeps an observer at rest with a real clock √|F|. That is a premise. His equations read the metric with |F| as holding energy at r &lt; r<sub>0</sub>, with G<sup>0</sup><sub>0</sub> = 2/r².</p>
 
 <h2 id="scope">Scope</h2>
 <table class="chain"><tr><th>Item</th><th>Status</th></tr>
-<tr><td>F = 1 − L/r</td><td>Derived in 10.2a for r &gt; L. Continued to r &lt; L by the same law</td></tr>
-<tr><td>An observer can be at rest at r &lt; L, with a real clock √|F|</td><td>Our premise</td></tr>
+<tr><td>F = 1 − r<sub>0</sub>/r</td><td>Derived in 10.2a for r &gt; r<sub>0</sub>. Continued to r &lt; r<sub>0</sub> by the same law</td></tr>
+<tr><td>An observer can be at rest at r &lt; r<sub>0</sub>, with a real clock √|F|</td><td>Our premise</td></tr>
 <tr><td>Readings convert by the ratio of clock rates across the boundary too</td><td>Our premise</td></tr>
 <tr><td>The two sides join at equal u, with b = |F|</td><td>Model choice. The curvature is not defined at the join</td></tr>
 <tr><td>The product of ratios, the two solutions, and the moving reader</td><td>Proved in Lean. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/intermediate-frames-lean.html">Lean proof chain</a></td></tr>

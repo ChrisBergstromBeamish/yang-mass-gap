@@ -425,7 +425,7 @@ When does an interaction become an observation? The proof chain, its four intera
 
 **Premises.** What we put in, once each, with its mathematics and where it is worked out. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html).
 
-**Laws.** Every law and formula, with its Lean and a link to its derivation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/laws.html).
+**What Follows from Our Premises.** What follows from our premises: every result and formula, with its Lean and a link to its derivation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html).
 
 **Conjectures.** What we think is true and haven’t proven yet. Each one says what stands already, and what would prove it. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/conjectures.html).
 

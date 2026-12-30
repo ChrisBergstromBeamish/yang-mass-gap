@@ -425,6 +425,14 @@ When does an interaction become an observation? The proof chain, its four intera
 
 **Premises.** What we put in, once each, with its mathematics and where it is worked out. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html).
 
+**Laws.** Every law and formula, with its Lean and a link to its derivation. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/laws.html).
+
+**Numbers and Anchors.** The anchors, the units and every number that follows from them. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/numbers-and-anchors.html).
+
+**Constraints.** The tests every wave has to pass. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/constraints.html).
+
+**Open Values and Gaps.** What still has to be measured or derived. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html).
+
 **Physics catalog.** Premises, definitions and results of our physics by stable ID: the places on this site that treat each one, and its Lean declarations. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html).
 
 ---

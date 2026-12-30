@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laws</title>
+<meta name="description" content="Every law and formula, with its Lean and a link to its derivation.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+/* sub nav items under a main nav item */
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style>
+<style>
+table.obj{border-collapse:collapse;width:100%;table-layout:fixed;font:16px/24px var(--sans);margin:22px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:9px 14px 9px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+table.obj th{font-weight:700}
+table.obj td:nth-child(2){font-weight:700}
+@media(max-width:540px){table.obj th,table.obj td{font-size:14px;line-height:1.45;padding-right:7px}}
+</style>
+<style>
+table.prem td:nth-child(2){font-weight:400}table.prem th:first-child{width:28%}
+table.prem p{margin:0 0 6px;font:inherit}table.prem p.m{font-family:var(--serif,Georgia,serif)}table.prem p.n{font-size:14px;line-height:20px;color:#555}
+table.prem code{font-size:13px;overflow-wrap:anywhere}
+table.prem .id{display:block;font-size:11px;line-height:16px;color:#777;overflow-wrap:anywhere}main h2{margin:30px 0 0}
+</style>
+</head>
+<body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping" aria-current="true">Housekeeping</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Housekeeping">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html">Housekeeping</a>
+<ol>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/theory-names.html">Theory names</a></li>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html">Premises</a></li>
+<li aria-current="page"><span class="t">Laws</span></li>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/numbers-and-anchors.html">Numbers and Anchors</a></li>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/constraints.html">Constraints</a></li>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html">Open Values and Gaps</a></li>
+<li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html">Physics catalog</a></li>
+</ol></aside>
+<main id="top">
+<header><h1>Laws</h1></header>
+<p>Every law and formula, with its Lean and a link to its derivation.</p>
+<h2>The wave</h2>
+<table class="obj prem"><thead><tr><th scope="col">Name</th><th scope="col">What it says</th></tr></thead><tbody>
+<tr id="LAW.FREE_WAVE"><td><b>The free wave law</b><span class="id">LAW.FREE_WAVE</span></td><td><p>The whole wave, and not just its front, moves at C in all 15 directions. One value of the constant does that. The radii are C times the time the wave needs for one radius, so this holds whatever the speed inside each space is.</p><p class="m">∂<sub>t</sub>²Ψ = C²(Δ<sub>x</sub> + Σᵢ Δᵢ − k₀²)Ψ<br>k₀² = 1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>²</p><p class="n">The form of the law is a postulate. Its constant k₀² is derived. It is checked numerically and has no Lean yet.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html#modes">The Geometry, 10</a></p></td></tr>
+<tr id="LAW.ACTION"><td><b>The action it comes from</b><span class="id">LAW.ACTION</span></td><td><p>Stationarity for every u gives the wave equation.</p><p class="m">ℒ = (ρ/2) [ |∂<sub>t</sub>Φ|² − C² (|∇<sub>x</sub>Φ|² + ∑ᵢ |∇ᵢΦ|² + k₀² |Φ|²) ]<br>δ𝒮[u] = −ρ ∫ u · [∂<sub>t</sub>²Φ − C²(Δ<sub>x</sub>Φ + ∑ᵢ ΔᵢΦ − k₀²Φ)] dt d³x dν = 0 for every u</p><p class="n">The action is a postulate (D1): local, quadratic, in first derivatives. Speed C in every direction fixes its stiffness. The wave equation follows from it.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html#symmetry">The Schrödinger equation and the overlap of two waves, D1</a></p></td></tr>
+<tr id="LAW.WAVE_FROM_CONSERVATION"><td><b>The wave law from the conservation test</b><span class="id">LAW.WAVE_FROM_CONSERVATION</span></td><td><p>The wave equation is not put in. The conservation test fixes it.</p><p class="m">u = (1/f) dω/dk, &nbsp;ω = fΩ at k = 0: &nbsp;ω √(1 − u²/C²) = fΩ &nbsp;⟹&nbsp; ω² = f²(Ω² + C²k²) for every wave that moves<br>iℏ ∂<sub>t</sub>b = ℏ√A b, &nbsp;A = −C² f div<sub>h</sub>(f grad<sub>h</sub>) + f²Ω²<br>f: the clock rate · Ω: the rest rate, ℏΩ the rest energy · u: the speed of the wave on the reader’s clock · k: the wave number along the reader’s own length · h: the rulers</p><p class="n">The rate is derived from the conservation test, in Lean for f = 1. The form of A is the simplest one with that rate. The test doesn’t fix terms that contain the slope of f and are too small to act on a short wave. Lean: <code>conservation_fixes_the_rate</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-from-schrodinger.html#s1">Relativity from the Schrödinger Wave Function, 1</a></p></td></tr>
+<tr id="LAW.SCHRODINGER"><td><b>Schrödinger’s equation</b><span class="id">LAW.SCHRODINGER</span></td><td><p>The wave calculation gives an approximation with an error bound. The path calculation gives an exact equation under different assumptions.</p><p class="m">one internal mode, E<sub>rest</sub> = ℏΩ > 0, &nbsp;ψ<sub>S</sub>(0) = ψ(0) with |k| ≤ K: &nbsp;iℏ ∂<sub>t</sub>ψ<sub>S</sub> = −[(ℏC)²/(2E<sub>rest</sub>)] Δ<sub>x</sub>ψ<sub>S</sub>, &nbsp;‖ψ(t) − ψ<sub>S</sub>(t)‖₂ ≤ min{2, |t| C⁴K⁴/(8Ω³)} ‖ψ(0)‖₂<br>paths, away from the center: &nbsp;iℏ ∂<sub>t</sub>ψ = Bψ − ℏγ Δ<sub>x</sub>ψ, exactly; &nbsp;turn rate E<sub>rest</sub>/ℏ ⟹ ℏγ = (ℏC)²/(2E<sub>rest</sub>)</p><p class="n">Derived, by both routes. The path equation is proved in Lean. That the energy in it is the rest energy comes from the turn rate (LAW.TURN_RATE), with no Lean yet. The wave route is worked out on the page. Gravity’s 1/r rests on the path route. Lean: <code>WaveChain.Level2.target1</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation.html#top">The Schrödinger equation and the overlap of two waves</a></p></td></tr>
+<tr id="LAW.REST_FREQUENCY"><td><b>What spin and color add to the rest frequency</b><span class="id">LAW.REST_FREQUENCY</span></td><td><p>Rest frequency of any wave Ψ, and its frequency ω with the spatial wave vector k.</p><p class="m">Ω² = Ω₀² + C²[n²/R<sub>E</sub>² + j(j + 1)/R<sub>S</sub>² + C₂(a,b)/R<sub>C</sub>²], &nbsp;Ω₀ = Ck₀<br>C₂(a,b) = (a² + ab + b² + 3a + 3b)/3<br>ω² = Ω² + C²|k|²</p><p class="n">Derived from the free wave law.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html#modes">The Geometry, 10</a></p></td></tr>
+<tr id="LAW.LOWEST_ENERGY"><td><b>The lowest energy of a free wave</b><span class="id">LAW.LOWEST_ENERGY</span></td><td><p>The dark wave has the lowest rest energy of all the waves Ψ. Light follows its own law and has none.</p><p class="m">E<sub>rest</sub> = ℏΩ, &nbsp;Ω ≥ Ω₀ > 0 for every wave Ψ<br>light: ω = C‖k‖</p><p class="n">Derived from the free wave law.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/waves-that-stay.html#every-wave">A dark wave that stays with its galaxy, 3</a></p></td></tr>
+<tr id="LAW.WAVE_ENERGY"><td><b>Where a wave has energy</b><span class="id">LAW.WAVE_ENERGY</span></td><td><p>Under our free-wave law, a region contains wave energy exactly when the wave changes with time, slopes across space or is away from zero over a patch of positive physical volume.</p><p class="m">geometry fixed in time, no slopes inside: &nbsp;e<sub>K</sub> = ½ [ |∂<sub>t</sub>q|²/f + f C² ‖∇q‖² + f Ω₀² |q|² ], &nbsp;f > 0, Ω₀ = Ck₀ > 0<br>∫<sub>V</sub> e<sub>K</sub> dV > 0 &nbsp;⟺&nbsp; vol{x ∈ V : ∂<sub>t</sub>q ≠ 0 or ∇q ≠ 0 or q ≠ 0} > 0</p><p class="n">Derived from the free wave law. The Lean proof covers all three terms. Lean: <code>RegionalWave.regionalAmount</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/bare-wave-derivation.html#density">The bare wave, derivation</a></p></td></tr>
+<tr id="LAW.TURN_RATE"><td><b>The rate at which a dark wave turns back</b><span class="id">LAW.TURN_RATE</span></td><td><p>The rate of turning is Ω₀, the wave’s rest energy divided by ℏ. We don’t get to choose it.</p><p class="m">the paths turn at a rate w: &nbsp;iℏ∂<sub>t</sub>ψ = ℏwψ − (ℏC²/2w)∇²ψ<br>rest energy ℏΩ₀: &nbsp;iℏ∂<sub>t</sub>ψ = ℏΩ₀ψ − (ℏC²/2Ω₀)∇²ψ<br>the same for every slow wave ψ &nbsp;⟺&nbsp; w = Ω₀</p><p class="n">Derived from conservation and the Schrödinger wave. No Lean yet.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/waves-that-stay.html#choose">A dark wave that stays with its galaxy, 2</a></p></td></tr>
+<tr id="LAW.HELD"><td><b>Which dark waves a galaxy holds</b><span class="id">LAW.HELD</span></td><td><p>A dark wave stays with a galaxy exactly when ω &lt; Ω₀. It needs a rest frequency, and the geometry gives it one.</p><p class="m">C²κ² = Ω₀² − ω² > 0 &nbsp;⟺&nbsp; q → e<sup>−κr</sup>/r far away</p><p class="n">Derived from the free wave law, for one frequency ω. No Lean yet.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/waves-that-stay.html#s1">A dark wave that stays with its galaxy, 1</a></p></td></tr>
+<tr id="LAW.QUARTER_TURN"><td><b>What the imaginary number i does</b><span class="id">LAW.QUARTER_TURN</span></td><td><p>Multiplying by the imaginary number i gives the quarter-turn.</p><p class="m">∂<sub>t</sub>²q + ω²q = 0, &nbsp;X = (q, ∂<sub>t</sub>q/ω), &nbsp;T = 2π/ω<br>J(x, y) = (−y, x), &nbsp;J² = −I<br>X(t + τ) = cos(ωτ) X(t) − sin(ωτ) JX(t), &nbsp;X(t + T/4) = −JX(t)</p><p class="n">Derived from the harmonic law. The Lean proof covers J² = −I. Lean: <code>QuarterTurn.square</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/02.html#test">The Geometry of i, 2</a></p></td></tr>
+</tbody></table>
+<h2>Charge and particles</h2>
+<table class="obj prem"><thead><tr><th scope="col">Name</th><th scope="col">What it says</th></tr></thead><tbody>
+<tr id="LAW.GRAIN_CHARGE"><td><b>The charge of one grain</b><span class="id">LAW.GRAIN_CHARGE</span></td><td><p>Electric charge is the signed rotation of the wave in the charge dimension.</p><p class="m">J<sub>E</sub> = Σₘ m Qₘ, &nbsp;q ≔ (q₀/ℏ) J<sub>E</sub>, &nbsp;3q₀ ≔ e<br>one grain with one winding n: &nbsp;q = n e/3<br>Qₘ: the action in winding m</p><p class="n">The first line is the definition. The second follows.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html#calibration">Charge, 4</a></p></td></tr>
+<tr id="LAW.THIRDS"><td><b>Why quarks have thirds of a charge</b><span class="id">LAW.THIRDS</span></td><td><p>Turning the charge dial a third of the way also turns the colour dial. That tie is why quarks have thirds of a charge.</p><p class="m">h<sub>E</sub> = (ζ, I₂, ζI₃), &nbsp;ζ<sup>n+τ</sup> = 1 &nbsp;⟺&nbsp; n ≡ −τ (mod 3)<br>τ = 0: q/e = m &nbsp;·&nbsp; τ = 1: q/e = m − ⅓ &nbsp;·&nbsp; τ = −1: q/e = m + ⅓, &nbsp;m ∈ ℤ</p><p class="n">Derived from the linked returns, for a wave without a direction. No particle assignment goes in.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html#calibration">Charge, 4</a></p></td></tr>
+<tr id="LAW.QUARK_COPIES"><td><b>The three copies of each quark</b><span class="id">LAW.QUARK_COPIES</span></td><td><p>The three copies of each quark come out of the Geometry.</p><p class="m">j = ½, &nbsp;κ = 2m<sub>R</sub> = ±1, &nbsp;n = 3q/e = −1 or 2: &nbsp;κ = −1 returns, κ = +1 doesn’t<br>color row r = 1, 2, 3: &nbsp;h<sub>E</sub> and h<sub>S</sub> turn the color by ζI₃, the same factor for every r<br>⟹ at κ = −1 all three rows return: 3 independent copies at fixed spin and charge</p><p class="n">Derived. Which copy is which generation waits on the masses.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/three-objects/02-object-geometry.html#s2">The Geometry object, 2</a></p></td></tr>
+<tr id="LAW.LEPTON_DIRECTIONS"><td><b>The three directions of a lepton</b><span class="id">LAW.LEPTON_DIRECTIONS</span></td><td><p>We have three copies per allowed lepton charge.</p><p class="m">k + p = 1, &nbsp;k = ±1, &nbsp;p ∈ {0, 0, +2, −2}<br>f₊ σ₃, &nbsp;f₊ dθ, &nbsp;f₋ (σ₁ − iσ₂)</p><p class="n">For the leptons two choices go in: a wave that carries a direction, and an extra phase on return.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Standard-Model-Reconstruction.html#directions">Standard Model Reconstruction, 4</a></p></td></tr>
+<tr id="LAW.HIGGS_LABELS"><td><b>The wave with the Higgs labels</b><span class="id">LAW.HIGGS_LABELS</span></td><td><p>With the rest constant of our free wave law its rest energy is ℏΩ₀, above zero.</p><p class="m">(j, color, n) = (0, 1, 0): &nbsp;E = ℏΩ₀ = ℏC √[1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>²] > 0</p><p class="n">Derived from the free wave law.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/Bosons-and-the-Higgs.html#boson-count">The bosons and the Higgs, 2</a></p></td></tr>
+</tbody></table>
+<h2>Gravity</h2>
+<table class="obj prem"><thead><tr><th scope="col">Name</th><th scope="col">What it says</th></tr></thead><tbody>
+<tr id="LAW.ONE_OVER_R"><td><b>The 1/r wave, and where the extra space comes from</b><span class="id">LAW.ONE_OVER_R</span></td><td><p>The round standing wave of Schrödinger’s equation falls as 1/r, both at rest (when it fades far away) and on its way (one half). The extra space at a place comes from the whole overlap, added up everywhere.</p><p class="m">round standing wave with one rate, r > 0; at rest and → 0 far away, or on its way in one direction: &nbsp;|ψ| = a₀/r<br>∫ p dμ = 1, &nbsp;η ≥ 0, &nbsp;dV = [1 + η Σ<sub>i</sub> p<sub>i</sub>(x − R<sub>i</sub>)] dμ &nbsp;⟹&nbsp; ∫ p dV = 1 + η Σ<sub>i</sub> ∫ p(x) p<sub>i</sub>(x − R<sub>i</sub>) dμ</p><p class="n">Proved in Lean, with the uncurved volume dμ. The 1/r comes from all possible paths. That the extra space at a place grows with the other waves squared there is the premise GRAVITY.LOCAL_VOLUME. Lean: <code>WaveChain.fallsAsOneOverR; WaveChain.extraSpace</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/schrodinger-derivation/2.2_the_overlap_gravity_needs.html">The overlap gravity needs, 2.2</a></p></td></tr>
+<tr id="LAW.GRAVITY"><td><b>What causes gravity</b><span class="id">LAW.GRAVITY</span></td><td><p>The overlap of two particles' wave functions in M<sub>3,1</sub> gives gravity: an inverse square far apart, well defined at r = 0.</p><p class="m">𝒞(R) = ∫ p₁(x) p₂(x − R) dV, &nbsp;p = |ψ|², in M<sub>3,1</sub><br>the odds of a center x<sub>i</sub>: &nbsp;P<sub>i</sub> = π<sub>i</sub>w<sub>i</sub>/Σ<sub>j</sub> π<sub>j</sub>w<sub>j</sub>, &nbsp;w<sub>i</sub> = F(𝒞<sub>i</sub>), &nbsp;F(0) = 1, &nbsp;𝒞<sub>i</sub> the overlap with the wave centered at x<sub>i</sub><br>offset δ = Σ<sub>i</sub> P<sub>i</sub>x<sub>i</sub> − Σ<sub>i</sub> π<sub>i</sub>x<sub>i</sub><br>with the uncurved volume dV<sub>0</sub> and p<sub>a</sub> = A<sub>a</sub>/|x|²: &nbsp;𝒞(R) = π³A₁A₂/|R|, &nbsp;lim<sub>r → ∞</sub> r²δ(r) = F′(0) π³A₁A₂ Σ<sub>x</sub>e<br>at a shared center, for a wave that is the same on both sides: &nbsp;δ = 0<br>π<sub>i</sub>: the share of center i without the volume · Σ<sub>x</sub>: the spread of the centers · e: the direction to the other body</p><p class="n">The inverse square far apart and the zero at a shared center are proved in Lean, with the uncurved volume. The number π³A₁A₂ is worked out on the Gravity page and isn’t in the Lean file. The same with the physical volume is a derivation to do. Inside the causal boundary the inverse square holds all the way out to it. Lean: <code>GravityChain.Level2.gravityFromTheOverlap</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity-chain.html#top">Gravity from the overlap</a></p></td></tr>
+<tr id="LAW.EVERY_JOULE"><td><b>What gravity counts</b><span class="id">LAW.EVERY_JOULE</span></td><td><p>Every joule counts toward gravity as E/C², once.</p><p class="m">a r² = G m/C², &nbsp;f m/γ = ℳ<br>ℳ = Σ rest energy + Σ energy of motion + Σ signed interaction energies, each once, all converted to one observer’s clock</p><p class="n">Follows from the premises CONSERVATION.ENERGY and CONSERVATION.READING.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/geometry-derivation.html#sum">Geometry, Granularity and Collapse, A3.1</a></p></td></tr>
+<tr id="LAW.CLOCK"><td><b>The clock around one round body</b><span class="id">LAW.CLOCK</span></td><td><p>Outside a round body, far away f = Y = 1, so f/Y is 1 at every r.</p><p class="m">Y = dr/dℓ, r the area radius. Outside one round, still body:<br>Y = f, &nbsp;f² = Y² = 1 − 2Gℳ/(C⁴r)</p><p class="n">Derived from the conservation test, for every reader, at rest or moving, and from the premise that where a reader finds no energy it finds no clock curvature. The strength G is measured. The Lean proofs cover Y = f. Lean: <code>clock_over_ruler_constant; ruler_from_every_reader</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">The derivation of relativity, 7</a></p></td></tr>
+<tr id="LAW.VOLUME"><td><b>How the extra volume grows with the source’s energy</b><span class="id">LAW.VOLUME</span></td><td><p>The volume factor around one round body comes from conservation. For small overlaps this is the additive rule of the Gravity page, and its force: an inverse square far apart, and zero at a shared center.</p><p class="m">outside one round, still body, against dV<sub>0</sub>, the uncurved volume with spheres of the same area:<br>w = dV<sub>h</sub>/dV<sub>0</sub> = √(det h) = 1/f<br>𝒞 = π/(16Λ²r), r far below Λ &nbsp;⟹&nbsp; f² = 1 − Kℳ𝒞, &nbsp;w = (1 − Kℳ𝒞)<sup>−1/2</sup> = 1 + ½Kℳ𝒞 + …, &nbsp;η<sub>V</sub> = ½Kℳ = 16GΛ²ℳ/(πC⁴)<br>𝒞: the overlap · Λ: the outer scale of the 1/r wave · K = 32GΛ²/(πC⁴), fixed by the measured strength G</p><p class="n">Derived, outside one round body, from the conservation test and the premise that where there is no energy there is no clock curvature. For several bodies the volume law stays a premise. Lean: <code>ruler_from_every_reader; rulers_volume_is_inverse_clock; strength_of_the_overlap</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-from-schrodinger.html#s6">Relativity from the Schrödinger Wave Function, 6</a></p></td></tr>
+<tr id="LAW.ONE_MOTION"><td><b>The Collapse and the wave are one motion</b><span class="id">LAW.ONE_MOTION</span></td><td><p>The Collapse picks by the wave squared times the physical volume. The volume is already in the wave.</p><p class="m">P(X) = |χ(X)|², &nbsp;|χ|² dV<sub>0</sub> = |b|² dμ = (|b|²/f) dV<sub>h</sub><br>⟨pick⟩ = Σ<sub>X</sub> P(X) X = ⟨X⟩ for every wave, at every time<br>a = −C² ∇ ln f</p><p class="n">Derived from the conservation test and the premise that the Collapse picks by the wave squared times the physical volume, used once. Lean: <code>volume_counted_once; volume_slope_is_the_acceleration</code>.</p><p class="n"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-from-schrodinger.html#s7">Relativity from the Schrödinger Wave Function, 7</a></p></td></tr>
+</tbody></table>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Earlier versions of articles</a></div></div>
+</body></html>

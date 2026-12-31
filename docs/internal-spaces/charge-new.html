@@ -225,14 +225,24 @@ main table.obj.ob3 td:first-child,main table.obj.ob3 th:first-child{width:19%}
 main table.obj.ob3 td:nth-child(2),main table.obj.ob3 th:nth-child(2){width:27%}
 main table.obj.ob4 td:first-child,main table.obj.ob4 th:first-child{width:17%}
 main table.obj.ob4 td:nth-child(2),main table.obj.ob4 th:nth-child(2){width:24%}
-main table.obj.ob4 td:nth-child(4),main table.obj.ob4 th:nth-child(4){width:16%;font:15px/22px var(--sans);color:var(--text)}
+main table.obj.ob4 th:nth-child(4){width:16%}
+main table.obj.ob4 td:nth-child(4){font:15px/22px var(--sans);color:var(--text)}
 main table.obj.ob3 td:nth-child(2),main table.obj.ob4 td:nth-child(2){font:15px/22px var(--sans);color:var(--text)}
-main table.obj td.eq,main table.obj.ob3 td.eq,main table.obj.ob4 td.eq{font:17.5px/1.32 "Cambria Math","Times New Roman",serif;color:#171717}
+main table.obj.ob5{table-layout:auto}
+main table.obj.ob5 td,main table.obj.ob5 th{padding-right:12px;overflow-wrap:normal;word-break:normal;hyphens:none}
+main table.obj.ob5 td:first-child,main table.obj.ob5 th:first-child{width:13%}
+main table.obj.ob5 th{overflow-wrap:normal;word-break:normal;hyphens:none}
+main table.obj.gives td:nth-child(3){width:41%}
+main table.obj.cond td:nth-child(2){width:36%}
+main table.obj.ob5 td.w,main table.obj.ob4 td.w{font:15px/22px var(--sans);color:var(--text)}
+main table.g16 td.k{color:#6f7f8a;font-size:11px}
+main table.g16 td.j{background:#f7efe0}
+main table.obj td.eq,main table.obj.ob5 td.eq,main table.obj.ob3 td.eq,main table.obj.ob4 td.eq{font:17.5px/1.32 "Cambria Math","Times New Roman",serif;color:#171717}
 main .full{margin:10px 0 18px;overflow-x:auto;overflow-y:hidden;text-align:center}
 main .full math{font-size:1.12em;margin:0}
 main .g16wrap{overflow-x:auto;margin:12px 0 4px}
 main table.g16{border-collapse:collapse;margin:0 auto;font:12px/1 "Cambria Math","Times New Roman",serif;color:#171717}
-main table.g16 th,main table.g16 td{width:30px;min-width:30px;height:28px;padding:0;text-align:center;vertical-align:middle}
+main table.g16 th,main table.g16 td{width:34px;min-width:34px;height:28px;padding:0;text-align:center;vertical-align:middle}
 main table.g16 td{border:1px solid var(--line)}
 main table.g16 th{font-weight:400;color:var(--muted)}
 main table.g16 th.i{font:11px/1 var(--sans)}
@@ -292,108 +302,188 @@ main table.g16 sub,main table.g16 sup{line-height:0}
 
 <h2 id="objects">2. Objects</h2>
 <h3 id="stands">2.1 Where it stands in the Geometry</h3>
-<table class="obj"><thead><tr><th scope="col">Part</th><th scope="col">In math</th></tr></thead><tbody>
-<tr id="stands-1"><td><a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry</a></td><td>𝒢<sub>16</sub> = M₃ × M₁ × (<strong>U(1)</strong> × SU(2) × SU(3)) / H</td></tr>
-<tr id="stands-2"><td>The 16 coordinates of one participant &nbsp;·&nbsp; <a href="../tensors/schrodinger.html#sec-2">Tensors</a></td><td>Y = (c₀t, x, y, z, <strong>θ<sub>E</sub></strong>, S₁, S₂, S₃, C₁, …, C₈) &nbsp;·&nbsp; Y<sup>I</sup>, &nbsp; I = 0, …, 15</td></tr>
-<tr id="stands-3"><td>Charge</td><td>I = 4 &nbsp;·&nbsp; Y<sup>4</sup> = θ<sub>E</sub></td></tr>
-<tr id="stands-4"><td>Directions</td><td>1 of 16</td></tr>
+<table class="obj"><thead><tr><th scope="col">Name</th><th scope="col">In math</th></tr></thead><tbody>
+<tr id="stands-1"><td><a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry</a></td><td class="eq">𝒢<sub>16</sub> = M₃ × M₁ × (<strong>U(1)</strong> × SU(2) × SU(3)) / H</td></tr>
+<tr id="stands-2"><td>A point before the quotient</td><td class="eq">Y = (X, <strong>e<sup>iθ<sub>E</sub></sup></strong>, S, U) &nbsp;·&nbsp; X = (c₀t, x, y, z), &nbsp;c₀t ∈ M₁, &nbsp;(x, y, z) ∈ M₃</td></tr>
+<tr id="stands-3"><td>Spin and color matrices</td><td class="eq">SU(2) = {S ∈ ℂ<sup>2×2</sup> : S<sup>†</sup>S = I₂, &nbsp;det S = 1} &nbsp;·&nbsp; SU(3) = {U ∈ ℂ<sup>3×3</sup> : U<sup>†</sup>U = I₃, &nbsp;det U = 1}</td></tr>
+<tr id="stands-4"><td>Right multiplication</td><td class="eq">Ya = (X, e<sup>iθ<sub>E</sub></sup>a₁, S a₂, U a₃) &nbsp;·&nbsp; a = (a₁, a₂, a₃) ∈ U(1) × SU(2) × SU(3) &nbsp;·&nbsp; ab = (a₁b₁, a₂b₂, a₃b₃)</td></tr>
+<tr id="stands-5"><td>A point of the Geometry</td><td class="eq">[Y] = {Ya : a ∈ H}</td></tr>
+<tr id="stands-6"><td>Directions</td><td class="eq">I = 0, …, 15 &nbsp;·&nbsp; 1 + 3 + <strong>1</strong> + 3 + 8 = 16 &nbsp;·&nbsp; charge: I = 4</td></tr>
 </tbody></table>
 
 <h3 id="terms">2.2 Each term, expanded</h3>
-<table class="obj ob3"><thead><tr><th scope="col">Term</th><th scope="col">What it is</th><th scope="col">Expanded</th></tr></thead><tbody>
-<tr id="term-1"><td class="eq">U(1)</td><td>The points</td><td>{ z ∈ ℂ : |z| = 1 }</td></tr>
-<tr id="term-2"><td class="eq">k<sub>E</sub></td><td>The metric tensor</td><td>R<sub>E</sub>² dθ<sub>E</sub> ⊗ dθ<sub>E</sub></td></tr>
-<tr id="term-3"><td class="eq">h<sub>E</sub></td><td>The electric generator of H</td><td>(ζ, I₂, ζI₃)</td></tr>
+<table class="obj ob3"><thead><tr><th scope="col">Term</th><th scope="col">Name</th><th scope="col">Expanded</th></tr></thead><tbody>
+<tr id="term-1"><td class="eq">U(1)</td><td>Points</td><td class="eq">{e<sup>iθ<sub>E</sub></sup> : 0 ≤ θ<sub>E</sub> &lt; 2π}</td></tr>
+<tr id="term-2"><td class="eq">k<sub>E</sub></td><td>Metric tensor</td><td class="eq">k<sub>44</sub> dθ<sub>E</sub> ⊗ dθ<sub>E</sub> = R<sub>E</sub>² dθ<sub>E</sub> ⊗ dθ<sub>E</sub></td></tr>
+<tr id="term-3"><td class="eq">h<sub>E</sub></td><td>Electric generator of H</td><td class="eq">(ζ, I₂, ζI₃) ∈ U(1) × SU(2) × SU(3)</td></tr>
 </tbody></table>
 
 <h3 id="symbols">2.3 Each symbol, expanded</h3>
-<table class="obj ob4"><thead><tr><th scope="col">Symbol</th><th scope="col">What it is</th><th scope="col">Expanded</th><th scope="col">Unit</th></tr></thead><tbody>
-<tr id="symbol-1"><td class="eq">z</td><td>A point of U(1)</td><td class="eq">exp(iθ<sub>E</sub>)</td><td>none</td></tr>
-<tr id="symbol-2"><td class="eq">θ<sub>E</sub></td><td>The coordinate</td><td class="eq">0 ≤ θ<sub>E</sub> &lt; 2π &nbsp;·&nbsp; exp(i(θ<sub>E</sub> + 2π)) = exp(iθ<sub>E</sub>)</td><td>rad</td></tr>
-<tr id="symbol-3"><td class="eq">R<sub>E</sub></td><td>The radius, the one parameter</td><td class="eq">R<sub>E</sub> ∈ (0, ∞) &nbsp;·&nbsp; ∂R<sub>E</sub>/∂θ<sub>E</sub> = 0 &nbsp;·&nbsp; <strong class="tbd">To be determined</strong></td><td>m/rad</td></tr>
-<tr id="symbol-4"><td class="eq">k<sub>44</sub></td><td>The one component of k<sub>E</sub>, on dθ<sub>E</sub> ⊗ dθ<sub>E</sub></td><td class="eq">R<sub>E</sub>²</td><td>m²/rad²</td></tr>
-<tr id="symbol-5"><td class="eq">ζ</td><td>A third of a turn</td><td class="eq">exp(2πi/3) = (−1 + i√3)/2</td><td>none</td></tr>
-<tr id="symbol-6"><td class="eq">I₂</td><td>The unit of SU(2), spin</td><td class="eq"><math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></td><td>none</td></tr>
-<tr id="symbol-7"><td class="eq">I₃</td><td>The unit of SU(3), color</td><td class="eq"><math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></td><td>none</td></tr>
+<table class="obj ob4"><thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">Expanded</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr id="symbol-1"><td class="eq">θ<sub>E</sub></td><td>Coordinate</td><td class="eq">θ<sub>E</sub> ∈ [0, 2π) &nbsp;·&nbsp; φ mod 2π = φ − 2π⌊φ/(2π)⌋, &nbsp;φ ∈ ℝ</td><td>rad</td></tr>
+<tr id="symbol-2"><td class="eq">R<sub>E</sub></td><td>Radius</td><td class="eq">R<sub>E</sub> ∈ (0, ∞) &nbsp;·&nbsp; ∂<sub>I</sub>R<sub>E</sub> = 0, &nbsp;I = 0, …, 15 (<a href="#condition-3">A₃</a>) &nbsp;·&nbsp; <strong class="tbd">To be determined</strong></td><td>m/rad</td></tr>
+<tr id="symbol-3"><td class="eq">k<sub>44</sub></td><td>Component of k<sub>E</sub></td><td class="eq">k<sub>E</sub>(∂₄, ∂₄) = R<sub>E</sub>²</td><td>m²/rad²</td></tr>
+<tr id="symbol-4"><td class="eq">∂<sub>I</sub></td><td>Frame</td><td class="eq">∂₄ = ∂/∂θ<sub>E</sub> &nbsp;·&nbsp; all 16: <a href="#frame">3.1</a></td><td>1/rad for I = 4</td></tr>
+<tr id="symbol-5"><td class="eq">ζ</td><td>A third of a turn</td><td class="eq">e<sup>2πi/3</sup> = (−1 + i√3)/2 &nbsp;·&nbsp; ζ³ = 1</td><td>none</td></tr>
+<tr id="symbol-6"><td class="eq">I₂</td><td>Unit of SU(2)</td><td class="eq"><math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></td><td>none</td></tr>
+<tr id="symbol-7"><td class="eq">I₃</td><td>Unit of SU(3)</td><td class="eq"><math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></td><td>none</td></tr>
+<tr id="symbol-7b"><td class="eq">I₈, &nbsp;δ</td><td>Unit of 8 × 8</td><td class="eq">(I₈)<sub>mn</sub> = δ<sub>mn</sub> &nbsp;·&nbsp; δ<sub>mn</sub> = 1 for m = n, &nbsp;0 for m ≠ n</td><td>none</td></tr>
+<tr id="symbol-8"><td class="eq">H</td><td>Linked turns</td><td class="eq">{h<sub>E</sub><sup>p</sup> h<sub>S</sub><sup>r</sup> : p, r ∈ {−1, 0, 1}} &nbsp;·&nbsp; h<sub>S</sub> = (1, diag(ζ, ζ⁻¹), ζI₃) &nbsp;·&nbsp; |H| = 9</td><td>none</td></tr>
+<tr id="symbol-9"><td class="eq">c₀</td><td>Speed of light</td><td class="eq">299 792 458, &nbsp;exact</td><td>m/s</td></tr>
 </tbody></table>
 
 <h3 id="full">2.4 The full object</h3>
 <div class="full" id="full-object"><math display="block"><mrow><mtext>Charge</mtext><mo>=</mo><mo>(</mo><mtable columnalign="left" rowspacing="0.7em"><mtr><mtd><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>θ</mi><mi>E</mi></msub></mrow></msup><mo>:</mo><mn>0</mn><mo>≤</mo><msub><mi>θ</mi><mi>E</mi></msub><mo>&lt;</mo><mn>2</mn><mi>π</mi><mo>}</mo><mo>,</mo></mrow></mtd></mtr><mtr><mtd><mrow><msubsup><mi>R</mi><mi>E</mi><mn>2</mn></msubsup><mspace width="0.3em"/><mi>d</mi><msub><mi>θ</mi><mi>E</mi></msub><mo>⊗</mo><mi>d</mi><msub><mi>θ</mi><mi>E</mi></msub><mo>,</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>/</mo><mn>3</mn></mrow></msup><mo>,</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>/</mo><mn>3</mn></mrow></msup><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>)</mo></mrow></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
-<table class="obj"><tbody>
-<tr id="full-1"><td>Parameters</td><td>1 &nbsp;·&nbsp; R<sub>E</sub></td></tr>
-<tr id="full-2"><td>To be determined</td><td>1 &nbsp;·&nbsp; R<sub>E</sub></td></tr>
+<table class="obj"><thead><tr><th scope="col">Name</th><th scope="col">In math</th></tr></thead><tbody>
+<tr id="full-1"><td>h<sub>E</sub> on the whole Geometry</td><td class="eq">(X, e<sup>iθ<sub>E</sub></sup>, S, U) h<sub>E</sub> = (X, ζe<sup>iθ<sub>E</sub></sup>, S I₂, ζU)</td></tr>
+<tr id="full-2"><td>The same, in every part</td><td class="eq">X′ = X &nbsp;·&nbsp; θ<sub>E</sub>′ = (θ<sub>E</sub> + 2π/3) mod 2π &nbsp;·&nbsp; S′ = S &nbsp;·&nbsp; U′ = ζU</td></tr>
+<tr id="full-3"><td>Independent unknowns</td><td class="eq">{R<sub>E</sub>} &nbsp;·&nbsp; R<sub>E</sub> ∈ (0, ∞) &nbsp;·&nbsp; ∂<sub>I</sub>R<sub>E</sub> = 0, &nbsp;I = 0, …, 15</td></tr>
 </tbody></table>
 
 <h2 id="tensor">3. The tensor</h2>
-<h3 id="tensor-place">3.1 Charge in g<sub>IJ</sub></h3>
-<div class="dm" id="tensor-1">g<sub>IJ</sub> = diag( f², −h, −k ) &nbsp;·&nbsp; k = diag( <strong>R<sub>E</sub>²</strong>, R<sub>S</sub>² I₃, R<sub>C</sub>² I₈ )</div>
+<h3 id="frame">3.1 The frame</h3>
+<table class="obj ob4"><thead><tr><th scope="col">I</th><th scope="col">Direction</th><th scope="col">One-form ω<sup>I</sup></th><th scope="col">Unit</th></tr></thead><tbody>
+<tr id="frame-1"><td class="eq">0</td><td class="eq">c₀t</td><td class="eq">ω⁰ = c₀ dt</td><td>m</td></tr>
+<tr id="frame-2"><td class="eq">1, 2, 3</td><td class="eq">x, y, z</td><td class="eq">ω¹ = dx &nbsp;·&nbsp; ω² = dy &nbsp;·&nbsp; ω³ = dz</td><td>m</td></tr>
+<tr id="frame-3"><td class="eq"><strong>4</strong></td><td class="eq"><strong>θ<sub>E</sub></strong></td><td class="eq"><strong>ω⁴ = dθ<sub>E</sub></strong></td><td>rad</td></tr>
+<tr id="frame-4"><td class="eq">5, 6, 7</td><td class="eq">S₁, S₂, S₃</td><td class="eq">S⁻¹dS = (i/2) ∑<sub>n=1</sub><sup>3</sup> ω<sup>4+n</sup> σ<sub>n</sub></td><td>rad</td></tr>
+<tr id="frame-5"><td class="eq">8, …, 15</td><td class="eq">C₁, …, C₈</td><td class="eq">U⁻¹dU = (i/2) ∑<sub>n=1</sub><sup>8</sup> ω<sup>7+n</sup> λ<sub>n</sub></td><td>rad</td></tr>
+</tbody></table>
+<table class="obj"><thead><tr><th scope="col">Name</th><th scope="col">In math</th></tr></thead><tbody>
+<tr id="frame-6"><td>Dual frame</td><td class="eq">ω<sup>I</sup>(∂<sub>J</sub>) = δ<sub>IJ</sub>, &nbsp;I, J = 0, …, 15</td></tr>
+<tr id="frame-7"><td>Length of ∂₄, and its unit vector</td><td class="eq">√(k<sub>E</sub>(∂₄, ∂₄)) = R<sub>E</sub> &nbsp;·&nbsp; k<sub>E</sub>(∂₄/R<sub>E</sub>, ∂₄/R<sub>E</sub>) = 1</td></tr>
+<tr id="frame-8"><td>Matrix with one entry</td><td class="eq">(𝐞<sub>mn</sub>)<sub>jl</sub> = δ<sub>mj</sub> δ<sub>nl</sub></td></tr>
+<tr id="frame-9"><td>Spin matrices, 2 × 2</td><td class="eq">σ₁ = 𝐞₁₂ + 𝐞₂₁ &nbsp;·&nbsp; σ₂ = −i𝐞₁₂ + i𝐞₂₁ &nbsp;·&nbsp; σ₃ = 𝐞₁₁ − 𝐞₂₂</td></tr>
+<tr id="frame-10"><td>Color matrices, 3 × 3</td><td class="eq">λ₁ = 𝐞₁₂ + 𝐞₂₁ &nbsp;·&nbsp; λ₂ = −i𝐞₁₂ + i𝐞₂₁ &nbsp;·&nbsp; λ₃ = 𝐞₁₁ − 𝐞₂₂ &nbsp;·&nbsp; λ₄ = 𝐞₁₃ + 𝐞₃₁ &nbsp;·&nbsp; λ₅ = −i𝐞₁₃ + i𝐞₃₁ &nbsp;·&nbsp; λ₆ = 𝐞₂₃ + 𝐞₃₂ &nbsp;·&nbsp; λ₇ = −i𝐞₂₃ + i𝐞₃₂ &nbsp;·&nbsp; λ₈ = (𝐞₁₁ + 𝐞₂₂ − 2𝐞₃₃)/√3</td></tr>
+<tr id="frame-11"><td>Invariance</td><td class="eq">(e<sup>iθ<sub>E</sub></sup>, S, U) ↦ (e<sup>i(θ<sub>E</sub> + α)</sup>, VS, WU), &nbsp;dα = 0, &nbsp;dV = 0, &nbsp;dW = 0 &nbsp;⟹&nbsp; ω<sup>I</sup> ↦ ω<sup>I</sup>, &nbsp;I = 4, …, 15 &nbsp;·&nbsp; α ∈ ℝ, &nbsp;V ∈ SU(2), &nbsp;W ∈ SU(3)</td></tr>
+</tbody></table>
+
+<h3 id="tensor-place">3.2 Charge in g<sub>IJ</sub></h3>
+<div class="dm" id="tensor-0">g = ∑<sub>I,J=0</sub><sup>15</sup> g<sub>IJ</sub> ω<sup>I</sup> ⊗ ω<sup>J</sup>, &nbsp; g<sub>IJ</sub> = g<sub>JI</sub></div>
+<table class="obj ob5 cond"><thead><tr><th scope="col">Symbol</th><th scope="col">In math</th><th scope="col">Status</th><th scope="col">Enters, for charge</th><th scope="col">Source</th></tr></thead><tbody>
+<tr id="condition-1"><td class="eq">A₁</td><td class="eq">g<sub>4J</sub> = 0, &nbsp;J = 0, …, 3</td><td class="w">Premise</td><td class="eq">g<sub>4J</sub>, g⁴⁴</td><td class="w"><a href="../housekeeping/premises.html#GEOMETRY.RIGHT_ANGLES">Right angles</a></td></tr>
+<tr id="condition-2"><td class="eq">A₂</td><td class="eq">g<sub>4J</sub> = 0, &nbsp;J = 5, …, 15</td><td class="w">Conjecture</td><td class="eq">g<sub>4J</sub>, k⁴⁴, g⁴⁴; &nbsp;J = 15: ℓ<sub>E+C</sub></td><td class="w"><a href="../housekeeping/conjectures.html#CONJECTURE.RIGHT_ANGLES">Conjecture</a></td></tr>
+<tr id="condition-3"><td class="eq">A₃</td><td class="eq">∂<sub>I</sub>R<sub>E</sub> = ∂<sub>I</sub>R<sub>S</sub> = ∂<sub>I</sub>R<sub>C</sub> = 0, &nbsp;I = 0, …, 15</td><td class="w">Postulate</td><td class="eq">L<sub>E</sub>, ℓ<sub>E</sub>, L₈, ℓ<sub>E+C</sub>, Δ<sub>E</sub>, Γ⁴<sub>44</sub></td><td class="w"><a href="../lean-proofs/11.1_the_geometry.html#choices">The Geometry, 12</a></td></tr>
+<tr id="condition-4"><td class="eq">A₄</td><td class="eq">g<sub>mn</sub> = −R<sub>S</sub>² δ<sub>mn</sub>, &nbsp;m, n = 5, 6, 7 &nbsp;·&nbsp; g<sub>mn</sub> = −R<sub>C</sub>² δ<sub>mn</sub>, &nbsp;m, n = 8, …, 15</td><td class="w">Convention</td><td class="eq">L₈, ℓ<sub>E+C</sub></td><td class="w"><a href="../lean-proofs/11.1_the_geometry.html#choices">The Geometry, 12</a></td></tr>
+<tr id="condition-5"><td class="eq">A₅</td><td class="eq">g<sub>IJ</sub> = 0, &nbsp;I = 0, …, 3, &nbsp;J = 5, …, 15</td><td class="w">Premise</td><td class="eq">∅</td><td class="w"><a href="../housekeeping/premises.html#GEOMETRY.RIGHT_ANGLES">Right angles</a></td></tr>
+<tr id="condition-6"><td class="eq">A₆</td><td class="eq">g<sub>IJ</sub> = 0, &nbsp;I = 5, 6, 7, &nbsp;J = 8, …, 15</td><td class="w">Conjecture</td><td class="eq">∅</td><td class="w"><a href="../housekeeping/conjectures.html#CONJECTURE.RIGHT_ANGLES">Conjecture</a></td></tr>
+<tr id="condition-7"><td class="eq">A₇</td><td class="eq">g<sub>0j</sub> = 0, &nbsp;j = 1, 2, 3</td><td class="w">Choice</td><td class="eq">∅</td><td class="w"><a href="../tensors/schrodinger.html#sec-3">Tensors, 3</a></td></tr>
+</tbody></table>
+<div class="dm" id="tensor-1">A₁ ∧ A₂ ∧ A₄ ∧ A₅ ∧ A₆ ∧ A₇ &nbsp;⟹</div>
 <div class="g16wrap"><table class="g16" id="g16" aria-label="The 16 by 16 tensor, with the row and the column of charge"><thead>
 <tr><th></th><th></th><th class="i">0</th><th class="i">1</th><th class="i">2</th><th class="i">3</th><th class="i c">4</th><th class="i">5</th><th class="i">6</th><th class="i">7</th><th class="i">8</th><th class="i">9</th><th class="i">10</th><th class="i">11</th><th class="i">12</th><th class="i">13</th><th class="i">14</th><th class="i">15</th></tr>
 <tr><th></th><th></th><th>c₀t</th><th>x</th><th>y</th><th>z</th><th class="c">θ<sub>E</sub></th><th>S<sub>1</sub></th><th>S<sub>2</sub></th><th>S<sub>3</sub></th><th>C<sub>1</sub></th><th>C<sub>2</sub></th><th>C<sub>3</sub></th><th>C<sub>4</sub></th><th>C<sub>5</sub></th><th>C<sub>6</sub></th><th>C<sub>7</sub></th><th>C<sub>8</sub></th></tr></thead><tbody>
-<tr><th class="i">0</th><th>c₀t</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">1</th><th>x</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">2</th><th>y</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">3</th><th>z</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i c">4</th><th class="c">θ<sub>E</sub></th><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="cc">−R<sub>E</sub>²</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
-<tr><th class="i">5</th><th>S<sub>1</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">6</th><th>S<sub>2</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">7</th><th>S<sub>3</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">8</th><th>C<sub>1</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">9</th><th>C<sub>2</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">10</th><th>C<sub>3</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">11</th><th>C<sub>4</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">12</th><th>C<sub>5</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">13</th><th>C<sub>6</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">14</th><th>C<sub>7</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
-<tr><th class="i">15</th><th>C<sub>8</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">0</th><th>c₀t</th><td class="k">g<sub>00</sub></td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">1</th><th>x</th><td class="o">0</td><td class="k">g<sub>11</sub></td><td class="k">g<sub>12</sub></td><td class="k">g<sub>13</sub></td><td class="c">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">2</th><th>y</th><td class="o">0</td><td class="k">g<sub>12</sub></td><td class="k">g<sub>22</sub></td><td class="k">g<sub>23</sub></td><td class="c">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">3</th><th>z</th><td class="o">0</td><td class="k">g<sub>13</sub></td><td class="k">g<sub>23</sub></td><td class="k">g<sub>33</sub></td><td class="c">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i c">4</th><th class="c">θ<sub>E</sub></th><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="cc">−R<sub>E</sub>²</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td><td class="c j">0</td></tr>
+<tr><th class="i">5</th><th>S<sub>1</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="k">−R<sub>S</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">6</th><th>S<sub>2</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="k">−R<sub>S</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">7</th><th>S<sub>3</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>S</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">8</th><th>C<sub>1</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">9</th><th>C<sub>2</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">10</th><th>C<sub>3</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">11</th><th>C<sub>4</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">12</th><th>C<sub>5</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td><td class="o">0</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">13</th><th>C<sub>6</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td><td class="o">0</td><td class="o">0</td></tr>
+<tr><th class="i">14</th><th>C<sub>7</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td><td class="o">0</td></tr>
+<tr><th class="i">15</th><th>C<sub>8</sub></th><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="c j">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="o">0</td><td class="k">−R<sub>C</sub>²</td></tr>
 </tbody></table></div>
-<p class="caption" id="tensor-2">Shaded: the row and the column of charge &nbsp;·&nbsp; a dot: a component of M₁, M₃, spin or color, on their own pages</p>
-<table class="obj"><tbody>
-<tr id="tensor-3"><td>All 16 directions &nbsp;·&nbsp; <a href="../tensors/schrodinger.html#sec-2">Tensors</a></td><td>g<sub>IJ</sub> = diag( f², −h, −k ) &nbsp;·&nbsp; I, J = 0, …, 15</td></tr>
-<tr id="tensor-4"><td>The 12 internal directions, in the invariant frame &nbsp;·&nbsp; <a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry, 8</a></td><td>k = diag( R<sub>E</sub>², R<sub>S</sub>² I₃, R<sub>C</sub>² I₈ )</td></tr>
-<tr id="tensor-5"><td>Charge</td><td>g<sub>44</sub> = −k<sub>44</sub> = −R<sub>E</sub>²</td></tr>
-<tr id="tensor-6"><td>Not of charge, on their own pages</td><td>f: M₁ &nbsp;·&nbsp; h: M₃ &nbsp;·&nbsp; R<sub>S</sub>: spin, 3 equal entries &nbsp;·&nbsp; R<sub>C</sub>: color, 8 equal entries</td></tr>
+<table class="obj"><thead><tr><th scope="col">Name</th><th scope="col">In math</th></tr></thead><tbody>
+<tr id="tensor-3"><td>Charge</td><td class="eq">g<sub>44</sub> = −k<sub>44</sub> = −R<sub>E</sub>²</td></tr>
+<tr id="tensor-4"><td>The internal block</td><td class="eq">k<sub>IJ</sub> = −g<sub>IJ</sub>, &nbsp;I, J = 4, …, 15</td></tr>
+<tr id="tensor-5"><td>Time and space &nbsp;·&nbsp; f² and −h on <a href="../tensors/schrodinger.html#sec-3">Tensors, 3</a></td><td class="eq">g<sub>00</sub> = g<sub>00</sub>(X) &gt; 0 &nbsp;·&nbsp; g<sub>jl</sub> = g<sub>jl</sub>(X), &nbsp;∑<sub>j,l</sub> g<sub>jl</sub> w<sup>j</sup>w<sup>l</sup> &lt; 0 &nbsp;∀w ∈ ℝ³, w ≠ 0, &nbsp;j, l = 1, 2, 3</td></tr>
 </tbody></table>
 
-<h3 id="components">3.2 The 16 components of charge</h3>
-<table class="obj ob4"><thead><tr><th scope="col">J</th><th scope="col">Direction</th><th scope="col">g<sub>4J</sub> = g<sub>J4</sub></th><th scope="col">Rests on</th></tr></thead><tbody>
-<tr id="component-1"><td class="eq">0</td><td class="eq">c₀t</td><td class="eq">0</td><td><a href="../housekeeping/premises.html#GEOMETRY.RIGHT_ANGLES">Right angles</a></td></tr>
-<tr id="component-2"><td class="eq">1, 2, 3</td><td class="eq">x, y, z</td><td class="eq">0</td><td><a href="../housekeeping/premises.html#GEOMETRY.RIGHT_ANGLES">Right angles</a></td></tr>
-<tr id="component-3"><td class="eq">4</td><td class="eq">θ<sub>E</sub></td><td class="eq">−R<sub>E</sub>² &nbsp;·&nbsp; <strong class="tbd">To be determined</strong></td><td><a href="../housekeeping/premises.html#GEOMETRY.THREE_RADII">Three sizes to measure</a></td></tr>
-<tr id="component-4"><td class="eq">5, 6, 7</td><td class="eq">S₁, S₂, S₃</td><td class="eq">0</td><td><a href="../housekeeping/conjectures.html#CONJECTURE.RIGHT_ANGLES">Conjecture</a></td></tr>
-<tr id="component-5"><td class="eq">8, …, 15</td><td class="eq">C₁, …, C₈</td><td class="eq">0</td><td><a href="../housekeeping/conjectures.html#CONJECTURE.RIGHT_ANGLES">Conjecture</a></td></tr>
-<tr id="component-6"><td>All 16</td><td colspan="3" class="eq">1 with R<sub>E</sub> &nbsp;·&nbsp; 15 equal to 0: 4 by a premise, 11 by a conjecture</td></tr>
+<h3 id="components">3.3 The 16 components of charge</h3>
+<table class="obj ob5 comp"><thead><tr><th scope="col">J</th><th scope="col">Direction</th><th scope="col">g<sub>4J</sub> = g<sub>J4</sub></th><th scope="col">Unit</th><th scope="col">Status</th></tr></thead><tbody>
+<tr id="component-1"><td class="eq">0</td><td class="eq">c₀t</td><td class="eq">A₁ &nbsp;⟹&nbsp; 0</td><td class="w">m/rad</td><td class="w">Premise</td></tr>
+<tr id="component-2"><td class="eq">1, 2, 3</td><td class="eq">x, y, z</td><td class="eq">A₁ &nbsp;⟹&nbsp; 0</td><td class="w">m/rad</td><td class="w">Premise</td></tr>
+<tr id="component-3"><td class="eq">4</td><td class="eq">θ<sub>E</sub></td><td class="eq">−R<sub>E</sub>²</td><td class="w">m²/rad²</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="component-4"><td class="eq">5, 6, 7</td><td class="eq">S₁, S₂, S₃</td><td class="eq">A₂ &nbsp;⟹&nbsp; 0</td><td class="w">m²/rad²</td><td class="w">Conjecture</td></tr>
+<tr id="component-5"><td class="eq">8, …, 15</td><td class="eq">C₁, …, C₈</td><td class="eq">A₂ &nbsp;⟹&nbsp; 0</td><td class="w">m²/rad²</td><td class="w">Conjecture</td></tr>
+<tr id="component-6"><td class="eq">0, …, 15</td><td class="w">All 16</td><td class="eq">4 (A₁) + 1 (R<sub>E</sub>) + 11 (A₂) = 16</td><td></td><td></td></tr>
 </tbody></table>
 
-<h3 id="gives">3.3 What the tensor gives</h3>
-<table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">From k<sub>44</sub> = R<sub>E</sub>²</th></tr></thead><tbody>
-<tr id="gives-1"><td>Inverse</td><td>k<sup>44</sup> = 1/k<sub>44</sub> = 1/R<sub>E</sub>²</td></tr>
-<tr id="gives-2"><td>Length of a step dθ<sub>E</sub></td><td>dℓ<sub>E</sub>² = k<sub>44</sub> dθ<sub>E</sub>² = R<sub>E</sub>² dθ<sub>E</sub>²</td></tr>
-<tr id="gives-3"><td>Length of a full turn</td><td>L<sub>E</sub> = ∫<sub>0</sub><sup>2π</sup> √k<sub>44</sub> dθ<sub>E</sub> = 2πR<sub>E</sub></td></tr>
-<tr id="gives-4"><td>Laplacian</td><td>Δ<sub>E</sub> = k<sup>44</sup> ∂²/∂θ<sub>E</sub>² = R<sub>E</sub><sup>−2</sup> ∂²/∂θ<sub>E</sub>²</td></tr>
-<tr id="gives-5"><td>Curvature</td><td>0</td></tr>
+<h3 id="gives">3.4 What the tensor gives</h3>
+<table class="obj ob5 gives"><thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">In math</th><th scope="col">Uses</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr id="gives-1"><td class="eq">k⁴⁴</td><td class="w">Inverse, 12 × 12</td><td class="eq">(k⁻¹)⁴⁴ = 1/k<sub>44</sub> = R<sub>E</sub>⁻²</td><td class="eq">k<sub>44</sub>, A₂</td><td class="w">rad²/m²</td></tr>
+<tr id="gives-1b"><td class="eq">g⁴⁴</td><td class="w">Inverse, 16 × 16</td><td class="eq">(g⁻¹)⁴⁴ = 1/g<sub>44</sub> = −R<sub>E</sub>⁻²</td><td class="eq">g<sub>44</sub>, A₁, A₂</td><td class="w">rad²/m²</td></tr>
+<tr id="gives-2"><td class="eq">dℓ<sub>E</sub></td><td class="w">Length of a step</td><td class="eq">dℓ<sub>E</sub>² = k<sub>44</sub> dθ<sub>E</sub>² = R<sub>E</sub>² dθ<sub>E</sub>²</td><td class="eq">k<sub>44</sub></td><td class="w">m</td></tr>
+<tr id="gives-3"><td class="eq">L<sub>E</sub></td><td class="w">Length of a full turn</td><td class="eq">∫<sub>0</sub><sup>2π</sup> √k<sub>44</sub> dθ<sub>E</sub> = 2πR<sub>E</sub></td><td class="eq">k<sub>44</sub>, A₃</td><td class="w">m</td></tr>
+<tr id="gives-4"><td class="eq">Δ<sub>E</sub></td><td class="w">Laplacian of k<sub>E</sub></td><td class="eq">k<sub>44</sub><sup>−1/2</sup> ∂₄ k<sub>44</sub><sup>−1/2</sup> ∂₄ = R<sub>E</sub>⁻² ∂²/∂θ<sub>E</sub>²</td><td class="eq">k<sub>44</sub>, A₃</td><td class="w">1/m²</td></tr>
+<tr id="gives-5"><td class="eq">Γ⁴<sub>44</sub></td><td class="w">Connection of k<sub>E</sub></td><td class="eq">½ k<sub>44</sub>⁻¹ ∂₄k<sub>44</sub> = 0</td><td class="eq">k<sub>44</sub>, A₃</td><td class="w">1/rad</td></tr>
+<tr id="gives-6"><td class="eq">Riem⁴<sub>444</sub></td><td class="w">Intrinsic curvature of k<sub>E</sub></td><td class="eq">∂₄Γ⁴<sub>44</sub> − ∂₄Γ⁴<sub>44</sub> + Γ⁴<sub>44</sub>Γ⁴<sub>44</sub> − Γ⁴<sub>44</sub>Γ⁴<sub>44</sub> = 0, &nbsp;∀k<sub>44</sub>(θ<sub>E</sub>) &gt; 0</td><td class="eq">∅</td><td class="w">1/rad²</td></tr>
 </tbody></table>
 
 <h2 id="turns">4. The linked third</h2>
-<table class="obj"><thead><tr><th scope="col">Part</th><th scope="col">In math</th></tr></thead><tbody>
-<tr id="turn-0"><td>H &nbsp;·&nbsp; <a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry, 8</a></td><td>H = ⟨h<sub>E</sub>, h<sub>S</sub>⟩ ≅ ℤ₃ × ℤ₃ &nbsp;·&nbsp; |H| = 9</td></tr>
-<tr id="turn-1"><td>h<sub>E</sub> on a point (z, S, U)</td><td>(z, S, U) ↦ (ζz, S, ζU)</td></tr>
-<tr id="turn-2"><td>h<sub>E</sub> on θ<sub>E</sub></td><td>θ<sub>E</sub> ↦ θ<sub>E</sub> + 2π/3</td></tr>
-<tr id="turn-3"><td>Length of that step</td><td>R<sub>E</sub> · 2π/3 = L<sub>E</sub>/3</td></tr>
-<tr id="turn-4"><td>The same point of the Geometry</td><td>(z, S, U) = (ζz, S, ζU)</td></tr>
-<tr id="turn-5"><td>h<sub>S</sub> = (1, diag(ζ, ζ⁻¹), ζI₃) on θ<sub>E</sub></td><td>θ<sub>E</sub> ↦ θ<sub>E</sub></td></tr>
-<tr id="turn-6"><td>All nine, &nbsp; p, r ∈ {−1, 0, 1}</td><td>h<sub>E</sub><sup>p</sup> h<sub>S</sub><sup>r</sup> = (ζ<sup>p</sup>, diag(ζ<sup>r</sup>, ζ<sup>−r</sup>), ζ<sup>p+r</sup> I₃) &nbsp;·&nbsp; θ<sub>E</sub> ↦ θ<sub>E</sub> + 2πp/3</td></tr>
+<h3 id="nine">4.1 The nine linked turns</h3>
+<table class="obj"><thead><tr><th scope="col">Name</th><th scope="col">In math</th></tr></thead><tbody>
+<tr id="turn-1"><td>Labels</td><td class="eq">p, r ∈ {−1, 0, 1} &nbsp;·&nbsp; D<sub>r</sub> = diag(ζ<sup>r</sup>, ζ<sup>−r</sup>)</td></tr>
+<tr id="turn-2"><td>All nine</td><td class="eq">h<sub>E</sub><sup>p</sup> h<sub>S</sub><sup>r</sup> = (ζ<sup>p</sup>, D<sub>r</sub>, ζ<sup>p+r</sup> I₃)</td></tr>
+<tr id="turn-3"><td>Right multiplication &nbsp;·&nbsp; <a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry, 8</a></td><td class="eq">[(X, e<sup>iθ<sub>E</sub></sup>, S, U)] = [(X, ζ<sup>p</sup>e<sup>iθ<sub>E</sub></sup>, S D<sub>r</sub>, ζ<sup>p+r</sup>U)]</td></tr>
+<tr id="turn-4"><td>On the charge angle</td><td class="eq">θ<sub>E</sub>′ = (θ<sub>E</sub> + 2πp/3) mod 2π</td></tr>
+<tr id="turn-5"><td>h<sub>E</sub></td><td class="eq">p = 1, r = 0 &nbsp;⟹&nbsp; θ<sub>E</sub>′ = (θ<sub>E</sub> + 2π/3) mod 2π</td></tr>
+<tr id="turn-6"><td>h<sub>S</sub></td><td class="eq">p = 0, r = 1 &nbsp;⟹&nbsp; θ<sub>E</sub>′ = θ<sub>E</sub></td></tr>
+<tr id="turn-7"><td>The tensor at all nine</td><td class="eq">A₁ ∧ … ∧ A₇ &nbsp;⟹&nbsp; g<sub>Ya</sub>((dY)a, (dY)a) = g<sub>Y</sub>(dY, dY), &nbsp;∀a ∈ H</td></tr>
 </tbody></table>
 
-<h2 id="tbd">5. To be determined</h2>
-<table class="obj ob3"><thead><tr><th scope="col">Parameter</th><th scope="col">Unit</th><th scope="col">Value</th></tr></thead><tbody>
-<tr id="tbd-1"><td class="eq">R<sub>E</sub></td><td>m/rad</td><td><strong class="tbd">To be determined</strong></td></tr>
-<tr id="tbd-2"><td class="eq">L<sub>E</sub> = 2πR<sub>E</sub></td><td>m</td><td><strong class="tbd">To be determined</strong> &nbsp;·&nbsp; with R<sub>E</sub></td></tr>
-<tr id="tbd-3"><td>Every value still open in the Geometry</td><td colspan="2"><a href="../lean-proofs/11.1_the_geometry.html#tbd">1.1 &nbsp;·&nbsp; To be determined</a></td></tr>
+<h3 id="path">4.2 The path of h<sub>E</sub>, and its three lengths</h3>
+<table class="obj ob5 gives"><thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">In math</th><th scope="col">Uses</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr id="path-1"><td class="eq">γ(s)</td><td class="w">Path</td><td class="eq">(X, e<sup>i(θ<sub>E</sub> + 2πs/3)</sup>, S, U diag(e<sup>2πis/3</sup>, e<sup>2πis/3</sup>, e<sup>−4πis/3</sup>)), &nbsp;0 ≤ s ≤ 1</td><td class="eq">Y</td><td class="w">none</td></tr>
+<tr id="path-2"><td class="eq">γ(0), γ(1)</td><td class="w">Ends</td><td class="eq">γ(0) = Y &nbsp;·&nbsp; γ(1) = Yh<sub>E</sub></td><td class="eq">ζ⁻² = ζ</td><td class="w">none</td></tr>
+<tr id="path-3"><td class="eq">v<sup>I</sup></td><td class="w">Rates</td><td class="eq">v<sup>I</sup> = ω<sup>I</sup>(dγ/ds) &nbsp;·&nbsp; v⁴ = 2π/3 &nbsp;·&nbsp; v<sup>15</sup> = 4π√3/3 &nbsp;·&nbsp; v<sup>I</sup> = 0 for I ≠ 4, 15</td><td class="eq">γ, ω<sup>I</sup>, λ₈</td><td class="w">rad</td></tr>
+<tr id="path-4"><td class="eq">ℓ<sub>E</sub></td><td class="w">Projected length, on charge</td><td class="eq">∫<sub>0</sub><sup>1</sup> √(k<sub>44</sub> v⁴v⁴) ds = 2πR<sub>E</sub>/3 = L<sub>E</sub>/3</td><td class="eq">k<sub>44</sub>, v⁴, A₃</td><td class="w">m</td></tr>
+<tr id="path-5a"><td class="eq">φ₈</td><td class="w">Full turn along ω<sup>15</sup></td><td class="eq">min{φ &gt; 0 : e<sup>iφλ₈/2</sup> = I₃} = 4π√3</td><td class="eq">λ₈</td><td class="w">rad</td></tr>
+<tr id="path-5"><td class="eq">L₈</td><td class="w">Its length</td><td class="eq">∫<sub>0</sub><sup>φ₈</sup> √k<sub>15 15</sub> dφ = 4π√3 R<sub>C</sub></td><td class="eq">φ₈, R<sub>C</sub>, A₃, A₄</td><td class="w">m</td></tr>
+<tr id="path-6"><td class="eq">ℓ<sub>E+C</sub></td><td class="w">Path length</td><td class="eq">∫<sub>0</sub><sup>1</sup> √(∑<sub>I,J=4</sub><sup>15</sup> k<sub>IJ</sub> v<sup>I</sup>v<sup>J</sup>) ds = √(L<sub>E</sub>² + L₈²)/3</td><td class="eq">k<sub>IJ</sub>, v⁴, v<sup>15</sup>, A₂, A₃, A₄</td><td class="w">m</td></tr>
+<tr id="path-7"><td class="eq">[γ(1)]</td><td class="w">The ends on the Geometry</td><td class="eq">{Yh<sub>E</sub>a : a ∈ H} = {Ya : a ∈ H} = [Y] = [γ(0)]</td><td class="eq">h<sub>E</sub> ∈ H</td><td class="w">none</td></tr>
+<tr id="path-8"><td class="eq">dist</td><td class="w">Separation of the ends</td><td class="eq">dist([γ(0)], [γ(1)]) = 0 &nbsp;·&nbsp; dist(u₁, u₂) = 0 ⟺ u₁ = u₂, &nbsp;u₁, u₂ ∈ 𝒢<sub>16</sub></td><td class="eq">h<sub>E</sub> ∈ H</td><td class="w">m</td></tr>
 </tbody></table>
+
+<h2 id="tbd">5. Every number</h2>
+<h3 id="unknowns">5.1 To be determined</h3>
+<table class="obj ob5"><thead><tr><th scope="col">Symbol</th><th scope="col">Equation</th><th scope="col">Depends on</th><th scope="col">Unit</th><th scope="col">Value</th></tr></thead><tbody>
+<tr id="tbd-1"><td class="eq"><strong>R<sub>E</sub></strong></td><td class="eq">R<sub>E</sub> ∈ (0, ∞)</td><td class="w">Independent</td><td class="w">m/rad</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-2"><td class="eq">k<sub>44</sub></td><td class="eq">R<sub>E</sub>²</td><td class="eq">R<sub>E</sub></td><td class="w">m²/rad²</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-3"><td class="eq">g<sub>44</sub></td><td class="eq">−R<sub>E</sub>²</td><td class="eq">R<sub>E</sub></td><td class="w">m²/rad²</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-4"><td class="eq">k⁴⁴</td><td class="eq">R<sub>E</sub>⁻²</td><td class="eq">R<sub>E</sub>, A₂</td><td class="w">rad²/m²</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-5"><td class="eq">g⁴⁴</td><td class="eq">−R<sub>E</sub>⁻²</td><td class="eq">R<sub>E</sub>, A₁, A₂</td><td class="w">rad²/m²</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-6"><td class="eq">L<sub>E</sub></td><td class="eq">2πR<sub>E</sub> = 6.283185307… R<sub>E</sub></td><td class="eq">R<sub>E</sub>, A₃</td><td class="w">m</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-7"><td class="eq">ℓ<sub>E</sub></td><td class="eq">2πR<sub>E</sub>/3 = 2.094395102… R<sub>E</sub></td><td class="eq">R<sub>E</sub>, A₃</td><td class="w">m</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-8"><td class="eq">R<sub>C</sub></td><td class="eq">R<sub>C</sub> ∈ (0, ∞)</td><td class="w">Imported: 5.3</td><td class="w">m/rad</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-9"><td class="eq">L₈</td><td class="eq">4π√3 R<sub>C</sub> = 21.76559237… R<sub>C</sub></td><td class="eq">R<sub>C</sub>, A₃, A₄</td><td class="w">m</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-10"><td class="eq">ℓ<sub>E+C</sub></td><td class="eq">√(L<sub>E</sub>² + L₈²)/3</td><td class="eq">R<sub>E</sub>, R<sub>C</sub>, A₂, A₃, A₄</td><td class="w">m</td><td class="w"><strong class="tbd">To be determined</strong></td></tr>
+</tbody></table>
+<div class="dm" id="count">Independent unknowns of charge = {R<sub>E</sub>}</div>
+
+<h3 id="conjectured">5.2 Specified</h3>
+<table class="obj ob5"><thead><tr><th scope="col">Symbol</th><th scope="col">Equation</th><th scope="col">Depends on</th><th scope="col">Unit</th><th scope="col">Value</th></tr></thead><tbody>
+<tr id="specified-1"><td class="eq">g<sub>4J</sub></td><td class="eq">A₂ &nbsp;⟹&nbsp; g<sub>4J</sub> = 0, &nbsp;J = 5, …, 15</td><td class="w">A₂: conjecture</td><td class="w">m²/rad²</td><td class="eq">0</td></tr>
+<tr id="specified-2"><td class="eq">g<sub>4J</sub></td><td class="eq">A₁ &nbsp;⟹&nbsp; g<sub>4J</sub> = 0, &nbsp;J = 0, …, 3</td><td class="w">A₁: premise</td><td class="w">m/rad</td><td class="eq">0</td></tr>
+<tr id="specified-3"><td class="eq">Γ⁴<sub>44</sub></td><td class="eq">½ k<sub>44</sub>⁻¹ ∂₄k<sub>44</sub></td><td class="eq">A₃</td><td class="w">1/rad</td><td class="eq">0</td></tr>
+<tr id="specified-4"><td class="eq">Riem⁴<sub>444</sub></td><td class="eq">∂₄Γ⁴<sub>44</sub> − ∂₄Γ⁴<sub>44</sub> + Γ⁴<sub>44</sub>Γ⁴<sub>44</sub> − Γ⁴<sub>44</sub>Γ⁴<sub>44</sub></td><td class="eq">∅</td><td class="w">1/rad²</td><td class="eq">0</td></tr>
+<tr id="specified-5"><td class="eq">dist</td><td class="eq">dist([Y], [Yh<sub>E</sub>])</td><td class="eq">h<sub>E</sub> ∈ H</td><td class="w">m</td><td class="eq">0</td></tr>
+<tr id="specified-7"><td class="eq">v⁴</td><td class="eq">2π/3</td><td class="eq">γ</td><td class="w">rad</td><td class="eq">2.094395102…</td></tr>
+<tr id="specified-8"><td class="eq">v<sup>15</sup></td><td class="eq">4π√3/3</td><td class="eq">γ, λ₈</td><td class="w">rad</td><td class="eq">7.255197456…</td></tr>
+<tr id="specified-9"><td class="eq">φ₈</td><td class="eq">4π√3</td><td class="eq">λ₈</td><td class="w">rad</td><td class="eq">21.76559237…</td></tr>
+<tr id="specified-6"><td class="eq">|H|</td><td class="eq">3 × 3</td><td class="eq">h<sub>E</sub>, h<sub>S</sub></td><td class="w">none</td><td class="eq">9</td></tr>
+</tbody></table>
+
+<h3 id="imports">5.3 Imported</h3>
+<table class="obj ob5"><thead><tr><th scope="col">Symbol</th><th scope="col">Enters</th><th scope="col">From</th><th scope="col">In a number of charge</th><th scope="col">Value</th></tr></thead><tbody>
+<tr id="import-1"><td class="eq">R<sub>C</sub></td><td class="eq">g<sub>88</sub>, …, g<sub>15 15</sub>, L₈, ℓ<sub>E+C</sub></td><td class="w"><a href="color.html#geometry">Color</a></td><td class="w">Yes</td><td class="w"><strong class="tbd">To be determined</strong>, &nbsp;m/rad</td></tr>
+<tr id="import-2"><td class="eq">h<sub>S</sub></td><td class="eq">H, [Y], |H|</td><td class="w"><a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry, 8</a></td><td class="w">Yes</td><td class="eq">(1, diag(ζ, ζ⁻¹), ζI₃)</td></tr>
+<tr id="import-3"><td class="eq">R<sub>S</sub></td><td class="eq">g<sub>55</sub>, g<sub>66</sub>, g<sub>77</sub> &nbsp;·&nbsp; R<sub>S</sub> ∈ (0, ∞)</td><td class="w"><a href="spin.html#geometry">Spin</a></td><td class="w">No</td><td class="w"><strong class="tbd">To be determined</strong>, &nbsp;m/rad</td></tr>
+<tr id="import-4"><td class="eq">g<sub>00</sub>(X), g<sub>jl</sub>(X)</td><td class="eq">g<sub>IJ</sub>, &nbsp;I, J = 0, …, 3</td><td class="w"><a href="../tensors/schrodinger.html#sec-3">Tensors, 3</a></td><td class="w">No</td><td class="w"><strong class="tbd">To be determined</strong>, &nbsp;none</td></tr>
+<tr id="import-5"><td class="eq">M₁, M₃</td><td class="eq">X &nbsp;·&nbsp; dim M₁ = 1, &nbsp;dim M₃ = 3</td><td class="w"><a href="../lean-proofs/11.1_the_geometry.html#where">The Geometry, 3 and 4</a></td><td class="w">No</td><td class="w">Extent: <strong class="tbd">To be determined</strong></td></tr>
+</tbody></table>
+<p id="tbd-all"><a href="../lean-proofs/11.1_the_geometry.html#tbd">1.1 &nbsp;·&nbsp; To be determined, all values of the Geometry</a></p>
 </article><div class="trail">Not yet in this format &nbsp;·&nbsp; <a href="charge.html#waves">Allowed wavelengths and frequencies</a> &nbsp;·&nbsp; <a href="charge.html#calibration">From signed rotation to charge</a> &nbsp;·&nbsp; <a href="charge.html#occupation">Granularity and occupation</a> &nbsp;·&nbsp; <a href="charge.html#pair">What cancels in a standing pair?</a> &nbsp;·&nbsp; <a href="charge.html#signs">What does a sign measurement record?</a></div>
 <div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry</a></div>
 </main>
+
 </div>
 <div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
 <script>

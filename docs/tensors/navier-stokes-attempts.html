@@ -293,7 +293,7 @@ and <i>x</i> grows without limit as <i>t</i> goes to <i>T</i>.</li>
 </ol>
 <p><em>The idea of the proof.</em> Part 3: take <i>N</i> large; <i>N</i><sup><i>k</i></sup> is at most 1 and <i>N</i><sup><i>p</i></sup> grows. Part 2: by part 3, <i>k</i> has to be above 0. If <i>K</i>(<i>Y</i>) isn’t 0, choose <i>N</i> so that <i>N</i><sup><i>k</i></sup><i>K</i>(<i>Y</i>)&nbsp;=&nbsp;1. Then <i>N</i><sup><i>p</i></sup>|<i>X</i>|&nbsp;≤&nbsp;<i>M</i>, with <i>M</i> the limit that belongs to <i>K</i>&nbsp;≤&nbsp;1, and the <i>k</i>-th power of that is |<i>X</i>|<sup><i>k</i></sup>&nbsp;≤&nbsp;<i>M</i><sup><i>k</i></sup><i>K</i><sup><i>p</i></sup>. If <i>K</i>(<i>Y</i>)&nbsp;=&nbsp;0, every <i>N</i> is allowed, so <i>X</i>&nbsp;=&nbsp;0. The proof is in Lean.</p>
 <h3>Where it stops</h3>
-<p>For the speed, <i>p</i>&nbsp;=&nbsp;1. By Theorem 1 the energy has the power 2&nbsp;−&nbsp;<i>d</i>. In three directions that’s −1, so by part 3 the energy can’t hold the speed. The squared spin has the power 1, and gathering does cost squared spin: a tube of radius <i>r</i> and length <i>l</i> that holds the spin <i>G</i> through each cross-section has at least <i>G</i><sup>2</sup><i>l</i>/(<i>πr</i><sup>2</sup>) of it, by the same proof, slice by slice. But in three directions the flow can stretch a tube, and that raises <i>E</i>. So what fails is the payer. What friction gives is a limit over time, 2<i>ν</i>∫<i>E</i>&nbsp;<i>dt</i>&nbsp;≤&nbsp;<i>K</i>(0). A tube as long as it’s wide, that lasts for the time <i>r</i><sup>2</sup>/<i>ν</i>, adds only about 2<i>G</i><sup>2</sup><i>r</i>/<i>π</i> to that total, and this goes to 0 with <i>r</i>. So gatherings of every size stay under it. It would take a limit on <i>E</i> at every moment, and that’s the official question.</p>
+<p>For the speed, <i>p</i>&nbsp;=&nbsp;1. By Theorem 1 the energy has the power 2&nbsp;−&nbsp;<i>d</i>. In three directions that’s −1, so by part 3 the energy can’t hold the speed. The squared spin has the power 1, and gathering does cost squared spin: a tube of radius <i>r</i> and length <i>l</i> that holds the spin <i>G</i> through each cross-section has at least <i>G</i><sup>2</sup><i>l</i>/(<i>πr</i><sup>2</sup>) of it, by the same proof, slice by slice. But in three directions the flow can stretch a tube, and that raises <i>E</i>. So what fails is the payer. What friction gives is a limit over time, 2<i>ν</i>∫<i>E</i>&nbsp;<i>dt</i>&nbsp;≤&nbsp;<i>K</i>(0). A tube of the length <i>r</i>, that lasts for the time <i>r</i><sup>2</sup>/<i>ν</i>, adds only about 2<i>G</i><sup>2</sup><i>r</i>/<i>π</i> to that total, and this goes to 0 with <i>r</i>. So gatherings of every size stay under it. It would take a limit on <i>E</i> at every moment, and that’s the official question.</p>
 </section>
 <section>
 <h2 id="own-units">5. Measure the flow in its own units</h2>
@@ -537,7 +537,7 @@ of the total of <i>x</i>. With <i>m</i>&nbsp;=&nbsp;1 that’s √(2<i>ℓ</i>/<
 <tr><td>10</td><td>Nothing</td><td>Theorems 10a, 10b and 10c</td><td>The rippling law; Saint-Raymond</td></tr>
 <tr><td>11</td><td>Nothing</td><td>The remark about a factor equal to 1</td><td>Nothing</td></tr>
 </tbody></table>
-<p><strong>Who checked it.</strong> A Claude reader who took no part in writing this page worked out every proof on it, compared the words of every theorem with the statement in Lean, and found no wrong step. The repairs that the reader asked for are in.</p>
+<p><strong>Who checked it.</strong> A Claude reader who took no part in writing this page worked out every proof on it, compared the words of every theorem with the statement in Lean, and found no wrong step. The repairs that the reader asked for are in. (3.3), (7.3), (9.4), (9.5), (10.2) and the table in section 10 were also tested by calculation. A test isn’t a proof.</p>
 <p><strong>Sources we haven’t read.</strong> We read parts of Leray (1934) and Tao (2014). Most of the other papers named on this page we know only from papers that cite them, or as things that are generally known, and we didn’t open the originals. That includes the paper of Foias, Guillopé and Temam. The proof of Theorem 3 on this page and its constants are our own working.</p>
 <p>How to read the Lean statements:</p>
 <ul>
@@ -547,11 +547,7 @@ of the total of <i>x</i>. With <i>m</i>&nbsp;=&nbsp;1 that’s √(2<i>ℓ</i>/<
 <li>In <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDivisibleOwnPowers.lean"><code>InfinitelyDivisibleOwnPowers.own_powers</code></a> requirement 2 is asked only in the one number <i>N</i>. It’s not a statement that any flow is smooth.</li>
 <li>No Lean theorem on this page says anything about whether a flow of Navier–Stokes in three directions stays smooth.</li>
 </ul>
-<p>What nobody has checked:</p>
-<ul>
-<li>No mathematician outside has read this page.</li>
-<li>(3.3), (7.3), (9.4), (9.5), (10.2) and the table in section 10 were also tested by calculation. A test isn’t a proof.</li>
-</ul>
+<p>No mathematician outside has read this page.</p>
 </section>
 
 <footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer>

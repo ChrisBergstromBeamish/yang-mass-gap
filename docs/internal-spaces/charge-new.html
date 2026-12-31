@@ -262,7 +262,7 @@ main table.obj.ns th{overflow-wrap:normal;word-break:normal;hyphens:none}
 main table.obj.ns thead th{white-space:nowrap}
 main table.obj.ns thead~tbody td:first-child{width:auto}
 main table.obj.ns sub,main table.obj.ns sup{white-space:nowrap}
-/* a table of rows: six columns of set widths, Symbol under a fifth and Rule the widest. No word is broken; a rule or a value wraps between its terms; Unit and Status never wrap; what is too long for its cell scrolls sideways inside the cell, so the table stays as wide as the text column. The gap between two columns is on the left of the second, so that a cell that scrolls still ends before the next one begins */
+/* a table of rows: six columns of set widths, Symbol under a fifth and Rule the widest. No word is broken; a rule or a value wraps between its terms; Status never wraps, and a unit stays on one line unless it is a sentence (td.longunit), which wraps between its words; what is too long for its cell scrolls sideways inside the cell, so the table stays as wide as the text column. The gap between two columns is on the left of the second, so that a cell that scrolls still ends before the next one begins */
 main table.obj.ns:has(tr[id^="row-"]),main table.obj.ns:has(td>.rid){table-layout:fixed}
 main table.obj.ns:has(td>.rid) th,main table.obj.ns:has(td>.rid) td{padding-right:0}
 main table.obj.ns:has(td>.rid) th+th,main table.obj.ns:has(td>.rid) td+td{padding-left:12px}
@@ -273,8 +273,8 @@ main table.obj.ns:has(tr[id^="row-"]) thead th:nth-child(4){width:10%}
 main table.obj.ns:has(tr[id^="row-"]) thead th:nth-child(5){width:18.5%}
 main table.obj.ns:has(tr[id^="row-"]) thead th:nth-child(6){width:12.4%}
 main table.obj.ns tr[id^="row-"]>td{overflow-wrap:normal;word-break:normal;hyphens:none;overflow-x:auto}
-main table.obj.ns tr[id^="row-"]>td:nth-child(4),main table.obj.ns tr[id^="row-"]>td:nth-child(6){white-space:nowrap}
-/* a table of unknowns (Symbol, Range, Unit, Value, Fixed by, Needed by): the same, with Range, Unit and Value kept whole */
+main table.obj.ns tr[id^="row-"]>td:nth-child(4):not(.longunit),main table.obj.ns tr[id^="row-"]>td:nth-child(6){white-space:nowrap}
+/* a table of unknowns (Symbol, Range, Unit, Value, Fixed by, Needed by): the same, with Range, Unit and Value kept whole; a unit that is a sentence wraps between its words here too */
 main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) thead th:nth-child(1){width:14%}
 main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) thead th:nth-child(2){width:18.8%}
 main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) thead th:nth-child(3){width:10%}
@@ -282,7 +282,7 @@ main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) thead th:nth-child(4){w
 main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) thead th:nth-child(5){width:23%}
 main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) thead th:nth-child(6){width:19.7%}
 main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) tbody td:nth-child(-n+4){overflow-wrap:normal;word-break:normal;hyphens:none;overflow-x:auto}
-main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) tbody td:nth-child(3){white-space:nowrap}
+main table.obj.ns:not(:has(tr[id^="row-"])):has(td>.rid) tbody td:nth-child(3):not(.longunit){white-space:nowrap}
 /* the frozen tests and the broken copies: an id, a kind and a yes or no are never broken; the long columns share the rest */
 main table.obj.ns tr.fx>td:nth-child(1),main table.obj.ns tr.fx>td:nth-child(2),main table.obj.ns tr.fx>td:nth-child(6),main h3#broken-copies+table.obj.ns td:first-child,main h3#broken-copies+table.obj.ns td:last-child{white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none}
 main table.obj.ns tr.fx>td:nth-child(3){width:24%}
@@ -341,15 +341,6 @@ main p.ns-note{font:13px/1.55 var(--sans);color:var(--muted)}
 <a id="scope"></a><h2 id="validation">1. Validation</h2>
 <p id="validation-1"><a href="charge-derivation.html">Derivation</a></p>
 <p id="validation-2"><a href="internal-spaces-lean.html">Lean proof chain</a></p>
-<table class="obj ns"><tbody>
-<tr><th scope="row">Object</th><td class="w">E</td></tr>
-<tr><th scope="row">Revision</th><td class="w">4</td></tr>
-<tr><th scope="row">Imports</th><td class="w">Geometry, revision 1</td></tr>
-<tr><th scope="row">Frozen site revision</th><td class="w">196331553575ba293967e4cd3ba9fc5185d0ae10</td></tr>
-<tr><th scope="row">Proofs</th><td class="w">unknown<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def HasCharge (the file's n is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def chargeOf (the scale e/3); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def HasSpinLabel (the file's κ is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def HasTriality; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem F3; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem T3 (E = Ω N ℏ ⟹ E = N h f); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem F4 (ζ<sup>k</sup> = 1 ⇔ 3 ∣ k); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem T1 at s = s′ = 1 (the file's n and κ are minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem W0 (a wave that is not zero exists for every n, κ, τ); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def chargeOf and theorem T2 (the file's n is minus this page's, so its chargeOf is minus this q); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem T2 (the file's n is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def ζ and theorem F4 (ζ³ = 1, ζ ≠ 1, ζ<sup>k</sup> = 1 ⇔ 3 ∣ k); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem F2 (spinTurn(4π/3) = diag(ζ, ζ⁻¹)); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean, Premise.Geometry.N9e_nine (catalog entry INTERNAL.RETURNS: saved module check accepted); the mapping to this row was not checked again in this run<br>GeometryPremise.lean, Premise.Geometry.N9a_classes and N9d_iso (catalog entry INTERNAL.RETURNS: saved module check accepted); the mapping to this row was not checked again in this run</td></tr>
-<tr><th scope="row">T20</th><td class="w">not run</td></tr>
-<tr><th scope="row">T21</th><td class="w">FAIL</td></tr>
-</tbody></table>
 <a id="intro-1"></a><a id="intro-2"></a><a id="intro-3"></a><a id="intro-4"></a><a id="intro-5"></a><a id="intro-6"></a><a id="intro-7"></a><a id="intro-8"></a><a id="intro-9"></a><a id="intro-10"></a><a id="intro-11"></a><a id="intro-12"></a><h2 id="objects">2. Objects</h2>
 <a id="full"></a><h3 id="grp-object">2.1 The object</h3>
 <div class="view"><div class="full" id="full-object"><div class="dm obj0"><a href="#row-E.object">Charge = (U(1), k<sub>E</sub>, h<sub>E</sub>)</a></div><div class="dm"><a href="#row-E.point">u = e<sup>iθ<sub>E</sub></sup></a></div><div class="dm"><a href="#row-E.metric">k<sub>E</sub> = k<sub>44</sub> ω⁴ ⊗ ω⁴ = R<sub>E</sub>² dθ<sub>E</sub> ⊗ dθ<sub>E</sub></a></div><div class="dm"><a href="#row-E.linked_action">(X, u, S, V) h<sub>E</sub> = (X, ζu, S, ζV)</a></div></div></div>
@@ -1729,7 +1720,7 @@ FIXED_BY        = not applicable
 TESTS           = none
 SYM             = K<sub>obs</sub>
 FROM            = Geometry, revision 1</pre></details></td></tr>
-<tr id="row-Geometry.region"><td class="eq">ℬ<sub>causal</sub>(K<sub>obs</sub>)<span class="rid">Geometry.region</span></td><td class="w">Causal region</td><td class="eq">ℬ<sub>causal</sub>(K<sub>obs</sub>) = the finite region inside the causal boundary of K<sub>obs</sub></td><td class="w">m in each of the four coordinates</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
+<tr id="row-Geometry.region"><td class="eq">ℬ<sub>causal</sub>(K<sub>obs</sub>)<span class="rid">Geometry.region</span></td><td class="w">Causal region</td><td class="eq">ℬ<sub>causal</sub>(K<sub>obs</sub>) = the finite region inside the causal boundary of K<sub>obs</sub></td><td class="w longunit">m in each of the four coordinates</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.observer">K<sub>obs</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 1<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.region
 TYPE            = set
 DOMAIN          = K<sub>obs</sub>
@@ -2358,7 +2349,7 @@ FIXED_BY        = not applicable
 TESTS           = none
 SYM             = rotation(g, T, α)
 FROM            = Geometry, revision 1</pre></details></td></tr>
-<tr id="row-Geometry.frame"><td class="eq">ω<sup>I</sup><span class="rid">Geometry.frame</span></td><td class="w">Invariant frame</td><td class="eq">ω⁰ = c₀dt · ω¹ = dx · ω² = dy · ω³ = dz · ω⁴ = −i u⁻¹du · S⁻¹dS = i ∑<sub>i=1</sub><sup>3</sup> T<sup>S</sup><sub>i</sub> ω<sup>4+i</sup> · V⁻¹dV = i ∑<sub>a=1</sub><sup>8</sup> T<sup>C</sup><sub>a</sub> ω<sup>7+a</sup></td><td class="w">m for I = 0, …, 3 · rad for I = 4, …, 15</td><td class="eq">the sixteen one-forms of the rule</td><td class="w">derived</td></tr>
+<tr id="row-Geometry.frame"><td class="eq">ω<sup>I</sup><span class="rid">Geometry.frame</span></td><td class="w">Invariant frame</td><td class="eq">ω⁰ = c₀dt · ω¹ = dx · ω² = dy · ω³ = dz · ω⁴ = −i u⁻¹du · S⁻¹dS = i ∑<sub>i=1</sub><sup>3</sup> T<sup>S</sup><sub>i</sub> ω<sup>4+i</sup> · V⁻¹dV = i ∑<sub>a=1</sub><sup>8</sup> T<sup>C</sup><sub>a</sub> ω<sup>7+a</sup></td><td class="w longunit">m for I = 0, …, 3 · rad for I = 4, …, 15</td><td class="eq">the sixteen one-forms of the rule</td><td class="w">derived</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.c0">c₀</a>, <a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.T_S">T<sup>S</sup><sub>i</sub></a>, <a href="#row-Geometry.T_C">T<sup>C</sup><sub>a</sub></a>, <a href="#row-Geometry.index">I</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 1<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.frame
 TYPE            = one-forms
 DOMAIN          = I ∈ {0, …, 15}, at each (X, g)
@@ -2377,7 +2368,7 @@ FIXED_BY        = not applicable
 TESTS           = none
 SYM             = ω<sup>I</sup>
 FROM            = Geometry, revision 1</pre></details></td></tr>
-<tr id="row-Geometry.dual"><td class="eq">∂<sub>I</sub><span class="rid">Geometry.dual</span></td><td class="w">Dual frame</td><td class="eq">ω<sup>I</sup>(∂<sub>J</sub>) = δ<sub>IJ</sub>, I, J = 0, …, 15</td><td class="w">1/m for I = 0, …, 3 · 1/rad for I = 4, …, 15</td><td class="eq">the sixteen vector fields with ω<sup>I</sup>(∂<sub>J</sub>) = δ<sub>IJ</sub></td><td class="w">derived</td></tr>
+<tr id="row-Geometry.dual"><td class="eq">∂<sub>I</sub><span class="rid">Geometry.dual</span></td><td class="w">Dual frame</td><td class="eq">ω<sup>I</sup>(∂<sub>J</sub>) = δ<sub>IJ</sub>, I, J = 0, …, 15</td><td class="w longunit">1/m for I = 0, …, 3 · 1/rad for I = 4, …, 15</td><td class="eq">the sixteen vector fields with ω<sup>I</sup>(∂<sub>J</sub>) = δ<sub>IJ</sub></td><td class="w">derived</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.frame">ω<sup>I</sup></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 1<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.dual
 TYPE            = vector fields
 DOMAIN          = I ∈ {0, …, 15}, at each (X, g)
@@ -2396,7 +2387,7 @@ FIXED_BY        = not applicable
 TESTS           = none
 SYM             = ∂<sub>I</sub>
 FROM            = Geometry, revision 1</pre></details></td></tr>
-<tr id="row-Geometry.metric"><td class="eq">g<sub>IJ</sub><span class="rid">Geometry.metric</span></td><td class="w">Metric</td><td class="eq">metric = ∑<sub>I,J=0</sub><sup>15</sup> g<sub>IJ</sub> ω<sup>I</sup> ⊗ ω<sup>J</sup> · g<sub>IJ</sub> = g<sub>JI</sub> · k<sub>IJ</sub> = −g<sub>IJ</sub>, I, J = 4, …, 15 · k = k<sup>T</sup> &gt; 0</td><td class="w">m² for I, J ≤ 3 · m²/rad for one index ≥ 4 · m²/rad² for both ≥ 4</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
+<tr id="row-Geometry.metric"><td class="eq">g<sub>IJ</sub><span class="rid">Geometry.metric</span></td><td class="w">Metric</td><td class="eq">metric = ∑<sub>I,J=0</sub><sup>15</sup> g<sub>IJ</sub> ω<sup>I</sup> ⊗ ω<sup>J</sup> · g<sub>IJ</sub> = g<sub>JI</sub> · k<sub>IJ</sub> = −g<sub>IJ</sub>, I, J = 4, …, 15 · k = k<sup>T</sup> &gt; 0</td><td class="w longunit">m² for I, J ≤ 3 · m²/rad for one index ≥ 4 · m²/rad² for both ≥ 4</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.frame">ω<sup>I</sup></a>, <a href="#row-Geometry.space">𝒢₁₆</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 1<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.metric
 TYPE            = symmetric (0, 2) tensor
 DOMAIN          = each Y ∈ 𝒢₁₆
@@ -2896,7 +2887,7 @@ TESTS           = none
 CALC            = 4*pi*sqrt(3)/3
 USES_ONLY_IN_RULE = E.path, Geometry.frame, Geometry.T_C
 SYM             = v<sup>15</sup></pre></details></td></tr>
-<tr id="row-E.rate_rest"><td class="eq">v<sup>I</sup>, I ∉ {4, 15}<span class="rid">E.rate_rest</span></td><td class="w">Rate along the other axes</td><td class="eq">v<sup>I</sup> = ω<sup>I</sup>(dγ/dσ) = 0, I ∉ {4, 15}</td><td class="w">m for I ≤ 3 · rad for I ≥ 5</td><td class="eq">0</td><td class="w">fixed</td></tr>
+<tr id="row-E.rate_rest"><td class="eq">v<sup>I</sup>, I ∉ {4, 15}<span class="rid">E.rate_rest</span></td><td class="w">Rate along the other axes</td><td class="eq">v<sup>I</sup> = ω<sup>I</sup>(dγ/dσ) = 0, I ∉ {4, 15}</td><td class="w longunit">m for I ≤ 3 · rad for I ≥ 5</td><td class="eq">0</td><td class="w">fixed</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.path">γ(σ)</a>, <a href="#row-Geometry.frame">ω<sup>I</sup></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = E.rate_rest
 TYPE            = real scalar
 DOMAIN          = σ ∈ [0, 1], I ∈ {0, …, 3, 5, …, 14}
@@ -4428,8 +4419,8 @@ SYM             = M₀</pre></details></td></tr>
 <tr><td class="eq"><a href="#row-G.pairing">⟨b, b′⟩<sub>act</sub></a><span class="rid">G.pairing</span></td><td class="eq">the profiles of one packet</td><td class="w">J s</td><td class="eq">unknown</td><td class="w">Granularity: the profile domain, the physical inner product with its integration measure, and for interacting profiles the action pairing (handoff, 05 and 07)</td><td class="eq"><a href="#row-E.share">Q<sub>m</sub></a>, <a href="#row-E.orthogonal">O<sub>b</sub></a>, <a href="#row-G.action">Q</a>, <a href="#row-K.odds">P<sub>λ</sub></a></td></tr>
 <tr><td class="eq"><a href="#row-E.line">dℓ<sub>E</sub></a><span class="rid">E.line</span></td><td class="eq">u ∈ U(1)</td><td class="w">m</td><td class="eq">unknown</td><td class="w">R<sub>E</sub></td><td class="eq">none</td></tr>
 <tr><td class="eq"><a href="#row-E.laplacian">Δ<sub>E</sub></a><span class="rid">E.laplacian</span></td><td class="eq">smooth functions on U(1)</td><td class="w">1/m²</td><td class="eq">unknown</td><td class="w">R<sub>E</sub></td><td class="eq"><a href="#row-Modes.D1">D1</a>, <a href="#row-E.eigenvalue">μ<sub>E</sub></a></td></tr>
-<tr><td class="eq"><a href="#row-Geometry.region">ℬ<sub>causal</sub>(K<sub>obs</sub>)</a><span class="rid">Geometry.region</span></td><td class="eq">K<sub>obs</sub></td><td class="w">m in each of the four coordinates</td><td class="eq">unknown</td><td class="w">the boundary data of K<sub>obs</sub> for the use: the boundary and the sampling rule</td><td class="eq"><a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.space">𝒢₁₆</a></td></tr>
-<tr><td class="eq"><a href="#row-Geometry.metric">g<sub>IJ</sub></a><span class="rid">Geometry.metric</span></td><td class="eq">each Y ∈ 𝒢₁₆</td><td class="w">m² for I, J ≤ 3 · m²/rad for one index ≥ 4 · m²/rad² for both ≥ 4</td><td class="eq">unknown</td><td class="w">its 136 positions: the external block (Tensors, 3), the three radii (OG-D08), and the conditions Geometry.right_angles_ext, Geometry.right_angles_int, Geometry.equal_axes, Geometry.static</td><td class="eq"><a href="#row-C.k1515">k<sub>15 15</sub></a>, <a href="#row-Modes.P2">P2</a>, <a href="#row-E.g44">g<sub>44</sub></a>, <a href="#row-E.g4ext">g<sub>4J</sub>, J ≤ 3</a>, <a href="#row-E.g4int">g<sub>4J</sub>, J ≥ 5</a>, <a href="#row-Geometry.positions">136</a>, <a href="#row-Geometry.right_angles_ext">A<sub>ext</sub></a>, <a href="#row-Geometry.right_angles_int">A<sub>int</sub></a>, <a href="#row-Geometry.equal_axes">A<sub>=</sub></a></td></tr>
+<tr><td class="eq"><a href="#row-Geometry.region">ℬ<sub>causal</sub>(K<sub>obs</sub>)</a><span class="rid">Geometry.region</span></td><td class="eq">K<sub>obs</sub></td><td class="w longunit">m in each of the four coordinates</td><td class="eq">unknown</td><td class="w">the boundary data of K<sub>obs</sub> for the use: the boundary and the sampling rule</td><td class="eq"><a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.space">𝒢₁₆</a></td></tr>
+<tr><td class="eq"><a href="#row-Geometry.metric">g<sub>IJ</sub></a><span class="rid">Geometry.metric</span></td><td class="eq">each Y ∈ 𝒢₁₆</td><td class="w longunit">m² for I, J ≤ 3 · m²/rad for one index ≥ 4 · m²/rad² for both ≥ 4</td><td class="eq">unknown</td><td class="w">its 136 positions: the external block (Tensors, 3), the three radii (OG-D08), and the conditions Geometry.right_angles_ext, Geometry.right_angles_int, Geometry.equal_axes, Geometry.static</td><td class="eq"><a href="#row-C.k1515">k<sub>15 15</sub></a>, <a href="#row-Modes.P2">P2</a>, <a href="#row-E.g44">g<sub>44</sub></a>, <a href="#row-E.g4ext">g<sub>4J</sub>, J ≤ 3</a>, <a href="#row-E.g4int">g<sub>4J</sub>, J ≥ 5</a>, <a href="#row-Geometry.positions">136</a>, <a href="#row-Geometry.right_angles_ext">A<sub>ext</sub></a>, <a href="#row-Geometry.right_angles_int">A<sub>int</sub></a>, <a href="#row-Geometry.equal_axes">A<sub>=</sub></a></td></tr>
 </tbody></table>
 <h3 id="conditions">6.5 Unresolved conditions</h3>
 <table class="obj ns"><thead><tr><th scope="col">Symbol</th><th scope="col">Range</th><th scope="col">Unit</th><th scope="col">Value</th><th scope="col">Fixed by</th><th scope="col">Needed by</th></tr></thead><tbody>
@@ -4481,6 +4472,16 @@ SYM             = M₀</pre></details></td></tr>
 </tbody></table>
 <h3 id="acceptance">7.3 Acceptance</h3>
 <p class="ns-note">T21 PASS / FAIL / BLOCKED and scope = FAIL (T21: E rows revision 4, Geometry revision 1, reference revision 2; site revision 196331553575ba293967e4cd3ba9fc5185d0ae10)</p>
+<h3 id="versions">7.4 Versions and proofs</h3>
+<table class="obj ns"><tbody>
+<tr><th scope="row">Object</th><td class="w">E</td></tr>
+<tr><th scope="row">Revision</th><td class="w">4</td></tr>
+<tr><th scope="row">Imports</th><td class="w">Geometry, revision 1</td></tr>
+<tr><th scope="row">Frozen site revision</th><td class="w">196331553575ba293967e4cd3ba9fc5185d0ae10</td></tr>
+<tr><th scope="row">Proofs</th><td class="w">unknown<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def HasCharge (the file's n is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def chargeOf (the scale e/3); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def HasSpinLabel (the file's κ is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def HasTriality; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem F3; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem T3 (E = Ω N ℏ ⟹ E = N h f); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem F4 (ζ<sup>k</sup> = 1 ⇔ 3 ∣ k); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem T1 at s = s′ = 1 (the file's n and κ are minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem W0 (a wave that is not zero exists for every n, κ, τ); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def chargeOf and theorem T2 (the file's n is minus this page's, so its chargeOf is minus this q); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem T2 (the file's n is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), def ζ and theorem F4 (ζ³ = 1, ζ ≠ 1, ζ<sup>k</sup> = 1 ⇔ 3 ∣ k); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site d02a05b, docs/internal-spaces/lean), theorem F2 (spinTurn(4π/3) = diag(ζ, ζ⁻¹)); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean, Premise.Geometry.N9e_nine (catalog entry INTERNAL.RETURNS: saved module check accepted); the mapping to this row was not checked again in this run<br>GeometryPremise.lean, Premise.Geometry.N9a_classes and N9d_iso (catalog entry INTERNAL.RETURNS: saved module check accepted); the mapping to this row was not checked again in this run</td></tr>
+<tr><th scope="row">T20</th><td class="w">not run</td></tr>
+<tr><th scope="row">T21</th><td class="w">FAIL</td></tr>
+</tbody></table>
 </article>
 </main>
 

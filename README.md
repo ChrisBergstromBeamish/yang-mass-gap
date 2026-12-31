@@ -393,6 +393,8 @@ Tensors on our 16 D Geometry, one page each.
 
 13.4. **Gravity.** Gravity from the 16D overlap, in Forces as 7.1. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
+13.5. **We Couldn’t Solve Navier–Stokes.** What we tried, where each idea stopped, and what’s missing. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html).
+
 ## Section 14: Interactions & Forces
 
 When does an interaction become an observation? The proof chain, its four interactions, its Lean source and its verification.

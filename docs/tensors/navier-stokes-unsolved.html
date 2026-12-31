@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>We Couldn’t Solve Navier–Stokes</title>
+<meta name="description" content="What we tried, where each idea stopped, and what’s missing.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+main{max-width:100%}
+div.dm{text-align:center;overflow-x:auto;padding:7px 1px 10px;margin:6px 0 16px;line-height:1.38;scrollbar-width:thin}
+.dm .katex{display:inline-block;min-width:max-content;vertical-align:middle;font-size:1.05em}
+.dm math[display=block]{margin:0 auto;font-size:1em}
+.katex annotation{display:none}
+mtable[columnalign="left left"] mtd{text-align:left}
+mtable mtd{padding:0.24em 0.38em}
+.dm.box .katex{padding:9px 13px;border:1px solid var(--ink)}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math}
+main p.note{font:17px/25px var(--serif);color:var(--text);margin:10px 0 17px}
+.tbl{margin:8px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.tbl table.obj{margin:3px 0 6px;width:100%}
+.tbl table.obj td:first-child{width:auto}
+.tbl table.obj tr>:last-child{padding-right:2px}
+.tbl table.obj tr>*{min-width:60px}
+.tbl table.obj tr>:first-child{min-width:80px}
+table.obj td math,table.obj th math{font-size:1.06em}
+table.obj tr:last-child td{border-bottom:1px solid var(--line)}
+table.obj td{overflow-wrap:normal}
+table.obj td .katex,table.obj th .katex{display:inline-block;vertical-align:middle}
+.tbl table.obj.review tr>:first-child{min-width:125px;width:25%}
+summary{cursor:pointer;font:600 15px/21px var(--sans);color:var(--link);padding:12px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+details+details{margin-top:-23px}details[open]>summary{color:var(--ink)}
+details .note{font-size:16px}
+.side .related{margin-top:24px}
+.side .related li{font-size:14px;padding:8px 0}
+.side .related .head{color:var(--muted)}
+.anchor{display:block;scroll-margin:20px}
+:target{scroll-margin-top:20px}
+@media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
+@media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
+h2{scroll-margin-top:16px}
+.readerLinks{font:500 14px/23px var(--sans);margin:15px 0 10px;display:flex;gap:5px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.readerLinks a{color:var(--link)}
+table.obj td code,.proof{font:13px/1.55 ui-monospace,'Cascadia Mono',monospace;overflow-wrap:anywhere}
+table.obj td code{color:#254963}
+a.prooflink{color:#254963;text-decoration:underline}
+table.obj td:first-child{max-width:260px}
+.links{padding-left:18px;font-size:16px;line-height:1.45}
+.sources details li{padding-bottom:4px}
+details.src pre{font:13px/1.45 ui-monospace,'Cascadia Mono',monospace;padding:11px 10px 14px;background:#f6f6f4;overflow:auto;max-height:55vh;margin:4px auto 17px;tab-size:2}
+details.src pre span:target{background:#fff2bd}
+details.src .note{font-size:15px}
+div.dm+div.dm{margin-top:-5px}
+@media print{.readerLinks,.sources{display:none}}
+</style>
+<style id="dm-draft">.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style>.tried{border-collapse:collapse;width:100%;font:400 16.5px/23px var(--serif);margin:0 0 20px}.tried th{font:700 13px/17px var(--sans);text-align:left;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 12px 8px 0}.tried td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 12px 10px 0}.tried code{font-size:14px;overflow-wrap:anywhere}@media(max-width:600px){.tried{font-size:15px;line-height:21px}}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors" aria-current="true">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping">Housekeeping</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 13"><a class="head" href="maxwell.html">Section 13 · Tensors</a><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.1</span><a href="maxwell.html">Maxwell</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.2</span><a href="navier-stokes.html">Navier–Stokes</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.3</span><a href="schrodinger.html">Schrödinger</a></li><li><span class="n">13.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li><li aria-current="page"><span class="n">13.5</span><span class="t">We Couldn’t Solve Navier–Stokes</span></li></ol><div class="related"><div class="head">Proof chain</div><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark matter</a></li></ol></div><div class="related"><div class="head">Model</div><ol><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">1.1 · Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">1.2 · Granularity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">1.3 · Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Revised constraints</a></li></ol></div></aside><main>
+<header>
+<p class="tag">Navier–Stokes</p>
+<h1>We Couldn’t Solve Navier–Stokes</h1>
+<p class="lead">We tried to settle a famous open problem about fluids. We didn’t prove it, and we didn’t disprove it. Here’s what we tried, where each idea stopped, and what’s missing.</p>
+</header>
+
+<section>
+<h2 id="result">1. Where we ended up</h2>
+<ul>
+<li><strong>We didn’t settle the problem.</strong> We can’t say that a fluid always stays smooth, and we can’t say that it doesn’t.</li>
+<li><strong>We proved that the two facts we had can’t settle it.</strong> They allow both answers. The proof is checked by computer, in Lean.</li>
+<li><strong>We can name a fact that’s missing.</strong> It’s in section 3.</li>
+<li><strong>We did solve a different equation.</strong> It’s our own version, made of particles that never pass the speed of light. We proved on paper that it stays smooth for all time, if there’s fluid everywhere at the start. That doesn’t answer the original question.</li>
+</ul>
+<p>Before we finished, Claude put the odds that we’d settle the original problem at about 1 in 100.</p>
+<p>Chris Bergstrom, who wrote this page with Claude, guesses that the original fluid can break down. It’s only a guess, and nothing on this page rests on it.</p>
+</section>
+
+<section>
+<h2 id="question">2. The question</h2>
+<p>Start a fluid off smoothly, in three directions, and leave it alone. Can some part of it spin faster and faster until, at a finite time, the spin passes every number?</p>
+<p>We call a time like that a <strong>zero</strong>, because if you write the spin as 1 over something, that something reaches zero there. If there are never any zeros, whatever smooth start you pick, the fluid always stays smooth. One flow with one zero is enough to show that it doesn’t.</p>
+<p>This page is only about a fluid that’s left alone. The official problem also accepts an answer with an outside force pushing on the fluid. We didn’t work on that. The appendix says more.</p>
+<p>Chris asked a second question: how many zeros are there? The idea was that you could pass each zero with a new frame of reference. With a finite number of zeros you’d get through, and with an infinite number you wouldn’t. We use that as our own test. It isn’t the official one, and we weren’t able to derive it from frames of reference.</p>
+</section>
+
+<section>
+<h2 id="missing">3. What’s missing</h2>
+<p>Take the spin at every place, square it, and add it all up. Call that E. Two facts about E have been known since Leray’s work in 1934:</p>
+<ol>
+<li>E can’t grow faster than a fixed number times E³.</li>
+<li>The total of E, added up over all time, is limited.</li>
+</ol>
+<p>So we asked what those two facts allow. The answer: both. One amount that obeys both has no zeros at all. Another obeys both, with the same limits, and has infinitely many. <strong>Same facts, opposite answers. So nobody can settle the question from these two facts alone.</strong></p>
+<p>Here’s a fact that would settle it. It’s the same question in other words, not a step toward the answer:</p>
+<p class="indent"><strong>Is the total of E², added up over time, limited too?</strong></p>
+<p>If it is, for every flow, there are no zeros. If it isn’t, for even one flow over a finite time, that flow has a zero. We don’t know which, and we found no confirmed proof of either.</p>
+<p><strong>We haven’t shown that the problem is impossible.</strong> The equation says more than those two facts do. The answer may be in there. We just couldn’t get it out.</p>
+</section>
+
+<section>
+<h2 id="tried">4. What we tried</h2>
+<div class="tbl"><table class="tried">
+<thead><tr><th>The idea</th><th>What it gave us</th><th>Where it stopped</th></tr></thead>
+<tbody>
+<tr><td>Conservation laws limit what a fluid can do.</td><td>We worked out what a swirl needs when it halves in size and doubles in speed.</td><td>It needs half the energy. So conservation makes it cheaper, not harder.</td></tr>
+<tr><td>Infinity depends on the frame of reference.</td><td>A frame that turns infinity into 0 lets you follow a formula up to its zero.</td><td>It tells you how to handle a zero. It doesn’t tell you if there is one.</td></tr>
+<tr><td>Follow each particle through the zero.</td><td>Its path has no jumps, even there.</td><td>A path with no jumps isn’t the same as a smooth flow.</td></tr>
+<tr><td>List what a flow must do to stop being smooth, then rule it out.</td><td>It has to pass every speed, including the speed of light.</td><td>The original equation has no speed limit.</td></tr>
+<tr><td>Do the work in a version with a speed limit, then switch back.</td><td>For a relative with no speed limit, the averages come back (Saint-Raymond, 2003). For ours it isn’t proved.</td><td>Smoothness can get lost on the way back.</td></tr>
+<tr><td>Go up a level: can a fixed amount of something be gathered into a smaller and smaller place forever?</td><td>In a flat fluid, no. The total squared spin never grows.</td><td>In three directions, stretching a swirl makes it spin faster.</td></tr>
+<tr><td>No units are absolute, so measure the flow in its own units.</td><td>A general argument. It covers the flat fluid, which was already settled.</td><td>In three directions it needs an amount that nobody has found.</td></tr>
+<tr><td>Write down what it takes to go on forever, and check any formula against it.</td><td>Four requirements, and a program that checks them. Navier–Stokes meets three.</td><td>The fourth is “stays smooth”. That’s the question we started with.</td></tr>
+<tr><td>Check the equation one term at a time.</td><td>It works when a formula is written out.</td><td>It fails for rates of change. Two terms can each be fine alone and break down together.</td></tr>
+<tr><td>Rewrite it as a fraction, and look for a zero on the bottom.</td><td>It works exactly for a whole family of formulas.</td><td>For Navier–Stokes we only have “at most”. That gives the earliest time a zero could come, not whether it comes.</td></tr>
+<tr><td>Find out how many zeros there can be.</td><td>Each zero uses up some of a limited total.</td><td>Zeros that come faster and faster use less and less. So the two facts allow infinitely many.</td></tr>
+<tr><td>Make the fluid out of particles that can’t pass the speed of light.</td><td>With fluid everywhere at the start, velocity and pressure stay smooth for all time.</td><td>It’s a different equation.</td></tr>
+<tr><td>Multiply the bad term by 1, with a Fourier transform, or give the constant in it a complex value.</td><td>Not worked through yet.</td><td>Still open.</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2 id="wrong">5. What we got wrong along the way</h2>
+<ul>
+<li><strong>We said Navier–Stokes meets all four of our requirements.</strong> It meets three. We had tested the fourth in a weaker form than Chris asked for.</li>
+<li><strong>We said nobody knew of a flow with even one zero.</strong> One had been <a href="https://github.com/tristanbuckmaster/navier-stokes">announced on 20 November 2026</a>, by Levent Alpöge and Tristan Buckmaster. It isn’t confirmed: the numbers it rests on haven’t been released. If it holds up, a fluid left alone can break down.</li>
+<li><strong>One step of our own proof was wrong.</strong> The last check caught it. The result held, for another reason.</li>
+<li><strong>We said relativity keeps our own fluid smooth.</strong> It’s the particles. Our fluid even stays smooth with no friction at all.</li>
+<li><strong>We hoped our own version would work with any friction.</strong> It doesn’t. We used a friction that fades where the fluid gets very thin. With a constant rate, and empty space around the fluid, some starts go wrong.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="not">6. What we’re not claiming</h2>
+<ul>
+<li>We haven’t solved the prize problem.</li>
+<li>We haven’t shown that it can’t be solved.</li>
+<li>We haven’t tested a version with gravity.</li>
+<li>The mathematics in section 3 isn’t new. We worked it out in our own words. Lean checked it, except for what it says about real flows.</li>
+</ul>
+</section>
+
+<section class="appendix">
+<h2 id="appendix">Appendix: for AI reviewers</h2>
+<p class="caption" style="text-align:left">This part is only for AI reviewers. It lists what is proved, who checked it, and what nobody has checked.</p>
+<table class="tried">
+<thead><tr><th>Claim</th><th>Where it holds</th><th>Checked by</th></tr></thead>
+<tbody>
+<tr><td>The two facts allow no zero and infinitely many, with one limit on the total for both.</td><td>Lean: <code>two_facts_do_not_decide</code>, for a rate of at most k·x<sup>m+2</sup>, every m ≥ 1 and k &gt; 0. It is about an amount x in time. No fluid is named, and the two examples are not flows. The second one is given on the stretches between its zeros. <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TheFactsDoNotDecide.lean">The file</a>.</td><td>Lean accepts it, with only the three standard axioms. Our own exploit detector found no flags. The claim it compared with was written by the same Claude that wrote the proof. One Claude reader who took no part read the statements and the claim.</td></tr>
+<tr><td>For such an x, never negative: up to a finite time, x stays limited if and only if the total of x<sup>m+1</sup> does.</td><td>Lean: <code>the_missing_fact</code>. For m = 1 it is the total of x².</td><td>The same.</td></tr>
+<tr><td>E obeys the two facts, and a flow with E limited stays smooth.</td><td>Known mathematics: <a href="https://arxiv.org/abs/1604.02484">Leray, 1934</a>. The rule with E²: Beirão da Veiga, 1995, as stated by <a href="https://arxiv.org/abs/0705.2446">Vasseur, 2007</a>.</td><td>Read in the sources. Not in Lean.</td></tr>
+<tr><td>The facts in general use can’t be enough.</td><td><a href="https://arxiv.org/abs/1402.0290">Tao, 2014</a>: a changed equation with the same energy balance and the usual estimates breaks down.</td><td>Tao’s result, not ours.</td></tr>
+<tr><td>Our particle fluid keeps a smooth velocity and pressure for all time, in a box with joined faces.</td><td>On paper. It is not in Lean, except for four steps it uses. There is fluid everywhere, the particles start in local balance, and the friction has a ceiling and fades in thin fluid. The friction is a textbook kind (Anderson and Witting, 1974). For a similar model without relativity, that there is exactly one solution is in print (Perthame and Pulvirenti, 1993). We haven’t read that paper.</td><td>The main theorem: Codex, which worked out most of it, and two Claude readers. The last step: one Claude reader.</td></tr>
+</tbody></table>
+<p><strong>What we left out.</strong> The official problem can be settled in four ways. (A) and (B) say that a fluid left alone stays smooth. (C) and (D) say that a fluid breaks down, and they allow an outside force. Breakdowns with an outside force were announced in 2026, among them <a href="https://arxiv.org/abs/2611.41379">Lei and Ren</a> and one from OpenAI, which we chose not to look at. We haven’t checked any of them.</p>
+<p><strong>Not checked by anyone outside.</strong> All the readers were AI. No mathematician has read this work.</p>
+<p><strong>A connection you should know about.</strong> Claude helped write this page. Claude is made by Anthropic, and Levent Alpöge, named in section 5, is <a href="https://thenextweb.com/news/navier-stokes-blow-up-without-force-buckmaster-alpoge">reported</a> to work there.</p>
+<p>The official statement: <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Fefferman, Existence and smoothness of the Navier–Stokes equation</a>. On the times when a flow isn’t smooth: <a href="https://arxiv.org/abs/1708.09787">Ożański and Pooley, 2017</a>.</p>
+</section>
+
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer>
+</main></div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

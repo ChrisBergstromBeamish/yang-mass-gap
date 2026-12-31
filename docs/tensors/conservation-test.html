@@ -198,7 +198,7 @@ details .note{font-size:16px}
 <ol><li>Every observer reads the same total, converted by its own clock and its own motion: f<sub>P</sub> m<sub>P</sub> √(1 − v<sub>P</sub>²/c²) = &#8499;, for every P.</li><li>If nothing moves while light is on its way, a delay makes no difference: X<sub>b</sub>(n, t′) = X<sub>b</sub>(n, t) for every b and every t′ from t − D/c to t ⟹ F<sub>late</sub>(n, t) = F(n, t). If the two agree for every pair at every moment, nothing ever moves.</li><li>At every step all changes of momentum add up to zero, at one and the same moment: ∑<sub>a</sub> Δp<sub>a</sub>(n, t) = 0, for every t and every n. A late force fails it.</li></ol>
 <p>This page works out part 1. Parts 2 and 3 are on <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a>.</p>
 <p><strong>What is measured.</strong> Around a round, still body, an observer at area radius r measures three things. None of them uses &#8499;:</p>
-<ol><li>f, from light. Light sent from far away with energy ε<sub>∞</sub> arrives with ε, and f = ε<sub>∞</sub>/ε.</li><li>a, the acceleration that holds the observer in place.</li><li>r, from the area 4πr² of the sphere through the observer.</li></ol>
+<ol><li>f, from light. Light sent from infinite distance with energy ε<sub>∞</sub> arrives with ε, and f = ε<sub>∞</sub>/ε.</li><li>a, the acceleration that holds the observer in place.</li><li>r, from the area 4πr² of the sphere through the observer.</li></ol>
 <p>The observer's law, a r² = G m/c², gives its reading:</p>
 <div class="eq">m(r) = c²a r²/G</div>
 <p>With Y = dr/dℓ, and a = c²(Y/f) df/dr from the work of the holding force (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s1">10.2a, step 1</a>):</p>
@@ -221,7 +221,7 @@ details .note{font-size:16px}
 <table class="cmp"><tr><th>Clock and ruler</th><th>f/Y</th><th>R<sub>nn</sub></th><th>R<sub>nn</sub> at r = 4b</th><th>At rest</th><th>Moving</th></tr>
 <tr><td>f = Y = √(1 − 2b/r)</td><td>1</td><td>0</td><td>0</td><td>Passes</td><td>Passes</td></tr>
 <tr><td>f = 1 − b/r, Y = 1</td><td>1 − b/r</td><td>2b/[r²(r − b)]</td><td>1/(24b²)</td><td>Passes</td><td>Fails</td></tr></table>
-<p>The two parts together leave one pair. At rest: r²Y df/dr = b. Moving: Y = f, because both are 1 far away. So</p>
+<p>The two parts together leave one pair. At rest: r²Y df/dr = b. Moving: Y = f, because both are 1 at infinite distance. So</p>
 <div class="eq key">f df/dr = b/r² &emsp;⇒&emsp; f² = Y² = 1 − 2b/r</div>
 <p><strong>A falling body.</strong> Let go at rest at any r<sub>0</sub>, it has f γ = f(r<sub>0</sub>). With Y = f:</p>
 <div class="eq key">Y γ = Y(r<sub>0</sub>)</div>
@@ -284,7 +284,7 @@ details .note{font-size:16px}
 <tr><td>1</td><td>f = e<sup>−b/r</sup> fails</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>exponential_clock_fails</code></a></td></tr>
 <tr><td>1</td><td>f = 1 − b/r with Y = 1 passes at rest</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/ConservationTest.lean"><code>second_clock_passes</code></a></td></tr>
 <tr><td>1</td><td>If every reader moving along r reads zero, f/Y is the same at every r. Computed from the metric</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>clock_over_ruler_constant</code></a></td></tr>
-<tr><td>1</td><td>With f and Y both 1 far away, Y = f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a></td></tr>
+<tr><td>1</td><td>With f and Y both 1 at infinite distance, Y = f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a></td></tr>
 <tr><td>1</td><td>Falling from any r<sub>0</sub>: Yγ = Y(r<sub>0</sub>)</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>falling_from_any_place</code></a></td></tr>
 <tr><td>1</td><td>General: f m = &#8499; holds exactly when every law holds &#8499;/f</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/ConservationGeneral.lean"><code>conservedOn_iff_law_holds_amountRead</code></a></td></tr>
 <tr><td>2</td><td>T = G/κ passes for every metric</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/BianchiGeneral.lean"><code>gr_test_passes_every_metric</code></a></td></tr>

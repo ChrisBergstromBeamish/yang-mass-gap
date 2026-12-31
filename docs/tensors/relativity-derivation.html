@@ -234,16 +234,17 @@ details .note{font-size:16px}
 <tr><td>All of Einstein's equations for that body</td><td><a href="#s9">Step 9</a></td></tr>
 </table>
 <p>The same results from the 16D wave equation: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-from-schrodinger.html">Deriving Relativity from the Schrödinger Wave Function</a>.</p>
-<p>One more premise gives forces that act at once. It is stated next, and steps 1 to 8 do not use it.</p>
+<p>Two more premises give forces that act at once. They are stated next, and steps 1 to 8 do not use them.</p>
 
 <h2 id="instant">Forces are instantaneous</h2>
-<p class="src">Ours. From one premise and the conservation test.</p>
-<p><strong>Premise.</strong> The particles, and the hand that moves them, hold all the energy. The space between them holds none. The textbook does not accept this (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s7">compared here</a>).</p>
+<p class="src">Ours. From two premises and the conservation test.</p>
+<p><strong>First premise.</strong> The particles, and the hand that moves them, hold all the energy. The space between them holds none. The textbook does not accept this (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s7">compared here</a>).</p>
+<p><strong>Second premise.</strong> With the places given, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.VELOCITIES">the velocities can take any values</a>.</p>
 <p>Let U be the potential energy, set by where the particles are, and K their energy of motion. Particle i has velocity v<sub>i</sub> and feels the force F<sub>i</sub>, which does not depend on the velocities:</p>
 <div class="eq">dK/dt = ∑<sub>i</sub> F<sub>i</sub> · v<sub>i</sub> &emsp; dU/dt = ∑<sub>i</sub> ∇<sub>i</sub>U(x(t)) · v<sub>i</sub></div>
 <p>The total is the same at every moment:</p>
 <div class="eq">d(K + U)/dt = ∑<sub>i</sub> [ F<sub>i</sub> + ∇<sub>i</sub>U(x(t)) ] · v<sub>i</sub> = 0</div>
-<p>This holds for every choice of the velocities, so each bracket is zero:</p>
+<p>By the second premise this holds for every choice of the velocities, so each bracket is zero:</p>
 <div class="eq key">F<sub>i</sub>(t) = −∇<sub>i</sub>U(x(t)) &emsp; Δt<sub>force</sub> = 0</div>
 <p>The force is set by where everything is now, not by where it was.</p>
 <p><strong>Example.</strong> Two particles at rest, a distance L apart, with U = −k/r and k/L = 100 J. A hand moves A away by 0.01L. Before light can cross, it moves B toward A by 0.01L. They end at rest, L apart.</p>
@@ -256,7 +257,7 @@ details .note{font-size:16px}
 <p><strong>Gravity's two shares.</strong> When bodies fall, the energy of motion rises by K and gravity's own share falls by K. If they acted outside after delays τ<sub>1</sub> and τ<sub>2</sub>, the energy read outside would change by</p>
 <div class="eq">K(t − τ<sub>1</sub>) − K(t − τ<sub>2</sub>) = 0 &emsp;⇒&emsp; τ<sub>1</sub> = τ<sub>2</sub></div>
 <p>The two shares act outside together. In every step below, f, the rulers and &#8499; are read at one moment t.</p>
-<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>at_once_from_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>delayed_law_breaks_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>circumstance_implies_no_motion</code></a>; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html">Thought experiments: the four requirements</a>. This takes the particles and the hand to hold all the energy. All steps: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a>.</p>
+<p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>at_once_from_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>delayed_law_breaks_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean"><code>circumstance_implies_no_motion</code></a>; <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html">Thought experiments: the four requirements</a>. This takes the particles and the hand to hold all the energy, and the velocities to be free. All steps: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html">Forces Have to be Instantaneous</a>.</p>
 
 <h2 id="s1">1. The conservation test in 16D</h2>
 <p class="src">Ours.</p>
@@ -410,11 +411,11 @@ details .note{font-size:16px}
 <div class="eq">at rest: &ensp; R<sub>00</sub> = 𝒦<sub>nn</sub> + 2𝒦<sub>θθ</sub> = 0<br>moving: &ensp; γ²( R<sub>00</sub> + β²R<sub>nn</sub> ) = 0 &emsp; R<sub>nn</sub> = −𝒦<sub>nn</sub> + 2C</div>
 <p>So both are zero, and so is their sum:</p>
 <div class="eq">R<sub>00</sub> + R<sub>nn</sub> = 2(𝒦<sub>θθ</sub> + C) = (2Y²/r)[ (1/f) df/dr − (1/Y) dY/dr ] = 0<br>d ln(f/Y)/dr = 0</div>
-<p>Far away f = Y = 1, so f/Y is 1 at every r:</p>
+<p>At infinite distance f = Y = 1, so f/Y is 1 at every r:</p>
 <div class="eq key">Y = f</div>
 <p><strong>A falling body.</strong> Let it go at rest at any r<sub>0</sub>. Nothing does work on it, so f γ E<sub>0</sub> = f(r<sub>0</sub>) E<sub>0</sub>. With Y = f everywhere:</p>
 <div class="eq key">Y γ = f(r)γ = f(r<sub>0</sub>) = Y(r<sub>0</sub>)</div>
-<p>It measures a step dr as dr/Y(r<sub>0</sub>), the same as the observer it left. It keeps that observer's ruler all the way down. From r<sub>0</sub> = 8b, with b = G&#8499;/c⁴, Yγ = √(1 − 2/8) = 0.866 at every r. From far away Y(r<sub>0</sub>) = 1, and it measures dr.</p>
+<p>It measures a step dr as dr/Y(r<sub>0</sub>), the same as the observer it left. It keeps that observer's ruler all the way down. From r<sub>0</sub> = 8b, with b = G&#8499;/c⁴, Yγ = √(1 − 2/8) = 0.866 at every r. From infinite distance Y(r<sub>0</sub>) = 1, and it measures dr.</p>
 <p>The pair f = 1 − b/r, Y = 1 passes for readers at rest and fails here. A moving reader finds R<sub>nn</sub> = 2b/[r²(r − b)] in empty space, which would be energy where there is none (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html#s1">worked here</a>).</p>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>clock_over_ruler_constant</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>falling_from_any_place</code></a></p>
 <p>Put Y = f into a, and then into the law of step 3 on a sphere:</p>
@@ -572,7 +573,7 @@ details .note{font-size:16px}
 <p>His test, ∇<sub>μ</sub>T<sup>μν</sup> = 0, is one line here:</p>
 <div class="eq">dp/dr = −(ρ + p)(1/f) df/dr<br>ρ + p = 2ρY<sub>b</sub>/(3Y<sub>b</sub> − Y) = ρY<sub>b</sub>/f<br>dp/dr = ρ · 2Y<sub>b</sub>(dY/dr)/(3Y<sub>b</sub> − Y)² = −(ρY<sub>b</sub>/f²) df/dr ✓</div>
 <p>The two equations across r follow from these and the Bianchi identity of step 4. At R<sub>b</sub>, p = 0, and f and df/dr match the outside.</p>
-<p><strong>Choose R<sub>b</sub> = 18b/5.</strong> At the centre A, and far away at B:</p>
+<p><strong>Choose R<sub>b</sub> = 18b/5.</strong> At the centre A, and at B, at infinite distance:</p>
 <div class="eq">Y<sub>b</sub> = √(1 − 5/9) = 2/3<br>f<sub>A</sub> = ½(3 · 2/3 − 1) = 1/2 &emsp; f<sub>B</sub> = 1<br>p<sub>A</sub> = ρ(1 − 2/3)/(2 − 1) = ρ/3</div>
 <p>Step 1 holds in this solution, so along the path</p>
 <div class="eq">y = (1/c²) ∫<sub>A</sub><sup>B</sup> a · dr = ln(f<sub>B</sub>/f<sub>A</sub>) = ln 2</div>
@@ -586,7 +587,7 @@ details .note{font-size:16px}
 <table class="chain">
 <tr><th>Item</th><th>Status</th></tr>
 <tr><td>The clock, m = &#8499;/f, and the work integral</td><td>From the test</td></tr>
-<tr><td>Forces act at once</td><td>From the premise that the particles and the hand hold all the energy, and the test</td></tr>
+<tr><td>Forces act at once</td><td>From two premises, who holds the energy and any velocities, and the test</td></tr>
 <tr><td>The shrinking orbit of PSR B1913+16</td><td>To be determined. The energy leaves the pair, and by our premise something other than empty space holds it. What holds it, and the rate, are not yet worked out (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/instantaneous-forces.html#s4">details</a>)</td></tr>
 <tr><td>Gravity's share from motion acts with no delay</td><td>Yes, like every force: Δt = 0. That's a premise. The test gives the two shares the same Δt</td></tr>
 <tr><td>a r&sup2; &rarr; G&#8499;/c&sup2; far away</td><td>Observed</td></tr>
@@ -610,7 +611,7 @@ details .note{font-size:16px}
 <div class="eq">ds&sup2; = (1 &minus; &alpha;/r)c&sup2;dt&sup2; &minus; dr&sup2;/(1 &minus; &alpha;/r) &minus; r&sup2;d&Omega;&sup2; &emsp; &alpha; = 2G&#8499;/c&#8308;</div>
 <p>The compact form shows one constant. It does not show the clock f in each observer's law. Work out the acceleration and it appears:</p>
 <div class="eq">what the law holds: &ensp; a r&sup2; = (G/c&sup2;)(&#8499;/f)<br>what is easy to read: &ensp; a r&sup2; = (G/c&sup2;) &#8499;</div>
-<p>One factor 1/f is lost. Far away f = 1, so the two look the same there. Every step is in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html">Schwarzschild&rsquo;s Solution</a>.</p>
+<p>One factor 1/f is lost. At infinite distance f = 1, so the two look the same there. Every step is in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/schwarzschild-solution.html">Schwarzschild&rsquo;s Solution</a>.</p>
 <p>The two definitions of conservation part when the metric changes in time. Then p<sub>0</sub> is not constant, and Einstein's test allows the total to change. Every step is in <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/conservation-test.html#s5">The Test of Conservation</a>.</p>
 <h3>2. Can the tests fail?</h3>
 <p>Einstein's: with T = G/&kappa;, no. With the matter given first, yes. Dust held still with no support fails it: &nabla;<sub>&mu;</sub>T<sup>&mu;&nu;</sup> = &rho;a<sup>&nu;</sup>/c&sup2; &ne; 0.</p>

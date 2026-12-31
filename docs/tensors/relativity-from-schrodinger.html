@@ -337,7 +337,7 @@ details .note{font-size:16px}
 <p id="source"><strong>One source, at every place.</strong> Inside a body the rulers are not 1/f, and the first form of route two is the one that holds, in the body's own volume:</p>
 <div class="eq key">Δ<sub>h</sub>f = ½κ ε<sub>h</sub> &emsp; ε<sub>h</sub> = f( ρ + tr p ) &emsp; ∫ε<sub>h</sub> dV<sub>h</sub> = &#8499;</div>
 <p>ρ is the energy density read at the place, tr p is the sum of the three pushes there, and f brings both to the time of the whole system (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a>). For a round standing wave χ(r) with rate ω, step 1 gives, with Y = dr/dℓ:</p>
-<div class="eq">ρ = ω²χ²/f² + Y²χ′² + Ω²χ²<br>p = ω²χ²/f² + Y²χ′² − Ω²χ²<br>p<sub>⊥</sub> = ω²χ²/f² − Y²χ′² − Ω²χ²</div>
+<div class="eq">ρ = ω²χ²/f² + c²Y²χ′² + Ω²χ²<br>p = ω²χ²/f² + c²Y²χ′² − Ω²χ²<br>p<sub>⊥</sub> = ω²χ²/f² − c²Y²χ′² − Ω²χ²</div>
 <p>Add ρ + p + 2p<sub>⊥</sub>. The slope χ′ drops out:</p>
 <div class="eq">f( ρ + p + 2p<sub>⊥</sub> ) = 4ω²χ²/f − 2fΩ²χ²</div>
 <p>The wave has n = 2ωχ²/(ħf) grains per unit of its own volume. Take out ħωn:</p>
@@ -352,14 +352,14 @@ details .note{font-size:16px}
 <div class="eq">rest energies: &ensp; ∑E<sub>a</sub><br>their clocks: &ensp; ∑(f<sub>a</sub> − 1)E<sub>a</sub> = −2U<br>the pushes: &ensp; ∫tr p dV = −∑<strong>x</strong><sub>a</sub> · <strong>F</strong><sub>a</sub> = +U</div>
 <p>The third line holds for any bodies held still in any arrangement, whatever holds them. Add the three:</p>
 <div class="eq key">∑E<sub>a</sub> − 2U + U = ∑E<sub>a</sub> − U = &#8499;</div>
-<p>A far reader finds the complete energy, with each pair in it once. This is to first order in G beyond the rest energies, for any number of bodies.</p>
+<p>A reader at infinite distance finds the complete energy, with each pair in it once. This is to first order in G beyond the rest energies, for any number of bodies.</p>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>strength_of_the_overlap</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>same_flux_through_every_sphere</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>pushes_add_the_pair_energy</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>source_of_a_wave</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>one_source_at_every_place</code></a></p>
 
 <h2 id="s6">6. The rulers, and the volume at a place</h2>
 <p class="src"><strong>Ours.</strong> From the conservation test, for every reader (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/relativity-derivation.html#s7">10.2a, step 7</a>), and the rule that where there is no energy, no reader finds clock curvature. It uses no Collapse and no volume rule.</p>
 <p>Take a round body. r is the area radius, ℓ the length along r, and Y = dr/dℓ. Outside the body there is no energy, so every reader reads zero, at rest and moving along r at speed βc:</p>
 <div class="eq">at rest: &ensp; R<sub>00</sub> = 0<br>moving: &ensp; γ²( R<sub>00</sub> + β²R<sub>nn</sub> ) = 0<br>R<sub>00</sub> + R<sub>nn</sub> = (2Y²/r)[ f′/f − Y′/Y ] = 0</div>
-<div class="eq">d ln(f/Y)/dr = 0 &emsp; f = Y = 1 far away</div>
+<div class="eq">d ln(f/Y)/dr = 0 &emsp; f = Y = 1 at infinite distance</div>
 <div class="eq key">Y = f &emsp; dℓ = dr/f</div>
 <p>Circles keep their size, because r is the area radius. So all of the stretch is along r. With n the unit direction of the force:</p>
 <div class="eq key">h<sub>ij</sub> = δ<sub>ij</sub> + (1/f² − 1) n<sub>i</sub>n<sub>j</sub></div>
@@ -369,7 +369,7 @@ details .note{font-size:16px}
 <p>So the volume factor of the Gravity derivation comes from conservation. With step 5 it also answers a question that the Gravity page leaves open, how the volume depends on the source's energy:</p>
 <div class="eq key">w = F(S) = ( 1 − K&#8499;S )<sup>−1/2</sup> = 1 + ½K&#8499;S + … &emsp; η<sub>V</sub> = ½K&#8499; = 16GΛ²&#8499;/(πc⁴)</div>
 <p>For small overlaps this is that page's additive rule, and its force: an inverse square far apart, and zero at a shared center.</p>
-<p>A body that falls from far away has γ = 1/f and measures (dr/f)/γ = dr. It keeps the ruler it left with.</p>
+<p>A body that falls from infinite distance has γ = 1/f and measures (dr/f)/γ = dr. It keeps the ruler it left with.</p>
 <p class="src"><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/EveryReader.lean"><code>ruler_from_every_reader</code></a>; <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Derivations/WaveRelativity.lean"><code>rulers_volume_is_inverse_clock</code></a></p>
 
 <h2 id="s7">7. The Collapse and the wave are one motion</h2>
@@ -420,7 +420,7 @@ details .note{font-size:16px}
 <tr><td>Turn of Mercury's orbit, per century</td><td>42.9807″</td><td>42.9799 ± 0.0009″ (<a href="https://doi.org/10.3847/1538-3881/aa5be2">Park et al., 2017</a>)</td></tr>
 <tr><td>Delay of radio past the Sun, share above that of flat rulers</td><td>1</td><td>1 + (2.1 ± 2.3) × 10<sup>−5</sup> (<a href="https://doi.org/10.1038/nature01997">Bertotti et al., 2003</a>)</td></tr>
 <tr><td>Bending of light at the Sun's edge</td><td>1.7512″</td><td>The delay above fixes the same number</td></tr>
-<tr><td>Redshift from the Sun's surface to far away</td><td>636 m/s</td><td>638 ± 6 m/s (<a href="https://arxiv.org/abs/2009.10558">González Hernández et al., 2020</a>)</td></tr></table>
+<tr><td>Redshift from the Sun's surface to the Earth</td><td>633 m/s</td><td>638 ± 6 m/s (<a href="https://arxiv.org/abs/2009.10558">González Hernández et al., 2020</a>)</td></tr></table>
 <h3 id="s92">9.2 A body made of one wave</h3>
 <p>Many grains share one center wave q = χ(r) e<sup>−iωt</sup>, and it makes the clocks that it lives in. Its source is the ε<sub>h</sub> of <a href="#source">step 5</a>. Bodies of this kind are known as boson stars (<a href="https://doi.org/10.1103/PhysRev.172.1331">Kaup, 1968</a>; <a href="https://doi.org/10.1103/PhysRev.187.1767">Ruffini and Bonazzola, 1969</a>).</p>
 <p>Put the ρ, p and p<sub>⊥</sub> of step 5 into the balance that conservation gives in 10.2a. The wave equation meets it exactly:</p>

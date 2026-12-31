@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charge — Numerical Specification · new format</title>
+<meta name="description" content="The charge space as one object: compact notation first, then every term expanded, with its row and column in the 16 by 16 tensor.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+<style>
+main{min-width:0}
+h2{margin:32px 0 10px}h2:first-of-type{margin-top:0}
+h3{margin:13px 0 8px;font:italic 700 19px/25px var(--serif)}
+header{margin-bottom:24px;padding-bottom:17px}header h1{margin:0}.side .head{font-size:11px;letter-spacing:.045em}
+.dm{text-align:center;font:26px/1.38 "Cambria Math","Times New Roman",serif;color:var(--ink)}
+sub,sup{font-size:.73em;line-height:0}
+.obj td:last-child,.obj.spec td,.eq{font:17.5px/1.32 "Cambria Math","Times New Roman",serif;color:#171717;font-variant-numeric:tabular-nums}
+.obj .label,.label{font:15px/22px var(--sans);color:var(--text)}
+table.obj td:first-child{width:39%}
+table.obj.spec th,table.obj.spec td{text-align:center;white-space:nowrap;width:25%;padding-right:2px}
+.obj .unit{white-space:nowrap}
+.obj td,.obj th{overflow-wrap:anywhere}
+@media(max-width:500px){.obj td:last-child,.obj.spec td,.eq{font-size:16px}.obj .label,.label{font-size:14px}table.obj th,table.obj td{font-size:14px;padding:7px 6px 7px 0}table.obj.spec th{font-size:13px}h1{font-size:30px}}
+@media print{@page{size:auto;margin:12mm 16mm}.mast{padding:0 0 10px;border-bottom:1px solid}header{margin:12px 0}header h1{font-size:23pt}.site{font-size:18pt}h2{font-size:15pt;margin:13pt 0 6pt}h3{font-size:12pt;margin:8pt 0 4pt}.dm{font-size:16pt;margin:6pt auto 12pt}table.obj{margin:5pt 0 9pt}table.obj th,table.obj td,.obj .label{font-size:10pt;line-height:1.25;padding:3.3pt 7pt 3.3pt 0}.obj td:last-child,.obj.spec td,.eq{font-size:11pt;line-height:1.24}tr{break-inside:avoid}#waves{break-before:page;margin-top:0}}
+</style><style>
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+<style>main .trail{border-top:1px solid #888;margin-top:32px;padding-top:14px;font:600 14px/1.65 Arial,sans-serif}
+main .tag{color:#365b78;font:700 12px/1.45 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+main .proof{font:15px/1.45 Arial,sans-serif;margin:16px 0 22px}
+main .proof summary{cursor:pointer;color:#285775;font-weight:600;padding:5px 0}
+main .flag{display:inline-block;margin-top:4px;font:700 10.5px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.flag.input{color:#825010}.flag.fixed{color:#12644c}.flag.openq{color:#8b332b}
+main .obj.ledger td:first-child{width:31%;font-weight:600}
+main .obj.ledger td{padding-top:12px;padding-bottom:12px}
+main .obj.ledger td+td{font:17px/1.43 Georgia,serif}
+main .obj th,main .obj td,main .dm,main h1,main h2,main h3{overflow-wrap:anywhere}
+main table.obj th{width:auto;color:#202020}
+main table.obj td,main table.obj th{font-variant-numeric:tabular-nums}
+main table.obj.spec th,main table.obj.spec td{white-space:normal}
+main table.obj.spec th:first-child,main table.obj.spec td:first-child{width:auto}
+main table.obj.spec th,main table.obj.spec td{width:auto}
+main table.obj sub,main table.obj sup,main .dm sub,main .dm sup{line-height:0}
+main div.dm{max-width:100%;overflow:visible;line-height:1.5}
+main .experiment{padding:16px 18px 14px;margin:26px 0;border-top:2px solid #315c7c;border-bottom:1px solid #c0ced9;background:#f5f8fa;color:#1a3041}
+main .experiment h3{margin:0 0 8px}
+main .experiment p{font:16px/1.42 Georgia,serif;margin:5px 0 10px}
+main .actions{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+main .actions button{background:white;color:#234a68;border:1px solid #7795ac;border-radius:3px;padding:8px 10px;cursor:pointer;font:600 13px/1.35 Arial,sans-serif}
+main .actions button[aria-pressed=true]{background:#244965;border-color:#244965;color:white}
+main .experiment .obj td:first-child{width:30%}
+main .experiment .obj td:not(:first-child),main .experiment .obj th:not(:first-child){text-align:right;padding-right:0}
+main .experiment .obj{margin-bottom:10px}
+@media(max-width:600px){main table.obj{table-layout:fixed;width:100%}main table.obj td,main table.obj th{font-size:14px;line-height:1.42;padding:8px 5px 8px 0}main table.obj td:last-child,main table.obj th:last-child{padding-right:0}main table.obj:not(.spec):not(:has(tr>:nth-child(3))) tr>*:first-child{width:33%}main .obj.ledger td+td{font-size:16px}main table.obj.ledger td:first-child{font-size:13px}main .flag{font-size:9.5px}main .experiment{padding:13px 10px}main .experiment table.obj{table-layout:auto}main .experiment table.obj td,main .experiment table.obj th{font-size:13px}main div.dm{font-size:18px}main h1{font-size:30px;line-height:1.13}}
+@media print{main .trail,main .actions{display:none}main table.obj{break-inside:auto;margin:4pt 0 10pt}main table.obj thead{display:table-header-group;break-after:avoid}main table.obj tr{break-inside:avoid}main table.obj td,main table.obj th,main table.obj.ledger td,main .obj.ledger td+td{font-size:10pt;line-height:1.28;padding:3pt 5pt 3pt 0}main h2,main h3,main .dm,main header{break-after:avoid}main h2{margin:13pt 0 5pt}main .experiment{break-inside:avoid}main details.proof:not([open])::details-content{content-visibility:visible;display:block}main .flag{font-size:8pt}main table.obj.spec td,main table.obj.spec th{font-size:10pt}}
+</style>
+<style>
+main .lead#definition{font-size:clamp(21px,2.3vw,25px);line-height:1.32;margin:1em 0 .75em;color:#183d55}
+main .sources{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 22px;padding:16px 0 17px;margin:24px 0;border-top:2px solid #315c7c;border-bottom:1px solid #bacbd7;font:16px/1.42 var(--serif)}
+main .sources strong{grid-column:1/-1;color:#365b78;font:700 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.09em;margin:0 0 3px}
+main .sources a{font:600 15px/1.5 var(--sans)}
+main .scope{font:15px/1.5 var(--sans);color:#435765}
+main #rotation,main #one-grain{background:#f3f7fa;border-left:3px solid #315c7c;padding:10px 8px;margin:19px 0;font-size:clamp(20px,3.1vw,25px)}
+main :target{scroll-margin-top:1.2rem}
+@media(max-width:460px){main .sources{gap:8px 13px;font-size:15px}main .sources a{font-size:14px}}
+</style><style>
+.og-cal{margin:1.3rem auto;padding:1.15rem 1.3rem;border:1px solid #b8d6cb;border-left:5px solid #08685a;border-radius:4px;background:#f0f8f4;color:#183732;max-width:1100px;text-align:left;font:16px/1.55 system-ui,sans-serif;box-sizing:border-box}
+.og-cal a,.og-rows a{color:#065c52!important;text-decoration:underline;text-underline-offset:.16em}
+.og-cal b{color:#123e38}.og-cal p{margin:0 0 .55em;color:#183732;font:inherit}
+.og-cal p:last-child{margin-bottom:0}.og-cal .small{font-size:.9em}
+.og-rows .scroll{overflow:auto}.og-rows table.og-map{display:table;min-width:0;width:100%;border-collapse:collapse;line-height:1.5;font:15px/1.46 system-ui,sans-serif;text-align:left;table-layout:auto;white-space:normal}
+.og-rows .og-map :is(th,td){width:auto;text-align:left;padding:.86em .7em;vertical-align:top;white-space:normal;border:0;border-bottom:1px solid #bdcfcc;background:#fff;color:#173730}
+.og-rows .og-map :is(th,td):nth-child(1){width:29%}.og-rows .og-map :is(th,td):nth-child(2){width:26%}
+.og-rows .og-map thead th{background:#194e49;color:white}.og-rows span{display:block;font-weight:400;font-size:.93em;margin-top:.38em}
+@media(max-width:700px){.og-rows .og-map thead{display:none}.og-rows .og-map :is(tbody,th,td,tr){display:block!important;box-sizing:border-box;width:100%!important;border:0;padding:.25rem;margin:0}.og-rows .og-map tbody tr{padding:1em 0;border-bottom:1px solid #b0ccc6}.og-rows td:nth-child(2):before{content:'Geometry supplies · ';font-weight:bold}.og-rows td:nth-child(3):before{content:'To show · ';font-weight:bold}.og-cal{padding:1rem}}
+</style><style id="spec-27dec">/* 27 December 2026: the additions to the numerical specifications */
+main p.was{margin:.3rem 0 1.5rem;text-align:center;font:14px/1.5 system-ui,sans-serif;color:#555}
+main p.was a{color:#285775;text-decoration:underline;text-underline-offset:.16em}
+main table.obj.wide th,main table.obj.wide td{text-align:left;white-space:normal;width:auto}
+main table.obj.wide th:first-child,main table.obj.wide td:first-child{width:25%}
+main table.obj.wide th:nth-child(4),main table.obj.wide td:nth-child(4){width:16%}
+main table.obj .tbd{font-weight:700;white-space:nowrap}
+</style>
+<style id="object-format">/* 31 December 2026: the object in compact notation, then every term expanded */
+main .dm.obj0{font-size:clamp(24px,3.4vw,30px);margin:2px 0 6px}
+main table.obj.ob3 td:first-child,main table.obj.ob3 th:first-child{width:19%}
+main table.obj.ob3 td:nth-child(2),main table.obj.ob3 th:nth-child(2){width:27%}
+main table.obj.ob4 td:first-child,main table.obj.ob4 th:first-child{width:17%}
+main table.obj.ob4 td:nth-child(2),main table.obj.ob4 th:nth-child(2){width:24%}
+main table.obj.ob4 td:nth-child(4),main table.obj.ob4 th:nth-child(4){width:16%;font:15px/22px var(--sans);color:var(--text)}
+main table.obj.ob3 td:nth-child(2),main table.obj.ob4 td:nth-child(2){font:15px/22px var(--sans);color:var(--text)}
+main table.obj td.eq,main table.obj.ob3 td.eq,main table.obj.ob4 td.eq{font:17.5px/1.32 "Cambria Math","Times New Roman",serif;color:#171717}
+main .full{margin:10px 0 18px;overflow-x:auto;overflow-y:hidden;text-align:center}
+main .full math{font-size:1.12em;margin:0}
+main .g16wrap{overflow-x:auto;margin:12px 0 4px}
+main table.g16{border-collapse:collapse;margin:0 auto;font:12px/1 "Cambria Math","Times New Roman",serif;color:#171717}
+main table.g16 th,main table.g16 td{width:30px;min-width:30px;height:28px;padding:0;text-align:center;vertical-align:middle}
+main table.g16 td{border:1px solid var(--line)}
+main table.g16 th{font-weight:400;color:var(--muted)}
+main table.g16 th.i{font:11px/1 var(--sans)}
+main table.g16 td.o{color:#c4c4c4}
+main table.g16 td.c{background:#eef4f8}
+main table.g16 td.cc{background:#cfe0ec;font-weight:700;min-width:44px}
+main table.g16 th.c{color:#183d55;font-weight:700}
+main table.g16 sub,main table.g16 sup{line-height:0}
+@media print{main .g16wrap{break-inside:avoid}}
+</style>
+<style id="dm-draft">.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry" aria-current="true">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping">Housekeeping</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 2: Internal Spaces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">Section 2: Internal Spaces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/charge.html">Charge</a></li>
+<li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/spin.html">Spin</a></li>
+<li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/color.html">Color</a></li>
+<li><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/premises.html">Premises</a></li>
+<li><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/internal-spaces-lean.html">InternalSpaces.lean</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/internal-spaces/ai-review.html">AI review</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.0–2.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html">The Geometry Inside a Particle</a></li>
+<li><span class="n">2.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/charge-and-light/charge-and-light.html">The First Internal Space — Charge and Light</a></li>
+<li><span class="n">2.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/spin-and-the-weak-interaction/spin-and-the-weak-interaction.html">The Second Internal Space — Spin and the Weak Interaction</a></li>
+<li><span class="n">2.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/colour-and-the-strong-interaction/colour-and-the-strong-interaction.html">The Third Internal Space — Colour and the Strong Interaction</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-quark-test/the-quark-test.html">The Quark Test</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">2.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/reconstructing-a-quark/reconstructing-a-quark.html">Reconstructing a Quark</a></li>
+<li><span class="n">2.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/what-is-a-photon/what-is-a-photon.html">Photon</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">Guide</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/START-HERE.html">A reader&#x27;s guide to Sections 2 and 3</a></li>
+</ol></details><script>(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-2-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+<div class="side-group" style="margin-top:28px">
+<a class="head" href="../three-objects/index.html">The three objects</a><ol>
+<li><a href="../three-objects/geometry.html">Geometry</a></li>
+<li><a href="../three-objects/granularity.html">Granularity</a></li>
+<li><a href="../three-objects/collapse.html">Collapse</a></li></ol></div>
+<div class="side-group" style="margin-top:28px">
+<a class="head" href="../lean-proofs/fundamental-units.html">Fundamental Units of Measurement</a><ol>
+<li><a href="../lean-proofs/fundamental-units.html">Numerical specification</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="../lean-proofs/fundamental-units-derivation.html">Derivation</a></li>
+<li><a href="../constraints/the-grain.html">The Grain</a></li></ol></div>
+<div class="side-group" style="margin-top:24px"><a class="head" href="../lean-proofs/geometry-fixing.html">Further reading</a><ol>
+<li><span class="n">1.4</span><a href="../lean-proofs/geometry-fixing.html">Fixing the Geometry</a></li>
+<li><span class="n">1.5</span><a href="../lean-proofs/schrodinger-derivation.html">Schrödinger Derivation</a></li>
+<li><span class="n">1.6</span><a href="../lean-proofs/our-geometry-premises.html">Premises</a></li>
+</ol></div></aside><main data-page="specification">
+<header><div class="tag">Section 2.1 &nbsp;·&nbsp; Internal Spaces</div><h1>Charge — Numerical Specification</h1></header>
+<div class="dm obj0" id="object">Charge = ( U(1), k<sub>E</sub>, h<sub>E</sub> )</div>
+<p class="was">New format, in trial &nbsp;·&nbsp; <a href="charge.html">The page as it stands</a></p>
+<article id="story">
+<h2 id="validation">1. Validation</h2>
+<p id="validation-1"><a href="charge-derivation.html">Derivation</a></p>
+<p id="validation-2"><a href="internal-spaces-lean.html">Lean proof chain</a></p>
+
+<h2 id="objects">2. Objects</h2>
+<h3 id="stands">2.1 Where it stands in the Geometry</h3>
+<table class="obj"><thead><tr><th scope="col">Part</th><th scope="col">In math</th></tr></thead><tbody>
+<tr id="stands-1"><td><a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry</a></td><td>𝒢<sub>16</sub> = M₃ × M₁ × (<strong>U(1)</strong> × SU(2) × SU(3)) / H</td></tr>
+<tr id="stands-2"><td>The 16 coordinates of one participant &nbsp;·&nbsp; <a href="../tensors/schrodinger.html#sec-2">Tensors</a></td><td>Y = (c₀t, x, y, z, <strong>θ<sub>E</sub></strong>, S₁, S₂, S₃, C₁, …, C₈) &nbsp;·&nbsp; Y<sup>I</sup>, &nbsp; I = 0, …, 15</td></tr>
+<tr id="stands-3"><td>Charge</td><td>I = 4 &nbsp;·&nbsp; Y<sup>4</sup> = θ<sub>E</sub></td></tr>
+<tr id="stands-4"><td>Directions</td><td>1 of 16</td></tr>
+</tbody></table>
+
+<h3 id="terms">2.2 Each term, expanded</h3>
+<table class="obj ob3"><thead><tr><th scope="col">Term</th><th scope="col">What it is</th><th scope="col">Expanded</th></tr></thead><tbody>
+<tr id="term-1"><td class="eq">U(1)</td><td>The points</td><td>{ z ∈ ℂ : |z| = 1 }</td></tr>
+<tr id="term-2"><td class="eq">k<sub>E</sub></td><td>The metric tensor</td><td>R<sub>E</sub>² dθ<sub>E</sub> ⊗ dθ<sub>E</sub></td></tr>
+<tr id="term-3"><td class="eq">h<sub>E</sub></td><td>The electric generator of H</td><td>(ζ, I₂, ζI₃)</td></tr>
+</tbody></table>
+
+<h3 id="symbols">2.3 Each symbol, expanded</h3>
+<table class="obj ob4"><thead><tr><th scope="col">Symbol</th><th scope="col">What it is</th><th scope="col">Expanded</th><th scope="col">Unit</th></tr></thead><tbody>
+<tr id="symbol-1"><td class="eq">z</td><td>A point of U(1)</td><td class="eq">exp(iθ<sub>E</sub>)</td><td>none</td></tr>
+<tr id="symbol-2"><td class="eq">θ<sub>E</sub></td><td>The coordinate</td><td class="eq">0 ≤ θ<sub>E</sub> &lt; 2π &nbsp;·&nbsp; exp(i(θ<sub>E</sub> + 2π)) = exp(iθ<sub>E</sub>)</td><td>rad</td></tr>
+<tr id="symbol-3"><td class="eq">R<sub>E</sub></td><td>The radius, the one parameter</td><td class="eq">R<sub>E</sub> ∈ (0, ∞) &nbsp;·&nbsp; ∂R<sub>E</sub>/∂θ<sub>E</sub> = 0 &nbsp;·&nbsp; <strong class="tbd">To be determined</strong></td><td>m/rad</td></tr>
+<tr id="symbol-4"><td class="eq">k<sub>44</sub></td><td>The one component of k<sub>E</sub>, on dθ<sub>E</sub> ⊗ dθ<sub>E</sub></td><td class="eq">R<sub>E</sub>²</td><td>m²/rad²</td></tr>
+<tr id="symbol-5"><td class="eq">ζ</td><td>A third of a turn</td><td class="eq">exp(2πi/3) = (−1 + i√3)/2</td><td>none</td></tr>
+<tr id="symbol-6"><td class="eq">I₂</td><td>The unit of SU(2), spin</td><td class="eq"><math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></td><td>none</td></tr>
+<tr id="symbol-7"><td class="eq">I₃</td><td>The unit of SU(3), color</td><td class="eq"><math><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></td><td>none</td></tr>
+</tbody></table>
+
+<h3 id="full">2.4 The full object</h3>
+<div class="full" id="full-object"><math display="block"><mrow><mtext>Charge</mtext><mo>=</mo><mo>(</mo><mtable columnalign="left" rowspacing="0.7em"><mtr><mtd><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>i</mi><msub><mi>θ</mi><mi>E</mi></msub></mrow></msup><mo>:</mo><mn>0</mn><mo>≤</mo><msub><mi>θ</mi><mi>E</mi></msub><mo>&lt;</mo><mn>2</mn><mi>π</mi><mo>}</mo><mo>,</mo></mrow></mtd></mtr><mtr><mtd><mrow><msubsup><mi>R</mi><mi>E</mi><mn>2</mn></msubsup><mspace width="0.3em"/><mi>d</mi><msub><mi>θ</mi><mi>E</mi></msub><mo>⊗</mo><mi>d</mi><msub><mi>θ</mi><mi>E</mi></msub><mo>,</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>(</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>/</mo><mn>3</mn></mrow></msup><mo>,</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>,</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mo>/</mo><mn>3</mn></mrow></msup><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>)</mo></mrow></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<table class="obj"><tbody>
+<tr id="full-1"><td>Parameters</td><td>1 &nbsp;·&nbsp; R<sub>E</sub></td></tr>
+<tr id="full-2"><td>To be determined</td><td>1 &nbsp;·&nbsp; R<sub>E</sub></td></tr>
+</tbody></table>
+
+<h2 id="tensor">3. The tensor</h2>
+<h3 id="tensor-place">3.1 Charge in g<sub>IJ</sub></h3>
+<div class="dm" id="tensor-1">g<sub>IJ</sub> = diag( f², −h, −k ) &nbsp;·&nbsp; k = diag( <strong>R<sub>E</sub>²</strong>, R<sub>S</sub>² I₃, R<sub>C</sub>² I₈ )</div>
+<div class="g16wrap"><table class="g16" id="g16" aria-label="The 16 by 16 tensor, with the row and the column of charge"><thead>
+<tr><th></th><th></th><th class="i">0</th><th class="i">1</th><th class="i">2</th><th class="i">3</th><th class="i c">4</th><th class="i">5</th><th class="i">6</th><th class="i">7</th><th class="i">8</th><th class="i">9</th><th class="i">10</th><th class="i">11</th><th class="i">12</th><th class="i">13</th><th class="i">14</th><th class="i">15</th></tr>
+<tr><th></th><th></th><th>c₀t</th><th>x</th><th>y</th><th>z</th><th class="c">θ<sub>E</sub></th><th>S<sub>1</sub></th><th>S<sub>2</sub></th><th>S<sub>3</sub></th><th>C<sub>1</sub></th><th>C<sub>2</sub></th><th>C<sub>3</sub></th><th>C<sub>4</sub></th><th>C<sub>5</sub></th><th>C<sub>6</sub></th><th>C<sub>7</sub></th><th>C<sub>8</sub></th></tr></thead><tbody>
+<tr><th class="i">0</th><th>c₀t</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">1</th><th>x</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">2</th><th>y</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">3</th><th>z</th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i c">4</th><th class="c">θ<sub>E</sub></th><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="cc">−R<sub>E</sub>²</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><th class="i">5</th><th>S<sub>1</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">6</th><th>S<sub>2</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">7</th><th>S<sub>3</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">8</th><th>C<sub>1</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">9</th><th>C<sub>2</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">10</th><th>C<sub>3</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">11</th><th>C<sub>4</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">12</th><th>C<sub>5</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">13</th><th>C<sub>6</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">14</th><th>C<sub>7</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+<tr><th class="i">15</th><th>C<sub>8</sub></th><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="c">0</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td><td class="o">·</td></tr>
+</tbody></table></div>
+<p class="caption" id="tensor-2">Shaded: the row and the column of charge &nbsp;·&nbsp; a dot: a component of M₁, M₃, spin or color, on their own pages</p>
+<table class="obj"><tbody>
+<tr id="tensor-3"><td>All 16 directions &nbsp;·&nbsp; <a href="../tensors/schrodinger.html#sec-2">Tensors</a></td><td>g<sub>IJ</sub> = diag( f², −h, −k ) &nbsp;·&nbsp; I, J = 0, …, 15</td></tr>
+<tr id="tensor-4"><td>The 12 internal directions, in the invariant frame &nbsp;·&nbsp; <a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry, 8</a></td><td>k = diag( R<sub>E</sub>², R<sub>S</sub>² I₃, R<sub>C</sub>² I₈ )</td></tr>
+<tr id="tensor-5"><td>Charge</td><td>g<sub>44</sub> = −k<sub>44</sub> = −R<sub>E</sub>²</td></tr>
+<tr id="tensor-6"><td>Not of charge, on their own pages</td><td>f: M₁ &nbsp;·&nbsp; h: M₃ &nbsp;·&nbsp; R<sub>S</sub>: spin, 3 equal entries &nbsp;·&nbsp; R<sub>C</sub>: color, 8 equal entries</td></tr>
+</tbody></table>
+
+<h3 id="components">3.2 The 16 components of charge</h3>
+<table class="obj ob4"><thead><tr><th scope="col">J</th><th scope="col">Direction</th><th scope="col">g<sub>4J</sub> = g<sub>J4</sub></th><th scope="col">Rests on</th></tr></thead><tbody>
+<tr id="component-1"><td class="eq">0</td><td class="eq">c₀t</td><td class="eq">0</td><td><a href="../housekeeping/premises.html#GEOMETRY.RIGHT_ANGLES">Right angles</a></td></tr>
+<tr id="component-2"><td class="eq">1, 2, 3</td><td class="eq">x, y, z</td><td class="eq">0</td><td><a href="../housekeeping/premises.html#GEOMETRY.RIGHT_ANGLES">Right angles</a></td></tr>
+<tr id="component-3"><td class="eq">4</td><td class="eq">θ<sub>E</sub></td><td class="eq">−R<sub>E</sub>² &nbsp;·&nbsp; <strong class="tbd">To be determined</strong></td><td><a href="../housekeeping/premises.html#GEOMETRY.THREE_RADII">Three sizes to measure</a></td></tr>
+<tr id="component-4"><td class="eq">5, 6, 7</td><td class="eq">S₁, S₂, S₃</td><td class="eq">0</td><td><a href="../housekeeping/conjectures.html#CONJECTURE.RIGHT_ANGLES">Conjecture</a></td></tr>
+<tr id="component-5"><td class="eq">8, …, 15</td><td class="eq">C₁, …, C₈</td><td class="eq">0</td><td><a href="../housekeeping/conjectures.html#CONJECTURE.RIGHT_ANGLES">Conjecture</a></td></tr>
+<tr id="component-6"><td>All 16</td><td colspan="3" class="eq">1 with R<sub>E</sub> &nbsp;·&nbsp; 15 equal to 0: 4 by a premise, 11 by a conjecture</td></tr>
+</tbody></table>
+
+<h3 id="gives">3.3 What the tensor gives</h3>
+<table class="obj"><thead><tr><th scope="col">Quantity</th><th scope="col">From k<sub>44</sub> = R<sub>E</sub>²</th></tr></thead><tbody>
+<tr id="gives-1"><td>Inverse</td><td>k<sup>44</sup> = 1/k<sub>44</sub> = 1/R<sub>E</sub>²</td></tr>
+<tr id="gives-2"><td>Length of a step dθ<sub>E</sub></td><td>dℓ<sub>E</sub>² = k<sub>44</sub> dθ<sub>E</sub>² = R<sub>E</sub>² dθ<sub>E</sub>²</td></tr>
+<tr id="gives-3"><td>Length of a full turn</td><td>L<sub>E</sub> = ∫<sub>0</sub><sup>2π</sup> √k<sub>44</sub> dθ<sub>E</sub> = 2πR<sub>E</sub></td></tr>
+<tr id="gives-4"><td>Laplacian</td><td>Δ<sub>E</sub> = k<sup>44</sup> ∂²/∂θ<sub>E</sub>² = R<sub>E</sub><sup>−2</sup> ∂²/∂θ<sub>E</sub>²</td></tr>
+<tr id="gives-5"><td>Curvature</td><td>0</td></tr>
+</tbody></table>
+
+<h2 id="turns">4. The linked third</h2>
+<table class="obj"><thead><tr><th scope="col">Part</th><th scope="col">In math</th></tr></thead><tbody>
+<tr id="turn-0"><td>H &nbsp;·&nbsp; <a href="../lean-proofs/11.1_the_geometry.html#links">The Geometry, 8</a></td><td>H = ⟨h<sub>E</sub>, h<sub>S</sub>⟩ ≅ ℤ₃ × ℤ₃ &nbsp;·&nbsp; |H| = 9</td></tr>
+<tr id="turn-1"><td>h<sub>E</sub> on a point (z, S, U)</td><td>(z, S, U) ↦ (ζz, S, ζU)</td></tr>
+<tr id="turn-2"><td>h<sub>E</sub> on θ<sub>E</sub></td><td>θ<sub>E</sub> ↦ θ<sub>E</sub> + 2π/3</td></tr>
+<tr id="turn-3"><td>Length of that step</td><td>R<sub>E</sub> · 2π/3 = L<sub>E</sub>/3</td></tr>
+<tr id="turn-4"><td>The same point of the Geometry</td><td>(z, S, U) = (ζz, S, ζU)</td></tr>
+<tr id="turn-5"><td>h<sub>S</sub> = (1, diag(ζ, ζ⁻¹), ζI₃) on θ<sub>E</sub></td><td>θ<sub>E</sub> ↦ θ<sub>E</sub></td></tr>
+<tr id="turn-6"><td>All nine, &nbsp; p, r ∈ {−1, 0, 1}</td><td>h<sub>E</sub><sup>p</sup> h<sub>S</sub><sup>r</sup> = (ζ<sup>p</sup>, diag(ζ<sup>r</sup>, ζ<sup>−r</sup>), ζ<sup>p+r</sup> I₃) &nbsp;·&nbsp; θ<sub>E</sub> ↦ θ<sub>E</sub> + 2πp/3</td></tr>
+</tbody></table>
+
+<h2 id="tbd">5. To be determined</h2>
+<table class="obj ob3"><thead><tr><th scope="col">Parameter</th><th scope="col">Unit</th><th scope="col">Value</th></tr></thead><tbody>
+<tr id="tbd-1"><td class="eq">R<sub>E</sub></td><td>m/rad</td><td><strong class="tbd">To be determined</strong></td></tr>
+<tr id="tbd-2"><td class="eq">L<sub>E</sub> = 2πR<sub>E</sub></td><td>m</td><td><strong class="tbd">To be determined</strong> &nbsp;·&nbsp; with R<sub>E</sub></td></tr>
+<tr id="tbd-3"><td>Every value still open in the Geometry</td><td colspan="2"><a href="../lean-proofs/11.1_the_geometry.html#tbd">1.1 &nbsp;·&nbsp; To be determined</a></td></tr>
+</tbody></table>
+</article><div class="trail">Not yet in this format &nbsp;·&nbsp; <a href="charge.html#waves">Allowed wavelengths and frequencies</a> &nbsp;·&nbsp; <a href="charge.html#calibration">From signed rotation to charge</a> &nbsp;·&nbsp; <a href="charge.html#occupation">Granularity and occupation</a> &nbsp;·&nbsp; <a href="charge.html#pair">What cancels in a standing pair?</a> &nbsp;·&nbsp; <a href="charge.html#signs">What does a sign measurement record?</a></div>
+<div class="trail"><a href="premises.html">2.4 &nbsp; Premises and open questions</a> &nbsp;·&nbsp; <a href="../lean-proofs/our-geometry-premises.html">1.6 &nbsp; Our Geometry</a></div>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+<script>
+(function(){
+  if(location.protocol!=='file:') return;
+  const section="internal-spaces", root="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/";
+  if(location.pathname.includes('/docs/'+section+'/')) return;
+  const here=new URL('.',location.href);
+  for(const a of document.querySelectorAll('a[href]')){
+    const u=a.getAttribute('href');
+    if(!u || u.startsWith('#') || u.startsWith('data:') || a.hasAttribute('download')) continue;
+    const site=new URL(u,root+section+'/');
+    if(!site.href.startsWith(root)) continue;
+    const path=site.pathname.split('/').slice(-2).join('/');
+    if(['three-objects/granularity.html','three-objects/collapse.html'].includes(path)){
+      a.href=new URL(path.split('/')[1]+site.hash,here).href;
+    }else a.href=site.href;
+  }
+})();
+</script>
+</body></html>

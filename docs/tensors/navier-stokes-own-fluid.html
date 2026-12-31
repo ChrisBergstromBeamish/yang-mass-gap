@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Own Fluid Stays Smooth: The Proof</title>
+<meta name="description" content="A fluid made of particles that never reach the speed of light stays smooth for all time: the whole proof.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+main{max-width:100%}
+div.dm{text-align:center;overflow-x:auto;padding:7px 1px 10px;margin:6px 0 16px;line-height:1.38;scrollbar-width:thin}
+.dm .katex{display:inline-block;min-width:max-content;vertical-align:middle;font-size:1.05em}
+.dm math[display=block]{margin:0 auto;font-size:1em}
+.katex annotation{display:none}
+mtable[columnalign="left left"] mtd{text-align:left}
+mtable mtd{padding:0.24em 0.38em}
+.dm.box .katex{padding:9px 13px;border:1px solid var(--ink)}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math}
+main p.note{font:17px/25px var(--serif);color:var(--text);margin:10px 0 17px}
+.tbl{margin:8px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.tbl table.obj{margin:3px 0 6px;width:100%}
+.tbl table.obj td:first-child{width:auto}
+.tbl table.obj tr>:last-child{padding-right:2px}
+.tbl table.obj tr>*{min-width:60px}
+.tbl table.obj tr>:first-child{min-width:80px}
+table.obj td math,table.obj th math{font-size:1.06em}
+table.obj tr:last-child td{border-bottom:1px solid var(--line)}
+table.obj td{overflow-wrap:normal}
+table.obj td .katex,table.obj th .katex{display:inline-block;vertical-align:middle}
+.tbl table.obj.review tr>:first-child{min-width:125px;width:25%}
+summary{cursor:pointer;font:600 15px/21px var(--sans);color:var(--link);padding:12px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+details+details{margin-top:-23px}details[open]>summary{color:var(--ink)}
+details .note{font-size:16px}
+.side .related{margin-top:24px}
+.side .related li{font-size:14px;padding:8px 0}
+.side .related .head{color:var(--muted)}
+.anchor{display:block;scroll-margin:20px}
+:target{scroll-margin-top:20px}
+@media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
+@media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
+h2{scroll-margin-top:16px}
+.readerLinks{font:500 14px/23px var(--sans);margin:15px 0 10px;display:flex;gap:5px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.readerLinks a{color:var(--link)}
+table.obj td code,.proof{font:13px/1.55 ui-monospace,'Cascadia Mono',monospace;overflow-wrap:anywhere}
+table.obj td code{color:#254963}
+a.prooflink{color:#254963;text-decoration:underline}
+table.obj td:first-child{max-width:260px}
+.links{padding-left:18px;font-size:16px;line-height:1.45}
+.sources details li{padding-bottom:4px}
+details.src pre{font:13px/1.45 ui-monospace,'Cascadia Mono',monospace;padding:11px 10px 14px;background:#f6f6f4;overflow:auto;max-height:55vh;margin:4px auto 17px;tab-size:2}
+details.src pre span:target{background:#fff2bd}
+details.src .note{font-size:15px}
+div.dm+div.dm{margin-top:-5px}
+@media print{.readerLinks,.sources{display:none}}
+</style>
+<style id="dm-draft">.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style>.tried{border-collapse:collapse;width:100%;font:400 16.5px/23px var(--serif);margin:0 0 20px}.tried th{font:700 13px/17px var(--sans);text-align:left;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 12px 8px 0}.tried td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 12px 10px 0}.tried code{font-size:14px;overflow-wrap:anywhere}.tbl{overflow-x:auto}.eq{font:21px/33px Cambria,"Times New Roman",serif;text-align:center;color:var(--ink);margin:16px 0 20px;overflow-x:auto}.eq sub,.eq sup,main sub,main sup{font-size:.72em;line-height:0;white-space:nowrap}.eq .no{font:14px/20px var(--sans);color:var(--muted);margin-left:14px;white-space:nowrap}main{overflow-wrap:break-word;font-variant-numeric:lining-nums}.tried,.tried th,li::marker{font-variant-numeric:lining-nums}p.eq{overflow-wrap:normal}main p.eq+p{margin-top:0}@media(max-width:600px){.tried{font-size:15px;line-height:21px}.eq{font-size:18px;line-height:29px}}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors" aria-current="true">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping">Housekeeping</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 13"><a class="head" href="maxwell.html">Section 13 · Tensors</a><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.1</span><a href="maxwell.html">Maxwell</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.2</span><a href="navier-stokes.html">Navier–Stokes</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.3</span><a href="schrodinger.html">Schrödinger</a></li><li><span class="n">13.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li><li><span class="n">13.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html">We Couldn’t Solve Navier–Stokes</a></li><li><span class="n">13.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html">How Many Zeros? The Proofs</a></li><li aria-current="page"><span class="n">13.5b</span><span class="t">Our Own Fluid Stays Smooth: The Proof</span></li><li><span class="n">13.5c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html">Eleven Ways In: The Math</a></li><li><span class="n">13.5d</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html">A Top Speed and a Smallest Size</a></li></ol><div class="related"><div class="head">Proof chain</div><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark matter</a></li></ol></div><div class="related"><div class="head">Model</div><ol><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">1.1 · Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">1.2 · Granularity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">1.3 · Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Revised constraints</a></li></ol></div></aside><main>
+<header>
+<p class="tag">Navier–Stokes · Proof</p>
+<h1>Our Own Fluid Stays Smooth: The Proof</h1>
+<p class="lead">We built a fluid out of particles that never reach the speed of light, and this page is the whole proof that it stays smooth for all time.</p>
+</header>
+
+<section>
+<h2 id="proved">What we proved</h2>
+<p>This is our own fluid. It isn’t the official Navier–Stokes equation, and this proof doesn’t answer the official question.</p>
+<p>Start it off smoothly, in all of space or in a box with joined faces, with very few very fast particles. Then it can go on in exactly one way. The population of particles stays smooth for all time, and so do the density, the energy and the flows you read from it. No particle reaches the speed of light, and number, energy and momentum are kept. On a finite region the same holds until something from outside can have arrived. In the box, with fluid everywhere and the particles starting in local equilibrium, the velocity and the pressure stay smooth too.</p>
+<p>What keeps it smooth is the particles. It stays smooth with no friction at all, because particles that never meet just go on in straight lines. We chose a friction that doesn’t spoil that.</p>
+<p>The proof is on paper. Lean, a program that checks proofs, holds only some pieces of it: the number inequalities of the key estimate, the growth lemma, and the step that rules out a last time. Theorem R itself isn’t in Lean.</p>
+</section>
+
+<section>
+<h2 id="idea">The idea in five steps</h2>
+<ol>
+<li>One reader reads no energy flow. At every point with matter there’s exactly one moving reader who reads no energy flowing either way. That reader’s readings set the friction.</li>
+<li>The balances hold. Set up like that, collisions don’t make or lose any number, energy or momentum.</li>
+<li>Collisions can’t pile the particles up. What they send back is at most a fixed number times the largest value that was there. That number doesn’t depend on how fast or how dense the fluid is. This is the key estimate, (5.1).</li>
+<li>So nothing grows without end in a finite time. The population and all its changes have a bound on every finite time.</li>
+<li>There’s no last time. A smooth start always goes on for a short time. If there were a last time, step 4 would give a smooth start just before it, with room to go past it.</li>
+</ol>
+</section>
+
+<section>
+<h2 id="fluid">1. The fluid, and the letters</h2>
+<p>From here on this page is the full proof. This section defines the fluid and its letters. R1 to R6 are the six steps of the proof (2.3), and letters that belong to one step are defined there.</p>
+
+<h3>1.1 The sixteen directions</h3>
+<p>A place is (<i>Ct</i>,&nbsp;<i>x</i>,&nbsp;<i>ξ</i>): time, three directions of space, and twelve internal directions <i>ξ</i>. <i>C</i> is the speed of light. There is no gravity: the clock factor is 1 and the ruler factor is 1 everywhere, and the ruler in space is flat. The internal directions keep one fixed ruler of their own, and their measure <i>dν</i><sub><i>K</i></sub> has total 1. <i>K</i> is the reference reader. <i>K</i> stands still and adds up every balance on this page.</p>
+
+<h3>1.2 A particle</h3>
+<p>Every particle has the same rest energy <i>E</i><sub>0</sub>&nbsp;&gt;&nbsp;0, which in our physics is the energy of a wave in its internal directions. The proof uses only that <i>E</i><sub>0</sub> is one fixed number above 0. With the momentum <i>p</i> in the three directions of space, its energy is <i>e</i> = √(<i>E</i><sub>0</sub><sup>2</sup>&nbsp;+&nbsp;<i>C</i><sup>2</sup>|<i>p</i>|<sup>2</sup>) and its velocity is <i>v</i>&nbsp;=&nbsp;<i>C</i><sup>2</sup><i>p</i>/<i>e</i>. So <i>C</i>|<i>p</i>|&nbsp;&lt;&nbsp;<i>e</i>, and |<i>v</i>|&nbsp;&lt;&nbsp;<i>C</i> at every momentum.</p>
+
+<h3>1.3 The population</h3>
+<p>The fluid is a population <i>g</i>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;<i>p</i>)&nbsp;≥&nbsp;0: the density of particles for each unit of the volume of place <i>d</i><sup>3</sup><i>x</i>, of the volume of momentum <i>d</i><sup>3</sup><i>p</i> and of the internal measure <i>dν</i><sub><i>K</i></sub>. This is a premise of the model. The population is the same at every internal position, and nothing flows along the internal directions: on the sixteen directions a particle’s velocity is (<i>v</i>,&nbsp;0<sub>12</sub>). Write <i>dλ</i>&nbsp;=&nbsp;<i>d</i><sup>3</sup><i>p</i>&nbsp;<i>dν</i><sub><i>K</i></sub>. Since <i>dν</i><sub><i>K</i></sub> has total 1 and <i>g</i> does not depend on <i>ξ</i>, each sum over <i>dλ</i> is the sum over <i>d</i><sup>3</sup><i>p</i>.</p>
+<p>Where the internal directions stand: in the measure, in every sum, and in the path of a particle, where their part is 0<sub>12</sub>. They close on themselves, and <i>g</i> is the same at every place along them. They set one thing: the number <i>E</i><sub>0</sub>. No other line of the proof is changed by them.</p>
+
+<h3>1.4 What K reads at a point</h3>
+<p class="eq"><i>N</i> = ∫ <i>g</i> <i>dλ</i>,&emsp;<i>J</i> = ∫ <i>v</i> <i>g</i> <i>dλ</i>,&emsp;<i>E</i> = ∫ <i>e</i> <i>g</i> <i>dλ</i>,&emsp;<i>F</i> = <i>C</i><sup>2</sup> ∫ <i>p</i> <i>g</i> <i>dλ</i>,&emsp;<i>S</i> = <i>C</i><sup>2</sup> ∫ (<i>p</i>⊗<i>p</i>/<i>e</i>) <i>g</i> <i>dλ</i>.</p>
+<p><i>N</i> is the number density and <i>J</i> the flow of number. <i>E</i> is the energy density and <i>F</i> the energy flow. <i>F</i>/<i>C</i><sup>2</sup> is the density of momentum and <i>S</i> its flow. <i>S</i> is symmetric and never negative: <i>a</i>·<i>Sa</i> = <i>C</i><sup>2</sup> ∫ (<i>a</i>·<i>p</i>)<sup>2</sup>/<i>e</i> <i>g</i> <i>dλ</i> ≥ 0.</p>
+<p>A point with no matter is one where <i>N</i>&nbsp;=&nbsp;0. A continuous <i>g</i>&nbsp;≥&nbsp;0 is then 0 at every momentum at that point, so all readings are 0.</p>
+
+<h3>1.5 A reader who moves</h3>
+<p>Take a reader who moves at the velocity <i>a</i>, |<i>a</i>|&nbsp;&lt;&nbsp;<i>C</i>, and put <i>γ</i><sub><i>a</i></sub> = (1&nbsp;−&nbsp;|<i>a</i>|<sup>2</sup>/<i>C</i><sup>2</sup>)<sup>−1/2</sup>. That reader reads the particle’s energy <i>ε</i><sub><i>a</i></sub>&nbsp;=&nbsp;<i>γ</i><sub><i>a</i></sub>(<i>e</i>&nbsp;−&nbsp;<i>a</i>·<i>p</i>) and a momentum <i>q</i> with <i>ε</i><sub><i>a</i></sub> = √(<i>E</i><sub>0</sub><sup>2</sup>&nbsp;+&nbsp;<i>C</i><sup>2</sup>|<i>q</i>|<sup>2</sup>). Across <i>a</i>, <i>q</i> is <i>p</i>. Along <i>a</i>, <i>q</i> is <i>γ</i><sub><i>a</i></sub>(<i>p</i>&nbsp;−&nbsp;|<i>a</i>|<i>e</i>/<i>C</i><sup>2</sup>). The volumes of momentum obey</p>
+<p class="eq"><i>d</i><sup>3</sup><i>q</i> = (<i>ε</i><sub><i>a</i></sub>/<i>e</i>) <i>d</i><sup>3</sup><i>p</i>,&emsp;and back again&emsp;<i>e</i> = <i>γ</i><sub><i>a</i></sub>(<i>ε</i><sub><i>a</i></sub>&nbsp;+&nbsp;<i>a</i>·<i>q</i>). <span class="no">(1.1)</span></p>
+<p><i>ε</i><sub><i>a</i></sub>/<i>e</i> = <i>γ</i><sub><i>a</i></sub>(1&nbsp;−&nbsp;<i>a</i>·<i>v</i>/<i>C</i><sup>2</sup>) lies between <i>γ</i><sub><i>a</i></sub>(1&nbsp;−&nbsp;|<i>a</i>|/<i>C</i>) &gt; 0 and 2<i>γ</i><sub><i>a</i></sub>.</p>
+<p>This is a choice, and we name it: a moving reader’s readings at one point use that reader’s own moments. A length along the motion then reads 1/<i>γ</i><sub><i>a</i></sub> of its length at rest, and lengths across the motion do not change. The choice acts in four places, all in 1.6 and 1.7: the density <i>n</i>, the rate <i>ν</i>(<i>n</i>), the matching of <i>g</i>*, and the factor <i>ε</i>/<i>e</i>. A moving reader reads one particle, or the particles at one point. No moving reader reads a whole system here.</p>
+<p>Both readers read the same population. Take particles of one velocity <i>v</i> that fill the volume <i>d</i><sup>3</sup><i>x</i><sub><i>a</i></sub> at one moment of reader <i>a</i>. In <i>K</i>’s places and times that moment is <i>dt</i>&nbsp;=&nbsp;<i>a</i>·<i>dx</i>/<i>C</i><sup>2</sup>, and <i>d</i><sup>3</sup><i>x</i>&nbsp;=&nbsp;<i>γ</i><sub><i>a</i></sub>&nbsp;<i>d</i><sup>3</sup><i>x</i><sub><i>a</i></sub>. Followed back to one moment of <i>K</i>, <i>dx</i> becomes (<i>I</i><sub>3</sub>&nbsp;−&nbsp;<i>v</i>⊗<i>a</i>/<i>C</i><sup>2</sup>)<i>dx</i>. So for <i>K</i> they fill <i>γ</i><sub><i>a</i></sub>(1&nbsp;−&nbsp;<i>a</i>·<i>v</i>/<i>C</i><sup>2</sup>) <i>d</i><sup>3</sup><i>x</i><sub><i>a</i></sub> = (<i>ε</i><sub><i>a</i></sub>/<i>e</i>) <i>d</i><sup>3</sup><i>x</i><sub><i>a</i></sub>. <i>dν</i><sub><i>K</i></sub> is the same for both, since <i>a</i> has no part along the internal directions. With (1.1), the volume of place times the volume of momentum is the same for both readers, and so is <i>g</i>, the number of particles for each unit of it.</p>
+
+<h3>1.6 The collisions</h3>
+<p>This is the second premise of the model. At a point with matter let <i>V</i> be the velocity of the one reader, moving below <i>C</i>, who reads no energy flow. With <i>ε</i>&nbsp;=&nbsp;<i>ε</i><sub><i>V</i></sub>, that reader reads the density <i>n</i>&nbsp;=&nbsp;∫&nbsp;(<i>ε</i>/<i>e</i>)&nbsp;<i>g</i>&nbsp;<i>dλ</i> and the energy density <i>w</i>&nbsp;=&nbsp;∫&nbsp;(<i>ε</i><sup>2</sup>/<i>e</i>)&nbsp;<i>g</i>&nbsp;<i>dλ</i>. The local equilibrium is <i>g</i>*&nbsp;=&nbsp;<i>B</i>&nbsp;exp(−<i>ε</i>/<i>θ</i>), with <i>B</i> and <i>θ</i> set so that <i>g</i>* has the same <i>n</i> and the same <i>w</i>. R1, in section 3, shows that <i>V</i>, <i>B</i> and <i>θ</i> exist and are the only ones.</p>
+<p>In that reader’s clock the population at each momentum relaxes toward <i>g</i>*. The rate <i>ν</i>(<i>n</i>) depends on the density <i>n</i> alone and is the same for every momentum. It has three properties, and nothing else about it is used:</p>
+<ul>
+<li>(ν1) 0&nbsp;≤&nbsp;<i>ν</i>(<i>n</i>)&nbsp;≤&nbsp;1/<i>τ</i><sub>0</sub> for one time <i>τ</i><sub>0</sub>&nbsp;&gt;&nbsp;0. If one <i>τ</i><sub>0</sub> serves, so does every smaller one. One is chosen here and kept through the whole proof;</li>
+<li>(ν2) <i>ν</i> is smooth for <i>n</i>&nbsp;&gt;&nbsp;0;</li>
+<li>(ν3) <i>ν</i> and each of its derivatives go to 0 faster than every power of <i>n</i> as <i>n</i> goes to 0.</li>
+</ul>
+<p>By (ν3), <i>ν</i> set to 0 at <i>n</i>&nbsp;=&nbsp;0 is smooth on <i>n</i>&nbsp;≥&nbsp;0 and has all derivatives 0 there.</p>
+<p>One such rate is <i>ν</i>(<i>n</i>)&nbsp;=&nbsp;exp(−<i>n</i><sub><i>c</i></sub>/<i>n</i>)/<i>τ</i><sub>0</sub> with <i>n</i><sub><i>c</i></sub>&nbsp;&gt;&nbsp;0. No friction at all, <i>ν</i>&nbsp;=&nbsp;0, is allowed too. A constant rate above 0 is not, because it does not fade in thin fluid. A rate in proportion to <i>n</i> is not either: it fades too slowly and has no ceiling.</p>
+<p>In form this is a textbook model, the relaxation model of Anderson and Witting (1974). The three properties are ours. Collisions make and destroy no particles, and nothing leaves as light.</p>
+<p>Why this reader? The reader who reads no flow of number is in general a different one. Only with the reader of no energy flow do collisions keep energy and momentum for every population. 4.5 shows what goes wrong with the other one.</p>
+
+<h3>1.7 The equation</h3>
+<p class="eq">∂<sub><i>t</i></sub> <i>g</i> + <i>v</i>·∇<i>g</i> = <i>Q</i>[<i>g</i>],&emsp;<i>Q</i>[<i>g</i>] = <i>G</i> − <i>L</i> <i>g</i>,&emsp;<i>G</i> = (<i>ε</i>/<i>e</i>) <i>ν</i>(<i>n</i>) <i>g</i>*,&emsp;<i>L</i> = (<i>ε</i>/<i>e</i>) <i>ν</i>(<i>n</i>), <span class="no">(1.2)</span></p>
+<p>and <i>Q</i>&nbsp;=&nbsp;<i>G</i>&nbsp;=&nbsp;<i>L</i>&nbsp;=&nbsp;0 at a point where there is no matter. It holds in flat space, with no walls and no outside force.</p>
+<p>In words: each particle moves in a straight line at its own speed, below <i>C</i>. Collisions push the population at each point toward the local equilibrium, at a rate measured by the clock that moves with the fluid there.</p>
+<p>The factor <i>ε</i>/<i>e</i> is the time that the moving reader reads between two points of the particle’s path, for each unit of <i>K</i>’s time. It is <i>γ</i><sub><i>V</i></sub>(1&nbsp;−&nbsp;<i>V</i>·<i>v</i>/<i>C</i><sup>2</sup>), so it depends on the particle. With 1/<i>γ</i><sub><i>V</i></sub> in its place, collisions would in general not keep the number of particles (4.5).</p>
+<p>Where there is no matter <i>g</i> is 0, its smallest value. So its rate of change from place to place is 0 there too, and by (1.2) so is its rate of change in time. Matter can still arrive later. No force acts between separated particles: they act on each other only where they meet.</p>
+
+<h3>1.8 Short letters</h3>
+<p><i>p</i><sub>0</sub>&nbsp;=&nbsp;<i>E</i><sub>0</sub>/<i>C</i>, <i>X</i>&nbsp;=&nbsp;<i>e</i>/<i>E</i><sub>0</sub>&nbsp;≥&nbsp;1, <i>u</i>&nbsp;=&nbsp;<i>p</i>/<i>p</i><sub>0</sub>, so <i>X</i>&nbsp;=&nbsp;√(1&nbsp;+&nbsp;|<i>u</i>|<sup>2</sup>). <i>U</i>&nbsp;=&nbsp;<i>v</i>/<i>C</i>&nbsp;=&nbsp;<i>u</i>/<i>X</i>. <i>b</i>&nbsp;=&nbsp;<i>V</i>/<i>C</i>. <i>y</i>&nbsp;=&nbsp;<i>q</i>/<i>p</i><sub>0</sub> and <i>r</i> = <i>ε</i>/<i>E</i><sub>0</sub> = √(1&nbsp;+&nbsp;|<i>y</i>|<sup>2</sup>), both for the reader <i>V</i>. <i>Θ</i>&nbsp;=&nbsp;<i>θ</i>/<i>E</i><sub>0</sub>. <i>ω</i>&nbsp;=&nbsp;<i>w</i>/<i>E</i><sub>0</sub>. <i>ρ</i>&nbsp;=&nbsp;<i>ε</i>/<i>e</i>&nbsp;=&nbsp;<i>r</i>/<i>X</i>. <i>γ</i> without a letter is the <i>γ</i> of <i>V</i>. In these units, by (1.1),</p>
+<p class="eq"><i>r</i> = <i>γ</i>(<i>X</i>&nbsp;−&nbsp;<i>b</i>·<i>u</i>),&emsp;<i>X</i> = <i>γ</i>(<i>r</i>&nbsp;+&nbsp;<i>b</i>·<i>y</i>),&emsp;so&emsp;<i>X</i> ≤ 2<i>γr</i>. <span class="no">(1.3)</span></p>
+<p>The largest value of a quantity always means its least upper bound. It need not be reached.</p>
+
+<h3>1.9 A start, and a solution</h3>
+<p>An admissible start is a population <i>g</i><sub>in</sub>&nbsp;≥&nbsp;0, smooth in place and momentum. It and each of its derivatives stay bounded, over all places and momenta at once, when multiplied by any power (0, 1, 2 and up) of the size of the momentum. No falling-off is asked at far-away places: a fluid that fills space and a fluid surrounded by empty space are both allowed. On a region <i>D</i>, open and bounded, the same is asked, with the bounds holding on every closed, bounded part of <i>D</i>, each part with numbers of its own.</p>
+<p>A solution on all of flat space, on a time interval, is a <i>g</i>&nbsp;≥&nbsp;0, smooth in time, place and momentum, that obeys (1.2) at every point and begins at the admissible start. The bounds of an admissible start hold for it at every time: for every time <i>T</i> in the interval, each of them has one number that holds from 0 to <i>T</i>. The number may grow with <i>T</i>, and each bound has its own.</p>
+<p>A solution on the part reached from <i>D</i> only (1.10) is the same, with “every point” meaning every point of that part, the start given on <i>D</i>, and the bounds holding on every closed, bounded piece of that part, each piece with numbers of its own. “Exactly one solution” means: one in this class.</p>
+<p>Since <i>X</i><sup><i>k</i></sup> ≤ 2<sup><i>k</i>/2</sup> max(1,&nbsp;|<i>u</i>|<sup><i>k</i></sup>) and |<i>u</i>|&nbsp;≤&nbsp;<i>X</i>, the bounds with powers of |<i>p</i>| are the same as bounds with powers of <i>X</i>.</p>
+
+<h3>1.10 A finite region, and the box</h3>
+<p><i>D</i> is an open, bounded region of flat space. The part reached from <i>D</i> only is every place <i>x</i> in <i>D</i> with every time <i>t</i>&nbsp;≥&nbsp;0 for which <i>Ct</i> is less than the distance from <i>x</i> to the edge of <i>D</i>. What comes in through the edge of <i>D</i> is not covered.</p>
+<p>The box with joined faces has the periods <i>ℓ</i><sub>1</sub>,&nbsp;<i>ℓ</i><sub>2</sub>,&nbsp;<i>ℓ</i><sub>3</sub>&nbsp;&gt;&nbsp;0 along the three directions of space. What leaves through one face comes back in through the opposite face. It is the same as one fluid copied side by side without end, each copy doing the same. So the box is finite and has no edge. An admissible start on the box is an admissible start on all of flat space that repeats with these periods, and a solution on the box is a solution on all of flat space that repeats.</p>
+
+<h3>1.11 The test of conservation</h3>
+<p>Take a bounded region, its surface made of finitely many smooth pieces, and an interval of time. The test asks that what is inside at the end is what was inside at the start, plus what came in through the surface, minus what went out. It is asked of number, energy, momentum and angular momentum. Electric charge and baryon number are each a fixed multiple of the number here, since there is one kind of particle and none is made or destroyed. One reader, <i>K</i>, adds up, at <i>K</i>’s own moments.</p>
+
+<h3>1.12 What is chosen here, and where the proof uses it</h3>
+<table class="tried">
+<thead><tr><th>What is chosen</th><th>Where the proof uses it</th></tr></thead>
+<tbody>
+<tr><td>The fluid is made of particles, as a population over all momenta</td><td>Everywhere</td></tr>
+<tr><td>The population is the same at every internal position</td><td>1.3: each sum over <i>dλ</i> is one over <i>d</i><sup>3</sup><i>p</i></td></tr>
+<tr><td>Nothing flows along the internal directions</td><td>(4.3), and the paths in 6.1 and 7.5</td></tr>
+<tr><td>The population is smooth and its change is fixed in advance. Single collisions are not followed</td><td>Everywhere</td></tr>
+<tr><td>The population is not derived from the joint wave of all the particles, the one wave that describes them together in our physics</td><td>The equation is where the proof begins. How to get from that wave to the population is open</td></tr>
+<tr><td>No gravity: clock factor 1, ruler factor 1, flat ruler</td><td>Straight paths in 6.1, 7.2, 7.5</td></tr>
+<tr><td>Relaxation friction, with a rate that has (ν1), (ν2) and (ν3)</td><td>(4.1) from the match of <i>g</i>*. R3 from its form. (ν1) in (4.2), (6.1), 7.2 and 7.3. (ν2) in 6.5 to 6.7. (ν3) in 6.6 and 6.7</td></tr>
+<tr><td>Collisions keep the number, and no light leaves</td><td>ℛ<sub>1</sub>&nbsp;=&nbsp;0 in (4.1): the number is kept. ℛ<sub><i>e</i></sub>&nbsp;=&nbsp;0 in (4.1): nothing leaves as light</td></tr>
+<tr><td>One kind of particle, no walls, no outside force</td><td>The left side of (1.2)</td></tr>
+<tr><td>A moving reader’s readings at one point use that reader’s own moments</td><td>(1.1), so all of section 3, and the factor <i>ε</i>/<i>e</i></td></tr>
+<tr><td>No force between separated particles</td><td><i>Q</i> at a point uses that point only: 7.5, 7.9, 8.2, 8.3</td></tr>
+<tr><td>The start falls off faster than every power of the momentum</td><td>(6.2), and every order of R4 and R5</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2 id="theorem">2. What is proved</h2>
+<h3>2.1 Theorem R</h3>
+<p>For every rate with the three properties of 1.6:</p>
+<ol>
+<li>On all of flat space. For every admissible start there is exactly one solution. It exists for all time. Every particle’s speed stays below <i>C</i>. The test of conservation passes for every bounded region of 1.11 and every interval.</li>
+<li>On a finite region <i>D</i>. For every start admissible on <i>D</i> there is exactly one solution on the part reached from <i>D</i> only. There every particle’s speed stays below <i>C</i>, and the test passes for every region of 1.11 and every interval inside that part. At a place <i>x</i> this covers the times <i>t</i> for which <i>Ct</i> is less than the distance from <i>x</i> to the edge of <i>D</i>.</li>
+<li>On a box with joined faces. For every admissible start on the box there is exactly one solution on the box. It exists for all time, and every particle’s speed stays below <i>C</i>. The test passes for number, energy and momentum for every region of 1.11 in the box and every interval, and for angular momentum for regions inside one copy of the box, with the faces taken as part of the surface. For a region that goes round the box the last one fails in general (8.3).</li>
+</ol>
+<p>Form 1 is about a space without end. Form 2 is on a finite region, and lasts at each place until something from outside <i>D</i> can have reached it. After that the start on <i>D</i> need not fix what happens there any longer, and the theorem says nothing. Form 3 is finite and lasts for all time.</p>
+
+<h3>2.2 What is smooth</h3>
+<p>The population is smooth, and so are the readings <i>N</i>, <i>E</i>, <i>F</i> and <i>S</i> made from it. The fluid’s velocity <i>V</i> exists only where there is matter, and it need not be smooth where fluid meets empty space. Section 9 gives the case where there is fluid everywhere: there the velocity and the pressure are smooth as well.</p>
+
+<h3>2.3 The chain</h3>
+<ul>
+<li>R1, one reader and one equilibrium, gives R2, the test of conservation.</li>
+<li>R1 gives R3, the key estimate, and R3 gives R4, bounds on every finite interval.</li>
+<li>The estimates of R4 give R5: a solution for a short time, only one, and how far anything reaches.</li>
+<li>R4 and R5 give R6, no last time, and with R2 the theorem.</li>
+</ul>
+</section>
+<section>
+<h2 id="r1">3. R1: one reader who reads no energy flow, and one equilibrium</h2>
+<p>At one point with matter let <i>g</i>&nbsp;≥&nbsp;0 be measurable in <i>p</i>, with 0&nbsp;&lt;&nbsp;<i>N</i> and <i>E</i> finite. Nothing else is asked. Since |<i>v</i>|&nbsp;&lt;&nbsp;<i>C</i> and <i>C</i>|<i>p</i>|&nbsp;&lt;&nbsp;<i>e</i>, all readings are finite, and |<i>F</i>|&nbsp;&lt;&nbsp;<i>CE</i>.</p>
+
+<h3>3.1 The condition</h3>
+<p>For |<i>a</i>|&nbsp;&lt;&nbsp;<i>C</i> put <i>h</i>(<i>a</i>) = <i>E</i> − <i>a</i>·<i>F</i>/<i>C</i><sup>2</sup> = ∫ <i>e</i>(1&nbsp;−&nbsp;<i>a</i>·<i>v</i>/<i>C</i><sup>2</sup>) <i>g</i> <i>dλ</i>. The energy flow that reader <i>a</i> reads is <i>C</i><sup>2</sup>&nbsp;∫&nbsp;<i>q</i>&nbsp;(<i>ε</i><sub><i>a</i></sub>/<i>e</i>)&nbsp;<i>g</i>&nbsp;<i>dλ</i>. By (1.1) it is <i>γ</i><sub><i>a</i></sub>(<i>F</i>&nbsp;−&nbsp;<i>Sa</i>) across <i>a</i>, and <i>γ</i><sub><i>a</i></sub><sup>2</sup>[(<i>F</i>&nbsp;−&nbsp;<i>Sa</i>) − <i>h</i>(<i>a</i>)<i>a</i>] along <i>a</i>. So it is 0 exactly when</p>
+<p class="eq"><i>F</i> − <i>Sa</i> = <i>h</i>(<i>a</i>) <i>a</i>. <span class="no">(3.1)</span></p>
+
+<h3>3.2 There is one</h3>
+<p>The energy density that reader <i>a</i> reads is</p>
+<p class="eq"><i>W</i>(<i>a</i>) = ∫ (<i>ε</i><sub><i>a</i></sub><sup>2</sup>/<i>e</i>) <i>g</i> <i>dλ</i> = <i>γ</i><sub><i>a</i></sub><sup>2</sup> (<i>E</i>&nbsp;−&nbsp;2<i>a</i>·<i>F</i>/<i>C</i><sup>2</sup>&nbsp;+&nbsp;<i>a</i>·<i>Sa</i>/<i>C</i><sup>2</sup>) = <i>γ</i><sub><i>a</i></sub><sup>2</sup> ∫ <i>e</i>(1&nbsp;−&nbsp;<i>a</i>·<i>v</i>/<i>C</i><sup>2</sup>)<sup>2</sup> <i>g</i> <i>dλ</i>. <span class="no">(3.2)</span></p>
+<p>By Cauchy and Schwarz <i>h</i>(<i>a</i>)<sup>2</sup>&nbsp;≤&nbsp;<i>E</i>&nbsp;·&nbsp;<i>W</i>(<i>a</i>)/<i>γ</i><sub><i>a</i></sub><sup>2</sup>. And <i>h</i>(<i>a</i>)&nbsp;≥&nbsp;<i>E</i>&nbsp;−&nbsp;|<i>F</i>|/<i>C</i>&nbsp;&gt;&nbsp;0. So <i>W</i>(<i>a</i>) ≥ <i>γ</i><sub><i>a</i></sub><sup>2</sup>(<i>E</i>&nbsp;−&nbsp;|<i>F</i>|/<i>C</i>)<sup>2</sup>/<i>E</i>, which grows without end as |<i>a</i>|&nbsp;→&nbsp;<i>C</i>. <i>W</i> is continuous, so it has a smallest value at some <i>V</i> with |<i>V</i>|&nbsp;&lt;&nbsp;<i>C</i>. There the gradient of (1&nbsp;−&nbsp;|<i>a</i>|<sup>2</sup>/<i>C</i><sup>2</sup>)<i>W</i>(<i>a</i>) = <i>E</i> − 2<i>a</i>·<i>F</i>/<i>C</i><sup>2</sup> + <i>a</i>·<i>Sa</i>/<i>C</i><sup>2</sup> gives <i>SV</i>&nbsp;−&nbsp;<i>F</i>&nbsp;+&nbsp;<i>W</i>(<i>V</i>)<i>V</i>&nbsp;=&nbsp;0. Put that into (3.2): (1&nbsp;−&nbsp;|<i>V</i>|<sup>2</sup>/<i>C</i><sup>2</sup>)<i>W</i>(<i>V</i>) = <i>h</i>(<i>V</i>) − |<i>V</i>|<sup>2</sup><i>W</i>(<i>V</i>)/<i>C</i><sup>2</sup>, so <i>W</i>(<i>V</i>)&nbsp;=&nbsp;<i>h</i>(<i>V</i>). This is (3.1) at <i>a</i>&nbsp;=&nbsp;<i>V</i>.</p>
+
+<h3>3.3 There is only one</h3>
+<p>Let <i>V</i> be any solution of (3.1) and <i>w</i>&nbsp;=&nbsp;<i>h</i>(<i>V</i>). As in 3.2, <i>W</i>(<i>V</i>)&nbsp;=&nbsp;<i>w</i>&nbsp;&gt;&nbsp;0. Multiplying out, with <i>SV</i>&nbsp;=&nbsp;<i>F</i>&nbsp;−&nbsp;<i>wV</i> and <i>V</i>·<i>F</i>&nbsp;=&nbsp;<i>C</i><sup>2</sup>(<i>E</i>&nbsp;−&nbsp;<i>w</i>),</p>
+<p class="eq">(1&nbsp;−&nbsp;|<i>a</i>|<sup>2</sup>/<i>C</i><sup>2</sup>)(<i>W</i>(<i>a</i>) − <i>w</i>) = (<i>a</i>&nbsp;−&nbsp;<i>V</i>)·(<i>S</i>&nbsp;+&nbsp;<i>w</i>)(<i>a</i>&nbsp;−&nbsp;<i>V</i>)/<i>C</i><sup>2</sup>&emsp;for every&nbsp;|<i>a</i>| &lt; <i>C</i>. <span class="no">(3.3)</span></p>
+<p><i>S</i>&nbsp;+&nbsp;<i>w</i> is positive, so <i>W</i>(<i>a</i>)&nbsp;&gt;&nbsp;<i>w</i> for <i>a</i>&nbsp;≠&nbsp;<i>V</i>. Every solution of (3.1) is therefore the one place where <i>W</i> is smallest. There is one.</p>
+
+<h3>3.4 Sizes</h3>
+<p><i>n</i> = ∫ (<i>ε</i>/<i>e</i>) <i>g</i> <i>dλ</i> = <i>γ</i>(<i>N</i>&nbsp;−&nbsp;<i>V</i>·<i>J</i>/<i>C</i><sup>2</sup>) &gt; 0 and <i>w</i>&nbsp;=&nbsp;<i>W</i>(<i>V</i>)&nbsp;=&nbsp;<i>E</i>&nbsp;−&nbsp;<i>V</i>·<i>F</i>/<i>C</i><sup>2</sup>. From <i>h</i>(<i>V</i>)<sup>2</sup>&nbsp;≤&nbsp;<i>E</i>&nbsp;<i>w</i>/<i>γ</i><sup>2</sup>,</p>
+<p class="eq"><i>γ</i><sup>2</sup> <i>w</i> ≤ <i>E</i>. <span class="no">(3.4)</span></p>
+<p>And <i>w</i> − <i>nE</i><sub>0</sub> = ∫ (<i>ε</i>&nbsp;−&nbsp;<i>E</i><sub>0</sub>)(<i>ε</i>/<i>e</i>) <i>g</i> <i>dλ</i> &gt; 0, since <i>ε</i>&nbsp;=&nbsp;<i>E</i><sub>0</sub> at one momentum only and <i>g</i> is a density with <i>N</i>&nbsp;&gt;&nbsp;0. So 0&nbsp;&lt;&nbsp;<i>nE</i><sub>0</sub>&nbsp;&lt;&nbsp;<i>w</i>.</p>
+
+<h3>3.5 The equilibrium in the moving reader’s momentum</h3>
+<p>Write <i>ĝ</i>(<i>y</i>) for <i>g</i> at the momentum <i>p</i> that belongs to <i>y</i>. By (1.1), with <i>d</i><sup>3</sup><i>y</i> the volume of <i>y</i>,</p>
+<p class="eq"><i>n</i> = <i>p</i><sub>0</sub><sup>3</sup> ∫ <i>ĝ</i> <i>d</i><sup>3</sup><i>y</i>,&emsp;<i>ω</i> = <i>p</i><sub>0</sub><sup>3</sup> ∫ <i>r</i> <i>ĝ</i> <i>d</i><sup>3</sup><i>y</i>,&emsp;∫ <i>y</i> <i>ĝ</i> <i>d</i><sup>3</sup><i>y</i> = 0. <span class="no">(3.5)</span></p>
+<p>The last is (3.1). For <i>Θ</i>&nbsp;&gt;&nbsp;0 let</p>
+<p class="eq"><i>s</i> = (<i>r</i>&nbsp;−&nbsp;1)/<i>Θ</i>,&emsp;<i>Z</i>(<i>Θ</i>) = ∫ <i>e</i><sup>−<i>s</i></sup> <i>d</i><sup>3</sup><i>y</i>,&emsp;⟨<i>f</i>⟩ = <i>Z</i><sup>−1</sup> ∫ <i>f</i> <i>e</i><sup>−<i>s</i></sup> <i>d</i><sup>3</sup><i>y</i>,&emsp;<i>μ</i>(<i>Θ</i>) = ⟨<i>r</i>⟩. <span class="no">(3.6)</span></p>
+<p>In <i>e</i><sup>−<i>s</i></sup> the letter <i>e</i> is the number 2.718…, not the energy. So it is in every power of <i>e</i> below, and where <i>e</i> stands as a plain factor in 5.3, 5.4 and 6.3. <i>g</i>*&nbsp;=&nbsp;<i>B</i>&nbsp;<i>e</i><sup>−<i>ε</i>/<i>θ</i></sup> has the density <i>n</i> and the energy density <i>w</i> exactly when</p>
+<p class="eq"><i>g</i>* = (<i>n</i>/(<i>p</i><sub>0</sub><sup>3</sup><i>Z</i>(<i>Θ</i>))) <i>e</i><sup>−<i>s</i></sup>&emsp;and&emsp;<i>μ</i>(<i>Θ</i>) = <i>ω</i>/<i>n</i>. <span class="no">(3.7)</span></p>
+
+<h3>3.6 Two facts on <i>μ</i>, for every <i>Θ</i>&nbsp;&gt;&nbsp;0</h3>
+<p>The divergence of <i>y</i>&nbsp;<i>e</i><sup>−<i>s</i></sup> is (3&nbsp;−&nbsp;|<i>y</i>|<sup>2</sup>/(<i>Θr</i>))&nbsp;<i>e</i><sup>−<i>s</i></sup>, and |<i>y</i>|<sup>2</sup>/<i>r</i>&nbsp;=&nbsp;<i>r</i>&nbsp;−&nbsp;1/<i>r</i>. Its sum over all <i>y</i> is 0, since the surface term dies off. So</p>
+<p class="eq">⟨<i>r</i> − 1/<i>r</i>⟩ = 3<i>Θ</i>. <span class="no">(3.8)</span></p>
+<p>As <i>r</i> − 1 ≤ <i>r</i> − 1/<i>r</i> = (<i>r</i>&nbsp;−&nbsp;1)(1&nbsp;+&nbsp;1/<i>r</i>) ≤ 2(<i>r</i>&nbsp;−&nbsp;1):</p>
+<p class="eq">(3/2)<i>Θ</i> ≤ <i>μ</i> − 1 ≤ 3<i>Θ</i>,&emsp;and&emsp;<i>μ</i> = 3<i>Θ</i> + ⟨1/<i>r</i>⟩ &gt; 3<i>Θ</i>. <span class="no">(3.9)</span></p>
+<p>Changing <i>Θ</i> changes ⟨<i>f</i>⟩ at the rate (⟨<i>fr</i>⟩&nbsp;−&nbsp;⟨<i>f</i>⟩⟨<i>r</i>⟩)/<i>Θ</i><sup>2</sup>, for <i>f</i> that does not depend on <i>Θ</i>. With <i>f</i>&nbsp;=&nbsp;<i>r</i>&nbsp;−&nbsp;1/<i>r</i>, (3.8) gives 3<i>Θ</i><sup>2</sup>&nbsp;=&nbsp;⟨<i>fr</i>⟩&nbsp;−&nbsp;⟨<i>f</i>⟩⟨<i>r</i>⟩. For two values <i>r</i>,&nbsp;<i>r</i>′&nbsp;≥&nbsp;1, (<i>r</i>&nbsp;−&nbsp;<i>r</i>′)(<i>f</i>&nbsp;−&nbsp;<i>f</i>′) = (<i>r</i>&nbsp;−&nbsp;<i>r</i>′)<sup>2</sup>(1 + 1/(<i>rr</i>′)) lies between (<i>r</i>&nbsp;−&nbsp;<i>r</i>′)<sup>2</sup> and 2(<i>r</i>&nbsp;−&nbsp;<i>r</i>′)<sup>2</sup>. Half its sum over two copies of the average is ⟨<i>fr</i>⟩&nbsp;−&nbsp;⟨<i>f</i>⟩⟨<i>r</i>⟩. So ⟨<i>r</i><sup>2</sup>⟩ − ⟨<i>r</i>⟩<sup>2</sup> ≤ 3<i>Θ</i><sup>2</sup> ≤ 2(⟨<i>r</i><sup>2</sup>⟩&nbsp;−&nbsp;⟨<i>r</i>⟩<sup>2</sup>), and since <i>dμ</i>/<i>dΘ</i> = (⟨<i>r</i><sup>2</sup>⟩&nbsp;−&nbsp;⟨<i>r</i>⟩<sup>2</sup>)/<i>Θ</i><sup>2</sup>,</p>
+<p class="eq">3/2 ≤ <i>dμ</i>/<i>dΘ</i> ≤ 3&emsp;for every&nbsp;<i>Θ</i> &gt; 0. <span class="no">(3.10)</span></p>
+
+<h3>3.7 Exactly one equilibrium</h3>
+<p>By (3.9) <i>μ</i>&nbsp;→&nbsp;1 as <i>Θ</i>&nbsp;→&nbsp;0 and <i>μ</i>&nbsp;→&nbsp;∞ as <i>Θ</i>&nbsp;→&nbsp;∞, and by (3.10) it grows. So <i>μ</i> takes each value in (1,&nbsp;∞) once. <i>ω</i>/<i>n</i>&nbsp;&gt;&nbsp;1 by 3.4. So <i>Θ</i> and <i>B</i> are fixed, and there is one pair.</p>
+
+<h3>3.8 Smooth</h3>
+<p>The equation <i>Sa</i>&nbsp;−&nbsp;<i>F</i>&nbsp;+&nbsp;<i>W</i>(<i>a</i>)<i>a</i>&nbsp;=&nbsp;0 has at <i>a</i>&nbsp;=&nbsp;<i>V</i> the derivative <i>S</i>&nbsp;+&nbsp;<i>w</i>, because the gradient of <i>W</i> is 0 there. <i>S</i>&nbsp;+&nbsp;<i>w</i> can be inverted. So <i>V</i> depends smoothly on the readings near every matter reading, and with it <i>n</i>, <i>w</i>, <i>Θ</i> (by (3.10)) and <i>B</i>. Nothing is said here about points with no matter.</p>
+<p>R1 is proved.</p>
+</section>
+
+<section>
+<h2 id="r2">4. R2: the test of conservation</h2>
+<h3>4.1 At a point</h3>
+<p>For <i>φ</i>&nbsp;=&nbsp;1, <i>e</i> or <i>p</i> let ℛ<sub><i>φ</i></sub>&nbsp;=&nbsp;∫&nbsp;<i>φ</i>&nbsp;<i>Q</i>&nbsp;<i>dλ</i>. At a point with no matter <i>Q</i>&nbsp;=&nbsp;0, set before anything else. At a point with matter, in the moving reader’s momentum, by (1.1),</p>
+<p class="eq">ℛ<sub><i>φ</i></sub> = <i>ν</i>(<i>n</i>) ∫ <i>φ</i> (<i>ĝ</i>*&nbsp;−&nbsp;<i>ĝ</i>) <i>d</i><sup>3</sup><i>q</i>.</p>
+<p><i>ĝ</i>* and <i>ĝ</i> have the same sum, the same sum with <i>ε</i>, and the same sum with <i>q</i>: for <i>ĝ</i>* the last is 0 because it is even in <i>q</i>, for <i>ĝ</i> it is 0 by (3.5). 1, <i>e</i>&nbsp;=&nbsp;<i>γ</i>(<i>ε</i>&nbsp;+&nbsp;<i>V</i>·<i>q</i>) and <i>p</i>, whose parts are <i>q</i> across <i>V</i> and <i>γ</i>(<i>q</i>&nbsp;+&nbsp;|<i>V</i>|<i>ε</i>/<i>C</i><sup>2</sup>) along <i>V</i>, are each made of 1, <i>ε</i> and <i>q</i> with factors that do not depend on <i>q</i>. So at every point with matter, whatever <i>ν</i>(<i>n</i>) is, 0 included,</p>
+<p class="eq">∫ (<i>ĝ</i>*&nbsp;−&nbsp;<i>ĝ</i>) <i>d</i><sup>3</sup><i>q</i> = 0,&emsp;∫ <i>e</i> (<i>ĝ</i>*&nbsp;−&nbsp;<i>ĝ</i>) <i>d</i><sup>3</sup><i>q</i> = 0,&emsp;∫ <i>p</i> (<i>ĝ</i>*&nbsp;−&nbsp;<i>ĝ</i>) <i>d</i><sup>3</sup><i>q</i> = 0, <span class="no">(4.0)</span></p>
+<p>and with them</p>
+<p class="eq">ℛ<sub>1</sub> = 0,&emsp;ℛ<sub><i>e</i></sub> = 0,&emsp;ℛ<sub><i>p</i></sub> = 0&emsp;at every point. <span class="no">(4.1)</span></p>
+
+<h3>4.2 The size of the collision term</h3>
+<p>At a point with matter ∫ <i>e</i> (<i>ε</i>/<i>e</i>) <i>g</i> <i>dλ</i> = ∫ <i>ε</i> <i>g</i> <i>dλ</i> = <i>γ</i>(<i>E</i>&nbsp;−&nbsp;<i>V</i>·<i>F</i>/<i>C</i><sup>2</sup>) = <i>γw</i>. By the second equation of (4.0) the same holds for <i>g</i>*, also where <i>ν</i>(<i>n</i>)&nbsp;=&nbsp;0. So by (3.4)</p>
+<p class="eq">∫ <i>e</i> |<i>Q</i>| <i>dλ</i> ≤ 2<i>ν</i>(<i>n</i>)<i>γw</i> ≤ 2<i>E</i>/<i>τ</i><sub>0</sub>. <span class="no">(4.2)</span></p>
+
+<h3>4.3 The balances at a point</h3>
+<p>Let <i>g</i> be a solution. On a closed, bounded piece of its domain the bounds of 1.9 give, for one <i>k</i>&nbsp;&gt;&nbsp;4, <i>g</i>&nbsp;≤&nbsp;<i>M</i>&nbsp;<i>X</i><sup>−<i>k</i></sup> and |∇<i>g</i>|&nbsp;≤&nbsp;<i>M</i>&nbsp;<i>X</i><sup>−<i>k</i></sup>, and ∫&nbsp;<i>e</i>&nbsp;<i>X</i><sup>−<i>k</i></sup>&nbsp;<i>dλ</i> is finite. So the readings may be differentiated in place under the sum. By (1.2) and (4.2) ∫&nbsp;<i>e</i>|∂<sub><i>t</i></sub>&nbsp;<i>g</i>|&nbsp;<i>dλ</i> is bounded there too, so sums over time and momentum may change places. Adding up (1.2) with <i>φ</i>&nbsp;=&nbsp;1,&nbsp;<i>e</i>,&nbsp;<i>p</i>, and using that the velocity along the internal directions is 0,</p>
+<p class="eq">∂<sub><i>t</i></sub> <i>N</i> + ∇·<i>J</i> = 0,&emsp;∂<sub><i>t</i></sub> <i>E</i> + ∇·<i>F</i> = 0,&emsp;∂<sub><i>t</i></sub>(<i>F</i>/<i>C</i><sup>2</sup>) + ∇·<i>S</i> = 0. <span class="no">(4.3)</span></p>
+
+<h3>4.4 Regions and intervals</h3>
+<p>Let 𝒜 be a bounded region whose surface is made of finitely many smooth pieces with outward direction 𝐧, and let it and its surface stay in the domain from <i>t</i><sub>1</sub> to <i>t</i><sub>2</sub>. Take <i>φ</i>&nbsp;=&nbsp;1, <i>e</i>, <i>p</i> or (<i>x</i>&nbsp;−&nbsp;<i>O</i>)×<i>p</i> with a fixed point <i>O</i>. Along a particle’s path none of the four changes; for the last, <i>v</i>×<i>p</i>&nbsp;=&nbsp;0. So (1.2) times <i>φ</i>, added up over momentum, region and time, gives</p>
+<p class="eq">[inside at <i>t</i><sub>2</sub>] − [inside at <i>t</i><sub>1</sub>] + [what went out through the surface, less what came in] = ∫∫ ℛ<sub><i>φ</i></sub> <i>d</i><sup>3</sup><i>x</i> <i>dt</i>, <span class="no">(4.4)</span></p>
+<p>with ℛ for the last <i>φ</i> equal to (<i>x</i>&nbsp;−&nbsp;<i>O</i>)×ℛ<sub><i>p</i></sub>. The right side is 0 by (4.1). This is the test of 1.11, with number, momentum and angular momentum beside energy. One reader, <i>K</i>, adds up, at <i>K</i>’s own moments.</p>
+
+<h3>4.5 It can fail</h3>
+<p>Three changes to the friction make the test fail. First, keep <i>B</i> and <i>V</i> and raise <i>θ</i> by one part in a thousand in <i>g</i>*, where <i>ν</i>(<i>n</i>)&nbsp;&gt;&nbsp;0. Then <i>g</i>* is larger at every momentum, and ℛ<sub>1</sub>&nbsp;&gt;&nbsp;0 and ℛ<sub><i>e</i></sub>&nbsp;&gt;&nbsp;0: the fluid gains number and energy with nothing coming in. The other two, where the rate is above 0:</p>
+<ul>
+<li>The wrong reader. Let <i>V</i>′&nbsp;≠&nbsp;<i>V</i> be the reader who reads no flow of number, and match <i>g</i>* to the <i>n</i> and <i>w</i> that <i>V</i>′ reads. The sums of 1 and of that reader’s energy still agree. The sum of that reader’s momentum is 0 for <i>g</i>* and, by 3.3, not 0 for <i>g</i>. So momentum is not kept.</li>
+<li>The wrong factor. Put 1/<i>γ</i> in place of <i>ε</i>/<i>e</i>. The sum of <i>g</i>* over <i>d</i><sup>3</sup><i>p</i> is <i>γn</i>, since <i>e</i>/<i>ε</i> = <i>γ</i>(1&nbsp;+&nbsp;<i>V</i>·<i>q</i>/<i>ε</i>) and the second term adds up to 0. So ℛ<sub>1</sub> = <i>ν</i>(<i>n</i>)(<i>n</i>&nbsp;−&nbsp;<i>N</i>/<i>γ</i>). This is not 0 in general, and it can have either sign.</li>
+</ul>
+
+<h3>4.6 What this does not show</h3>
+<p>The friction keeps energy and momentum at each point in the sum over the population. It does not follow single collisions, so nothing is shown here about each collision by itself.</p>
+<p>R2 is proved for every solution, on whichever of the three domains it is given. For the box, 8.3 says what a region is there.</p>
+</section>
+
+<section>
+<h2 id="r3">5. R3: the return term is bounded by the population</h2>
+<p>This is the key estimate. Let <i>k</i>&nbsp;&gt;&nbsp;4 be real. At a point with matter let <i>g</i>&nbsp;≥&nbsp;0 be measurable and let <i>P</i> be the largest value of <i>X</i><sup><i>k</i></sup>&nbsp;<i>g</i> over all momenta there, <i>P</i> finite. Then at every momentum</p>
+<p class="eq"><i>X</i><sup><i>k</i></sup> (<i>ε</i>/<i>e</i>) <i>g</i>* ≤ <i>C</i><sub><i>k</i></sub> <i>P</i>,&emsp;<i>C</i><sub><i>k</i></sub> = 8<sup><i>k</i>−1</sup> <i>k</i><sup><i>k</i></sup> <i>e</i><sup>2−<i>k</i></sup> (<i>k</i>&nbsp;−&nbsp;1)/(<i>k</i>&nbsp;−&nbsp;4). <span class="no">(5.1)</span></p>
+<p><i>C</i><sub><i>k</i></sub> depends on <i>k</i> alone. With (ν1), <i>X</i><sup><i>k</i></sup>&nbsp;<i>G</i>&nbsp;≤&nbsp;<i>C</i><sub><i>k</i></sub>&nbsp;<i>P</i>/<i>τ</i><sub>0</sub>. At a point with no matter both sides are 0.</p>
+
+<h3>5.1 R1 applies</h3>
+<p><i>E</i> ≤ <i>E</i><sub>0</sub> <i>P</i> ∫ <i>X</i><sup>1−<i>k</i></sup> <i>dλ</i> ≤ <i>E</i><sub>0</sub> <i>K</i><sub><i>k</i></sub> <i>P</i>, where</p>
+<p class="eq"><i>K</i><sub><i>k</i></sub> = 4<i>πp</i><sub>0</sub><sup>3</sup> (1/3 + 1/(<i>k</i>&nbsp;−&nbsp;4)): <span class="no">(5.2)</span></p>
+<p>|<i>u</i>|<sup>2</sup> on |<i>u</i>|&nbsp;≤&nbsp;1 and |<i>u</i>|<sup>3−<i>k</i></sup> beyond bound the integrand.</p>
+
+<h3>5.2 What is known of <i>ĝ</i></h3>
+<p>Let <i>m</i>&nbsp;=&nbsp;<i>n</i>/<i>p</i><sub>0</sub><sup>3</sup> and <i>μ</i>&nbsp;=&nbsp;<i>ω</i>/<i>n</i>. By (3.5) and <i>X</i>&nbsp;=&nbsp;<i>γ</i>(<i>r</i>&nbsp;+&nbsp;<i>b</i>·<i>y</i>),</p>
+<p class="eq">∫ <i>ĝ</i> <i>d</i><sup>3</sup><i>y</i> = <i>m</i>,&emsp;∫ <i>X</i> <i>ĝ</i> <i>d</i><sup>3</sup><i>y</i> = <i>γ</i> <i>m</i> <i>μ</i>,&emsp;<i>X</i><sup><i>k</i></sup> <i>ĝ</i> ≤ <i>P</i>. <span class="no">(5.3)</span></p>
+<p>The second holds because ∫&nbsp;<i>yĝ</i>&nbsp;<i>d</i><sup>3</sup><i>y</i>&nbsp;=&nbsp;0; that is where the choice of the reader enters. By (3.5) and (3.9) the mean of 1&nbsp;+&nbsp;<i>s</i> over the population is</p>
+<p class="eq"><i>m</i><sup>−1</sup> ∫ (1&nbsp;+&nbsp;<i>s</i>) <i>ĝ</i> <i>d</i><sup>3</sup><i>y</i> = 1 + (<i>μ</i>&nbsp;−&nbsp;1)/<i>Θ</i> ≤ 4. <span class="no">(5.4)</span></p>
+
+<h3>5.3 A volume</h3>
+<p>For <i>β</i>&nbsp;≥&nbsp;1, 1&nbsp;+&nbsp;<i>s</i>&nbsp;≤&nbsp;<i>β</i> means <i>r</i>&nbsp;−&nbsp;1&nbsp;≤&nbsp;<i>Θ</i>(<i>β</i>&nbsp;−&nbsp;1), hence |<i>y</i>|<sup>2</sup> = (<i>r</i>&nbsp;−&nbsp;1)(<i>r</i>&nbsp;+&nbsp;1) ≤ <i>β</i><sup>2</sup><i>Θ</i>(2&nbsp;+&nbsp;<i>Θ</i>). So the volume of {1&nbsp;+&nbsp;<i>s</i>&nbsp;≤&nbsp;<i>β</i>} is at most <i>β</i><sup>3</sup><i>W</i><sub>1</sub>, with <i>W</i><sub>1</sub> = (4<i>π</i>/3)(<i>Θ</i>(2&nbsp;+&nbsp;<i>Θ</i>))<sup>3/2</sup>, and for <i>β</i>&nbsp;=&nbsp;2 the ball of volume <i>W</i><sub>1</sub> is {<i>s</i>&nbsp;≤&nbsp;1}. Two things follow. First <i>Z</i>&nbsp;≥&nbsp;<i>e</i><sup>−1</sup><i>W</i><sub>1</sub>. Second, writing (1&nbsp;+&nbsp;<i>s</i>)<sup>1−<i>k</i></sup> = (<i>k</i>&nbsp;−&nbsp;1)∫<sub>1+<i>s</i></sub><sup>∞</sup> <i>β</i><sup>−<i>k</i></sup> <i>dβ</i> and changing the order,</p>
+<p class="eq">∫ (1&nbsp;+&nbsp;<i>s</i>)<sup>1−<i>k</i></sup> <i>d</i><sup>3</sup><i>y</i> ≤ (<i>k</i>&nbsp;−&nbsp;1) <i>W</i><sub>1</sub> ∫<sub>1</sub><sup>∞</sup> <i>β</i><sup>3−<i>k</i></sup> <i>dβ</i> = <i>W</i><sub>1</sub>(<i>k</i>&nbsp;−&nbsp;1)/(<i>k</i>&nbsp;−&nbsp;4) ≤ <i>e</i> <i>Z</i> (<i>k</i>&nbsp;−&nbsp;1)/(<i>k</i>&nbsp;−&nbsp;4). <span class="no">(5.5)</span></p>
+
+<h3>5.4 The speed of the fluid drops out</h3>
+<p>Write <i>X</i> = (1&nbsp;+&nbsp;<i>s</i>)<sup>(<i>k</i>−1)/<i>k</i></sup> · (<i>X</i><sup><i>k</i></sup> (1&nbsp;+&nbsp;<i>s</i>)<sup>1−<i>k</i></sup>)<sup>1/<i>k</i></sup> and use Hölder’s inequality with the exponents <i>k</i>/(<i>k</i>&nbsp;−&nbsp;1) and <i>k</i> for the average over <i>ĝ</i>/<i>m</i>. By (5.3), (5.4) and (5.5),</p>
+<p class="eq">(<i>γμ</i>)<sup><i>k</i></sup> ≤ 4<sup><i>k</i>−1</sup> <i>m</i><sup>−1</sup> ∫ <i>X</i><sup><i>k</i></sup> (1&nbsp;+&nbsp;<i>s</i>)<sup>1−<i>k</i></sup> <i>ĝ</i> <i>d</i><sup>3</sup><i>y</i>,&emsp;so</p>
+<p class="eq">(<i>m</i>/<i>Z</i>)(<i>γμ</i>)<sup><i>k</i></sup> ≤ 4<sup><i>k</i>−1</sup> <i>e</i> (<i>k</i>&nbsp;−&nbsp;1)/(<i>k</i>&nbsp;−&nbsp;4) <i>P</i>. <span class="no">(5.6)</span></p>
+
+<h3>5.5 Back to <i>K</i></h3>
+<p><i>X</i>&nbsp;≤&nbsp;2<i>γr</i> by (1.3). By (3.9) 1&nbsp;≤&nbsp;<i>μ</i> and <i>Θ</i>&nbsp;≤&nbsp;<i>μ</i>, so <i>r</i> = 1 + <i>Θs</i> ≤ <i>μ</i>(1&nbsp;+&nbsp;<i>s</i>). And (1&nbsp;+&nbsp;<i>s</i>)<sup><i>k</i></sup> <i>e</i><sup>−<i>s</i></sup> ≤ <i>k</i><sup><i>k</i></sup> <i>e</i><sup>1−<i>k</i></sup>. With <i>ε</i>/<i>e</i>&nbsp;=&nbsp;<i>r</i>/<i>X</i> and <i>γ</i>&nbsp;≥&nbsp;1,</p>
+<p class="eq"><i>X</i><sup><i>k</i></sup> (<i>ε</i>/<i>e</i>) <i>g</i>* = <i>X</i><sup><i>k</i>−1</sup> <i>r</i> (<i>m</i>/<i>Z</i>) <i>e</i><sup>−<i>s</i></sup> ≤ 2<sup><i>k</i>−1</sup> <i>γ</i><sup><i>k</i>−1</sup> <i>r</i><sup><i>k</i></sup> (<i>m</i>/<i>Z</i>) <i>e</i><sup>−<i>s</i></sup></p>
+<p class="eq">≤ 2<sup><i>k</i>−1</sup> (<i>γμ</i>)<sup><i>k</i></sup> (<i>m</i>/<i>Z</i>) (1&nbsp;+&nbsp;<i>s</i>)<sup><i>k</i></sup> <i>e</i><sup>−<i>s</i></sup> ≤ 2<sup><i>k</i>−1</sup> <i>k</i><sup><i>k</i></sup> <i>e</i><sup>1−<i>k</i></sup> (<i>m</i>/<i>Z</i>)(<i>γμ</i>)<sup><i>k</i></sup>,</p>
+<p>and (5.6) gives (5.1).</p>
+<p>R3 is proved. No symmetry of <i>g</i>, no lowest density and no bound on <i>V</i> was used.</p>
+</section>
+<section>
+<h2 id="r4">6. R4: bounds on every finite interval</h2>
+<p>Here <i>g</i> is a solution on all of flat space, on [0,&nbsp;<i>T</i>), <i>T</i> finite or not. <i>P</i><sub><i>k</i></sub>(<i>t</i>) is the largest value of <i>X</i><sup><i>k</i></sup>&nbsp;<i>g</i> over all places and momenta at the time <i>t</i>.</p>
+
+<h3>6.1 R4 (a): every power of the momentum</h3>
+<p>Follow a particle’s path: <i>g</i>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;<i>p</i>) = <i>g</i>(0,&nbsp;<i>x</i>&nbsp;−&nbsp;<i>tv</i>,&nbsp;<i>p</i>) + ∫<sub>0</sub><sup><i>t</i></sup> (<i>G</i>&nbsp;−&nbsp;<i>Lg</i>)(<i>t</i>′, <i>x</i> − (<i>t</i>&nbsp;−&nbsp;<i>t</i>′)<i>v</i>, <i>p</i>) <i>dt</i>′. <i>L</i>&nbsp;<i>g</i>&nbsp;≥&nbsp;0 may be left out. <i>X</i> does not change on the path. With R3 at each point,</p>
+<p class="eq"><i>P</i><sub><i>k</i></sub>(<i>t</i>) ≤ <i>P</i><sub><i>k</i></sub>(0) + (<i>C</i><sub><i>k</i></sub>/<i>τ</i><sub>0</sub>) ∫<sub>0</sub><sup><i>t</i></sup> <i>P</i><sub><i>k</i></sub>(<i>t</i>′) <i>dt</i>′,&emsp;<i>k</i> &gt; 4. <span class="no">(6.1)</span></p>
+<p><i>P</i><sub><i>k</i></sub> is at least 0, bounded on every [0,&nbsp;<i>T</i>′] with <i>T</i>′&nbsp;&lt;&nbsp;<i>T</i> (1.9), and measurable, as the largest value over countably many continuous functions of <i>t</i>.</p>
+<p>The growth lemma. Let <i>P</i>&nbsp;≥&nbsp;0 on [0,&nbsp;<i>T</i>) be measurable, bounded on every [0,&nbsp;<i>T</i>′] with <i>T</i>′&nbsp;&lt;&nbsp;<i>T</i>, and let <i>P</i>(<i>t</i>)&nbsp;≤&nbsp;<i>P</i>(0)&nbsp;+&nbsp;<i>c</i>∫<sub>0</sub><sup><i>t</i></sup>&nbsp;<i>P</i> for every <i>t</i> there, with <i>c</i>&nbsp;≥&nbsp;0. Then <i>P</i>(<i>t</i>)&nbsp;≤&nbsp;<i>P</i>(0)<i>e</i><sup><i>ct</i></sup>. To see it, put the inequality into itself <i>m</i> times. With <i>M</i> a bound of <i>P</i> on [0,&nbsp;<i>t</i>], <i>P</i>(<i>t</i>)&nbsp;≤&nbsp;<i>P</i>(0)&nbsp;∑<sub><i>i</i>&lt;<i>m</i></sub>&nbsp;(<i>ct</i>)<sup><i>i</i></sup>/<i>i</i>!&nbsp;+&nbsp;<i>M</i>(<i>ct</i>)<sup><i>m</i></sup>/<i>m</i>!, and the last term goes to 0 as <i>m</i> grows. If the inequality holds at the end <i>T</i> of a closed interval too, the bound does: put it into the integral. The lemma for [0,&nbsp;<i>T</i>) is in Lean (see the appendix). So</p>
+<p class="eq"><i>P</i><sub><i>k</i></sub>(<i>t</i>) ≤ <i>P</i><sub><i>k</i></sub>(0) exp(<i>C</i><sub><i>k</i></sub>&nbsp;<i>t</i>/<i>τ</i><sub>0</sub>). <span class="no">(6.2)</span></p>
+
+<h3>6.2 Bounds at one point, with no lowest density</h3>
+<p>Fix <i>q</i>&nbsp;≥&nbsp;5 and <i>A</i>&nbsp;&gt;&nbsp;0. (This <i>q</i> is a number, a power of <i>X</i>; it is not the momentum of 1.5.) Take any <i>g</i>&nbsp;≥&nbsp;0, measurable, with <i>X</i><sup><i>q</i></sup>&nbsp;<i>g</i>&nbsp;≤&nbsp;<i>A</i> at every momentum of one point with matter. It need not belong to a solution. Put <i>n</i><sub>+</sub>&nbsp;=&nbsp;<i>K</i><sub><i>q</i></sub>&nbsp;<i>A</i> and <i>η</i>&nbsp;=&nbsp;1&nbsp;+&nbsp;<i>n</i><sub>+</sub>/<i>n</i>. Constants <i>c</i> below depend on <i>q</i>, <i>A</i>, <i>p</i><sub>0</sub> and the orders named, never on <i>n</i>, <i>V</i>, <i>Θ</i> or the momentum.</p>
+<ul>
+<li><i>nE</i><sub>0</sub>&nbsp;&lt;&nbsp;<i>w</i>&nbsp;≤&nbsp;<i>E</i>&nbsp;≤&nbsp;<i>E</i><sub>0</sub><i>n</i><sub>+</sub> by 3.4, (3.2) at <i>a</i>&nbsp;=&nbsp;0 and (5.2). So <i>n</i>&nbsp;≤&nbsp;<i>n</i><sub>+</sub> and <i>η</i>&nbsp;≤&nbsp;2<i>n</i><sub>+</sub>/<i>n</i>.</li>
+<li><i>γ</i><sup>2</sup>&nbsp;≤&nbsp;<i>E</i>/<i>w</i>&nbsp;≤&nbsp;<i>n</i><sub>+</sub>/<i>n</i>&nbsp;≤&nbsp;<i>η</i>.</li>
+<li>(<i>S</i>&nbsp;+&nbsp;<i>w</i>)<sup>−1</sup> ≤ 1/<i>w</i> &lt; 1/(<i>nE</i><sub>0</sub>).</li>
+<li><i>Θ</i> &lt; <i>μ</i>/3 = <i>ω</i>/(3<i>n</i>) ≤ <i>n</i><sub>+</sub>/(3<i>n</i>) by (3.9).</li>
+<li><i>Θ</i> from below. <i>ĝ</i>&nbsp;≤&nbsp;<i>A</i> since <i>X</i>&nbsp;≥&nbsp;1. The ball |<i>y</i>|&nbsp;≤&nbsp;<i>R</i> with <i>R</i><sup>3</sup>&nbsp;=&nbsp;3<i>n</i>/(8<i>πp</i><sub>0</sub><sup>3</sup><i>A</i>) holds at most <i>p</i><sub>0</sub><sup>3</sup><i>A</i>(4<i>π</i>/3)<i>R</i><sup>3</sup>&nbsp;=&nbsp;<i>n</i>/2 of the density. So at least half lies outside, and <i>μ</i> − 1 ≥ ½(√(1&nbsp;+&nbsp;<i>R</i><sup>2</sup>) − 1). <i>R</i> is bounded by a number of <i>q</i>, since <i>n</i>&nbsp;≤&nbsp;<i>K</i><sub><i>q</i></sub><i>A</i>. So <i>μ</i>&nbsp;−&nbsp;1&nbsp;≥&nbsp;<i>cR</i><sup>2</sup>, and <i>Θ</i> ≥ (<i>μ</i>&nbsp;−&nbsp;1)/3 ≥ <i>c</i>(<i>n</i>/<i>n</i><sub>+</sub>)<sup>2/3</sup>.</li>
+</ul>
+<p>Together</p>
+<p class="eq"><i>n</i> ≤ <i>n</i><sub>+</sub>,&emsp;<i>γ</i><sup>2</sup> ≤ <i>η</i>,&emsp;<i>Θ</i> + 1/<i>Θ</i> ≤ <i>cη</i>. <span class="no">(6.3)</span></p>
+
+<h3>6.3 Derivatives of <i>μ</i> and <i>Z</i> by <i>Θ</i></h3>
+<p>Let <i>m</i><sub><i>j</i></sub>&nbsp;=&nbsp;⟨<i>s</i><sup><i>j</i></sup>⟩. By 5.3 and with <i>D</i><sub><i>j</i></sub> = largest value of (1&nbsp;+&nbsp;<i>s</i>)<sup><i>j</i>+4</sup><i>e</i><sup>−<i>s</i></sup>,</p>
+<p class="eq">⟨(1&nbsp;+&nbsp;<i>s</i>)<sup><i>j</i></sup>⟩ ≤ <i>Z</i><sup>−1</sup> <i>D</i><sub><i>j</i></sub> ∫ (1&nbsp;+&nbsp;<i>s</i>)<sup>−4</sup> <i>d</i><sup>3</sup><i>y</i> ≤ <i>Z</i><sup>−1</sup> <i>D</i><sub><i>j</i></sub> · 4<i>W</i><sub>1</sub> ∫<sub>1</sub><sup>∞</sup> <i>β</i><sup>−5</sup><i>β</i><sup>3</sup> <i>dβ</i> ≤ 4<i>e</i> <i>D</i><sub><i>j</i></sub>,</p>
+<p>a number of <i>j</i> alone, for every <i>Θ</i>&nbsp;&gt;&nbsp;0. From (3.6)</p>
+<p class="eq"><i>Θ</i> <i>dm</i><sub><i>j</i></sub>/<i>dΘ</i> = <i>m</i><sub><i>j</i>+1</sub> − <i>m</i><sub>1</sub> <i>m</i><sub><i>j</i></sub> − <i>j</i> <i>m</i><sub><i>j</i></sub>,&emsp;<i>Θ</i> <i>Z</i>′/<i>Z</i> = <i>m</i><sub>1</sub>,&emsp;<i>dμ</i>/<i>dΘ</i> = <i>m</i><sub>2</sub> − <i>m</i><sub>1</sub><sup>2</sup>. <span class="no">(6.4)</span></p>
+<p>So <i>Θ</i><sup><i>i</i>−1</sup> times the <i>i</i>-th derivative of <i>μ</i>, <i>i</i>&nbsp;≥&nbsp;1, and <i>Θ</i><sup><i>i</i></sup>&nbsp;<i>Z</i> times the <i>i</i>-th derivative of 1/<i>Z</i> are polynomials in the <i>m</i><sub><i>j</i></sub> with whole coefficients. Hence</p>
+<p class="eq">|<i>d</i><sup><i>i</i></sup><i>μ</i>/<i>dΘ</i><sup><i>i</i></sup>| ≤ <i>c</i><sub><i>i</i></sub> <i>Θ</i><sup>1−<i>i</i></sup>&nbsp;(<i>i</i>&nbsp;≥&nbsp;1),&emsp;|<i>d</i><sup><i>i</i></sup>(1/<i>Z</i>)/<i>dΘ</i><sup><i>i</i></sup>| ≤ <i>c</i><sub><i>i</i></sub> <i>Θ</i><sup>−<i>i</i></sup>/<i>Z</i>,&emsp;1/<i>Z</i> ≤ <i>e</i>/<i>W</i><sub>1</sub> ≤ <i>cη</i><sup>3/2</sup>. <span class="no">(6.5)</span></p>
+
+<h3>6.4 Derivatives by the readings</h3>
+<p>Let <i>z</i> = (<i>N</i>, <i>J</i>/<i>C</i>, <i>E</i>/<i>E</i><sub>0</sub>, <i>F</i>/(<i>CE</i><sub>0</sub>), <i>S</i>/<i>E</i><sub>0</sub>), fourteen numbers, each at most <i>n</i><sub>+</sub> in size. Write <i>Σ</i>&nbsp;=&nbsp;<i>S</i>/<i>E</i><sub>0</sub>, <i>f</i>&nbsp;=&nbsp;<i>F</i>/(<i>CE</i><sub>0</sub>), <i>j</i>&nbsp;=&nbsp;<i>J</i>/<i>C</i>, <i>χ</i>&nbsp;=&nbsp;<i>E</i>/<i>E</i><sub>0</sub>. Then (<i>Σ</i>&nbsp;+&nbsp;<i>ω</i>)<i>b</i>&nbsp;=&nbsp;<i>f</i>, <i>n</i>&nbsp;=&nbsp;<i>γ</i>(<i>N</i>&nbsp;−&nbsp;<i>b</i>·<i>j</i>), and <i>ω</i> = <i>γ</i><sup>2</sup>(<i>χ</i>&nbsp;−&nbsp;2<i>b</i>·<i>f</i>&nbsp;+&nbsp;<i>b</i>·<i>Σb</i>) is smallest at <i>b</i>, so its change comes from <i>z</i> alone:</p>
+<p class="eq"><i>dω</i> = <i>γ</i><sup>2</sup>(<i>dχ</i>&nbsp;−&nbsp;2<i>b</i>·<i>df</i>&nbsp;+&nbsp;<i>b</i>·<i>dΣ</i>&nbsp;<i>b</i>),</p>
+<p class="eq"><i>db</i> = (<i>Σ</i>&nbsp;+&nbsp;<i>ω</i>)<sup>−1</sup>(<i>df</i>&nbsp;−&nbsp;<i>dΣ</i>&nbsp;<i>b</i>&nbsp;−&nbsp;<i>b</i>&nbsp;<i>dω</i>),&emsp;<i>dγ</i> = <i>γ</i><sup>3</sup> <i>b</i>·<i>db</i>,</p>
+<p class="eq"><i>dn</i> = (<i>N</i>&nbsp;−&nbsp;<i>b</i>·<i>j</i>)<i>dγ</i> + <i>γ</i>(<i>dN</i>&nbsp;−&nbsp;<i>b</i>·<i>dj</i>&nbsp;−&nbsp;<i>j</i>·<i>db</i>),</p>
+<p class="eq"><i>d</i>(<i>Σ</i>&nbsp;+&nbsp;<i>ω</i>)<sup>−1</sup> = −(<i>Σ</i>&nbsp;+&nbsp;<i>ω</i>)<sup>−1</sup>(<i>dΣ</i>&nbsp;+&nbsp;<i>dω</i>)(<i>Σ</i>&nbsp;+&nbsp;<i>ω</i>)<sup>−1</sup>,&emsp;<i>d</i>(1/<i>n</i>) = −<i>dn</i>/<i>n</i><sup>2</sup>. <span class="no">(6.6)</span></p>
+<p>Every factor on the right is at most a power of <i>η</i>. Differentiating again brings the same factors. So every derivative by <i>z</i> of <i>ω</i>, <i>b</i>, <i>γ</i>, <i>n</i>, 1/<i>n</i> and <i>ω</i>/<i>n</i> is at most a power of <i>η</i>. <i>Θ</i> is fixed by <i>μ</i>(<i>Θ</i>)&nbsp;=&nbsp;<i>ω</i>/<i>n</i>. Differentiating <i>i</i> times, the highest derivative of <i>Θ</i> stands with the factor <i>dμ</i>/<i>dΘ</i>&nbsp;≥&nbsp;3/2, and the others with derivatives of <i>μ</i> that (6.5) and (6.3) bound by powers of <i>η</i>. By induction on <i>i</i> every derivative of <i>Θ</i>, of 1/<i>Θ</i> and of 1/<i>Z</i>(<i>Θ</i>) by <i>z</i> is at most a power of <i>η</i>.</p>
+
+<h3>6.5 The two terms</h3>
+<p>Let <i>D</i><sub><i>p</i></sub>&nbsp;=&nbsp;<i>p</i><sub>0</sub>∂<sub><i>p</i></sub>. <i>X</i>&nbsp;=&nbsp;√(1&nbsp;+&nbsp;|<i>u</i>|<sup>2</sup>) gives |<i>D</i><sub><i>p</i></sub><sup><i>β</i></sup>&nbsp;<i>X</i>|&nbsp;≤&nbsp;<i>cX</i><sup>1−|<i>β</i>|</sup> and |<i>D</i><sub><i>p</i></sub><sup><i>β</i></sup>&nbsp;<i>U</i>|&nbsp;≤&nbsp;<i>cX</i><sup>−|<i>β</i>|</sup>. With <i>ρ</i>&nbsp;=&nbsp;<i>γ</i>(1&nbsp;−&nbsp;<i>b</i>·<i>U</i>), <i>s</i> = (<i>γ</i>(<i>X</i>&nbsp;−&nbsp;<i>b</i>·<i>u</i>) − 1)/<i>Θ</i> and</p>
+<p class="eq"><i>G</i> = <i>ρ</i> <i>ν</i>(<i>n</i>) (<i>n</i>/(<i>p</i><sub>0</sub><sup>3</sup><i>Z</i>)) <i>e</i><sup>−<i>s</i></sup>,&emsp;<i>L</i> = <i>ρ</i> <i>ν</i>(<i>n</i>):</p>
+<p>a derivative <i>D</i><sub><i>z</i></sub><sup><i>i</i></sup>&nbsp;<i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> of <i>G</i> is a finite sum of terms, each a product of a power of <i>η</i> at most, a derivative of <i>ν</i> of order at most <i>i</i>, a power <i>X</i><sup><i>l</i></sup> with <i>l</i>&nbsp;≤&nbsp;<i>i</i>, and <i>e</i><sup>−<i>s</i></sup>. By (1.3) and <i>r</i> ≤ (1&nbsp;+&nbsp;<i>Θ</i>)(1&nbsp;+&nbsp;<i>s</i>), <i>X</i> ≤ 2<i>γ</i>(1&nbsp;+&nbsp;<i>Θ</i>)(1&nbsp;+&nbsp;<i>s</i>), so <i>X</i><sup><i>q</i>+<i>i</i></sup><i>e</i><sup>−<i>s</i></sup> is at most a power of <i>η</i>. Hence for all orders with <i>i</i>&nbsp;+&nbsp;|<i>β</i>|&nbsp;≤&nbsp;<i>m</i> there is a whole number <i>d</i> that depends on <i>m</i> and <i>q</i> only, with</p>
+<p class="eq"><i>X</i><sup><i>q</i></sup> |<i>D</i><sub><i>z</i></sub><sup><i>i</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> <i>G</i>| + |<i>D</i><sub><i>z</i></sub><sup><i>i</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> <i>L</i>| ≤ <i>c</i> <i>η</i><sup><i>d</i></sup> ∑<sub><i>j</i> ≤ <i>i</i></sub> |<i>ν</i><sup>(<i>j</i>)</sup>(<i>n</i>)|&emsp;at every momentum. <span class="no">(6.7)</span></p>
+<p>This is where a lowest density could have entered, through <i>η</i>. It is removed now, by (ν3) and nothing else.</p>
+
+<h3>6.6 The rate removes <i>η</i></h3>
+<p>By (ν3) Taylor’s formula at <i>n</i>&nbsp;=&nbsp;0 gives, for every whole number <i>a</i>&nbsp;≥&nbsp;0, |<i>ν</i><sup>(<i>j</i>)</sup>(<i>n</i>)|&nbsp;≤&nbsp;<i>n</i><sup><i>d</i>+<i>a</i></sup> times the largest value of |<i>ν</i><sup>(<i>j</i>+<i>d</i>+<i>a</i>)</sup>| on [0,&nbsp;<i>n</i><sub>+</sub>]. Since <i>η</i>&nbsp;≤&nbsp;2<i>n</i><sub>+</sub>/<i>n</i>,</p>
+<p class="eq"><i>X</i><sup><i>q</i></sup> |<i>D</i><sub><i>z</i></sub><sup><i>i</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> <i>G</i>| + |<i>D</i><sub><i>z</i></sub><sup><i>i</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> <i>L</i>| ≤ <i>c</i><sub><i>a</i></sub> <i>n</i><sup><i>a</i></sup>&emsp;for every&nbsp;<i>a</i> ≥ 0, <i>i</i> + |<i>β</i>| ≤ <i>m</i>. <span class="no">(6.8)</span></p>
+<p><i>c</i><sub><i>a</i></sub> depends on <i>m</i>, <i>q</i>, <i>a</i>, <i>A</i>, <i>p</i><sub>0</sub> and the largest values of finitely many derivatives of <i>ν</i> on [0,&nbsp;<i>n</i><sub>+</sub>]. The cap <i>A</i> may be made larger: the bound for a larger cap holds for the smaller one.</p>
+
+<h3>6.7 Where fluid meets empty space</h3>
+<p>Let <i>h</i>&nbsp;≥&nbsp;0 be smooth in place and momentum with all its bounds, <i>X</i><sup><i>k</i></sup> times every derivative bounded for every <i>k</i>. Its readings are smooth. Where there is matter <i>G</i>[<i>h</i>] and <i>L</i>[<i>h</i>] are smooth by 3.8. At a place <i>x</i><sub>0</sub> with no matter <i>E</i> is 0, its smallest value, so <i>nE</i><sub>0</sub>&nbsp;≤&nbsp;<i>E</i>&nbsp;≤&nbsp;<i>c</i>|<i>x</i>&nbsp;−&nbsp;<i>x</i><sub>0</sub>| near it. Every derivative of <i>G</i>[<i>h</i>] or <i>L</i>[<i>h</i>] by place and momentum at places with matter is a sum of products of a derivative in (6.8) and derivatives of the readings. With <i>a</i>&nbsp;=&nbsp;2 it is at most <i>c</i>|<i>x</i>&nbsp;−&nbsp;<i>x</i><sub>0</sub>|<sup>2</sup>, at every momentum. So <i>G</i> and <i>L</i>, set to 0 where there is no matter, have at <i>x</i><sub>0</sub> every derivative, and it is 0: by induction on the order, the difference quotient of each derivative goes to 0. So <i>G</i>[<i>h</i>], <i>L</i>[<i>h</i>] and <i>Q</i>[<i>h</i>] are smooth across the edge of the matter. <i>V</i>, <i>γ</i>, <i>Θ</i> and <i>B</i> get no value there. If <i>h</i> is smooth in time as well, the same holds with |<i>t</i>&nbsp;−&nbsp;<i>t</i><sub>0</sub>|&nbsp;+&nbsp;|<i>x</i>&nbsp;−&nbsp;<i>x</i><sub>0</sub>| in place of |<i>x</i>&nbsp;−&nbsp;<i>x</i><sub>0</sub>|.</p>
+
+<h3>6.8 The derivatives of the two terms by those of the population</h3>
+<p>Let <i>D</i><sub><i>x</i></sub>&nbsp;=&nbsp;<i>Cτ</i><sub>0</sub>∂<sub><i>x</i></sub> and let 𝒴<sub><i>m</i></sub>[<i>h</i>] be the largest value of <i>X</i><sup><i>q</i></sup>&nbsp;|<i>D</i><sub><i>x</i></sub><sup><i>α</i></sup>&nbsp;<i>D</i><sub><i>p</i></sub><sup><i>β</i></sup>&nbsp;<i>h</i>| over places, momenta and |<i>α</i>|&nbsp;+&nbsp;|<i>β</i>|&nbsp;≤&nbsp;<i>m</i>. Each entry of <i>z</i> is a sum over momentum of at most <i>X</i>&nbsp;<i>h</i>, so |<i>D</i><sub><i>x</i></sub><sup><i>δ</i></sup>&nbsp;<i>z</i>|&nbsp;≤&nbsp;<i>K</i><sub><i>q</i></sub>&nbsp;𝒴<sub>|<i>δ</i>|</sub>[<i>h</i>]. By the chain rule <i>D</i><sub><i>x</i></sub><sup><i>α</i></sup>&nbsp;<i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> of <i>G</i>[<i>h</i>] or <i>L</i>[<i>h</i>] is a finite sum of products of one derivative in (6.8) and derivatives of <i>z</i> whose orders add to |<i>α</i>|. At most one of them has the order <i>m</i>, for <i>m</i>&nbsp;≥&nbsp;1. So</p>
+<p class="eq"><i>X</i><sup><i>q</i></sup> |<i>D</i><sub><i>x</i></sub><sup><i>α</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> <i>G</i>[<i>h</i>]| + |<i>D</i><sub><i>x</i></sub><sup><i>α</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> <i>L</i>[<i>h</i>]| ≤ <i>a</i> + <i>b</i> 𝒴<sub><i>m</i></sub>[<i>h</i>],&emsp;|<i>α</i>| + |<i>β</i>| ≤ <i>m</i>, <i>m</i> ≥ 1, <span class="no">(6.9)</span></p>
+<p>where <i>a</i> and <i>b</i> are numbers that depend on <i>q</i>, <i>m</i>, the cap <i>A</i>&nbsp;≥&nbsp;<i>X</i><sup><i>q</i></sup>&nbsp;<i>h</i>, 𝒴<sub><i>m</i>−1</sub>[<i>h</i>], <i>E</i><sub>0</sub>, <i>C</i>, <i>τ</i><sub>0</sub> and finitely many derivatives of <i>ν</i>.</p>
+
+<h3>6.9 R4 (b): every derivative by place and momentum</h3>
+<p>Take <i>H</i> finite, and <i>T</i> itself for <i>H</i> if <i>T</i> is finite. For <i>t</i>&nbsp;≤&nbsp;<i>H</i>, <i>t</i>&nbsp;&lt;&nbsp;<i>T</i>, (6.2) gives the cap <i>A</i> = max(<i>P</i><sub><i>q</i></sub>(0), 1)·exp(<i>C</i><sub><i>q</i></sub><i>H</i>/<i>τ</i><sub>0</sub>) for <i>X</i><sup><i>q</i></sup>&nbsp;<i>g</i>. That is the case <i>m</i>&nbsp;=&nbsp;0. Let <i>m</i>&nbsp;≥&nbsp;1 and suppose the bounds for <i>m</i>&nbsp;−&nbsp;1 hold. Differentiating (1.2),</p>
+<p class="eq">(∂<sub><i>t</i></sub>&nbsp;+&nbsp;<i>v</i>·∇) <i>D</i><sub><i>x</i></sub><sup><i>α</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> <i>g</i> = <i>D</i><sub><i>x</i></sub><sup><i>α</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i></sup> (<i>G</i>&nbsp;−&nbsp;<i>Lg</i>) − <i>τ</i><sub>0</sub><sup>−1</sup> ∑<sub>0&lt;<i>σ</i>≤<i>β</i></sub> binom(<i>β</i>,<i>σ</i>) (<i>D</i><sub><i>p</i></sub><sup><i>σ</i></sup>&nbsp;<i>U</i>)·<i>D</i><sub><i>x</i></sub> <i>D</i><sub><i>x</i></sub><sup><i>α</i></sup> <i>D</i><sub><i>p</i></sub><sup><i>β</i>−<i>σ</i></sup> <i>g</i>. <span class="no">(6.10)</span></p>
+<p>The last derivatives have the order |<i>α</i>|&nbsp;+&nbsp;1&nbsp;+&nbsp;|<i>β</i>|&nbsp;−&nbsp;|<i>σ</i>|&nbsp;≤&nbsp;<i>m</i>, and <i>D</i><sub><i>p</i></sub><sup><i>σ</i></sup>&nbsp;<i>U</i> is bounded. In <i>D</i><sub><i>x</i></sub><sup><i>α</i></sup>&nbsp;<i>D</i><sub><i>p</i></sub><sup><i>β</i></sup>(<i>Lg</i>) the terms are: all derivatives on <i>L</i>, times <i>g</i>&nbsp;≤&nbsp;<i>A</i>; all on <i>g</i>, times <i>L</i>, which (6.8) bounds; and products of lower orders. So by (6.9) <i>X</i><sup><i>q</i></sup> times the right side is at most <i>a</i>&nbsp;+&nbsp;<i>b</i>𝒴<sub><i>m</i></sub>(<i>t</i>), with new <i>a</i> and <i>b</i>&nbsp;&gt;&nbsp;0 that do not depend on <i>t</i>. <i>X</i><sup><i>q</i></sup> does not change along the path. Adding up along the path and taking the largest value,</p>
+<p class="eq">𝒴<sub><i>m</i></sub>(<i>t</i>) ≤ 𝒴<sub><i>m</i></sub>(0) + ∫<sub>0</sub><sup><i>t</i></sup> (<i>a</i>&nbsp;+&nbsp;<i>b</i>𝒴<sub><i>m</i></sub>) <i>dt</i>′. <span class="no">(6.11)</span></p>
+<p>𝒴<sub><i>m</i></sub> is measurable and bounded on every [0,&nbsp;<i>T</i>′] with <i>T</i>′&nbsp;&lt;&nbsp;<i>T</i>, as <i>P</i><sub><i>k</i></sub> is. The growth lemma for 𝒴<sub><i>m</i></sub>&nbsp;+&nbsp;<i>a</i>/<i>b</i> gives 𝒴<sub><i>m</i></sub>(<i>t</i>)&nbsp;≤&nbsp;(𝒴<sub><i>m</i></sub>(0)&nbsp;+&nbsp;<i>a</i>/<i>b</i>)<i>e</i><sup><i>bH</i></sup>. By induction every derivative by place and momentum, times every power of <i>X</i>, is bounded by one number on all of [0,&nbsp;<i>H</i>], <i>t</i>&nbsp;&lt;&nbsp;<i>T</i>. The number depends on <i>H</i>, the orders, <i>E</i><sub>0</sub>, <i>C</i>, <i>τ</i><sub>0</sub>, <i>ν</i> and finitely many bounds of the start. It uses nothing about the end <i>T</i>.</p>
+
+<h3>6.10 R4 (c): every derivative by time</h3>
+<p>∂<sub><i>t</i></sub>&nbsp;<i>g</i>&nbsp;=&nbsp;−<i>v</i>·∇<i>g</i>&nbsp;+&nbsp;<i>Q</i> has all the bounds just found. If they hold for all derivatives with up to <i>j</i> changes in time, then by 6.7 and (6.8), with changes in time and place treated alike, they hold for ∂<sub><i>t</i></sub><sup><i>j</i></sup>&nbsp;<i>Q</i>, and so for ∂<sub><i>t</i></sub><sup><i>j</i>+1</sup> <i>g</i> = −<i>v</i>·∇∂<sub><i>t</i></sub><sup><i>j</i></sup> <i>g</i> + ∂<sub><i>t</i></sub><sup><i>j</i></sup> <i>Q</i>.</p>
+<p>R4 in one sentence. For a solution on [0,&nbsp;<i>T</i>), <i>T</i> finite, and for every <i>j</i>,&nbsp;<i>α</i>,&nbsp;<i>β</i>,&nbsp;<i>k</i> there is one number that bounds <i>X</i><sup><i>k</i></sup>&nbsp;|∂<sub><i>t</i></sub><sup><i>j</i></sup>&nbsp;∂<sub><i>x</i></sub><sup><i>α</i></sup>&nbsp;∂<sub><i>p</i></sub><sup><i>β</i></sup>&nbsp;<i>g</i>| at every place, every momentum and every <i>t</i> in [0,&nbsp;<i>T</i>).</p>
+<p>R4 is proved.</p>
+</section>
+
+<section>
+<h2 id="r5">7. R5: a solution for a short time, only one, and reach</h2>
+<h3>7.1 Two populations at one point</h3>
+<p>For a population <i>h</i> let |<i>h</i>| here be the largest value of <i>X</i><sup><i>q</i></sup>|<i>h</i>| over the momenta of the point, <i>q</i>&nbsp;≥&nbsp;5.</p>
+<p>Lemma. Let <i>h</i>,&nbsp;<i>h</i>′&nbsp;≥&nbsp;0 be continuous in <i>p</i> with |<i>h</i>|,&nbsp;|<i>h</i>′|&nbsp;≤&nbsp;<i>A</i>. Then</p>
+<p class="eq"><i>X</i><sup><i>q</i></sup>|<i>G</i>[<i>h</i>] − <i>G</i>[<i>h</i>′]| ≤ <i>κ</i><sub>1</sub>|<i>h</i> − <i>h</i>′|,&emsp;|<i>L</i>[<i>h</i>] − <i>L</i>[<i>h</i>′]| ≤ <i>κ</i><sub>2</sub>|<i>h</i> − <i>h</i>′|,&emsp;0 ≤ <i>L</i> ≤ <i>κ</i><sub>3</sub>,</p>
+<p class="eq"><i>X</i><sup><i>q</i></sup>|<i>Q</i>[<i>h</i>] − <i>Q</i>[<i>h</i>′]| ≤ <i>Λ</i>|<i>h</i> − <i>h</i>′|,&emsp;<i>Λ</i> = <i>κ</i><sub>1</sub> + <i>Aκ</i><sub>2</sub> + <i>κ</i><sub>3</sub>. <span class="no">(7.1)</span></p>
+<p>The numbers depend on <i>q</i>, <i>A</i>, <i>E</i><sub>0</sub>, <i>C</i> and <i>ν</i> alone.</p>
+<p><em>Proof.</em> Let <i>h</i><sub><i>σ</i></sub> = (1&nbsp;−&nbsp;<i>σ</i>)<i>h</i> + <i>σh</i>′, 0&nbsp;≤&nbsp;<i>σ</i>&nbsp;≤&nbsp;1. It is at least 0 and has the cap <i>A</i>, and its readings <i>z</i><sub><i>σ</i></sub> are on the straight line from <i>z</i> to <i>z</i>′, |<i>z</i>′&nbsp;−&nbsp;<i>z</i>|&nbsp;≤&nbsp;<i>K</i><sub><i>q</i></sub>|<i>h</i>&nbsp;−&nbsp;<i>h</i>′|. If neither has matter, all is 0. If one has matter, <i>h</i><sub><i>σ</i></sub> has matter for 0&nbsp;&lt;&nbsp;<i>σ</i>&nbsp;&lt;&nbsp;1, and there (6.8) with <i>i</i>&nbsp;=&nbsp;1, <i>a</i>&nbsp;=&nbsp;0 bounds <i>X</i><sup><i>q</i></sup>|<i>dG</i>/<i>dσ</i>| and |<i>dL</i>/<i>dσ</i>| by <i>c</i>|<i>z</i>′&nbsp;−&nbsp;<i>z</i>|. At an end with matter <i>G</i> and <i>L</i> are continuous in <i>σ</i> by 3.8. At an end with no matter <i>nE</i><sub>0</sub>&nbsp;≤&nbsp;<i>E</i><sub><i>σ</i></sub>&nbsp;→&nbsp;0, and (6.8) with <i>i</i>&nbsp;=&nbsp;0, <i>a</i>&nbsp;=&nbsp;1 gives <i>G</i>,&nbsp;<i>L</i>&nbsp;→&nbsp;0, their value there. So the changes from <i>σ</i>&nbsp;=&nbsp;0 to 1 are at most <i>c</i>|<i>z</i>′&nbsp;−&nbsp;<i>z</i>|. The bound <i>κ</i><sub>3</sub> is (6.8) with <i>i</i>&nbsp;=&nbsp;0, <i>a</i>&nbsp;=&nbsp;0. Last, <i>L</i>[<i>h</i>]<i>h</i> − <i>L</i>[<i>h</i>′]<i>h</i>′ = <i>L</i>[<i>h</i>](<i>h</i>&nbsp;−&nbsp;<i>h</i>′) + (<i>L</i>[<i>h</i>]&nbsp;−&nbsp;<i>L</i>[<i>h</i>′])<i>h</i>′. ∎</p>
+
+<h3>7.2 R5 (a): the scheme</h3>
+<p>Let <i>g</i><sub>in</sub> be an admissible start, <i>M</i>&nbsp;&gt;&nbsp;0 not below the largest value of <i>X</i><sup>5</sup><i>g</i><sub>in</sub>, and take <i>q</i>&nbsp;=&nbsp;5, <i>A</i>&nbsp;=&nbsp;2<i>M</i> in 7.1. Put</p>
+<p class="eq"><i>T</i><sub>0</sub> = 1/(2(<i>C</i><sub>5</sub>/<i>τ</i><sub>0</sub>&nbsp;+&nbsp;<i>κ</i><sub>1</sub>&nbsp;+&nbsp;<i>Aκ</i><sub>2</sub>)). <span class="no">(7.2)</span></p>
+<p>Let 𝓑 be the set of continuous <i>h</i>&nbsp;≥&nbsp;0 on [0,&nbsp;<i>T</i><sub>0</sub>] × places × momenta, the same at every internal position, with <i>X</i><sup>5</sup><i>h</i>&nbsp;≤&nbsp;<i>A</i>. With the largest value of <i>X</i><sup>5</sup>|<i>h</i>&nbsp;−&nbsp;<i>h</i>′| as distance it is complete. For <i>h</i> in 𝓑, <i>G</i>[<i>h</i>] and <i>L</i>[<i>h</i>] are continuous. The readings <i>z</i> are, as <i>X</i>·<i>h</i>&nbsp;≤&nbsp;<i>AX</i><sup>−4</sup> and that has a finite sum. Between two points <i>G</i> and <i>L</i> change at one momentum by at most <i>c</i>|<i>z</i>′&nbsp;−&nbsp;<i>z</i>|, as the proof of 7.1 shows, and with the momentum by (6.8) for <i>i</i>&nbsp;=&nbsp;0 and |<i>β</i>|&nbsp;=&nbsp;1. Define <i>Φh</i> by adding up along each path:</p>
+<p class="eq"><i>Φh</i>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;<i>p</i>) = <i>e</i><sup>−∫<sub>0</sub><sup><i>t</i></sup> <i>L</i></sup> <i>g</i><sub>in</sub>(<i>x</i>&nbsp;−&nbsp;<i>tv</i>,&nbsp;<i>p</i>) + ∫<sub>0</sub><sup><i>t</i></sup> <i>e</i><sup>−∫<sub><i>t</i>′</sub><sup><i>t</i></sup> <i>L</i></sup> <i>G</i>[<i>h</i>](<i>t</i>′, <i>x</i> − (<i>t</i>&nbsp;−&nbsp;<i>t</i>′)<i>v</i>, <i>p</i>) <i>dt</i>′, <span class="no">(7.3)</span></p>
+<p><i>L</i> taken along the path. So along each path <i>f</i>&nbsp;=&nbsp;<i>Φh</i> obeys <i>df</i>/<i>dt</i>&nbsp;+&nbsp;<i>L</i>[<i>h</i>]<i>f</i>&nbsp;=&nbsp;<i>G</i>[<i>h</i>] and begins at <i>g</i><sub>in</sub>. Nothing is said yet about its changes with time and with place taken apart, since <i>h</i> need not have them. <i>Φh</i> is continuous, as <i>G</i>[<i>h</i>] and <i>L</i>[<i>h</i>] are continuous and bounded. Every term is at least 0, so <i>Φh</i>&nbsp;≥&nbsp;0. By R3 <i>X</i><sup>5</sup><i>Φh</i>&nbsp;≤&nbsp;<i>M</i>&nbsp;+&nbsp;<i>T</i><sub>0</sub>(<i>C</i><sub>5</sub>/<i>τ</i><sub>0</sub>)<i>A</i>&nbsp;≤&nbsp;<i>A</i>. So <i>Φ</i> maps 𝓑 to 𝓑. Along each path the difference <i>d</i>&nbsp;=&nbsp;<i>Φh</i>&nbsp;−&nbsp;<i>Φh</i>′ obeys <i>dd</i>/<i>dt</i> + <i>L</i>[<i>h</i>]<i>d</i> = <i>G</i>[<i>h</i>] − <i>G</i>[<i>h</i>′] − (<i>L</i>[<i>h</i>]&nbsp;−&nbsp;<i>L</i>[<i>h</i>′])<i>Φh</i>′, with <i>d</i>&nbsp;=&nbsp;0 at the start. So its distance is at most <i>T</i><sub>0</sub>(<i>κ</i><sub>1</sub>&nbsp;+&nbsp;<i>Aκ</i><sub>2</sub>)&nbsp;≤&nbsp;½ times that of <i>h</i> and <i>h</i>′. By the contraction theorem the steps <i>g</i><sub>0</sub>&nbsp;=&nbsp;<i>g</i><sub>in</sub>, <i>g</i><sub><i>j</i>+1</sub>&nbsp;=&nbsp;<i>Φg</i><sub><i>j</i></sub> come together to one <i>g</i> in 𝓑 with <i>g</i>&nbsp;=&nbsp;<i>Φg</i>. The steps begin with the smooth <i>g</i><sub>in</sub>, and 7.3 shows from that that <i>g</i> is smooth and obeys (1.2).</p>
+
+<h3>7.3 All bounds on the same interval</h3>
+<p>Powers of <i>X</i>. For every <i>q</i>&nbsp;≥&nbsp;5, R3 with (7.3) gives <i>P</i><sub><i>j</i>+1</sub>(<i>t</i>) ≤ <i>P</i>(0) + (<i>C</i><sub><i>q</i></sub>/<i>τ</i><sub>0</sub>)∫<sub>0</sub><sup><i>t</i></sup><i>P</i><sub><i>j</i></sub> for the largest value <i>P</i><sub><i>j</i></sub> of <i>X</i><sup><i>q</i></sup>&nbsp;<i>g</i><sub><i>j</i></sub>. So <i>P</i><sub><i>j</i></sub>(<i>t</i>)&nbsp;≤&nbsp;<i>P</i>(0)<i>e</i><sup><i>C</i><sub><i>q</i></sub>&nbsp;<i>t</i>/<i>τ</i><sub>0</sub></sup> for every <i>j</i>. <i>T</i><sub>0</sub> is the same for every <i>q</i>.</p>
+<p>Derivatives. Each <i>g</i><sub><i>j</i></sub> is smooth in place and momentum with all bounds on [0,&nbsp;<i>T</i><sub>0</sub>]: if <i>g</i><sub><i>j</i></sub> is, then <i>G</i>[<i>g</i><sub><i>j</i></sub>] and <i>L</i>[<i>g</i><sub><i>j</i></sub>] are by 6.7 and (6.9), and (7.3) hands it on. For one bound for all <i>j</i>, use induction on the order <i>m</i>. Differentiate the equation of <i>g</i><sub><i>j</i>+1</sub>. As in 6.9, with <i>L</i>[<i>g</i><sub><i>j</i></sub>] standing beside <i>g</i><sub><i>j</i>+1</sub>, (6.9) gives for the largest values 𝒴<sub><i>j</i></sub>(<i>t</i>) of order <i>m</i></p>
+<p class="eq">𝒴<sub><i>j</i>+1</sub>(<i>t</i>) ≤ 𝒴<sub>0</sub> + ∫<sub>0</sub><sup><i>t</i></sup> (<i>a</i>&nbsp;+&nbsp;<i>b</i>𝒴<sub><i>j</i></sub>&nbsp;+&nbsp;<i>b</i>𝒴<sub><i>j</i>+1</sub>) <i>dt</i>′,</p>
+<p>with <i>a</i>,&nbsp;<i>b</i>&nbsp;&gt;&nbsp;0 that do not depend on <i>j</i>. Let 𝒵(<i>t</i>) be the largest of 𝒴<sub>0</sub>,&nbsp;…,&nbsp;𝒴<sub><i>J</i></sub>. Then 𝒵(0)&nbsp;=&nbsp;𝒴<sub>0</sub> and 𝒵(<i>t</i>) ≤ 𝒵(0) + ∫<sub>0</sub><sup><i>t</i></sup> (<i>a</i>&nbsp;+&nbsp;2<i>b</i>𝒵) <i>dt</i>′. 𝒵 is bounded, since each <i>g</i><sub><i>j</i></sub> has all bounds on [0,&nbsp;<i>T</i><sub>0</sub>], and measurable, as <i>P</i><sub><i>k</i></sub> is in 6.1. As in 6.9, the growth lemma for 𝒵&nbsp;+&nbsp;<i>a</i>/(2<i>b</i>) gives 𝒵(<i>t</i>)&nbsp;≤&nbsp;(𝒴<sub>0</sub>&nbsp;+&nbsp;<i>a</i>/(2<i>b</i>))<i>e</i><sup>2<i>bT</i><sub>0</sub></sup>, for every <i>J</i>. So <i>T</i><sub>0</sub> does not shrink with the order.</p>
+<p>The limit. For a difference <i>f</i> of two steps, (<i>X</i><sup><i>q</i></sup>|<i>f</i>|)<sup>2</sup> = <i>X</i><sup>5</sup>|<i>f</i>| · <i>X</i><sup>2<i>q</i>−5</sup>|<i>f</i>|, so the steps come together with every power of <i>X</i>. By Taylor’s formula along one coordinate, for a step length 0&nbsp;&lt;&nbsp;<i>δ</i>&nbsp;≤&nbsp;1 and one derivative <i>D</i> among <i>D</i><sub><i>x</i></sub>, <i>D</i><sub><i>p</i></sub>, <i>X</i><sup><i>q</i></sup>|<i>Df</i>| ≤ 2<sup><i>q</i></sup>(2/<i>δ</i> · [largest <i>X</i><sup><i>q</i></sup>|<i>f</i>|] + <i>δ</i>/2 · [largest <i>X</i><sup><i>q</i></sup>|<i>D</i><sup>2</sup><i>f</i>|]); on a momentum step of length at most 1 in <i>u</i>, <i>X</i> changes by at most a factor 2. The second derivatives are bounded for all steps at once. Take <i>δ</i> small, then the steps late: the first derivatives come together, and by induction all do. So <i>g</i> is smooth in place and momentum, with every bound of 1.9.</p>
+<p>Time. Along its path <i>g</i><sub><i>j</i>+1</sub> changes at the rate <i>G</i>[<i>g</i><sub><i>j</i></sub>]&nbsp;−&nbsp;<i>L</i>[<i>g</i><sub><i>j</i></sub>]<i>g</i><sub><i>j</i>+1</sub>, which is continuous in <i>t</i>, <i>x</i> and <i>p</i>, and ∇<i>g</i><sub><i>j</i>+1</sub> is continuous too. So its change with time at a fixed place exists: ∂<sub><i>t</i></sub> <i>g</i><sub><i>j</i>+1</sub> = −<i>v</i>·∇<i>g</i><sub><i>j</i>+1</sub> + <i>G</i>[<i>g</i><sub><i>j</i></sub>] − <i>L</i>[<i>g</i><sub><i>j</i></sub>]<i>g</i><sub><i>j</i>+1</sub>. The right side comes together, so ∂<sub><i>t</i></sub>&nbsp;<i>g</i>&nbsp;=&nbsp;−<i>v</i>·∇<i>g</i>&nbsp;+&nbsp;<i>Q</i>[<i>g</i>] and <i>g</i>(0)&nbsp;=&nbsp;<i>g</i><sub>in</sub>. By 6.10 all changes in time exist with their bounds, one-sided at 0 and <i>T</i><sub>0</sub>, at places with no matter as well.</p>
+<p>So <i>g</i> is a solution on [0,&nbsp;<i>T</i><sub>0</sub>] in the class of 1.9. <i>T</i><sub>0</sub> depends only on <i>M</i>, <i>E</i><sub>0</sub>, <i>C</i>, <i>ν</i> and the chosen <i>τ</i><sub>0</sub>.</p>
+
+<h3>7.4 R5 (d): sign and speed</h3>
+<p><i>g</i>&nbsp;≥&nbsp;0 by 1.9, and |<i>v</i>|&nbsp;&lt;&nbsp;<i>C</i> at every momentum by 1.2.</p>
+
+<h3>7.5 R5 (e): reach</h3>
+<p>Let <i>x</i><sub>0</sub> and <i>R</i>&nbsp;≥&nbsp;0 be given and 𝒦<sub><i>R</i></sub> = {<i>t</i> ≥ 0, |<i>x</i> − <i>x</i><sub>0</sub>| + <i>Ct</i> ≤ <i>R</i>}. Let <i>g</i> and <i>g</i>′ be given on 𝒦<sub><i>R</i></sub> only, smooth, at least 0, with (1.2) at each of its points and <i>X</i><sup>5</sup><i>g</i>,&nbsp;<i>X</i><sup>5</sup><i>g</i>′&nbsp;≤&nbsp;<i>A</i> there. Let them agree at <i>t</i>&nbsp;=&nbsp;0 on |<i>x</i>&nbsp;−&nbsp;<i>x</i><sub>0</sub>|&nbsp;≤&nbsp;<i>R</i>. Then they agree on 𝒦<sub><i>R</i></sub>.</p>
+<p><em>Proof.</em> A path that ends at (<i>t</i>,&nbsp;<i>x</i>) in 𝒦<sub><i>R</i></sub> was at time <i>t</i>′&nbsp;&lt;&nbsp;<i>t</i> at <i>x</i>&nbsp;−&nbsp;(<i>t</i>&nbsp;−&nbsp;<i>t</i>′)<i>v</i>, and |<i>x</i> − (<i>t</i>&nbsp;−&nbsp;<i>t</i>′)<i>v</i> − <i>x</i><sub>0</sub>| + <i>Ct</i>′ ≤ |<i>x</i> − <i>x</i><sub>0</sub>| + <i>Ct</i> ≤ <i>R</i>. So it stays in 𝒦<sub><i>R</i></sub>. The right side at a point uses the populations at that one point, at all momenta; the moving reader’s <i>V</i>, <i>n</i>, <i>w</i> and <i>θ</i> are made from them (1.6). So with <i>δ</i>(<i>t</i>) the largest value of <i>X</i><sup>5</sup>|<i>g</i>&nbsp;−&nbsp;<i>g</i>′| over the points of 𝒦<sub><i>R</i></sub> at time <i>t</i>, (7.1) gives <i>δ</i>(<i>t</i>)&nbsp;≤&nbsp;<i>Λ</i>∫<sub>0</sub><sup><i>t</i></sup><i>δ</i>. <i>δ</i> is bounded, and measurable, since the points at time <i>t</i> are <i>x</i><sub>0</sub>&nbsp;+&nbsp;(<i>R</i>&nbsp;−&nbsp;<i>Ct</i>)<i>ζ</i> with |<i>ζ</i>|&nbsp;≤&nbsp;1 and countably many <i>ζ</i> and momenta are enough. The growth lemma gives <i>δ</i>(<i>t</i>)&nbsp;=&nbsp;0 for <i>t</i>&nbsp;&lt;&nbsp;<i>R</i>/<i>C</i>. At the last point of 𝒦<sub><i>R</i></sub>, <i>t</i>&nbsp;=&nbsp;<i>R</i>/<i>C</i>, which 7.6 and 7.9 use, the same inequality gives <i>δ</i>(<i>R</i>/<i>C</i>)&nbsp;≤&nbsp;<i>Λ</i>∫<i>δ</i>&nbsp;=&nbsp;0. For <i>R</i>&nbsp;=&nbsp;0 the set 𝒦<sub><i>R</i></sub> is one point at <i>t</i>&nbsp;=&nbsp;0, where they agree. ∎</p>
+
+<h3>7.6 R5 (b): only one</h3>
+<p>Two solutions with one start on all of flat space agree at each (<i>t</i>,&nbsp;<i>x</i>) of both: take <i>x</i><sub>0</sub>&nbsp;=&nbsp;<i>x</i> and <i>R</i>&nbsp;=&nbsp;<i>Ct</i> in 7.5. The cap <i>A</i> is that of the two solutions on [0,&nbsp;<i>t</i>], which 1.9 gives.</p>
+
+<h3>7.7 R5 (c): going on</h3>
+<p>Let <i>g</i> be a solution on [0,&nbsp;<i>T</i>), <i>T</i> finite, with <i>X</i><sup>5</sup><i>g</i>&nbsp;≤&nbsp;<i>M</i> on all of [0,&nbsp;<i>T</i>). Each <i>g</i>(<i>t</i>′), <i>t</i>′&nbsp;&lt;&nbsp;<i>T</i>, is an admissible start, with the same <i>M</i>. So by 7.3 there is one length of time <i>δ</i>&nbsp;&gt;&nbsp;0 for which a solution exists from every such start. Take <i>t</i>′&nbsp;&gt;&nbsp;<i>T</i>&nbsp;−&nbsp;<i>δ</i>, 0&nbsp;≤&nbsp;<i>t</i>′&nbsp;&lt;&nbsp;<i>T</i>. Let <i>f</i> be the solution on [<i>t</i>′,&nbsp;<i>t</i>′&nbsp;+&nbsp;<i>δ</i>] with <i>f</i>(<i>t</i>′)&nbsp;=&nbsp;<i>g</i>(<i>t</i>′). By 7.6 <i>f</i>&nbsp;=&nbsp;<i>g</i> on [<i>t</i>′,&nbsp;<i>T</i>). So <i>g</i> up to <i>t</i>′ and <i>f</i> from <i>t</i>′ on make one solution on [0,&nbsp;<i>t</i>′&nbsp;+&nbsp;<i>δ</i>], and <i>t</i>′&nbsp;+&nbsp;<i>δ</i>&nbsp;&gt;&nbsp;<i>T</i>. It is smooth at <i>t</i>′ and at <i>T</i> because <i>f</i> and <i>g</i> agree on an interval of positive length and <i>f</i> is smooth past <i>T</i>. Nothing was assumed about <i>g</i> at <i>T</i>.</p>
+
+<h3>7.8 R5 (c′): joining and cutting</h3>
+<p>Let 0&nbsp;&lt;&nbsp;<i>T</i>&nbsp;≤&nbsp;∞. <i>g</i> on [0,&nbsp;<i>T</i>) is a solution exactly when it is one on [0,&nbsp;<i>T</i>′) for every finite <i>T</i>′ with 0&nbsp;&lt;&nbsp;<i>T</i>′&nbsp;&lt;&nbsp;<i>T</i>. For each time <i>t</i>&nbsp;&lt;&nbsp;<i>T</i> there is such a <i>T</i>′ above <i>t</i>, and 1.9 asks for the bounds from 0 to each time in the interval, not up to <i>T</i>.</p>
+
+<h3>7.9 R5 (f): a finite region <i>D</i></h3>
+<p>Let <i>D</i> be open and bounded, and <i>g</i><sub>in</sub> admissible on <i>D</i>.</p>
+<ul>
+<li>(i) For a closed, bounded part <i>D</i>′ of <i>D</i> there is a smooth <i>χ</i> on places with 0&nbsp;≤&nbsp;<i>χ</i>&nbsp;≤&nbsp;1, <i>χ</i>&nbsp;=&nbsp;1 on <i>D</i>′ and <i>χ</i>&nbsp;=&nbsp;0 outside a closed, bounded part of <i>D</i>. For every such <i>χ</i>, <i>χg</i><sub>in</sub>, set to 0 outside <i>D</i>, is an admissible start on all of flat space: its bounds are those of <i>g</i><sub>in</sub> on that closed part and of <i>χ</i>’s derivatives.</li>
+<li>(ii) Let <i>f</i><sub>1</sub> and <i>f</i><sub>2</sub> be solutions on all of flat space with such starts, <i>χ</i><sub>1</sub>&nbsp;=&nbsp;<i>χ</i><sub>2</sub>&nbsp;=&nbsp;1 on <i>D</i>′. They agree at each (<i>t</i>,&nbsp;<i>x</i>) of both whose closed ball of radius <i>Ct</i> lies in <i>D</i>′: 7.5 with <i>x</i><sub>0</sub>&nbsp;=&nbsp;<i>x</i>, <i>R</i>&nbsp;=&nbsp;<i>Ct</i>.</li>
+<li>(iii) On the part reached from <i>D</i> only there is at most one solution. At a point (<i>t</i>,&nbsp;<i>x</i>) of it, <i>Ct</i>&nbsp;&lt;&nbsp;<i>d</i>(<i>x</i>,&nbsp;∂<i>D</i>). The set 𝒦<sub><i>R</i></sub> with <i>x</i><sub>0</sub>&nbsp;=&nbsp;<i>x</i>, <i>R</i>&nbsp;=&nbsp;<i>Ct</i> is closed and bounded and lies in the part, since for its points <i>d</i>(<i>x</i>′,&nbsp;∂<i>D</i>) − <i>Ct</i>′ ≥ <i>d</i>(<i>x</i>,&nbsp;∂<i>D</i>) − <i>Ct</i> &gt; 0. The bounds that 1.9 asks for on that part give the cap there, and 7.5 does the rest.</li>
+</ul>
+<p>R5 is proved. That there is a solution on the part reached from <i>D</i> only is in 8.2.</p>
+</section>
+<section>
+<h2 id="r6">8. R6: no finite last time, and the theorem</h2>
+<h3>8.1 On all of flat space</h3>
+<p>Fix a rate of 1.6 and an admissible start <i>g</i><sub>in</sub>. <i>S</i><sub><i>T</i></sub>(<i>g</i>) says: <i>g</i> is a solution on [0,&nbsp;<i>T</i>) with this start, 0&nbsp;&lt;&nbsp;<i>T</i>&nbsp;≤&nbsp;∞. It looks at <i>g</i> at times in [0,&nbsp;<i>T</i>) only.</p>
+<p>Joining. Let 0&nbsp;&lt;&nbsp;<i>M</i>&nbsp;≤&nbsp;∞, and let there be a solution on [0,&nbsp;<i>T</i>) for every finite <i>T</i> with 0&nbsp;&lt;&nbsp;<i>T</i>&nbsp;&lt;&nbsp;<i>M</i>. Then there is one on [0,&nbsp;<i>M</i>). For each <i>t</i> in [0,&nbsp;<i>M</i>) choose a finite <i>T</i><sub><i>t</i></sub> with <i>t</i>&nbsp;&lt;&nbsp;<i>T</i><sub><i>t</i></sub>&nbsp;&lt;&nbsp;<i>M</i> and a solution <i>f</i><sub><i>t</i></sub> on [0,&nbsp;<i>T</i><sub><i>t</i></sub>), and put <i>h</i>(<i>t</i>)&nbsp;=&nbsp;<i>f</i><sub><i>t</i></sub>(<i>t</i>). Take any finite <i>T</i> with 0&nbsp;&lt;&nbsp;<i>T</i>&nbsp;&lt;&nbsp;<i>M</i> and a solution <i>f</i> on [0,&nbsp;<i>T</i>). For <i>t</i>&nbsp;&lt;&nbsp;<i>T</i>, 7.6 gives <i>f</i>(<i>t</i>)&nbsp;=&nbsp;<i>f</i><sub><i>t</i></sub>(<i>t</i>)&nbsp;=&nbsp;<i>h</i>(<i>t</i>). So <i>h</i> agrees with <i>f</i> on [0,&nbsp;<i>T</i>), and <i>S</i><sub><i>T</i></sub>(<i>h</i>) holds. By 7.8 <i>S</i><sub><i>M</i></sub>(<i>h</i>) holds.</p>
+<p>No finite last time. Let 𝒯 be the set of finite <i>T</i>&nbsp;&gt;&nbsp;0 with a solution on [0,&nbsp;<i>T</i>). By 7.3 it is not empty, and by 7.8 it holds with <i>T</i> every smaller <i>T</i>′&nbsp;&gt;&nbsp;0. Suppose it does not hold every finite <i>T</i>&nbsp;&gt;&nbsp;0. Then it has a least upper bound <i>M</i>, 0&nbsp;&lt;&nbsp;<i>M</i>&nbsp;&lt;&nbsp;∞, and it holds every <i>T</i> with 0&nbsp;&lt;&nbsp;<i>T</i>&nbsp;&lt;&nbsp;<i>M</i>. By joining there is a solution <i>g</i> on [0,&nbsp;<i>M</i>). <i>M</i> is finite, so R4 bounds it on all of [0,&nbsp;<i>M</i>), and by 7.7 there is a solution on [0,&nbsp;<i>U</i>) with <i>U</i>&nbsp;&gt;&nbsp;<i>M</i>. Then <i>U</i> is in 𝒯, against the choice of <i>M</i>. So 𝒯 holds every finite <i>T</i>&nbsp;&gt;&nbsp;0, and joining with <i>M</i>&nbsp;=&nbsp;∞ gives a solution on [0,&nbsp;∞).</p>
+<p>Only one: 7.6. Speeds: 7.4. The test: 4.4, for every bounded region of 1.11 and every interval 0&nbsp;≤&nbsp;<i>t</i><sub>1</sub>&nbsp;&lt;&nbsp;<i>t</i><sub>2</sub>&nbsp;&lt;&nbsp;∞.</p>
+<p>Form 1 of section 2 is proved. This step is in Lean, for any family with the properties named (see the appendix). That the fluid’s solutions have them is on paper.</p>
+
+<h3>8.2 On a finite region <i>D</i></h3>
+<p>Let <i>D</i> be open, bounded and not empty, and <i>g</i><sub>in</sub> admissible on <i>D</i>. <i>D</i>ᶜ is the complement of <i>D</i> in flat space. For <i>x</i> in <i>D</i> its distance <i>d</i>(<i>x</i>,&nbsp;<i>D</i>ᶜ) is the distance to the edge. Put <i>m</i>(<i>t</i>,&nbsp;<i>x</i>) = <i>d</i>(<i>x</i>,&nbsp;<i>D</i>ᶜ) − <i>Ct</i>. The part reached from <i>D</i> only is 𝒟 = {<i>t</i> ≥ 0, <i>x</i> in <i>D</i>, <i>m</i> &gt; 0}.</p>
+<p>Inner parts. For <i>j</i>&nbsp;=&nbsp;1,&nbsp;2,&nbsp;… let</p>
+<p class="eq"><i>D</i><sub><i>j</i></sub> = {<i>x</i> : <i>d</i>(<i>x</i>,&nbsp;<i>D</i>ᶜ) ≥ <i>Cτ</i><sub>0</sub>/<i>j</i>},&emsp;𝒟<sub><i>j</i></sub> = {<i>t</i> ≥ 0, <i>m</i>(<i>t</i>,&nbsp;<i>x</i>) &gt; <i>Cτ</i><sub>0</sub>/<i>j</i>}. <span class="no">(8.1)</span></p>
+<p>(Any fixed length may stand for <i>Cτ</i><sub>0</sub>. For small <i>j</i> the sets can be empty; then leave them out.) Each <i>D</i><sub><i>j</i></sub> is closed and bounded and lies in <i>D</i>. Both families grow with <i>j</i>, and since <i>m</i>&nbsp;&gt;&nbsp;0 on 𝒟 the 𝒟<sub><i>j</i></sub> together are 𝒟. If (<i>t</i>,&nbsp;<i>x</i>) is in 𝒟<sub><i>j</i></sub> and |<i>y</i>&nbsp;−&nbsp;<i>x</i>|&nbsp;≤&nbsp;<i>Ct</i>, then <i>d</i>(<i>y</i>,&nbsp;<i>D</i>ᶜ) ≥ <i>d</i>(<i>x</i>,&nbsp;<i>D</i>ᶜ) − <i>Ct</i> &gt; <i>Cτ</i><sub>0</sub>/<i>j</i>. So the closed ball of radius <i>Ct</i> around <i>x</i> lies in <i>D</i><sub><i>j</i></sub>. Nothing is asked of the edge of <i>D</i>, nor that <i>D</i> is in one piece.</p>
+<p>The solutions that are cut off. Take <i>χ</i><sub><i>j</i></sub> as in 7.9 (i) for <i>D</i>′&nbsp;=&nbsp;<i>D</i><sub><i>j</i></sub>, and let <i>f</i><sub><i>j</i></sub> be the solution of 8.1 for all time with the start <i>χ</i><sub><i>j</i></sub>&nbsp;<i>g</i><sub>in</sub>. For <i>k</i>&nbsp;≥&nbsp;<i>j</i> both <i>χ</i><sub><i>j</i></sub> and <i>χ</i><sub><i>k</i></sub> are 1 on <i>D</i><sub><i>j</i></sub>, so by 7.9 (ii) <i>f</i><sub><i>k</i></sub>&nbsp;=&nbsp;<i>f</i><sub><i>j</i></sub> on 𝒟<sub><i>j</i></sub>. Put <i>g</i>&nbsp;=&nbsp;<i>f</i><sub><i>j</i></sub> on 𝒟<sub><i>j</i></sub>. This is one function on 𝒟.</p>
+<p>It is a solution there. <i>m</i> is continuous, so each point of 𝒟<sub><i>j</i></sub> has a neighbourhood, within <i>t</i>&nbsp;≥&nbsp;0, that lies in 𝒟<sub><i>j</i></sub>. There <i>g</i> is <i>f</i><sub><i>j</i></sub>, with all its changes: smooth, at least 0, with (1.2). For <i>x</i> in <i>D</i> and <i>Cτ</i><sub>0</sub>/<i>j</i>&nbsp;&lt;&nbsp;<i>d</i>(<i>x</i>,&nbsp;<i>D</i>ᶜ), <i>g</i>(0,&nbsp;<i>x</i>) = <i>χ</i><sub><i>j</i></sub>(<i>x</i>) <i>g</i><sub>in</sub>(<i>x</i>) = <i>g</i><sub>in</sub>(<i>x</i>). Let <i>K</i><sub>0</sub> be a closed, bounded piece of 𝒟. <i>m</i> has a smallest value on <i>K</i><sub>0</sub>, above 0. Take <i>j</i> with <i>Cτ</i><sub>0</sub>/<i>j</i> below it: then all of <i>K</i><sub>0</sub> lies in 𝒟<sub><i>j</i></sub> for this one <i>j</i>. So at every point of <i>K</i><sub>0</sub> <i>g</i> and all its changes are those of <i>f</i><sub><i>j</i></sub>, which has every bound of 1.9 with one number each, up to the last time in <i>K</i><sub>0</sub>. So <i>g</i> is a solution on that part as 1.9 defines it.</p>
+<p>Only one: 7.9 (iii). Speeds: 7.4. The test: for a region that stays in 𝒟 with its surface from <i>t</i><sub>1</sub> to <i>t</i><sub>2</sub>, 4.4.</p>
+<p>Form 2 is proved. The solution is built from the <i>f</i><sub><i>j</i></sub>. It is there at each place <i>x</i> for every <i>t</i> with <i>Ct</i>&nbsp;&lt;&nbsp;<i>d</i>(<i>x</i>,&nbsp;<i>D</i>ᶜ). Nothing is said about later times.</p>
+
+<h3>8.3 On a box with joined faces</h3>
+<p>The box has the periods <i>ℓ</i><sub>1</sub>,&nbsp;<i>ℓ</i><sub>2</sub>,&nbsp;<i>ℓ</i><sub>3</sub>&nbsp;&gt;&nbsp;0 along the directions of space <i>ê</i><sub>1</sub>,&nbsp;<i>ê</i><sub>2</sub>,&nbsp;<i>ê</i><sub>3</sub>. A population on it is one on flat space that is unchanged when every place is shifted by a period 𝐥&nbsp;=&nbsp;∑&nbsp;<i>N</i><sub><i>i</i></sub><i>ℓ</i><sub><i>i</i></sub><i>ê</i><sub><i>i</i></sub>, <i>N</i><sub><i>i</i></sub> whole numbers. A solution on the box is a solution on all of flat space that repeats.</p>
+<p>There is one, and only one. Let <i>g</i><sub>in</sub> repeat, and let <i>f</i> be the solution of 8.1. <i>f</i><sub>𝐥</sub>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;<i>p</i>) = <i>f</i>(<i>t</i>,&nbsp;<i>x</i>&nbsp;+&nbsp;𝐥,&nbsp;<i>p</i>) has the same start. It obeys (1.2), since neither side names a place and <i>Q</i> at a point is made from the population at that point. It is in the class of 1.9. So by 7.6 <i>f</i><sub>𝐥</sub>&nbsp;=&nbsp;<i>f</i> for every period: <i>f</i> repeats. Two solutions on the box are two on flat space with one start, so they agree. Speeds: 7.4.</p>
+<p>The test for number, energy and momentum, for every region of the box. A region 𝒜 may go round the box, or be all of it. By (4.3) ∂<sub><i>t</i></sub>&nbsp;<i>R</i>&nbsp;+&nbsp;∇·<i>Φ</i>&nbsp;=&nbsp;0 at every point, for <i>R</i>&nbsp;=&nbsp;<i>N</i>,&nbsp;<i>E</i>,&nbsp;<i>F</i>/<i>C</i><sup>2</sup> and its flow <i>Φ</i>&nbsp;=&nbsp;<i>J</i>,&nbsp;<i>F</i>,&nbsp;<i>S</i>. These repeat. Take finitely many smooth <i>ψ</i><sub><i>i</i></sub>&nbsp;≥&nbsp;0 on the box that add up to 1, each 0 outside a ball that lies in flat space without meeting itself. The ball can be taken a little larger, so that <i>ψ</i><sub><i>i</i></sub><i>Φ</i> is 0 near its surface. The sum rule of flat space asks for a surface of smooth pieces only where the flow is not 0. So it holds for <i>ψ</i><sub><i>i</i></sub><i>Φ</i> on the part of 𝒜 in the ball, with nothing going out through the ball’s own surface. Add over <i>i</i>: the <i>ψ</i><sub><i>i</i></sub> add up to 1 and their changes with place to 0. So the sum of ∇·<i>Φ</i> over 𝒜 is what <i>Φ</i> carries out through the surface of 𝒜, and</p>
+<p class="eq">[inside 𝒜 at <i>t</i><sub>2</sub>] − [inside 𝒜 at <i>t</i><sub>1</sub>] + [out through the surface, less in] = 0. <span class="no">(8.2)</span></p>
+<p>Angular momentum, inside one copy. Take a region that lies in one closed copy of the box, its surface made of finitely many smooth pieces, those on the faces included. It is a region of 1.11 in flat space, and <i>f</i> is a solution there. So 4.4 holds for (<i>x</i>&nbsp;−&nbsp;<i>O</i>)&nbsp;×&nbsp;<i>p</i>.</p>
+<p>Angular momentum, round the box. The box as a whole has no angular momentum. <i>x</i> read inside one copy jumps by −<i>ℓ</i><sub><i>i</i></sub><i>ê</i><sub><i>i</i></sub>, or its opposite, when a particle passes the face across <i>ê</i><sub><i>i</i></sub>. So (<i>x</i>&nbsp;−&nbsp;<i>O</i>)&nbsp;×&nbsp;<i>p</i> jumps by −<i>ℓ</i><sub><i>i</i></sub><i>ê</i><sub><i>i</i></sub>&nbsp;×&nbsp;<i>p</i>, or its opposite, though nothing has acted on the particle. That is 0 exactly when the particle crosses straight on. The balance fails in general.</p>
+<p>An example. Let <i>g</i><sub>in</sub>&nbsp;=&nbsp;<i>B</i>&nbsp;<i>e</i><sup>−<i>ε</i>/<i>θ</i></sup> at every place, with <i>ε</i>&nbsp;=&nbsp;<i>γ</i>(<i>e</i>&nbsp;−&nbsp;<i>V</i>·<i>p</i>), |<i>V</i>|&nbsp;&lt;&nbsp;<i>C</i> and <i>V</i><sub>1</sub><i>V</i><sub>2</sub>&nbsp;≠&nbsp;0. It is admissible, <i>V</i> is the reader of R1, and <i>g</i><sub>in</sub> is its own <i>g</i>*, so the solution is <i>g</i><sub>in</sub> at every time. With <i>q</i> as in section 1, terms odd in <i>q</i> add up to 0, and with <i>Π</i> = (<i>C</i><sup>2</sup>/3)∫|<i>q</i>|<sup>2</sup><i>ĝ</i> <i>d</i><sup>3</sup><i>q</i>/<i>ε</i> &gt; 0</p>
+<p class="eq"><i>S</i> = <i>Π</i> <i>I</i><sub>3</sub> + <i>γ</i><sup>2</sup>(<i>w</i>&nbsp;+&nbsp;<i>Π</i>) <i>V</i>⊗<i>V</i>/<i>C</i><sup>2</sup>,&emsp;so&emsp;<i>S</i><sub>12</sub> ≠ 0. <span class="no">(8.3)</span></p>
+<p>This <i>Π</i> is <i>nθ</i>: the change of <i>e</i><sup>−<i>ε</i>/<i>θ</i></sup> with <i>q</i> is −(<i>C</i><sup>2</sup><i>q</i>/<i>εθ</i>)<i>e</i><sup>−<i>ε</i>/<i>θ</i></sup>, and integrating by parts turns the sum into <i>θ</i>∫<i>ĝ</i>&nbsp;<i>d</i><sup>3</sup><i>q</i>.</p>
+<p>Take a tube that goes round the box along <i>ê</i><sub>1</sub>, with a cross-section of area <i>A</i><sub>0</sub> inside one copy, away from its faces. What is inside does not change. Over the closed surface of the tube inside one copy, cut faces included, the outflow of (<i>x</i>&nbsp;−&nbsp;<i>O</i>)&nbsp;×&nbsp;<i>p</i> is 0, since <i>S</i> is symmetric. The two cut faces give <i>A</i><sub>0</sub><i>ℓ</i><sub>1</sub>&nbsp;<i>ê</i><sub>1</sub>&nbsp;×&nbsp;(<i>Sê</i><sub>1</sub>). So through the side goes <i>A</i><sub>0</sub><i>ℓ</i><sub>1</sub>(0,&nbsp;<i>S</i><sub>13</sub>,&nbsp;−<i>S</i><sub>12</sub>) in each unit of time, which is not 0. This is why form 3 keeps angular momentum to regions inside one copy.</p>
+<p>Form 3 is proved, and with it R6 and Theorem R.</p>
+</section>
+
+<section>
+<h2 id="velocity">9. The velocity and the pressure</h2>
+<p>Theorem R is about the population. The official question asks about a velocity and a pressure. This section gives the statement of that kind for our fluid. It is not the official problem, and proving it does not win the prize. The prize is for the ordinary equation.</p>
+
+<h3>9.1 What the official text asks</h3>
+<p>The official text, <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Existence and smoothness of the Navier–Stokes equation</a> by C. L. Fefferman for the Clay Mathematics Institute, asks for a proof of one of four statements. (A) is smooth on all of space, (B) is smooth on the box that repeats, and (C) and (D) are breakdown on the one or the other. (B) says this. Take any viscosity above 0 and any smooth start velocity on the box with divergence 0, and no outside force. Then there are a velocity and a pressure, smooth for all time, that begin at that start, repeat with the box and obey the equations: the momentum equation with its friction term, and divergence 0. We take (B), because the box is finite and one of the four is enough.</p>
+
+<h3>9.2 The statement for our fluid</h3>
+<p>The friction. Fix one rate <i>ν</i><sub>1</sub>(<i>n</i>) of 1.6 that is above 0 at every density above 0, such as exp(−<i>n</i><sub><i>c</i></sub>/<i>n</i>)/<i>τ</i><sub>1</sub>. Take any strength <i>λ</i>&nbsp;&gt;&nbsp;0. The rate is <i>ν</i>&nbsp;=&nbsp;<i>λν</i><sub>1</sub>. It has the three properties of 1.6 again, with the ceiling <i>λ</i>/<i>τ</i><sub>1</sub>.</p>
+<p><i>λ</i> runs the other way from the official viscosity. It says how often particles meet. The more often they meet, the closer the population stays to its local equilibrium and the smaller the friction stress 𝒯 below. So a large <i>λ</i> is like a small official viscosity. The bounds of the proof grow with <i>λ</i>. So nothing is said here about <i>λ</i> growing without end, and nothing about the ordinary equation follows that way.</p>
+<p>Statement <i>B</i><sub><i>R</i></sub>. Take any <i>λ</i>&nbsp;&gt;&nbsp;0 and the box with joined faces. Let <i>V</i><sub>0</sub>(<i>x</i>) be any smooth velocity on the box with |<i>V</i><sub>0</sub>|&nbsp;&lt;&nbsp;<i>C</i> everywhere, and <i>n</i><sub>0</sub>(<i>x</i>)&nbsp;&gt;&nbsp;0, <i>Π</i><sub>0</sub>(<i>x</i>)&nbsp;&gt;&nbsp;0 any smooth density and pressure. The particles start in the local equilibrium that has this velocity, density and pressure. There is no outside force. Then there are a velocity <i>V</i>(<i>t</i>,&nbsp;<i>x</i>), a pressure <i>Π</i>(<i>t</i>,&nbsp;<i>x</i>), a density <i>n</i>(<i>t</i>,&nbsp;<i>x</i>) and an energy density <i>w</i>(<i>t</i>,&nbsp;<i>x</i>), smooth at every place of the box and every time <i>t</i>&nbsp;≥&nbsp;0, that begin at <i>V</i><sub>0</sub>, <i>Π</i><sub>0</sub> and <i>n</i><sub>0</sub>, repeat with the box, and are the readings of a population that obeys (1.2). <i>V</i> is the velocity of the reader who reads no energy flow, and <i>Π</i>&nbsp;=&nbsp;<i>nθ</i>, with <i>θ</i> the letter of the local equilibrium (1.6). They satisfy</p>
+<p class="eq">∂<sub><i>t</i></sub> <i>N</i> + div <i>J</i> = 0,&emsp;∂<sub><i>t</i></sub> <i>E</i> + div <i>F</i> = 0,&emsp;∂<sub><i>t</i></sub> <i>F</i>/<i>C</i><sup>2</sup> + div <i>S</i> = 0, <span class="no">(1<sub><i>R</i></sub>)</span></p>
+<p class="eq"><i>S</i> = <i>Π</i> <i>I</i><sub>3</sub> + <i>γ</i><sup>2</sup>(<i>w</i>&nbsp;+&nbsp;<i>Π</i>) <i>V</i>⊗<i>V</i>/<i>C</i><sup>2</sup> + 𝒯,&emsp;<i>F</i> = <i>γ</i><sup>2</sup>(<i>w</i>&nbsp;+&nbsp;<i>Π</i>) <i>V</i> + 𝒯<i>V</i>,&emsp;<i>E</i> = <i>γ</i><sup>2</sup>(<i>w</i>&nbsp;+&nbsp;<i>Π</i>) − <i>Π</i> + <i>V</i>·𝒯<i>V</i>/<i>C</i><sup>2</sup>,</p>
+<p class="eq"><i>J</i> = <i>γ</i> <i>n</i> <i>V</i> + <i>j</i>,&emsp;<i>N</i> = <i>γ</i> <i>n</i> + <i>V</i>·<i>j</i>/<i>C</i><sup>2</sup>,</p>
+<p>with 𝒯 and <i>j</i> read from the population. (Here 𝒯 is the friction stress, not the set of times of 8.1, and <i>j</i> is a flow of number, not the <i>j</i> of 6.4.) The velocity of the matter, <i>J</i>/<i>N</i>, is smooth as well; it need not equal <i>V</i>. |<i>V</i>|&nbsp;&lt;&nbsp;<i>C</i> everywhere and always, <i>n</i>&nbsp;&gt;&nbsp;0 everywhere and always, and the complete energy in the box does not change.</p>
+
+<h3>9.3 The proof</h3>
+<p>Step 1. Every such velocity is the velocity of an admissible start. The box is closed and bounded, so |<i>V</i><sub>0</sub>|/<i>C</i>&nbsp;≤&nbsp;<i>β</i>&nbsp;&lt;&nbsp;1 for one <i>β</i>, <i>γ</i><sub>0</sub> has a largest value, and <i>n</i><sub>0</sub> and <i>Θ</i><sub>0</sub>&nbsp;=&nbsp;<i>Π</i><sub>0</sub>/(<i>n</i><sub>0</sub><i>E</i><sub>0</sub>) lie between positive numbers. Take the local equilibrium itself as the start,</p>
+<p class="eq"><i>g</i><sub>in</sub> = (<i>n</i><sub>0</sub>/(<i>p</i><sub>0</sub><sup>3</sup> <i>Z</i>(<i>Θ</i><sub>0</sub>))) exp(−(<i>r</i><sub>0</sub>&nbsp;−&nbsp;1)/<i>Θ</i><sub>0</sub>),&emsp;<i>r</i><sub>0</sub> = <i>γ</i><sub>0</sub>(<i>X</i>&nbsp;−&nbsp;<i>b</i><sub>0</sub>·<i>u</i>),&emsp;<i>b</i><sub>0</sub> = <i>V</i><sub>0</sub>/<i>C</i>.</p>
+<p>It is smooth and repeats with the box. By (1.3) <i>X</i>&nbsp;≤&nbsp;2<i>γ</i><sub>0</sub><i>r</i><sub>0</sub>, so the exponential falls at least as fast as exp(−<i>cX</i>) with one <i>c</i>&nbsp;&gt;&nbsp;0. Each derivative in place and momentum multiplies it by at most a power of <i>X</i> times a number. So all the bounds of an admissible start hold.</p>
+<p>Step 2. Its readings are the ones asked for. For the reader <i>V</i><sub>0</sub> it is a function of |<i>y</i>| alone, so ∫&nbsp;<i>y</i>&nbsp;<i>ĝ</i>&nbsp;<i>d</i><sup>3</sup><i>y</i>&nbsp;=&nbsp;0, which is (3.1) at <i>a</i>&nbsp;=&nbsp;<i>V</i><sub>0</sub>. By 3.3 there is only one such reader, so <i>V</i>(0,&nbsp;<i>x</i>)&nbsp;=&nbsp;<i>V</i><sub>0</sub>(<i>x</i>). By (3.7) its density is <i>n</i><sub>0</sub> and its <i>Θ</i> is <i>Θ</i><sub>0</sub>, so its pressure is <i>n</i><sub>0</sub><i>E</i><sub>0</sub><i>Θ</i><sub>0</sub>&nbsp;=&nbsp;<i>Π</i><sub>0</sub>. In the same way <i>j</i>&nbsp;=&nbsp;0, and 𝒯&nbsp;=&nbsp;0 by (8.3) and the line below it, so <i>N</i>&nbsp;=&nbsp;<i>γ</i><sub>0</sub><i>n</i><sub>0</sub>&nbsp;&gt;&nbsp;0: fluid everywhere.</p>
+<p>Step 3. The population is smooth for all time: Theorem R, form 3, for the rate <i>λν</i><sub>1</sub>.</p>
+<p>Step 4. Fluid everywhere at every time. Let <i>H</i> be a finite time. On [0,&nbsp;<i>H</i>] (6.2) caps every power of <i>X</i> times <i>g</i>. So by (6.8), for the rate <i>λν</i><sub>1</sub> with <i>i</i>&nbsp;=&nbsp;0, |<i>β</i>|&nbsp;=&nbsp;0, <i>a</i>&nbsp;=&nbsp;0 there is one <i>κ</i> with 0&nbsp;≤&nbsp;<i>L</i>&nbsp;≤&nbsp;<i>κ</i> on [0,&nbsp;<i>H</i>]. Take a place <i>x</i> and 0&nbsp;&lt;&nbsp;<i>t</i>&nbsp;≤&nbsp;<i>H</i>. A particle at rest stays at <i>x</i>, so ∂<sub><i>t</i></sub> <i>g</i>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;0) = <i>G</i> − <i>L</i> <i>g</i> ≥ −<i>κ</i> <i>g</i>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;0). Here <i>g</i><sub>in</sub>(<i>x</i>,&nbsp;0)&nbsp;&gt;&nbsp;0, since the exponential is above 0 at every momentum. So <i>g</i>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;0) ≥ <i>e</i><sup>−<i>κt</i></sup> <i>g</i><sub>in</sub>(<i>x</i>,&nbsp;0) &gt; 0, and <i>N</i>(<i>t</i>,&nbsp;<i>x</i>)&nbsp;&gt;&nbsp;0 because <i>g</i> is continuous in <i>p</i>.</p>
+<p>Step 5. The velocity and the pressure are smooth. By 3.8 <i>V</i>, <i>n</i>, <i>w</i> and <i>Θ</i> depend smoothly on the readings wherever <i>N</i>&nbsp;&gt;&nbsp;0, and the readings are smooth on <i>t</i>&nbsp;≥&nbsp;0. <i>Π</i>&nbsp;=&nbsp;<i>nθ</i>, and <i>J</i>/<i>N</i> is smooth since <i>N</i>&nbsp;&gt;&nbsp;0. |<i>V</i>|&nbsp;&lt;&nbsp;<i>C</i> by R1.</p>
+<p>Step 6. The balances and the energy. (1<sub><i>R</i></sub>) is (4.3). The complete energy in the box is constant by R2. The formulas for <i>S</i>, <i>F</i>, <i>E</i>, <i>J</i> and <i>N</i> follow from (3.1), from <i>w</i>&nbsp;=&nbsp;<i>E</i>&nbsp;−&nbsp;<i>V</i>·<i>F</i>/<i>C</i><sup>2</sup> and from <i>n</i> = <i>γ</i>(<i>N</i>&nbsp;−&nbsp;<i>V</i>·<i>J</i>/<i>C</i><sup>2</sup>). ∎</p>
+
+<h3>9.4 Other starts</h3>
+<p>For the starts of step 1 the rate need not be above 0 everywhere: step 4 uses only that some particles are at rest. For any other admissible start with fluid everywhere the velocity and the pressure stay smooth for all time too, and there this proof asks that the rate is above 0 at every density above 0. Only step 4 changes. At a place <i>x</i> let <i>N</i>(0,&nbsp;<i>x</i>)&nbsp;&gt;&nbsp;0. <i>N</i> is continuous, so there is matter at <i>x</i> for small <i>t</i>′&nbsp;&gt;&nbsp;0 as well. There <i>G</i>&nbsp;&gt;&nbsp;0, since <i>g</i>*&nbsp;&gt;&nbsp;0 at every momentum and <i>ν</i>&nbsp;&gt;&nbsp;0. A particle at rest stays at <i>x</i>, so with <i>κ</i> as in step 4 <i>g</i>(<i>t</i>,&nbsp;<i>x</i>,&nbsp;0) ≥ ∫<sub>0</sub><sup><i>t</i></sup> <i>e</i><sup>−<i>κ</i>(<i>t</i>−<i>t</i>′)</sup> <i>G</i>(<i>t</i>′,&nbsp;<i>x</i>,&nbsp;0) <i>dt</i>′ &gt; 0 for 0&nbsp;&lt;&nbsp;<i>t</i>&nbsp;≤&nbsp;<i>H</i>, and <i>N</i>(<i>t</i>,&nbsp;<i>x</i>)&nbsp;&gt;&nbsp;0 because <i>g</i> is continuous in <i>p</i>.</p>
+
+<h3>9.5 Line by line</h3>
+<table class="tried">
+<thead><tr><th>Official (B)</th><th>Statement <i>B</i><sub><i>R</i></sub></th><th>The same?</th></tr></thead>
+<tbody>
+<tr><td>Three directions, a box that repeats, for the pressure as well</td><td>The same. The twelve internal directions are carried in the measure, with nothing flowing along them</td><td>Yes</td></tr>
+<tr><td>Every viscosity above 0: every strength of one kind of friction</td><td>Every strength <i>λ</i>&nbsp;&gt;&nbsp;0 of one kind of friction</td><td>Yes in form. <i>λ</i> runs the other way (9.2), and the kind differs, see below</td></tr>
+<tr><td>Any smooth start velocity with divergence 0. It is the whole start</td><td>Any smooth start velocity below <i>C</i>, with divergence 0 or not, with any smooth density and pressure above 0. The particles start in local equilibrium</td><td>Yes, with the speed limit. The start of the particles is a choice, see 9.6</td></tr>
+<tr><td>No outside force</td><td>None</td><td>Yes</td></tr>
+<tr><td>Pressure and velocity smooth for all <i>t</i>&nbsp;≥&nbsp;0</td><td><i>Π</i> and <i>V</i> smooth for all <i>t</i>&nbsp;≥&nbsp;0</td><td>Yes</td></tr>
+<tr><td>Bounded energy: asked in (A), not in (B)</td><td>The complete energy is constant</td><td>More than is asked</td></tr>
+<tr><td>The density never changes: the velocity has divergence 0</td><td>The density changes</td><td>No. With a fixed density pressure acts at once over any distance. In this fluid particles act on each other only where they meet and move slower than <i>C</i>, so nothing reaches a far place at once</td></tr>
+<tr><td>The friction term is a formula in the velocity</td><td>The stress 𝒯 is what the particles carry</td><td>No. This is the fluid made of particles</td></tr>
+</tbody></table>
+
+<h3>9.6 What a critic will say</h3>
+<ol>
+<li>“The velocity and the pressure do not have an equation of their own.” True. For any smooth <i>V</i> and <i>Π</i> one can write down some 𝒯 that makes the balances hold. The statement says something only because 𝒯 comes from one population that obeys (1.2).</li>
+<li>“The friction was chosen so that the proof works.” True of its fading in thin fluid. In the official problem the density never changes, so there a rate that depends on the density alone would be one constant too, and the fading would never be met. That does not answer the critic here, where the density changes. For a rate that is constant at every density the proof has a gap: a floor under the density.</li>
+<li>“It holds with no friction at all.” True, and the strongest of the five. At rate 0 every particle keeps its velocity, and the proof still works. So friction is not what keeps this fluid smooth. The particles do, and the ceiling and the fading see to it that the friction does not spoil that. In the official problem it is the other way round: friction is the one thing that smooths the flow, and at viscosity 0 the question is open as well.</li>
+<li>“The particles, not the relativity, keep it smooth.” Nothing here shows that the relativity is needed.</li>
+<li>“The start of the particles was chosen.” True. Many populations have the same velocity, density and pressure, and each has its own flow. The statement is proved for the one in local equilibrium. For every other admissible start with fluid everywhere the velocity and the pressure stay smooth too, by 9.4.</li>
+</ol>
+
+<h3>9.7 What (B) does not ask</h3>
+<p>So these are not needed for statement <i>B</i><sub><i>R</i></sub>: a flow along the internal directions, friction of every kind, and all of space, which is statement (A). For our fluid (A) would ask for one thing not worked out: that the energy of the motion stays finite in a fluid that fills all of space.</p>
+</section>
+
+<section>
+<h2 id="appendix">Appendix: for AI reviewers</h2>
+<p>This part is only for AI reviewers. It says what Lean holds and what stays on paper, what is not shown, and who has read the proof.</p>
+
+<h3>What Lean holds</h3>
+<p>Two files, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/OwnFluidKeyEstimate.lean">the key estimate</a> and <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/OwnFluidNoLastTime.lean">no last time</a>, in Lean 4.37.0-rc1 with Mathlib, warnings as errors. No axiom of our own, no definition of our own. Both rest on propext, Classical.choice and Quot.sound only.</p>
+<table class="tried">
+<thead><tr><th>Theorem in Lean</th><th>What it says</th><th>What stays on paper</th></tr></thead>
+<tbody>
+<tr><td>R3.sublevel</td><td><i>r</i>&nbsp;≥&nbsp;1, <i>T</i>&nbsp;&gt;&nbsp;0, <i>b</i>&nbsp;≥&nbsp;1 and 1 + (<i>r</i>&nbsp;−&nbsp;1)/<i>T</i> ≤ <i>b</i> give <i>r</i><sup>2</sup> − 1 ≤ <i>b</i><sup>2</sup><i>T</i>(2&nbsp;+&nbsp;<i>T</i>). It is used in 5.3 with <i>T</i>&nbsp;=&nbsp;<i>Θ</i> and <i>b</i>&nbsp;=&nbsp;<i>β</i></td><td>The volume that follows from it</td></tr>
+<tr><td>R3.return_estimate</td><td>For every real <i>k</i>&nbsp;&gt;&nbsp;4: if eight facts hold about sums over momentum, and nine conditions on the range of the letters, then (5.1), its form with <i>ν</i>, and <i>C</i><sub><i>k</i></sub>&nbsp;&gt;&nbsp;0. The nine conditions: <i>Θ</i>&nbsp;&gt;&nbsp;0, <i>m</i>&nbsp;&gt;&nbsp;0, <i>μ</i>&nbsp;&gt;&nbsp;1, <i>γ</i>&nbsp;≥&nbsp;1, 0&nbsp;≤&nbsp;|<i>b</i>|&nbsp;&lt;&nbsp;1, <i>P</i>&nbsp;≥&nbsp;0, <i>Z</i>&nbsp;&gt;&nbsp;0, <i>τ</i><sub>0</sub>&nbsp;&gt;&nbsp;0, 0&nbsp;≤&nbsp;<i>ν</i>&nbsp;≤&nbsp;1/<i>τ</i><sub>0</sub></td><td>The eight facts. They are: 0&nbsp;&lt;&nbsp;⟨1/<i>r</i>⟩&nbsp;≤&nbsp;1; (3.8); the mean of 1&nbsp;+&nbsp;<i>s</i>, in (5.4); ∫<i>Xĝ</i>&nbsp;=&nbsp;<i>γmμ</i>, in (5.3); Hölder’s inequality in 5.4; <i>X</i><sup><i>k</i></sup><i>ĝ</i>&nbsp;≤&nbsp;<i>P</i> under the sum; (5.5) by layers; <i>Z</i>&nbsp;≥&nbsp;<i>e</i><sup>−1</sup><i>W</i><sub>1</sub>. That the letters are the fluid’s readings. Points with no matter</td></tr>
+<tr><td>R6.growth</td><td><i>T</i> a real number or ∞. <i>P</i>&nbsp;≥&nbsp;0 on [0,&nbsp;<i>T</i>), measurable there, bounded on each [0,&nbsp;<i>T</i>′], <i>T</i>′&nbsp;&lt;&nbsp;<i>T</i>, with <i>P</i>(<i>t</i>)&nbsp;≤&nbsp;<i>P</i>(0)&nbsp;+&nbsp;<i>c</i>∫<sub>0</sub><sup><i>t</i></sup><i>P</i> and <i>c</i>&nbsp;≥&nbsp;0, gives <i>P</i>(<i>t</i>)&nbsp;≤&nbsp;<i>P</i>(0)<i>e</i><sup><i>ct</i></sup></td><td>That <i>P</i><sub><i>k</i></sub>, 𝒴<sub><i>m</i></sub>&nbsp;+&nbsp;<i>a</i>/<i>b</i>, 𝒵&nbsp;+&nbsp;<i>a</i>/(2<i>b</i>) of 7.3 and <i>δ</i> of 7.5 are such functions. The end of a closed interval (6.1)</td></tr>
+<tr><td>R6.noFiniteLastTime</td><td>For any family <i>S</i><sub><i>T</i></sub> with the properties 7.3, 7.6, 7.7, 7.8 (joining, cutting), R4, and “<i>S</i><sub><i>T</i></sub>(<i>g</i>) looks at [0,&nbsp;<i>T</i>) only”: there is a <i>g</i> with <i>S</i><sub>∞</sub>(<i>g</i>), and two such agree at every <i>t</i>&nbsp;≥&nbsp;0</td><td>That the fluid’s solutions have these properties. Forms 2 and 3. The speeds. The test</td></tr>
+</tbody></table>
+<p>R1 and R2 have no Lean. Of R4 and R5 Lean holds only the growth lemma they use. R3 as a whole is not proved in Lean, and Theorem R is not. Nothing of section 9 is in Lean. The proof of Theorem R is this page.</p>
+
+<h3>What is not shown</h3>
+<ul>
+<li>Nothing here is about the official Navier–Stokes problem, or about its equation for the velocity and the pressure. How that equation follows from this one is not worked out here.</li>
+<li>Nothing here shows that relativity is needed for a smooth fluid.</li>
+<li>A bound like the key estimate (5.1) has long been known for an older model of this kind, without a speed limit and with a constant rate: a power of the speed times the local balance is at most a fixed number times the largest value of the same power times the population (<a href="https://doi.org/10.1007/BF00383223">Perthame and Pulvirenti, 1993</a>, as given by <a href="https://arxiv.org/abs/2408.08163">Lee, Park and Yun</a>). We haven’t read the 1993 paper itself, and we haven’t compared the two proofs.</li>
+<li>The population and its friction are premises of the model. They are not derived from the rest of our theory.</li>
+<li>A rate without the three properties of 1.6 is not covered. For a constant rate above 0, and for a rate <i>κn</i> with <i>κ</i>&nbsp;&gt;&nbsp;0, there are admissible starts with no solution in the class of 1.9. Here is the reason for the constant rate. Near <i>x</i>&nbsp;=&nbsp;0 let the start be <i>x</i><sub>1</sub><sup>2</sup><i>A</i>(<i>p</i>)&nbsp;+&nbsp;<i>x</i><sub>2</sub><sup>2</sup><i>B</i>(<i>p</i>), with <i>A</i> and <i>B</i> two narrow streams in opposite directions. With a constant rate <i>G</i>[<i>sh</i>]&nbsp;=&nbsp;<i>sG</i>[<i>h</i>] for every number <i>s</i>&nbsp;&gt;&nbsp;0, so <i>G</i> has degree 2 in <i>x</i> near 0, and it doesn’t change when <i>x</i><sub>1</sub> or <i>x</i><sub>2</sub> changes its sign. If it had second derivatives at 0 without a jump, it would have to be <i>x</i><sub>1</sub><sup>2</sup><i>G</i>[<i>A</i>]&nbsp;+&nbsp;<i>x</i><sub>2</sub><sup>2</sup><i>G</i>[<i>B</i>]. It isn’t: at a momentum outside both streams the mixture of the two has a wide local balance, and each stream alone has almost none there. (Worked out by computer for one example: 0.06 against less than 10<sup>−48</sup>.) So the right side of (1.2) isn’t smooth at the start, and no smooth solution begins there. The rate <i>κn</i> isn’t shown on this page. Nothing here uses either.</li>
+<li><i>V</i>, <i>γ</i>, <i>θ</i> and <i>B</i> have no value where there is no matter, and they need not have a smooth continuation to such a place. The population and the readings <i>N</i>, <i>E</i>, <i>F</i> and <i>S</i> are smooth there.</li>
+<li>On a finite region nothing is said after the time at which something from outside can have arrived.</li>
+<li>Three gaps in the population stay. There is no map from the joint wave of all the particles to it. Its change is continuous and fixed in advance, while our wider theory goes in whole steps and takes one of several possible outcomes at each step. And it has no flow along the internal directions.</li>
+</ul>
+
+<h3>Who has read the proof</h3>
+<p>Codex worked out most of it. Two Claude readers read the whole. Section 9 was read by one Claude reader, and not by Codex. One of the two also held this page against the proof it was made from. The same reader then read the changes made after that, and asked for a few more, in this appendix only. No mathematician outside has read any of it.</p>
+</section>
+
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer>
+</main></div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

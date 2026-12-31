@@ -15,7 +15,7 @@ The main theorem, `at_most_and_at_least`, says:
 3. "At most", over a closed stretch of `t` where `D` is more than 0: `X` stays limited.
 4. "At most" never shows growing without limit: where `A` is not negative, `X = 0` meets it, zero in `D` or not.
 5. "At least" never shows staying limited: where `D` is not negative, anything larger meets it too.
-6. The rewrite with "at most". `X` is never negative and changes in time at most as fast as `k X^(m+2)`, from
+6. The rewrite with "at most". `X` is never negative and rises in time no faster than `k X^(m+2)`, from
    the start `a`: then `X^(m+1) (1 - (m+1) k a^(m+1) t)` is at most `a^(m+1)`.
 7. The rewrite with "at least": then it is at least `a^(m+1)`.
 8. "At most", before the zero in the denominator: `X^(m+1)` is at most the numerator over the denominator.
@@ -43,11 +43,11 @@ def AtMost (p : ℕ) (A D x : ℝ → ℝ) (s : Set ℝ) : Prop := ∀ t ∈ s, 
 /-- At least: `A(t) ≤ |X(t)|^p D(t)` at every `t` in `s`. It is `A/D ≤ |X|^p`, written without dividing. -/
 def AtLeast (p : ℕ) (A D x : ℝ → ℝ) (s : Set ℝ) : Prop := ∀ t ∈ s, A t ≤ |x t| ^ p * D t
 
-/-- `x` changes in time at most as fast as `k x^(m+2)`, at every `t` in `s`. -/
+/-- `x` rises in time no faster than `k x^(m+2)`, at every `t` in `s`. -/
 def RateAtMost (m : ℕ) (k : ℝ) (x : ℝ → ℝ) (s : Set ℝ) : Prop :=
   ∀ t ∈ s, ∃ r : ℝ, HasDerivAt x r t ∧ r ≤ k * x t ^ (m + 2)
 
-/-- `x` changes in time at least as fast as `k x^(m+2)`, at every `t` in `s`. -/
+/-- `x` rises in time at least as fast as `k x^(m+2)`, at every `t` in `s`. -/
 def RateAtLeast (m : ℕ) (k : ℝ) (x : ℝ → ℝ) (s : Set ℝ) : Prop :=
   ∀ t ∈ s, ∃ r : ℝ, HasDerivAt x r t ∧ k * x t ^ (m + 2) ≤ r
 
@@ -180,7 +180,7 @@ theorem the_time_of_the_zero (m : ℕ) {k a : ℝ} (h : 0 < k * a ^ (m + 1)) :
 
 /-! ## The rewrite -/
 
-/-- 6. The rewrite with "at most". `x` is never negative and changes at most as fast as `k x^(m+2)`, from the
+/-- 6. The rewrite with "at most". `x` is never negative and rises no faster than `k x^(m+2)`, from the
 start `a`: it has the form with "at most", with the same numerator and denominator as with "=". -/
 theorem has_the_form_at_most (m : ℕ) {k a T : ℝ} {x : ℝ → ℝ} (hx0 : x 0 = a) (hpos : ∀ t ∈ Icc 0 T, 0 ≤ x t)
     (hx : RateAtMost m k x (Icc 0 T)) :

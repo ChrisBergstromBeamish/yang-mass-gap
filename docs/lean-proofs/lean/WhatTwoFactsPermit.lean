@@ -4,7 +4,7 @@ import ChainOfFrames
 # What two facts permit
 
 This file is about any `X` with those two facts, for every power `m+2` in place of the 3. `X` changes with the
-time `t`, is never negative, and changes in time at most as fast as `k X^(m+2)`. A zero in the denominator is a
+time `t`, is never negative, and rises in time no faster than `k X^(m+2)`. A zero in the denominator is a
 time towards which `X` does not stay limited. `S` is the total of `X` over time.
 
 The main theorem, `what_two_facts_permit`, says:
@@ -44,7 +44,7 @@ every number before `T`. -/
 def NotLimitedToward (x : ℝ → ℝ) (a T : ℝ) : Prop := ∀ c ∈ Ioo a T, ¬ ∃ C, ∀ t ∈ Ico c T, x t ≤ C
 
 /-- A smooth stretch between the times `a` and `T` that ends in a zero at `T` and uses at most `U` of the
-total: `x` is never negative there, changes at most as fast as `k x^(m+2)`, does not stay limited towards `T`,
+total: `x` is never negative there, rises no faster than `k x^(m+2)`, does not stay limited towards `T`,
 `S` is the total of `x`, and `S` grows by at most `U` between any two times of the stretch. -/
 def Stretch (m : ℕ) (k : ℝ) (x S : ℝ → ℝ) (a T U : ℝ) : Prop :=
   (∀ t ∈ Ioo a T, 0 ≤ x t) ∧ RateAtMost m k x (Ioo a T) ∧ NotLimitedToward x a T ∧
@@ -78,8 +78,8 @@ theorem least_rises (m : ℕ) {k g g' : ℝ} (hk : 0 < k) (hg : 0 ≤ g) (h : g 
 
 /-! ## No zero, and the least a zero uses -/
 
-/-- 1. No zero when the total of the power one below is limited. `x` is never negative and changes at most
-as fast as `k x^(m+2)`; `S` is the total of `x^(m+1)` and never rises more than `B` above its start. Then `x`
+/-- 1. No zero when the total of the power one below is limited. `x` is never negative and rises no
+faster than `k x^(m+2)`; `S` is the total of `x^(m+1)` and never rises more than `B` above its start. Then `x`
 never passes `x(0) e^(k B)`. With `m = 0`: the rate is at most `k x²` and the total of `x` itself is limited. -/
 theorem limited_by_the_total (m : ℕ) {k T B : ℝ} {x S : ℝ → ℝ} (hk : 0 ≤ k)
     (hpos : ∀ t ∈ Ico 0 T, 0 ≤ x t) (hx : RateAtMost m k x (Ico 0 T))
@@ -100,7 +100,7 @@ theorem limited_by_the_total (m : ℕ) {k T B : ℝ} {x S : ℝ → ℝ} (hk : 0
   · exact mul_le_mul_of_nonneg_left (by linarith [hB t ht]) hk
   · exact ⟨le_rfl, lt_of_le_of_lt ht.1 ht.2⟩
 
-/-- 2. Before a zero, `x` is at least this large. `x` is never negative, changes at most as fast as
+/-- 2. Before a zero, `x` is at least this large. `x` is never negative, rises no faster than
 `k x^(m+2)` from the time `a` on, and does not stay limited before `T`. Then at every time `t` from `a` up to
 `T`, `(m+1) k x(t)^(m+1) (T - t)` is at least 1. -/
 theorem before_a_zero_at_least (m : ℕ) {k a T : ℝ} {x : ℝ → ℝ} (hpos : ∀ t ∈ Ico a T, 0 ≤ x t)

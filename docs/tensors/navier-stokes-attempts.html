@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eleven Ways In: The Math</title>
+<meta name="description" content="Eleven ways we tried to settle Navier–Stokes, with the statement, the proof and the place where each one stops.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+main{max-width:100%}
+div.dm{text-align:center;overflow-x:auto;padding:7px 1px 10px;margin:6px 0 16px;line-height:1.38;scrollbar-width:thin}
+.dm .katex{display:inline-block;min-width:max-content;vertical-align:middle;font-size:1.05em}
+.dm math[display=block]{margin:0 auto;font-size:1em}
+.katex annotation{display:none}
+mtable[columnalign="left left"] mtd{text-align:left}
+mtable mtd{padding:0.24em 0.38em}
+.dm.box .katex{padding:9px 13px;border:1px solid var(--ink)}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math}
+main p.note{font:17px/25px var(--serif);color:var(--text);margin:10px 0 17px}
+.tbl{margin:8px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.tbl table.obj{margin:3px 0 6px;width:100%}
+.tbl table.obj td:first-child{width:auto}
+.tbl table.obj tr>:last-child{padding-right:2px}
+.tbl table.obj tr>*{min-width:60px}
+.tbl table.obj tr>:first-child{min-width:80px}
+table.obj td math,table.obj th math{font-size:1.06em}
+table.obj tr:last-child td{border-bottom:1px solid var(--line)}
+table.obj td{overflow-wrap:normal}
+table.obj td .katex,table.obj th .katex{display:inline-block;vertical-align:middle}
+.tbl table.obj.review tr>:first-child{min-width:125px;width:25%}
+summary{cursor:pointer;font:600 15px/21px var(--sans);color:var(--link);padding:12px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+details+details{margin-top:-23px}details[open]>summary{color:var(--ink)}
+details .note{font-size:16px}
+.side .related{margin-top:24px}
+.side .related li{font-size:14px;padding:8px 0}
+.side .related .head{color:var(--muted)}
+.anchor{display:block;scroll-margin:20px}
+:target{scroll-margin-top:20px}
+@media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
+@media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
+h2{scroll-margin-top:16px}
+.readerLinks{font:500 14px/23px var(--sans);margin:15px 0 10px;display:flex;gap:5px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.readerLinks a{color:var(--link)}
+table.obj td code,.proof{font:13px/1.55 ui-monospace,'Cascadia Mono',monospace;overflow-wrap:anywhere}
+table.obj td code{color:#254963}
+a.prooflink{color:#254963;text-decoration:underline}
+table.obj td:first-child{max-width:260px}
+.links{padding-left:18px;font-size:16px;line-height:1.45}
+.sources details li{padding-bottom:4px}
+details.src pre{font:13px/1.45 ui-monospace,'Cascadia Mono',monospace;padding:11px 10px 14px;background:#f6f6f4;overflow:auto;max-height:55vh;margin:4px auto 17px;tab-size:2}
+details.src pre span:target{background:#fff2bd}
+details.src .note{font-size:15px}
+div.dm+div.dm{margin-top:-5px}
+@media print{.readerLinks,.sources{display:none}}
+</style>
+<style id="dm-draft">.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style>.tried{border-collapse:collapse;width:100%;font:400 16.5px/23px var(--serif);margin:0 0 20px}.tried th{font:700 13px/17px var(--sans);text-align:left;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 12px 8px 0}.tried td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 12px 10px 0}.tried code{font-size:14px;overflow-wrap:anywhere}.tbl{overflow-x:auto}.eq{font:21px/33px Cambria,"Times New Roman",serif;text-align:center;color:var(--ink);margin:16px 0 20px;overflow-x:auto}.eq sub,.eq sup,main sub,main sup{font-size:.72em;line-height:0;white-space:nowrap}.eq .no{font:14px/20px var(--sans);color:var(--muted);margin-left:14px;white-space:nowrap}main{overflow-wrap:break-word;font-variant-numeric:lining-nums}.tried,.tried th,li::marker{font-variant-numeric:lining-nums}p.eq{overflow-wrap:normal}main p.eq+p{margin-top:0}@media(max-width:600px){.tried{font-size:15px;line-height:21px}.eq{font-size:18px;line-height:29px}}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors" aria-current="true">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping">Housekeeping</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 13"><a class="head" href="maxwell.html">Section 13 · Tensors</a><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.1</span><a href="maxwell.html">Maxwell</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.2</span><a href="navier-stokes.html">Navier–Stokes</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.3</span><a href="schrodinger.html">Schrödinger</a></li><li><span class="n">13.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li><li><span class="n">13.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html">We Couldn’t Solve Navier–Stokes</a></li><li><span class="n">13.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html">How Many Zeros? The Proofs</a></li><li><span class="n">13.5b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-own-fluid.html">Our Own Fluid Stays Smooth: The Proof</a></li><li aria-current="page"><span class="n">13.5c</span><span class="t">Eleven Ways In: The Math</span></li><li><span class="n">13.5d</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html">A Top Speed and a Smallest Size</a></li></ol><div class="related"><div class="head">Proof chain</div><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark matter</a></li></ol></div><div class="related"><div class="head">Model</div><ol><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">1.1 · Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">1.2 · Granularity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">1.3 · Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Revised constraints</a></li></ol></div></aside><main>
+<header>
+<p class="tag">Navier–Stokes · Proofs</p>
+<h1>Eleven Ways In: The Math</h1>
+<p class="lead">We came at Navier–Stokes from eleven sides. Ten of them gave us something we can prove, one we haven’t worked through, and none of them settles the problem. Here’s each statement, its proof, and the step where it stops.</p>
+</header>
+
+<section>
+<h2 id="start">Before you start</h2>
+<p>This page backs up “How we attacked it” in <a href="navier-stokes-unsolved.html">We Couldn’t Solve Navier–Stokes</a>. Nothing here solves the problem, and nothing here shows that it can’t be solved. Much of it is old. Where we know who has a result, we name them. Where we name nobody, we’re not claiming that it’s ours alone.</p>
+<p>The equation says how the velocity <i>u</i> of a fluid changes in time. <i>p</i> is the pressure, <i>ν</i>&nbsp;&gt;&nbsp;0 is the friction, and there’s no outside force:</p>
+<p class="eq"><i>u</i><sub><i>t</i></sub> + (<i>u</i>·∇)<i>u</i> + ∇<i>p</i> = <i>ν</i>∆<i>u</i>,&emsp;div <i>u</i> = 0. <span class="no">(0.1)</span></p>
+<p>We work in all of space, in three directions unless we say otherwise. A flow starts smooth and fades fast at large distance. Write <i>ω</i>&nbsp;=&nbsp;curl&nbsp;<i>u</i> for its spin, and</p>
+<p class="eq"><i>K</i> = ∫|<i>u</i>|<sup>2</sup><i>dx</i>,&emsp;<i>E</i> = ∫|∇<i>u</i>|<sup>2</sup><i>dx</i> = ∫|<i>ω</i>|<sup>2</sup><i>dx</i>,&emsp;<i>H</i><sub>2</sub> = ∫|∇<sup>2</sup><i>u</i>|<sup>2</sup><i>dx</i> = ∫|∆<i>u</i>|<sup>2</sup><i>dx</i>. <span class="no">(0.2)</span></p>
+<p><i>K</i> is twice the energy. <i>E</i> is the squared spin, added up over space. We say that an amount is limited if it stays below some finite number. A zero is a time towards which <i>E</i> doesn’t stay limited: there 1/<i>E</i><sup>2</sup> reaches 0. Up to its first zero a flow is smooth, and there’s only one from each start. After a zero, “the flow” means one of the flows that Leray built in 1934. Those are smooth except at times that add up to no time at all.</p>
+<p>Three facts are used again and again. In them <i>c</i><sub>1</sub> is one fixed number, the same for every flow and every friction:</p>
+<p class="eq"><i>K</i>′ = −2<i>νE</i>,&emsp;so&emsp;∫<sub>0</sub><sup>∞</sup> <i>E</i> <i>dt</i> ≤ <i>K</i>(0)/(2<i>ν</i>), <span class="no">(0.3)</span></p>
+<p class="eq"><i>E</i>′ ≤ −<i>νH</i><sub>2</sub> + (<i>c</i><sub>1</sub>/<i>ν</i><sup>3</sup>) <i>E</i><sup>3</sup>. <span class="no">(0.4)</span></p>
+<p>Both hold while the flow is smooth. For (0.3) multiply (0.1) by 2<i>u</i> and add up: the terms with (<i>u</i>·∇)<i>u</i> and ∇<i>p</i> add up to 0, because div&nbsp;<i>u</i>&nbsp;=&nbsp;0. The limit on the total in (0.3) holds across zeros too (Leray, 1934). (0.4) is proved on <a href="navier-stokes-zeros.html">How Many Zeros? The Proofs</a>. The third fact is the zoom. If <i>u</i> is a flow, then so is</p>
+<p class="eq"><i>u</i><sub><i>λ</i></sub>(<i>t</i>,&nbsp;<i>x</i>) = <i>λ</i> <i>u</i>(<i>λ</i><sup>2</sup><i>t</i>,&nbsp;<i>λx</i>)&emsp;for every <i>λ</i> &gt; 0: <span class="no">(0.5)</span></p>
+<p><i>λ</i> times the speed, 1/<i>λ</i> of the size, 1/<i>λ</i><sup>2</sup> of the time.</p>
+<p>A name in this type, such as <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.not_term_by_term</code></a>, is a theorem that Lean has checked. Lean is a program that checks proofs. For those we give the statement and the idea, and the proof is in Lean.</p>
+</section>
+
+<section>
+<h2 id="conservation">1. Can conservation stop a whirl from shrinking?</h2>
+<p>To break down, a flow has to squeeze its motion into less and less space. But it can’t make momentum or energy out of nothing. Doesn’t that stop it?</p>
+<p><strong>Theorem 1.</strong> Let <i>u</i>(<i>x</i>) be a smooth motion in <i>d</i> directions, not 0 everywhere, with div&nbsp;<i>u</i>&nbsp;=&nbsp;0, that fades fast at large distance. For <i>λ</i>&nbsp;&gt;&nbsp;0 put <i>u</i><sub><i>λ</i></sub>(<i>x</i>)&nbsp;=&nbsp;<i>λu</i>(<i>λx</i>). It’s smooth again, with div&nbsp;<i>u</i><sub><i>λ</i></sub>&nbsp;=&nbsp;0, its size is 1/<i>λ</i> of the size of <i>u</i>, and its largest speed is <i>λ</i> times the largest speed of <i>u</i>. Its other amounts are those of <i>u</i> times these powers of <i>λ</i>:</p>
+<table class="tried">
+<thead><tr><th>Amount</th><th>In <i>d</i> directions</th><th>In three</th><th>Does a flow keep it?</th></tr></thead>
+<tbody>
+<tr><td>Momentum, ∫<i>u</i>&nbsp;<i>dx</i></td><td><i>λ</i><sup>1−<i>d</i></sup></td><td><i>λ</i><sup>−2</sup></td><td>Yes, up to the first zero, read as a limit over growing balls</td></tr>
+<tr><td>Angular momentum, ∫<i>x</i>&nbsp;×&nbsp;<i>u</i>&nbsp;<i>dx</i></td><td><i>λ</i><sup>−<i>d</i></sup></td><td><i>λ</i><sup>−3</sup></td><td>Yes, in the same sense</td></tr>
+<tr><td>Energy, ½∫|<i>u</i>|<sup>2</sup><i>dx</i></td><td><i>λ</i><sup>2−<i>d</i></sup></td><td><i>λ</i><sup>−1</sup></td><td>Only friction lowers it, by (0.3)</td></tr>
+<tr><td>Helicity, ∫<i>u</i>·<i>ω</i>&nbsp;<i>dx</i></td><td>three only</td><td>1</td><td>Without friction. With it, the rate of change is −2<i>ν</i>∫<i>ω</i>·curl&nbsp;<i>ω</i>&nbsp;<i>dx</i></td></tr>
+<tr><td>Circulation, the sum of <i>u</i> along a closed loop</td><td>1</td><td>1</td><td>Without friction, on every loop that moves with the flow (Kelvin)</td></tr>
+<tr><td>Squared spin, <i>E</i></td><td><i>λ</i><sup>4−<i>d</i></sup></td><td><i>λ</i></td><td>No. In a flat fluid it never grows, see section 4</td></tr>
+</tbody></table>
+<p>For motions like these the momentum is 0 from the start: with div&nbsp;<i>u</i>&nbsp;=&nbsp;0 each part of the speed is <i>u</i><sub><i>i</i></sub>&nbsp;=&nbsp;div(<i>x</i><sub><i>i</i></sub><i>u</i>), and that adds up to 0. So the first row can’t hold a whirl back at all.</p>
+<p>So in three directions, for every number <i>M</i> there’s a <i>λ</i> for which the largest speed of <i>u</i><sub><i>λ</i></sub> is above <i>M</i>, while its momentum, its angular momentum and its energy are no larger than those of <i>u</i> and its helicity is the same. A limit on those four amounts puts no limit on the speed.</p>
+<p><em>Proof.</em> Put <i>y</i>&nbsp;=&nbsp;<i>λx</i>. Then <i>dx</i>&nbsp;=&nbsp;<i>λ</i><sup>−<i>d</i></sup><i>dy</i>, each <i>u</i> gives a factor <i>λ</i>, each <i>x</i> gives 1/<i>λ</i>, and each derivative gives <i>λ</i>. Momentum: <i>λ</i>·<i>λ</i><sup>−<i>d</i></sup>. Angular momentum: <i>λ</i><sup>−1</sup>·<i>λ</i>·<i>λ</i><sup>−<i>d</i></sup>. Energy: <i>λ</i><sup>2</sup>·<i>λ</i><sup>−<i>d</i></sup>. Helicity in three directions: <i>λ</i>·<i>λ</i><sup>2</sup>·<i>λ</i><sup>−3</sup>&nbsp;=&nbsp;1. Circulation: <i>λ</i>·<i>λ</i><sup>−1</sup>&nbsp;=&nbsp;1. Squared spin: (<i>λ</i><sup>2</sup>)<sup>2</sup>·<i>λ</i><sup>−<i>d</i></sup>. With <i>d</i>&nbsp;=&nbsp;3 none of the first four powers is above 0, so <i>λ</i>&nbsp;≥&nbsp;1 raises none of them, while the largest speed goes with <i>λ</i>. ∎</p>
+<p>In numbers: half the size and twice the speed cost 2<sup>2</sup>&nbsp;×&nbsp;(½)<sup>3</sup>&nbsp;=&nbsp;½ of the energy and an eighth of the angular momentum.</p>
+<p>There’s a way to say it without units. For a whirl of size <i>r</i> and speed <i>s</i>, the number <i>Z</i>&nbsp;=&nbsp;<i>sr</i>/<i>ν</i> compares the time friction needs to smooth it with the time it takes to turn over. Friction wins when <i>Z</i> is small. Put one fixed energy into the size <i>r</i>: then <i>s</i><sup>2</sup><i>r</i><sup><i>d</i></sup> is fixed, so</p>
+<p class="eq"><i>Z</i> goes with <i>r</i><sup>1−<i>d</i>/2</sup>. <span class="no">(1.1)</span></p>
+<p>With one direction (for laws like <i>u<sub>t</sub></i>&nbsp;+&nbsp;<i>uu<sub>x</sub></i>&nbsp;=&nbsp;<i>νu<sub>xx</sub></i>) <i>Z</i> goes to 0 as the whirl shrinks, and friction wins. With two it stays the same. With three it grows without limit.</p>
+<p>You could ask for more: that the energy balances in every region, for every reader who moves along at a steady speed. But that gives back the momentum balance, and so the equation itself (Green and Rivlin, 1964). It can’t rule out any flow of the equation.</p>
+<h3>Where it stops</h3>
+<p>In three directions every kept amount in the table gets smaller as the whirl shrinks, or stays the same. So conservation can pay for every size. It would take an amount that stays limited along each flow and that costs more at smaller sizes, and nobody has one. The energy balance and the general estimates that go with it can’t be enough: <a href="https://arxiv.org/abs/1402.0290">Tao (2014)</a> built a law of motion that has them, and it breaks down. Theorem 1 is about motions at one moment. It doesn’t say that a flow really shrinks like that.</p>
+</section>
+
+<section>
+<h2 id="frames">2. Is infinity just a bad frame of reference?</h2>
+<p>At a zero <i>E</i> is infinite. But whether something reads “infinite” can depend on how you read it. In <i>y</i>&nbsp;=&nbsp;1/<i>E</i><sup>2</sup> the infinity is an ordinary 0. So is a zero only a bad choice of frame?</p>
+<p>Sometimes infinity is just that. Take <i>x</i>′&nbsp;=&nbsp;<i>kx</i><sup>2</sup> with <i>k</i>&nbsp;&gt;&nbsp;0 and a start above 0. In the frame <i>y</i>&nbsp;=&nbsp;1/<i>x</i> it reads <i>y</i>′&nbsp;=&nbsp;−<i>k</i>. So <i>y</i> is a straight line. It passes through 0, and <i>x</i> comes back from the other side with its sign switched. Now take <i>x</i>′&nbsp;=&nbsp;<i>kx</i><sup>3</sup>, the power that <i>E</i> has in (0.4). In <i>y</i>&nbsp;=&nbsp;1/<i>x</i><sup>2</sup> it’s a straight line again, <i>y</i>′&nbsp;=&nbsp;−2<i>k</i>. But below 0 there’s no real <i>x</i> with 1/<i>x</i><sup>2</sup>&nbsp;=&nbsp;<i>y</i>. The line goes on, and <i>x</i> doesn’t. For a flow, (0.4) gives</p>
+<p class="eq"><i>y</i> = 1/<i>E</i><sup>2</sup>,&emsp;<i>y</i>′ = −2<i>E</i>′/<i>E</i><sup>3</sup> ≥ −2<i>c</i><sub>1</sub>/<i>ν</i><sup>3</sup>. <span class="no">(2.1)</span></p>
+<p>So <i>y</i> can’t fall faster than a fixed speed. <i>E</i> is never negative, so its sign can’t switch.</p>
+<p>The second kind of frame is a new starting time. Let <i>x</i>(<i>t</i>)&nbsp;≥&nbsp;0 change at most as fast as <i>kx</i><sup><i>m</i>+2</sup>, with a whole number <i>m</i>&nbsp;≥&nbsp;0. From a new start at the time <i>s</i>, all you know is <i>x</i>(<i>s</i>), and section 8 gives a limit on <i>x</i>(<i>t</i>) as long as</p>
+<p class="eq">(<i>m</i>+1) <i>k</i> <i>x</i>(<i>s</i>)<sup><i>m</i>+1</sup> (<i>t</i>&nbsp;−&nbsp;<i>s</i>) &lt; 1. <span class="no">(2.2)</span></p>
+<p>When that’s true we say that the frame <i>s</i> sees the time <i>t</i>. A chain of frames that reaches <i>T</i> is a finite list 0 = <i>σ</i><sub>0</sub> ≤ <i>σ</i><sub>1</sub> ≤ … ≤ <i>σ</i><sub><i>n</i></sub> &lt; <i>T</i> in which each frame sees the next one and the last one sees <i>T</i>.</p>
+<p><strong>Theorem 2 (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/ChainOfFrames.lean"><code>ChainOfFrames.chain_of_frames</code></a>).</strong> Let <i>T</i>&nbsp;&gt;&nbsp;0, and let <i>x</i>(<i>t</i>)&nbsp;≥&nbsp;0 have a rate of change at every <i>t</i> with 0&nbsp;≤&nbsp;<i>t</i>&nbsp;&lt;&nbsp;<i>T</i>. In the first two parts that rate is at most <i>kx</i><sup><i>m</i>+2</sup>, with any real <i>k</i>.</p>
+<ol>
+<li><i>x</i> stays limited before <i>T</i> if and only if some frame before <i>T</i> sees <i>T</i>, and if and only if a finite chain of frames reaches <i>T</i>.</li>
+<li>If <i>x</i> doesn’t stay limited before <i>T</i>, then no frame sees <i>T</i>: at every <i>s</i>&nbsp;&lt;&nbsp;<i>T</i>
+<p class="eq">(<i>m</i>+1) <i>k</i> <i>x</i>(<i>s</i>)<sup><i>m</i>+1</sup> (<i>T</i> − <i>s</i>) ≥ 1, <span class="no">(2.3)</span></p>
+and <i>x</i> grows without limit as <i>t</i> goes to <i>T</i>.</li>
+<li>If the rate is exactly <i>kx</i><sup><i>m</i>+2</sup>, from the start <i>a</i>, and <i>ka</i><sup><i>m</i>+1</sup> isn’t 0, then every frame puts the breakdown at the same time: <i>s</i> + 1/((<i>m</i>+1)<i>kx</i>(<i>s</i>)<sup><i>m</i>+1</sup>) = 1/((<i>m</i>+1)<i>ka</i><sup><i>m</i>+1</sup>). If <i>ka</i><sup><i>m</i>+1</sup>&nbsp;&gt;&nbsp;0, no frame sees that time. If <i>ka</i><sup><i>m</i>+1</sup>&nbsp;&lt;&nbsp;0, that time lies in the past.</li>
+<li>If the rate is at least <i>kx</i><sup><i>m</i>+2</sup>, with <i>k</i>&nbsp;&gt;&nbsp;0 and <i>a</i>&nbsp;&gt;&nbsp;0, then a later frame never puts it later.</li>
+</ol>
+<p>And if the rate is at most <i>kx</i><sup><i>m</i>+2</sup>, with <i>k</i>&nbsp;&gt;&nbsp;0 and <i>x</i>(<i>s</i>)&nbsp;&gt;&nbsp;0, a later frame never puts it earlier (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/AtMostAtLeast.lean"><code>AtMostAtLeast.the_zero_is_never_earlier</code></a>).</p>
+<p><em>The idea of the proof.</em> If the frame <i>s</i> sees <i>T</i>, the bottom of the fraction in (8.4) stays above a fixed positive number from <i>s</i> to <i>T</i>, so <i>x</i> stays limited there. Before <i>s</i> it has no jump, so it’s limited there too. The other way: if <i>x</i>&nbsp;≤&nbsp;<i>C</i> before <i>T</i>, cut the time up to <i>T</i> into <i>n</i>&nbsp;+&nbsp;1 equal steps, with <i>n</i>&nbsp;+&nbsp;1 above (<i>m</i>+1)|<i>k</i>|<i>C</i><sup><i>m</i>+1</sup><i>T</i>. Then each step is short enough for (2.2), and that’s the chain. The second part is the first one read backwards. The third comes from the exact fraction (8.1), and the fourth from the same fraction with “at least”. The proof is in Lean.</p>
+<p>For a flow take <i>x</i>&nbsp;=&nbsp;<i>E</i>, <i>m</i>&nbsp;=&nbsp;1 and <i>k</i>&nbsp;=&nbsp;<i>c</i><sub>1</sub>/<i>ν</i><sup>3</sup>. The frame <i>s</i> sees <i>T</i> if 2<i>c</i><sub>1</sub><i>E</i>(<i>s</i>)<sup>2</sup>(<i>T</i>&nbsp;−&nbsp;<i>s</i>) &lt; <i>ν</i><sup>3</sup>. A flow has no zero up to <i>T</i> exactly when a finite chain of such frames reaches <i>T</i>.</p>
+<h3>Where it stops</h3>
+<p>Only the last frame of a chain does any work. To find one that sees <i>T</i> is the same task as to show that <i>E</i> stays limited before <i>T</i>. If there’s a zero at <i>T</i>, the times that the frames can see pile up at <i>T</i> and never get past it. (2.1) says how fast <i>y</i> can fall. It doesn’t put a floor under <i>y</i>. What’s needed is that floor: for each flow and each finite time, a number above 0 that <i>y</i> stays above. So frames tell you what a zero is, and not whether there is one.</p>
+</section>
+
+<section>
+<h2 id="paths">3. Can we follow the particles through a zero?</h2>
+<p>If the largest speed goes to infinity, do the particles run off to infinity too? No. Each one travels a finite distance, and it has a definite place at the zero.</p>
+<p><strong>Theorem 3 (Foias, Guillopé and Temam, 1981).</strong> Take a flow whose <i>K</i>(0) and <i>E</i>(0) are finite, continued after a zero as one of Leray’s flows. For every time <i>T</i>, and for any number <i>A</i>&nbsp;&gt;&nbsp;0 with the unit of <i>E</i>,</p>
+<p class="eq">∫<sub>0</sub><sup><i>T</i></sup> max|<i>u</i>| <i>dt</i> ≤ (√2/<i>π</i>) (∫<sub>0</sub><sup><i>T</i></sup>&nbsp;<i>E</i>&nbsp;<i>dt</i>)<sup>1/4</sup> (∫<sub>0</sub><sup><i>T</i></sup>&nbsp;<i>H</i><sub>2</sub><sup>1/3</sup>&nbsp;<i>dt</i>)<sup>3/4</sup>, <span class="no">(3.1)</span></p>
+<p class="eq">∫<sub>0</sub><sup><i>T</i></sup> <i>H</i><sub>2</sub><sup>1/3</sup> <i>dt</i> ≤ [<i>c</i><sub>1</sub><i>K</i>(0)/(2<i>ν</i><sup>5</sup>) + 1/(<i>νA</i>)]<sup>1/3</sup> [<i>AT</i> + <i>K</i>(0)/(2<i>ν</i>)]<sup>2/3</sup>. <span class="no">(3.2)</span></p>
+<p>So the total of the largest speed is finite, across every zero. A path with <i>x</i>′(<i>t</i>)&nbsp;=&nbsp;<i>u</i>(<i>t</i>,&nbsp;<i>x</i>(<i>t</i>)) has a finite length over a finite time, and no jump at a zero.</p>
+<p><em>Proof.</em> The largest speed at one moment. Let û be the Fourier transform of <i>u</i>, with <i>u</i>(<i>x</i>) = (2<i>π</i>)&#8288;<sup>−3/2</sup>∫û(<i>ξ</i>)<i>e</i><sup><i>iξ</i>·<i>x</i></sup><i>dξ</i>, so that <i>E</i>&nbsp;=&nbsp;∫|<i>ξ</i>|<sup>2</sup>|û|<sup>2</sup><i>dξ</i> and <i>H</i><sub>2</sub>&nbsp;=&nbsp;∫|<i>ξ</i>|<sup>4</sup>|û|<sup>2</sup><i>dξ</i>. Split the sum at |<i>ξ</i>|&nbsp;=&nbsp;<i>R</i> and use the Cauchy–Schwarz inequality on each part:</p>
+<p class="eq">|<i>u</i>(<i>x</i>)| ≤ (2<i>π</i>)&#8288;<sup>−3/2</sup> [(∫<sub>|<i>ξ</i>|&lt;<i>R</i></sub>&nbsp;|<i>ξ</i>|<sup>−2</sup><i>dξ</i>)<sup>1/2</sup> <i>E</i><sup>1/2</sup> + (∫<sub>|<i>ξ</i>|&gt;<i>R</i></sub>&nbsp;|<i>ξ</i>|<sup>−4</sup><i>dξ</i>)<sup>1/2</sup> <i>H</i><sub>2</sub><sup>1/2</sup>] = (2<i>π</i>)&#8288;<sup>−3/2</sup> [(4<i>πR</i>)<sup>1/2</sup> <i>E</i><sup>1/2</sup> + (4<i>π</i>/<i>R</i>)<sup>1/2</sup> <i>H</i><sub>2</sub><sup>1/2</sup>].</p>
+<p>With <i>R</i>&nbsp;=&nbsp;(<i>H</i><sub>2</sub>/<i>E</i>)<sup>1/2</sup> the two parts are equal, and</p>
+<p class="eq">max|<i>u</i>| ≤ (√2/<i>π</i>) <i>E</i><sup>1/4</sup> <i>H</i><sub>2</sub><sup>1/4</sup>. <span class="no">(3.3)</span></p>
+<p>One smooth stretch. Divide (0.4) by (<i>A</i>&nbsp;+&nbsp;<i>E</i>)<sup>2</sup>. Since <i>E</i><sup>3</sup>&nbsp;≤&nbsp;<i>E</i>(<i>A</i>&nbsp;+&nbsp;<i>E</i>)<sup>2</sup>, the rate of change of −1/(<i>A</i>&nbsp;+&nbsp;<i>E</i>) is at most −<i>νH</i><sub>2</sub>/(<i>A</i>&nbsp;+&nbsp;<i>E</i>)<sup>2</sup> + (<i>c</i><sub>1</sub>/<i>ν</i><sup>3</sup>)<i>E</i>. Add that up over a smooth stretch from <i>a</i> to <i>b</i>:</p>
+<p class="eq"><i>ν</i> ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>H</i><sub>2</sub>/(<i>A</i>&nbsp;+&nbsp;<i>E</i>)<sup>2</sup> <i>dt</i> ≤ (<i>c</i><sub>1</sub>/<i>ν</i><sup>3</sup>) ∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>E</i> <i>dt</i> + 1/(<i>A</i> + <i>E</i>(<i>b</i>)) − 1/(<i>A</i> + <i>E</i>(<i>a</i>)).</p>
+<p>All the stretches. If the stretch ends in a zero, <i>E</i> goes to infinity there by Theorem 2, so the term with <i>E</i>(<i>b</i>) is 0 and the last two terms together are at most 0. Only the last stretch, the one that <i>T</i> lies in, can add anything, and that’s at most 1/<i>A</i>. The smooth stretches can be put in a list, even if there are infinitely many, and the times outside them add up to no time. So with (0.3)</p>
+<p class="eq">∫<sub>0</sub><sup><i>T</i></sup> <i>H</i><sub>2</sub>/(<i>A</i>&nbsp;+&nbsp;<i>E</i>)<sup>2</sup> <i>dt</i> ≤ <i>c</i><sub>1</sub><i>K</i>(0)/(2<i>ν</i><sup>5</sup>) + 1/(<i>νA</i>). <span class="no">(3.4)</span></p>
+<p>The totals. Write <i>H</i><sub>2</sub><sup>1/3</sup> = [<i>H</i><sub>2</sub>/(<i>A</i>&nbsp;+&nbsp;<i>E</i>)<sup>2</sup>]<sup>1/3</sup> (<i>A</i>&nbsp;+&nbsp;<i>E</i>)<sup>2/3</sup>. Hölder’s inequality with the exponents 3 and 3/2, then (3.4) and (0.3), give (3.2). Put (3.3) into the total of max|<i>u</i>|. Hölder’s inequality with the exponents 4 and 4/3 gives (3.1).</p>
+<p>The paths. Between two times a particle moves no farther than the total of max|<i>u</i>| between them. That total is finite, so towards a zero the place of the particle settles. From there at least one path goes on, because at almost every time <i>u</i> has no jump in space and the total of max|<i>u</i>| is finite (Carathéodory’s theorem). ∎</p>
+<h3>Where it stops</h3>
+<p>A path without jumps isn’t a smooth flow. The speed can still go to infinity, only not for long, and before a first zero the total over time of the largest spin has no limit (Beale, Kato and Majda, 1984; they show it for a fluid without friction, and it holds with friction too). What would be enough is one more power of the speed. While the flow is smooth, multiply (0.1) by ∆<i>u</i> and add up. The pressure drops out, and</p>
+<p class="eq"><i>E</i>′ = −2<i>νH</i><sub>2</sub> + 2∫(<i>u</i>·∇)<i>u</i>·∆<i>u</i> <i>dx</i> ≤ −2<i>νH</i><sub>2</sub> + 2 max|<i>u</i>| <i>E</i><sup>1/2</sup><i>H</i><sub>2</sub><sup>1/2</sup> ≤ (1/(2<i>ν</i>)) max|<i>u</i>|<sup>2</sup> <i>E</i>,</p>
+<p class="eq"><i>E</i>(<i>t</i>) ≤ <i>E</i>(0) exp( (1/(2<i>ν</i>)) ∫<sub>0</sub><sup><i>t</i></sup> max|<i>u</i>|<sup>2</sup> <i>ds</i> ). <span class="no">(3.5)</span></p>
+<p>So a limit on the total of max|<i>u</i>|<sup>2</sup> rules out a zero (known: Prodi, 1959, and Serrin, 1962). We have the total of max|<i>u</i>|. Under the zoom (0.5) the total of max|<i>u</i>| gets smaller by 1/<i>λ</i>, and the total of max|<i>u</i>|<sup>2</sup> stays the same. So the limit we have fades at small sizes, right where it’s needed.</p>
+</section>
+
+<section>
+<h2 id="squeeze">4. Can a fixed amount be squeezed forever?</h2>
+<p>Take a fixed amount of something, such as spin. Can it be gathered into a smaller and smaller place without end, and what would stop it?</p>
+<p>Two things together stop it: gathering has to cost something, and whatever pays has to be limited. And whenever there is a smallest size, there are two such things. That’s only a way of putting the question, and what matters is to find such an amount. In exact words:</p>
+<p><strong>Theorem 4a.</strong> Let <i>r</i>(<i>t</i>)&nbsp;&gt;&nbsp;0 be a size that a flow reaches at the time <i>t</i>, for 0&nbsp;≤&nbsp;<i>t</i>&nbsp;&lt;&nbsp;<i>T</i>. There’s a smallest size <i>r</i><sub>0</sub>&nbsp;&gt;&nbsp;0 with <i>r</i>(<i>t</i>)&nbsp;≥&nbsp;<i>r</i><sub>0</sub> all along, if and only if there are an amount <i>X</i>(<i>t</i>) that stays limited and a cost <i>c</i>(<i>r</i>) that grows without limit as <i>r</i> goes to 0, with <i>X</i>(<i>t</i>)&nbsp;≥&nbsp;<i>c</i>(<i>r</i>(<i>t</i>)) all along.</p>
+<p><em>Proof.</em> If <i>X</i>&nbsp;≤&nbsp;<i>B</i>, then <i>c</i>(<i>r</i>)&nbsp;&gt;&nbsp;<i>B</i> for every <i>r</i> below some <i>r</i><sub>0</sub>, so <i>r</i>(<i>t</i>) never gets there. The other way: take <i>X</i>(<i>t</i>)&nbsp;=&nbsp;1/<i>r</i>(<i>t</i>) and <i>c</i>(<i>r</i>)&nbsp;=&nbsp;1/<i>r</i>. ∎</p>
+<p>In a flat fluid that settles it. There the spin <i>ω</i> is one number at each place.</p>
+<p><strong>Theorem 4b (the flat bound).</strong> Take a smooth flat flow, and let <i>W</i>&nbsp;=&nbsp;∫<i>ω</i><sup>2</sup><i>dx</i> be its squared spin at the start. If a disc of radius <i>r</i> holds the spin <i>G</i>&nbsp;=&nbsp;∫<i>ω</i>&nbsp;<i>dx</i> at any time, then</p>
+<p class="eq"><i>r</i> ≥ |<i>G</i>|/√(<i>πW</i>). <span class="no">(4.1)</span></p>
+<p><em>Proof.</em> The cost: by the Cauchy–Schwarz inequality on the disc, <i>G</i><sup>2</sup>&nbsp;≤&nbsp;<i>πr</i><sup>2</sup>&nbsp;∫<i>ω</i><sup>2</sup><i>dx</i>. So the squared spin is at least <i>G</i><sup>2</sup>/(<i>πr</i><sup>2</sup>), and it’s exactly that when the spin is even over the disc. What pays: in a flat flow <i>ω</i><sub><i>t</i></sub>&nbsp;+&nbsp;<i>u</i>·∇<i>ω</i>&nbsp;=&nbsp;<i>ν</i>∆<i>ω</i>. Multiply by 2<i>ω</i> and add up. The term with <i>u</i> gives 0 because div&nbsp;<i>u</i>&nbsp;=&nbsp;0, so ∫<i>ω</i><sup>2</sup><i>dx</i> changes at the rate −2<i>ν</i>∫|∇<i>ω</i>|<sup>2</sup><i>dx</i>, which is never above 0. So the squared spin never passes <i>W</i>. Put the two together. ∎</p>
+<p>There’s also a general way to test what could pay. Let <i>Y</i> stand for everything that an amount <i>X</i> depends on, and let a change of size by <i>N</i>&nbsp;&gt;&nbsp;0 multiply <i>X</i>&nbsp;=&nbsp;<i>R</i>(<i>Y</i>) by <i>N</i><sup><i>p</i></sup>, with <i>p</i> from 1, 2, 3, …, where <i>R</i> isn’t 0 everywhere. Let <i>K</i>&nbsp;≥&nbsp;0 be another amount, one that the change multiplies by <i>N</i><sup><i>k</i></sup>, with a whole number <i>k</i> of either sign. There may be things <i>Z</i> that the change leaves alone. Say that <i>K</i> holds <i>X</i> if, for each value of <i>Z</i>, a limit on <i>K</i> puts one limit on <i>X</i>, for every <i>Y</i> with that value.</p>
+<p><strong>Theorem 4c (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/CannotGrowWithoutLimit.lean"><code>CannotGrowWithoutLimit.cannot_grow_without_limit</code></a>).</strong></p>
+<ol>
+<li>Wherever <i>X</i> isn’t 0, it grows without limit as <i>N</i> does. So the relationship itself never holds <i>X</i> back.</li>
+<li><i>K</i> holds <i>X</i> if and only if <i>k</i>&nbsp;&gt;&nbsp;0 and |<i>X</i>|<sup><i>k</i></sup>&nbsp;≤&nbsp;<i>C</i>&nbsp;<i>K</i><sup><i>p</i></sup>, with one number <i>C</i> for each value of <i>Z</i>.</li>
+<li>If <i>k</i>&nbsp;≤&nbsp;0, then from every <i>Y</i> with <i>X</i> not 0 the change by <i>N</i> takes <i>X</i> past every number, while <i>K</i> doesn’t grow.</li>
+<li>If <i>K</i> has the same power as <i>X</i>, such as the size of <i>X</i> at its own start, then <i>K</i> holds <i>X</i> if and only if |<i>X</i>|&nbsp;≤&nbsp;<i>C</i>&nbsp;<i>K</i>.</li>
+</ol>
+<p><em>The idea of the proof.</em> Part 3: take <i>N</i> large; <i>N</i><sup><i>k</i></sup> is at most 1 and <i>N</i><sup><i>p</i></sup> grows. Part 2: by part 3, <i>k</i> has to be above 0. If <i>K</i>(<i>Y</i>) isn’t 0, choose <i>N</i> so that <i>N</i><sup><i>k</i></sup><i>K</i>(<i>Y</i>)&nbsp;=&nbsp;1. Then <i>N</i><sup><i>p</i></sup>|<i>X</i>|&nbsp;≤&nbsp;<i>M</i>, with <i>M</i> the limit that belongs to <i>K</i>&nbsp;≤&nbsp;1, and the <i>k</i>-th power of that is |<i>X</i>|<sup><i>k</i></sup>&nbsp;≤&nbsp;<i>M</i><sup><i>k</i></sup><i>K</i><sup><i>p</i></sup>. If <i>K</i>(<i>Y</i>)&nbsp;=&nbsp;0, every <i>N</i> is allowed, so <i>X</i>&nbsp;=&nbsp;0. The proof is in Lean.</p>
+<h3>Where it stops</h3>
+<p>For the speed, <i>p</i>&nbsp;=&nbsp;1. By Theorem 1 the energy has the power 2&nbsp;−&nbsp;<i>d</i>. In three directions that’s −1, so by part 3 the energy can’t hold the speed. The squared spin has the power 1, and gathering does cost squared spin: a tube of radius <i>r</i> and length <i>l</i> that holds the spin <i>G</i> through each cross-section has at least <i>G</i><sup>2</sup><i>l</i>/(<i>πr</i><sup>2</sup>) of it, by the same proof, slice by slice. But in three directions the flow can stretch a tube, and that raises <i>E</i>. So what fails is the payer. What friction gives is a limit over time, 2<i>ν</i>∫<i>E</i>&nbsp;<i>dt</i>&nbsp;≤&nbsp;<i>K</i>(0). A tube as long as it’s wide, that lasts for the time <i>r</i><sup>2</sup>/<i>ν</i>, adds only about 2<i>G</i><sup>2</sup><i>r</i>/<i>π</i> to that total, and this goes to 0 with <i>r</i>. So gatherings of every size stay under it. It would take a limit on <i>E</i> at every moment, and that’s the official question.</p>
+</section>
+<section>
+<h2 id="own-units">5. Measure the flow in its own units</h2>
+<p>No unit is absolute. So measure a flow that breaks down in units of its own, chosen again at each moment so that its largest speed always reads 1. What does a breakdown look like then?</p>
+<p>We do this for laws in general, and Navier–Stokes is one example. A law here is a rule for flows <i>u</i>(<i>t</i>,&nbsp;<i>x</i>) on all of space. <i>A</i>(<i>t</i>) is the largest reading of |<i>u</i>| at the time <i>t</i>. The law can have these properties:</p>
+<ul>
+<li>U1. It has no unit of its own. There are fixed numbers <i>a</i>,&nbsp;<i>b</i>&nbsp;&gt;&nbsp;0 such that, if <i>u</i> is a flow, so is <i>λ</i><sup><i>a</i></sup><i>u</i>(<i>λ</i><sup><i>b</i></sup><i>t</i>,&nbsp;<i>λx</i>) for every <i>λ</i>&nbsp;&gt;&nbsp;0. So is the same flow, read from another place and another moment.</li>
+<li>U2. <i>A</i> controls the flow. <i>A</i> is limited on every closed stretch of time that the flow lives through, and the flow goes on past a moment if <i>A</i> stays limited up to it. And if flows with <i>A</i>&nbsp;≤&nbsp;1 have been running for longer and longer, without end, then some of them, picked out in order, settle down to a flow of the same law, evenly on every bounded region of place and time.</li>
+<li>U3. There’s a quantity <i>Q</i>, added up over space from something that’s never negative. It reads the same in all units and from every place. Along each flow that starts with <i>Q</i> finite, it stays below a finite number. And it can’t jump up in the limit of U2: if <i>Q</i>&nbsp;≤&nbsp;<i>B</i> along all the flows, then <i>Q</i>&nbsp;≤&nbsp;<i>B</i> along their limit.</li>
+<li>U4. The only flow that has always been running, with |<i>w</i>|&nbsp;≤&nbsp;1 and <i>Q</i> below a finite number, is rest: <i>w</i>&nbsp;=&nbsp;0.</li>
+</ul>
+<p><strong>Lemma 5.</strong> Let a law have U1 and U2. If a flow with a finite <i>A</i> at the start breaks down, then the law has a flow <i>w</i> that has always been running: it’s defined for all <i>s</i>&nbsp;≤&nbsp;0, with |<i>w</i>|&nbsp;≤&nbsp;1 everywhere and |<i>w</i>(0,&nbsp;0)|&nbsp;≥&nbsp;½.</p>
+<p><em>Proof.</em> Let the flow break down at <i>T</i>. By U2, <i>A</i> isn’t limited before <i>T</i>, though it’s limited up to every earlier time. Let <i>M</i><sub><i>k</i></sub> be the largest value of <i>A</i> up to the time <i>T</i>&nbsp;−&nbsp;1/<i>k</i>. <i>M</i><sub><i>k</i></sub> grows without limit. Choose a time <i>t</i><sub><i>k</i></sub>&nbsp;≤&nbsp;<i>T</i>&nbsp;−&nbsp;1/<i>k</i> and a place <i>x</i><sub><i>k</i></sub> with |<i>u</i>(<i>t</i><sub><i>k</i></sub>,&nbsp;<i>x</i><sub><i>k</i></sub>)|&nbsp;≥&nbsp;½<i>M</i><sub><i>k</i></sub>. Then <i>t</i><sub><i>k</i></sub> goes to <i>T</i>, because <i>A</i> is limited up to every earlier time. Choose <i>λ</i><sub><i>k</i></sub> with <i>λ</i><sub><i>k</i></sub><sup><i>a</i></sup><i>M</i><sub><i>k</i></sub>&nbsp;=&nbsp;1 and put</p>
+<p class="eq"><i>w</i><sub><i>k</i></sub>(<i>s</i>,&nbsp;<i>y</i>) = <i>λ</i><sub><i>k</i></sub><sup><i>a</i></sup> <i>u</i>(<i>t</i><sub><i>k</i></sub>&nbsp;+&nbsp;<i>λ</i><sub><i>k</i></sub><sup><i>b</i></sup><i>s</i>,&nbsp;<i>x</i><sub><i>k</i></sub>&nbsp;+&nbsp;<i>λ</i><sub><i>k</i></sub><i>y</i>). <span class="no">(5.1)</span></p>
+<p>By U1 it’s a flow of the same law. At all <i>s</i>&nbsp;≤&nbsp;0 it reads at most 1, and |<i>w</i><sub><i>k</i></sub>(0,&nbsp;0)|&nbsp;≥&nbsp;½. It has been running since <i>s</i>&nbsp;=&nbsp;−<i>t</i><sub><i>k</i></sub><i>M</i><sub><i>k</i></sub><sup><i>b</i>/<i>a</i></sup>, which goes to −∞. By U2 some of these flows settle down to a flow <i>w</i> on all <i>s</i>&nbsp;≤&nbsp;0, and both bounds carry over. ∎</p>
+<p>So the infinite speed at a finite moment has turned into a finite speed and an infinite past. For Navier–Stokes this is known (Koch, Nadirashvili, Seregin and Šverák, 2009).</p>
+<p><strong>Theorem 5 (closure).</strong> Let a law have U1, U2, U3 and U4. Then no flow that starts with <i>A</i> and <i>Q</i> finite breaks down.</p>
+<p><em>Proof.</em> Suppose one did, and take <i>w</i><sub><i>k</i></sub> and <i>w</i> from the lemma. <i>Q</i> reads the same in all units and from every place, so along each <i>w</i><sub><i>k</i></sub> it’s below the same number as along <i>u</i>. It can’t jump up in the limit, so <i>w</i> has that limit too. By U4 <i>w</i>&nbsp;=&nbsp;0. But |<i>w</i>(0,&nbsp;0)|&nbsp;≥&nbsp;½. ∎</p>
+<p>There’s a second route, without <i>Q</i>. If rest is the only flow with |<i>w</i>|&nbsp;≤&nbsp;1 that has always been running, then Lemma 5 alone rules out a breakdown.</p>
+<p>The last clause of U3 is needed. Take the law whose flows are rest and <i>u</i> = 1/(<i>T</i>&nbsp;−&nbsp;<i>t</i>&nbsp;+&nbsp;<i>m</i>|<i>x</i>&nbsp;−&nbsp;<i>y</i>|<sup>2</sup>), for any place <i>y</i> and any <i>m</i>&nbsp;≥&nbsp;0, as long as <i>m</i>(<i>T</i>&nbsp;−&nbsp;<i>t</i>)&nbsp;≤&nbsp;1. U1 holds with <i>a</i>&nbsp;=&nbsp;<i>b</i>&nbsp;=&nbsp;1, and U2 holds: a long past forces <i>m</i> towards 0. In <i>d</i> directions let <i>Q</i> add up <i>u</i><sup><i>d</i></sup> over the places where <i>u</i> has no slope. For <i>m</i>&nbsp;&gt;&nbsp;0 that’s one place, so <i>Q</i>&nbsp;=&nbsp;0. A flow that has always been running needs <i>m</i>&nbsp;=&nbsp;0, and then <i>Q</i> is infinite, unless it’s rest. So U4 holds and everything in U3 but the last clause. And these flows break down. The clause always holds when <i>Q</i> adds up a function of <i>u</i> alone that is never negative and has no jumps, as |<i>u</i>|<sup>2</sup> and |<i>u</i>|<sup>3</sup> are (Fatou’s lemma).</p>
+<p>A box with joined faces has a size, so U1 fails there as worded. State U1 and U2 for boxes of every size instead: the change of units takes a flow on one box to a flow on another, and flows on boxes that grow without end settle down to a flow on all of space. In the lemma the box, read in the flow’s own units, grows without end. The rest is the same, with U4 for all of space.</p>
+<table class="tried">
+<thead><tr><th>Law</th><th>Flows with reading at most 1 that have always been running</th><th>Does it close?</th></tr></thead>
+<tbody>
+<tr><td><i>u</i>′&nbsp;=&nbsp;−<i>u</i><sup>3</sup></td><td>Only rest. Run back in time, every other one passes every number</td><td>Yes, by the second route</td></tr>
+<tr><td><i>u</i>′&nbsp;=&nbsp;<i>u</i><sup>2</sup></td><td><i>w</i>&nbsp;=&nbsp;1/(1&nbsp;−&nbsp;<i>s</i>) is one</td><td>No. And it does break down</td></tr>
+<tr><td><i>u</i>′&nbsp;=&nbsp;0</td><td>Every constant</td><td>No. But it never breaks down: the conditions are enough, and they aren’t all needed</td></tr>
+<tr><td>Navier–Stokes, flat</td><td>With finite energy, only rest</td><td>Yes, with the energy as <i>Q</i></td></tr>
+<tr><td>Navier–Stokes, three directions</td><td>The uniform streams. Whether there are others isn’t known</td><td>Open: U3 is missing</td></tr>
+<tr><td><a href="navier-stokes-own-fluid.html">Our own fluid</a></td><td>U1 fails: its law has a top speed and, with its friction, a time of its own, so it has a meter and a second of its own</td><td>Not by this theorem. It has its own proof</td></tr>
+</tbody></table>
+<p>The first three laws have no places in them. They only show the idea.</p>
+<p>The flat proof. U1 holds with <i>a</i>&nbsp;=&nbsp;1, <i>b</i>&nbsp;=&nbsp;2, by (0.5). U2 is known (Leray, 1933 and 1934; for the limit of flows, Koch, Nadirashvili, Seregin and Šverák, 2009). For U3 take <i>Q</i>&nbsp;=&nbsp;<i>K</i>. In two directions it goes with <i>λ</i><sup>2−<i>d</i></sup>&nbsp;=&nbsp;1, it never grows, and it can’t jump up. For U4, let <i>w</i> have <i>K</i>&nbsp;≤&nbsp;<i>B</i> at every <i>s</i>&nbsp;≤&nbsp;0. By (0.3) the total of 2<i>νE</i> over the whole past is at most <i>B</i>. So at some times, going back without end, <i>E</i> goes to 0. In a flat flow <i>E</i> never grows (section 4). So <i>E</i>&nbsp;=&nbsp;0 at every time. No spin, div&nbsp;<i>w</i>&nbsp;=&nbsp;0 and finite energy leave only <i>w</i>&nbsp;=&nbsp;0. ∎</p>
+<p>That a flat fluid stays smooth has been known since Leray (1933), and there’s a shorter proof: a limit on <i>E</i> is already enough. The example shows that the theorem works. It adds nothing about flat fluids.</p>
+<h3>Where it stops</h3>
+<p>In three directions U1 and U2 hold, with the limit taken in the class of the <a href="https://arxiv.org/abs/0709.3599">2009 paper</a>. The energy doesn’t read the same in all units: along <i>w</i><sub><i>k</i></sub> it’s <i>M</i><sub><i>k</i></sub> times that of <i>u</i>, which grows without limit, so it says nothing about <i>w</i>. The total of |<i>u</i>|<sup>3</sup> does read the same in all units, and it gives U4 (Escauriaza, Seregin and Šverák, 2003). What nobody can show is that it stays below a finite number along every flow. For starts with finite energy and finite largest speed, that’s the same as no breakdown: if it stays finite the theorem applies, and in a smooth flow it’s at most max|<i>u</i>|·<i>K</i>. So the theorem names the gap exactly, and it isn’t a step across it. The second route needs two things: that the uniform streams are the only flows with |<i>w</i>|&nbsp;≤&nbsp;1 that have always been running, which the authors of 2009 conjectured and proved only for flat flows and for some flows around an axis, and a reason to rule out the streams.</p>
+</section>
+
+<section>
+<h2 id="forever">6. What does it take to go on forever?</h2>
+<p>Leave fluids aside for a moment. <i>X</i> depends on <i>Y</i> through a relationship <i>X</i>&nbsp;=&nbsp;<i>F</i>(<i>Y</i>). When can you divide it again and again, without end, and always find the same relationship?</p>
+<p>Let <i>Y</i> be a real number. <i>X</i> may be a number or have many parts (any complete normed space will do). <i>N</i> is any real number except 0. We ask four things:</p>
+<ol>
+<li>There’s something to divide: <i>F</i> isn’t 0 everywhere.</li>
+<li><i>F</i> can be differentiated as often as you like.</li>
+<li><i>N</i> comes out in front: <i>F</i>(<i>NY</i>)&nbsp;=&nbsp;<i>c</i>(<i>N</i>)<i>F</i>(<i>Y</i>), with a factor <i>c</i>(<i>N</i>) that doesn’t depend on <i>Y</i>. Nothing more is asked of <i>c</i>.</li>
+<li>The dividing never ends: if <i>F</i>(<i>Y</i>) isn’t 0 and |<i>D</i>|&nbsp;&gt;&nbsp;1, then <i>F</i>(<i>Y</i>/<i>D</i><sup><i>k</i></sup>) is never 0, for <i>k</i>&nbsp;=&nbsp;0,&nbsp;1,&nbsp;2,&nbsp;…, and it goes to 0 as <i>k</i> grows.</li>
+</ol>
+<p><strong>Theorem 6a (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDivisibleRelationships.lean"><code>InfinitelyDivisibleRelationships.infinitely_divisible_relationships</code></a>).</strong> <i>F</i> meets the four if and only if</p>
+<p class="eq"><i>X</i> = <i>Y</i><sup><i>p</i></sup><i>U</i>,&emsp;with <i>p</i> one of 1, 2, 3, … and <i>U</i> not 0. <span class="no">(6.1)</span></p>
+<p>Then <i>c</i>(<i>N</i>)&nbsp;=&nbsp;<i>N</i><sup><i>p</i></sup>. The integral of a member, taken from 0, is a member. Its derivative is one too, except for <i>X</i>&nbsp;=&nbsp;<i>YU</i>, whose derivative <i>U</i> is a constant that’s left over.</p>
+<p><em>Proof.</em> That (6.1) meets the four is plain. The other way: <i>F</i>(1) isn’t 0, because otherwise <i>F</i>(<i>N</i>)&nbsp;=&nbsp;<i>c</i>(<i>N</i>)<i>F</i>(1)&nbsp;=&nbsp;0 for every <i>N</i> but 0, and then everywhere, as <i>F</i> has no jump. Differentiate requirement 3 <i>n</i> times by <i>Y</i>:</p>
+<p class="eq"><i>N</i><sup><i>n</i></sup><i>F</i><sup>(<i>n</i>)</sup>(<i>NY</i>) = <i>c</i>(<i>N</i>)<i>F</i><sup>(<i>n</i>)</sup>(<i>Y</i>). <span class="no">(6.2)</span></p>
+<p>With <i>N</i>&nbsp;=&nbsp;½ and <i>q</i>&nbsp;=&nbsp;2<sup><i>n</i></sup><i>c</i>(½) this gives <i>F</i><sup>(<i>n</i>)</sup>(<i>Y</i>/2<sup><i>k</i></sup>)&nbsp;=&nbsp;<i>q</i><sup><i>k</i></sup><i>F</i><sup>(<i>n</i>)</sup>(<i>Y</i>). <i>c</i>(½) isn’t 0, since <i>F</i>(1)&nbsp;=&nbsp;<i>c</i>(½)<i>F</i>(2). So for a large enough <i>n</i> we have |<i>q</i>|&nbsp;&gt;&nbsp;1. As <i>k</i> grows the left side goes to <i>F</i><sup>(<i>n</i>)</sup>(0), and the right side grows without limit unless <i>F</i><sup>(<i>n</i>)</sup>(<i>Y</i>)&nbsp;=&nbsp;0. So <i>F</i><sup>(<i>n</i>)</sup>&nbsp;=&nbsp;0 everywhere. Let <i>p</i>&nbsp;+&nbsp;1 be the first <i>n</i> for which this is so. Then <i>F</i><sup>(<i>p</i>)</sup> is a constant and not 0, and (6.2) with <i>n</i>&nbsp;=&nbsp;<i>p</i> says <i>c</i>(<i>N</i>)&nbsp;=&nbsp;<i>N</i><sup><i>p</i></sup>. So <i>F</i>(<i>N</i>)&nbsp;=&nbsp;<i>N</i><sup><i>p</i></sup><i>F</i>(1), which is (6.1) with <i>U</i>&nbsp;=&nbsp;<i>F</i>(1). With <i>p</i>&nbsp;=&nbsp;0, <i>F</i> would be a constant, and requirement 4 rules that out. ∎</p>
+<p>This is close to what has long been known about homogeneous functions. The point is that nothing was asked of the factor <i>c</i>(<i>N</i>), and it comes out as a whole power.</p>
+<p>Requirement 2 can be tested without derivatives. Call the <i>n</i>-th change of <i>F</i> with the step <i>h</i> the change of the change of the change, <i>n</i> times. Order <i>n</i> is limited if, on every bounded range of <i>Y</i>, the <i>n</i>-th change is at most a fixed number times |<i>h</i>|<sup><i>n</i></sup> for all small <i>h</i>. Then <i>F</i> can be differentiated as often as you like if and only if every order 1, 2, 3, … is limited (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDifferentiable.lean"><code>InfinitelyDifferentiable.infinitely_differentiable</code></a>).</p>
+<p>Most relationships depend on many things at once. Let <i>Y</i> stand for all of them, numbers or whole functions, and let the change by <i>N</i> give each thing its own whole power of <i>N</i>, above 0, 0 or below. A part of a relationship has the power <i>m</i> if the change multiplies it by <i>N</i><sup><i>m</i></sup>. Multiply two parts, and their powers add. Differentiate by a thing, and its power is taken away.</p>
+<p><strong>Theorem 6b (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDivisibleOwnPowers.lean"><code>InfinitelyDivisibleOwnPowers.own_powers</code></a>).</strong> Let <i>R</i>(<i>Y</i>) be a sum of parts, each with its own power. Then <i>N</i> comes out in front of <i>R</i>, with any factor at all, if and only if all the parts that don’t cancel have the same power. <i>R</i> meets the four requirements if and only if, besides, <i>R</i> isn’t 0 everywhere and that power is 1, 2, 3 or a larger whole number. And then <i>Y</i> obeys the law <i>R</i>(<i>Y</i>)&nbsp;=&nbsp;0 exactly when the changed <i>Y</i> does.</p>
+<p><em>The idea of the proof.</em> Change by 2 again and again. A part with the power <i>m</i> is multiplied by 2<sup><i>m</i></sup> each time, so parts with different powers grow apart, and they can’t cancel each other. The proof is in Lean. Read the second sentence with care: here requirements 2 and 4 are asked of <i>R</i> only as a relationship in the one number <i>N</i>.</p>
+<p><strong>Theorem 6c (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NavierStokesWorkedExample.lean"><code>NavierStokesWorkedExample.navier_stokes_worked_example</code></a>).</strong> Let the change by <i>N</i> multiply speeds by <i>N</i><sup><i>α</i></sup>, distances by <i>N</i><sup>−<i>β</i></sup>, times by <i>N</i><sup>−<i>γ</i></sup> and the pressure by <i>N</i><sup><i>π</i></sup>, with whole numbers <i>α</i>, <i>β</i>, <i>γ</i> and <i>π</i> of either sign, and let it leave the friction alone. In any number of directions, the terms of the law have these powers:</p>
+<table class="tried">
+<thead><tr><th>Term</th><th>Power</th><th>With <i>α</i>&nbsp;=&nbsp;<i>β</i>&nbsp;=&nbsp;1, <i>γ</i>&nbsp;=&nbsp;<i>π</i>&nbsp;=&nbsp;2</th></tr></thead>
+<tbody>
+<tr><td><i>u</i><sub><i>t</i></sub></td><td><i>α</i>&nbsp;+&nbsp;<i>γ</i></td><td>3</td></tr>
+<tr><td>(<i>u</i>·∇)<i>u</i></td><td>2<i>α</i>&nbsp;+&nbsp;<i>β</i></td><td>3</td></tr>
+<tr><td>∇<i>p</i></td><td><i>π</i>&nbsp;+&nbsp;<i>β</i></td><td>3</td></tr>
+<tr><td>−<i>ν</i>∆<i>u</i></td><td><i>α</i>&nbsp;+&nbsp;2<i>β</i></td><td>3</td></tr>
+<tr><td>div&nbsp;<i>u</i>, the other line of the law</td><td></td><td>2</td></tr>
+</tbody></table>
+<p>The four are the same exactly when <i>α</i>&nbsp;=&nbsp;<i>β</i>, <i>γ</i>&nbsp;=&nbsp;2<i>β</i> and <i>π</i>&nbsp;=&nbsp;2<i>β</i>. So the change isn’t chosen. The law fixes it, up to writing <i>N</i><sup><i>β</i></sup> as another <i>N</i>. With it, both lines of the law meet the four requirements, and a flow obeys the law exactly when the changed flow does: that’s the zoom (0.5), which Leray used in 1934. Add a number <i>B</i>, not 0, that <i>N</i> leaves alone, and no factor comes out at all.</p>
+<p>Two more facts about the law, both in Lean:</p>
+<ul>
+<li>Any two flows are joined (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NavierStokesConnected.lean"><code>NavierStokesConnected.connected_and_continuous</code></a>). Take all flows without jumps that obey the law at every time after the start. From each of them the zoom, with <i>N</i> going from 1 down to 0, leads without a jump to rest, read evenly on every bounded region of place and time, and every flow on the way obeys the law. So rest joins any two of them. The energy doesn’t come along: in three directions it’s 1/<i>N</i> of what it was, and that grows without limit on the way.</li>
+<li>What could hold the speed (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NavierStokesLimits.lean"><code>NavierStokesLimits.navier_stokes_limits</code></a>). In <i>d</i> directions the energy, and the energy lost to friction since the start, have the power 2&nbsp;−&nbsp;<i>d</i>. So with two directions or more, neither of them holds the speed by itself: from any flow, at any time <i>t</i>&nbsp;≥&nbsp;0 and any place where a speed isn’t 0, the zoom leads to a flow with no more of either and with a speed above any number you name. The number (energy&nbsp;at&nbsp;the&nbsp;start) × (largest&nbsp;speed&nbsp;at&nbsp;the&nbsp;start)<sup><i>d</i>−2</sup> doesn’t change with <i>N</i>. So the start holds the speed, for each value of that number, exactly when the speed is never more than <i>C</i> times the largest speed at the start, with one <i>C</i> for each value.</li>
+</ul>
+<h3>Where it stops</h3>
+<p>All this is about the equation, and not about its flows. That the equation meets the four requirements says that it looks the same at every size, so it names no smallest size. It doesn’t say that a flow goes there. Two laws show the difference: <i>s</i>′&nbsp;=&nbsp;<i>s</i><sup>2</sup> and <i>s</i>′&nbsp;=&nbsp;−<i>s</i><sup>2</sup>. Both let <i>N</i> come out in front in the same way. From <i>s</i>&nbsp;=&nbsp;1 the first passes every number at <i>t</i>&nbsp;=&nbsp;1, and the second goes on forever. For a flow, requirement 2 asks that it can be differentiated as often as you like, at every place and for all time. That’s the prize question itself. And if the <i>C</i> in the last fact exists for every value, then no flow breaks down. So nobody knows whether it does.</p>
+</section>
+
+<section>
+<h2 id="terms">7. One term at a time?</h2>
+<p>The equation is a sum of terms. Can you check each term alone, and be done?</p>
+<p>For a formula that writes <i>X</i> out, yes. <strong>Theorem 7a (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.term_by_term</code></a>).</strong> Let <i>X</i>&nbsp;=&nbsp;<i>R</i>(<i>Y</i>) be a sum of finitely many terms that all have the same power <i>p</i> of <i>N</i>, with <i>p</i> one of 1, 2, 3, …, and let the sum not be 0 everywhere. Then the sum meets the four requirements, read as in Theorem 6b. If each term can be differentiated <i>n</i> times, or as often as you like, so can the sum.</p>
+<p>For a formula that only says how <i>X</i> changes, no. <strong>Theorem 7b (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.not_term_by_term</code></a>).</strong> Take a whole number <i>n</i>&nbsp;≥&nbsp;0 and numbers <i>k</i>, <i>l</i>, and the pair</p>
+<p class="eq"><i>x</i>′ = <i>k</i> <i>x</i> <i>y</i><sup><i>n</i>+1</sup>,&emsp;<i>y</i>′ = <i>l</i> <i>x</i><sup><i>n</i>+1</sup> <i>y</i>,&emsp;<i>x</i>(0) = <i>a</i>,&emsp;<i>y</i>(0) = <i>b</i>,&emsp;with <i>l</i> <i>a</i><sup><i>n</i>+1</sup> = <i>k</i> <i>b</i><sup><i>n</i>+1</sup> &gt; 0. <span class="no">(7.1)</span></p>
+<ol>
+<li>With the first term alone, <i>l</i> replaced by 0, there’s a solution for all time, as smooth as you like.</li>
+<li>With the second term alone, <i>k</i> replaced by 0, there is one too.</li>
+<li>With both, no solution lives through the time <i>T</i>&nbsp;=&nbsp;1/((<i>n</i>+1)&nbsp;<i>l</i>&nbsp;<i>a</i><sup><i>n</i>+1</sup>).</li>
+</ol>
+<p>The simplest example has <i>k</i>&nbsp;=&nbsp;<i>l</i>&nbsp;=&nbsp;<i>a</i>&nbsp;=&nbsp;<i>b</i>&nbsp;=&nbsp;1.</p>
+<p><em>Proof.</em> With the first term alone <i>y</i>&nbsp;=&nbsp;<i>b</i> never changes, and <i>x</i>&nbsp;=&nbsp;<i>a</i>&nbsp;exp(<i>kb</i><sup><i>n</i>+1</sup><i>t</i>). With the second alone <i>x</i>&nbsp;=&nbsp;<i>a</i>, and <i>y</i>&nbsp;=&nbsp;<i>b</i>&nbsp;exp(<i>la</i><sup><i>n</i>+1</sup><i>t</i>). Neither ever reaches infinity. With both,</p>
+<p class="eq">(<i>l</i>&nbsp;<i>x</i><sup><i>n</i>+1</sup>&nbsp;−&nbsp;<i>k</i>&nbsp;<i>y</i><sup><i>n</i>+1</sup>)′ = (<i>n</i>+1) <i>l</i> <i>x</i><sup><i>n</i></sup>·<i>k</i> <i>x</i> <i>y</i><sup><i>n</i>+1</sup> − (<i>n</i>+1) <i>k</i> <i>y</i><sup><i>n</i></sup>·<i>l</i> <i>x</i><sup><i>n</i>+1</sup> <i>y</i> = 0. <span class="no">(7.2)</span></p>
+<p>So <i>lx</i><sup><i>n</i>+1</sup>&nbsp;−&nbsp;<i>ky</i><sup><i>n</i>+1</sup> keeps its value, which is 0 at the start. Then <i>ky</i><sup><i>n</i>+1</sup>&nbsp;=&nbsp;<i>lx</i><sup><i>n</i>+1</sup> all along, and the first line of the pair becomes <i>x</i>′&nbsp;=&nbsp;<i>lx</i><sup><i>n</i>+2</sup>. By (8.1)</p>
+<p class="eq"><i>x</i><sup><i>n</i>+1</sup> (1 − (<i>n</i>+1) <i>l</i> <i>a</i><sup><i>n</i>+1</sup> <i>t</i>) = <i>a</i><sup><i>n</i>+1</sup>. <span class="no">(7.3)</span></p>
+<p>At <i>t</i>&nbsp;=&nbsp;<i>T</i> the bracket is 0 and the right side isn’t. So no solution gets there. ∎</p>
+<p>Zooming can’t tell the three laws apart: <i>x</i> and <i>y</i> times <i>N</i>, time times <i>N</i><sup>−(<i>n</i>+1)</sup>, takes solutions of each of them to solutions again, for as long as they live. In Lean this is stated for solutions that live for all time (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.comes_out</code></a>). The working is the same at each single time.</p>
+<h3>Where it stops</h3>
+<p>Navier–Stokes is of the second kind. It says how <i>u</i> changes, and it doesn’t write <i>u</i> out. Friction alone smooths every start. That says nothing about friction together with (<i>u</i>·∇)<i>u</i> and the pressure, since a breakdown can belong to the terms together and to none of them alone. In the pair, the way in was an amount that both terms together keep, and that turns two lines into one. To go the same way for Navier–Stokes in three directions you’d need such an amount for the whole equation, one that’s strong enough to control <i>E</i>. The amounts of section 1 aren’t.</p>
+</section>
+
+<section>
+<h2 id="fraction">8. Turn it into a fraction</h2>
+<p>A fraction is infinite where its bottom is 0 and its top isn’t. Can we write a flow as a fraction, and read the breakdown off the bottom?</p>
+<p><strong>Theorem 8a (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/ZeroInTheDenominator.lean"><code>ZeroInTheDenominator.zero_in_the_denominator</code></a>).</strong> Let <i>m</i>&nbsp;≥&nbsp;0 be a whole number and <i>k</i>, <i>a</i> real numbers. If <i>x</i>(0)&nbsp;=&nbsp;<i>a</i> and <i>x</i>′&nbsp;=&nbsp;<i>kx</i><sup><i>m</i>+2</sup> for 0&nbsp;≤&nbsp;<i>t</i>&nbsp;≤&nbsp;<i>T</i>, then all that time</p>
+<p class="eq"><i>x</i>(<i>t</i>)<sup><i>m</i>+1</sup> (1 − (<i>m</i>+1) <i>k</i> <i>a</i><sup><i>m</i>+1</sup> <i>t</i>) = <i>a</i><sup><i>m</i>+1</sup>. <span class="no">(8.1)</span></p>
+<p>If <i>ka</i><sup><i>m</i>+1</sup>&nbsp;&gt;&nbsp;0, no such <i>x</i> lives through the time</p>
+<p class="eq"><i>t</i>* = 1/((<i>m</i>+1) <i>k</i> <i>a</i><sup><i>m</i>+1</sup>). <span class="no">(8.2)</span></p>
+<p>If <i>ka</i><sup><i>m</i>+1</sup>&nbsp;≤&nbsp;0, then |<i>x</i>(<i>t</i>)|&nbsp;≤&nbsp;|<i>a</i>| for as long as <i>x</i> lives.</p>
+<p><em>Proof.</em> Write <i>D</i>&nbsp;=&nbsp;1&nbsp;−&nbsp;(<i>m</i>+1)<i>ka</i><sup><i>m</i>+1</sup><i>t</i> and <i>z</i>&nbsp;=&nbsp;<i>x</i><sup><i>m</i>+1</sup><i>D</i>&nbsp;−&nbsp;<i>a</i><sup><i>m</i>+1</sup>. Then <i>z</i>(0)&nbsp;=&nbsp;0, and</p>
+<p class="eq"><i>z</i>′ = (<i>m</i>+1) <i>x</i><sup><i>m</i></sup>·<i>k</i> <i>x</i><sup><i>m</i>+2</sup>·<i>D</i> − <i>x</i><sup><i>m</i>+1</sup>·(<i>m</i>+1) <i>k</i> <i>a</i><sup><i>m</i>+1</sup> = (<i>m</i>+1) <i>k</i> <i>x</i><sup><i>m</i>+1</sup> <i>z</i>. <span class="no">(8.3)</span></p>
+<p>So <i>z</i> is 0 all along, because its rate of change is a limited number times <i>z</i>. That’s (8.1). At <i>t</i>* the bottom <i>D</i> is 0 and the top <i>a</i><sup><i>m</i>+1</sup> isn’t, so no value of <i>x</i> will do. If <i>ka</i><sup><i>m</i>+1</sup>&nbsp;≤&nbsp;0, then <i>D</i>&nbsp;≥&nbsp;1 and |<i>x</i>|<sup><i>m</i>+1</sup>&nbsp;≤&nbsp;|<i>a</i>|<sup><i>m</i>+1</sup>. ∎</p>
+<p>The same theorem says what a fraction can show in general. Let <i>X</i><sup><i>p</i></sup><i>D</i>&nbsp;=&nbsp;<i>A</i>, with a top <i>A</i> and a bottom <i>D</i> that depend on <i>t</i>.</p>
+<ul>
+<li>Where <i>D</i>&nbsp;=&nbsp;0 and <i>A</i> isn’t 0, <i>X</i> has no value. As <i>t</i> comes near a time where <i>D</i> goes to 0 and <i>A</i> goes to a number other than 0, |<i>X</i>| grows without limit.</li>
+<li>Over a closed stretch where <i>D</i> is never 0, and <i>A</i> and <i>D</i> have no jumps, <i>X</i> stays limited.</li>
+<li>Where <i>A</i> and <i>D</i> are both 0, the fraction says nothing. So cancel common factors first. That changes nothing where they aren’t 0.</li>
+</ul>
+<p>For most laws all you have is “at most” or “at least”.</p>
+<p><strong>Theorem 8b (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/AtMostAtLeast.lean"><code>AtMostAtLeast.at_most_and_at_least</code></a>).</strong> Let <i>x</i>&nbsp;≥&nbsp;0, with any real <i>k</i>.</p>
+<ol>
+<li>If <i>x</i>′&nbsp;≤&nbsp;<i>kx</i><sup><i>m</i>+2</sup>, then from every start <i>s</i>, for all later <i>t</i>,
+<p class="eq"><i>x</i>(<i>t</i>)<sup><i>m</i>+1</sup> (1 − (<i>m</i>+1) <i>k</i> <i>x</i>(<i>s</i>)<sup><i>m</i>+1</sup> (<i>t</i> − <i>s</i>)) ≤ <i>x</i>(<i>s</i>)<sup><i>m</i>+1</sup>. <span class="no">(8.4)</span></p>
+So before the bottom reaches 0, <i>x</i><sup><i>m</i>+1</sup> is at most the top over the bottom.</li>
+<li>If <i>x</i>′&nbsp;≥&nbsp;<i>kx</i><sup><i>m</i>+2</sup> and <i>x</i>(0)&nbsp;=&nbsp;<i>a</i>, then <i>x</i>(<i>t</i>)<sup><i>m</i>+1</sup>(1 − (<i>m</i>+1)<i>ka</i><sup><i>m</i>+1</sup><i>t</i>) ≥ <i>a</i><sup><i>m</i>+1</sup>. If also <i>ka</i><sup><i>m</i>+1</sup>&nbsp;&gt;&nbsp;0, no such <i>x</i> lives through <i>t</i>*, and one that lives up to <i>t</i>* grows without limit there.</li>
+<li>“At most” can’t show a breakdown. For all <i>k</i>&nbsp;&gt;&nbsp;0 and <i>a</i>&nbsp;&gt;&nbsp;0 there are two different <i>x</i> from the start <i>a</i> with <i>x</i>′&nbsp;≤&nbsp;<i>kx</i><sup><i>m</i>+2</sup>: one never changes, and the other grows without limit at <i>t</i>*.</li>
+<li>“At least” can’t show that <i>x</i> stays limited. Where the bottom isn’t negative, anything larger than <i>x</i> meets the same inequality with the bottom.</li>
+</ol>
+<p><em>The idea of the proof.</em> For the first two parts take <i>z</i> as in (8.3). While <i>D</i>&nbsp;≥&nbsp;0, its rate of change is at most, or at least, (<i>m</i>+1)<i>kx</i><sup><i>m</i>+1</sup><i>z</i>. It starts at 0, so it can’t pass 0. For a later start, start the clock at <i>s</i>. The two in the third part are <i>x</i>&nbsp;=&nbsp;<i>a</i> and <i>x</i> = <i>a</i>(1 − (<i>m</i>+1)<i>ka</i><sup><i>m</i>+1</sup><i>t</i>)&#8288;<sup>−1/(<i>m</i>+1)</sup>. The proof is in Lean.</p>
+<table class="tried">
+<thead><tr><th>What you know, with <i>X</i>&nbsp;≥&nbsp;0 and <i>A</i>&nbsp;≥&nbsp;0</th><th>The bottom reaches 0, the top doesn’t</th><th>The bottom stays above 0</th></tr></thead>
+<tbody>
+<tr><td><i>X</i><sup><i>p</i></sup><i>D</i>&nbsp;=&nbsp;<i>A</i></td><td><i>X</i> breaks down</td><td><i>X</i> stays limited</td></tr>
+<tr><td><i>X</i><sup><i>p</i></sup><i>D</i>&nbsp;≥&nbsp;<i>A</i></td><td><i>X</i> breaks down</td><td>Says nothing</td></tr>
+<tr><td><i>X</i><sup><i>p</i></sup><i>D</i>&nbsp;≤&nbsp;<i>A</i></td><td>Says nothing</td><td><i>X</i> stays limited</td></tr>
+</tbody></table>
+<p>For a flow, (0.4) is the “at most” with <i>x</i>&nbsp;=&nbsp;<i>E</i>, <i>m</i>&nbsp;=&nbsp;1 and <i>k</i>&nbsp;=&nbsp;<i>c</i><sub>1</sub>/<i>ν</i><sup>3</sup>. So</p>
+<p class="eq"><i>E</i>(<i>t</i>)<sup>2</sup> ≤ <i>E</i>(0)<sup>2</sup> / (1 − 2<i>c</i><sub>1</sub><i>E</i>(0)<sup>2</sup><i>t</i>/<i>ν</i><sup>3</sup>)&emsp;for&emsp;<i>t</i> &lt; <i>ν</i><sup>3</sup>/(2<i>c</i><sub>1</sub><i>E</i>(0)<sup>2</sup>). <span class="no">(8.5)</span></p>
+<p>There’s no zero before that time (Leray, 1934).</p>
+<h3>Where it stops</h3>
+<p>At that time the bottom reaches 0, and from there on (8.5) is silent. It never says that a zero comes. To decide the question this way you’d need one of two things: an “at most” whose bottom never reaches 0, and then every flow stays smooth, or an “at least” for one flow, and then that flow breaks down. We have neither. In computer calculations, motions have been found whose <i>E</i> grows at a rate that goes with <i>E</i><sup>3</sup> at one single moment (Lu and Doering, 2008; <a href="https://arxiv.org/abs/1605.05742">Ayala and Protas, 2017</a>). In the flows that were followed it didn’t last.</p>
+</section>
+<section>
+<h2 id="two-facts">9. How many zeros do two facts allow?</h2>
+<p>Forget the flow, and keep only two facts about <i>E</i>: it grows no faster than a fixed number times <i>E</i><sup>3</sup>, by (0.4), and its total over time is limited, by (0.3). How many zeros do the two allow?</p>
+<p>In this section <i>x</i>(<i>t</i>)&nbsp;≥&nbsp;0 is just a number that changes in time, <i>m</i>&nbsp;≥&nbsp;0 is a whole number, and <i>k</i>&nbsp;&gt;&nbsp;0. The two facts are</p>
+<p class="eq"><i>x</i>′ ≤ <i>k</i> <i>x</i><sup><i>m</i>+2</sup>,&emsp;∫<i>x</i> <i>dt</i> ≤ <i>B</i>. <span class="no">(9.1)</span></p>
+<p>For a flow, <i>x</i>&nbsp;=&nbsp;<i>E</i>, <i>m</i>&nbsp;=&nbsp;1, <i>k</i>&nbsp;=&nbsp;<i>c</i><sub>1</sub>/<i>ν</i><sup>3</sup> and <i>B</i>&nbsp;=&nbsp;<i>K</i>(0)/(2<i>ν</i>). A zero is a time towards which <i>x</i> doesn’t stay limited. The first fact holds between the zeros. Nothing is asked at a zero itself.</p>
+<p><strong>Theorem 9.</strong></p>
+<ol>
+<li>With the power 1 there are no zeros. If <i>x</i>′&nbsp;≤&nbsp;<i>kx</i>, then <i>x</i>(<i>t</i>)&nbsp;≤&nbsp;<i>x</i>(0)<i>e</i><sup><i>kt</i></sup>. And if <i>x</i>′&nbsp;≤&nbsp;<i>c</i>|<i>V</i>|<sup><i>q</i></sup><i>x</i>, with another amount <i>V</i>(<i>t</i>), a whole number <i>q</i> and <i>c</i>&nbsp;≥&nbsp;0, then <i>x</i> has a zero only where <i>V</i> doesn’t stay limited either (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/ThePowerOne.lean"><code>ThePowerOne.the_power_one</code></a>).</li>
+<li>The fact that would settle it. Let the first fact hold for 0&nbsp;≤&nbsp;<i>t</i>&nbsp;&lt;&nbsp;<i>T</i>. Then <i>x</i> stays limited before <i>T</i> if and only if the total of <i>x</i><sup><i>m</i>+1</sup> does (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TheFactsDoNotDecide.lean"><code>TheFactsDoNotDecide.the_missing_fact</code></a>).</li>
+<li>The price of a zero. Let <i>m</i>&nbsp;≥&nbsp;1. A smooth stretch of length <i>ℓ</i> that ends in a zero uses at least
+<p class="eq"><i>P</i>(<i>ℓ</i>) = ((<i>m</i>+1)/<i>m</i>) ((<i>m</i>+1)<i>k</i>)<sup>−1/(<i>m</i>+1)</sup> <i>ℓ</i><sup><i>m</i>/(<i>m</i>+1)</sup> <span class="no">(9.2)</span></p>
+of the total of <i>x</i>. With <i>m</i>&nbsp;=&nbsp;1 that’s √(2<i>ℓ</i>/<i>k</i>). So if no stretch that ends in a zero is shorter than <i>L</i>, there are at most <i>B</i>/<i>P</i>(<i>L</i>) zeros that end a smooth stretch (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/WhatTwoFactsPermit.lean"><code>WhatTwoFactsPermit.what_two_facts_permit</code></a>).</li>
+<li>The two facts don’t settle it. Let <i>m</i>&nbsp;≥&nbsp;1. With one and the same <i>B</i>, one <i>x</i> has no zero for all time, and another has infinitely many, all before one time (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TheFactsDoNotDecide.lean"><code>TheFactsDoNotDecide.the_facts_do_not_decide</code></a>).</li>
+<li>No smaller power will do. For every <i>m</i>&nbsp;≥&nbsp;0 there’s one <i>x</i> with infinitely many zeros before the time 1 that obeys the first fact between them. For every <i>q</i> with 0&nbsp;&lt;&nbsp;<i>q</i>&nbsp;&lt;&nbsp;<i>m</i>+1 the total of <i>x</i><sup><i>q</i></sup>, over all its stretches together, is finite. The total of <i>x</i><sup><i>m</i>+1</sup> is infinite on every one of them (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NoSmallerPower.lean"><code>NoSmallerPower.no_smaller_power</code></a>).</li>
+</ol>
+<p>All five are in Lean. They’re short enough to prove here too.</p>
+<p>Part 1. The rate of change of <i>x</i>&nbsp;<i>e</i><sup>−<i>kt</i></sup> is never above 0. If |<i>V</i>|&nbsp;≤&nbsp;<i>C</i> before <i>T</i>, then <i>x</i>′&nbsp;≤&nbsp;<i>cC</i><sup><i>q</i></sup><i>x</i>, and the same argument gives a limit on <i>x</i>.</p>
+<p>Part 2. Let <i>S</i>(<i>t</i>) be the total of <i>x</i><sup><i>m</i>+1</sup> from 0 to <i>t</i>. The first fact says <i>x</i>′&nbsp;≤&nbsp;<i>kx</i><sup><i>m</i>+1</sup>·<i>x</i>, so <i>x</i>&nbsp;<i>e</i><sup>−<i>kS</i></sup> never rises, and</p>
+<p class="eq"><i>x</i>(<i>t</i>) ≤ <i>x</i>(0) <i>e</i><sup><i>kS</i>(<i>t</i>)</sup>. <span class="no">(9.3)</span></p>
+<p>So a limit on <i>S</i> is a limit on <i>x</i>. The other way: if <i>x</i>&nbsp;≤&nbsp;<i>C</i>, then <i>S</i>&nbsp;≤&nbsp;<i>C</i><sup><i>m</i>+1</sup><i>T</i>.</p>
+<p>Part 3. Before a zero at <i>T</i>, (2.3) says (<i>m</i>+1)<i>kx</i>(<i>t</i>)<sup><i>m</i>+1</sup>(<i>T</i>&nbsp;−&nbsp;<i>t</i>) ≥ 1. So <i>x</i>(<i>t</i>) ≥ ((<i>m</i>+1)<i>k</i>(<i>T</i>&nbsp;−&nbsp;<i>t</i>))&#8288;<sup>−1/(<i>m</i>+1)</sup>. Add that up over a stretch of length <i>ℓ</i>, and you get <i>P</i>(<i>ℓ</i>). It grows with <i>ℓ</i>, so <i>n</i> stretches no shorter than <i>L</i> use at least <i>nP</i>(<i>L</i>), and <i>nP</i>(<i>L</i>)&nbsp;≤&nbsp;<i>B</i>.</p>
+<p>Parts 4 and 5. Between two times <i>a</i>&nbsp;&lt;&nbsp;<i>b</i> put</p>
+<p class="eq"><i>d</i> = (<i>t</i>&nbsp;−&nbsp;<i>a</i>)(<i>b</i>&nbsp;−&nbsp;<i>t</i>)/(<i>b</i>&nbsp;−&nbsp;<i>a</i>),&emsp;<i>x</i> = <i>A</i> <i>d</i><sup>−1/(<i>m</i>+1)</sup>,&emsp;<i>A</i><sup><i>m</i>+1</sup> = 1/((<i>m</i>+1)<i>k</i>). <span class="no">(9.4)</span></p>
+<p><i>d</i> is 0 at both ends, so <i>x</i> grows without limit towards both. <i>d</i> changes no faster than the time itself, |<i>d</i>′|&nbsp;≤&nbsp;1. So the first fact holds:</p>
+<p class="eq"><i>x</i>′ = −(<i>A</i>/(<i>m</i>+1)) <i>d</i><sup>−(<i>m</i>+2)/(<i>m</i>+1)</sup> <i>d</i>′ ≤ (<i>A</i>/(<i>m</i>+1)) <i>d</i><sup>−(<i>m</i>+2)/(<i>m</i>+1)</sup> = <i>kA</i><sup><i>m</i>+1</sup>·<i>A</i> <i>d</i><sup>−(<i>m</i>+2)/(<i>m</i>+1)</sup> = <i>k</i> <i>x</i><sup><i>m</i>+2</sup>.</p>
+<p>Now use 1/<i>d</i> = 1/(<i>t</i>&nbsp;−&nbsp;<i>a</i>) + 1/(<i>b</i>&nbsp;−&nbsp;<i>t</i>). Let 0&nbsp;&lt;&nbsp;<i>q</i>&nbsp;&lt;&nbsp;<i>m</i>+1 and <i>r</i>&nbsp;=&nbsp;<i>q</i>/(<i>m</i>+1). Since <i>r</i>&nbsp;&lt;&nbsp;1, the power <i>r</i> of a sum is at most the sum of the powers. So <i>x</i><sup><i>q</i></sup> ≤ <i>A</i><sup><i>q</i></sup>[(<i>t</i>&nbsp;−&nbsp;<i>a</i>)&#8288;<sup>−<i>r</i></sup> + (<i>b</i>&nbsp;−&nbsp;<i>t</i>)&#8288;<sup>−<i>r</i></sup>], and</p>
+<p class="eq">∫<sub><i>a</i></sub><sup><i>b</i></sup> <i>x</i><sup><i>q</i></sup> <i>dt</i> ≤ 2<i>A</i><sup><i>q</i></sup> (<i>b</i>&nbsp;−&nbsp;<i>a</i>)<sup>1−<i>r</i></sup>/(1&nbsp;−&nbsp;<i>r</i>). <span class="no">(9.5)</span></p>
+<p>But <i>x</i><sup><i>m</i>+1</sup> = <i>A</i><sup><i>m</i>+1</sup>/<i>d</i> ≥ <i>A</i><sup><i>m</i>+1</sup>/(<i>b</i>&nbsp;−&nbsp;<i>t</i>), and the total of that is infinite. Now put such stretches end to end, between the times 1&nbsp;−&nbsp;2<sup>−<i>i</i></sup>, with <i>i</i>&nbsp;=&nbsp;0,&nbsp;1,&nbsp;2 and so on. Their lengths are ½,&nbsp;¼,&nbsp;⅛ and so on. The powers 1&nbsp;−&nbsp;<i>r</i> of these have a finite sum, so by (9.5) all the stretches together have a finite total of <i>x</i><sup><i>q</i></sup>. That’s part 5. For <i>m</i>&nbsp;≥&nbsp;1 we may take <i>q</i>&nbsp;=&nbsp;1, and that’s the second fact. An <i>x</i> with no zero is 1/(1&nbsp;+&nbsp;<i>t</i>)<sup>2</sup>. Its total is never above 1. For <i>B</i> take the larger of the two totals. ∎</p>
+<p>You can get exactly <i>n</i> zeros too, on paper. Start the clock in the middle of the first stretch. After the <i>n</i>-th zero go on with <i>x</i>&nbsp;=&nbsp;<i>As</i><sup>−1/(<i>m</i>+1)</sup><i>e</i><sup>−<i>s</i></sup>, where <i>s</i> is the time since. It only falls, so the first fact holds, and for <i>m</i>&nbsp;≥&nbsp;1 its total is finite.</p>
+<h3>Where it stops</h3>
+<p>For Navier–Stokes <i>m</i>&nbsp;=&nbsp;1. So the fact we have is a limit on the total of <i>E</i>, and the fact that would settle it is a limit on the total of <i>E</i><sup>2</sup>. That it would is known (Beirão da Veiga, 1995). One power of <i>E</i> in (0.4) would do as well: with <i>E</i><sup>2</sup> in place of <i>E</i><sup>3</sup> we’d have <i>m</i>&nbsp;=&nbsp;0, and by part 2 the limit from the energy would be enough. So would a shortest stretch, if all you ask is that the number is finite. Nobody has any of the three. And <i>x</i> here is only a number. A flow has to obey more than two facts. This section is the scalar forerunner of the theorem on <a href="navier-stokes-zeros.html">How Many Zeros? The Proofs</a>. There, real motions with div&nbsp;<i>v</i>&nbsp;=&nbsp;0 take the place of <i>x</i>, seven laws take the place of the two facts, and the number is still open.</p>
+</section>
+
+<section>
+<h2 id="switch">10. Solve a version with a speed limit, and switch back</h2>
+<p>A flow that breaks down has to pass every speed. So give the fluid a top speed <i>C</i>, solve that, and then let <i>C</i> grow without limit. Does that answer the question?</p>
+<p>There are two kinds of switch. In the first, one law is written in two ways, by a change of variables that you can undo exactly. Whatever you prove in one form holds in the other. In the second there’s a whole list of laws, numbered <i>k</i>&nbsp;=&nbsp;1,&nbsp;2,&nbsp;3,&nbsp;…, that come closer and closer to the one you want. The way back is a limit, and a limit can lose things. A speed limit is a switch of the second kind.</p>
+<p><strong>Theorem 10a (what a limit keeps).</strong> Let <i>u</i><sub>1</sub>,&nbsp;<i>u</i><sub>2</sub>,&nbsp;… be motions for 0&nbsp;&lt;&nbsp;<i>t</i>&nbsp;&lt;&nbsp;<i>T</i> with div&nbsp;<i>u</i><sub><i>k</i></sub>&nbsp;=&nbsp;0, and let them come to a motion <i>u</i> in the square: on every bounded region of place and time, the total of |<i>u</i><sub><i>k</i></sub>&nbsp;−&nbsp;<i>u</i>|<sup>2</sup> goes to 0. Let them obey Navier–Stokes better and better, in this sense: for every smooth <i>φ</i>(<i>t</i>,&nbsp;<i>x</i>) with div&nbsp;<i>φ</i>&nbsp;=&nbsp;0 that is 0 outside such a region and near <i>t</i>&nbsp;=&nbsp;0 and <i>t</i>&nbsp;=&nbsp;<i>T</i>,</p>
+<p class="eq">∫∫ [<i>u</i><sub><i>k</i></sub>·<i>φ</i><sub><i>t</i></sub> + <i>u</i><sub><i>k</i></sub>·(<i>u</i><sub><i>k</i></sub>·∇)<i>φ</i> + <i>ν</i> <i>u</i><sub><i>k</i></sub>·∆<i>φ</i>] <i>dx</i> <i>dt</i> → 0. <span class="no">(10.1)</span></p>
+<ol>
+<li>Then (10.1), with <i>u</i> in place of <i>u</i><sub><i>k</i></sub>, is exactly 0. Where <i>u</i> is smooth it obeys (0.1), with some pressure.</li>
+<li>If |<i>u</i><sub><i>k</i></sub>|&nbsp;≤&nbsp;<i>B</i> with one number <i>B</i> for every <i>k</i>, then |<i>u</i>|&nbsp;≤&nbsp;<i>B</i>, except perhaps on places and times that add up to nothing.</li>
+</ol>
+<p><em>Proof.</em> The first and third terms in (10.1) are of the first degree in <i>u</i><sub><i>k</i></sub>, so they come to those of <i>u</i>, and so does div&nbsp;<i>u</i><sub><i>k</i></sub>&nbsp;=&nbsp;0. For the second, the difference is at most the largest |∇<i>φ</i>| times the total of |<i>u</i><sub><i>k</i></sub> − <i>u</i>|(|<i>u</i><sub><i>k</i></sub>|&nbsp;+&nbsp;|<i>u</i>|) over the region. By the Cauchy–Schwarz inequality that goes to 0. Where <i>u</i> is smooth, move the derivatives from <i>φ</i> back to <i>u</i>. Then <i>u</i><sub><i>t</i></sub>&nbsp;+&nbsp;(<i>u</i>·∇)<i>u</i>&nbsp;−&nbsp;<i>ν</i>∆<i>u</i> adds up to 0 against every such <i>φ</i>, so it’s the slope of some −<i>p</i>. For the second part, pick out some of the <i>u</i><sub><i>k</i></sub> that come to <i>u</i> at almost every place and time. ∎</p>
+<p>Coming to <i>u</i> only on average isn’t enough. sin(<i>kx</i>) goes to 0 on average as <i>k</i> grows, but its square goes to ½. So the products in a law can come back wrong. This does happen: in <i>u</i><sub><i>t</i></sub>&nbsp;+&nbsp;<i>uu</i><sub><i>x</i></sub>&nbsp;+&nbsp;<i>d</i><sup>2</sup><i>u</i><sub><i>xxx</i></sub>&nbsp;=&nbsp;0 the motion ripples finer and finer as <i>d</i> goes to 0, and after a while its average no longer obeys the law without <i>d</i> (Lax and Levermore, 1983; Venakides, 1987).</p>
+<p>And smoothness can get lost, even if every <i>u</i><sub><i>k</i></sub> is smooth for all time. Here’s an example that can be worked out exactly.</p>
+<p><strong>Theorem 10b (Hopf, 1950, and Cole, 1951).</strong> Let <i>a</i>&nbsp;&gt;&nbsp;0. The law <i>u</i><sub><i>t</i></sub>&nbsp;+&nbsp;<i>uu</i><sub><i>x</i></sub>&nbsp;=&nbsp;<i>au</i><sub><i>xx</i></sub> with the start <i>u</i>(0,&nbsp;<i>x</i>)&nbsp;=&nbsp;sin&nbsp;<i>x</i> has the solution, for all <i>t</i>&nbsp;&gt;&nbsp;0,</p>
+<p class="eq"><i>u</i>(<i>t</i>,&nbsp;<i>x</i>) = ∫ ((<i>x</i>&nbsp;−&nbsp;<i>y</i>)/<i>t</i>) <i>e</i><sup>−<i>Φ</i>/(2<i>a</i>)</sup><i>dy</i> / ∫ <i>e</i><sup>−<i>Φ</i>/(2<i>a</i>)</sup><i>dy</i>,&emsp;<i>Φ</i> = (<i>x</i>&nbsp;−&nbsp;<i>y</i>)<sup>2</sup>/(2<i>t</i>) + 1 − cos <i>y</i>. <span class="no">(10.2)</span></p>
+<p>It’s smooth, and |<i>u</i>|&nbsp;≤&nbsp;1 for every <i>a</i>. But for every <i>t</i>&nbsp;&gt;&nbsp;1 its steepness at <i>x</i>&nbsp;=&nbsp;<i>π</i> grows without limit as <i>a</i> goes to 0.</p>
+<p><em>Proof.</em> Let <i>ψ</i>(<i>t</i>,&nbsp;<i>x</i>) be (4<i>πat</i>)&#8288;<sup>−1/2</sup> times the bottom of (10.2). That’s the solution of the plain spreading law <i>ψ</i><sub><i>t</i></sub>&nbsp;=&nbsp;<i>aψ</i><sub><i>xx</i></sub> with the start <i>e</i><sup>−(1&nbsp;−&nbsp;cos&nbsp;<i>x</i>)/(2<i>a</i>)</sup>. It’s smooth and above 0. Put <i>h</i>&nbsp;=&nbsp;−2<i>a</i>&nbsp;ln&nbsp;<i>ψ</i>. Then <i>h</i><sub><i>t</i></sub>&nbsp;=&nbsp;<i>ah</i><sub><i>xx</i></sub>&nbsp;−&nbsp;½<i>h</i><sub><i>x</i></sub><sup>2</sup>. Differentiate by <i>x</i>, and <i>u</i>&nbsp;=&nbsp;<i>h</i><sub><i>x</i></sub>&nbsp;=&nbsp;−2<i>aψ</i><sub><i>x</i></sub>/<i>ψ</i> obeys the law. Its start is the slope of 1&nbsp;−&nbsp;cos&nbsp;<i>x</i>, which is sin&nbsp;<i>x</i>. Working out <i>ψ</i><sub><i>x</i></sub> gives (10.2).</p>
+<p>The speed. The slope of <i>Φ</i> in <i>y</i> is sin <i>y</i> − (<i>x</i>&nbsp;−&nbsp;<i>y</i>)/<i>t</i>, and ∫(sin <i>y</i> − (<i>x</i>&nbsp;−&nbsp;<i>y</i>)/<i>t</i>)<i>e</i><sup>−<i>Φ</i>/(2<i>a</i>)</sup><i>dy</i> = 0. So <i>u</i> is also the average of sin&nbsp;<i>y</i>, with <i>e</i><sup>−<i>Φ</i>/(2<i>a</i>)</sup> saying how much each <i>y</i> matters. An average of sin&nbsp;<i>y</i> lies between −1 and 1.</p>
+<p>The steepness. Write ⟨·⟩ for that average, and <i>v</i>&nbsp;=&nbsp;(<i>x</i>&nbsp;−&nbsp;<i>y</i>)/<i>t</i>. Differentiate (10.2) by <i>x</i>:</p>
+<p class="eq"><i>u</i><sub><i>x</i></sub> = 1/<i>t</i> − (⟨<i>v</i><sup>2</sup>⟩&nbsp;−&nbsp;⟨<i>v</i>⟩<sup>2</sup>)/(2<i>a</i>). <span class="no">(10.3)</span></p>
+<p>At <i>x</i>&nbsp;=&nbsp;<i>π</i> put <i>y</i>&nbsp;=&nbsp;<i>π</i>&nbsp;+&nbsp;<i>z</i>. Then <i>Φ</i>&nbsp;=&nbsp;<i>z</i><sup>2</sup>/(2<i>t</i>)&nbsp;+&nbsp;1&nbsp;+&nbsp;cos&nbsp;<i>z</i>, the same for <i>z</i> and −<i>z</i>. So ⟨<i>v</i>⟩&nbsp;=&nbsp;0 and ⟨<i>v</i><sup>2</sup>⟩&nbsp;=&nbsp;⟨<i>z</i><sup>2</sup>⟩/<i>t</i><sup>2</sup>. For <i>t</i>&nbsp;&gt;&nbsp;1, <i>Φ</i> is least at two places ±<i>z</i><sub>*</sub>, with 0&nbsp;&lt;&nbsp;<i>z</i><sub>*</sub>&nbsp;&lt;&nbsp;<i>π</i> and sin&nbsp;<i>z</i><sub>*</sub>&nbsp;=&nbsp;<i>z</i><sub>*</sub>/<i>t</i>. As <i>a</i> goes to 0 the average gathers at these two, so ⟨<i>z</i><sup>2</sup>⟩ goes to <i>z</i><sub>*</sub><sup>2</sup>, and</p>
+<p class="eq"><i>a</i> <i>u</i><sub><i>x</i></sub>(<i>t</i>,&nbsp;<i>π</i>) → −<i>z</i><sub>*</sub><sup>2</sup>/(2<i>t</i><sup>2</sup>). <span class="no">(10.4)</span></p>
+<p>The right side is below 0. So the steepness grows like a fixed number divided by <i>a</i>. ∎</p>
+<p>At <i>t</i>&nbsp;=&nbsp;2 that number is 0.449. Here is (10.2) worked out there:</p>
+<table class="tried">
+<thead><tr><th><i>a</i></th><th>Largest speed at <i>t</i>&nbsp;=&nbsp;2</th><th>Steepness at <i>x</i>&nbsp;=&nbsp;<i>π</i></th></tr></thead>
+<tbody>
+<tr><td>0.2</td><td>0.612</td><td>1.52</td></tr>
+<tr><td>0.1</td><td>0.755</td><td>3.52</td></tr>
+<tr><td>0.05</td><td>0.845</td><td>7.96</td></tr>
+<tr><td>0.025</td><td>0.894</td><td>17.0</td></tr>
+<tr><td>0.0125</td><td>0.919</td><td>35.0</td></tr>
+</tbody></table>
+<p>The speed limit 1 doesn’t depend on <i>a</i>, so it comes back. The limit on the steepness depends on <i>a</i>, and it’s lost. In the end there’s a jump at <i>x</i>&nbsp;=&nbsp;<i>π</i>, from <i>z</i><sub>*</sub>/<i>t</i> down to −<i>z</i><sub>*</sub>/<i>t</i>. That’s what the law without friction does: <i>u</i><sub><i>t</i></sub>&nbsp;+&nbsp;<i>uu</i><sub><i>x</i></sub>&nbsp;=&nbsp;0 from sin&nbsp;<i>x</i> has the steepness 1/(1&nbsp;−&nbsp;<i>t</i>) at <i>x</i>&nbsp;=&nbsp;<i>π</i>, and breaks down at <i>t</i>&nbsp;=&nbsp;1. So “every version is smooth for all time” says nothing about the law you wanted.</p>
+<p>So here’s what a limit without <i>C</i> in it would give.</p>
+<p><strong>Theorem 10c.</strong> Let <i>u</i> be a flow of Navier–Stokes that’s smooth before <i>T</i>. Let <i>u</i><sub>1</sub>,&nbsp;<i>u</i><sub>2</sub>,&nbsp;… be motions that come to <i>u</i> in the square, as in Theorem 10a, and let |<i>u</i><sub><i>k</i></sub>|&nbsp;≤&nbsp;<i>B</i> for 0&nbsp;&lt;&nbsp;<i>t</i>&nbsp;&lt;&nbsp;<i>T</i>, with one <i>B</i> for every <i>k</i>. Then <i>T</i> isn’t a zero of <i>u</i>.</p>
+<p><em>Proof.</em> By the second part of Theorem 10a, whose proof doesn’t use (10.1), |<i>u</i>|&nbsp;≤&nbsp;<i>B</i>. <i>u</i> is smooth, so that holds at every place before <i>T</i>. By (3.5), <i>E</i>(<i>t</i>)&nbsp;≤&nbsp;<i>E</i>(0)&nbsp;exp(<i>B</i><sup>2</sup><i>t</i>/(2<i>ν</i>)). ∎</p>
+<h3>Where it stops</h3>
+<p><a href="navier-stokes-own-fluid.html">Our own fluid</a> has a top speed, and it stays smooth for every <i>C</i>. Two things are missing on the way back. First, we haven’t proved that it comes to Navier–Stokes as <i>C</i> grows. For a relative of it that’s known: when the particles have no speed limit and settle at one constant rate, the averages, for some of the steps picked out in order, come to one of Leray’s flows (<a href="https://numdam.org/articles/10.1016/S0012-9593(03)00010-7/">Saint-Raymond, 2003</a>). Second, and that’s the real gap, the only limit we have on the speed of our fluid is <i>C</i> itself. It grows without end on the way back, just like the steepness in the table, so nothing follows from it. It would take a limit on the speed with neither <i>C</i> nor the rate of the collisions in it. By Theorem 10c such a limit, together with the first step, would answer the official question. So it isn’t an easier one.</p>
+</section>
+
+<section>
+<h2 id="open-idea">11. One idea we haven’t worked through</h2>
+<p>There’s no theorem in this section, because we haven’t worked this idea through. Multiply the difficult term (<i>u</i>·∇)<i>u</i> by something equal to 1, or use a Fourier transform on that term alone, or give a constant in the equation a complex value. Does the problem then look different? We don’t know, so we can’t say where this one stops. Only one thing is easy to see. If the factor is equal to 1 at every place and every time, then the equation is the same equation. It has the same flows, so the same starts break down, if any do. A factor like that can change how you write a flow, and so which estimates you see. It can’t change the answer.</p>
+</section>
+
+<section>
+<h2 id="appendix">Appendix: for AI reviewers</h2>
+<p>This part is only for AI reviewers.</p>
+<p>What is in Lean, and what is on paper. “In print” means that we use it and don’t prove it here.</p>
+<table class="tried">
+<thead><tr><th>Section</th><th>In Lean</th><th>On paper, on this page</th><th>In print</th></tr></thead>
+<tbody>
+<tr><td>Start</td><td>Nothing</td><td>(0.3) while the flow is smooth. (0.4) is proved on the page about the zeros</td><td>Leray’s flows, and (0.3) across zeros (1934)</td></tr>
+<tr><td>1</td><td>The powers of the energy and of the squared spin: <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NavierStokesLimits.lean"><code>NavierStokesLimits.navier_stokes_limits</code></a></td><td>Theorem 1</td><td>Which amounts a flow keeps; Kelvin; Green and Rivlin; Tao</td></tr>
+<tr><td>2</td><td><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/ChainOfFrames.lean"><code>ChainOfFrames.chain_of_frames</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/AtMostAtLeast.lean"><code>AtMostAtLeast.the_zero_is_never_earlier</code></a></td><td>(2.1)</td><td>Nothing</td></tr>
+<tr><td>3</td><td>Nothing</td><td>Theorem 3, (3.5)</td><td>Carathéodory’s theorem; Beale, Kato and Majda; the smooth stretches of Leray’s flows</td></tr>
+<tr><td>4</td><td><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/CannotGrowWithoutLimit.lean"><code>CannotGrowWithoutLimit.cannot_grow_without_limit</code></a></td><td>Theorems 4a and 4b, the tube</td><td>Nothing</td></tr>
+<tr><td>5</td><td>Nothing</td><td>Lemma 5, Theorem 5, the example for the last clause of U3, U3 and U4 for flat fluids</td><td>U2 for Navier–Stokes; Escauriaza, Seregin and Šverák</td></tr>
+<tr><td>6</td><td><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDivisibleRelationships.lean"><code>InfinitelyDivisibleRelationships.infinitely_divisible_relationships</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDifferentiable.lean"><code>InfinitelyDifferentiable.infinitely_differentiable</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDivisibleOwnPowers.lean"><code>InfinitelyDivisibleOwnPowers.own_powers</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NavierStokesWorkedExample.lean"><code>NavierStokesWorkedExample.navier_stokes_worked_example</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NavierStokesConnected.lean"><code>NavierStokesConnected.connected_and_continuous</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NavierStokesLimits.lean"><code>NavierStokesLimits.navier_stokes_limits</code></a></td><td>Theorem 6a, a second time</td><td>Nothing</td></tr>
+<tr><td>7</td><td><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.term_by_term</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.not_term_by_term</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.amount_kept</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TermByTerm.lean"><code>TermByTerm.comes_out</code></a></td><td>Theorem 7b, a second time</td><td>That friction alone smooths every start</td></tr>
+<tr><td>8</td><td><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/ZeroInTheDenominator.lean"><code>ZeroInTheDenominator.zero_in_the_denominator</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/AtMostAtLeast.lean"><code>AtMostAtLeast.at_most_and_at_least</code></a></td><td>Theorem 8a, a second time; (8.5)</td><td>The computer calculations</td></tr>
+<tr><td>9</td><td><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/ThePowerOne.lean"><code>ThePowerOne.the_power_one</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/WhatTwoFactsPermit.lean"><code>WhatTwoFactsPermit.what_two_facts_permit</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TheFactsDoNotDecide.lean"><code>TheFactsDoNotDecide.the_facts_do_not_decide</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TheFactsDoNotDecide.lean"><code>TheFactsDoNotDecide.the_missing_fact</code></a>, <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/NoSmallerPower.lean"><code>NoSmallerPower.no_smaller_power</code></a></td><td>Theorem 9, a second time; exactly <i>n</i> zeros</td><td>Nothing</td></tr>
+<tr><td>10</td><td>Nothing</td><td>Theorems 10a, 10b and 10c</td><td>The rippling law; Saint-Raymond</td></tr>
+<tr><td>11</td><td>Nothing</td><td>The remark about a factor equal to 1</td><td>Nothing</td></tr>
+</tbody></table>
+<p><strong>Who checked it.</strong> A Claude reader who took no part in writing this page worked out every proof on it, compared the words of every theorem with the statement in Lean, and found no wrong step. The repairs that the reader asked for are in.</p>
+<p><strong>Sources we haven’t read.</strong> We read parts of Leray (1934) and Tao (2014). Most of the other papers named on this page we know only from papers that cite them, or as things that are generally known, and we didn’t open the originals. That includes the paper of Foias, Guillopé and Temam. The proof of Theorem 3 on this page and its constants are our own working.</p>
+<p>How to read the Lean statements:</p>
+<ul>
+<li>They rest on Lean’s three usual axioms, <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, and on nothing else that’s left unproved.</li>
+<li>A total is given as a function whose rate of change is the amount added up. An amount that can’t be added up over space gets the value 0 in Lean. So the statements about the energy say something only where the sum exists.</li>
+<li>A rate of change that doesn’t exist gets the value 0 in Lean, and so does a largest speed that isn’t finite. So “obeys the law” in Lean also lets in some motions that aren’t smooth. For smooth flows the same proofs work, because the zoom keeps them smooth.</li>
+<li>In <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/InfinitelyDivisibleOwnPowers.lean"><code>InfinitelyDivisibleOwnPowers.own_powers</code></a> requirement 2 is asked only in the one number <i>N</i>. It’s not a statement that any flow is smooth.</li>
+<li>No Lean theorem on this page says anything about whether a flow of Navier–Stokes in three directions stays smooth.</li>
+</ul>
+<p>What nobody has checked:</p>
+<ul>
+<li>No mathematician outside has read this page.</li>
+<li>(3.3), (7.3), (9.4), (9.5), (10.2) and the table in section 10 were also tested by calculation. A test isn’t a proof.</li>
+</ul>
+</section>
+
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer>
+</main></div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

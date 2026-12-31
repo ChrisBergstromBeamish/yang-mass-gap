@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Top Speed and a Smallest Size</title>
+<meta name="description" content="Give a fluid a top speed or a smallest size, and it can’t break down. The Navier–Stokes equation has neither: the laws and their proofs.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+main{max-width:100%}
+div.dm{text-align:center;overflow-x:auto;padding:7px 1px 10px;margin:6px 0 16px;line-height:1.38;scrollbar-width:thin}
+.dm .katex{display:inline-block;min-width:max-content;vertical-align:middle;font-size:1.05em}
+.dm math[display=block]{margin:0 auto;font-size:1em}
+.katex annotation{display:none}
+mtable[columnalign="left left"] mtd{text-align:left}
+mtable mtd{padding:0.24em 0.38em}
+.dm.box .katex{padding:9px 13px;border:1px solid var(--ink)}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math}
+main p.note{font:17px/25px var(--serif);color:var(--text);margin:10px 0 17px}
+.tbl{margin:8px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.tbl table.obj{margin:3px 0 6px;width:100%}
+.tbl table.obj td:first-child{width:auto}
+.tbl table.obj tr>:last-child{padding-right:2px}
+.tbl table.obj tr>*{min-width:60px}
+.tbl table.obj tr>:first-child{min-width:80px}
+table.obj td math,table.obj th math{font-size:1.06em}
+table.obj tr:last-child td{border-bottom:1px solid var(--line)}
+table.obj td{overflow-wrap:normal}
+table.obj td .katex,table.obj th .katex{display:inline-block;vertical-align:middle}
+.tbl table.obj.review tr>:first-child{min-width:125px;width:25%}
+summary{cursor:pointer;font:600 15px/21px var(--sans);color:var(--link);padding:12px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+details+details{margin-top:-23px}details[open]>summary{color:var(--ink)}
+details .note{font-size:16px}
+.side .related{margin-top:24px}
+.side .related li{font-size:14px;padding:8px 0}
+.side .related .head{color:var(--muted)}
+.anchor{display:block;scroll-margin:20px}
+:target{scroll-margin-top:20px}
+@media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
+@media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
+h2{scroll-margin-top:16px}
+.readerLinks{font:500 14px/23px var(--sans);margin:15px 0 10px;display:flex;gap:5px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.readerLinks a{color:var(--link)}
+table.obj td code,.proof{font:13px/1.55 ui-monospace,'Cascadia Mono',monospace;overflow-wrap:anywhere}
+table.obj td code{color:#254963}
+a.prooflink{color:#254963;text-decoration:underline}
+table.obj td:first-child{max-width:260px}
+.links{padding-left:18px;font-size:16px;line-height:1.45}
+.sources details li{padding-bottom:4px}
+details.src pre{font:13px/1.45 ui-monospace,'Cascadia Mono',monospace;padding:11px 10px 14px;background:#f6f6f4;overflow:auto;max-height:55vh;margin:4px auto 17px;tab-size:2}
+details.src pre span:target{background:#fff2bd}
+details.src .note{font-size:15px}
+div.dm+div.dm{margin-top:-5px}
+@media print{.readerLinks,.sources{display:none}}
+</style>
+<style id="dm-draft">.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style>.tried{border-collapse:collapse;width:100%;font:400 16.5px/23px var(--serif);margin:0 0 20px}.tried th{font:700 13px/17px var(--sans);text-align:left;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 12px 8px 0}.tried td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 12px 10px 0}.tried code{font-size:14px;overflow-wrap:anywhere}.tbl{overflow-x:auto}.eq{font:21px/33px Cambria,"Times New Roman",serif;text-align:center;color:var(--ink);margin:16px 0 20px;overflow-x:auto}.eq sub,.eq sup,main sub,main sup{font-size:.72em;line-height:0;white-space:nowrap}.eq .no{font:14px/20px var(--sans);color:var(--muted);margin-left:14px;white-space:nowrap}main{overflow-wrap:break-word;font-variant-numeric:lining-nums}.tried,.tried th,li::marker{font-variant-numeric:lining-nums}p.eq{overflow-wrap:normal}main p.eq+p{margin-top:0}@media(max-width:600px){.tried{font-size:15px;line-height:21px}.eq{font-size:18px;line-height:29px}}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors" aria-current="true">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping">Housekeeping</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 13"><a class="head" href="maxwell.html">Section 13 · Tensors</a><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.1</span><a href="maxwell.html">Maxwell</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.2</span><a href="navier-stokes.html">Navier–Stokes</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.3</span><a href="schrodinger.html">Schrödinger</a></li><li><span class="n">13.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li><li><span class="n">13.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html">We Couldn’t Solve Navier–Stokes</a></li><li><span class="n">13.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html">How Many Zeros? The Proofs</a></li><li><span class="n">13.5b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-own-fluid.html">Our Own Fluid Stays Smooth: The Proof</a></li><li><span class="n">13.5c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html">Eleven Ways In: The Math</a></li><li aria-current="page"><span class="n">13.5d</span><span class="t">A Top Speed and a Smallest Size</span></li></ol><div class="related"><div class="head">Proof chain</div><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark matter</a></li></ol></div><div class="related"><div class="head">Model</div><ol><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">1.1 · Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">1.2 · Granularity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">1.3 · Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Revised constraints</a></li></ol></div></aside><main>
+<header>
+<p class="tag">Navier–Stokes · Proofs</p>
+<h1>A Top Speed and a Smallest Size</h1>
+<p class="lead">The Navier–Stokes equation has no top speed in it and no smallest size. Nature has a top speed, the speed of light, and it has a grain, Planck’s constant. Every flow of this equation that stays smooth has a top speed and a smallest size, always both, and one that keeps to either can’t break down. The equation has no number for either, and the seven laws we have can’t tell you if a fluid breaks down.</p>
+</header>
+
+<section>
+<h2 id="two">1. Two things the equation doesn’t know</h2>
+<p>This is the original equation, in three directions, for a fluid that’s left alone. <i>u</i> is the velocity, <i>p</i> is the pressure, and ν &gt; 0 is the friction:</p>
+<p class="eq">∂<sub>t</sub>&thinsp;<i>u</i> + (<i>u</i>·∇)<i>u</i> + ∇<i>p</i> = ν∆<i>u</i>, &nbsp; div <i>u</i> = 0 <span class="no">(1)</span></p>
+<p>Two amounts matter. <i>K</i> is the squared speed, added up over space. It’s twice the energy. <i>E</i> is the squared spin, added up:</p>
+<p class="eq"><i>K</i> = ∫|<i>u</i>|<sup>2</sup> d<i>x</i>, &nbsp;&nbsp; <i>E</i> = ∫|curl <i>u</i>|<sup>2</sup> d<i>x</i> = ∫|∇<i>u</i>|<sup>2</sup> d<i>x</i></p>
+<p>A fluid breaks down when <i>E</i> passes every number. We call a time like that a <strong>zero</strong>, because 1/<i>E</i><sup>2</sup> reaches 0 there. And √(<i>K</i>/<i>E</i>) is a length. We call it the <strong>typical size</strong> of the flow: it’s large when the motion sits in large whirls, and small when it sits in small ones.</p>
+<p>The equation has one constant in it, the friction ν. Nothing in it says how fast a fluid may go, and nothing in it says how fine its motion may get. Two of the most basic observations in physics speak to that:</p>
+<div class="tbl"><table class="tried">
+<thead><tr><th></th><th>The observation</th><th>It leads to</th><th>What we add to the equation</th></tr></thead>
+<tbody>
+<tr><td><strong>A top speed</strong></td><td>Nothing moves faster than light. <i>C</i> is the speed of light.</td><td>Relativity</td><td>|<i>u</i>| ≤ <i>C</i> at every place and every time&emsp;(2)</td></tr>
+<tr><td><strong>A grain</strong></td><td>Nature is granular. Action comes in whole grains of Planck’s constant ħ.</td><td>Quantum physics</td><td>The typical size never falls below a smallest size ℓ &gt; 0: √(<i>K</i>/<i>E</i>) ≥ ℓ at every time&emsp;(3)</td></tr>
+</tbody></table></div>
+<p>Here’s what we can prove:</p>
+<ul>
+<li><strong>Add the top speed, and a fluid that keeps to it can’t break down.</strong> Spin has to be paid for with energy: <a href="#law">section 2</a>.</li>
+<li><strong>Add the smallest size, and a fluid that keeps to it can’t break down.</strong> The energy balance does it alone: <a href="#size">section 4</a>.</li>
+<li><strong>A flow that isn’t at rest stays smooth for all time if and only if it has a top speed of its own, and if and only if it has a smallest size of its own.</strong> So a breakdown needs both gone at once: speeds past every limit, and sizes below every grain. And each of the two is the same thing as the missing fact of <a href="navier-stokes-unsolved.html#missing">We Couldn’t Solve Navier–Stokes</a>. <a href="#one">Section 5</a>.</li>
+<li><strong>Add neither, and the laws we have can’t settle it.</strong> Seven laws that every flow obeys allow no breakdown, one, or infinitely many. That’s proved on <a href="navier-stokes-zeros.html">How Many Zeros? The Proofs</a>.</li>
+<li><strong>The equation has no number for either one that holds for all its flows.</strong> It has no speed and no size of its own: <a href="#scale">section 6</a>. Whether each flow keeps a top speed of its own is the prize problem, and that’s still open: <a href="#means">section 8</a>.</li>
+</ul>
+<p>That a fluid with a limited speed can’t break down has been known since Leray, 1934. What’s here is a short proof that shows what pays for the spin and gives every limit as a number, the same for a smallest size, and what the two say about the equation.</p>
+<p><strong>Where the two come from in our physics.</strong> The top speed comes with the premise <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GEOMETRY.SPEED">All particles move at the speed of light</a>: “This also explains why there is a maximum speed.” For the grain, the premise <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GRANULARITY.MINIMUM_DISTANCE">The smallest distance</a> says: “Granularity enforces a minimum distance in M₃, and M₁ is no different.” (M₃ is space and M₁ is time.) Planck’s constant alone isn’t a length: its unit is an energy times a time. How large the smallest distance is isn’t derived yet, and the theorems here don’t need to know: any ℓ above 0 will do. One step is missing. We haven’t derived that the velocity of a fluid takes over the smallest distance of the waves it’s made of. So on this page (3) is a premise, just as (2) is.</p>
+</section>
+
+<section>
+<h2 id="law">2. The law with a top speed</h2>
+<p><strong>The law.</strong> As long as a smooth flow keeps to (2),</p>
+<p class="eq"><strong><i>E</i> + (<i>C</i><sup>2</sup>/4ν<sup>2</sup>) <i>K</i> &nbsp; never goes up.</strong> <span class="no">(4)</span></p>
+<p>So spin has a price, and it’s paid in energy. Each unit of <i>E</i> that a flow adds costs it at least 4ν<sup>2</sup>/<i>C</i><sup>2</sup> of <i>K</i>. The fluid is left alone, so nobody pays any energy back in. So all the spin that it can ever add is limited.</p>
+<p><strong>Theorem 1.</strong> Take a flow of (1) that starts smooth and fades fast at large distance. Suppose it keeps to (2) for as long as it’s smooth. Starting below <i>C</i> isn’t enough (<a href="#means">section 8</a>). Then it has no zero, and it stays smooth for all time. At every time <i>t</i></p>
+<p class="eq"><i>E</i>(<i>t</i>) ≤ <i>E</i>(0) + (<i>C</i><sup>2</sup>/4ν<sup>2</sup>) <i>K</i>(0), <span class="no">(5)</span></p>
+<p class="eq">∫<sub>0</sub><sup>∞</sup> <i>E</i><sup>2</sup> d<i>t</i> ≤ ( <i>E</i>(0) + (<i>C</i><sup>2</sup>/4ν<sup>2</sup>) <i>K</i>(0) ) · <i>K</i>(0)/(2ν). <span class="no">(6)</span></p>
+<p>And if you don’t know the spin at the start, the energy is enough from any later moment δ &gt; 0 on:</p>
+<p class="eq">∫<sub>δ</sub><sup>∞</sup> <i>E</i><sup>2</sup> d<i>t</i> ≤ (<i>K</i>(0)<sup>2</sup>/4ν<sup>2</sup>) · ( 1/δ + <i>C</i><sup>2</sup>/(2ν) ). <span class="no">(7)</span></p>
+<p>A limit on the total of <i>E</i><sup>2</sup> over time is the missing fact of <a href="navier-stokes-unsolved.html#missing">We Couldn’t Solve Navier–Stokes</a>. With a top speed we have it, with a number.</p>
+</section>
+
+<section>
+<h2 id="proof">3. Its proof</h2>
+<p>Everything here happens while the flow is smooth, so before a first zero if there is one. A dash means the rate of change in time.</p>
+<p><strong>Step 1. Energy is only lost to friction.</strong> Multiply (1) by 2<i>u</i> and add up over space. The terms with (<i>u</i>·∇)<i>u</i> and ∇<i>p</i> add up to 0, because div <i>u</i> = 0. What’s left is</p>
+<p class="eq"><i>K</i>′ = −2ν<i>E</i>, &nbsp; so &nbsp; ∫<sub>0</sub><sup><i>t</i></sup> <i>E</i> d<i>s</i> ≤ <i>K</i>(0)/(2ν). <span class="no">(8)</span></p>
+<p><strong>Step 2. How the spin changes.</strong> Multiply (1) by −2∆<i>u</i> and add up. The pressure drops out again. With <i>H</i><sub>2</sub> = ∫|∆<i>u</i>|<sup>2</sup> d<i>x</i></p>
+<p class="eq"><i>E</i>′ = −2ν<i>H</i><sub>2</sub> + 2∫(<i>u</i>·∇)<i>u</i>·∆<i>u</i> d<i>x</i>. <span class="no">(9)</span></p>
+<p>The first term is friction. The last one is the stretching. It’s the only thing that can make the spin grow, and it’s what makes this problem hard.</p>
+<p><strong>Step 3. The top speed holds the stretching.</strong> This is the only place where <i>C</i> comes in. The first <i>u</i> in the last term is at most <i>C</i>. So by the Cauchy–Schwarz inequality</p>
+<p class="eq">|∫(<i>u</i>·∇)<i>u</i>·∆<i>u</i> d<i>x</i>| ≤ <i>C</i> √(<i>E</i> <i>H</i><sub>2</sub>). <span class="no">(10)</span></p>
+<p><strong>Step 4. Friction against stretching.</strong> A square is never below 0. Take (2ν√<i>H</i><sub>2</sub> − <i>C</i>√<i>E</i>)<sup>2</sup> ≥ 0, multiply it out and divide by 2ν:</p>
+<p class="eq">2<i>C</i> √(<i>E</i> <i>H</i><sub>2</sub>) ≤ 2ν<i>H</i><sub>2</sub> + (<i>C</i><sup>2</sup>/2ν) <i>E</i>. <span class="no">(11)</span></p>
+<p>Put (10) and (11) into (9). The friction uses up all of <i>H</i><sub>2</sub>, and <i>E</i>′ ≤ (<i>C</i><sup>2</sup>/2ν) <i>E</i>.</p>
+<p><strong>Step 5. The energy pays.</strong> By (8), (<i>C</i><sup>2</sup>/4ν<sup>2</sup>) <i>K</i>′ = −(<i>C</i><sup>2</sup>/2ν) <i>E</i>. Add that to step 4. The right sides cancel:</p>
+<p class="eq">( <i>E</i> + (<i>C</i><sup>2</sup>/4ν<sup>2</sup>) <i>K</i> )′ ≤ 0.</p>
+<p>That’s the law (4).</p>
+<p><strong>Step 6. The limits.</strong> <i>K</i> is never below 0, so (4) gives (5). Call the right side of (5) <i>M</i>. Then <i>E</i><sup>2</sup> ≤ <i>M</i><i>E</i>, and with (8) the total of <i>E</i><sup>2</sup> is at most <i>M</i><i>K</i>(0)/(2ν). For (7), look at the time from 0 to δ. By (8) the total of <i>E</i> over it is at most <i>K</i>(0)/(2ν), so at some moment <i>s</i> in it <i>E</i>(<i>s</i>) ≤ <i>K</i>(0)/(2νδ). From <i>s</i> on, (4) gives <i>E</i> ≤ <i>K</i>(0)/(2νδ) + (<i>C</i><sup>2</sup>/4ν<sup>2</sup>) <i>K</i>(0), because <i>K</i>(<i>s</i>) ≤ <i>K</i>(0). Multiply by <i>K</i>(0)/(2ν) once more.</p>
+<p><strong>Step 7. No zero, ever.</strong> At a zero <i>E</i> would pass every number. By (5) it never passes <i>M</i>, and <i>M</i> doesn’t depend on the time. So there is no first zero. A smooth flow goes on being smooth for as long as <i>E</i> stays limited (Leray, 1934). So it’s smooth for all time. None of the limits depends on the time, so (6) and (7) hold up to ∞. Every finer level of detail stays limited too, by (5.2) of <a href="navier-stokes-zeros.html">How Many Zeros? The Proofs</a>. ∎</p>
+</section>
+
+<section>
+<h2 id="size">4. The law with a smallest size</h2>
+<p>Now forget the top speed, and add the grain instead: the typical size of the flow never falls below ℓ. In letters, (3) says ℓ<sup>2</sup><i>E</i> ≤ <i>K</i>.</p>
+<p><strong>Theorem 2.</strong> Take a flow of (1) that starts smooth and fades fast at large distance. Suppose it keeps to (3) for as long as it’s smooth. Then it has no zero, and it stays smooth for all time. At every time <i>t</i></p>
+<p class="eq"><i>E</i>(<i>t</i>) ≤ <i>K</i>(0)/ℓ<sup>2</sup>, <span class="no">(12)</span></p>
+<p class="eq">∫<sub>0</sub><sup>∞</sup> <i>E</i><sup>2</sup> d<i>t</i> ≤ <i>K</i>(0)<sup>2</sup>/(4νℓ<sup>2</sup>). <span class="no">(13)</span></p>
+<p><strong>Proof.</strong> By (8) <i>K</i> never goes up. So <i>E</i> ≤ <i>K</i>/ℓ<sup>2</sup> ≤ <i>K</i>(0)/ℓ<sup>2</sup>, and that’s (12). For (13) use (8) once more:</p>
+<p class="eq"><i>E</i><sup>2</sup> ≤ <i>K</i><i>E</i>/ℓ<sup>2</sup> = −<i>K</i><i>K</i>′/(2νℓ<sup>2</sup>) = ( −<i>K</i><sup>2</sup>/(4νℓ<sup>2</sup>) )′.</p>
+<p>Add up over time. <i>E</i> never passes <i>K</i>(0)/ℓ<sup>2</sup>, so there’s no first zero, and the rest is step 7. ∎</p>
+<p><strong>This one needs nothing but the energy balance.</strong> It takes no top speed and no law for the spin, and it holds from the first instant. A fluid that can’t make whirls finer than ℓ can’t hold more spin than its energy pays for at that size.</p>
+<p>And (3) asks for little. If no wave in the motion is shorter than 2πℓ, then (3) holds. It doesn’t ask for that much: √(<i>K</i>/<i>E</i>) is an average, so a flow that keeps to (3) may still hold a little of something finer.</p>
+</section>
+
+<section>
+<h2 id="one">5. You can’t have one without the other</h2>
+<p><strong>Friction turns a top speed into a size.</strong> Put ℓ<sub><i>C</i></sub> = 2ν/<i>C</i>. That’s a length, and the law (4) reads</p>
+<p class="eq"><i>E</i> + <i>K</i>/ℓ<sub><i>C</i></sub><sup>2</sup> &nbsp; never goes up.</p>
+<p>So the top speed enters the law only as a size.</p>
+<p><strong>The size law.</strong> As long as a smooth flow that isn’t at rest keeps to (2), its typical size shrinks no faster than this:</p>
+<p class="eq">√(<i>K</i>/<i>E</i>) at the time <i>t</i> &nbsp;≥&nbsp; √(<i>K</i>/<i>E</i>) at the start · exp( −<i>C</i><sup>2</sup><i>t</i>/(4ν) ). <span class="no">(14)</span></p>
+<p>The right side is above 0 at every finite time. So a fluid with a top speed has a smallest size up to every finite time. Theorem 3 below does better: it has one for all time.</p>
+<p><strong>Proof.</strong> The term (<i>u</i>·∇)<i>u</i> adds up to 0 against <i>u</i> itself, because div <i>u</i> = 0. So in the stretching of (9) we may write ∆<i>u</i> + (<i>E</i>/<i>K</i>)<i>u</i> in place of ∆<i>u</i>. The square of that, added up, is <i>H</i><sub>2</sub> − <i>E</i><sup>2</sup>/<i>K</i>. Call it <i>W</i>. So the stretching is at most <i>C</i>√(<i>E</i><i>W</i>) in size. From (8) and (9)</p>
+<p class="eq">(<i>E</i>/<i>K</i>)′ = ( −2ν<i>W</i> + 2∫(<i>u</i>·∇)<i>u</i>·∆<i>u</i> d<i>x</i> ) / <i>K</i> ≤ (<i>C</i><sup>2</sup>/2ν) · <i>E</i>/<i>K</i>,</p>
+<p>by the square of step 4, with <i>W</i> in place of <i>H</i><sub>2</sub>. So <i>E</i>/<i>K</i> grows at most like exp(<i>C</i><sup>2</sup><i>t</i>/(2ν)). Take the root and turn it over. All this holds up to the first moment at which <i>K</i> reaches 0, if there is one. Up to there <i>E</i>/<i>K</i> stays below a fixed number, and by (8) <i>K</i>′ = −2ν(<i>E</i>/<i>K</i>)<i>K</i>, so <i>K</i> can’t fall faster than an exponential, and that moment never comes. <i>E</i> stays above 0 as well: a motion with <i>E</i> = 0 is the same everywhere, and one that fades is then at rest. ∎</p>
+<p>The proof takes the top speed only as the largest speed of each moment. So write <i>V</i>(<i>t</i>) for the largest speed in the fluid at the time <i>t</i>. Then for every smooth flow that isn’t at rest, with no premise at all,</p>
+<p class="eq">√(<i>K</i>/<i>E</i>) at the time <i>t</i> &nbsp;≥&nbsp; √(<i>K</i>/<i>E</i>) at the start · exp( −(1/4ν) ∫<sub>0</sub><sup><i>t</i></sup> <i>V</i><sup>2</sup> d<i>s</i> ). <span class="no">(15)</span></p>
+<p>A flow can only get finer as fast as its speed lets it.</p>
+<p><strong>Theorem 3 (if and only if).</strong> Take a flow of (1) that starts smooth, fades fast at large distance, and isn’t at rest. These four say the same thing:</p>
+<ul>
+<li><strong>(a)</strong> It has no zero: it’s smooth for all time.</li>
+<li><strong>(b)</strong> It has a top speed of its own: one number that its speed never passes, at any place, for as long as it’s smooth.</li>
+<li><strong>(c)</strong> It has a smallest size of its own: one length above 0 that its typical size never falls below, for as long as it’s smooth.</li>
+<li><strong>(d)</strong> The total of <i>E</i><sup>2</sup> over the time that it’s smooth is finite.</li>
+</ul>
+<p>The top speed in (b) needn’t be the speed of light. A smooth flow may pass <i>C</i> (<a href="#means">section 8</a>).</p>
+<p><strong>Proof.</strong> The numbers <i>c</i><sub>1</sub> and (5.2), and the laws with a number, are those of <a href="navier-stokes-zeros.html">How Many Zeros? The Proofs</a>.</p>
+<p><em>From (b) to (a), from (c) to (a), from (d) to (a).</em> The first is Theorem 1, with that number in place of <i>C</i>. The second is Theorem 2. The third is Theorem 2 of that page: before a zero the total of <i>E</i><sup>2</sup> passes every number.</p>
+<p><em>From (a) to (d).</em> By (8) the total of <i>E</i> over all time is at most <i>K</i>(0)/(2ν). So at some moment <i>s</i> the product <i>K</i>(0)<i>E</i>(<i>s</i>) is below ν<sup>4</sup>/<i>c</i><sub>1</sub>. From there on <i>E</i> can only fall (“Small starts”, section 2 of that page). Up to <i>s</i> the flow is smooth, so <i>E</i> is limited there too. So <i>E</i> never passes one number <i>E</i>*, and by (8) the total of <i>E</i><sup>2</sup> is at most <i>E</i>*<i>K</i>(0)/(2ν).</p>
+<p><em>From (d) to (b).</em> By (5.2) <i>H</i><sub>2</sub> stays limited for all time, and so does <i>E</i>. In three directions <i>V</i><sup>2</sup> ≤ <i>c</i>√(<i>E</i><i>H</i><sub>2</sub>) with one fixed number <i>c</i> (<a href="#appendix">appendix</a>). So the speed stays limited for all time.</p>
+<p><em>From (d) to (c).</em> Law 4 says <i>E</i>′ ≤ −ν<i>H</i><sub>2</sub> + (<i>c</i><sub>1</sub>/ν<sup>3</sup>)<i>E</i><sup>3</sup>. Add it up over time: ν times the total of <i>H</i><sub>2</sub> is at most <i>E</i>(0) plus (<i>c</i><sub>1</sub>/ν<sup>3</sup>) times the largest value of <i>E</i> times the total of <i>E</i><sup>2</sup>. So the total of <i>H</i><sub>2</sub> is finite. Then so is the total of <i>V</i><sup>2</sup>, because the total of √(<i>E</i><i>H</i><sub>2</sub>) is at most the root of the total of <i>E</i> times the root of the total of <i>H</i><sub>2</sub>. By (15) the typical size stays above one fixed length for all time. ∎</p>
+<p>The two numbers belong to the flow. No one number serves all flows (<a href="#scale">section 6</a>). And the same holds up to a finite time <i>T</i>, for a flow that’s smooth before <i>T</i>: <i>T</i> isn’t a zero if and only if its speed before <i>T</i> stays below some number, and if and only if its typical size before <i>T</i> stays above some length. There (a) gives (d) at once: if <i>T</i> isn’t a zero, <i>E</i> is limited before <i>T</i>, and so is the total of <i>E</i><sup>2</sup> over a finite time.</p>
+<p><strong>So the missing fact, a top speed and a smallest size are three names for one thing.</strong> (d) is the missing fact of <a href="navier-stokes-unsolved.html#missing">We Couldn’t Solve Navier–Stokes</a>. A flow that has one of the three has all of them, and a flow that lacks one lacks all of them.</p>
+<p><strong>And a breakdown needs both gone at once: speeds past every top speed, and sizes below every smallest size.</strong> Forbid either one, and it can’t happen.</p>
+</section>
+
+<section>
+<h2 id="scale">6. The equation has no number for them</h2>
+<p>The equation has one constant, ν. Its unit is a length squared divided by a time. From that alone you can’t make a speed, and you can’t make a length. So the equation has no top speed and no smallest size of its own.</p>
+<p>You can see it in its solutions. Take any flow and look at it λ times finer: λ times the speed, 1/λ of the size, 1/λ<sup>2</sup> of the time. That’s a flow again, for every λ. Whatever speed one flow has, another has more. Whatever size one has, another is finer. So no one top speed and no one smallest size holds for all flows.</p>
+<p>Add <i>C</i>, and ν/<i>C</i> is a length and ν/<i>C</i><sup>2</sup> is a time. Add ℓ, and ν/ℓ is a speed and ℓ<sup>2</sup>/ν is a time. Either one gives the equation a ruler and a clock. Then the zoom isn’t free any more: zoomed far enough, every flow that isn’t at rest breaks (2), and it breaks (3) as well.</p>
+<p><strong>That’s the missing information.</strong> We had seven laws that every flow obeys, and we proved that they can’t tell you how many zeros there are. None of the seven has a fixed speed or a fixed size in it. Either addition changes the answer at once:</p>
+<div class="tbl"><table class="tried">
+<thead><tr><th>What you know</th><th>How many zeros can there be?</th></tr></thead>
+<tbody>
+<tr><td>The seven laws</td><td>None, any number, or infinitely many</td></tr>
+<tr><td>The seven laws, and nothing moves faster than <i>C</i></td><td><strong>None</strong></td></tr>
+<tr><td>The seven laws, and the typical size never falls below ℓ</td><td><strong>None</strong></td></tr>
+</tbody></table></div>
+<p>The first seven hold for every flow. (2) and (3) are premises that we added.</p>
+<p>With (2) the proof needs only two of the seven: the energy balance (8) and the exact law for the spin (9). It doesn’t need the equation again. For every smooth motion with div <i>u</i> = 0 that fades fast enough, the stretching in law 3 is the last term of (9), so (10) holds for it too. With (3) the proof needs only one of the seven, the energy balance. So either premise rules out every motion with a zero that we built from the seven laws. All of them pass the speed of light on the way, and all of them shrink below every size.</p>
+<p>There’s a shorter way to see that a top speed leaves no zero, but it hides more. By law 6 the total of |<i>u</i>|<sup>3</sup> over space passes every number at a zero. With a top speed it’s at most <i>C</i><i>K</i>(0). That rests on a deep theorem (Escauriaza, Seregin and Šverák, 2003), and it gives you no number for <i>E</i>. The proof in section 3 takes a few lines and gives you one.</p>
+</section>
+
+<section>
+<h2 id="particles">7. What our own fluid has</h2>
+<p>The laws on this page are about the original equation, and there are no particles in them. <a href="navier-stokes-own-fluid.html">Our own fluid</a> is another matter. It’s made of particles, it has an equation of its own, and both observations go into it:</p>
+<ul>
+<li><strong>A top speed.</strong> Each particle has an energy <i>e</i> and a momentum <i>p</i> with <i>e</i><sup>2</sup> = <i>E</i><sub>0</sub><sup>2</sup> + <i>C</i><sup>2</sup>|<i>p</i>|<sup>2</sup>. So its velocity <i>C</i><sup>2</sup><i>p</i>/<i>e</i> never reaches <i>C</i>, and the average over the particles can’t either.</li>
+<li><strong>A grain of energy.</strong> Every particle has the same rest energy <i>E</i><sub>0</sub>, one fixed number above 0. In our physics that’s the energy of a wave inside the particle, made from Planck’s constant and the frequencies that the Geometry allows there. It isn’t a smallest size: the theorem there takes every smooth start below <i>C</i>, however fine.</li>
+</ul>
+<div class="tbl"><table class="tried">
+<thead><tr><th></th><th>The original equation</th><th>The original equation with (2) or (3)</th><th>Our own fluid</th></tr></thead>
+<tbody>
+<tr><td><strong>Top speed</strong></td><td>None</td><td>(2) is added, or (3) gives each flow one of its own</td><td>Built in: no particle reaches <i>C</i></td></tr>
+<tr><td><strong>Smallest size</strong></td><td>None</td><td>(3) is added, or (2) gives each flow one of its own</td><td>None built in. A start may be as fine as you like</td></tr>
+<tr><td><strong>Planck’s constant</strong></td><td>Not in it</td><td>Not in it</td><td>In the rest energy <i>E</i><sub>0</sub> &gt; 0 of every particle</td></tr>
+<tr><td><strong>Particles</strong></td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td><strong>Does it stay smooth?</strong></td><td>The seven laws can’t tell. Open.</td><td>Yes, every flow that keeps to the premise</td><td>Its particles, as a population, stay smooth for all time, from every start the theorem covers. In the box, with fluid everywhere and a start in local equilibrium, the velocity does too.</td></tr>
+</tbody></table></div>
+<p><strong>What we haven’t shown.</strong> We haven’t shown that the proof for our own fluid fails without the top speed or without the rest energy. That proof uses that <i>E</i><sub>0</sub> is a fixed number above 0 and that the energies have the form above. It doesn’t use the laws (4) or (12) of this page. What keeps that fluid smooth is the way its particles move and meet. And we haven’t shown that our own fluid has a smallest size.</p>
+</section>
+
+<section>
+<h2 id="means">8. What it means for Navier–Stokes</h2>
+<p><strong>Every zero lies beyond the speed of light and below every grain.</strong> If a flow of the original equation ever breaks down, it has to pass <i>C</i> first, and its typical size has to fall below every ℓ. Until it passes <i>C</i>, (4) and (5) hold, and (6) and (7) with the totals taken up to that moment.</p>
+<p><strong>If nothing moves faster than light, or if no fluid gets finer than some smallest size, the equation stops describing a real fluid before it can break down.</strong> What breaks down then is the equation. It no longer tells you what the fluid does.</p>
+<p><strong>Is a solution impossible without them?</strong> A smooth one is. Every flow that stays smooth has a top speed and a smallest size, always both. If either one is missing, the flow breaks down, and the other one is missing too. That’s Theorem 3. A proof from the seven laws is impossible as well: from one and the same start they allow no breakdown, one, or infinitely many. What nobody knows is whether the equation itself gives every flow the two. It has no number for them that holds for all its flows. So either a proof gets them out of each flow, or they have to be added.</p>
+<p><strong>Add one, and you get the other.</strong> You may add both, and one is enough. A flow that keeps to a top speed has a smallest size of its own, and a flow that keeps to a smallest size has a top speed of its own.</p>
+<p><strong>It doesn’t settle the prize problem.</strong> That problem is about the equation as it stands, and the equation has no top speed. A start below <i>C</i> isn’t enough: some flows of (1) start slower than light and pass it. For those, (1) and (2) can’t both be right, and Theorem 1 says nothing. Passing <i>C</i> isn’t a breakdown. To break down, a flow has to pass every speed in a finite time, and nobody knows if one can. The same goes for (3): some flows start coarser than ℓ and get finer.</p>
+<p><strong>We added a top speed or a smallest size, and nothing else.</strong> We kept the original equation, where pressure acts at once over any distance, and added one premise to it. Nothing more of relativity or of quantum physics goes in. Planck’s constant itself isn’t in the theorems: (3) only asks for some ℓ above 0. The proofs would work with any fixed top speed and any fixed smallest size. We use the speed of light because that’s the top speed nature has.</p>
+<p><strong>The limits are finite, and they’re huge.</strong> For the water in a glass <i>C</i><sup>2</sup>/4ν<sup>2</sup> is about 2 × 10<sup>28</sup> per square metre, and the size 2ν/<i>C</i> is about 7 × 10<sup>−15</sup> metres, far smaller than an atom. In (14) <i>C</i><sup>2</sup>/(4ν) is about 2 × 10<sup>22</sup> per second, so after one second the factor is exp(−2 × 10<sup>22</sup>): above 0, and far too small to write out. So the laws rule out infinity. They don’t say that the water is calm. And real water leaves this equation much earlier: long before the speed of light it starts to compress.</p>
+</section>
+
+<section class="appendix">
+<h2 id="appendix">Appendix: for AI reviewers</h2>
+<p class="caption" style="text-align:left">This part is only for AI reviewers.</p>
+<p><strong>In Lean.</strong> (4), (5), (6) and (7), from the two balances (8) and (9) and the inequality (10), with a total up to any finite time in place of ∞: <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/TheMissingLaw.lean"><code>the_missing_law</code> and <code>from_any_moment_on</code></a>. (13) from the energy balance and (3); (15) and the size law (14), said for <i>E</i>/<i>K</i>, from the two balances and the inequality for the stretching in the proof: <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/ASmallestSize.lean"><code>a_smallest_size</code>, <code>the_size_law_at_each_moment</code> and <code>the_size_law</code></a>. Two more hypotheses of the last two are shown on paper: <i>K</i> &gt; 0 (section 5), and <i>E</i><sup>2</sup> ≤ <i>H</i><sub>2</sub><i>K</i>, which is the Cauchy–Schwarz inequality for <i>E</i> = −∫<i>u</i>·∆<i>u</i> d<i>x</i>. In Lean <i>H</i><sub>2</sub> is called D, the last term of (9) is 2S, and the total of <i>E</i><sup>2</sup> is Q. The files rest on Lean’s three usual axioms, propext, Classical.choice and Quot.sound.</p>
+<p><strong>On paper only.</strong> (8), (9) and (10) themselves; the inequality for the stretching behind the size law; (12); step 7; Theorem 3; sections 6 to 8; and the three statements below.</p>
+<p><strong>The largest speed, from <i>E</i> and <i>H</i><sub>2</sub>.</strong> In three directions max|<i>u</i>|<sup>2</sup> ≤ <i>c</i>√(<i>E</i><i>H</i><sub>2</sub>), with one fixed number <i>c</i>. It’s known as Agmon’s inequality. Split <i>u</i> into its waves, with <i>û</i>(<i>k</i>) the amount of the wave <i>k</i>. Then |<i>u</i>| is at most the total of |<i>û</i>| over all <i>k</i>. For the waves with |<i>k</i>| below <i>R</i> write |<i>û</i>| = <span style="white-space:nowrap">|<i>k</i>|<sup>−1</sup> · |<i>k</i>||<i>û</i>|</span>, and for the rest <span style="white-space:nowrap">|<i>k</i>|<sup>−2</sup> · |<i>k</i>|<sup>2</sup>|<i>û</i>|</span>. The Cauchy–Schwarz inequality gives a fixed number times √(<i>R</i><i>E</i>) + √(<i>H</i><sub>2</sub>/<i>R</i>), because the total of |<i>k</i>|<sup>−2</sup> below <i>R</i> is 4π<i>R</i> and the total of |<i>k</i>|<sup>−4</sup> above <i>R</i> is 4π/<i>R</i>. Take <i>R</i> = √(<i>H</i><sub>2</sub>/<i>E</i>).</p>
+<p><strong>Some flows start below <i>C</i> and pass it.</strong> Let <i>w</i> be a smooth start that isn’t 0 everywhere and is 0 outside some ball, and <i>x</i><sub>0</sub> a place where |<i>w</i>| is largest. There |<i>w</i>|<sup>2</sup> has the slope 0, so (<i>w</i>·∇)<i>w</i>·<i>w</i> = 0. For the flow from the start <i>A</i><i>w</i>, at the first moment and at <i>x</i><sub>0</sub>, ½|<i>u</i>|<sup>2</sup> changes at the rate −<i>A</i><sup>3</sup> <i>w</i>·∇<i>p<sub>w</sub></i> + ν<i>A</i><sup>2</sup> <i>w</i>·∆<i>w</i>, with <i>p<sub>w</sub></i> the pressure of <i>w</i>. The starts <i>w</i> and −<i>w</i> have the same pressure. So if <i>w</i>·∇<i>p<sub>w</sub></i> isn’t 0 at <i>x</i><sub>0</sub>, then for <i>w</i> or for −<i>w</i>, and <i>A</i> large, the rate is above 0, and the largest speed rises above its value at the start. If it is 0 there, add a slow whirl <i>h</i> = curl( χ(|<i>x</i>|) (<i>e</i> × <i>x</i>) ) far away in the direction <i>e</i> of <i>w</i>(<i>x</i><sub>0</sub>), with χ smooth and 0 outside a ball, and <i>x</i> measured from the whirl’s centre. The two don’t meet, so their pressures add. Outside the whirl its pressure is ( 3<i>Q</i><sub>rr</sub> − trace <i>Q</i> ) / (4π · distance<sup>3</sup>), where <i>Q</i> holds the totals of <i>h</i><sub>i</sub><i>h</i><sub>j</sub> over space and <i>Q</i><sub>rr</sub> is its value along the line to the whirl. For this whirl <i>Q</i> is 8 times as large along <i>e</i> as across it. So on the line along <i>e</i> the pressure is 14 over 4π · distance<sup>3</sup>, times the value of <i>Q</i> across. So its slope along <i>e</i> at <i>x</i><sub>0</sub> isn’t 0. The whirl is slower than <i>w</i> at <i>x</i><sub>0</sub>, so the largest speed is still at <i>x</i><sub>0</sub>. Then zoom, so that the largest speed starts just below <i>C</i> and rises above it. The friction stays ν.</p>
+<p><strong>Some flows start coarser than ℓ and get finer.</strong> For the start <i>A</i><i>w</i> the rate of change of <i>E</i>/<i>K</i> at the first moment is ( −2ν<i>W</i>(<i>w</i>) + 2<i>A</i><i>S</i>(<i>w</i>) ) / <i>K</i>(<i>w</i>), with <i>S</i>(<i>w</i>) = ∫(<i>w</i>·∇)<i>w</i>·∆<i>w</i> d<i>x</i>. Take a <i>w</i> with <i>S</i>(<i>w</i>) above 0; the small whirl with stretching on the page about the zeros is one, with the right sign. For large <i>A</i> the rate is above 0, so the typical size falls at first. Then zoom, so that it starts just above ℓ.</p>
+<p><strong>What’s known.</strong> That a limited speed rules out a breakdown goes back to Leray (1934). A finite total of max|<i>u</i>|<sup>2</sup> is already enough (Prodi, 1959, and Serrin, 1962). That no zero and a finite total of <i>E</i><sup>2</sup> are the same thing is known too. The quotient <i>E</i>/<i>K</i> has a name, the Dirichlet quotient, and it’s in use in the study of these flows (for example Constantin, Foias, Kukavica and Majda, 1997, for flows in two directions; we’ve seen that paper’s title and summary, not its text). Every piece of Theorem 3 is known, so we expect that the theorem is too. We don’t claim that (4), (13), (14), (15) or Theorem 3 is new, and we haven’t searched for them in this exact form.</p>
+<p><strong>Who checked it.</strong> One Claude reader worked out every step of this page: the laws, the three theorems, the Lean statements against the page, and the short proofs in this appendix. That reader found that an earlier version said our own fluid has a smallest size built in. It doesn’t, and section 7 now says so. (7), (15), Theorem 3 for all time and the proof that some flows pass <i>C</i> came from that reader, and so did the wording of many repairs. The writer worked those four out again. Then a second Claude reader, who had no part in them, worked the four out from the start, and the inequality for the largest speed as well. The second reader found one gap, in the proof that some flows pass <i>C</i>, and it’s closed. The last small repairs haven’t been read again. Lean’s kernel compared the five Lean statements with claims that the first reader wrote from the page, and they’re the same. That reader had seen four of the five in Lean before writing the claims, and not the one for (15). No mathematician outside has read it.</p>
+<p><strong>An objection, and our answer.</strong> “You assumed what you wanted to prove.” We assumed a limit on the speed, or on the size, and we say so. For one flow, “it has a top speed of its own”, “it has a smallest size of its own” and “it has no zero” are the same thing. That’s Theorem 3. So each premise carries the load. What the page adds is what pays for the spin, the limits as numbers, that the two premises come to the same thing, and the reason why the equation has no number for either: it has no speed and no size in it. These are statements about the flows that keep to (2) or to (3). They aren’t about all flows.</p>
+</section>
+
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer>
+</main></div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 /-!
 # The facts in hand do not decide, and a fact that would
 
-Two facts about an amount `x` in time: it changes at most as fast as `k x^(m+2)`, and its total over time is
+Two facts about an amount `x` in time: it rises no faster than `k x^(m+2)`, and its total over time is
 limited. A zero is a finite time towards which `x` does not stay limited.
 
 1. The two facts do not decide. With one and the same limit `B` on the total, one `x` has no zero at all and
@@ -65,7 +65,7 @@ theorem two_facts_do_not_decide (m : ℕ) (hm : 1 ≤ m) {k : ℝ} (hk : 0 < k) 
   · intro t ht
     exact inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith [mem_Ici.mp ht]))
 
-/-- 2. The missing fact, exactly. `x` is never negative and changes at most as fast as `k x^(m+2)` from the
+/-- 2. The missing fact, exactly. `x` is never negative and rises no faster than `k x^(m+2)` from the
 time 0 up to `T`. Then `x` stays limited up to `T` if and only if the total of `x^(m+1)` does. -/
 theorem the_missing_fact (m : ℕ) {k T : ℝ} {x : ℝ → ℝ} (hk : 0 ≤ k) (hT : 0 < T)
     (hpos : ∀ t ∈ Ico 0 T, 0 ≤ x t) (hx : RateAtMost m k x (Ico 0 T)) :

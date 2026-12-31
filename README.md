@@ -393,7 +393,7 @@ Tensors on our 16 D Geometry, one page each.
 
 13.4. **Gravity.** Gravity from the 16D overlap, in Forces as 7.1. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
-13.5. **We Couldn’t Solve Navier–Stokes.** Why seven standard laws can’t settle it, what we tried, and the one fact that’s missing. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html).
+13.5. **We Couldn’t Solve Navier–Stokes.** Why seven standard laws leave it undecidable, what you’d have to add to rule out a breakdown, and what we tried. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html).
 
 13.5a. **How Many Zeros? The Proofs.** Seven laws of a fluid leave the number of its breakdowns open, and the fact that would settle it: every proof. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html).
 
@@ -401,7 +401,7 @@ Tensors on our 16 D Geometry, one page each.
 
 13.5c. **Eleven Ways In: The Math.** Eleven ways we tried, with the statement, the proof and the place where each one stops. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html).
 
-13.5d. **A Top Speed and a Smallest Size.** Give a fluid a top speed or a smallest size, and it can’t break down. The Navier–Stokes equation has neither: the laws and their proofs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html).
+13.5d. **A Top Speed and a Smallest Size.** Give a fluid a top speed or a smallest size, and it can’t break down. What’s undecidable without them, and the proofs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html).
 
 ## Section 14: Interactions & Forces
 

@@ -1,8 +1,8 @@
 """Build the motions of "How Many Zeros? The Proofs" and test the laws on them.
 
-    python navier-stokes-motions.py             every test, about half a minute, needs numpy only
+    python navier-stokes-motions.py             every test, under a minute, needs numpy only
     python navier-stokes-motions.py FAULT       the same with one fault planted, to see that the tests can fail
-                                                FAULT is one of: speed, energy, start, step
+                                                FAULT is one of: speed, energy, start, step, swirl
 
 The page:  https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html
 Numbers in brackets, like (3.7), are formulas on that page. A test is not a proof. The proofs are on the page.
@@ -19,7 +19,7 @@ from math import comb, pi
 import numpy as np
 
 FAULT = sys.argv[1] if len(sys.argv) > 1 else ""
-assert FAULT in ("", "speed", "energy", "start", "step"), "unknown fault: " + FAULT
+assert FAULT in ("", "speed", "energy", "start", "step", "swirl"), "unknown fault: " + FAULT
 decimal.getcontext().prec = 80
 JOIN = 8                      # how many derivatives join where two pieces meet
 TOP = 5                       # the ladder is tested for n = 1 .. TOP
@@ -254,6 +254,12 @@ report("one start: the same motion before the first zero", str(same), "True", sa
 
 # ---------------------------------------------------------------- 4. Theorem 1b: copies of one whirl, energy handed on
 QQ, KK, TAU = 1.5, 10, .1                                      # q, k and tau of the page
+# Here the whirl is U_0 = a + eps M: nearly all swirl, and a trace that stretches along x1 and not along x2. In this program it is
+# multiplied by c = 1/eps, and C2 = c^2. Its stretching is half of c^2 J_1. The sizes of M are a third of those in part 1:
+# a size is a square in the matrix diag(1, 0, -1) that is the same from every side, and 1 + 0 + 1 is a third of 1 + 1 + 4.
+C2 = 4000 if FAULT == "swirl" else 10 ** 8                     # epsilon = 1/10000, for law 10
+s_raw = float(C2 * swirl) * pi / 2
+u_raw = [ANG2 * float(size(psi_part, n + 1, 2)) / 3 + C2 * ANG1 * float(size(swirl_part, n, 1)) for n in range(TOP + 2)]
 if FAULT == "step":
     KK = 2                                                     # the copy that gives for a new start is too near, and is emptied
 PP, ZOOM = QQ / (QQ - 1), 40
@@ -275,6 +281,41 @@ def kappa2(s):
 
 
 K2, DK2 = kappa2(S)
+
+
+def trace_of_stretching():
+    # Str(U_0) and Mov(U_0) of (3.30a) on a grid: the total of |w.(w.grad)U| and the total of |U||w|^2, w = curl U, for U = a + eps M.
+    # The density is eps d1 + eps^2 d2 + eps^3 d3: d1 has two parts from a and one from M, and so on. The part with three from a is 0.
+    n, box, eps = 96, 4.4, C2 ** -.5
+    g = (np.arange(n) - n / 2) * box / n
+    x = np.stack(np.meshgrid(g, g, g, indexing="ij"))
+    r = np.sqrt((x ** 2).sum(0)) + 1e-300
+    k = 2 * pi * np.fft.fftfreq(n, box / n)
+    k[n // 2] = 0
+    kk = np.stack(np.meshgrid(k, k, k, indexing="ij"))
+    y = np.clip(r - 1, 0, 1)                                       # chi and alpha again, written so that rounding does no harm
+    cut = sum(comb(JOIN + i, i) * y ** i for i in range(JOIN + 1)) * (1 - y) ** (JOIN + 1)
+    al = np.where(r < 1, (1 - np.minimum(r, 1) ** 2) ** (JOIN + 1), 0) * (1 + float(alpha[2] + JOIN + 1) * r ** 2)
+    grad = lambda v: np.stack([np.fft.ifftn(1j * kk[i] * np.fft.fftn(v, axes=(1, 2, 3)), axes=(1, 2, 3)).real for i in range(3)])
+    spin = lambda q: np.stack([q[1, 2] - q[2, 1], q[2, 0] - q[0, 2], q[0, 1] - q[1, 0]])
+    a = al * np.stack([-x[1], x[0], 0 * r])
+    M = spin(grad(cut / 3 * np.stack([x[1] * x[2], -2 * x[0] * x[2], x[0] * x[1]])))
+    ga, gm = grad(a), grad(M)
+    wa, wm = spin(ga), spin(gm)
+    three = lambda u, q, v: np.einsum("ixyz,ijxyz,jxyz->xyz", u, q, v)           # v . (u . grad) of the motion with slopes q
+    d1 = three(wa, gm, wa) + three(wm, ga, wa) + three(wa, ga, wm)
+    d2 = three(wm, gm, wa) + three(wa, gm, wm) + three(wm, ga, wm)
+    d3 = three(wm, gm, wm)
+    cell, w, U = (box / n) ** 3, wa + eps * wm, a + eps * M
+    size_of = lambda d: abs(d).sum() * cell
+    left_over = max(abs(d.sum()) * cell / size_of(d) for d in (d2, d3))
+    turned = abs(three(wa, ga, wa)).sum() * cell / size_of(d1)
+    return (size_of(eps * d1 + eps ** 2 * d2 + eps ** 3 * d3), (np.sqrt((U ** 2).sum(0)) * (w ** 2).sum(0)).sum() * cell,
+            d1.sum() * cell, left_over, turned)
+
+
+STR0, MOV0, S1, LEFT, TURNED = trace_of_stretching()
+TRACE = ZOOM * STR0 / MOV0                                     # Str/Mov for the whirl made ZOOM times smaller, (3.30b)
 
 
 def give(p, src, dst, out):
@@ -328,11 +369,14 @@ def history(zeros):
 
 
 print("4. Theorem 1b: copies of one whirl, each 1.5 times finer than the one before, handing energy on")
-low, high, miss, turn, ladder, read, move, e_top = np.inf, 0., 0., 0., np.zeros(TOP + 1), {}, {}, {}
+report("the whirl: its stretching on a grid, against the exact value, eps J_1/2", f"{S1 / (float(swirl) * pi / 2) - 1:.1e}", "near 0", abs(S1 / (float(swirl) * pi / 2) - 1) < 2e-3)
+report("the whirl: stretching with two or three parts from M", f"{LEFT:.1e}", "0", LEFT < 1e-6)
+report("the whirl: |w.(w.grad)a| for the swirl alone", f"{TURNED:.1e}", "0 at every place", TURNED < 1e-3)
+low, high, miss, turn, ladder, read, move, spin, e_top = np.inf, 0., 0., 0., np.zeros(TOP + 1), {}, {}, {}, {}
 starts = []
 for zeros in (0, 1, 2, 5, 20):
     energy, gone, first = None, 0., None
-    read[zeros] = move[zeros] = e_top[zeros] = 0.
+    read[zeros] = move[zeros] = spin[zeros] = e_top[zeros] = 0.
     for dt, p, dp, top in history(zeros):
         a = np.sqrt(np.maximum(p, 0))
         live = mu[None, :] <= top[:, None] * (1 + 1e-9)
@@ -355,6 +399,7 @@ for zeros in (0, 1, 2, 5, 20):
         da = np.where(a > 1e-12, abs(dp) / (2 * np.maximum(a, 1e-12)), 0)
         read[zeros] = max(read[zeros], (da / mu ** 3).sum(1).max())
         move[zeros] = max(move[zeros], ((abs(dp) / mu ** 2 + p).sum(1) / (a ** 3).sum(1)).max())
+        spin[zeros] = max(spin[zeros], ((abs(dp) + p * mu ** 2).sum(1) / (a ** 3 * mu ** 2).sum(1)).max())
     starts.append(first)
 same = all(np.allclose(x, starts[0], rtol=1e-12) for x in starts)
 report("the numbers p_j of the copies in use, smallest", f"{low:.3f}", "above 0, (3.27)", low > .05)
@@ -362,10 +407,12 @@ report("the numbers p_j, largest", f"{high:.1f}", "limited, (3.27)", high < 60)
 report("law 2: energy lost = friction, across every zero, largest miss", f"{miss:.1e}", "near 0", miss < 2e-3)
 report("law 3: |g| times A, largest", f"{turn:.1e}", "limited, (3.29)", np.isfinite(turn) and turn < 1e7)
 report(f"law 4, n = 1 .. {TOP}: what A^4 c_n has to be, largest", f"{ladder.max():.1e}", "limited, (3.30)", ladder.max() < 1e12)
-for name, x in (("law 8: a reading's largest rate, over A max|grad phi|", read), ("law 9: moving energy, over the total of |v|^3", move)):
+for name, x in (("law 8: a reading's largest rate, over A max|grad phi|", read), ("law 9: moving energy, over the total of |v|^3", move),
+                ("law 10: moving spin, over the total of |v||w|^2", spin)):
     report(name + ", 2, 5, 20 zeros", ", ".join(f"{x[i]:.0f}" for i in (2, 5, 20)), "doesn't grow", max(x[5], x[20]) < 1.01 * x[2])
-print("  (In laws 8 and 9 the small part that comes from the angles is left out. It gets smaller as A grows. So these two")
-print("   lines test the handing on of energy and the friction, and not the whole of the two laws.)")
+print("  (In laws 8, 9 and 10 the small part that comes from the angles is left out. It gets smaller as A grows. So these")
+print("   three lines test the handing on of energy and the friction, and not the whole of the three laws.)")
+report("law 10: the stretching, 2 Str/Mov of the whirl, whatever A is", f"{2 * TRACE:.3f}", "at most 1/4, (3.30b)", 2 * TRACE <= .25)
 report("E over its start: no zero, one zero cut at copy %d" % (COPIES - 1), f"{e_top[0]:.0e}, {e_top[1]:.0e}", "the second is larger", e_top[1] > 1e3 * e_top[0])
 report("one start for all", str(same), "True", same)
 t, dm = runs["one"][0], runs["one"][6]

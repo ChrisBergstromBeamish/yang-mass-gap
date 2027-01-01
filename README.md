@@ -393,7 +393,7 @@ Tensors on our 16 D Geometry, one page each.
 
 13.4. **Gravity.** Gravity from the 16D overlap, in Forces as 7.1. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
-13.5. **Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.** What ten laws of fluids can’t settle, exactly what’s missing, a fluid that’s solved, and what’s still open. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html).
+13.5. **Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.** What ten laws of fluids can’t settle, exactly what’s missing, a fluid that’s solved, and what’s still open. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html). [For reviewers, AI or human: all five pages in one file, with instructions](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md).
 
 13.5a. **How Many Zeros? The Proofs.** Ten laws of a fluid leave the number of its breakdowns open, and the fact that would settle it: every proof. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html).
 

@@ -1,6 +1,6 @@
-# Navier–Stokes, pages 13.5 to 13.5d, part 1 of 13
+# Navier–Stokes, pages 13.5 to 13.5e, part 1 of 14
 
-From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 5 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md
 
@@ -31,7 +31,7 @@ Can a fluid, left alone, break down? It’s one of the most famous open problems
 
 **And it isn’t a solution of the prize problem.** Whether the Navier–Stokes equation itself can break down is still open. We searched for earlier work, and a search can miss things. If you know of something, please tell us.
 
-**Want to review this, or have an AI do it?** You don’t have to ask us first. [One file holds all five pages](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md), with every proof, and begins with instructions: what to check, which questions to answer, and where to send it. That’s for Gemini, ChatGPT, Claude or any other AI, and for people. Section 11 has the one line to give your AI, and says how to send us what you find. Section 12 shows how we check our own computer proofs for fakes.
+**Want to review this, or have an AI do it?** You don’t have to ask us first. [One file holds all six pages](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md), with every proof, and begins with instructions: what to check, which questions to answer, and where to send it. That’s for Gemini, ChatGPT, Claude or any other AI, and for people. Section 11 has the one line to give your AI, and says how to send us what you find. Section 12 shows how we check our own computer proofs for fakes.
 
 ### 1. What we found
 
@@ -46,11 +46,12 @@ One start, four futures, and ten laws of fluids allow all four. We built these m
 | **Can ten laws of fluids settle it?** | **No. No proof from these ten alone will ever show that a fluid can’t break down.** Every such fluid obeys them. But from one and the same start they allow no breakdown, one, two, any number you like, or infinitely many. Watch the motion until a billionth of a second before the breakdown, and the ten laws still can’t tell you that it’s coming. It doesn’t help either to hold the laws for momentum, energy and spin to every single place. So for such a start the answer is independent of the ten laws, the way the parallel postulate is independent of Euclid’s other axioms: from them it’s undecidable. (The equation itself isn’t one of the ten. It says more.) | **Proved impossible:** section 5 |
 | **What’s missing?** | **One fact.** The laws limit the total of E over time. You need a limit on the total of E². It’s been known since about 1960 that this is enough. We found how much less will still do, and for what the ten laws can tell you that line is exact. Give the fluid a top speed, and you have that limit. Give it a smallest size, and you have it too. Then there’s no breakdown. It also works the other way round: every fluid that moves and never breaks down has a top speed of its own and a smallest size of its own. | **Proved:** section 6 |
 | **Is there a fluid for which we can answer it?** | **Yes, one made of particles.** It’s a textbook model, and we chose how often its particles meet. Start it off smoothly, with very few very fast particles. Then it has exactly one future, and the population of its particles stays smooth for all time. None of them reaches the speed of light. It has an equation of its own, so it isn’t Navier–Stokes. | **Solved:** section 8 |
+| **What keeps a fluid defined in real life?** | **Our answer: whole grains, a top speed, and a next step that comes everywhere at once.** A fluid that has all three is there at every step, and its steps get past every time. Its energy, its velocity and its squared spin have limits that don’t depend on what the grains do when they meet. A fixed energy can excite only a finite number of discrete quanta, because Planck’s constant gives each of them a lowest rest energy. We also show what can go wrong without each of the three. A fluid like that isn’t smooth: it’s made of grains. And that real matter keeps to this is what we put in. It’s a short proof, and the steps in it are simple ones. | **Proved for every fluid of whole grains:** What Keeps a Fluid Defined (page 13.5e in this file) |
 | **Can the Navier–Stokes equation itself break down?** | **Nobody knows.** That’s the prize problem. We didn’t solve it, and we didn’t prove that it can’t be solved. We proved what isn’t enough. In November 2026 two mathematicians announced a flow that does break down. The numbers it rests on came out on 31 December, and we know of nobody from outside who has confirmed it yet (section 9). Everything above stands either way. | **Open** |
 
-**Why it matters.** Since 1934 people have been trying to settle this with limits on energy, spin and stretching. We can now prove that these ten laws will never do it. Holding laws 8 to 10 to every single place doesn’t help. Adding the exact balances of a thousand finer levels doesn’t help either, up to any time you name. So whoever wants to prove that a fluid never breaks down has to use something that our motions don’t keep. Section 5 lists what we know of. **And that’s a test for every future proof: try it on our motions. If every step works for them too, there’s a mistake in it.** And here’s the part we like best. Before a flow of this equation can break down, it has to pass the speed of light, and then every other speed. No water does that.
+**Why it matters.** Since 1934 people have been trying to settle this with limits on energy, spin and stretching. We can now prove that these ten laws will never do it. Holding laws 8 to 10 to every single place doesn’t help. Adding the exact balances of a thousand finer levels doesn’t help either, up to any time you name. So whoever wants to prove that a fluid never breaks down has to use something that our motions don’t keep. Section 5 lists what we know of. **And that’s a test for every future proof: try it on our motions. If every step works for them too, there’s a mistake in it.** And here’s the part we like best. Before a flow of this equation can break down, it has to pass the speed of light, and then every other speed. No water does that. What water has and the equation doesn’t (page 13.5e in this file) is on a page of its own.
 
-“We” are Chris Bergstrom and Claude, an AI made by Anthropic. This page has the ideas, the pictures and the main formulas. Our proofs are on four more pages: How Many Zeros? The Proofs (page 13.5a in this file), A Top Speed and a Smallest Size (page 13.5d in this file), Eleven Ways In: The Math (page 13.5c in this file) and Our Own Fluid Stays Smooth: The Proof (page 13.5b in this file). If you’d rather test than read, there’s a program in section 11, and the file for reviewers.
+“We” are Chris Bergstrom and Claude, an AI made by Anthropic. This page has the ideas, the pictures and the main formulas. Our proofs are on five more pages: How Many Zeros? The Proofs (page 13.5a in this file), A Top Speed and a Smallest Size (page 13.5d in this file), Eleven Ways In: The Math (page 13.5c in this file), Our Own Fluid Stays Smooth: The Proof (page 13.5b in this file) and What Keeps a Fluid Defined (page 13.5e in this file). If you’d rather test than read, there’s a program in section 11, and the file for reviewers.
 
 ### 2. The question
 
@@ -244,7 +245,7 @@ The largest speed at each distance from the middle, at four moments before a zer
 
 **Why there’s room at every place.** Make the whole fluid A times faster. The energy that has to get through a place goes with A², and what a flow could bring there goes with A³. In the first theorem that didn’t help where the fluid was at rest, because A times 0 is 0. Now the fluid moves wherever something has to cross, except on one line and one plane. Close to those, what has to cross goes to 0 as well, and at least as fast as what’s allowed. Where the spin is 0 we need the same again for law 10. That’s the part that takes the most care.
 
-**Who pays for the core?** Energy may be lost only to friction, so the core can’t get any from nowhere. It gets it from the same whirl, farther out, and every payment leaves a dent there. The dents have to stay small at every moment, after any number of zeros. They do: one of the two places that pay moves inwards with the core, and the other takes a step inwards after each zero. So the dents lie side by side and don’t add up.
+**Where does the core get its energy?** Energy may be lost only to friction, so the core can’t get any from nowhere. It gets it from the same whirl, farther out, and each time that leaves a dent there. The dents have to stay small at every moment, after any number of zeros. They do: one of the two places that give it moves inwards with the core, and the other takes a step inwards after each zero. So the dents lie side by side and don’t add up.
 
 **And law 3?** An angle does it again. Two kinds of small whirls sit inside the core, close to the middle. They stretch in opposite ways, and we mix them as in step 3.
 
@@ -282,24 +283,6 @@ Fair question. So we kept adding laws that could break our motions. They did, ea
 
 **More exact balances?** Law 3 is exact. The equation has an exact balance like it for every level H_n, and law 4 keeps only an “at most” of each. So we added the exact ones, on top of all ten laws. Add ten, or a thousand, and the laws still can’t tell you the number. (The start depends on how many you add, and on how long you watch. The whirls just behind the front share the work, and we show that their angles can always be set so that all these balances hold at once.) All of them at once? That we don’t know.
 
-#### So where should you look?
-
-Put one of our motions into the equation, with the pressure that belongs to it, and something is left over: a push R. It isn’t small. Our motions are fast, and R is about as large as the term (u·∇)u itself. But the laws can’t see it:
-
-    ∫ R·u dx = 0,     ∫ R·∆u dx = 0,    at every moment between zeros
-
-It does no net work, and it adds nothing to E. So what does a real flow do that our motions don’t?
-
-- **The flow itself brings the energy.** In a real flow energy gets from place to place by friction and with the fluid: the moving fluid and its pressure bring it, and the equation says exactly how much. In our stronger theorem, friction aside, no more crosses a place than a fluid that fast could bring. But the fluid isn’t what brings it. The whirl goes round and round, and the energy gets inwards across it. The same goes for the spin and the momentum.
-- **Its fastest spin grows only by being stretched, right where it is.** In the large whirl of the stronger theorem it grows where nothing is stretched. Laws 3 and 10 don’t see that, and a larger A doesn’t repair it.
-- **Around a circle without spin, only friction changes how fast it goes round.** Pressure can’t: all the way round, it pushes as much backwards as forwards. That’s the law of Kelvin and Helmholtz, with friction. The large whirl has a circle without spin, and at times something else still pushes the fluid along it. We don’t know if other motions could keep this law and the one before it as well.
-- **It balances the energy of each direction by itself.** The total of u₃² changes only by friction and by pressure, and the same goes for the other two directions. For ours we only made sure of the three together, and that’s law 2.
-- **It’s analytic,** once it has started. Know all of its motion in one small region at one moment, and you know it everywhere at that moment. Ours aren’t like that.
-- **It keeps the exact balances of all the levels H_n at once.** We can meet as many of them as you like, together with all ten laws. With the laws place by place we have only the first one, law 3. We don’t know about all of them.
-- **It’s tied to its start.** As long as it’s smooth, one start has one flow. Ours part while they’re still smooth. And in a real flow a small change at the start makes a small change soon after. Our laws speak about one motion at a time.
-
-So these limits on how much can move don’t rule out a zero, even at every single place. **Whoever wants to prove that there’s never a zero has to use something that our motions break:** that the fluid itself brings the energy, say, or that the fastest spin grows only where it’s stretched, and not just how much there is or how fast it could move. People have got a lot out of the way the energy takes. Caffarelli, Kohn and Nirenberg used it in 1982, as an inequality, to show that the breakdowns of a flow can fill only very little of space and time. As an inequality it isn’t enough either: Scheffer showed that.
-
 ---
 
-END OF PART 1 of 13. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md
+END OF PART 1 of 14. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md

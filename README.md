@@ -393,7 +393,7 @@ Tensors on our 16 D Geometry, one page each.
 
 13.4. **Gravity.** Gravity from the 16D overlap, in Forces as 7.1. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
-13.5. **Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.** What ten laws of fluids can’t settle, exactly what’s missing, a fluid that’s solved, and what’s still open. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html). [For reviewers, AI or human: all five pages in one file, with instructions](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md).
+13.5. **Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.** What ten laws of fluids can’t settle, exactly what’s missing, a fluid that’s solved, and what’s still open. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html). [For reviewers, AI or human: all six pages in one file, with instructions](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md).
 
 13.5a. **How Many Zeros? The Proofs.** Ten laws of a fluid leave the number of its breakdowns open, and the fact that would settle it: every proof. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html).
 
@@ -402,6 +402,8 @@ Tensors on our 16 D Geometry, one page each.
 13.5c. **Eleven Ways In: The Math.** Eleven ways we tried, with the statement, the proof and the place where each one stops. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html).
 
 13.5d. **A Top Speed and a Smallest Size.** Give a fluid a top speed or a smallest size, and it can’t break down. What’s undecidable without them, and the proofs. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html).
+
+13.5e. **What Keeps a Fluid Defined.** Whole grains, a top speed and a next step that comes everywhere at once: the theorem, its proof, and what goes wrong without each one. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-whole-grains.html).
 
 ## Section 14: Interactions & Forces
 

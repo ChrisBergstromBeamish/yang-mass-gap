@@ -1,6 +1,6 @@
-# Navier–Stokes, pages 13.5 to 13.5d, part 10 of 13
+# Navier–Stokes, pages 13.5 to 13.5e, part 10 of 14
 
-From page 13.5c (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5c (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html), version 5 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-11.md
 
@@ -73,7 +73,7 @@ You could ask for more: that the energy balances in every region, for every read
 
 #### Where it stops
 
-In three directions every kept amount in the table gets smaller as the whirl shrinks, or stays the same. So conservation can pay for every size. It would take an amount that stays limited along each flow and that costs more at smaller sizes, and nobody has one. The energy balance and the general estimates that go with it can’t be enough: [Tao (2014)](https://arxiv.org/abs/1402.0290) built a law of motion that has them, and it breaks down. Theorem 1 is about motions at one moment. It doesn’t say that a flow really shrinks like that.
+In three directions every kept amount in the table gets smaller as the whirl shrinks, or stays the same. So conservation has enough for every size. It would take an amount that stays limited along each flow and that costs more at smaller sizes, and nobody has one. The energy balance and the general estimates that go with it can’t be enough: [Tao (2014)](https://arxiv.org/abs/1402.0290) built a law of motion that has them, and it breaks down. Theorem 1 is about motions at one moment. It doesn’t say that a flow really shrinks like that.
 
 ### 2. Is infinity just a bad frame of reference?
 
@@ -156,7 +156,7 @@ So a limit on the total of max|u|² rules out a zero (known: Prodi, 1959, and Se
 
 Take a fixed amount of something, such as spin. Can it be gathered into a smaller and smaller place without end, and what would stop it?
 
-Two things together stop it: gathering has to cost something, and whatever pays has to be limited. And whenever there is a smallest size, there are two such things. That’s only a way of putting the question, and what matters is to find such an amount. In exact words:
+Two things together stop it: gathering has to cost something, and there has to be only so much of what it costs. And whenever there is a smallest size, there are two such things. That’s only a way of putting the question, and what matters is to find such an amount. In exact words:
 
 **Theorem 4a.** Let r(t) > 0 be a size that a flow reaches at the time t, for 0 ≤ t < T. There’s a smallest size r₀ > 0 with r(t) ≥ r₀ all along, if and only if there are an amount X(t) that stays limited and a cost c(r) that grows without limit as r goes to 0, with X(t) ≥ c(r(t)) all along.
 
@@ -168,9 +168,9 @@ In a flat fluid that settles it. There the spin ω is one number at each place.
 
     r ≥ |G|/√(πW). (4.1)
 
-*Proof.* The cost: by the Cauchy–Schwarz inequality on the disc, G² ≤ πr² ∫ω²dx. So the squared spin is at least G²/(πr²), and it’s exactly that when the spin is even over the disc. What pays: in a flat flow ω_t + u·∇ω = ν∆ω. Multiply by 2ω and add up. The term with u gives 0 because div u = 0, so ∫ω²dx changes at the rate −2ν∫|∇ω|²dx, which is never above 0. So the squared spin never passes W. Put the two together. ∎
+*Proof.* The cost: by the Cauchy–Schwarz inequality on the disc, G² ≤ πr² ∫ω²dx. So the squared spin is at least G²/(πr²), and it’s exactly that when the spin is even over the disc. The limit: in a flat flow ω_t + u·∇ω = ν∆ω. Multiply by 2ω and add up. The term with u gives 0 because div u = 0, so ∫ω²dx changes at the rate −2ν∫|∇ω|²dx, which is never above 0. So the squared spin never passes W. Put the two together. ∎
 
-There’s also a general way to test what could pay. Let Y stand for everything that an amount X depends on, and let a change of size by N > 0 multiply X = R(Y) by N^p, with p from 1, 2, 3, …, where R isn’t 0 everywhere. Let K ≥ 0 be another amount, one that the change multiplies by N^k, with a whole number k of either sign. There may be things Z that the change leaves alone. Say that K holds X if, for each value of Z, a limit on K puts one limit on X, for every Y with that value.
+There’s also a general way to test which amounts could do this. Let Y stand for everything that an amount X depends on, and let a change of size by N > 0 multiply X = R(Y) by N^p, with p from 1, 2, 3, …, where R isn’t 0 everywhere. Let K ≥ 0 be another amount, one that the change multiplies by N^k, with a whole number k of either sign. There may be things Z that the change leaves alone. Say that K holds X if, for each value of Z, a limit on K puts one limit on X, for every Y with that value.
 
 **Theorem 4c ([`CannotGrowWithoutLimit.cannot_grow_without_limit`](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/CannotGrowWithoutLimit.lean)).**
 
@@ -183,7 +183,7 @@ There’s also a general way to test what could pay. Let Y stand for everything 
 
 #### Where it stops
 
-For the speed, p = 1. By Theorem 1 the energy has the power 2 − d. In three directions that’s −1, so by part 3 the energy can’t hold the speed. The squared spin has the power 1, and gathering does cost squared spin: a tube of radius r and length l that holds the spin G through each cross-section has at least G²l/(πr²) of it, by the same proof, slice by slice. But in three directions the flow can stretch a tube, and that raises E. So what fails is the payer. What friction gives is a limit over time, 2ν∫E dt ≤ K(0). A tube of the length r, that lasts for the time r²/ν, adds only about 2G²r/π to that total, and this goes to 0 with r. So gatherings of every size stay under it. It would take a limit on E at every moment, and that’s the official question.
+For the speed, p = 1. By Theorem 1 the energy has the power 2 − d. In three directions that’s −1, so by part 3 the energy can’t hold the speed. The squared spin has the power 1, and gathering does cost squared spin: a tube of radius r and length l that holds the spin G through each cross-section has at least G²l/(πr²) of it, by the same proof, slice by slice. But in three directions the flow can stretch a tube, and that raises E. So what fails is the limit. What friction gives is a limit over time, 2ν∫E dt ≤ K(0). A tube of the length r, that lasts for the time r²/ν, adds only about 2G²r/π to that total, and this goes to 0 with r. So gatherings of every size stay under it. It would take a limit on E at every moment, and that’s the official question.
 
 ### 5. Measure the flow in its own units
 
@@ -319,4 +319,4 @@ Zooming can’t tell the three laws apart: x and y times N, time times N^{−(n+
 
 ---
 
-END OF PART 10 of 13. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-11.md
+END OF PART 10 of 14. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-11.md

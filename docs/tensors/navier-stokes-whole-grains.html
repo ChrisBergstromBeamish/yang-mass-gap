@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Keeps a Fluid Defined</title>
+<meta name="description" content="Whole grains, a top speed and a next step that comes everywhere at once: the theorem, its proof, and what goes wrong without each one.">
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style><style>
+table.obj{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.obj th,table.obj td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.obj th{font-weight:700}
+table.obj td:first-child{width:34%}
+table.obj code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+table.prem{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.prem th,table.prem td{border-top:1px solid var(--line);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+table.prem th{font-weight:700}
+table.prem td:first-child{width:40%}
+table.prem td:nth-child(2){width:17%}
+table.prem code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;overflow-wrap:anywhere}
+
+math[display=block]{font-size:1.3em;margin:4px 0 30px}
+table.obj th math,table.obj td math{font-size:1.08em}
+p.note{font-size:17px;line-height:26px}
+div.dm{margin:6px 0 22px;overflow-x:auto;overflow-y:hidden}
+</style>
+<style>
+
+.page{max-width:1240px;grid-template-columns:200px minmax(0,940px)}
+@media(max-width:980px){main,.side{max-width:940px}}
+</style>
+<style>
+main{max-width:100%}
+div.dm{text-align:center;overflow-x:auto;padding:7px 1px 10px;margin:6px 0 16px;line-height:1.38;scrollbar-width:thin}
+.dm .katex{display:inline-block;min-width:max-content;vertical-align:middle;font-size:1.05em}
+.dm math[display=block]{margin:0 auto;font-size:1em}
+.katex annotation{display:none}
+mtable[columnalign="left left"] mtd{text-align:left}
+mtable mtd{padding:0.24em 0.38em}
+.dm.box .katex{padding:9px 13px;border:1px solid var(--ink)}
+math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',math}
+main p.note{font:17px/25px var(--serif);color:var(--text);margin:10px 0 17px}
+.tbl{margin:8px 0 16px;max-width:100%;overflow-x:auto;scrollbar-width:thin}
+.tbl table.obj{margin:3px 0 6px;width:100%}
+.tbl table.obj td:first-child{width:auto}
+.tbl table.obj tr>:last-child{padding-right:2px}
+.tbl table.obj tr>*{min-width:60px}
+.tbl table.obj tr>:first-child{min-width:80px}
+table.obj td math,table.obj th math{font-size:1.06em}
+table.obj tr:last-child td{border-bottom:1px solid var(--line)}
+table.obj td{overflow-wrap:normal}
+table.obj td .katex,table.obj th .katex{display:inline-block;vertical-align:middle}
+.tbl table.obj.review tr>:first-child{min-width:125px;width:25%}
+summary{cursor:pointer;font:600 15px/21px var(--sans);color:var(--link);padding:12px 0}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px}
+details+details{margin-top:-23px}details[open]>summary{color:var(--ink)}
+details .note{font-size:16px}
+.side .related{margin-top:24px}
+.side .related li{font-size:14px;padding:8px 0}
+.side .related .head{color:var(--muted)}
+.anchor{display:block;scroll-margin:20px}
+:target{scroll-margin-top:20px}
+@media(max-width:740px){.tbl table.obj{font-size:14px;line-height:20px}.dm .katex{font-size:17px}.dm.box .katex{padding:7px}main p.note{font-size:16px;line-height:24px}.tbl table.obj tr>*{min-width:52px}.tbl table.obj tr>:first-child{min-width:62px}}
+@media print{div.dm,.tbl{overflow:visible}.dm .katex{font-size:10pt}.tbl table.obj{font-size:9pt;line-height:13pt}.dm,table tr,summary{break-inside:avoid}main p.note{font-size:11pt;line-height:16pt}.side,.sitefoot{display:none}}
+h2{scroll-margin-top:16px}
+.readerLinks{font:500 14px/23px var(--sans);margin:15px 0 10px;display:flex;gap:5px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.readerLinks a{color:var(--link)}
+table.obj td code,.proof{font:13px/1.55 ui-monospace,'Cascadia Mono',monospace;overflow-wrap:anywhere}
+table.obj td code{color:#254963}
+a.prooflink{color:#254963;text-decoration:underline}
+table.obj td:first-child{max-width:260px}
+.links{padding-left:18px;font-size:16px;line-height:1.45}
+.sources details li{padding-bottom:4px}
+details.src pre{font:13px/1.45 ui-monospace,'Cascadia Mono',monospace;padding:11px 10px 14px;background:#f6f6f4;overflow:auto;max-height:55vh;margin:4px auto 17px;tab-size:2}
+details.src pre span:target{background:#fff2bd}
+details.src .note{font-size:15px}
+div.dm+div.dm{margin-top:-5px}
+@media print{.readerLinks,.sources{display:none}}
+</style>
+<style id="dm-draft">.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style><style>.tried{border-collapse:collapse;width:100%;font:400 16.5px/23px var(--serif);margin:0 0 20px}.tried th{font:700 13px/17px var(--sans);text-align:left;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 12px 8px 0}.tried td{vertical-align:top;border-bottom:1px solid var(--line);padding:10px 12px 10px 0}.tried code{font-size:14px;overflow-wrap:anywhere}.tbl{overflow-x:auto}.eq{font:21px/33px Cambria,"Times New Roman",serif;text-align:center;color:var(--ink);margin:16px 0 20px;overflow-x:auto}.eq sub,.eq sup,main sub,main sup{font-size:.72em;line-height:0;white-space:nowrap}.eq .no{font:14px/20px var(--sans);color:var(--muted);margin-left:14px;white-space:nowrap}main{overflow-wrap:break-word;font-variant-numeric:lining-nums}.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;margin:22px 0 4px}.panels svg,.film svg{display:block;width:100%;height:auto}.box{border:1px solid var(--line);border-left:4px solid var(--ink);padding:16px 22px 4px;margin:0 0 24px;font-size:18px;line-height:28px}.box p{margin:0 0 12px}.laws{list-style:none;padding-left:0}.laws li{padding-left:0}.refs{font-size:16.5px;line-height:24px}.refs li{margin:0 0 6px}.half td,.half th{text-align:center!important;vertical-align:middle!important}.half tbody th{text-align:left!important;font:700 15px/20px var(--sans)!important;border-bottom:1px solid var(--line)!important;padding:10px 12px 10px 0!important}.half thead td{height:74px}.line td{border-top:3px solid #b5502b}.film{margin:22px 0 4px}.film svg+svg{margin-top:12px}.solo{display:block;width:100%;max-width:700px;height:auto;margin:18px auto 4px}.more{border:1px solid var(--line);border-left:4px solid var(--ink);padding:0 22px;margin:0 0 24px;font-size:18px;line-height:28px}.more summary{cursor:pointer;font:700 16px/22px var(--sans);color:var(--ink);padding:13px 0}.more[open]{padding-bottom:6px}.more p,.more ul{margin-top:0}.more p{margin-bottom:12px}.fk{font:15px/20px var(--sans);color:var(--ink);margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fk[hidden]{display:none}.fk button{font:inherit;color:var(--ink);background:#fff;border:1px solid #999;border-radius:3px;padding:6px 13px;cursor:pointer}.fk button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.fk .fp{margin-left:auto;min-width:76px;background:var(--link);border-color:var(--link);color:#fff}.fr{width:94%;margin:2px 0 0;accent-color:var(--link)}.fs{font-size:16.5px;line-height:24px;min-height:72px;margin:10px 0 12px}.tried,.tried th,li::marker{font-variant-numeric:lining-nums}p.eq{overflow-wrap:normal}main p.eq+p{margin-top:0}@media(max-width:600px){.tried{font-size:15px;line-height:21px}.eq{font-size:18px;line-height:29px}.box,.more{font-size:16.5px;line-height:25px}.box{padding:14px 16px 2px}.more{padding:0 16px}.solo text{font-size:20px!important}.film text{font-size:21px!important}.panels{grid-template-columns:1fr}.fs{min-height:96px}.fk .fp{margin-left:0}}@media(min-width:981px){.film text{font-size:11.5px!important}}@media print{.fk,.fr{display:none}.panels,.film,.box{break-inside:avoid}}</style><link rel="alternate" type="text/markdown" href="navier-stokes-review.md" title="All six Navier–Stokes pages in one file, with instructions for reviewers"></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors" aria-current="true">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping">Housekeeping</a></li></ul></nav>
+<div class="page">
+<aside class="side" aria-label="Section 13"><a class="head" href="maxwell.html">Section 13 · Tensors</a><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.1</span><a href="maxwell.html">Maxwell</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.2</span><a href="navier-stokes.html">Navier–Stokes</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">13.3</span><a href="schrodinger.html">Schrödinger</a></li><li><span class="n">13.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li><li><span class="n">13.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html">Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.</a></li><li><span class="n">13.5a</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html">How Many Zeros? The Proofs</a></li><li><span class="n">13.5b</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-own-fluid.html">Our Own Fluid Stays Smooth: The Proof</a></li><li><span class="n">13.5c</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html">Eleven Ways In: The Math</a></li><li><span class="n">13.5d</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html">A Top Speed and a Smallest Size</a></li><li aria-current="page"><span class="n">13.5e</span><span class="t">What Keeps a Fluid Defined</span></li></ol><div class="related"><div class="head">Proof chain</div><ol><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/observation.html">Observation</a></li><li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/dark-matter.html">Dark matter</a></li></ol></div><div class="related"><div class="head">Model</div><ol><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.1_the_geometry.html">1.1 · Geometry</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.2_granularity.html">1.2 · Granularity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/11.3_the_collapse.html">1.3 · Collapse</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html">Revised constraints</a></li></ol></div></aside><main>
+<header>
+<p class="tag">Navier–Stokes · Proofs</p>
+<h1>What Keeps a Fluid Defined</h1>
+<p class="lead">In real life a fluid always has a velocity. The Navier–Stokes equation can’t promise that: nobody knows if its flows can run off to infinity. So what does nature have that the equation doesn’t? Our answer is three things that work together: whole grains, a top speed, and a next step that comes everywhere at once. Here’s the theorem, the whole proof, and what goes wrong when you take one of them away.</p>
+</header>
+
+<section>
+<h2 id="answer">1. The short answer</h2>
+<p>Chris started this with a simple observation. Stir a cup of tea as hard as you like. At every moment the tea is somewhere, and it moves at some speed. So something in nature keeps a fluid defined, and it isn’t in the equation. Chris named three candidates. Our answer uses all three, and each one has its own job:</p>
+<div class="tbl"><table class="tried">
+<thead><tr><th>What nature has</th><th>Its job</th><th>What can go wrong without it</th></tr></thead>
+<tbody>
+<tr><td><strong>Whole grains.</strong> Matter comes in whole pieces. One grain is one ℏ of action, and ℏ is Planck’s constant divided by 2π. And no step is smaller than a smallest one. In our physics that’s Granularity.</td><td><strong>A fixed energy can excite only a finite number of discrete quanta.</strong> A grain is one quantum, and <a href="#planck">Planck’s constant gives each of them a lowest rest energy</a>. No region holds more than that number, and no grain can have more than all of the energy.</td><td>Infinitely fine matter can fall together into one point, slower than light all the way.</td></tr>
+<tr><td><strong>A top speed.</strong> Nothing passes the speed of light <i>C</i>. That’s the Geometry.</td><td>It gives every fluid the same speed limit. And it turns the smallest distance into a smallest time.</td><td>Each fluid still has a limit of its own, but no number holds for all of them. And steps can get shorter and shorter, and never get to noon.</td></tr>
+<tr><td><strong>A next step, everywhere at once.</strong> One complete configuration replaces the one before it. That’s the Collapse.</td><td>There’s always a next configuration, and at every step all of the energy is there.</td><td>Hand over energy now and take it from somebody later, and one grain can get more than there is.</td></tr>
+</tbody></table></div>
+<p><strong>Friction isn’t on the list.</strong> The theorem doesn’t ask how often grains meet, or what they do when they meet.</p>
+<div class="panels" role="img" aria-label="Four pictures. First: matter with no grain falls together, smaller and denser, and at the time T it’s all in one point. Second: twelve whole grains on the same paths come close, pass, and are still twelve. Third: steps in time, each half as long as the one before, pile up before the time T and never reach it. Fourth: steps of any length above a smallest one go past T.">
+<svg viewBox="0 0 310 146" aria-hidden="true"><text x="6" y="15" fill="#121212" style="font:700 15px Helvetica,Arial,sans-serif">No grain: it all falls into one point</text><circle cx="40" cy="74" r="32.0" fill="#b5502b" fill-opacity="0.18"/><text x="40" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif">start</text><circle cx="122" cy="74" r="16.0" fill="#b5502b" fill-opacity="0.43"/><text x="122" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif">½ <tspan font-style="italic">T</tspan></text><circle cx="198" cy="74" r="8.0" fill="#b5502b" fill-opacity="1.00"/><text x="198" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif">¾ <tspan font-style="italic">T</tspan></text><circle cx="268" cy="74" r="2.4" fill="#b5502b"/><text x="268" y="62" fill="#b5502b" text-anchor="middle" style="font:18px Georgia,serif">∞</text><text x="268" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif"><tspan font-style="italic">T</tspan></text></svg>
+<svg viewBox="0 0 310 146" aria-hidden="true"><text x="6" y="15" fill="#121212" style="font:700 15px Helvetica,Arial,sans-serif">Whole grains: still twelve, and they go on</text><circle cx="47.3" cy="97.0" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="56.0" cy="58.1" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="28.4" cy="95.7" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="57.2" cy="72.1" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="28.6" cy="61.1" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="40.3" cy="77.1" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="46.5" cy="47.5" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="13.1" cy="74.9" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="67.8" cy="79.2" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="34.3" cy="50.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="20.6" cy="84.3" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="61.0" cy="91.2" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><text x="40" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif">start</text><circle cx="125.6" cy="85.5" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="130.0" cy="66.0" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="116.2" cy="84.8" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="130.6" cy="73.1" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="116.3" cy="67.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="122.1" cy="75.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="125.3" cy="60.8" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="108.5" cy="74.4" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="135.9" cy="76.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="119.2" cy="62.3" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="112.3" cy="79.2" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="132.5" cy="82.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><text x="122" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif">½ <tspan font-style="italic">T</tspan></text><circle cx="199.5" cy="78.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="201.2" cy="70.8" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="195.7" cy="78.3" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="201.4" cy="73.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="195.7" cy="71.4" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="198.1" cy="74.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="199.3" cy="68.7" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="192.6" cy="74.2" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="203.6" cy="75.0" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="196.9" cy="69.3" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="194.1" cy="76.1" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="202.2" cy="77.4" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><text x="198" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif">near <tspan font-style="italic">T</tspan></text><circle cx="264.4" cy="62.5" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="260.0" cy="82.0" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="273.8" cy="63.2" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="259.4" cy="74.9" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="273.7" cy="80.4" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="267.9" cy="72.4" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="264.7" cy="87.2" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="281.5" cy="73.6" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="254.1" cy="71.4" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="270.8" cy="85.7" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="277.7" cy="68.8" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><circle cx="257.5" cy="65.4" r="2.9" fill="#326891" stroke="#fff" stroke-width=".7"/><text x="268" y="140" fill="#727272" text-anchor="middle" style="font:13px Helvetica,Arial,sans-serif">1½ <tspan font-style="italic">T</tspan></text></svg>
+<svg viewBox="0 0 310 146" aria-hidden="true"><text x="6" y="15" fill="#121212" style="font:700 15px Helvetica,Arial,sans-serif">No smallest step: they never get to <tspan font-style="italic">T</tspan></text><path d="M10,84H296" stroke="#121212" fill="none"/><path d="M226,50V100" stroke="#121212" stroke-dasharray="3 4" fill="none"/><text x="226" y="43" fill="#121212" text-anchor="middle" style="font:italic 15px Georgia,serif">T</text><path d="M10.0,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><path d="M118.0,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><path d="M172.0,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><path d="M199.0,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><path d="M212.5,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><path d="M219.2,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><path d="M222.6,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><path d="M224.3,68V100" stroke="#b5502b" stroke-width="1.6" fill="none"/><text x="10" y="124" fill="#727272" style="font:13px Helvetica,Arial,sans-serif">each step half as long as the last</text><text x="296" y="124" fill="#727272" text-anchor="end" style="font:13px Helvetica,Arial,sans-serif">time →</text></svg>
+<svg viewBox="0 0 310 146" aria-hidden="true"><text x="6" y="15" fill="#121212" style="font:700 15px Helvetica,Arial,sans-serif">A smallest step: they pass every time</text><path d="M10,84H296" stroke="#121212" fill="none"/><path d="M226,50V100" stroke="#121212" stroke-dasharray="3 4" fill="none"/><text x="226" y="43" fill="#121212" text-anchor="middle" style="font:italic 15px Georgia,serif">T</text><path d="M10.0,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M24.8,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M42.8,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M72.6,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M97.8,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M112.8,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M134.9,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M158.0,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M174.3,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M202.7,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M218.1,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M239.3,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M263.2,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><path d="M285.2,68V100" stroke="#326891" stroke-width="1.6" fill="none"/><text x="10" y="124" fill="#727272" style="font:13px Helvetica,Arial,sans-serif">any lengths, none below the smallest</text><text x="296" y="124" fill="#727272" text-anchor="end" style="font:13px Helvetica,Arial,sans-serif">time →</text></svg>
+</div>
+<p class="caption">On the left something is missing, and at the time <i>T</i> there’s no answer any more. On the right it isn’t. Top: the same paths, straight to the middle. Matter with no grain gets denser and denser without end. Twelve whole grains come close, pass each other, and are still twelve. Bottom: steps in time. Each line is one step.</p>
+<div class="box"><p><strong>Two things this isn’t.</strong> It isn’t a solution of the prize problem. That problem is about the equation, and the equation has no grains, no top speed and no steps. And we don’t prove that real water keeps to the five premises in section 2. They’re what we put in.</p></div>
+</section>
+
+<section>
+<h2 id="put-in">2. What we put in</h2>
+<p>The fluid is in a box with joined faces: what leaves on one side comes in on the other. 𝒱 is the volume of the box. One reader at rest reads everything. There’s no gravity. Our <a href="../three-objects/index.html">Geometry</a> has sixteen directions, and twelve of them are inside a particle. They come in through one number, the rest energy.</p>
+<ol>
+<li><strong>Whole grains.</strong> At each step the fluid is a list of finitely many grains. Each grain has a place, a momentum <i>p</i> and a rest energy of at least <i>E</i><sub>0</sub>, one number above 0 for all kinds of grain. A region has a grain in it or it doesn’t, never a part of one.</li>
+<li><strong>The energy of a moving grain.</strong> A grain <i>a</i> with the rest energy <i>E</i><sub>0<i>a</i></sub> and the momentum <i>p<sub>a</sub></i> has the energy and the velocity
+<p class="eq"><i>e<sub>a</sub></i> = √( <i>E</i><sub>0<i>a</i></sub><sup>2</sup> + <i>C</i><sup>2</sup>|<i>p<sub>a</sub></i>|<sup>2</sup> ), &nbsp; <i>v<sub>a</sub></i> = <i>C</i><sup>2</sup><i>p<sub>a</sub></i>/<i>e<sub>a</sub></i></p>
+so it’s always slower than <i>C</i>.</li>
+<li><strong>The energy is kept.</strong> The sum of all <i>e<sub>a</sub></i> is the same number ℳ at every step. (That’s for grains that act on each other only where they meet. Section 4 has the case where they act from a distance too.)</li>
+<li><strong>There’s always a next step.</strong> The fluid goes from one complete configuration to the next. Each step takes some time above 0, and nothing is between two steps.</li>
+<li><strong>A smallest step.</strong> Take the move of a grain in one step, as read by the reader who moves with that grain: a distance ∆<i>x</i> and a time ∆<i>t</i>. There’s one length ℓ above 0, and
+<p class="eq">|∆<i>x</i>|<sup>2</sup> + <i>C</i><sup>2</sup>∆<i>t</i><sup>2</sup> ≥ ℓ<sup>2</sup>, &nbsp; |∆<i>x</i>| ≤ <i>C</i>∆<i>t</i></p>
+In every step at least one grain goes through: it’s the same grain before and after.</li>
+</ol>
+<p><strong>What happens when grains meet? Anything.</strong> They may turn, trade energy, come together or fall apart, by any recipe you like, as long as these five still hold.</p>
+<p>The five come from the <a href="../housekeeping/premises.html">premises of our physics</a>: <a href="../housekeeping/premises.html#CONSERVATION.GRAIN">a grain is inside or outside, never in part</a>; <a href="../housekeeping/premises.html#GEOMETRY.REST_ENERGY">what rest energy is</a>; <a href="../housekeeping/premises.html#CONSERVATION.ENERGY">energy can’t be created or destroyed</a>; <a href="../housekeeping/premises.html#ROOT.COLLAPSE">the Collapse happens everywhere at once</a>; <a href="../housekeeping/premises.html#COLLAPSE.NEXT_STEP">there is always a next step</a>; <a href="../housekeeping/premises.html#GRANULARITY.MINIMUM_DISTANCE">the smallest distance</a>. The appendix says where we go past what they say. How large ℓ is isn’t known yet. We only use that it’s above 0.</p>
+<h3 id="planck">Where Planck’s constant comes in</h3>
+<p>It’s in the whole grains. <a href="../housekeeping/premises.html#GRANULARITY.WHOLE_PACKET">Granularity</a> says that the action of a whole packet is ℏ, 2ℏ, 3ℏ and so on, and nothing in between. ℏ is Planck’s constant divided by 2π. So one grain is one ℏ of action. It’s a quantum, and there’s no half of one. And the <a href="../housekeeping/premises.html#GEOMETRY.REST_ENERGY">rest energy</a> of a grain is ℏ times the frequency of its wave inside. For a grain of matter or of dark matter by itself, that’s</p>
+<p class="eq">ℏ√( <i>c</i><sub>1</sub><sup>2</sup>/<i>T</i><sub>charge</sub><sup>2</sup> + (<i>j</i> + ½)<sup>2</sup>/<i>T</i><sub>spin</sub><sup>2</sup> + (<i>c</i><sub>2</sub> + 1)/<i>T</i><sub>color</sub><sup>2</sup> ) ≥ ℏ<i>ω</i><sub>0</sub></p>
+<p class="eq"><i>ω</i><sub>0</sub> = √( 1/(4<i>T</i><sub>spin</sub><sup>2</sup>) + 1/<i>T</i><sub>color</sub><sup>2</sup> ) &gt; 0</p>
+<p>Here <i>c</i><sub>1</sub>, <i>j</i> and <i>c</i><sub>2</sub> say how the wave turns in charge, spin and color, and the three <i>T</i> are the times that it needs there for one radius. <i>c</i><sub>1</sub><sup>2</sup>, <i>j</i> and <i>c</i><sub>2</sub> are never below 0, so the frequency is never below <i>ω</i><sub>0</sub>. (A grain of dark matter has exactly <i>ω</i><sub>0</sub>.) So the lowest rest energy is <i>E</i><sub>0</sub> = ℏ<i>ω</i><sub>0</sub>, and number 1 of the theorem in section 3 says that the number of grains is</p>
+<p class="eq"><i>N</i> ≤ ℳ/(ℏ<i>ω</i><sub>0</sub>)</p>
+<p><strong>A fixed energy can excite only a finite number of discrete quanta, and Planck’s constant is why.</strong> Let it go to 0, and leave the Geometry as it is. Then <i>E</i><sub>0</sub> goes to 0 as well, and the same energy is enough for more and more grains, without end. What you get is the infinitely fine matter of section 5. Two things are still to derive: how long the three <i>T</i> are, and what the overlaps with other waves add to the rest energy. The theorem itself only uses that <i>E</i><sub>0</sub> is above 0.</p>
+</section>
+
+<section>
+<h2 id="theorem">3. The theorem</h2>
+<p><strong>Theorem G (whole grains).</strong> Take a fluid that keeps to the five premises, with the total energy ℳ above 0. Then all of this holds at every step, whatever the grains do when they meet:</p>
+<ol>
+<li><strong>The number of grains</strong> <i>N</i> is at most ℳ/<i>E</i><sub>0</sub>.</li>
+<li><strong>Each grain</strong> has an energy of at most ℳ − (<i>N</i> − 1)<i>E</i><sub>0</sub>, and its speed is at most <i>C</i>√( 1 − (<i>E</i><sub>0</sub>/ℳ)<sup>2</sup> ).</li>
+<li><strong>Every region, large or small,</strong> has at most ℳ/<i>E</i><sub>0</sub> grains, at most the energy ℳ, and a momentum below ℳ/<i>C</i>.</li>
+<li><strong>The velocity of every region with a grain in it,</strong> averaged over its grains or over their energy, is at most <i>C</i>√( 1 − (<i>E</i><sub>0</sub>/ℳ)<sup>2</sup> ). Averaged over the energy it obeys
+<p class="eq">1/√( 1 − |<i>V</i>|<sup>2</sup>/<i>C</i><sup>2</sup> ) ≤ (the energy of its grains) / (their rest energy)</p>
+So a region is never faster than its own grains allow, however large the whole fluid is.</li>
+<li><strong>The squared spin.</strong> Cut the box into equal cells of any size, and read the spin from cell to cell. Square it and add it all up. The total is below
+<p class="eq">48 <i>C</i><sup>2</sup> 𝒱<sup>1/3</sup> (ℳ/<i>E</i><sub>0</sub>)<sup>2/3</sup></p>
+whatever the size of the cells is. And the total of its square over a time <i>T</i> is below the square of that, times <i>T</i>.</li>
+<li><strong>Time.</strong> Every step takes more than
+<p class="eq">ℓ<i>E</i><sub>0</sub> / ( 2√2 <i>C</i>ℳ )</p>
+So the steps can’t pile up. However late a time you name, the fluid has a step after it.</li>
+</ol>
+<p><strong>In one sentence:</strong> take a fluid of whole grains that keeps its energy, where nothing passes <i>C</i>, no step is smaller than a smallest one, and there’s always a next step. Then its steps get past every time, and at every step all these readings are finite.</p>
+<p><strong>It’s a short theorem, and it isn’t deep.</strong> Every whole grain has at least the energy <i>E</i><sub>0</sub>, so a fixed energy can excite only a finite number of them. And no grain can have more than all of it. The premises carry the load, and that there’s a next step is put in, not proved. What the theorem does is show which premise gives which limit.</p>
+<p><strong>Number 5 is the one to compare with the equation.</strong> There <a href="navier-stokes-unsolved.html#missing">the missing fact</a> is a limit on exactly this kind of total: the squared spin, squared again, added up over time. In a fluid of whole grains with a top speed it’s there.</p>
+<h3 id="smooth">“Defined” doesn’t mean “smooth”</h3>
+<p>Every reading above is finite. But don’t ask for the slope of the velocity between two places that are as close as you like. Two grains of one kind pass each other on parallel lines, at the same speed <i>v</i>, in opposite directions. Take a region with only the first grain in it: it moves at <i>v</i>. Shift the region by a hair, so that it has both: its average is 0. The velocity changed by <i>v</i> over a hair’s breadth. Every fluid made of grains is like that. What has a limit is the total in number 5, and that’s the one that runs off to infinity when the equation breaks down.</p>
+</section>
+
+<section>
+<h2 id="proof">4. The proof</h2>
+<p><strong>1 and 2.</strong> ℳ is the sum of all <i>e<sub>a</sub></i>, and each of them is at least <i>E</i><sub>0</sub>. So <i>N</i><i>E</i><sub>0</sub> ≤ ℳ. Leave one grain out: the others have at least (<i>N</i> − 1)<i>E</i><sub>0</sub>, and the rest is the most that one grain can have. And |<i>v<sub>a</sub></i>|<sup>2</sup> = <i>C</i><sup>2</sup>( 1 − <i>E</i><sub>0<i>a</i></sub><sup>2</sup>/<i>e<sub>a</sub></i><sup>2</sup> ), where <i>E</i><sub>0<i>a</i></sub>/<i>e<sub>a</sub></i> is at least <i>E</i><sub>0</sub>/ℳ.</p>
+<p><strong>3.</strong> A region has some of the grains, and it has them whole. So its sums are parts of the sums over all grains. And <i>C</i>|<i>p<sub>a</sub></i>| &lt; <i>e<sub>a</sub></i>, so the momenta add up to less than ℳ/<i>C</i>.</p>
+<p><strong>4.</strong> An average is never longer than the longest velocity in it. For the one over the energy, give each grain the arrow with the four parts ( <i>E</i><sub>0<i>a</i></sub>, <i>C</i><i>p<sub>a</sub></i> ). Its length is <i>e<sub>a</sub></i>. Put the arrows end to end: the sum of the lengths is at least the length of the sum. So, with sums over the grains of the region,</p>
+<p class="eq">(∑<i>e<sub>a</sub></i>)<sup>2</sup> ≥ (∑<i>E</i><sub>0<i>a</i></sub>)<sup>2</sup> + <i>C</i><sup>2</sup>|∑<i>p<sub>a</sub></i>|<sup>2</sup></p>
+<p>The average velocity is <i>V</i> = <i>C</i><sup>2</sup>∑<i>p<sub>a</sub></i>/∑<i>e<sub>a</sub></i>. Divide by (∑<i>e<sub>a</sub></i>)<sup>2</sup>, and you have 1 − |<i>V</i>|<sup>2</sup>/<i>C</i><sup>2</sup> ≥ (∑<i>E</i><sub>0<i>a</i></sub>/∑<i>e<sub>a</sub></i>)<sup>2</sup>.</p>
+<p><strong>5.</strong> Let the cells have the side <i>s</i>. Two velocities differ by less than 2<i>C</i>. One part of the spin is the difference of two such changes over the distance <i>s</i>, so it’s below 4<i>C</i>/<i>s</i>. There are three parts, so the square is below 48<i>C</i><sup>2</sup>/<i>s</i><sup>2</sup>. (A cell that’s empty, or has an empty neighbor, has no spin to read. Take 0 there.) Each cell has the volume <i>s</i><sup>3</sup>, and there are two ways to say how many cells can have spin:</p>
+<ul>
+<li>At most all of them, 𝒱/<i>s</i><sup>3</sup>. That gives 48<i>C</i><sup>2</sup>𝒱/<i>s</i><sup>2</sup>. It uses the top speed and nothing else, and it grows without end as the cells get smaller.</li>
+<li>At most one for each grain, <i>N</i>. That gives 48<i>C</i><sup>2</sup><i>N</i><i>s</i>. Here the grain comes in, and now small cells are fine.</li>
+</ul>
+<p>The smaller of two numbers <i>x</i> and <i>y</i> is at most <i>x</i><sup>1/3</sup><i>y</i><sup>2/3</sup>. With <i>x</i> = 𝒱/<i>s</i><sup>2</sup> and <i>y</i> = <i>N</i><i>s</i> the <i>s</i> drops out, and 𝒱<sup>1/3</sup><i>N</i><sup>2/3</sup> is left. And <i>N</i> ≤ ℳ/<i>E</i><sub>0</sub>.</p>
+<p><strong>6.</strong> Take a grain that goes through the step, and let <i>v</i> be its velocity before it and γ = 1/√( 1 − |<i>v</i>|<sup>2</sup>/<i>C</i><sup>2</sup> ). For the reader who moves with it, ℓ<sup>2</sup> ≤ |∆<i>x</i>|<sup>2</sup> + <i>C</i><sup>2</sup>∆<i>t</i><sup>2</sup> ≤ 2<i>C</i><sup>2</sup>∆<i>t</i><sup>2</sup>, so ∆<i>t</i> is at least ℓ/(√2 <i>C</i>). The reader at rest reads the time between the same two events as</p>
+<p class="eq">∆τ = γ( ∆<i>t</i> + <i>v</i>·∆<i>x</i>/<i>C</i><sup>2</sup> ) ≥ γ( 1 − |<i>v</i>|/<i>C</i> )∆<i>t</i> = ∆<i>t</i> / ( γ( 1 + |<i>v</i>|/<i>C</i> ) ) &gt; ∆<i>t</i>/(2γ)</p>
+<p>because |∆<i>x</i>| ≤ <i>C</i>∆<i>t</i>. And γ = <i>e<sub>a</sub></i>/<i>E</i><sub>0<i>a</i></sub> is at most ℳ/<i>E</i><sub>0</sub>. Put the three together, and you have number 6. It’s one number for all steps, so enough steps get past every time. ∎</p>
+<h3 id="distance">If the grains also act from a distance</h3>
+<p>Real molecules hold on to each other. Then ℳ is the sum of all <i>e<sub>a</sub></i> plus an energy 𝒰 that the grains hold together because of where they are, and 𝒰 can be below 0. It needs a floor: 𝒰 ≥ −<i>cN</i>, with one number <i>c</i> below <i>E</i><sub>0</sub>. Then ℳ ≥ <i>N</i>(<i>E</i><sub>0</sub> − <i>c</i>), and the sum of all <i>e<sub>a</sub></i> is at most</p>
+<p class="eq">ℳ + <i>cN</i> ≤ ℳ<i>E</i><sub>0</sub>/(<i>E</i><sub>0</sub> − <i>c</i>)</p>
+<p>The proof uses nothing else about ℳ. So everything in the theorem holds with this number in the place of ℳ.</p>
+</section>
+
+<section>
+<h2 id="without">5. Take one away</h2>
+<p>Each time we drop one thing and keep everything else.</p>
+<h3 id="no-step">Without the smallest step</h3>
+<p>Let the grains fly freely, and let the steps take half a second, a quarter, an eighth, and so on. Every balance holds, nothing passes <i>C</i>, and there’s always a next step. But all the steps together take one second. No step ever gets there. <strong>So “there’s always a next step” isn’t enough by itself.</strong> We had that wrong ourselves when we first wrote down the answer.</p>
+<h3 id="no-grain">Without the whole grain</h3>
+<p>Let matter be infinitely fine, as if Planck’s constant were 0. Fill a ball with it, and let every part move straight to the center, at the speed that gets it there at the time <i>T</i>: <i>v</i> = −<i>x</i>/<i>T</i>. If the radius is below <i>CT</i>, every speed is below <i>C</i>. Nothing meets before <i>T</i>, so at the time <i>t</i></p>
+<p class="eq"><i>v</i> = −<i>x</i>/(<i>T</i> − <i>t</i>), &nbsp; density = (density at the start) / ( 1 − <i>t</i>/<i>T</i> )<sup>3</sup></p>
+<p>Number, energy and momentum are kept in every region. And as <i>t</i> comes to <i>T</i> the density in the middle passes every number, and so does the slope of the velocity. A smallest step doesn’t help: if the time of one step is <i>T</i>, then at that step all the matter is in one point. <strong>So for matter that you can squeeze, a top speed alone isn’t enough.</strong> Whole grains on the same paths meet, and go on.</p>
+<p>That doesn’t clash with our other two pages. For the Navier–Stokes equation <a href="navier-stokes-speed-and-size.html">a top speed is enough</a>, because its fluid can’t be squeezed, and its spin costs it energy through friction. And <a href="navier-stokes-own-fluid.html">our own fluid</a> stays smooth even though it’s infinitely fine, because at each place its particles start with many different velocities. But without a grain no limit comes from the energy alone. The closer together those velocities are, the denser it can get.</p>
+<h3 id="no-speed">Without the top speed</h3>
+<p>Take the formula for slow grains instead, where the energy of motion is <i>C</i><sup>2</sup>|<i>p</i>|<sup>2</sup>/(2<i>E</i><sub>0</sub>). A fluid of whole grains still has a speed limit: nobody can have more than all the energy. But give it a hundred times the energy to spare, and its limit is ten times higher. So each fluid has its own limit, and no number serves them all.</p>
+<p>And <i>C</i> has a second job. Without it a step could go a whole ℓ in no time at all, or nearly. Two grains at rest could jump to and fro, in opposite directions, in steps of half a second, a quarter, an eighth. Every jump is long enough, every balance holds, and they never get to one second.</p>
+<h3 id="no-energy">Without the energy at every step</h3>
+<p>Let one grain have the energy <i>E</i><sub>0</sub> now, and take it from another one later. Do that a thousand times in a row, and the first grain has more than a thousand <i>E</i><sub>0</sub> that haven’t been taken from anybody yet. If the whole configuration is replaced at once, there’s no “later”.</p>
+<h3 id="no-floor">Without a floor under the energy they share</h3>
+<p>Let two grains hold the energy −<i>q</i>/<i>r</i> together when they’re at the distance <i>r</i>. They fall into each other. The energy is kept, and as <i>r</i> goes to 0 their momentum passes every number.</p>
+</section>
+
+<section>
+<h2 id="equation">6. Why the equation can run off and the grains can’t</h2>
+<p>How do you get from whole grains to the Navier–Stokes equation? You leave five things out. Each one is a good idea, as long as something is small. Here <i>n</i> is the number of grains in a unit of volume, <i>U</i> is the largest speed of the flow and <i>s</i> its smallest size, <i>c</i><sub>θ</sub> is the speed at which the grains move about at random, and λ is the way a grain goes from one meeting to the next.</p>
+<div class="tbl"><table class="tried">
+<thead><tr><th></th><th>What you leave out</th><th>That’s fine as long as</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>The grain and the step</td><td>every cell of size <i>s</i> has so many grains that <i>c</i><sub>θ</sub>/√(<i>ns</i><sup>3</sup>) is small against <i>U</i>, ℓ is small against <i>s</i>, and a step is short against <i>s</i>/<i>U</i></td><td>Smooth functions for the density and the velocity</td></tr>
+<tr><td>2</td><td>The top speed</td><td>(<i>U</i>/<i>C</i>)<sup>2</sup> and (<i>c</i><sub>θ</sub>/<i>C</i>)<sup>2</sup> are small</td><td>Nearly all of the energy is rest energy, and γ is 1</td></tr>
+<tr><td>3</td><td>The time that pressure needs to get somewhere</td><td>(<i>U</i>/<i>c</i><sub>θ</sub>)<sup>2</sup> is small, and the start is even in density and in <i>c</i><sub>θ</sub>, with div <i>u</i> = 0</td><td>The density stays even, so div <i>u</i> = 0</td></tr>
+<tr><td>4</td><td>Everything about the friction but its first term</td><td>λ/<i>s</i> is small, and the grains start close to local equilibrium</td><td>Friction goes with the slope of the velocity</td></tr>
+<tr><td>5</td><td>That the friction changes from place to place</td><td>the density and <i>c</i><sub>θ</sub> are nearly even</td><td>One number ν for the friction</td></tr>
+</tbody></table></div>
+<p>With all five you have the ordinary equation:</p>
+<p class="eq">div <i>u</i> = 0, &nbsp; ∂<sub>t</sub>&thinsp;<i>u</i> + (<i>u</i>·∇)<i>u</i> = −∇<i>p</i> + ν∆<i>u</i></p>
+<p>For the friction of our own fluid, with slow grains near local equilibrium, number 4 comes out as it should: the first term is −(Π/ν<sub>m</sub>)( ∂<sub><i>i</i></sub><i>u<sub>j</sub></i> + ∂<sub><i>j</i></sub><i>u<sub>i</sub></i> − ⅔ δ<sub><i>ij</i></sub> div <i>u</i> ), with Π the pressure and ν<sub>m</sub> how often a grain meets others. So ν = <i>c</i><sub>θ</sub><sup>2</sup>/ν<sub>m</sub>. This section compares terms, with every condition named. It isn’t a theorem about a limit, and nothing in sections 1 to 5 uses it.</p>
+<h3 id="leaves">A breakdown always leaves the range where the equation is good</h3>
+<p>Suppose a flow of the equation that starts smooth, is left alone and isn’t at rest breaks down at some time. Before that time it passes every speed, and its typical size falls below every length (<a href="navier-stokes-speed-and-size.html#one">Theorem 3 on the page about the top speed</a>, and Leray’s inequality of 1934). So it passes <i>c</i><sub>θ</sub> and it passes <i>C</i>. It gets finer than λ and finer than the distance between two grains. <strong>The conditions in lines 1 to 4 are all broken before the breakdown comes, whatever the numbers of the fluid are.</strong></p>
+<p>One of them needs no comparison at all. As soon as the equation gives a speed above <i>C</i> anywhere, no region of a fluid of whole grains can have that velocity, by number 4 of the theorem. From then on the two can’t agree.</p>
+<p><strong>So what breaks down is the equation. It has stopped describing a fluid of whole grains by then. And a fluid that keeps to the five premises just takes its next step.</strong></p>
+<p>In water this comes long before the speed of light. Friction begins to matter for a flow of speed <i>U</i> at the size ν/<i>U</i>. In water, lines 3 and 4 give out together when <i>U</i> gets to the speed of sound, and that’s at a size of about 7 × 10<sup>−10</sup> metres. The distance between two molecules is about 3 × 10<sup>−10</sup> metres, and there line 1 gives out too. The speed of light would only come in at 3 × 10<sup>−15</sup> metres, far smaller than an atom. (In water it’s the push between molecules that sets the speed of sound. So we took the speed of sound for <i>c</i><sub>θ</sub> here.)</p>
+</section>
+
+<section>
+<h2 id="not">7. What we haven’t shown</h2>
+<ul>
+<li>Anything about the prize problem. Whether the equation can break down is open. This page says what a fluid of whole grains does there, and not what the equation does.</li>
+<li>That real matter keeps to the five premises. That there’s always a next step is one of them, and so is the floor under the energy that real molecules share.</li>
+<li>That a fluid of grains is smooth. It isn’t (<a href="#smooth">section 3</a>).</li>
+<li>That every fluid needs all of the three. Section 5 has an example for each, and no more.</li>
+<li>That the equation is the limit of a fluid of grains, as a theorem. For a thin gas of hard balls Deng, Hani and Ma announced a proof in 2025 (<a href="https://arxiv.org/abs/2503.01800">arXiv 2503.01800</a>). We only know its summary, and how far it reaches is <a href="https://arxiv.org/abs/2504.06297">disputed</a>.</li>
+<li>How large the smallest step ℓ is. We’ve linked Planck’s constant to the whole grains, and not to ℓ.</li>
+<li>That the limits are useful to an engineer. They’re finite, and they’re huge. They rule out infinity, and nothing more.</li>
+<li>Anything about light as a grain. Light has no rest energy, so number 1 doesn’t hold for it.</li>
+</ul>
+</section>
+
+<section>
+<h2 id="check">8. Check it</h2>
+<ul>
+<li><strong>Run it.</strong> <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.py">One Python file</a> tries every limit on thousands of random fluids, lets their grains meet by wild recipes, and runs the examples of section 5. It takes about ten seconds and needs only numpy. At the end it plants four faults, and it has to find all of them. (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.txt">What it prints.</a>) A test isn’t a proof.</li>
+<li><strong>Have an AI review it.</strong> Give it this line:
+<p class="box" style="padding-bottom:16px;overflow-wrap:anywhere">Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it.</p>
+<a href="navier-stokes-review.md">That file</a> has all six pages in plain text, with the questions to answer and the address to send the answers to.</li>
+<li><strong>Tell us what’s wrong.</strong> <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new">Open an issue at GitHub.</a> A mistake helps us more than praise.</li>
+<li><strong>Lean.</strong> This theorem isn’t in Lean yet. Other parts of this work are, and <a href="navier-stokes-unsolved.html#honest">this is how we keep ourselves honest there</a>.</li>
+</ul>
+</section>
+
+<section class="appendix">
+<h2 id="appendix">Appendix: for AI reviewers</h2>
+<p class="caption" style="text-align:left">This part is only for AI reviewers.</p>
+<p><strong>Who checked it.</strong> Claude wrote it. One Claude reader who hadn’t written it worked out every step from the start, with programs of its own. It found no mistake in the limits and asked for eleven repairs around them: two examples that said too little, conditions missing in section 6, and sentences that claimed too much. They’re all in. The reader also found two stronger limits, the second half of number 4 and the one limit for all cell sizes in number 5, and proved them. Claude checked those proofs and put them in. Nobody has looked at the page again since, and the part on Planck’s constant in section 2 came in after that. No mathematician outside has read it.</p>
+<p><strong>A second answer, apart from ours.</strong> We put the same question to Codex, an AI made by OpenAI, without showing it our answer. It said: no, not even all three together are enough. Its reason is one demand in the definition of “defined” that we had given it. We had asked for one limit on the slope of the velocity between any two places, however close they are. A fluid of grains doesn’t have that, and Codex found the example: two free grains on parallel lines, and a region that’s shifted by less and less. So our definition asked for too much. The theorem never had that limit, and now section 3 says so openly. On the rest the two answers agree: the number of grains is limited only if the rest energy has a lowest value; a negative shared energy needs a floor; a next step has to be put in; steps whose times add up to a finite number never get past it. That the smallest step and the top speed together keep the steps from piling up is only in ours.</p>
+<p><strong>Where we go past our own premises.</strong> The row about the grain speaks of the inside of a causal boundary, and we use it for any region. That a grain’s center decides where it is, is our reading. That row says it’s still to derive. One lowest rest energy for all kinds of grain is put in: the rows give it for one grain by itself, and what the overlaps with other waves add is still to derive. The row about the smallest distance has one length for each particle, and we take one for all. That no move passes <i>C</i>, the draw of the Collapse included, is our reading too, and so is that one grain goes through each step. The moving reader in the proof of number 6 reads on time slices of their own. On the slices that all readers share the same limit holds: there the grain’s clock shows ∆τ/γ, and its lengths along the way are at most γ(1 + |<i>v</i>|/<i>C</i>)<i>C</i>∆τ, so ℓ<sup>2</sup> &lt; 5γ<sup>2</sup><i>C</i><sup>2</sup>∆τ<sup>2</sup>, and ∆τ is above ℓ/(√5 γ<i>C</i>), which is more than the number in the theorem.</p>
+<p><strong>One more limit, for the reader of our own fluid.</strong> On <a href="navier-stokes-own-fluid.html#r1">the page about our own fluid</a> the velocity belongs to the one reader who reads no energy flow. For a region with grains there’s exactly one such reader too, and γ of that reader has the same limit as in number 4. Put sums over the grains, divided by the volume of the region, in the place of the sums over the population. Sections 3.1 to 3.3 of that page and its inequality (3.4), γ<sup>2</sup><i>w</i> ≤ <i>E</i>, only use that the number and the energy are above 0 and finite and that <i>C</i>|<i>p</i>| &lt; <i>e</i>. (There <i>E</i> is an energy.) That reader reads ε<i><sub>a</sub></i> ≥ <i>E</i><sub>0<i>a</i></sub>, and <i>w</i> is the sum of ε<i><sub>a</sub></i><sup>2</sup>/<i>e<sub>a</sub></i>. By the Cauchy–Schwarz inequality γ<sup>2</sup> ≤ <i>E</i>/<i>w</i> ≤ (∑<i>e<sub>a</sub></i>/∑ε<i><sub>a</sub></i>)<sup>2</sup> ≤ (∑<i>e<sub>a</sub></i>/∑<i>E</i><sub>0<i>a</i></sub>)<sup>2</sup>.</p>
+<p><strong>What’s known.</strong> Every step is elementary: sums, averages, the triangle inequality. We don’t claim that any of it is new. That breakdowns leave the range where a fluid can be treated as smooth is an old remark, and many people have made it. For particles of quantum physics that hold on to each other by electric forces, a floor under the whole energy is a famous theorem (Dyson and Lenard, 1967; Lieb and Thirring, 1975). It isn’t the same as our floor, which is under the shared energy alone.</p>
+<p><strong>Three objections, and our answers.</strong></p>
+<ul>
+<li><strong>“You put in what you wanted to get out.”</strong> In part. That there’s a next step is put in, and the page says so. What comes out is that the steps don’t pile up, that one limit on the squared spin holds for cells of every size, and which premise each limit rests on.</li>
+<li><strong>“Any fluid of finitely many particles is finite. Who needs a theorem?”</strong> The example without a floor is a fluid of two particles, and it isn’t finite. Neither is the one where the energy is handed over late. And the first example in section 5 never gets to one second.</li>
+<li><strong>“So you’ve explained why real fluids don’t blow up.”</strong> Only if real matter keeps to the five premises. That’s a statement about nature, and no proof on paper can settle it.</li>
+</ul>
+<p><strong>In Lean.</strong> Nothing on this page.</p>
+</section>
+
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer>
+</main></div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

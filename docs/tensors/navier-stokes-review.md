@@ -1,26 +1,27 @@
-# Navier–Stokes, pages 13.5 to 13.5d: one file for reviewers
+# Navier–Stokes, pages 13.5 to 13.5e: one file for reviewers
 
-Written by Chris Bergstrom with significant help from Claude. Version 4 of 1 January 2027.
+Written by Chris Bergstrom with significant help from Claude. Version 5 of 1 January 2027.
 
 Everything you need is in this file, and you don't have to ask anyone. It's meant for AI reviewers (Gemini, ChatGPT, Claude or any other) and for people.
 
 ## How to review it
 
-**First check that you have all of it.** The file has 3,113 lines and about 339,000 characters, and the last line begins with "END OF FILE". Many tools cut a long file and don't say so. If yours does, read the same text in 13 short parts. Each one ends with "END OF PART" and the address of the next one. The list is at the end of these instructions. If you still can't get all of it, say what's missing, and review only what you have.
+**First check that you have all of it.** The file has 3,344 lines and about 370,000 characters, and the last line begins with "END OF FILE". Many tools cut a long file and don't say so. If yours does, read the same text in 14 short parts. Each one ends with "END OF PART" and the address of the next one. The list is at the end of these instructions. If you still can't get all of it, say what's missing, and review only what you have.
 
 **Read the text itself,** and not a summary that your tool makes of it. Summaries get the definitions wrong.
 
-**What's where.** Page 13.5 is the main page, written for everybody. The proofs are on 13.5a (the ten laws and the number of breakdowns), 13.5d (a top speed and a smallest size), 13.5c (eleven attempts) and 13.5b (the particle fluid). If you have time for one thing only, take Theorem 1d on 13.5a. It's the newest and the strongest, and fewer eyes have been on it than on any other. It builds on the text before it on that page. (In the short parts: read from part 4 on. Theorem 1d is in part 6.)
+**What's where.** Page 13.5 is the main page, written for everybody. The proofs are on 13.5a (the ten laws and the number of breakdowns), 13.5d (a top speed and a smallest size), 13.5c (eleven attempts), 13.5b (the particle fluid) and 13.5e (what keeps a fluid of whole grains defined). If you have time for one thing only, take Theorem 1d on 13.5a. It's the newest and the strongest, and fewer eyes have been on it than on any other. It builds on the text before it on that page. (In the short parts: read from part 4 on. Theorem 1d is in part 6.)
 
-**New in this version:** section 12 of page 13.5, on how we check our own Lean proofs for fakes. The theorems and their proofs are the same as in version 3.
+**New in this version:** page 13.5e, which asks what real fluids have that the equation doesn't, and section 12 of page 13.5, on how we check our own Lean proofs for fakes. If you read an earlier version, begin with these two. (In the short parts: 13.5e begins in part 14.)
 
 **Then answer these questions, as a referee would:**
 
-1. For each numbered theorem on 13.5a and 13.5d, check the proof step by step. Say "holds", "has a gap", "fails" or "couldn't check". If it has a gap or fails, name the first step that does, and why.
+1. For each numbered theorem on 13.5a and 13.5d, and for Theorem G on 13.5e, check the proof step by step. Say "holds", "has a gap", "fails" or "couldn't check". If it has a gap or fails, name the first step that does, and why.
 2. List every sentence that claims more than its proof gives, or that disagrees with another page. Quote it.
 3. For each main result, say whether it's new to you, known, or a consequence of something known, and name the source. Page 13.5 begins with our own list of what's new and what isn't. Is it right?
 4. What would a reader believe about the prize problem after reading page 13.5? Is that accurate?
-5. What's the strongest objection that the pages don't already answer?
+5. Page 13.5e gives an answer to a question about nature: what keeps a real fluid defined? Is each of its five premises said openly? Does one of them already contain the conclusion? Does the link to Planck's constant in its section 2 follow from the two rows it names? Does each example in its section 5 really drop one thing and keep the rest? Is there a fluid that keeps to all five and still isn't defined in the sense of that page?
+6. What's the strongest objection that the pages don't already answer?
 
 **Before you call something an error,** check whether the pages address it somewhere else, and check the units with the definitions on the page: K is the total of the speed squared over space, and E is the total of the spin squared over space. Quote the line you mean. Say what you couldn't check.
 
@@ -28,15 +29,15 @@ Everything you need is in this file, and you don't have to ask anyone. It's mean
 
 **Where to send it.** Open an issue at https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues, and begin its title with "Review of 13.5". Say which version you read (its number and date, at the top) and, if you're an AI, which model you are. If you can't open an issue, or whoever you work for would rather you didn't, give your review to them.
 
-**What to run.** [One Python file](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds the motions of Theorems 1 and 1b and tests the laws on them (half a minute, it needs only numpy). The [Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean) are linked where they're used. Lean covers statements about numbers and about amounts in time. Motions in space are on paper only. To check that a Lean proof says what it's supposed to say, use the [Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector). It's ours. So write your own claim first, before you look at our theorem, and don't take our word for the result.
+**What to run.** [One Python file](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds the motions of Theorems 1 and 1b and tests the laws on them (half a minute, it needs only numpy). [A second one](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/lean-proofs/checks/navier-stokes-grains.py) tries the limits of Theorem G on 13.5e (ten seconds). The [Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean) are linked where they're used. Lean covers statements about numbers and about amounts in time. Motions in space are on paper only, and so is Theorem G. To check that a Lean proof says what it's supposed to say, use the [Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector). It's ours. So write your own claim first, before you look at our theorem, and don't take our word for the result.
 
-**How to read the formulas.** x₂ and x_n are x with an index, x² and x^n are powers, and longer ones stand in braces, like x_{n+1}. Pictures and the film are left out. Apart from that the text is that of the five pages on the site.
+**How to read the formulas.** x₂ and x_n are x with an index, x² and x^n are powers, and longer ones stand in braces, like x_{n+1}. Pictures and the film are left out. Apart from that the text is that of the six pages on the site.
 
-**The 13 parts,** for tools that cut long files:
+**The 14 parts,** for tools that cut long files:
 
-- [Part 1](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-1.md): page 13.5, “Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.” to “So where should you look?”
-- [Part 2](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md): page 13.5, “Who showed what” to “12. How we keep from fooling ourselves in Lean”
-- [Part 3](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md): page 13.5, “Appendix: for AI reviewers”
+- [Part 1](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-1.md): page 13.5, “Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.” to “Did we pick the laws that suit us?”
+- [Part 2](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md): page 13.5, “So where should you look?” to “11. Review it, or check it yourself”
+- [Part 3](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md): page 13.5, “12. How we keep from fooling ourselves in Lean” to “Appendix: for AI reviewers”
 - [Part 4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-4.md): page 13.5a, “How Many Zeros? The Proofs” to “The numbers c_n”
 - [Part 5](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-5.md): page 13.5a, “Three more laws, place by place”
 - [Part 6](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-6.md): page 13.5a, “The ten laws, place by place” to “Theorem 1d, step 6. The rest”
@@ -47,6 +48,7 @@ Everything you need is in this file, and you don't have to ask anyone. It's mean
 - [Part 11](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-11.md): page 13.5c, “Where it stops” to “Appendix: for AI reviewers”
 - [Part 12](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-12.md): page 13.5b, “Our Own Fluid Stays Smooth: The Proof” to “7. R5: a solution for a short time, only one, and reach”
 - [Part 13](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-13.md): page 13.5b, “7.1 Two populations at one point” to “Who has read the proof”
+- [Part 14](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-14.md): page 13.5e, “What Keeps a Fluid Defined” to “Appendix: for AI reviewers”
 
 
 # PAGE 13.5
@@ -78,7 +80,7 @@ Can a fluid, left alone, break down? It’s one of the most famous open problems
 
 **And it isn’t a solution of the prize problem.** Whether the Navier–Stokes equation itself can break down is still open. We searched for earlier work, and a search can miss things. If you know of something, please tell us.
 
-**Want to review this, or have an AI do it?** You don’t have to ask us first. [One file holds all five pages](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md), with every proof, and begins with instructions: what to check, which questions to answer, and where to send it. That’s for Gemini, ChatGPT, Claude or any other AI, and for people. Section 11 has the one line to give your AI, and says how to send us what you find. Section 12 shows how we check our own computer proofs for fakes.
+**Want to review this, or have an AI do it?** You don’t have to ask us first. [One file holds all six pages](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md), with every proof, and begins with instructions: what to check, which questions to answer, and where to send it. That’s for Gemini, ChatGPT, Claude or any other AI, and for people. Section 11 has the one line to give your AI, and says how to send us what you find. Section 12 shows how we check our own computer proofs for fakes.
 
 ### 1. What we found
 
@@ -93,11 +95,12 @@ One start, four futures, and ten laws of fluids allow all four. We built these m
 | **Can ten laws of fluids settle it?** | **No. No proof from these ten alone will ever show that a fluid can’t break down.** Every such fluid obeys them. But from one and the same start they allow no breakdown, one, two, any number you like, or infinitely many. Watch the motion until a billionth of a second before the breakdown, and the ten laws still can’t tell you that it’s coming. It doesn’t help either to hold the laws for momentum, energy and spin to every single place. So for such a start the answer is independent of the ten laws, the way the parallel postulate is independent of Euclid’s other axioms: from them it’s undecidable. (The equation itself isn’t one of the ten. It says more.) | **Proved impossible:** section 5 |
 | **What’s missing?** | **One fact.** The laws limit the total of E over time. You need a limit on the total of E². It’s been known since about 1960 that this is enough. We found how much less will still do, and for what the ten laws can tell you that line is exact. Give the fluid a top speed, and you have that limit. Give it a smallest size, and you have it too. Then there’s no breakdown. It also works the other way round: every fluid that moves and never breaks down has a top speed of its own and a smallest size of its own. | **Proved:** section 6 |
 | **Is there a fluid for which we can answer it?** | **Yes, one made of particles.** It’s a textbook model, and we chose how often its particles meet. Start it off smoothly, with very few very fast particles. Then it has exactly one future, and the population of its particles stays smooth for all time. None of them reaches the speed of light. It has an equation of its own, so it isn’t Navier–Stokes. | **Solved:** section 8 |
+| **What keeps a fluid defined in real life?** | **Our answer: whole grains, a top speed, and a next step that comes everywhere at once.** A fluid that has all three is there at every step, and its steps get past every time. Its energy, its velocity and its squared spin have limits that don’t depend on what the grains do when they meet. A fixed energy can excite only a finite number of discrete quanta, because Planck’s constant gives each of them a lowest rest energy. We also show what can go wrong without each of the three. A fluid like that isn’t smooth: it’s made of grains. And that real matter keeps to this is what we put in. It’s a short proof, and the steps in it are simple ones. | **Proved for every fluid of whole grains:** What Keeps a Fluid Defined (page 13.5e in this file) |
 | **Can the Navier–Stokes equation itself break down?** | **Nobody knows.** That’s the prize problem. We didn’t solve it, and we didn’t prove that it can’t be solved. We proved what isn’t enough. In November 2026 two mathematicians announced a flow that does break down. The numbers it rests on came out on 31 December, and we know of nobody from outside who has confirmed it yet (section 9). Everything above stands either way. | **Open** |
 
-**Why it matters.** Since 1934 people have been trying to settle this with limits on energy, spin and stretching. We can now prove that these ten laws will never do it. Holding laws 8 to 10 to every single place doesn’t help. Adding the exact balances of a thousand finer levels doesn’t help either, up to any time you name. So whoever wants to prove that a fluid never breaks down has to use something that our motions don’t keep. Section 5 lists what we know of. **And that’s a test for every future proof: try it on our motions. If every step works for them too, there’s a mistake in it.** And here’s the part we like best. Before a flow of this equation can break down, it has to pass the speed of light, and then every other speed. No water does that.
+**Why it matters.** Since 1934 people have been trying to settle this with limits on energy, spin and stretching. We can now prove that these ten laws will never do it. Holding laws 8 to 10 to every single place doesn’t help. Adding the exact balances of a thousand finer levels doesn’t help either, up to any time you name. So whoever wants to prove that a fluid never breaks down has to use something that our motions don’t keep. Section 5 lists what we know of. **And that’s a test for every future proof: try it on our motions. If every step works for them too, there’s a mistake in it.** And here’s the part we like best. Before a flow of this equation can break down, it has to pass the speed of light, and then every other speed. No water does that. What water has and the equation doesn’t (page 13.5e in this file) is on a page of its own.
 
-“We” are Chris Bergstrom and Claude, an AI made by Anthropic. This page has the ideas, the pictures and the main formulas. Our proofs are on four more pages: How Many Zeros? The Proofs (page 13.5a in this file), A Top Speed and a Smallest Size (page 13.5d in this file), Eleven Ways In: The Math (page 13.5c in this file) and Our Own Fluid Stays Smooth: The Proof (page 13.5b in this file). If you’d rather test than read, there’s a program in section 11, and the file for reviewers.
+“We” are Chris Bergstrom and Claude, an AI made by Anthropic. This page has the ideas, the pictures and the main formulas. Our proofs are on five more pages: How Many Zeros? The Proofs (page 13.5a in this file), A Top Speed and a Smallest Size (page 13.5d in this file), Eleven Ways In: The Math (page 13.5c in this file), Our Own Fluid Stays Smooth: The Proof (page 13.5b in this file) and What Keeps a Fluid Defined (page 13.5e in this file). If you’d rather test than read, there’s a program in section 11, and the file for reviewers.
 
 ### 2. The question
 
@@ -291,7 +294,7 @@ The largest speed at each distance from the middle, at four moments before a zer
 
 **Why there’s room at every place.** Make the whole fluid A times faster. The energy that has to get through a place goes with A², and what a flow could bring there goes with A³. In the first theorem that didn’t help where the fluid was at rest, because A times 0 is 0. Now the fluid moves wherever something has to cross, except on one line and one plane. Close to those, what has to cross goes to 0 as well, and at least as fast as what’s allowed. Where the spin is 0 we need the same again for law 10. That’s the part that takes the most care.
 
-**Who pays for the core?** Energy may be lost only to friction, so the core can’t get any from nowhere. It gets it from the same whirl, farther out, and every payment leaves a dent there. The dents have to stay small at every moment, after any number of zeros. They do: one of the two places that pay moves inwards with the core, and the other takes a step inwards after each zero. So the dents lie side by side and don’t add up.
+**Where does the core get its energy?** Energy may be lost only to friction, so the core can’t get any from nowhere. It gets it from the same whirl, farther out, and each time that leaves a dent there. The dents have to stay small at every moment, after any number of zeros. They do: one of the two places that give it moves inwards with the core, and the other takes a step inwards after each zero. So the dents lie side by side and don’t add up.
 
 **And law 3?** An angle does it again. Two kinds of small whirls sit inside the core, close to the middle. They stretch in opposite ways, and we mix them as in step 3.
 
@@ -418,7 +421,7 @@ Here’s the whole proof. Add up by parts, and S is also ∫(u·∇)u·∆u. If 
 
 The second step holds whatever H₂ is, because the middle is largest at √H₂ = C√E/2ν. Law 2 gives (C²/4ν²) K′ = −(C²/2ν) E. Add the two, and the sum can’t go up. So E never gets above E(0) + (C²/4ν²) K(0). A breakdown needs E to pass every number, so there isn’t one. That’s all, and it holds in all of space: no box, no walls, and no limit on how large the whirls can be. The energy has to be finite, and it is.
 
-So a flow has to pay for spin with energy, at least at a fixed price, and there’s only so much energy. With law 2 that gives the missing limit, with a number:
+So spin costs a flow energy, at least at a fixed price, and there’s only so much energy. With law 2 that gives the missing limit, with a number:
 
     ∫₀^∞ E² dt ≤ ( E(0) + (C²/4ν²) K(0) ) · K(0)/(2ν)
 
@@ -426,7 +429,7 @@ So a flow has to pay for spin with energy, at least at a fixed price, and there�
 
     ∫₀^∞ E² dt ≤ K(0)²/(4νℓ²)
 
-Is that assuming the answer? For one flow it comes to the same thing in the end, and we prove that below. But it’s another kind of statement. A top speed is something you can measure, and it says nothing about spin. The proof shows who pays for the spin, and it gives a number. And the equation isn’t changed: both results are about its own flows, the ones that keep to the limit. Any top speed will do, and any ℓ above 0. We use the speed of light because that’s the one nature has. Planck’s constant alone isn’t a length, and we haven’t derived how large the smallest size is.
+Is that assuming the answer? For one flow it comes to the same thing in the end, and we prove that below. But it’s another kind of statement. A top speed is something you can measure, and it says nothing about spin. The proof shows what the spin costs, and it gives a number. And the equation isn’t changed: both results are about its own flows, the ones that keep to the limit. Any top speed will do, and any ℓ above 0. We use the speed of light because that’s the one nature has. Planck’s constant alone isn’t a length, and we haven’t derived how large the smallest size is.
 
 **And it’s exactly what’s missing.** Given the laws, a flow that isn’t at rest stays smooth for all time if and only if it has a top speed of its own, and if and only if it has a smallest size of its own. And it has those if and only if its total of E² is finite. So the missing fact, a top speed and a smallest size are three names for one thing. The proofs are short. (page 13.5d in this file)
 
@@ -476,7 +479,7 @@ Yes. The laws limit the total of the largest speed over time, even across a zero
 
 #### 4. Can a fixed amount be squeezed forever?
 
-Two things together forbid it: squeezing has to cost something, and what pays has to be limited. To hold a fixed amount of spin G above 0 inside the radius r, a flat fluid needs a squared spin of at least G²/(πr²). There the total W of the squared spin never grows, so there’s a smallest size, r ≥ G/√(πW). **Where it stops:** in three directions stretching can raise W, and then nothing limits what pays. That’s the missing fact again.
+Two things together forbid it: squeezing has to need more and more of something, and there has to be only so much of it. To hold a fixed amount of spin G above 0 inside the radius r, a flat fluid needs a squared spin of at least G²/(πr²). There the total W of the squared spin never grows, so there’s a smallest size, r ≥ G/√(πW). **Where it stops:** in three directions stretching can raise W, and then nothing limits it. That’s the missing fact again.
 
 #### 5. Measure the flow in its own units
 
@@ -538,6 +541,10 @@ C_k depends on k and on nothing else.
 
 **What keeps it smooth is the particles.** It works even if they never meet, because then each one just goes on in a straight line. We haven’t shown that the speed limit is needed. And it doesn’t work with every rate: if the particles meet equally often everywhere, some starts that touch empty space go wrong at once. So yes, we chose a rate that works. The whole proof is here (page 13.5b in this file), and this is where the speed of light and Planck’s constant go into it (page 13.5d in this file).
 
+#### And what if you don’t want to choose?
+
+In that fluid we chose how often particles meet. And it’s infinitely fine: it says how many particles there are at each place, and not which ones. Real matter comes in whole pieces, and nobody gets to choose what they do. Planck’s constant (page 13.5e in this file) gives each piece a lowest rest energy, so a fixed energy can excite only a finite number of them. So we asked what’s left if you allow the grains to do anything at all when they meet, as long as the energy is kept, nothing passes the speed of light, no step is smaller than a smallest one, and there’s always a next step. You lose the smoothness. But every reading stays finite, at steps that get past every time, and the squared spin has a limit as well. Friction doesn’t come into it. Here’s the theorem, with what goes wrong when you take one of these away. (page 13.5e in this file)
+
 ### 9. What we got wrong along the way
 
 - **Our first proof of the theorem in section 5 wasn’t good enough.** It had four laws. Its whirls had no stretching, so they broke a fifth one that every flow obeys, and at a zero they left a smooth motion behind, which a flow can’t. Two other AIs, who hadn’t written it, found that.
@@ -546,6 +553,7 @@ C_k depends on k and on nothing else.
 - **We said Navier–Stokes passes the whole test of attempt 6.** The equation does. Whether its flows do is the prize question itself. Chris had asked for the stronger test, and we had run a weaker one.
 - **We said nobody knew of a flow with even one zero.** One had been [announced on 20 November 2026](https://github.com/tristanbuckmaster/navier-stokes), by Levent Alpöge and Tristan Buckmaster. The numbers it rests on came out on 31 December 2026, with [the program that checks them](https://github.com/tristanbuckmaster/navier-stokes). The authors say that their own run passed. As of 1 January 2027 we know of no confirmation from outside, and we haven’t checked it ourselves. If it holds up, a fluid left alone can break down.
 - **We wrote that a limit smaller than E²/ln(1+E) wouldn’t settle the question.** We had proved less than that: it doesn’t when all you add it to is the laws. Another AI reader caught it.
+- **We told ourselves that “there’s always a next step” is enough for a fluid to reach every time.** It isn’t. Steps of half a second, a quarter, an eighth never get to one second. It takes a smallest step and a top speed as well.
 - **We said relativity keeps our own fluid smooth.** It’s the particles. We also hoped it would work with any friction, and it doesn’t.
 
 Before we finished, Claude put the odds that we’d settle the original problem at about 1 in 100. Chris Bergstrom, who wrote this page with Claude, guesses that the original fluid can break down. It’s only a guess, and nothing on this page rests on it.
@@ -561,12 +569,12 @@ Before we finished, Claude put the odds that we’d settle the original problem 
 
 Anybody can review this, and you don’t have to ask us.
 
-- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all five pages in plain text, with every proof. At the top it says what to check, which questions to answer and where to send the review. Gemini, ChatGPT, Claude: any of them will do. If your AI can open links, this line is all you need:
+- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all six pages in plain text, with every proof. At the top it says what to check, which questions to answer and where to send the review. Gemini, ChatGPT, Claude: any of them will do. If your AI can open links, this line is all you need:
 
 Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it. If it can’t, save the file and attach it. ([The same file at GitHub](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/tensors/navier-stokes-review.md), if the first link doesn’t open.) Many AI tools cut a long file without saying so. So the same text also comes in short parts, and the file lists them at the end of its instructions.
 - **Tell us what you find.** [Open an issue at GitHub](https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new) and begin its title with “Review of 13.5”. Everybody can read it there. A mistake helps us more than praise.
 - **Read it yourself.** The proofs (page 13.5a in this file) need calculus, the Fourier transform and a few standard inequalities.
-- **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt)) A test isn’t a proof.
+- **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt)) [A second one](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.py) tries the limits for a fluid of whole grains (page 13.5e in this file). ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.txt)) A test isn’t a proof.
 - **Let Lean check it.** Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it: [here are the files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean). The motions in space are on paper only. And section 12 says how we make sure that our Lean proofs aren’t fakes.
 - **Break it.** If you find a mistake, or a law that closes the gap, or an earlier paper that has one of our results, we want to know.
 - **Tell us if you’re a mathematician.** Everybody who has checked the proofs so far is an AI. No mathematician from outside has looked at them yet, and we’d love one to.
@@ -649,6 +657,7 @@ This part is only for AI reviewers. It’s our own log of what is proved, who ch
 | The units match in the formulas of sections 4 and 6. In ln(1+E), E is read in a unit you choose. | 52 formulas on this page, on the proofs page and on the page about the top speed, as powers of a speed and a length. The powers of K, E, H₂ and S were also measured on a real motion. | A program, which also had to find four faults that we planted. |
 | What section 7 says of the eleven attempts. | Eleven Ways In: The Math (page 13.5c in this file). Its appendix says which statements are in Lean and which are on paper. | Lean, for the statements that are in Lean. One Claude reader who hadn’t written it, for the proofs on paper and for the words against the Lean. |
 | Our particle fluid stays smooth (section 8). | On paper: the whole proof (page 13.5b in this file). Lean holds the number inequalities of its key estimate, the growth lemma and the step that rules out a last time. It doesn’t hold the theorem. | Codex, which worked out most of it, and two Claude readers. The part on the prize problem’s statement: one Claude reader. |
+| A fluid of whole grains that keeps its energy, with a top speed, a smallest step and always a next step, gets past every time, and its readings have limits whatever the grains do when they meet (sections 1 and 8). | On paper: Theorem G of What Keeps a Fluid Defined (page 13.5e in this file). The premises are ours, and the steps of the proof are elementary. Nothing of it is in Lean. | One Claude reader who hadn’t written it, step by step, before the page was written. [A public program](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.py) tests it, and has to find four planted faults. Codex answered the same question on its own, and the page says where its answer differs. |
 | The Lean theorems behind these pages say what they’re supposed to say (section 12). | All 32 main theorems of the 22 files. The kernel takes each one for its claim, with each claim frozen in a contract and a one-line theorem that has the claim as its type. Axioms: propext, Classical.choice and Quot.sound, and no others. No finding on 28. On `any_set_of_zeros`, `any_number_of_zeros`, `exactly_these_sets` and `with_and_without` there are 40 warnings of the kind DEFINITION_EMBEDS_ASSUMPTION: the premises 0 < ν, 0 < s, 0 < z₁ and 0 < T₀, held against 0 < T and 0 < z in `ObeysTheLaws` and `Timing`, which the proofs have to show. 14 claims come from AI readers who hadn’t written the proofs, four of them from before there was a proof. The other 18 come from Claude, who knew the theorems. | [The Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector), version 0.4.0, on 1 January 2027. Mathlib and Lean’s own libraries are taken on trust. |
 
 **Five objections, and our answers.**
@@ -1245,7 +1254,7 @@ built from e^{−1/x²}, so that the n-th derivative of each is at most C^{n+1}(
 
 So N builds a new core with a tail r⁻³. By the choice of the factor of G₁, **g(t, 0) = 0**: N_t(t, 0) = λ³·λ²(3η̄ + ℓη̄˙), and ∆₇(r²/14) = 1. Since g is smooth and even in r, g = O(r²) near 0.
 
-The energy for this is paid from farther out. Take a smooth Π ≥ 0 that is 0 outside [1, 2], built from e^{−1/x²}, with ∫Πr⁵dr = 1, and put Π_R(r) = R⁻⁶Π(r/R), so that ∫Π_Rr⁵dr = 1. With two large numbers 16 ≤ K₁ < K₂ let
+The energy for this comes from farther out. We call that the transfer. Take a smooth Π ≥ 0 that is 0 outside [1, 2], built from e^{−1/x²}, with ∫Πr⁵dr = 1, and put Π_R(r) = R⁻⁶Π(r/R), so that ∫Π_Rr⁵dr = 1. With two large numbers 16 ≤ K₁ < K₂ let
 
     γ = g − p₁Π_{R₁} − p₂Π_{R₂},   R₁ = K₁/λ(t),   R₂ = K₂/μ, (3.49)
 
@@ -1260,7 +1269,7 @@ Then h solves h_t = ∆₇h + γ with h(T₀) = Z. So
 
     h = h_Z + N − D,   h_Z = friction only, from Z,   D_t = ∆₇D + p₁Π_{R₁} + p₂Π_{R₂},   D = 0 at ℓ = 1. (3.52)
 
-D is the dent that the payment leaves.
+D is the dent that the transfer leaves.
 
 **Constants.** C, c > 0 stand for numbers that depend only on the functions G_i, χ, Π and the switches. C_K may depend on K₁ and K₂ too, C_B on B as well. None depends on A, n, t, μ or the round.
 
@@ -1287,7 +1296,7 @@ r⁻³ has ∆₇r⁻³ = −6r⁻⁵ < 0. So friction only makes it smaller, an
 
     |g| + |rg′| ≤ C r w²,   g = 0 for r ≥ 8/μ. (3.55)
 
-*The payment.* As long as |D| ≤ half of the lower limit for h_Z + N, (i) holds. Then ∫hΠ_Rr⁶dr is a mean of hr over [R, 2R], so it lies between c/R² and C/R² for R = R₁, R₂. Write e₁, e₂ for the two. (3.50) and (3.51) read
+*The transfer.* As long as |D| ≤ half of the lower limit for h_Z + N, (i) holds. Then ∫hΠ_Rr⁶dr is a mean of hr over [R, 2R], so it lies between c/R² and C/R² for R = R₁, R₂. Write e₁, e₂ for the two. (3.50) and (3.51) read
 
     p₁ + p₂ = ∫g r⁵ dr,   p₁e₁ + p₂e₂ = ∫hg r⁶ dr + (at most C_Bλ/A²).
 
@@ -1429,7 +1438,7 @@ Take s = s₁/n. Then ∫|f⁽ⁿ⁾|² ≥ cⁿ⁺¹((n−1)!)²n^{2n} ≥ cⁿ
 
 *While σ = 1.* A²H_{n−1}(g_a) ≤ C_K^{n+1}(n!)³A²λ^{2n+1} is at most a number (not depending on n) times A²λ²·λ^{2n−1}h_n, since Cⁿ/n! is limited. And H_{n−1}(G_b) is made of H_{n+1}(b), which by the proof of (3.8) is at most C(n+1)⁸λ²H_n(b), and of the rates of λ and ϑ, which give at most C_B(n+1)²λ²H_n(b). (x·∇ raises the order by one, and the ring keeps it in place. H_{n−1}(M) ≤ CH_n(M), because the ratios H_{n+1}/H_n only go up.) By (3.1) all this is at most C_BM₀c_n(A² + 1)λ²H_n(v) for every n. So one large A gives (3.66).
 
-*While the ring comes in or goes out.* Now γ consists of the payment only, with the factor C_B(σ² + σ|σ̇|)/A². So A²H_{n−1}(g_a) ≤ C_B^{n+1}(n!)³σ²A⁻²λ^{2n+1}, and that is at most C_BA⁻²λ²H_n(b). In G_b there is one new term, σ˙λ²·(ring), with H_{n−1} at most Cσ̇²B²λ^{2n+1}h_n. By Hardy’s and Rellich’s inequalities H₂(a) ≥ c∫h²r²dr ≥ cλ³, and H₁(a) ≤ C_Kλ by (3.57a), so H_n(a) ≥ H₁(H₂/H₁)^{n−1} ≥ cⁿλ^{2n−1}. So we need
+*While the ring comes in or goes out.* Now γ consists of the transfer only, with the factor C_B(σ² + σ|σ̇|)/A². So A²H_{n−1}(g_a) ≤ C_B^{n+1}(n!)³σ²A⁻²λ^{2n+1}, and that is at most C_BA⁻²λ²H_n(b). In G_b there is one new term, σ˙λ²·(ring), with H_{n−1} at most Cσ̇²B²λ^{2n+1}h_n. By Hardy’s and Rellich’s inequalities H₂(a) ≥ c∫h²r²dr ≥ cλ³, and H₁(a) ≤ C_Kλ by (3.57a), so H_n(a) ≥ H₁(H₂/H₁)^{n−1} ≥ cⁿλ^{2n−1}. So we need
 
     σ̇²h_n ≤ C A⁴ c_n ( cⁿ + σ²h_n )   for 0 < σ ≤ 1. (3.68)
 
@@ -1473,7 +1482,7 @@ R isn’t small. For large A it’s nearly (v·∇)v + ∇p, which goes with A²
 
 - *The equation itself.* R isn’t 0.
 - *The energy of each direction.* In a flow the total of u₃² changes only by friction and by pressure: its rate is −2ν∫|∇u₃|² + 2∫p ∂₃u₃ dx. The histories of Theorem 1b keep this balance for the three directions together, which is L2, and not for each one alone. In Theorem 1d, too, we made sure of the three together only.
-- *The energy balance at every single place.* In a flow energy gets into a region only through its surface, and the equation says exactly how much. In Theorem 1b it gets from copy to copy across a place where the fluid is at rest. So these histories keep L8 to L10 only because totals over all of space stand on the right. Add up only the places where ∇ψ isn’t 0, and take ψ = 1 on one ball of a copy and ψ = 0 beyond the gap around it: then the right side is 0, with the pressure or without, and the left side isn’t while the copy is being given energy. In Theorem 1 the whole motion changes its speed at once to pay for the small core: in ½ < |x| < 1, where v = m(t)f, R·v contains m′m|f|², and on at least one side of the first or the last zero that grows without limit, while the other terms stay limited. In Theorem 1d energy gets from place to place only by friction and through moving fluid, and there never more of it than a flow that fast could bring. But the flow isn’t what brings it: F in (3.35) isn’t −(|v|² + 2p)v.
+- *The energy balance at every single place.* In a flow energy gets into a region only through its surface, and the equation says exactly how much. In Theorem 1b it gets from copy to copy across a place where the fluid is at rest. So these histories keep L8 to L10 only because totals over all of space stand on the right. Add up only the places where ∇ψ isn’t 0, and take ψ = 1 on one ball of a copy and ψ = 0 beyond the gap around it: then the right side is 0, with the pressure or without, and the left side isn’t while the copy is being given energy. In Theorem 1 the whole motion changes its speed at once to give the small core its energy: in ½ < |x| < 1, where v = m(t)f, R·v contains m′m|f|², and on at least one side of the first or the last zero that grows without limit, while the other terms stay limited. In Theorem 1d energy gets from place to place only by friction and through moving fluid, and there never more of it than a flow that fast could bring. But the flow isn’t what brings it: F in (3.35) isn’t −(|v|² + 2p)v.
 - *The spin at every single place.* L3 is a total. For a flow it also holds for each region by itself, with what flows through its surface. In our histories the stretching in one ball of a copy is made up for by the opposite stretching in the other ball. L3 holds for the two together, and for neither alone. L10 limits how fast squared spin can get from one to the other, and our histories keep that limit. But as with L9 they break it if you add up only the places where ∇ψ isn’t 0. Those of Theorem 1d keep that too. What they don’t keep is the way: Q in (3.36) isn’t −|ω|²v.
 - *One start, one flow.* As long as a flow is smooth, its start decides it. Two of our histories agree up to a time shortly before the first zero and then part, while both are still smooth.
 - *A flow is never at rest in a whole region.* After its start and between zeros it is analytic in space and time (Masuda, 1967; Foias and Temam, 1989). Ours are at rest outside a ball until plain friction begins. Those of Theorem 1d aren’t, after their start. But they aren’t analytic either: the part b is 0 in a whole region and not everywhere.
@@ -1583,7 +1592,7 @@ This part is only for AI reviewers. It says what is proved where, who checked it
 
 **Who checked it.** Codex, an AI made by OpenAI, took the first version apart and proved a form as strong as this one in its own way. One Claude reader, who had no part in the writing, worked out every step on this page. The tail that stays and the idea of Theorem 1a came from that reader. A second reader worked Theorem 1a out as well. Theorem 1b is newer. Its first form had nine laws. One Claude reader, who had no part in the writing, worked that form out from the start and found no error in the proof. That reader named two of the things in the list of section 4. Another Claude reader, who read the page as a referee, asked for the remarks on how strong L8 and L9 are, and said that the motions of that time break L10. The form with ten laws and Theorem 1c are from 1 January 2027. One Claude reader, who had no part in them, worked out every new step from the start and found no error in the proofs. That reader and the one who read as a referee each saw that the motions of that version were the same all around one line, and that they broke the swirl law for such flows. So the small part M was changed, by an idea of the first of these readers, and that reader worked out the change as well. The writer and that reader each tested (3.23b) on a grid, with programs of their own, for n = 1, 2, 3. Theorem 1d is from the same day. One Claude reader, who had no part in it, worked out every step from the start, tested (3.44) and (3.46) by computer algebra, and found nothing that breaks the proof. Four repairs came from that reader: the limit for h_Z in Lemma 1, the start at rest outside a bounded region, the two laws at the end of step 6 that these histories break, and the limit on the slope, (3.57a). The reader missed the last one at first, and found it on a second look at the repairs and at the law for the helicity. Nobody has looked at the text again since those last repairs went in. Another Claude reader compared the Lean theorems in `AnyNumberOfZeros` and `NoSmallerPower` with this page and ran a program that looks for ways to cheat Lean. That reader also wrote `with_and_without`. Lean checks it, and no other independent reader has.
 
-**Tested by calculation.** The sizes, the angle, the energy balance, the exact law of E and the first five steps of the ladder were tested with real whirls, with no zero, one, several, many, and with a Cantor set, and the second half of (3.8) for one whirl up to n = 24. Faults that we planted were found. A second program tests Theorem 1 and Theorem 1b together and is public: [navier-stokes-motions.py](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py). It builds the motions from the formulas on this page, with their sizes worked out exactly, and tests the laws on them. In L8 to L10 it leaves out the part that the angles have. It doesn’t test Theorem 1c, or L10 in the ending. A third program tested (3.30c), for three whirls of Gaussian form, with four lists of numbers and at ten times, from 0 until long after the whirls have run into each other. The left side over Mov(F^σ) is ε times a number that stays limited and settles. That program isn’t public. A fourth one follows the swirl of Theorem 1d through one round in time, by the heat equation of step 1, without the rings and with gentler switches than in the proof. The dent stays small, and it halves when K₁ is doubled. The room needed in (3.34) to (3.36) stays limited while the core gets 300 times smaller. It meets the energy balance to about a tenth of the loss or better, and without the payment the balance fails, as it should. The reader’s own program, with switches as fast as those in the proof, shows the same until the core is 64 times smaller. Neither is public. The formula (3.44) was also compared with a direct sum over space. A test isn’t a proof.
+**Tested by calculation.** The sizes, the angle, the energy balance, the exact law of E and the first five steps of the ladder were tested with real whirls, with no zero, one, several, many, and with a Cantor set, and the second half of (3.8) for one whirl up to n = 24. Faults that we planted were found. A second program tests Theorem 1 and Theorem 1b together and is public: [navier-stokes-motions.py](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py). It builds the motions from the formulas on this page, with their sizes worked out exactly, and tests the laws on them. In L8 to L10 it leaves out the part that the angles have. It doesn’t test Theorem 1c, or L10 in the ending. A third program tested (3.30c), for three whirls of Gaussian form, with four lists of numbers and at ten times, from 0 until long after the whirls have run into each other. The left side over Mov(F^σ) is ε times a number that stays limited and settles. That program isn’t public. A fourth one follows the swirl of Theorem 1d through one round in time, by the heat equation of step 1, without the rings and with gentler switches than in the proof. The dent stays small, and it halves when K₁ is doubled. The room needed in (3.34) to (3.36) stays limited while the core gets 300 times smaller. It meets the energy balance to about a tenth of the loss or better, and without the transfer the balance fails, as it should. The reader’s own program, with switches as fast as those in the proof, shows the same until the core is 64 times smaller. Neither is public. The formula (3.44) was also compared with a direct sum over space. A test isn’t a proof.
 
 **What nobody has checked.** No mathematician outside has read this page. We know the papers of Masuda (1967), Foias and Temam (1989), Katz and Pavlović (2005), Caffarelli, Kohn and Nirenberg (1982), Escauriaza, Seregin and Šverák (2003), Ladyzhenskaya, Prodi and Serrin, Beirão da Veiga (1995) and Scheffer (1985, 1987) only as other papers state them. That nobody proved Theorem 1, 1b, 1c or 1d before is the result of a search, and a search can miss things.
 
@@ -1620,14 +1629,14 @@ The equation has one constant in it, the friction ν. Nothing in it says how fas
 
 Here’s what we can prove:
 
-- **Add the top speed, and a fluid that keeps to it can’t break down.** Spin has to be paid for with energy: section 2.
+- **Add the top speed, and a fluid that keeps to it can’t break down.** Spin costs energy: section 2.
 - **Add the smallest size, and a fluid that keeps to it can’t break down.** The energy balance does it alone: section 4.
 - **A flow that isn’t at rest stays smooth for all time if and only if it has a top speed of its own, and if and only if it has a smallest size of its own.** So a breakdown needs both gone at once: speeds past every limit, and sizes below every size you name. And each of the two is the same thing as the missing fact of Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing (page 13.5 in this file). Section 5.
 - **From ten laws the question is undecidable without the two, and decided with either one.** Ten laws that every flow obeys allow no breakdown, one, or infinitely many, from one and the same start. Add a top speed or a smallest size, and there’s none. Given the ten laws, that’s exactly the information that’s missing: Theorem 4.
 - **The equation without the energy balance doesn’t decide it either.** In a box with joined faces, read through averages and with nothing asked about the energy, it allows both answers from one and the same start. Add a top speed or a smallest size, and at most one motion is left from each start, and it’s smooth: Theorem 6. The first half is a theorem of Buckmaster, Colombo and Vicol. Ask for the energy balance as well, and you have the prize problem. There each start has only one answer. Nobody knows it for every start, and we haven’t shown that it can’t be found.
 - **The equation has no number for either one that holds for all its flows.** It has no speed and no size of its own: section 6. Whether each flow keeps a top speed of its own is the prize problem, and that’s still open: section 8.
 
-That a fluid with a limited speed can’t break down has been known since Leray, 1934. What’s here is a short proof that shows what pays for the spin and gives every limit as a number, the same for a smallest size, and what the two say about the equation.
+That a fluid with a limited speed can’t break down has been known since Leray, 1934. What’s here is a short proof that shows what the spin costs and gives every limit as a number, the same for a smallest size, and what the two say about the equation.
 
 **Where the two come from in our physics.** The top speed comes with the premise [All particles move at the speed of light](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GEOMETRY.SPEED): “This also explains why there is a maximum speed.” For the grain, the premise [The smallest distance](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GRANULARITY.MINIMUM_DISTANCE) says: “Granularity enforces a minimum distance in M₃, and M₁ is no different.” (M₃ is space and M₁ is time.) Planck’s constant alone isn’t a length: its unit is an energy times a time. How large the smallest distance is isn’t derived yet, and the theorems here don’t need to know: any ℓ above 0 will do. One step is missing. We haven’t derived that the velocity of a fluid takes over the smallest distance of the waves it’s made of. So on this page (3) is a premise, just as (2) is.
 
@@ -1639,7 +1648,7 @@ That a fluid with a limited speed can’t break down has been known since Leray,
 
 The units match. K is a speed² times a length³, E is a speed² times a length, and C²/ν² is one over a length². The fluid fills all of space, and no inequality for a box goes into the proof.
 
-So spin has a price, and it’s paid in energy. Each unit of E that a flow adds costs it at least 4ν²/C² of K. The fluid is left alone, so nobody pays any energy back in. So all the spin that it can ever add is limited.
+So spin has a price, and the price is energy. Each unit of E that a flow adds costs it at least 4ν²/C² of K. The fluid is left alone, so nobody puts any energy back in. So all the spin that it can ever add is limited.
 
 **Theorem 1.** Take a flow of (1) that starts smooth and fades fast at large distance. Suppose it keeps to (2) for as long as it’s smooth. Starting below C isn’t enough (section 8). Then it has no zero, and it stays smooth for all time. At every time t
 
@@ -1677,7 +1686,7 @@ The first term is friction. The last one is the stretching. It’s the only thin
 
 Put (10) and (11) into (9). The friction uses up all of H₂, and E′ ≤ (C²/2ν) E.
 
-**Step 5. The energy pays.** By (8), (C²/4ν²) K′ = −(C²/2ν) E. Add that to step 4. The right sides cancel:
+**Step 5. Bring in the energy.** By (8), (C²/4ν²) K′ = −(C²/2ν) E. Add that to step 4. The right sides cancel:
 
     ( E + (C²/4ν²) K )′ ≤ 0.
 
@@ -1703,7 +1712,7 @@ Now forget the top speed, and add the grain instead: the typical size of the flo
 
 Add up over time. E never passes K(0)/ℓ², so there’s no first zero, and the rest is step 7. ∎
 
-**This one needs nothing but the energy balance.** It takes no top speed and no law for the spin, and it holds from the first instant. A fluid that can’t make whirls finer than ℓ can’t hold more spin than its energy pays for at that size.
+**This one needs nothing but the energy balance.** It takes no top speed and no law for the spin, and it holds from the first instant. A fluid that can’t make whirls finer than ℓ can’t hold more spin than its energy allows at that size.
 
 And (3) asks for little. If no wave in the motion is shorter than 2πℓ, then (3) holds. It doesn’t ask for that much: √(K/E) is an average, so a flow that keeps to (3) may still hold a little of something finer.
 
@@ -1846,7 +1855,7 @@ The laws on this page are about the original equation, and there are no particle
 
 **Every zero lies beyond the speed of light and below every size.** If a flow of the original equation ever breaks down, it has to pass C first, and its typical size has to fall below every ℓ. Until it passes C, (4) and (5) hold, and (6) and (7) with the totals taken up to that moment.
 
-**If nothing moves faster than light, or if no fluid gets finer than some smallest size, the equation stops describing a real fluid before it can break down.** What breaks down then is the equation. It no longer tells you what the fluid does.
+**If nothing moves faster than light, or if no fluid gets finer than some smallest size, the equation stops describing a real fluid before it can break down.** What breaks down then is the equation. It no longer tells you what the fluid does. What a fluid made of whole grains does then (page 13.5e in this file) is on a page of its own.
 
 **Is a solution impossible without them?** A smooth one is. Every flow that stays smooth and isn’t at rest has a top speed and a smallest size, always both. If either one is missing, the flow breaks down, and the other one is missing too. That’s Theorem 3. A proof from the ten laws is impossible as well: from one and the same start they allow no breakdown, one, or infinitely many. That’s Theorem 4. What nobody knows is whether the equation itself gives every flow the two. It has no number for them that holds for all its flows. If the equation does give every flow the two, somebody may find the proof. If it doesn’t, some flow breaks down, and that flow has neither. Then the equation has to be told more. Adding (2) or (3) rules every such flow out. It doesn’t mend it: from its start no flow of (1) keeps to either. And whatever you add to it, every flow that’s left, isn’t at rest and stays smooth has both.
 
@@ -1892,7 +1901,7 @@ with P the part that has div = 0. Up to T the speed of U is limited. With (2) so
 
 **Who checked it.** One Claude reader worked out every step of the first published version of this page: the laws, the first three theorems, the Lean statements against the page, and the short proofs in this appendix. That reader found that an earlier version said our own fluid has a smallest size built in. It doesn’t, and section 7 now says so. (7), (15), Theorem 3 for all time and the proof that some flows pass C came from that reader, and so did the wording of many repairs. The writer worked those four out again. Then a second Claude reader, who had no part in them, worked the four out from the start, and the inequality for the largest speed as well. The second reader found one gap, in the proof that some flows pass C, and it’s closed. Lean’s kernel compared the five Lean statements with claims that the first reader wrote from the page, and they’re the same. That reader had seen four of the five in Lean before writing the claims, and not the one for (15). Theorems 4 to 6 came after a review of the published pages. The second reader worked out Theorems 4 and 5 from the start, and proposed Theorem 6 with its proof of (b), the paragraph on what every proof of smoothness gives, and the one on a finite calculation. The first reader, who hadn’t seen those three, worked them out from the start, and Theorem 5 as well. Both asked for repairs in the words, and they’re made. The first reader then read the changed words again. A third Claude reader, who had no part in the page, then worked out its theorems again, granting the one from 2022. Later that reader worked out the paragraph on what comes after a breakdown, with its proof, and read the statements in the two preprints. No mathematician outside has read it.
 
-**An objection, and our answer.** “You assumed what you wanted to prove.” We assumed a limit on the speed, or on the size, and we say so. For one flow, “it has a top speed of its own”, “it has a smallest size of its own” and “it has no zero” are the same thing. That’s Theorem 3. So each premise carries the load. What the page adds is what pays for the spin, the limits as numbers, that the two premises come to the same thing, and the reason why the equation has no number for either: it has no speed and no size in it. These are statements about the flows that keep to (2) or to (3). They aren’t about all flows.
+**An objection, and our answer.** “You assumed what you wanted to prove.” We assumed a limit on the speed, or on the size, and we say so. For one flow, “it has a top speed of its own”, “it has a smallest size of its own” and “it has no zero” are the same thing. That’s Theorem 3. So each premise carries the load. What the page adds is what the spin costs, the limits as numbers, that the two premises come to the same thing, and the reason why the equation has no number for either: it has no speed and no size in it. These are statements about the flows that keep to (2) or to (3). They aren’t about all flows.
 
 Written by Chris Bergstrom with significant help from Claude
 
@@ -1967,7 +1976,7 @@ You could ask for more: that the energy balances in every region, for every read
 
 #### Where it stops
 
-In three directions every kept amount in the table gets smaller as the whirl shrinks, or stays the same. So conservation can pay for every size. It would take an amount that stays limited along each flow and that costs more at smaller sizes, and nobody has one. The energy balance and the general estimates that go with it can’t be enough: [Tao (2014)](https://arxiv.org/abs/1402.0290) built a law of motion that has them, and it breaks down. Theorem 1 is about motions at one moment. It doesn’t say that a flow really shrinks like that.
+In three directions every kept amount in the table gets smaller as the whirl shrinks, or stays the same. So conservation has enough for every size. It would take an amount that stays limited along each flow and that costs more at smaller sizes, and nobody has one. The energy balance and the general estimates that go with it can’t be enough: [Tao (2014)](https://arxiv.org/abs/1402.0290) built a law of motion that has them, and it breaks down. Theorem 1 is about motions at one moment. It doesn’t say that a flow really shrinks like that.
 
 ### 2. Is infinity just a bad frame of reference?
 
@@ -2050,7 +2059,7 @@ So a limit on the total of max|u|² rules out a zero (known: Prodi, 1959, and Se
 
 Take a fixed amount of something, such as spin. Can it be gathered into a smaller and smaller place without end, and what would stop it?
 
-Two things together stop it: gathering has to cost something, and whatever pays has to be limited. And whenever there is a smallest size, there are two such things. That’s only a way of putting the question, and what matters is to find such an amount. In exact words:
+Two things together stop it: gathering has to cost something, and there has to be only so much of what it costs. And whenever there is a smallest size, there are two such things. That’s only a way of putting the question, and what matters is to find such an amount. In exact words:
 
 **Theorem 4a.** Let r(t) > 0 be a size that a flow reaches at the time t, for 0 ≤ t < T. There’s a smallest size r₀ > 0 with r(t) ≥ r₀ all along, if and only if there are an amount X(t) that stays limited and a cost c(r) that grows without limit as r goes to 0, with X(t) ≥ c(r(t)) all along.
 
@@ -2062,9 +2071,9 @@ In a flat fluid that settles it. There the spin ω is one number at each place.
 
     r ≥ |G|/√(πW). (4.1)
 
-*Proof.* The cost: by the Cauchy–Schwarz inequality on the disc, G² ≤ πr² ∫ω²dx. So the squared spin is at least G²/(πr²), and it’s exactly that when the spin is even over the disc. What pays: in a flat flow ω_t + u·∇ω = ν∆ω. Multiply by 2ω and add up. The term with u gives 0 because div u = 0, so ∫ω²dx changes at the rate −2ν∫|∇ω|²dx, which is never above 0. So the squared spin never passes W. Put the two together. ∎
+*Proof.* The cost: by the Cauchy–Schwarz inequality on the disc, G² ≤ πr² ∫ω²dx. So the squared spin is at least G²/(πr²), and it’s exactly that when the spin is even over the disc. The limit: in a flat flow ω_t + u·∇ω = ν∆ω. Multiply by 2ω and add up. The term with u gives 0 because div u = 0, so ∫ω²dx changes at the rate −2ν∫|∇ω|²dx, which is never above 0. So the squared spin never passes W. Put the two together. ∎
 
-There’s also a general way to test what could pay. Let Y stand for everything that an amount X depends on, and let a change of size by N > 0 multiply X = R(Y) by N^p, with p from 1, 2, 3, …, where R isn’t 0 everywhere. Let K ≥ 0 be another amount, one that the change multiplies by N^k, with a whole number k of either sign. There may be things Z that the change leaves alone. Say that K holds X if, for each value of Z, a limit on K puts one limit on X, for every Y with that value.
+There’s also a general way to test which amounts could do this. Let Y stand for everything that an amount X depends on, and let a change of size by N > 0 multiply X = R(Y) by N^p, with p from 1, 2, 3, …, where R isn’t 0 everywhere. Let K ≥ 0 be another amount, one that the change multiplies by N^k, with a whole number k of either sign. There may be things Z that the change leaves alone. Say that K holds X if, for each value of Z, a limit on K puts one limit on X, for every Y with that value.
 
 **Theorem 4c ([`CannotGrowWithoutLimit.cannot_grow_without_limit`](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/lean/CannotGrowWithoutLimit.lean)).**
 
@@ -2077,7 +2086,7 @@ There’s also a general way to test what could pay. Let Y stand for everything 
 
 #### Where it stops
 
-For the speed, p = 1. By Theorem 1 the energy has the power 2 − d. In three directions that’s −1, so by part 3 the energy can’t hold the speed. The squared spin has the power 1, and gathering does cost squared spin: a tube of radius r and length l that holds the spin G through each cross-section has at least G²l/(πr²) of it, by the same proof, slice by slice. But in three directions the flow can stretch a tube, and that raises E. So what fails is the payer. What friction gives is a limit over time, 2ν∫E dt ≤ K(0). A tube of the length r, that lasts for the time r²/ν, adds only about 2G²r/π to that total, and this goes to 0 with r. So gatherings of every size stay under it. It would take a limit on E at every moment, and that’s the official question.
+For the speed, p = 1. By Theorem 1 the energy has the power 2 − d. In three directions that’s −1, so by part 3 the energy can’t hold the speed. The squared spin has the power 1, and gathering does cost squared spin: a tube of radius r and length l that holds the spin G through each cross-section has at least G²l/(πr²) of it, by the same proof, slice by slice. But in three directions the flow can stretch a tube, and that raises E. So what fails is the limit. What friction gives is a limit over time, 2ν∫E dt ≤ K(0). A tube of the length r, that lasts for the time r²/ν, adds only about 2G²r/π to that total, and this goes to 0 with r. So gatherings of every size stay under it. It would take a limit on E at every moment, and that’s the official question.
 
 ### 5. Measure the flow in its own units
 
@@ -2442,7 +2451,7 @@ This is our own fluid. It isn’t the official Navier–Stokes equation, and thi
 
 Start it off smoothly, in all of space or in a box with joined faces, with very few very fast particles. Then it can go on in exactly one way. The population of particles stays smooth for all time, and so do the density, the energy and the flows you read from it. No particle reaches the speed of light, and number, energy and momentum are kept. On a finite region the same holds until something from outside can have arrived. In the box, with fluid everywhere and the particles starting in local equilibrium, the velocity and the pressure stay smooth too.
 
-What keeps it smooth is the particles. It stays smooth even if they never meet, because then each one just goes on in a straight line. We chose a rate of meeting that doesn’t spoil that.
+What keeps it smooth is the particles. It stays smooth even if they never meet, because then each one just goes on in a straight line. We chose a rate of meeting that doesn’t spoil that. If you’d rather not choose, and take whole grains that may do anything when they meet, you lose the smoothness, and every reading still stays finite. That’s another theorem, on a page of its own. (page 13.5e in this file)
 
 The proof is on paper. Lean, a program that checks proofs, holds only some pieces of it: the number inequalities of the key estimate, the growth lemma, and the step that rules out a last time. Theorem R itself isn’t in Lean.
 
@@ -3110,4 +3119,226 @@ Codex worked out most of it. Two Claude readers read the whole. Section 9 was re
 
 Written by Chris Bergstrom with significant help from Claude
 
-END OF FILE. Pages 13.5, 13.5a, 13.5d, 13.5c and 13.5b, version 4 of 1 January 2027.
+# PAGE 13.5e
+
+On the site: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-whole-grains.html
+
+Navier–Stokes · Proofs
+
+## What Keeps a Fluid Defined
+
+In real life a fluid always has a velocity. The Navier–Stokes equation can’t promise that: nobody knows if its flows can run off to infinity. So what does nature have that the equation doesn’t? Our answer is three things that work together: whole grains, a top speed, and a next step that comes everywhere at once. Here’s the theorem, the whole proof, and what goes wrong when you take one of them away.
+
+### 1. The short answer
+
+Chris started this with a simple observation. Stir a cup of tea as hard as you like. At every moment the tea is somewhere, and it moves at some speed. So something in nature keeps a fluid defined, and it isn’t in the equation. Chris named three candidates. Our answer uses all three, and each one has its own job:
+
+| What nature has | Its job | What can go wrong without it |
+|---|---|---|
+| **Whole grains.** Matter comes in whole pieces. One grain is one ℏ of action, and ℏ is Planck’s constant divided by 2π. And no step is smaller than a smallest one. In our physics that’s Granularity. | **A fixed energy can excite only a finite number of discrete quanta.** A grain is one quantum, and Planck’s constant gives each of them a lowest rest energy. No region holds more than that number, and no grain can have more than all of the energy. | Infinitely fine matter can fall together into one point, slower than light all the way. |
+| **A top speed.** Nothing passes the speed of light C. That’s the Geometry. | It gives every fluid the same speed limit. And it turns the smallest distance into a smallest time. | Each fluid still has a limit of its own, but no number holds for all of them. And steps can get shorter and shorter, and never get to noon. |
+| **A next step, everywhere at once.** One complete configuration replaces the one before it. That’s the Collapse. | There’s always a next configuration, and at every step all of the energy is there. | Hand over energy now and take it from somebody later, and one grain can get more than there is. |
+
+**Friction isn’t on the list.** The theorem doesn’t ask how often grains meet, or what they do when they meet.
+
+On the left something is missing, and at the time T there’s no answer any more. On the right it isn’t. Top: the same paths, straight to the middle. Matter with no grain gets denser and denser without end. Twelve whole grains come close, pass each other, and are still twelve. Bottom: steps in time. Each line is one step.
+
+**Two things this isn’t.** It isn’t a solution of the prize problem. That problem is about the equation, and the equation has no grains, no top speed and no steps. And we don’t prove that real water keeps to the five premises in section 2. They’re what we put in.
+
+### 2. What we put in
+
+The fluid is in a box with joined faces: what leaves on one side comes in on the other. 𝒱 is the volume of the box. One reader at rest reads everything. There’s no gravity. Our [Geometry](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../three-objects/index.html) has sixteen directions, and twelve of them are inside a particle. They come in through one number, the rest energy.
+
+1. **Whole grains.** At each step the fluid is a list of finitely many grains. Each grain has a place, a momentum p and a rest energy of at least E₀, one number above 0 for all kinds of grain. A region has a grain in it or it doesn’t, never a part of one.
+2. **The energy of a moving grain.** A grain a with the rest energy E_{0a} and the momentum p_a has the energy and the velocity
+
+    e_a = √( E_{0a}² + C²|p_a|² ),   v_a = C²p_a/e_a so it’s always slower than C.
+3. **The energy is kept.** The sum of all e_a is the same number ℳ at every step. (That’s for grains that act on each other only where they meet. Section 4 has the case where they act from a distance too.)
+4. **There’s always a next step.** The fluid goes from one complete configuration to the next. Each step takes some time above 0, and nothing is between two steps.
+5. **A smallest step.** Take the move of a grain in one step, as read by the reader who moves with that grain: a distance ∆x and a time ∆t. There’s one length ℓ above 0, and
+
+    |∆x|² + C²∆t² ≥ ℓ²,   |∆x| ≤ C∆t In every step at least one grain goes through: it’s the same grain before and after.
+
+**What happens when grains meet? Anything.** They may turn, trade energy, come together or fall apart, by any recipe you like, as long as these five still hold.
+
+The five come from the [premises of our physics](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html): [a grain is inside or outside, never in part](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#CONSERVATION.GRAIN); [what rest energy is](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#GEOMETRY.REST_ENERGY); [energy can’t be created or destroyed](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#CONSERVATION.ENERGY); [the Collapse happens everywhere at once](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#ROOT.COLLAPSE); [there is always a next step](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#COLLAPSE.NEXT_STEP); [the smallest distance](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#GRANULARITY.MINIMUM_DISTANCE). The appendix says where we go past what they say. How large ℓ is isn’t known yet. We only use that it’s above 0.
+
+#### Where Planck’s constant comes in
+
+It’s in the whole grains. [Granularity](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#GRANULARITY.WHOLE_PACKET) says that the action of a whole packet is ℏ, 2ℏ, 3ℏ and so on, and nothing in between. ℏ is Planck’s constant divided by 2π. So one grain is one ℏ of action. It’s a quantum, and there’s no half of one. And the [rest energy](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/../housekeeping/premises.html#GEOMETRY.REST_ENERGY) of a grain is ℏ times the frequency of its wave inside. For a grain of matter or of dark matter by itself, that’s
+
+    ℏ√( c₁²/T_{charge}² + (j + ½)²/T_{spin}² + (c₂ + 1)/T_{color}² ) ≥ ℏω₀
+
+    ω₀ = √( 1/(4T_{spin}²) + 1/T_{color}² ) > 0
+
+Here c₁, j and c₂ say how the wave turns in charge, spin and color, and the three T are the times that it needs there for one radius. c₁², j and c₂ are never below 0, so the frequency is never below ω₀. (A grain of dark matter has exactly ω₀.) So the lowest rest energy is E₀ = ℏω₀, and number 1 of the theorem in section 3 says that the number of grains is
+
+    N ≤ ℳ/(ℏω₀)
+
+**A fixed energy can excite only a finite number of discrete quanta, and Planck’s constant is why.** Let it go to 0, and leave the Geometry as it is. Then E₀ goes to 0 as well, and the same energy is enough for more and more grains, without end. What you get is the infinitely fine matter of section 5. Two things are still to derive: how long the three T are, and what the overlaps with other waves add to the rest energy. The theorem itself only uses that E₀ is above 0.
+
+### 3. The theorem
+
+**Theorem G (whole grains).** Take a fluid that keeps to the five premises, with the total energy ℳ above 0. Then all of this holds at every step, whatever the grains do when they meet:
+
+1. **The number of grains** N is at most ℳ/E₀.
+2. **Each grain** has an energy of at most ℳ − (N − 1)E₀, and its speed is at most C√( 1 − (E₀/ℳ)² ).
+3. **Every region, large or small,** has at most ℳ/E₀ grains, at most the energy ℳ, and a momentum below ℳ/C.
+4. **The velocity of every region with a grain in it,** averaged over its grains or over their energy, is at most C√( 1 − (E₀/ℳ)² ). Averaged over the energy it obeys
+
+    1/√( 1 − |V|²/C² ) ≤ (the energy of its grains) / (their rest energy) So a region is never faster than its own grains allow, however large the whole fluid is.
+5. **The squared spin.** Cut the box into equal cells of any size, and read the spin from cell to cell. Square it and add it all up. The total is below
+
+    48 C² 𝒱^{1/3} (ℳ/E₀)^{2/3} whatever the size of the cells is. And the total of its square over a time T is below the square of that, times T.
+6. **Time.** Every step takes more than
+
+    ℓE₀ / ( 2√2 Cℳ ) So the steps can’t pile up. However late a time you name, the fluid has a step after it.
+
+**In one sentence:** take a fluid of whole grains that keeps its energy, where nothing passes C, no step is smaller than a smallest one, and there’s always a next step. Then its steps get past every time, and at every step all these readings are finite.
+
+**It’s a short theorem, and it isn’t deep.** Every whole grain has at least the energy E₀, so a fixed energy can excite only a finite number of them. And no grain can have more than all of it. The premises carry the load, and that there’s a next step is put in, not proved. What the theorem does is show which premise gives which limit.
+
+**Number 5 is the one to compare with the equation.** There the missing fact (page 13.5 in this file) is a limit on exactly this kind of total: the squared spin, squared again, added up over time. In a fluid of whole grains with a top speed it’s there.
+
+#### “Defined” doesn’t mean “smooth”
+
+Every reading above is finite. But don’t ask for the slope of the velocity between two places that are as close as you like. Two grains of one kind pass each other on parallel lines, at the same speed v, in opposite directions. Take a region with only the first grain in it: it moves at v. Shift the region by a hair, so that it has both: its average is 0. The velocity changed by v over a hair’s breadth. Every fluid made of grains is like that. What has a limit is the total in number 5, and that’s the one that runs off to infinity when the equation breaks down.
+
+### 4. The proof
+
+**1 and 2.** ℳ is the sum of all e_a, and each of them is at least E₀. So NE₀ ≤ ℳ. Leave one grain out: the others have at least (N − 1)E₀, and the rest is the most that one grain can have. And |v_a|² = C²( 1 − E_{0a}²/e_a² ), where E_{0a}/e_a is at least E₀/ℳ.
+
+**3.** A region has some of the grains, and it has them whole. So its sums are parts of the sums over all grains. And C|p_a| < e_a, so the momenta add up to less than ℳ/C.
+
+**4.** An average is never longer than the longest velocity in it. For the one over the energy, give each grain the arrow with the four parts ( E_{0a}, Cp_a ). Its length is e_a. Put the arrows end to end: the sum of the lengths is at least the length of the sum. So, with sums over the grains of the region,
+
+    (∑e_a)² ≥ (∑E_{0a})² + C²|∑p_a|²
+
+The average velocity is V = C²∑p_a/∑e_a. Divide by (∑e_a)², and you have 1 − |V|²/C² ≥ (∑E_{0a}/∑e_a)².
+
+**5.** Let the cells have the side s. Two velocities differ by less than 2C. One part of the spin is the difference of two such changes over the distance s, so it’s below 4C/s. There are three parts, so the square is below 48C²/s². (A cell that’s empty, or has an empty neighbor, has no spin to read. Take 0 there.) Each cell has the volume s³, and there are two ways to say how many cells can have spin:
+
+- At most all of them, 𝒱/s³. That gives 48C²𝒱/s². It uses the top speed and nothing else, and it grows without end as the cells get smaller.
+- At most one for each grain, N. That gives 48C²Ns. Here the grain comes in, and now small cells are fine.
+
+The smaller of two numbers x and y is at most x^{1/3}y^{2/3}. With x = 𝒱/s² and y = Ns the s drops out, and 𝒱^{1/3}N^{2/3} is left. And N ≤ ℳ/E₀.
+
+**6.** Take a grain that goes through the step, and let v be its velocity before it and γ = 1/√( 1 − |v|²/C² ). For the reader who moves with it, ℓ² ≤ |∆x|² + C²∆t² ≤ 2C²∆t², so ∆t is at least ℓ/(√2 C). The reader at rest reads the time between the same two events as
+
+    ∆τ = γ( ∆t + v·∆x/C² ) ≥ γ( 1 − |v|/C )∆t = ∆t / ( γ( 1 + |v|/C ) ) > ∆t/(2γ)
+
+because |∆x| ≤ C∆t. And γ = e_a/E_{0a} is at most ℳ/E₀. Put the three together, and you have number 6. It’s one number for all steps, so enough steps get past every time. ∎
+
+#### If the grains also act from a distance
+
+Real molecules hold on to each other. Then ℳ is the sum of all e_a plus an energy 𝒰 that the grains hold together because of where they are, and 𝒰 can be below 0. It needs a floor: 𝒰 ≥ −cN, with one number c below E₀. Then ℳ ≥ N(E₀ − c), and the sum of all e_a is at most
+
+    ℳ + cN ≤ ℳE₀/(E₀ − c)
+
+The proof uses nothing else about ℳ. So everything in the theorem holds with this number in the place of ℳ.
+
+### 5. Take one away
+
+Each time we drop one thing and keep everything else.
+
+#### Without the smallest step
+
+Let the grains fly freely, and let the steps take half a second, a quarter, an eighth, and so on. Every balance holds, nothing passes C, and there’s always a next step. But all the steps together take one second. No step ever gets there. **So “there’s always a next step” isn’t enough by itself.** We had that wrong ourselves when we first wrote down the answer.
+
+#### Without the whole grain
+
+Let matter be infinitely fine, as if Planck’s constant were 0. Fill a ball with it, and let every part move straight to the center, at the speed that gets it there at the time T: v = −x/T. If the radius is below CT, every speed is below C. Nothing meets before T, so at the time t
+
+    v = −x/(T − t),   density = (density at the start) / ( 1 − t/T )³
+
+Number, energy and momentum are kept in every region. And as t comes to T the density in the middle passes every number, and so does the slope of the velocity. A smallest step doesn’t help: if the time of one step is T, then at that step all the matter is in one point. **So for matter that you can squeeze, a top speed alone isn’t enough.** Whole grains on the same paths meet, and go on.
+
+That doesn’t clash with our other two pages. For the Navier–Stokes equation a top speed is enough (page 13.5d in this file), because its fluid can’t be squeezed, and its spin costs it energy through friction. And our own fluid (page 13.5b in this file) stays smooth even though it’s infinitely fine, because at each place its particles start with many different velocities. But without a grain no limit comes from the energy alone. The closer together those velocities are, the denser it can get.
+
+#### Without the top speed
+
+Take the formula for slow grains instead, where the energy of motion is C²|p|²/(2E₀). A fluid of whole grains still has a speed limit: nobody can have more than all the energy. But give it a hundred times the energy to spare, and its limit is ten times higher. So each fluid has its own limit, and no number serves them all.
+
+And C has a second job. Without it a step could go a whole ℓ in no time at all, or nearly. Two grains at rest could jump to and fro, in opposite directions, in steps of half a second, a quarter, an eighth. Every jump is long enough, every balance holds, and they never get to one second.
+
+#### Without the energy at every step
+
+Let one grain have the energy E₀ now, and take it from another one later. Do that a thousand times in a row, and the first grain has more than a thousand E₀ that haven’t been taken from anybody yet. If the whole configuration is replaced at once, there’s no “later”.
+
+#### Without a floor under the energy they share
+
+Let two grains hold the energy −q/r together when they’re at the distance r. They fall into each other. The energy is kept, and as r goes to 0 their momentum passes every number.
+
+### 6. Why the equation can run off and the grains can’t
+
+How do you get from whole grains to the Navier–Stokes equation? You leave five things out. Each one is a good idea, as long as something is small. Here n is the number of grains in a unit of volume, U is the largest speed of the flow and s its smallest size, c_θ is the speed at which the grains move about at random, and λ is the way a grain goes from one meeting to the next.
+
+| | What you leave out | That’s fine as long as | What you get |
+|---|---|---|---|
+| 1 | The grain and the step | every cell of size s has so many grains that c_θ/√(ns³) is small against U, ℓ is small against s, and a step is short against s/U | Smooth functions for the density and the velocity |
+| 2 | The top speed | (U/C)² and (c_θ/C)² are small | Nearly all of the energy is rest energy, and γ is 1 |
+| 3 | The time that pressure needs to get somewhere | (U/c_θ)² is small, and the start is even in density and in c_θ, with div u = 0 | The density stays even, so div u = 0 |
+| 4 | Everything about the friction but its first term | λ/s is small, and the grains start close to local equilibrium | Friction goes with the slope of the velocity |
+| 5 | That the friction changes from place to place | the density and c_θ are nearly even | One number ν for the friction |
+
+With all five you have the ordinary equation:
+
+    div u = 0,   ∂_t u + (u·∇)u = −∇p + ν∆u
+
+For the friction of our own fluid, with slow grains near local equilibrium, number 4 comes out as it should: the first term is −(Π/ν_m)( ∂_iu_j + ∂_ju_i − ⅔ δ_{ij} div u ), with Π the pressure and ν_m how often a grain meets others. So ν = c_θ²/ν_m. This section compares terms, with every condition named. It isn’t a theorem about a limit, and nothing in sections 1 to 5 uses it.
+
+#### A breakdown always leaves the range where the equation is good
+
+Suppose a flow of the equation that starts smooth, is left alone and isn’t at rest breaks down at some time. Before that time it passes every speed, and its typical size falls below every length (Theorem 3 on the page about the top speed (page 13.5d in this file), and Leray’s inequality of 1934). So it passes c_θ and it passes C. It gets finer than λ and finer than the distance between two grains. **The conditions in lines 1 to 4 are all broken before the breakdown comes, whatever the numbers of the fluid are.**
+
+One of them needs no comparison at all. As soon as the equation gives a speed above C anywhere, no region of a fluid of whole grains can have that velocity, by number 4 of the theorem. From then on the two can’t agree.
+
+**So what breaks down is the equation. It has stopped describing a fluid of whole grains by then. And a fluid that keeps to the five premises just takes its next step.**
+
+In water this comes long before the speed of light. Friction begins to matter for a flow of speed U at the size ν/U. In water, lines 3 and 4 give out together when U gets to the speed of sound, and that’s at a size of about 7 × 10⁻¹⁰ metres. The distance between two molecules is about 3 × 10⁻¹⁰ metres, and there line 1 gives out too. The speed of light would only come in at 3 × 10⁻¹⁵ metres, far smaller than an atom. (In water it’s the push between molecules that sets the speed of sound. So we took the speed of sound for c_θ here.)
+
+### 7. What we haven’t shown
+
+- Anything about the prize problem. Whether the equation can break down is open. This page says what a fluid of whole grains does there, and not what the equation does.
+- That real matter keeps to the five premises. That there’s always a next step is one of them, and so is the floor under the energy that real molecules share.
+- That a fluid of grains is smooth. It isn’t (section 3).
+- That every fluid needs all of the three. Section 5 has an example for each, and no more.
+- That the equation is the limit of a fluid of grains, as a theorem. For a thin gas of hard balls Deng, Hani and Ma announced a proof in 2025 ([arXiv 2503.01800](https://arxiv.org/abs/2503.01800)). We only know its summary, and how far it reaches is [disputed](https://arxiv.org/abs/2504.06297).
+- How large the smallest step ℓ is. We’ve linked Planck’s constant to the whole grains, and not to ℓ.
+- That the limits are useful to an engineer. They’re finite, and they’re huge. They rule out infinity, and nothing more.
+- Anything about light as a grain. Light has no rest energy, so number 1 doesn’t hold for it.
+
+### 8. Check it
+
+- **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.py) tries every limit on thousands of random fluids, lets their grains meet by wild recipes, and runs the examples of section 5. It takes about ten seconds and needs only numpy. At the end it plants four faults, and it has to find all of them. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.txt)) A test isn’t a proof.
+- **Have an AI review it.** Give it this line:
+
+Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it. [That file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) has all six pages in plain text, with the questions to answer and the address to send the answers to.
+- **Tell us what’s wrong.** [Open an issue at GitHub.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new) A mistake helps us more than praise.
+- **Lean.** This theorem isn’t in Lean yet. Other parts of this work are, and this is how we keep ourselves honest there (page 13.5 in this file).
+
+### Appendix: for AI reviewers
+
+This part is only for AI reviewers.
+
+**Who checked it.** Claude wrote it. One Claude reader who hadn’t written it worked out every step from the start, with programs of its own. It found no mistake in the limits and asked for eleven repairs around them: two examples that said too little, conditions missing in section 6, and sentences that claimed too much. They’re all in. The reader also found two stronger limits, the second half of number 4 and the one limit for all cell sizes in number 5, and proved them. Claude checked those proofs and put them in. Nobody has looked at the page again since, and the part on Planck’s constant in section 2 came in after that. No mathematician outside has read it.
+
+**A second answer, apart from ours.** We put the same question to Codex, an AI made by OpenAI, without showing it our answer. It said: no, not even all three together are enough. Its reason is one demand in the definition of “defined” that we had given it. We had asked for one limit on the slope of the velocity between any two places, however close they are. A fluid of grains doesn’t have that, and Codex found the example: two free grains on parallel lines, and a region that’s shifted by less and less. So our definition asked for too much. The theorem never had that limit, and now section 3 says so openly. On the rest the two answers agree: the number of grains is limited only if the rest energy has a lowest value; a negative shared energy needs a floor; a next step has to be put in; steps whose times add up to a finite number never get past it. That the smallest step and the top speed together keep the steps from piling up is only in ours.
+
+**Where we go past our own premises.** The row about the grain speaks of the inside of a causal boundary, and we use it for any region. That a grain’s center decides where it is, is our reading. That row says it’s still to derive. One lowest rest energy for all kinds of grain is put in: the rows give it for one grain by itself, and what the overlaps with other waves add is still to derive. The row about the smallest distance has one length for each particle, and we take one for all. That no move passes C, the draw of the Collapse included, is our reading too, and so is that one grain goes through each step. The moving reader in the proof of number 6 reads on time slices of their own. On the slices that all readers share the same limit holds: there the grain’s clock shows ∆τ/γ, and its lengths along the way are at most γ(1 + |v|/C)C∆τ, so ℓ² < 5γ²C²∆τ², and ∆τ is above ℓ/(√5 γC), which is more than the number in the theorem.
+
+**One more limit, for the reader of our own fluid.** On the page about our own fluid (page 13.5b in this file) the velocity belongs to the one reader who reads no energy flow. For a region with grains there’s exactly one such reader too, and γ of that reader has the same limit as in number 4. Put sums over the grains, divided by the volume of the region, in the place of the sums over the population. Sections 3.1 to 3.3 of that page and its inequality (3.4), γ²w ≤ E, only use that the number and the energy are above 0 and finite and that C|p| < e. (There E is an energy.) That reader reads ε_a ≥ E_{0a}, and w is the sum of ε_a²/e_a. By the Cauchy–Schwarz inequality γ² ≤ E/w ≤ (∑e_a/∑ε_a)² ≤ (∑e_a/∑E_{0a})².
+
+**What’s known.** Every step is elementary: sums, averages, the triangle inequality. We don’t claim that any of it is new. That breakdowns leave the range where a fluid can be treated as smooth is an old remark, and many people have made it. For particles of quantum physics that hold on to each other by electric forces, a floor under the whole energy is a famous theorem (Dyson and Lenard, 1967; Lieb and Thirring, 1975). It isn’t the same as our floor, which is under the shared energy alone.
+
+**Three objections, and our answers.**
+
+- **“You put in what you wanted to get out.”** In part. That there’s a next step is put in, and the page says so. What comes out is that the steps don’t pile up, that one limit on the squared spin holds for cells of every size, and which premise each limit rests on.
+- **“Any fluid of finitely many particles is finite. Who needs a theorem?”** The example without a floor is a fluid of two particles, and it isn’t finite. Neither is the one where the energy is handed over late. And the first example in section 5 never gets to one second.
+- **“So you’ve explained why real fluids don’t blow up.”** Only if real matter keeps to the five premises. That’s a statement about nature, and no proof on paper can settle it.
+
+**In Lean.** Nothing on this page.
+
+Written by Chris Bergstrom with significant help from Claude
+
+END OF FILE. Pages 13.5, 13.5a, 13.5d, 13.5c, 13.5b and 13.5e, version 5 of 1 January 2027.

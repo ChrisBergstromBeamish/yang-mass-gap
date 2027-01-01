@@ -1,6 +1,6 @@
-# Navier–Stokes, pages 13.5 to 13.5d, part 8 of 13
+# Navier–Stokes, pages 13.5 to 13.5e, part 8 of 14
 
-From page 13.5d (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5d (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html), version 5 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-9.md
 
@@ -33,14 +33,14 @@ The equation has one constant in it, the friction ν. Nothing in it says how fas
 
 Here’s what we can prove:
 
-- **Add the top speed, and a fluid that keeps to it can’t break down.** Spin has to be paid for with energy: section 2.
+- **Add the top speed, and a fluid that keeps to it can’t break down.** Spin costs energy: section 2.
 - **Add the smallest size, and a fluid that keeps to it can’t break down.** The energy balance does it alone: section 4.
 - **A flow that isn’t at rest stays smooth for all time if and only if it has a top speed of its own, and if and only if it has a smallest size of its own.** So a breakdown needs both gone at once: speeds past every limit, and sizes below every size you name. And each of the two is the same thing as the missing fact of Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing (page 13.5 in this file). Section 5.
 - **From ten laws the question is undecidable without the two, and decided with either one.** Ten laws that every flow obeys allow no breakdown, one, or infinitely many, from one and the same start. Add a top speed or a smallest size, and there’s none. Given the ten laws, that’s exactly the information that’s missing: Theorem 4.
 - **The equation without the energy balance doesn’t decide it either.** In a box with joined faces, read through averages and with nothing asked about the energy, it allows both answers from one and the same start. Add a top speed or a smallest size, and at most one motion is left from each start, and it’s smooth: Theorem 6. The first half is a theorem of Buckmaster, Colombo and Vicol. Ask for the energy balance as well, and you have the prize problem. There each start has only one answer. Nobody knows it for every start, and we haven’t shown that it can’t be found.
 - **The equation has no number for either one that holds for all its flows.** It has no speed and no size of its own: section 6. Whether each flow keeps a top speed of its own is the prize problem, and that’s still open: section 8.
 
-That a fluid with a limited speed can’t break down has been known since Leray, 1934. What’s here is a short proof that shows what pays for the spin and gives every limit as a number, the same for a smallest size, and what the two say about the equation.
+That a fluid with a limited speed can’t break down has been known since Leray, 1934. What’s here is a short proof that shows what the spin costs and gives every limit as a number, the same for a smallest size, and what the two say about the equation.
 
 **Where the two come from in our physics.** The top speed comes with the premise [All particles move at the speed of light](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GEOMETRY.SPEED): “This also explains why there is a maximum speed.” For the grain, the premise [The smallest distance](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GRANULARITY.MINIMUM_DISTANCE) says: “Granularity enforces a minimum distance in M₃, and M₁ is no different.” (M₃ is space and M₁ is time.) Planck’s constant alone isn’t a length: its unit is an energy times a time. How large the smallest distance is isn’t derived yet, and the theorems here don’t need to know: any ℓ above 0 will do. One step is missing. We haven’t derived that the velocity of a fluid takes over the smallest distance of the waves it’s made of. So on this page (3) is a premise, just as (2) is.
 
@@ -52,7 +52,7 @@ That a fluid with a limited speed can’t break down has been known since Leray,
 
 The units match. K is a speed² times a length³, E is a speed² times a length, and C²/ν² is one over a length². The fluid fills all of space, and no inequality for a box goes into the proof.
 
-So spin has a price, and it’s paid in energy. Each unit of E that a flow adds costs it at least 4ν²/C² of K. The fluid is left alone, so nobody pays any energy back in. So all the spin that it can ever add is limited.
+So spin has a price, and the price is energy. Each unit of E that a flow adds costs it at least 4ν²/C² of K. The fluid is left alone, so nobody puts any energy back in. So all the spin that it can ever add is limited.
 
 **Theorem 1.** Take a flow of (1) that starts smooth and fades fast at large distance. Suppose it keeps to (2) for as long as it’s smooth. Starting below C isn’t enough (section 8). Then it has no zero, and it stays smooth for all time. At every time t
 
@@ -90,7 +90,7 @@ The first term is friction. The last one is the stretching. It’s the only thin
 
 Put (10) and (11) into (9). The friction uses up all of H₂, and E′ ≤ (C²/2ν) E.
 
-**Step 5. The energy pays.** By (8), (C²/4ν²) K′ = −(C²/2ν) E. Add that to step 4. The right sides cancel:
+**Step 5. Bring in the energy.** By (8), (C²/4ν²) K′ = −(C²/2ν) E. Add that to step 4. The right sides cancel:
 
     ( E + (C²/4ν²) K )′ ≤ 0.
 
@@ -116,7 +116,7 @@ Now forget the top speed, and add the grain instead: the typical size of the flo
 
 Add up over time. E never passes K(0)/ℓ², so there’s no first zero, and the rest is step 7. ∎
 
-**This one needs nothing but the energy balance.** It takes no top speed and no law for the spin, and it holds from the first instant. A fluid that can’t make whirls finer than ℓ can’t hold more spin than its energy pays for at that size.
+**This one needs nothing but the energy balance.** It takes no top speed and no law for the spin, and it holds from the first instant. A fluid that can’t make whirls finer than ℓ can’t hold more spin than its energy allows at that size.
 
 And (3) asks for little. If no wave in the motion is shorter than 2πℓ, then (3) holds. It doesn’t ask for that much: √(K/E) is an average, so a flow that keeps to (3) may still hold a little of something finer.
 
@@ -259,7 +259,7 @@ The laws on this page are about the original equation, and there are no particle
 
 **Every zero lies beyond the speed of light and below every size.** If a flow of the original equation ever breaks down, it has to pass C first, and its typical size has to fall below every ℓ. Until it passes C, (4) and (5) hold, and (6) and (7) with the totals taken up to that moment.
 
-**If nothing moves faster than light, or if no fluid gets finer than some smallest size, the equation stops describing a real fluid before it can break down.** What breaks down then is the equation. It no longer tells you what the fluid does.
+**If nothing moves faster than light, or if no fluid gets finer than some smallest size, the equation stops describing a real fluid before it can break down.** What breaks down then is the equation. It no longer tells you what the fluid does. What a fluid made of whole grains does then (page 13.5e in this file) is on a page of its own.
 
 **Is a solution impossible without them?** A smooth one is. Every flow that stays smooth and isn’t at rest has a top speed and a smallest size, always both. If either one is missing, the flow breaks down, and the other one is missing too. That’s Theorem 3. A proof from the ten laws is impossible as well: from one and the same start they allow no breakdown, one, or infinitely many. That’s Theorem 4. What nobody knows is whether the equation itself gives every flow the two. It has no number for them that holds for all its flows. If the equation does give every flow the two, somebody may find the proof. If it doesn’t, some flow breaks down, and that flow has neither. Then the equation has to be told more. Adding (2) or (3) rules every such flow out. It doesn’t mend it: from its start no flow of (1) keeps to either. And whatever you add to it, every flow that’s left, isn’t at rest and stays smooth has both.
 
@@ -273,4 +273,4 @@ The laws on this page are about the original equation, and there are no particle
 
 ---
 
-END OF PART 8 of 13. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-9.md
+END OF PART 8 of 14. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-9.md

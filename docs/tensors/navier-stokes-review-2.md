@@ -1,10 +1,28 @@
-# Navier–Stokes, pages 13.5 to 13.5d, part 2 of 13
+# Navier–Stokes, pages 13.5 to 13.5e, part 2 of 14
 
-From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 5 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md
 
 ---
+
+#### So where should you look?
+
+Put one of our motions into the equation, with the pressure that belongs to it, and something is left over: a push R. It isn’t small. Our motions are fast, and R is about as large as the term (u·∇)u itself. But the laws can’t see it:
+
+    ∫ R·u dx = 0,     ∫ R·∆u dx = 0,    at every moment between zeros
+
+It does no net work, and it adds nothing to E. So what does a real flow do that our motions don’t?
+
+- **The flow itself brings the energy.** In a real flow energy gets from place to place by friction and with the fluid: the moving fluid and its pressure bring it, and the equation says exactly how much. In our stronger theorem, friction aside, no more crosses a place than a fluid that fast could bring. But the fluid isn’t what brings it. The whirl goes round and round, and the energy gets inwards across it. The same goes for the spin and the momentum.
+- **Its fastest spin grows only by being stretched, right where it is.** In the large whirl of the stronger theorem it grows where nothing is stretched. Laws 3 and 10 don’t see that, and a larger A doesn’t repair it.
+- **Around a circle without spin, only friction changes how fast it goes round.** Pressure can’t: all the way round, it pushes as much backwards as forwards. That’s the law of Kelvin and Helmholtz, with friction. The large whirl has a circle without spin, and at times something else still pushes the fluid along it. We don’t know if other motions could keep this law and the one before it as well.
+- **It balances the energy of each direction by itself.** The total of u₃² changes only by friction and by pressure, and the same goes for the other two directions. For ours we only made sure of the three together, and that’s law 2.
+- **It’s analytic,** once it has started. Know all of its motion in one small region at one moment, and you know it everywhere at that moment. Ours aren’t like that.
+- **It keeps the exact balances of all the levels H_n at once.** We can meet as many of them as you like, together with all ten laws. With the laws place by place we have only the first one, law 3. We don’t know about all of them.
+- **It’s tied to its start.** As long as it’s smooth, one start has one flow. Ours part while they’re still smooth. And in a real flow a small change at the start makes a small change soon after. Our laws speak about one motion at a time.
+
+So these limits on how much can move don’t rule out a zero, even at every single place. **Whoever wants to prove that there’s never a zero has to use something that our motions break:** that the fluid itself brings the energy, say, or that the fastest spin grows only where it’s stretched, and not just how much there is or how fast it could move. People have got a lot out of the way the energy takes. Caffarelli, Kohn and Nirenberg used it in 1982, as an inequality, to show that the breakdowns of a flow can fill only very little of space and time. As an inequality it isn’t enough either: Scheffer showed that.
 
 #### Who showed what
 
@@ -77,7 +95,7 @@ Here’s the whole proof. Add up by parts, and S is also ∫(u·∇)u·∆u. If 
 
 The second step holds whatever H₂ is, because the middle is largest at √H₂ = C√E/2ν. Law 2 gives (C²/4ν²) K′ = −(C²/2ν) E. Add the two, and the sum can’t go up. So E never gets above E(0) + (C²/4ν²) K(0). A breakdown needs E to pass every number, so there isn’t one. That’s all, and it holds in all of space: no box, no walls, and no limit on how large the whirls can be. The energy has to be finite, and it is.
 
-So a flow has to pay for spin with energy, at least at a fixed price, and there’s only so much energy. With law 2 that gives the missing limit, with a number:
+So spin costs a flow energy, at least at a fixed price, and there’s only so much energy. With law 2 that gives the missing limit, with a number:
 
     ∫₀^∞ E² dt ≤ ( E(0) + (C²/4ν²) K(0) ) · K(0)/(2ν)
 
@@ -85,7 +103,7 @@ So a flow has to pay for spin with energy, at least at a fixed price, and there�
 
     ∫₀^∞ E² dt ≤ K(0)²/(4νℓ²)
 
-Is that assuming the answer? For one flow it comes to the same thing in the end, and we prove that below. But it’s another kind of statement. A top speed is something you can measure, and it says nothing about spin. The proof shows who pays for the spin, and it gives a number. And the equation isn’t changed: both results are about its own flows, the ones that keep to the limit. Any top speed will do, and any ℓ above 0. We use the speed of light because that’s the one nature has. Planck’s constant alone isn’t a length, and we haven’t derived how large the smallest size is.
+Is that assuming the answer? For one flow it comes to the same thing in the end, and we prove that below. But it’s another kind of statement. A top speed is something you can measure, and it says nothing about spin. The proof shows what the spin costs, and it gives a number. And the equation isn’t changed: both results are about its own flows, the ones that keep to the limit. Any top speed will do, and any ℓ above 0. We use the speed of light because that’s the one nature has. Planck’s constant alone isn’t a length, and we haven’t derived how large the smallest size is.
 
 **And it’s exactly what’s missing.** Given the laws, a flow that isn’t at rest stays smooth for all time if and only if it has a top speed of its own, and if and only if it has a smallest size of its own. And it has those if and only if its total of E² is finite. So the missing fact, a top speed and a smallest size are three names for one thing. The proofs are short. (page 13.5d in this file)
 
@@ -135,7 +153,7 @@ Yes. The laws limit the total of the largest speed over time, even across a zero
 
 #### 4. Can a fixed amount be squeezed forever?
 
-Two things together forbid it: squeezing has to cost something, and what pays has to be limited. To hold a fixed amount of spin G above 0 inside the radius r, a flat fluid needs a squared spin of at least G²/(πr²). There the total W of the squared spin never grows, so there’s a smallest size, r ≥ G/√(πW). **Where it stops:** in three directions stretching can raise W, and then nothing limits what pays. That’s the missing fact again.
+Two things together forbid it: squeezing has to need more and more of something, and there has to be only so much of it. To hold a fixed amount of spin G above 0 inside the radius r, a flat fluid needs a squared spin of at least G²/(πr²). There the total W of the squared spin never grows, so there’s a smallest size, r ≥ G/√(πW). **Where it stops:** in three directions stretching can raise W, and then nothing limits it. That’s the missing fact again.
 
 #### 5. Measure the flow in its own units
 
@@ -197,6 +215,10 @@ C_k depends on k and on nothing else.
 
 **What keeps it smooth is the particles.** It works even if they never meet, because then each one just goes on in a straight line. We haven’t shown that the speed limit is needed. And it doesn’t work with every rate: if the particles meet equally often everywhere, some starts that touch empty space go wrong at once. So yes, we chose a rate that works. The whole proof is here (page 13.5b in this file), and this is where the speed of light and Planck’s constant go into it (page 13.5d in this file).
 
+#### And what if you don’t want to choose?
+
+In that fluid we chose how often particles meet. And it’s infinitely fine: it says how many particles there are at each place, and not which ones. Real matter comes in whole pieces, and nobody gets to choose what they do. Planck’s constant (page 13.5e in this file) gives each piece a lowest rest energy, so a fixed energy can excite only a finite number of them. So we asked what’s left if you allow the grains to do anything at all when they meet, as long as the energy is kept, nothing passes the speed of light, no step is smaller than a smallest one, and there’s always a next step. You lose the smoothness. But every reading stays finite, at steps that get past every time, and the squared spin has a limit as well. Friction doesn’t come into it. Here’s the theorem, with what goes wrong when you take one of these away. (page 13.5e in this file)
+
 ### 9. What we got wrong along the way
 
 - **Our first proof of the theorem in section 5 wasn’t good enough.** It had four laws. Its whirls had no stretching, so they broke a fifth one that every flow obeys, and at a zero they left a smooth motion behind, which a flow can’t. Two other AIs, who hadn’t written it, found that.
@@ -205,6 +227,7 @@ C_k depends on k and on nothing else.
 - **We said Navier–Stokes passes the whole test of attempt 6.** The equation does. Whether its flows do is the prize question itself. Chris had asked for the stronger test, and we had run a weaker one.
 - **We said nobody knew of a flow with even one zero.** One had been [announced on 20 November 2026](https://github.com/tristanbuckmaster/navier-stokes), by Levent Alpöge and Tristan Buckmaster. The numbers it rests on came out on 31 December 2026, with [the program that checks them](https://github.com/tristanbuckmaster/navier-stokes). The authors say that their own run passed. As of 1 January 2027 we know of no confirmation from outside, and we haven’t checked it ourselves. If it holds up, a fluid left alone can break down.
 - **We wrote that a limit smaller than E²/ln(1+E) wouldn’t settle the question.** We had proved less than that: it doesn’t when all you add it to is the laws. Another AI reader caught it.
+- **We told ourselves that “there’s always a next step” is enough for a fluid to reach every time.** It isn’t. Steps of half a second, a quarter, an eighth never get to one second. It takes a smallest step and a top speed as well.
 - **We said relativity keeps our own fluid smooth.** It’s the particles. We also hoped it would work with any friction, and it doesn’t.
 
 Before we finished, Claude put the odds that we’d settle the original problem at about 1 in 100. Chris Bergstrom, who wrote this page with Claude, guesses that the original fluid can break down. It’s only a guess, and nothing on this page rests on it.
@@ -220,12 +243,12 @@ Before we finished, Claude put the odds that we’d settle the original problem 
 
 Anybody can review this, and you don’t have to ask us.
 
-- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all five pages in plain text, with every proof. At the top it says what to check, which questions to answer and where to send the review. Gemini, ChatGPT, Claude: any of them will do. If your AI can open links, this line is all you need:
+- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all six pages in plain text, with every proof. At the top it says what to check, which questions to answer and where to send the review. Gemini, ChatGPT, Claude: any of them will do. If your AI can open links, this line is all you need:
 
 Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it. If it can’t, save the file and attach it. ([The same file at GitHub](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/tensors/navier-stokes-review.md), if the first link doesn’t open.) Many AI tools cut a long file without saying so. So the same text also comes in short parts, and the file lists them at the end of its instructions.
 - **Tell us what you find.** [Open an issue at GitHub](https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new) and begin its title with “Review of 13.5”. Everybody can read it there. A mistake helps us more than praise.
 - **Read it yourself.** The proofs (page 13.5a in this file) need calculus, the Fourier transform and a few standard inequalities.
-- **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt)) A test isn’t a proof.
+- **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt)) [A second one](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.py) tries the limits for a fluid of whole grains (page 13.5e in this file). ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-grains.txt)) A test isn’t a proof.
 - **Let Lean check it.** Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it: [here are the files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean). The motions in space are on paper only. And section 12 says how we make sure that our Lean proofs aren’t fakes.
 - **Break it.** If you find a mistake, or a law that closes the gap, or an earlier paper that has one of our results, we want to know.
 - **Tell us if you’re a mathematician.** Everybody who has checked the proofs so far is an AI. No mathematician from outside has looked at them yet, and we’d love one to.
@@ -253,31 +276,6 @@ Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-s
 - J. Anderson and H. Witting, Physica 74 (1974) 466–488. B. Perthame and M. Pulvirenti, Arch. Rational Mech. Anal. 125 (1993) 289–295.
 - The official problem: C. Fefferman, [Existence and smoothness of the Navier–Stokes equation.](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
 
-### 12. How we keep from fooling ourselves in Lean
-
-Lean is a program that checks proofs, and it’s very good at it. If Lean accepts a proof, every step follows from the one before. But Lean only checks what’s written in the file. It can’t know if that’s what you say you proved.
-
-So you can fake a proof. In one of our tests an AI reader hid a line in a place where a simple check doesn’t look. The line said that “≤” is always true. After that Lean accepted a proof that 2 ≤ 1. Nobody has to cheat on purpose to get there. A definition that doesn’t mean what its name says is enough, or an assumption that hands you the answer. An AI that has been told to get a proof through can end up with one, and so can a person. We had a simple check of our own that searches the text of a file, and it let this fake pass.
-
-**That’s what our tool is for. It goes looking for fakes: the [Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector).** We built it ourselves. It’s free, it runs on your own computer, and there’s no AI in it. This is how it works:
-
-1. Somebody writes down, in Lean, what the proof is supposed to show. That’s the claim. At its best, it’s somebody who hasn’t seen the proof.
-2. The tool freezes the claim, with a fingerprint of every definition in it. From then on nobody can change a word of it without being noticed.
-3. It asks the heart of Lean, the kernel: does the finished theorem say exactly this?
-4. It follows everything the proof leans on. It reports steps that were left open, axioms that aren’t Lean’s own, assumptions that already contain the answer, and definitions that are true of everything.
-
-It stopped the fake proof that 2 ≤ 1 that our simple check had let pass. **And then we tried to fool the tool.** We built two fakes that got past its first versions: a false claim came out as proved, with no flags. Version 0.4.0 blocks both. [The release notes](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector/blob/main/RELEASE_NOTES.md) show how each one worked, so that you can try them yourself.
-
-**What it found here.** On 1 January 2027 we ran version 0.4.0 on all 32 Lean theorems behind these pages. By the kernel, each one says exactly what its claim says. None of them uses an axiom that isn’t Lean’s own. For 28 of them there’s no flag at all. For the other four the tool gave 40 warnings, all of one kind: a condition like “the friction is above 0” looks like a piece of a definition in the result, like “the time is above 0”. We looked at every one of them, and they’re harmless. We also gave it two fakes, the proof that 2 ≤ 1 and a true theorem with a claim that had been changed. It blocked both. **One thing is weaker than we’d like.** For 14 of the 32 an AI reader who hadn’t written the proof wrote the claim. For the other 18 Claude did, and Claude knew the theorem. So write a claim of your own, and see if the tool agrees with us.
-
-**What no tool can tell you.** It can’t say if the claim in Lean is what the page says in words. It can’t notice a case that everybody forgot. And it says nothing about the parts that are only on paper, and that’s most of this work. Somebody has to read those.
-
-**Why go to all this trouble?** Because we’d rather find out that we’re wrong than look right. We want to know what’s true.
-
-- [The Lean files of these pages](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean). Every one of them is public, and you can run Lean on them yourself.
-- [Our other Lean proofs](https://github.com/ChrisBergstromBeamish/lean-proofs), on relativity and on dark waves.
-- [The detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector), with its tests and its known limits.
-
 ---
 
-END OF PART 2 of 13. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md
+END OF PART 2 of 14. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md

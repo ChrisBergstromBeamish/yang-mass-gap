@@ -1,6 +1,6 @@
-# Navier–Stokes, pages 13.5 to 13.5d, part 12 of 13
+# Navier–Stokes, pages 13.5 to 13.5e, part 12 of 14
 
-From page 13.5b (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-own-fluid.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5b (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-own-fluid.html), version 5 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-13.md
 
@@ -18,7 +18,7 @@ This is our own fluid. It isn’t the official Navier–Stokes equation, and thi
 
 Start it off smoothly, in all of space or in a box with joined faces, with very few very fast particles. Then it can go on in exactly one way. The population of particles stays smooth for all time, and so do the density, the energy and the flows you read from it. No particle reaches the speed of light, and number, energy and momentum are kept. On a finite region the same holds until something from outside can have arrived. In the box, with fluid everywhere and the particles starting in local equilibrium, the velocity and the pressure stay smooth too.
 
-What keeps it smooth is the particles. It stays smooth even if they never meet, because then each one just goes on in a straight line. We chose a rate of meeting that doesn’t spoil that.
+What keeps it smooth is the particles. It stays smooth even if they never meet, because then each one just goes on in a straight line. We chose a rate of meeting that doesn’t spoil that. If you’d rather not choose, and take whole grains that may do anything when they meet, you lose the smoothness, and every reading still stays finite. That’s another theorem, on a page of its own. (page 13.5e in this file)
 
 The proof is on paper. Lean, a program that checks proofs, holds only some pieces of it: the number inequalities of the key estimate, the growth lemma, and the step that rules out a last time. Theorem R itself isn’t in Lean.
 
@@ -453,4 +453,4 @@ R4 is proved.
 
 ---
 
-END OF PART 12 of 13. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-13.md
+END OF PART 12 of 14. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-13.md

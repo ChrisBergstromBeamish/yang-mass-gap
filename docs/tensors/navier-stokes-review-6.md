@@ -1,6 +1,6 @@
-# Navier–Stokes, pages 13.5 to 13.5d, part 6 of 13
+# Navier–Stokes, pages 13.5 to 13.5e, part 6 of 14
 
-From page 13.5a (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5a (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html), version 5 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-7.md
 
@@ -132,7 +132,7 @@ built from e^{−1/x²}, so that the n-th derivative of each is at most C^{n+1}(
 
 So N builds a new core with a tail r⁻³. By the choice of the factor of G₁, **g(t, 0) = 0**: N_t(t, 0) = λ³·λ²(3η̄ + ℓη̄˙), and ∆₇(r²/14) = 1. Since g is smooth and even in r, g = O(r²) near 0.
 
-The energy for this is paid from farther out. Take a smooth Π ≥ 0 that is 0 outside [1, 2], built from e^{−1/x²}, with ∫Πr⁵dr = 1, and put Π_R(r) = R⁻⁶Π(r/R), so that ∫Π_Rr⁵dr = 1. With two large numbers 16 ≤ K₁ < K₂ let
+The energy for this comes from farther out. We call that the transfer. Take a smooth Π ≥ 0 that is 0 outside [1, 2], built from e^{−1/x²}, with ∫Πr⁵dr = 1, and put Π_R(r) = R⁻⁶Π(r/R), so that ∫Π_Rr⁵dr = 1. With two large numbers 16 ≤ K₁ < K₂ let
 
     γ = g − p₁Π_{R₁} − p₂Π_{R₂},   R₁ = K₁/λ(t),   R₂ = K₂/μ, (3.49)
 
@@ -147,7 +147,7 @@ Then h solves h_t = ∆₇h + γ with h(T₀) = Z. So
 
     h = h_Z + N − D,   h_Z = friction only, from Z,   D_t = ∆₇D + p₁Π_{R₁} + p₂Π_{R₂},   D = 0 at ℓ = 1. (3.52)
 
-D is the dent that the payment leaves.
+D is the dent that the transfer leaves.
 
 **Constants.** C, c > 0 stand for numbers that depend only on the functions G_i, χ, Π and the switches. C_K may depend on K₁ and K₂ too, C_B on B as well. None depends on A, n, t, μ or the round.
 
@@ -174,7 +174,7 @@ r⁻³ has ∆₇r⁻³ = −6r⁻⁵ < 0. So friction only makes it smaller, an
 
     |g| + |rg′| ≤ C r w²,   g = 0 for r ≥ 8/μ. (3.55)
 
-*The payment.* As long as |D| ≤ half of the lower limit for h_Z + N, (i) holds. Then ∫hΠ_Rr⁶dr is a mean of hr over [R, 2R], so it lies between c/R² and C/R² for R = R₁, R₂. Write e₁, e₂ for the two. (3.50) and (3.51) read
+*The transfer.* As long as |D| ≤ half of the lower limit for h_Z + N, (i) holds. Then ∫hΠ_Rr⁶dr is a mean of hr over [R, 2R], so it lies between c/R² and C/R² for R = R₁, R₂. Write e₁, e₂ for the two. (3.50) and (3.51) read
 
     p₁ + p₂ = ∫g r⁵ dr,   p₁e₁ + p₂e₂ = ∫hg r⁶ dr + (at most C_Bλ/A²).
 
@@ -316,7 +316,7 @@ Take s = s₁/n. Then ∫|f⁽ⁿ⁾|² ≥ cⁿ⁺¹((n−1)!)²n^{2n} ≥ cⁿ
 
 *While σ = 1.* A²H_{n−1}(g_a) ≤ C_K^{n+1}(n!)³A²λ^{2n+1} is at most a number (not depending on n) times A²λ²·λ^{2n−1}h_n, since Cⁿ/n! is limited. And H_{n−1}(G_b) is made of H_{n+1}(b), which by the proof of (3.8) is at most C(n+1)⁸λ²H_n(b), and of the rates of λ and ϑ, which give at most C_B(n+1)²λ²H_n(b). (x·∇ raises the order by one, and the ring keeps it in place. H_{n−1}(M) ≤ CH_n(M), because the ratios H_{n+1}/H_n only go up.) By (3.1) all this is at most C_BM₀c_n(A² + 1)λ²H_n(v) for every n. So one large A gives (3.66).
 
-*While the ring comes in or goes out.* Now γ consists of the payment only, with the factor C_B(σ² + σ|σ̇|)/A². So A²H_{n−1}(g_a) ≤ C_B^{n+1}(n!)³σ²A⁻²λ^{2n+1}, and that is at most C_BA⁻²λ²H_n(b). In G_b there is one new term, σ˙λ²·(ring), with H_{n−1} at most Cσ̇²B²λ^{2n+1}h_n. By Hardy’s and Rellich’s inequalities H₂(a) ≥ c∫h²r²dr ≥ cλ³, and H₁(a) ≤ C_Kλ by (3.57a), so H_n(a) ≥ H₁(H₂/H₁)^{n−1} ≥ cⁿλ^{2n−1}. So we need
+*While the ring comes in or goes out.* Now γ consists of the transfer only, with the factor C_B(σ² + σ|σ̇|)/A². So A²H_{n−1}(g_a) ≤ C_B^{n+1}(n!)³σ²A⁻²λ^{2n+1}, and that is at most C_BA⁻²λ²H_n(b). In G_b there is one new term, σ˙λ²·(ring), with H_{n−1} at most Cσ̇²B²λ^{2n+1}h_n. By Hardy’s and Rellich’s inequalities H₂(a) ≥ c∫h²r²dr ≥ cλ³, and H₁(a) ≤ C_Kλ by (3.57a), so H_n(a) ≥ H₁(H₂/H₁)^{n−1} ≥ cⁿλ^{2n−1}. So we need
 
     σ̇²h_n ≤ C A⁴ c_n ( cⁿ + σ²h_n )   for 0 < σ ≤ 1. (3.68)
 
@@ -346,4 +346,4 @@ A larger A repairs neither of them. We don’t know whether other motions could 
 
 ---
 
-END OF PART 6 of 13. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-7.md
+END OF PART 6 of 14. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-7.md

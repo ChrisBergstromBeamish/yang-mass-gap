@@ -1,0 +1,63 @@
+1. Limits 1 to 4 on 4,000 random fluids (value over limit, largest):
+    number                           0.999999
+    energy of a grain                1.000000
+    gamma of a grain                 1.000000
+    energy in a region               1.000000
+    momentum in a region             0.999744
+    trace of the momentum flow       0.999740
+    velocity, by number              1.000000
+    velocity, by energy              1.000000
+    gamma, velocity by energy        1.000000
+    gamma of the reader              1.000000
+2. The same after each of 200 meetings with random angles, 60 fluids, held against the energy at the start:
+    number                           0.621958
+    energy of a grain                0.978590
+    gamma of a grain                 0.959170
+    energy in a region               1.000000
+    momentum in a region             0.968007
+    trace of the momentum flow       0.998425
+    velocity, by number              0.999999
+    velocity, by energy              0.999999
+    gamma, velocity by energy        1.000000
+    gamma of the reader              1.000000
+    energy and momentum kept to      5.4e-13
+3. The same when a step may do anything that keeps the energy (3,000 steps, grains made and removed too):
+    number                           0.980737
+    energy of a grain                1.000000
+    gamma of a grain                 0.994217
+    energy in a region               1.000000
+    momentum in a region             0.997548
+    trace of the momentum flow       0.995103
+    velocity, by number              0.999446
+    velocity, by energy              0.999446
+    gamma, velocity by energy        1.000000
+    gamma of the reader              1.000000
+4. The total of the squared spin, read from cell to cell, over the one limit for all cell sizes (3,000 random starts):
+    total squared spin, any cell size 0.028645
+    the same, a checkered start      0.166667
+5. The time of a step, limit over value, 40,000 permitted moves:
+    smallest time of a step          0.999999
+6. The examples
+    A  steps of T/2, T/4, T/8, ...: after 50 steps the time is T - 9e-16 T, and it never gets to T
+    B  infinitely fine matter, 1e-01 T before T: the density at the center is 1e+03 times the first one, the slope of the velocity -1e+01/T
+    B  infinitely fine matter, 1e-03 T before T: the density at the center is 1e+09 times the first one, the slope of the velocity -1e+03/T
+    B  infinitely fine matter, 1e-06 T before T: the density at the center is 1e+18 times the first one, the slope of the velocity -1e+06/T
+       200 whole grains on the same paths, the most in any ball of radius 0.05: [0, 200, 200, 200] and never more than 200
+    C  slow-speed energy, a fluid with 1e+01 times its rest energy to spare in one grain: speed up to 4 C
+    C  slow-speed energy, a fluid with 1e+03 times its rest energy to spare in one grain: speed up to 45 C
+    C  slow-speed energy, a fluid with 1e+06 times its rest energy to spare in one grain: speed up to 1414 C
+    D  energy handed over before it is taken, 1, 10, 100 times in a row: one grain has more than [1, 10, 100] E0
+    E  two grains that hold -0.01/r together, r = 1e-02: each has the momentum 1.1e+00 E0/C
+    E  two grains that hold -0.01/r together, r = 1e-04: each has the momentum 5.1e+01 E0/C
+    E  two grains that hold -0.01/r together, r = 1e-06: each has the momentum 5.0e+03 E0/C
+7. The comparison with the ordinary equation: the first term of the friction, by adding up over velocities
+    200 random flows: largest relative difference from -(Pi/nu)(dV + dV^T - 2/3 div V) 1.5e-14
+8. Where each thing the ordinary equation leaves out comes back, in meters
+    water, 20 C  between two molecules 3.1e-10, viscosity over the speed of sound 6.7e-10, viscosity over the speed of light 3.3e-15
+    air, 20 C    between two molecules 3.4e-09, viscosity over the speed of sound 4.4e-08, viscosity over the speed of light 5.0e-14
+9. Four planted faults
+    meetings that make energy            found
+    grains with a rest energy below E0   found
+    a shared energy below its floor      found
+    a move that passes C                 found
+RESULT: every limit holds, and all four faults are found

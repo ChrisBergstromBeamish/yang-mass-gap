@@ -1,6 +1,6 @@
-# Navier–Stokes, pages 13.5 to 13.5d, part 9 of 13
+# Navier–Stokes, pages 13.5 to 13.5e, part 9 of 14
 
-From page 13.5d (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5d (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html), version 5 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-10.md
 
@@ -40,10 +40,10 @@ with P the part that has div = 0. Up to T the speed of U is limited. With (2) so
 
 **Who checked it.** One Claude reader worked out every step of the first published version of this page: the laws, the first three theorems, the Lean statements against the page, and the short proofs in this appendix. That reader found that an earlier version said our own fluid has a smallest size built in. It doesn’t, and section 7 now says so. (7), (15), Theorem 3 for all time and the proof that some flows pass C came from that reader, and so did the wording of many repairs. The writer worked those four out again. Then a second Claude reader, who had no part in them, worked the four out from the start, and the inequality for the largest speed as well. The second reader found one gap, in the proof that some flows pass C, and it’s closed. Lean’s kernel compared the five Lean statements with claims that the first reader wrote from the page, and they’re the same. That reader had seen four of the five in Lean before writing the claims, and not the one for (15). Theorems 4 to 6 came after a review of the published pages. The second reader worked out Theorems 4 and 5 from the start, and proposed Theorem 6 with its proof of (b), the paragraph on what every proof of smoothness gives, and the one on a finite calculation. The first reader, who hadn’t seen those three, worked them out from the start, and Theorem 5 as well. Both asked for repairs in the words, and they’re made. The first reader then read the changed words again. A third Claude reader, who had no part in the page, then worked out its theorems again, granting the one from 2022. Later that reader worked out the paragraph on what comes after a breakdown, with its proof, and read the statements in the two preprints. No mathematician outside has read it.
 
-**An objection, and our answer.** “You assumed what you wanted to prove.” We assumed a limit on the speed, or on the size, and we say so. For one flow, “it has a top speed of its own”, “it has a smallest size of its own” and “it has no zero” are the same thing. That’s Theorem 3. So each premise carries the load. What the page adds is what pays for the spin, the limits as numbers, that the two premises come to the same thing, and the reason why the equation has no number for either: it has no speed and no size in it. These are statements about the flows that keep to (2) or to (3). They aren’t about all flows.
+**An objection, and our answer.** “You assumed what you wanted to prove.” We assumed a limit on the speed, or on the size, and we say so. For one flow, “it has a top speed of its own”, “it has a smallest size of its own” and “it has no zero” are the same thing. That’s Theorem 3. So each premise carries the load. What the page adds is what the spin costs, the limits as numbers, that the two premises come to the same thing, and the reason why the equation has no number for either: it has no speed and no size in it. These are statements about the flows that keep to (2) or to (3). They aren’t about all flows.
 
 Written by Chris Bergstrom with significant help from Claude
 
 ---
 
-END OF PART 9 of 13. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-10.md
+END OF PART 9 of 14. The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-10.md

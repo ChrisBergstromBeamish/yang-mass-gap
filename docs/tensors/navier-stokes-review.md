@@ -6,9 +6,11 @@ Everything you need is in this file, and you don't have to ask anyone. It's mean
 
 ## How to review it
 
-**First check that you have all of it.** The file has 3066 lines, and the last one begins with "END OF FILE". If your copy stops before that, your tool has cut it. Then read the same text one page at a time on the site: [13.5](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), [13.5a](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html), [13.5d](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-speed-and-size.html), [13.5c](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-attempts.html), [13.5b](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-own-fluid.html). If that gets cut too, say where, and review only what you have.
+**First check that you have all of it.** The file has 3,085 lines and about 334,000 characters, and the last line begins with "END OF FILE". Many tools cut a long file and don't say so. If yours does, read the same text in 13 short parts. Each one ends with "END OF PART" and the address of the next one. The list is at the end of these instructions. If you still can't get all of it, say what's missing, and review only what you have.
 
-**What's where.** Page 13.5 is the main page, written for everybody. The proofs are on 13.5a (the ten laws and the number of breakdowns), 13.5d (a top speed and a smallest size), 13.5c (eleven attempts) and 13.5b (the particle fluid). If you have time for one thing only, take Theorem 1d on 13.5a. It's the newest and the strongest, and fewer eyes have been on it than on any other.
+**Read the text itself,** and not a summary that your tool makes of it. Summaries get the definitions wrong.
+
+**What's where.** Page 13.5 is the main page, written for everybody. The proofs are on 13.5a (the ten laws and the number of breakdowns), 13.5d (a top speed and a smallest size), 13.5c (eleven attempts) and 13.5b (the particle fluid). If you have time for one thing only, take Theorem 1d on 13.5a. It's the newest and the strongest, and fewer eyes have been on it than on any other. (In the short parts it's in 6.)
 
 **Then answer these questions, as a referee would:**
 
@@ -28,6 +30,22 @@ Everything you need is in this file, and you don't have to ask anyone. It's mean
 
 **How to read the formulas.** x₂ and x_n are x with an index, x² and x^n are powers, and longer ones stand in braces, like x_{n+1}. Pictures and the film are left out. Apart from that the text is that of the five pages on the site.
 
+**The 13 parts,** for tools that cut long files:
+
+- [Part 1](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-1.md): page 13.5, “Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.” to “So where should you look?”
+- [Part 2](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md): page 13.5, “Who showed what” to “11. Review it, or check it yourself”
+- [Part 3](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md): page 13.5, “Appendix: for AI reviewers”
+- [Part 4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-4.md): page 13.5a, “How Many Zeros? The Proofs” to “The numbers c_n”
+- [Part 5](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-5.md): page 13.5a, “Three more laws, place by place”
+- [Part 6](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-6.md): page 13.5a, “The ten laws, place by place” to “Theorem 1d, step 6. The rest”
+- [Part 7](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-7.md): page 13.5a, “4. What the laws can’t see” to “Appendix: for AI reviewers”
+- [Part 8](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-8.md): page 13.5d, “A Top Speed and a Smallest Size” to “8. What it means for Navier–Stokes”
+- [Part 9](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-9.md): page 13.5d, “Appendix: for AI reviewers”
+- [Part 10](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-10.md): page 13.5c, “Eleven Ways In: The Math” to “7. One term at a time?”
+- [Part 11](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-11.md): page 13.5c, “Where it stops” to “Appendix: for AI reviewers”
+- [Part 12](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-12.md): page 13.5b, “Our Own Fluid Stays Smooth: The Proof” to “7. R5: a solution for a short time, only one, and reach”
+- [Part 13](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-13.md): page 13.5b, “7.1 Two populations at one point” to “Who has read the proof”
+
 
 # PAGE 13.5
 
@@ -37,7 +55,7 @@ Navier–Stokes
 
 ## Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.
 
-Can a fluid, left alone, break down? It’s one of the most famous open problems in mathematics. We prove that ten standard laws of fluids can never rule it out, however cleverly you use them, and even if you hold the three about movement to every single place. We prove exactly what’s missing. And for a fluid made of particles we prove the answer: the population of its particles stays smooth forever.
+Can a fluid, left alone, break down? It’s one of the most famous open problems in mathematics. We prove that ten laws every such fluid obeys can never rule it out, however cleverly you use them, and even if you hold the three about movement to every single place. We prove exactly what’s missing. And for a fluid made of particles we prove the answer: the population of its particles stays smooth forever.
 
 ### What’s new here, and what isn’t
 
@@ -45,7 +63,7 @@ Can a fluid, left alone, break down? It’s one of the most famous open problems
 
 - **One start, any number of breakdowns.** We put ten laws together that every fluid obeys, with the energy balance exact. From one and the same smooth start they allow no breakdown, exactly one, any other number, or infinitely many. So no proof from these laws alone can rule a breakdown out. (Section 5)
 - **It stays true place by place.** Three of the laws limit how fast momentum, energy and spin can get from place to place. Hold them to every single place, and not just to the fluid as a whole. They still can’t tell you. (Section 5)
-- **Exactly which times.** In 1934 Leray found a limit on when breakdowns can come. Seven of our laws are about the fluid as a whole, and for those we prove that there’s no other limit: whatever Leray’s allows, they allow. (Section 5)
+- **Exactly which times.** In 1934 Leray found a limit on when breakdowns can come. Seven of our laws are about the fluid as a whole, and for those we prove that there’s no other limit: every set of times that Leray’s allows, they allow too, from some start. (Section 5)
 - **The exact line between enough and not enough.** Square the spin at every place, add it all up, and call that E. Give the laws a limit on the total of E²/ln(1+E) over time, and there’s no breakdown. Divide by that logarithm twice, and they can’t tell you any more. (Section 6)
 - **A fluid of particles that stays smooth forever,** from starts far away from balance too. We chose how often its particles meet. The earlier proofs we found for fluids of this kind [stay close to balance](https://arxiv.org/abs/1811.10023), or [don’t show that the fluid is smooth](https://arxiv.org/abs/1902.07453). (Section 8)
 
@@ -70,12 +88,12 @@ One start, four futures, and ten laws of fluids allow all four. We built these m
 
 | The question | The answer | Status |
 |---|---|---|
-| **Can ten standard laws of fluids settle it?** | **No. No proof from these ten alone will ever show that a fluid can’t break down.** Every such fluid obeys them. But from one and the same start they allow no breakdown, one, two, any number you like, or infinitely many. Watch the motion until a billionth of a second before the breakdown, and the ten laws still can’t tell you that it’s coming. It doesn’t help either to hold the laws for momentum, energy and spin to every single place. So for such a start the answer is independent of the ten laws, the way the parallel postulate is independent of Euclid’s other axioms: from them it’s undecidable. (The equation itself isn’t one of the ten. It says more.) | **Proved impossible:** section 5 |
+| **Can ten laws of fluids settle it?** | **No. No proof from these ten alone will ever show that a fluid can’t break down.** Every such fluid obeys them. But from one and the same start they allow no breakdown, one, two, any number you like, or infinitely many. Watch the motion until a billionth of a second before the breakdown, and the ten laws still can’t tell you that it’s coming. It doesn’t help either to hold the laws for momentum, energy and spin to every single place. So for such a start the answer is independent of the ten laws, the way the parallel postulate is independent of Euclid’s other axioms: from them it’s undecidable. (The equation itself isn’t one of the ten. It says more.) | **Proved impossible:** section 5 |
 | **What’s missing?** | **One fact.** The laws limit the total of E over time. You need a limit on the total of E². It’s been known since about 1960 that this is enough. We found how much less will still do, and for what the ten laws can tell you that line is exact. Give the fluid a top speed, and you have that limit. Give it a smallest size, and you have it too. Then there’s no breakdown. It also works the other way round: every fluid that moves and never breaks down has a top speed of its own and a smallest size of its own. | **Proved:** section 6 |
 | **Is there a fluid for which we can answer it?** | **Yes, one made of particles.** It’s a textbook model, and we chose how often its particles meet. Start it off smoothly, with very few very fast particles. Then it has exactly one future, and the population of its particles stays smooth for all time. None of them reaches the speed of light. It has an equation of its own, so it isn’t Navier–Stokes. | **Solved:** section 8 |
 | **Can the Navier–Stokes equation itself break down?** | **Nobody knows.** That’s the prize problem. We didn’t solve it, and we didn’t prove that it can’t be solved. We proved what isn’t enough. In November 2026 two mathematicians announced a flow that does break down. The numbers it rests on came out on 31 December, and we know of nobody from outside who has confirmed it yet (section 9). Everything above stands either way. | **Open** |
 
-**Why it matters.** Since 1934 people have been trying to settle this with limits on energy, spin and stretching. We can now prove that these ten laws will never do it. Holding laws 8 to 10 to every single place doesn’t help. Adding the exact balances of a thousand finer levels doesn’t help either, however long you watch. So whoever wants to prove that a fluid never breaks down has to use something that our motions don’t keep. Section 5 lists what we know of. **And that’s a test for every future proof: try it on our motions. If every step works for them too, there’s a mistake in it.** And here’s the part we like best. Before a flow of this equation can break down, it has to pass the speed of light, and then every other speed. No water does that.
+**Why it matters.** Since 1934 people have been trying to settle this with limits on energy, spin and stretching. We can now prove that these ten laws will never do it. Holding laws 8 to 10 to every single place doesn’t help. Adding the exact balances of a thousand finer levels doesn’t help either, up to any time you name. So whoever wants to prove that a fluid never breaks down has to use something that our motions don’t keep. Section 5 lists what we know of. **And that’s a test for every future proof: try it on our motions. If every step works for them too, there’s a mistake in it.** And here’s the part we like best. Before a flow of this equation can break down, it has to pass the speed of light, and then every other speed. No water does that.
 
 “We” are Chris Bergstrom and Claude, an AI made by Anthropic. This page has the ideas, the pictures and the main formulas. Our proofs are on four more pages: How Many Zeros? The Proofs (page 13.5a in this file), A Top Speed and a Smallest Size (page 13.5d in this file), Eleven Ways In: The Math (page 13.5c in this file) and Our Own Fluid Stays Smooth: The Proof (page 13.5b in this file). If you’d rather test than read, there’s a program in section 11, and the file for reviewers.
 
@@ -255,7 +273,7 @@ a = α(|x|)(e₃ × x) is the swirl. Its spin has no part around the axis, and (
 
 M isn’t the same all around the axis, and that’s on purpose. A flow that is keeps one more law: the distance from the axis times the speed around it never gets above its largest value. That law would rule these motions out.
 
-Laws 1, 5, 6 and 7 follow along the way. The proofs page has every step. (page 13.5a in this file) It also has a second family of motions, for the seven laws about the whole fluid. With those the zeros can come at any times you like, as long as they add up to no time at all and Leray’s sum from section 4 is finite. (A time at which they pile up is a zero too.) Anything else the laws rule out. So we know exactly which sets of times those seven laws allow. About the times there’s nothing more to get out of them. (Which sets all ten allow, we don’t know.)
+Laws 1, 5, 6 and 7 follow along the way. The proofs page has every step. (page 13.5a in this file) It also has a second family of motions, for the seven laws about the whole fluid. With those the zeros can come at any times you like, as long as they add up to no time at all and Leray’s sum from section 4 is finite. (A time at which they pile up is a zero too.) Anything else the laws rule out. So we know exactly which sets of times those seven laws allow. If you don’t know how the fluid started, there’s nothing more about the times to get out of them. (Which sets all ten allow, we don’t know.)
 
 #### Place by place: the stronger theorem
 
@@ -543,7 +561,7 @@ Anybody can review this, and you don’t have to ask us.
 
 - **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all five pages in plain text, with every proof. At the top it says what to check and how. If your AI can open links, this line is all you need:
 
-Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it. If it can’t, save the file and attach it. ([The same file at GitHub](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/tensors/navier-stokes-review.md), if the first link doesn’t open.)
+Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it. If it can’t, save the file and attach it. ([The same file at GitHub](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/tensors/navier-stokes-review.md), if the first link doesn’t open.) Many AI tools cut a long file without saying so. So the same text also comes in short parts, and the file lists them at the end of its instructions.
 - **Tell us what you find.** [Open an issue at GitHub](https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new) and begin its title with “Review of 13.5”. Everybody can read it there. A mistake helps us more than praise.
 - **Read it yourself.** The proofs (page 13.5a in this file) need calculus, the Fourier transform and a few standard inequalities.
 - **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt)) A test isn’t a proof.
@@ -605,10 +623,11 @@ This part is only for AI reviewers. It’s our own log of what is proved, who ch
 | What section 7 says of the eleven attempts. | Eleven Ways In: The Math (page 13.5c in this file). Its appendix says which statements are in Lean and which are on paper. | Lean, for the statements that are in Lean. One Claude reader who hadn’t written it, for the proofs on paper and for the words against the Lean. |
 | Our particle fluid stays smooth (section 8). | On paper: the whole proof (page 13.5b in this file). Lean holds the number inequalities of its key estimate, the growth lemma and the step that rules out a last time. It doesn’t hold the theorem. | Codex, which worked out most of it, and two Claude readers. The part on the prize problem’s statement: one Claude reader. |
 
-**Four objections, and our answers.**
+**Five objections, and our answers.**
 
 - **“Once no equation has to be met, anything can be built.”** Not anything. Leray’s inequality still holds, small starts still never break down, and with limited numbers in the ladder nothing could break down at all (Proposition 2). The theorem is a statement about the laws, and we don’t use it as one about flows.
 - **“Write laws 8 to 10 the standard local way, and your motions break them.”** The first ones do. With the total of |u|³ + 2|p||u| taken only where ∇ψ isn’t 0, law 9 fails for the copies, because energy arrives across fluid at rest. So there are others that don’t break them: that’s Theorem 1d. What those don’t have is the true way of the energy, −(|u|² + 2p)u. They only keep below its size.
+- **“A large enough speed meets every ‘at most’ for free. So only the two exact balances really bind.”** Nearly, and that’s much of what the theorem says: limits on size, even with the true numbers in them, don’t rule out a zero. But not all of it is free. Law 10 doesn’t give way to speed, because stretching grows with the same power of it as the spin that’s carried along. Leray’s inequality has no speed in it that we could choose. With limited numbers in the ladder no motion gets through at all (Proposition 2). And place by place the limits go to 0 where the fluid is at rest, and there no speed helps.
 - **“You left out the law that matters.”** Maybe. Our motions break these: the equation itself; that the flow and its pressure are what brings the energy, the spin and the momentum, so the exact balances at every single place; that the fastest spin grows only by being stretched right where it is; that only friction changes how fast the fluid goes round a closed curve without spin; that a flow left alone is analytic in space; and the exact balances of all the levels H_n at once. A proof that uses any of these isn’t touched by the theorem.
 - **“Tao did this in 2014.”** Tao’s result is stronger in one way, because the motion solves an equation. It has the same energy balance and the usual estimates, with other numbers. And the handing on of energy from copy to copy is Tao’s, and older than that. Ours keeps other laws (the exact balance of E and of as many more levels as you like, and the ladder with the true numbers), starts every motion from one start, and gives the number of breakdowns.
 

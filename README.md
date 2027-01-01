@@ -393,9 +393,9 @@ Tensors on our 16 D Geometry, one page each.
 
 13.4. **Gravity.** Gravity from the 16D overlap, in Forces as 7.1. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html).
 
-13.5. **We Couldn’t Solve Navier–Stokes.** Why seven standard laws leave it undecidable, what you’d have to add to rule out a breakdown, and what we tried. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html).
+13.5. **We Couldn’t Solve Navier–Stokes.** Nine standard laws of fluids can’t decide it. The proof, exactly what’s missing, and the eleven ways we tried. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html).
 
-13.5a. **How Many Zeros? The Proofs.** Seven laws of a fluid leave the number of its breakdowns open, and the fact that would settle it: every proof. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html).
+13.5a. **How Many Zeros? The Proofs.** Nine laws of a fluid leave the number of its breakdowns open, and the fact that would settle it: every proof. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html).
 
 13.5b. **Our Own Fluid Stays Smooth: The Proof.** A fluid of particles that never reach the speed of light stays smooth for all time: the whole proof. [Read it](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-own-fluid.html).
 

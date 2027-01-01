@@ -1,6 +1,6 @@
 # Navier–Stokes, pages 13.5 to 13.5d, part 6 of 13
 
-From page 13.5a (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html), version of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5a (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html), version 3 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-7.md
 
@@ -33,8 +33,8 @@ They say that, friction aside, momentum, angular momentum, energy and squared sp
 More is true. At every time that isn’t a zero there are a symmetric table T of 3 × 3 numbers at each place and two motions F and Q with
 
     v_t − ν∆v = div T,   |T| ≤ δ|v|²   at every place, (3.34)
-∂_t|v|² + 2ν|∇v|² − ν∆|v|² = div F,   |F| ≤ δ|v|³   at every place, (3.35)
-∂_t|ω|² + 2ν|∇ω|² − ν∆|ω|² − 2ω·(ω·∇)v = div Q,   |Q| ≤ δ|v||ω|²   at every place. (3.36)
+    ∂_t|v|² + 2ν|∇v|² − ν∆|v|² = div F,   |F| ≤ δ|v|³   at every place, (3.35)
+    ∂_t|ω|² + 2ν|∇ω|² − ν∆|ω|² − 2ω·(ω·∇)v = div Q,   |Q| ≤ δ|v||ω|²   at every place. (3.36)
 
 So the local laws hold with the factor δ on the right, as small as you like, and the pressure isn’t needed. Take δ ≤ c₀, and L9 holds too, for any c₀ > 0 that is given. (3.34) and (3.35) even hold when they are added up over time across a zero, because v has no jump there in the sense of ∫|·|², and the total of |v|³ over space and time is finite.
 
@@ -99,7 +99,7 @@ with a number B chosen after all sizes and before A. This b has the following pr
 (The term (ω_b × a)·∆a is 0, since ∆a lies along a.) So for b = M it is ∫jΘη (curl X)_φ dx. One line of differentiation in r and θ gives
 
     (curl X)_φ = sinθ cosθ ( c₂(r) + c₄(r)(7cos²θ − 3) ),
-c₄ = (r/7)( r²hh‴ + 2rhh″ − 2hh′ − 7r²h′h″ − 22rh′² ). (3.44)
+    c₄ = (r/7)( r²hh‴ + 2rhh″ − 2hh′ − 7r²h′h″ − 22rh′² ). (3.44)
 
 By (3.42) c₂ drops out, and what’s left is ∫jc₄r²dr times a number that isn’t 0. M′ gives the opposite. So if a(x) = λâ(λx), where â belongs to H, h(r) = λ³H(λr), then
 
@@ -124,7 +124,7 @@ What happens depends on ℓ. Dots are derivatives in ℓ. All the switches are s
 Let G₀, G₁, G₂, χ be smooth functions with
 
     G₀(y) = 1 for y ≤ 1,  y⁻³ for y ≥ 2, positive;   G₁(y) = y²/14 for y ≤ 1,  0 for y ≥ 2,  G₁ ≥ 0;
-G₂(y) = y⁴ for y ≤ y₀, 0 for y ≥ 2y₀, 0 ≤ G₂ ≤ (2y₀)⁴;   χ(y) = 1 for y ≤ 4, 0 for y ≥ 8, 0 ≤ χ ≤ 1,
+    G₂(y) = y⁴ for y ≤ y₀,  0 for y ≥ 2y₀,  0 ≤ G₂ ≤ (2y₀)⁴;   χ(y) = 1 for y ≤ 4,  0 for y ≥ 8,  0 ≤ χ ≤ 1,
 
 built from e^{−1/x²}, so that the n-th derivative of each is at most C^{n+1}(n!)^{3/2}. Put
 
@@ -139,7 +139,7 @@ The energy for this is paid from farther out. Take a smooth Π ≥ 0 that is 0 o
 where p₁(t) and p₂(t) are fixed at each moment by two conditions:
 
     ∫γ r⁵ dr = 0, (3.50)
-c₀A² ∫hγ r⁶ dr + ∫b·(b_t − ∆b) dx = 0. (3.51)
+    c₀A² ∫hγ r⁶ dr + ∫b·(b_t − ∆b) dx = 0. (3.51)
 
 (3.50) says that the push has no turning effect on the upper half of space. Since a·(b_t − ∆b) and b·g_a add up to 0, (3.51) is ½K′ + E = 0, the energy balance L2. Its last term is a given function of time, at most CB²λ(σ² + σ|σ̇|): by (a) it is ½(σ²B²h₀/λ)′ + σ²B²h₁λ.
 

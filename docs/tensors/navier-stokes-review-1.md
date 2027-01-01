@@ -1,6 +1,6 @@
 # Navier–Stokes, pages 13.5 to 13.5d, part 1 of 13
 
-From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 3 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md
 
@@ -126,8 +126,8 @@ Three laws are about single places. φ and ψ are any smooth functions of place 
 **So there’s a stronger form of the three, place by place.** Add up only where φ or ψ changes:
 
     |d/dt ∫u·φ − ν∫u·∆φ| ≤ ∫|u|² |∇φ|
-|what stands on the left in law 9| ≤ ∫(|u|³ + 2|p||u|) |∇ψ|
-|what stands on the left in law 10| ≤ ∫|u||ω|² |∇ψ|
+    |what stands on the left in law 9| ≤ ∫(|u|³ + 2|p||u|) |∇ψ|
+    |what stands on the left in law 10| ≤ ∫|u||ω|² |∇ψ|
 
 Every flow obeys these too. Now nothing gets across a place where the fluid is at rest, except by friction. There’s a theorem for the stronger form as well.
 

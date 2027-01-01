@@ -1,6 +1,6 @@
 # Navier–Stokes, pages 13.5 to 13.5d, part 4 of 13
 
-From page 13.5a (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html), version of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5a (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-zeros.html), version 3 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-5.md
 
@@ -208,8 +208,8 @@ because |f₀|³ goes with |x|⁻³. And ∫|∇f|² and ∫|f|³ are infinite.
 Let T* = z_{max} + 2 and θ = max(1, √T*). Let h be smooth with h(s) = s for s ≤ ¼, h(s) = ½ for s ≥ 1 and 0 ≤ h′ ≤ 1. Let z be the last time of Z. Put d = 0 on Z, and
 
     d(t) = z₁ − t   for 0 ≤ t < z₁,
-d(t) = (t − a)(b − t)/(b − a)   on each gap (a, b) of Z, (3.10)
-d(t) = h(t − z)   for z < t ≤ T*.
+    d(t) = (t − a)(b − t)/(b − a)   on each gap (a, b) of Z, (3.10)
+    d(t) = h(t − z)   for z < t ≤ T*.
 
 **With no zero:** put z = z₁. Start from the d for Z = {z₁}, which is |t − z₁| near z₁, and round off its corner at z₁ to something smooth, positive and not smaller, within any small distance of z₁, with slope between −1 and 1.
 
@@ -228,7 +228,7 @@ From here on C stands for numbers that depend only on ν, M₀, z₁, z_{max}, S
 Write k = H₀(F) and e = H₁(F). They depend on λ alone. k lies between two positive numbers for all 4 ≤ λ ≤ ∞, and e ≤ Cλ. Put
 
     m(t) = A (k(0)/k(t))^{1/2} exp( −ν ∫₀ᵗ (e/k) ds ), (3.13)
-v(t) = m(t) F_{λ(t),ϑ(t)} for t not in Z,   v(t) = m(t) f for t in Z,   0 ≤ t ≤ z + 1.
+    v(t) = m(t) F_{λ(t),ϑ(t)}  for t not in Z,   v(t) = m(t) f  for t in Z,   0 ≤ t ≤ z + 1.
 
 The total of e/k is finite by (3.12), so m has no jump, and A/C ≤ m ≤ CA. The energy is
 
@@ -249,7 +249,7 @@ Take A so large that this is at most ½. Then (3.15) has exactly one solution ϑ
 Off Z, for every n ≥ 1, by (3.7), (3.8) and (3.12),
 
     (H_n′ + νH_{n+1}) / H_n ≤ 2|m′/m| + 2(2n−1)|λ′|/λ + νM(n+1)⁸λ² ≤ C (n+1)⁸ λ², (3.16)
-(c_n/ν³) E² ≥ (c_n/ν³) (m² ½P₁λ)² ≥ c_n A⁴ λ² / C.
+    (c_n/ν³) E² ≥ (c_n/ν³) (m² ½P₁λ)² ≥ c_n A⁴ λ² / C.
 
 Both sides have the same power of λ, for every n. By (3.1) one A with A⁴ ≥ C²M₀ is enough for all of them. **That is F4.** The left sides stay as they are when the motion gets faster. The right side grows like the fourth power of its speed.
 
@@ -258,7 +258,7 @@ Both sides have the same power of λ, for every n. By (3.1) one A with A⁴ ≥ 
 From t = z + 1 on, d = ½ and λ = λ* no longer change. Write F_ϑ = F_{λ*,ϑ}, and F_{π/4} is even: F(−x) = F(x), since V is even. An even motion has S = 0. Let F^σ be F_{π/4} after plain friction for the time σ, F^σ_σ = ν∆F^σ. It stays even. Write h_n(σ) = H_n(F^σ), and D = h₂/h₁ − h₁/h₀, which is not negative. For z + 1 ≤ t put
 
     v(t, x) = m(t) ρ(t) F(ρ(t)x),
-σ′ = ρ²η,   ρ′/ρ = −νDρ²ξ(1−η),   2m′/m = ρ′/ρ − 2ν(h₁/h₀)ρ²(1−η), (3.17)
+    σ′ = ρ²η,   ρ′/ρ = −νDρ²ξ(1−η),   2m′/m = ρ′/ρ − 2ν(h₁/h₀)ρ²(1−η), (3.17)
 
 starting with ρ = 1, σ = 0. F is F_ϑ as long as η = 0, and F^σ after that. ξ and η go smoothly from 0 to 1: first ξ, then η, both within the time 1. Since h_n′ = −2νh_{n+1}, one line of working gives
 

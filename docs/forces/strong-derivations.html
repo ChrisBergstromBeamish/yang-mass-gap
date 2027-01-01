@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Strong Nuclear Force — Derivations</title>
+<style>
+:root{color-scheme:light;--ink:#121212;--text:#363636;--muted:#727272;--line:#dfdfdf;--link:#326891;--serif:Georgia,"Times New Roman",Times,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--text);font:20px/30px var(--serif)}
+.mast{text-align:center;padding:18px 20px 0}
+.site{font:700 32px/1.15 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.site:hover{text-decoration:none}
+.sections{margin-top:14px;border-top:1px solid var(--line);border-bottom:3px double var(--ink)}
+.sections ul{list-style:none;margin:0 auto;padding:0 12px;max-width:1300px;display:flex;justify-content:center;flex-wrap:wrap}
+.sections li{margin:0;padding:0}
+.sections a{display:block;padding:10px 9px 9px;font:500 13px/16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.sections a:hover{text-decoration:underline}
+.sections a[aria-current]{font-weight:700;box-shadow:inset 0 -3px 0 var(--ink)}
+.page{max-width:1100px;margin:0 auto;padding:44px 20px 72px;display:grid;grid-template-columns:200px minmax(0,640px);column-gap:56px;justify-content:center;align-items:start}
+.side{grid-column:1;grid-row:1;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.side .head{display:block;font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:9px;border-bottom:1px solid var(--ink)}
+.side .head:hover{text-decoration:underline}
+.side ol{list-style:none;margin:0;padding:0}
+.side li{margin:0;padding:11px 0 10px;border-bottom:1px solid var(--line);font:400 15px/20px var(--serif)}
+.side .n{display:block;font:700 11px/15px var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.side li a{color:var(--ink);text-decoration:none}
+.side li a:hover{text-decoration:underline}
+.side li[aria-current] span.t{font-weight:700;color:var(--ink)}
+main{grid-column:2;grid-row:1;min-width:0}
+.tag{font:700 12px/16px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+header{padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line);display:flow-root}
+.art{float:right;width:min(30%,230px);height:auto;margin:2px 0 16px 28px}
+h1{font:italic 700 40px/46px var(--serif);color:var(--ink);margin:0 0 14px;text-wrap:balance}
+.lead{font:400 23px/30px var(--serif);color:var(--text);margin:0}
+p{margin:0 0 16px}
+h2{font:700 22px/27px var(--sans);color:var(--ink);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 18px/23px var(--sans);color:var(--ink);margin:32px 0 9px}
+strong{font-weight:700}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+a:hover{text-decoration:none}
+ol,ul{margin:0 0 18px;padding-left:24px}li{margin:0 0 10px;padding-left:3px}
+math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.02em;font-style:normal;font-weight:400}
+.skip{margin:18px 0 24px;padding-left:30px}.skip.small{font-size:18px;line-height:27px}.skip.tiny{font-size:16.5px;line-height:25px}
+.skip h3{font:italic 700 1.12em/1.3 var(--serif);margin:20px 0 8px}
+.skip>:first-child{margin-top:0}.skip>:last-child{margin-bottom:0}
+.indent{padding-left:30px}.indent>:first-child{margin-top:0}
+.caption{font-size:15px;line-height:20px;color:var(--muted);text-align:center;margin:10px 0 26px}
+section+section{border-top:1px solid var(--line);margin-top:40px;padding-top:32px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px}
+.byline{font:700 15px/20px var(--sans);color:var(--ink);margin:0}
+.sitefoot{border-top:3px double var(--ink);margin-top:8px}
+.sitefoot .in{max-width:1100px;margin:0 auto;padding:16px 20px 28px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.sitefoot a{font:500 13px/18px var(--sans);color:var(--ink);text-decoration:none}
+.sitefoot a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:980px){.page{display:flex;flex-direction:column;align-items:stretch;padding:32px 20px 56px}main,.side{width:100%;max-width:640px;margin:0 auto}.side{order:2;position:static;max-height:none;overflow:visible;margin-top:44px}}
+@media(max-width:600px){.art{display:none}}
+@media(max-width:740px){body{font-size:18px;line-height:27px}.site{font-size:25px}.sections ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px}.page{padding:26px 20px 48px}h1{font-size:31px;line-height:36px}.lead{font-size:20px;line-height:26px}h2{font-size:20px;line-height:25px;margin-top:36px}.skip,.indent{padding-left:18px}.skip.small{font-size:16.5px;line-height:25px}.skip.tiny{font-size:15.5px;line-height:23px}}
+@media print{.sections,.side,.sitefoot{display:none}.page{display:block;max-width:100%;padding:0}body{font-size:11pt;line-height:1.5}h1{font-size:26pt;line-height:1.15}h2,h3{break-after:avoid}}
+
+.added h2,.appendix h2{font:700 22px/28px var(--sans);margin:40px 0 12px}
+.appendix{border-top:1px solid #dfdfdf;margin-top:48px;padding-top:8px}
+.appendix .stub{font-style:italic;color:#5a5a5a}
+table.chain{border-collapse:collapse;width:100%;font:15px/22px var(--sans);margin:12px 0 20px}
+table.chain th,table.chain td{border-top:1px solid #dfdfdf;padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+table.chain th{font-weight:700}
+table.chain code,details.lean summary code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+details.lean{margin:10px 0;border:1px solid #dfdfdf}
+details.lean summary{cursor:pointer;padding:8px 12px;font:15px/22px var(--sans)}
+details.lean pre{margin:0;padding:12px;overflow-x:auto;background:#f7f7f5;border-top:1px solid #dfdfdf;font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:pre;tab-size:2}
+@media(max-width:740px){table.chain{font-size:14px}table.chain td:nth-child(3){word-break:break-word}}
+details.lean pre code{font:inherit}
+.appendix .toolchain,.appendix .leanfiles,.appendix .elsewhere{font:15px/24px var(--sans)}
+.appendix .toolchain code,.appendix .leanfiles code,.appendix .elsewhere code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;white-space:nowrap}
+table.chain td:first-child,table.chain td:nth-child(2)>a{white-space:nowrap}
+table.chain td:nth-child(3) a{overflow-wrap:normal;word-break:normal}
+table.chain .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+table.chain a:hover .seg{text-decoration:none}
+@media(min-width:741px){table.chain td:nth-child(3) a{white-space:nowrap}table.chain wbr{display:none}}
+@media(max-width:740px){.added h2,.appendix h2{font-size:20px;line-height:25px;margin-top:36px}}
+#appendix-0 .maintheorem,#appendix-0 .leanproof{font:15px/24px var(--sans)}
+#appendix-0 .maintheorem{margin:0 0 24px}
+#appendix-0 .step{margin:0 0 24px}
+#appendix-0 .step>p{margin:0}
+#appendix-0 .step>.leanproof{margin-top:6px}
+#appendix-0 code{font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+#appendix-0 .id{white-space:nowrap}
+#appendix-0 .decl{display:inline-block;max-width:100%;overflow-wrap:normal;word-break:normal}
+#appendix-0 .seg{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+#appendix-0 a:hover .seg{text-decoration:none}
+@media(min-width:741px){#appendix-0 .decl{white-space:nowrap}#appendix-0 wbr{display:none}}
+
+
+.sections li{position:relative}
+.sections li:has(>.sub)>a::after{content:"\25BE";margin-left:4px;font-size:10px}
+.sections ul.sub{display:none;position:absolute;top:100%;left:0;z-index:50;min-width:100%;max-width:none;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid #dfdfdf;border-top:0;box-shadow:0 8px 18px rgba(0,0,0,.10);flex-direction:column;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.sections li:hover>ul.sub,.sections li:focus-within>ul.sub{display:flex}
+.sections ul.sub li{margin:0;padding:0;list-style:none}
+.sections ul.sub a{padding:7px 14px;font-weight:500;box-shadow:none}
+.sections ul.sub .sn{display:inline-block;width:16px;color:#727272}
+@media(max-width:740px){.sections ul.sub{display:none!important}}
+@media print{.sections ul.sub{display:none!important}}
+</style>
+<style>
+.side details.view{margin:0;padding:0;border-bottom:1px solid var(--line)}
+.side details.view>summary{display:block;list-style:none;cursor:pointer;padding:11px 0 10px;font:700 15px/20px var(--serif);color:var(--ink)}
+.side details.view>summary::-webkit-details-marker{display:none}
+.side details.view>summary::before{content:"\25B8";display:inline-block;width:16px;color:var(--muted)}
+.side details.view[open]>summary::before{content:"\25BE"}
+.side details.view>summary:hover{text-decoration:underline}
+.side details.view>ol{padding-left:16px;border-top:1px solid var(--line)}
+.side details.view>ol>li:last-child{border-bottom:0}
+</style>
+<style id="force-spec">.page.forcespec{max-width:1180px;grid-template-columns:200px minmax(0,860px);column-gap:48px}
+@media(max-width:980px){.page.forcespec main{max-width:860px}}
+main blockquote{margin:0 0 18px;padding:2px 0 2px 18px;border-left:3px solid var(--ink);font-style:italic}
+main table.obj{width:100%;border-collapse:collapse;margin:0 0 22px;font:400 15px/21px var(--sans)}
+main table.obj th,main table.obj td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+main table.obj th{font-weight:700;color:var(--ink);border-bottom:1px solid var(--ink)}
+main table.obj td.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:16px;overflow-wrap:anywhere}
+main table.obj td.w{overflow-wrap:anywhere}
+main table.obj .rid{display:block;font:400 11px/15px var(--sans);color:var(--muted);margin-top:3px}
+main table.obj tr.sub td{font-size:13px;line-height:19px;color:var(--muted);background:#fafafa}
+main table.obj .lab{font-weight:700;color:var(--ink)}
+main table.ns td:nth-child(4),main table.ns td:nth-child(5),main table.ns td:nth-child(6){overflow-wrap:break-word;min-width:78px}
+</style>
+<style id="dm-draft">.dm-draft{opacity:.3;filter:grayscale(1)}.dm-draft:hover,.dm-draft:focus-within,a.dm-draft:focus-visible{opacity:.75}</style></head><body>
+<div class="mast"><a class="site" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Yang–Mills mass gap</a></div>
+<nav class="sections" aria-label="Sections"><ul><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/all-possible-paths/all-possible-paths.html" title="Sections 1–3: Our Geometry">Our Geometry</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/the-geometry-inside-a-particle/the-geometry-inside-a-particle.html"><span class="sn">2</span>Internal Spaces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/geometry-of-i/01.html"><span class="sn">3</span>Antimatter</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html" title="Sections 4–6: Particle Construction">Particle Construction</a><ul class="sub"><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/quark-reconstruction/index.html"><span class="sn">4</span>Quark Reconstruction</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/particle-reconstruction/index.html"><span class="sn">5</span>Standard Model</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/from-quarks-to-new-particles/index.html"><span class="sn">6</span>New Particles</a></li></ul></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html" title="Section 7: Forces" aria-current="true">Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/dark-matter-overview/index.html" title="Section 8: Dark Matter">Dark Matter</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/cosmology/index.html" title="Section 9: Cosmology and the Big Bang">Cosmology</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/special-relativity.html" title="Section 10: Relativity">Relativity</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/constraints/numerical-specification.html" title="Section 11: Constraints">Constraints</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/yang-mills-bridge/index.html" title="Section 12: Lean Proofs">Lean Proofs</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/maxwell.html" title="Section 13: Tensors">Tensors</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/interactions-and-forces/Observation-Guide.html" title="Section 14: Interactions &amp; Forces">Interactions &amp; Forces</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html" title="Section 15: Thought Experiments">Thought Experiments</a></li><li><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/physics-catalog.html" title="Housekeeping">Housekeeping</a></li></ul></nav>
+
+<div class="page forcespec">
+<aside class="side" aria-label="Section 7: Forces">
+<a class="head" href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Section 7: Forces</a>
+<details class="view" open><summary>Math</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/lean-proofs/gravity.html">Gravity</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/index.html">Four force reconstructions</a></li>
+<li><span class="n">7.3</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/gravity-reconstruction.html">Gravity reconstruction</a></li>
+<li><span class="n">7.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/electromagnetic-reconstruction.html">Electromagnetic reconstruction</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">7.4</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/electromagnetic-reconstruction-old.html">Electromagnetic reconstruction</a></li>
+<li><span class="n">7.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/weak-reconstruction.html">Weak reconstruction</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">7.5</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/weak-reconstruction-old.html">Weak reconstruction</a></li>
+<li><span class="n">7.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/strong-reconstruction.html">Strong reconstruction</a></li>
+<li class="dm-draft" title="These pages are still draft. They will be edited or deleted"><span class="n">7.6</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/strong-reconstruction-old.html">Strong reconstruction</a></li>
+<li><span class="n">7.7</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/prompt.html">Prompt</a></li>
+</ol></details>
+<details class="view"><summary>Narrative</summary><ol>
+<li><span class="n">7.1</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/forces/four-force-overlaps.html">Four forces</a></li>
+<li><span class="n">7.2</span><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/gravity-from-overlaps/gravity-from-overlaps.html">Gravity from overlaps</a></li>
+</ol></details><script>(function(s){var m=s.previousElementSibling,n=m&&m.previousElementSibling;[n,m].forEach(function(d){if(!d||d.tagName!=="DETAILS")return;var k="views-forces-"+d.firstElementChild.textContent,v=null;try{v=sessionStorage.getItem(k)}catch(e){}if(v==="1"||v==="0")d.open=v==="1";d.addEventListener("toggle",function(){try{sessionStorage.setItem(k,d.open?"1":"0")}catch(e){}})})})(document.currentScript);</script>
+</aside>
+<main>
+<header><div class="tag">Forces · Derivations · revision 2</div><h1>The Strong Nuclear Force — Derivations</h1>
+<p class="lead">The derivations to do, each with what it must give and what it may use. Nothing is derived in this file.</p></header>
+<h2 id="validation">1. Validation</h2>
+<p>Numerical specification: <a href="strong-reconstruction.html">docs/forces/strong-reconstruction.html</a>. Lean proofs: <a href="strong-lean-proofs.html#validation">docs/forces/strong-lean-proofs.html</a>.</p>
+<h2 id="argument">2. Argument</h2>
+<blockquote>
+<p>A force is the result of an overlap. Gravity is the overlap in M₃,₁. The other forces are the overlap of one internal dimension and M₃,₁. For all forces, it’s the same mechanism: forces are just the center of mass of a probability density function not in the same place as the center of mass.</p></blockquote>
+<p>The argument to be written runs in this order: the overlap 𝒪<sub>ab</sub><sup>strong</sup> (printed), then the offset 𝐝<sub>a</sub><sup>strong</sup> from the overlaps (FS.D1), then the force of that offset in newtons (FS.D2). FS.D5 comes before both: it closes what the overlap itself leaves open. FS.D3 is a result awaited from the Collapse. FS.D4 joins the four forces. FS.D6 is a question about color, the internal space of this force. No row ties it to a force or to an overlap.</p>
+<table class="obj"><thead>
+<tr><th scope="col">Target</th><th scope="col">Name</th><th scope="col">Closes the rows</th><th scope="col">Needs first</th><th scope="col">Gap it answers</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td class="w">FS.D1</td><td class="w">The offset from the overlaps</td><td class="w">FS.D_map, FS.out_offset, FS.center_readout, FS.odds_center, FS.gap_forces</td><td class="w">FS.D3, FS.D5</td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.FORCES">GAP.FORCES</a></td><td class="w">not derived</td></tr>
+<tr><td class="w">FS.D2</td><td class="w">The size of the force of one offset, in newtons, and the whole force from the four</td><td class="w">FS.Phi_map, FS.out_force, FS.F_map, FS.gap_forces</td><td class="w">FS.D1, FS.D4</td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.FORCES">GAP.FORCES</a></td><td class="w">not derived</td></tr>
+<tr><td class="w">FS.D3</td><td class="w">The strength of the overlap at a place, the physical volume and the odds of a configuration: a result of the Collapse</td><td class="w">FS.gap_joint_odds</td><td class="w">none</td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.JOINT_ODDS">GAP.JOINT_ODDS</a></td><td class="w">not derived</td></tr>
+<tr><td class="w">FS.D4</td><td class="w">The whole offset from the offsets of the four forces</td><td class="w">FS.whole_offset, FS.gap_forces</td><td class="w">FS.D1</td><td class="w">no row</td><td class="w">not derived</td></tr>
+<tr><td class="w">FS.D5</td><td class="w">The joint wave of one pair, the wave of one participant, the values and the unit of the overlap</td><td class="w">FS.joint_map, FS.one_of_joint, FS.value_space, FS.unit_overlap</td><td class="w">none</td><td class="w">no row</td><td class="w">not derived</td></tr>
+<tr><td class="w">FS.D6</td><td class="w">Why color closes by itself</td><td class="w">FS.closes, FS.alone, FS.gap_color_closes</td><td class="w">none</td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.COLOR_CLOSES">GAP.COLOR_CLOSES</a></td><td class="w">not derived</td></tr></tbody></table>
+<h2 id="subderivations">3. Subderivations</h2>
+<h3 id="d-FS.D1">FS.D1 · The offset from the overlaps</h3>
+<table class="obj"><tbody>
+<tr><td class="w"><span class="lab">Must give</span></td><td class="w">𝐝<sub>a</sub><sup>strong</sup> ∈ M₃ as a formula in its inputs, and the rule that reads the center X<sub>a</sub> from the configuration</td></tr>
+<tr><td class="w"><span class="lab">Units</span></td><td class="w">𝐝<sub>a</sub><sup>strong</sup>: m · X<sub>a</sub>: m · X̄<sub>a</sub><sup>strong</sup>: m</td></tr>
+<tr><td class="w"><span class="lab">Closes</span></td><td class="w">FS.D_map, FS.out_offset, FS.center_readout, FS.odds_center, FS.gap_forces</td></tr>
+<tr><td class="w"><span class="lab">Needs first</span></td><td class="w">FS.D3, FS.D5</td></tr>
+<tr><td class="w"><span class="lab">May use</span></td><td class="w">FS.overlap, FS.offset, FS.odds_volume, FS.joint_odds, FS.wave, FS.center, FS.state, FS.holder, FS.pair, FS.overlap_reading, FS.space_M3, FS.unit_overlap, FS.phase_draw, FS.next_step, FS.depends_all, FS.observe_no_frequency</td></tr>
+<tr><td class="w"><span class="lab">Must keep</span></td><td class="w">𝒟[Ψ<sub>a</sub>, 0] = 0 (contract K1) · a participant with no partner has the offset zero (row alone_no_force, from the legend: no overlap, no offset): the derivation keeps it. That row is no input here, because it also holds the force, which D2 gives · the import joint_odds prints three clauses. Its third, a product pairing in the reference volume, is no input: the same formula stands on the page of relativity beside an amplitude that holds a clock rate (open point o.joint_odds_clause) · it states which inputs 𝒟 takes: <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a> line 3 prints Ψ<sub>a</sub> and the overlaps, and the legend says a map of the overlaps and of nothing else (conflict x.D_arguments); Chris Bergstrom decides · the same t on both sides (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.AT_ONCE">FORCES.AT_ONCE</a> line 2) · on all 16 directions (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.FORCES">GAP.FORCES</a>) · the volume is used once (row volume_once; the note of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.ONE_MOTION">FOLLOWS.ONE_MOTION</a> says used once too): the derivation keeps it. Whether the wave has the volume in it is the conflict x.volume · it gives the rule of the center of the odds X̄<sub>a</sub><sup>φ</sup> for one force (unknown odds_center) · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#OBSERVE.FREQUENCY">OBSERVE.FREQUENCY</a> line 2 (row observe_no_frequency) bears on the result: where a wave shares no frequency with an instrument, the odds of the instrument's signals are the same with the wave there and without it, in the same volume; the legend: so it changes the odds through its gravity and through nothing else. The line is about signals and not about offsets. The derivation says how its result stands to the line; it does not take from the line what the offset is · the result is compared with <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#OBSERVE.FREQUENCY">OBSERVE.FREQUENCY</a> line 3 (row observe_source) after the derivation is finished · it says whether the set {𝒪<sub>ab</sub><sup>φ</sup>(·, t) : b ≠ a} of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a> line 3 keeps the label b of each overlap: as printed, two partners with equal overlaps are one member · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION">COLLAPSE.CARRIES_MOTION</a> line 1 is about the whole offset 𝐝<sub>a</sub>. It is no input here: D4 takes it, after the offsets of the four forces are derived · it waits for Chris Bergstrom's reading of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a> line 2 (unknown overlap_reading): the overlap that 𝒟 takes is the one that reading gives · the rows overlap_kernel and one_wave_part are inputs only if that reading is the proposed one (conditions c.kernel and c.trace): they are not listed among the inputs · the center X<sub>a</sub> is read from the configuration Ψ<sub>n</sub> (unknown center_readout), and 𝒟 takes Ψ<sub>a</sub> and the overlaps: it says whether X<sub>a</sub> can be read from Ψ<sub>a</sub> alone (open point o.center_source) · 𝒟 is printed with no φ, and its second argument is a different kind of thing for each force (open point o.D_phi): it says what 𝒟 is for this force and does not claim the others · the result is 𝒟 for φ = strong; whether the same map serves the other forces is compared only after each is derived · it waits for the physical volume and the odds from the Collapse (D3), and takes the side of the conflict x.volume that Chris Bergstrom decides</td></tr>
+<tr><td class="w"><span class="lab">Gap it answers</span></td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.FORCES">GAP.FORCES</a></td></tr>
+<tr><td class="w"><span class="lab">State</span></td><td class="w">not derived</td></tr></tbody></table>
+<h3 id="d-FS.D2">FS.D2 · The size of the force of one offset, in newtons, and the whole force from the four</h3>
+<table class="obj"><tbody>
+<tr><td class="w"><span class="lab">Must give</span></td><td class="w">F<sub>a</sub><sup>strong</sup> as a formula in 𝐝<sub>a</sub><sup>strong</sup> and Ψ<sub>a</sub>; how the four F<sub>a</sub><sup>φ</sup> make the whole force F<sub>a</sub>(n, t)</td></tr>
+<tr><td class="w"><span class="lab">Units</span></td><td class="w">F<sub>a</sub><sup>strong</sup>: N · F<sub>a</sub>: N</td></tr>
+<tr><td class="w"><span class="lab">Closes</span></td><td class="w">FS.Phi_map, FS.out_force, FS.F_map, FS.gap_forces</td></tr>
+<tr><td class="w"><span class="lab">Needs first</span></td><td class="w">FS.D1, FS.D4</td></tr>
+<tr><td class="w"><span class="lab">May use</span></td><td class="w">FS.force, FS.out_offset, FS.whole_force, FS.momentum_push, FS.momentum_sum, FS.momentum_total, FS.least_step, FS.next_center, FS.wave, FS.momentum_wave, FS.velocity, FS.holder_total, FS.energy_momentum, FS.at_once_all, FS.whole_offset, FS.other_offsets</td></tr>
+<tr><td class="w"><span class="lab">Must keep</span></td><td class="w">F<sub>a</sub><sup>φ</sup> = 0 ⟺ 𝐝<sub>a</sub><sup>φ</sup> = 0 (contract K2) · one map for all four forces (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a>, legend) · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.MOMENTUM">CONSERVATION.MOMENTUM</a> lines 2 and 3 are about the whole force F<sub>a</sub>, and each of the four F<sub>a</sub><sup>φ</sup> is Φ of its offset. So Φ and the way the four make the whole are found together, here, and neither is put in beforehand: the way the four make the whole can depend on Φ. No line prints that the whole force is Φ of the whole offset (open point o.two_maps) · F<sub>a</sub>(n, t) = 𝓕<sub>a</sub>[Ψ<sub>n</sub>(·, t)] with the same t (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.AT_ONCE">FORCES.AT_ONCE</a> line 2) · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.AT_ONCE">FORCES.AT_ONCE</a>, legend: the whole force is gravity, electric, weak and strong · it needs the offsets of all four forces: three of them are the results D1 of the other three force objects, and the whole offset is the result D4 · the lines that tie the momentum 𝐩<sub>a</sub> to the wave and to the center are three: 𝐩<sub>a</sub> = ℏ𝐤<sub>a</sub> (row momentum_wave), v = C²𝐩/E (row energy_momentum) and the velocity of the center in a step (row velocity). No line ties 𝐩<sub>a</sub> to the offset 𝐝<sub>a</sub> (open point o.momentum_link). The inputs with a printed unit of action or of speed are ℏ and C. The derivation says where the newton comes from · the delay is zero at every distance, the distance zero too (row at_once_all)</td></tr>
+<tr><td class="w"><span class="lab">Gap it answers</span></td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.FORCES">GAP.FORCES</a></td></tr>
+<tr><td class="w"><span class="lab">State</span></td><td class="w">not derived</td></tr></tbody></table>
+<h3 id="d-FS.D3">FS.D3 · The strength of the overlap at a place, the physical volume and the odds of a configuration: a result of the Collapse</h3>
+<table class="obj"><tbody>
+<tr><td class="w"><span class="lab">Must give</span></td><td class="w">o(x, t) as a formula; the factor 𝒱; the physical volume dV; the odds of a configuration of all waves together</td></tr>
+<tr><td class="w"><span class="lab">Units</span></td><td class="w">o: unknown · 𝒱: 1 · dV: m³ · the odds: 1</td></tr>
+<tr><td class="w"><span class="lab">Closes</span></td><td class="w">FS.gap_joint_odds</td></tr>
+<tr><td class="w"><span class="lab">Needs first</span></td><td class="w">none</td></tr>
+<tr><td class="w"><span class="lab">May use</span></td><td class="w">FS.wave, FS.state, FS.odds_volume, FS.everywhere, FS.extra_volume, FS.open_eta</td></tr>
+<tr><td class="w"><span class="lab">Must keep</span></td><td class="w">Home: the Collapse. This object imports the result and derives none of it. · the volume is used once (row volume_once; the note of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.ONE_MOTION">FOLLOWS.ONE_MOTION</a> says used once too): the result keeps it. Whether the wave has the volume in it is the conflict x.volume · the import joint_odds prints three clauses. Its third, a product pairing in the reference volume, is no input of a derivation of this object (open point o.joint_odds_clause) · no line prints whether the strength o(x, t) is built from the overlaps 𝒪<sub>ab</sub><sup>φ</sup> of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a> (open point o.strength_from_overlap): the derivation says from what it is built · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.PHYSICAL_VOLUME">COLLAPSE.PHYSICAL_VOLUME</a>, note: To first order 𝒱 is the rule in the row Extra volume (row extra_volume). The result agrees with that row to first order</td></tr>
+<tr><td class="w"><span class="lab">Result awaited from the Collapse, for the rows</span></td><td class="w">FS.overlap_strength, FS.volume_factor, FS.volume, FS.joint_odds</td></tr>
+<tr><td class="w"><span class="lab">Gap it answers</span></td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.JOINT_ODDS">GAP.JOINT_ODDS</a></td></tr>
+<tr><td class="w"><span class="lab">State</span></td><td class="w">not derived</td></tr></tbody></table>
+<h3 id="d-FS.D4">FS.D4 · The whole offset from the offsets of the four forces</h3>
+<table class="obj"><tbody>
+<tr><td class="w"><span class="lab">Must give</span></td><td class="w">whether the four 𝐝<sub>a</sub><sup>φ</sup> alone make the whole offset 𝐝<sub>a</sub>, and how</td></tr>
+<tr><td class="w"><span class="lab">Units</span></td><td class="w">𝐝<sub>a</sub>: m</td></tr>
+<tr><td class="w"><span class="lab">Closes</span></td><td class="w">FS.whole_offset, FS.gap_forces</td></tr>
+<tr><td class="w"><span class="lab">Needs first</span></td><td class="w">FS.D1</td></tr>
+<tr><td class="w"><span class="lab">May use</span></td><td class="w">FS.next_center, FS.offset, FS.out_offset, FS.other_offsets, FS.candidates, FS.outcome_odds</td></tr>
+<tr><td class="w"><span class="lab">Must keep</span></td><td class="w">no row prints that the whole offset is made of the four offsets alone: the derivation decides it, with either answer · it says how the center of the odds X̄<sub>a</sub><sup>φ</sup> of each force (D1) stands to the one center of the odds of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION">COLLAPSE.CARRIES_MOTION</a> line 1 · it needs the offsets of all four forces: three of them are the results D1 of the other three force objects · no force enters: Φ and the size in newtons (D2) are no input. The way the four forces make the whole force is not found here: it depends on Φ and is found in D2 · the same n and the same t on both sides (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION">COLLAPSE.CARRIES_MOTION</a> line 1 prints the whole offset at t<sub>n</sub> + 1)</td></tr>
+<tr><td class="w"><span class="lab">Gap it answers</span></td><td class="w">no row</td></tr>
+<tr><td class="w"><span class="lab">State</span></td><td class="w">not derived</td></tr></tbody></table>
+<h3 id="d-FS.D5">FS.D5 · The joint wave of one pair, the wave of one participant, the values and the unit of the overlap</h3>
+<table class="obj"><tbody>
+<tr><td class="w"><span class="lab">Must give</span></td><td class="w">Ψ<sub>ab</sub> from Ψ<sub>n</sub>; Ψ<sub>a</sub> from Ψ<sub>ab</sub>; the values 𝓗 and the product Ψ<sub>ab</sub> Ψ<sub>ab</sub>* on them, with the arguments of each side; the unit of Ψ<sub>ab</sub>, of the measure and of 𝒪<sub>ab</sub><sup>φ</sup></td></tr>
+<tr><td class="w"><span class="lab">Units</span></td><td class="w">Ψ<sub>ab</sub>: unknown · Ψ<sub>a</sub>: unknown · the measure: 1 · 𝒪<sub>ab</sub><sup>φ</sup>: unknown</td></tr>
+<tr><td class="w"><span class="lab">Closes</span></td><td class="w">FS.joint_map, FS.one_of_joint, FS.value_space, FS.unit_overlap</td></tr>
+<tr><td class="w"><span class="lab">Needs first</span></td><td class="w">none</td></tr>
+<tr><td class="w"><span class="lab">May use</span></td><td class="w">FS.state, FS.configuration, FS.reading, FS.holder, FS.paths, FS.wave, FS.joint_wave, FS.overlap, FS.measure, FS.measure_choice, FS.same_point</td></tr>
+<tr><td class="w"><span class="lab">Must keep</span></td><td class="w">for two separate waves: Ψ<sub>ab</sub> = Ψ<sub>a</sub> ⊗ Ψ<sub>b</sub> · it says which reading the product of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a> line 2 has (condition c.kernel is Claude's reading); Chris Bergstrom decides · the same value on linked points (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#ROOT.GEOMETRY">ROOT.GEOMETRY</a> line 4) · every input row still holds when Ψ<sub>ab</sub> is made twice as large, and the overlap is then four times as large: no line fixes the size or the unit of Ψ (open point o.scale). Without such a line the unit of Ψ<sub>ab</sub> and of 𝒪<sub>ab</sub><sup>φ</sup> cannot follow from the inputs: for the unit the derivation says so and stops there</td></tr>
+<tr><td class="w"><span class="lab">Gap it answers</span></td><td class="w">no row</td></tr>
+<tr><td class="w"><span class="lab">State</span></td><td class="w">not derived</td></tr></tbody></table>
+<h3 id="d-FS.D6">FS.D6 · Why color closes by itself</h3>
+<table class="obj"><tbody>
+<tr><td class="w"><span class="lab">Must give</span></td><td class="w">the derivation of Ψ<sub>n</sub> = Ψ<sub>p</sub> ⊗ Ψ<sub>rest</sub> ⟹ 𝒢<sub>color</sub>Ψ<sub>p</sub> = Ψ<sub>p</sub> for every part p on its own; from which rows it follows is part of the result</td></tr>
+<tr><td class="w"><span class="lab">Units</span></td><td class="w">a statement: 1</td></tr>
+<tr><td class="w"><span class="lab">Closes</span></td><td class="w">FS.closes, FS.alone, FS.gap_color_closes</td></tr>
+<tr><td class="w"><span class="lab">Needs first</span></td><td class="w">none</td></tr>
+<tr><td class="w"><span class="lab">May use</span></td><td class="w">FS.thirds, FS.thirds_charge, FS.copies_labels, FS.copies_rows, FS.copies_three, FS.alone_count, FS.triality, FS.harmonic, FS.linked_value, FS.same_point, FS.linked_return, FS.standing_set, FS.participants_standing, FS.return_action</td></tr>
+<tr><td class="w"><span class="lab">Must keep</span></td><td class="w">the statement itself (rows alone and gap_color_closes) is no input · in the Geometry as written, charge can make up the missing third, and then one quark could stand alone (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.COLOR_CLOSES">GAP.COLOR_CLOSES</a>). So the inputs as listed do not give the statement: a further row or a further result is needed. The derivation says which. If it finds none, it says so and stops · no row derives it. Chris Bergstrom's account, a conjecture, is the 2 or 3 copies: a part on its own would carry part of a standing wave (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/conjectures.html#CONJECTURE.QUARK_ALONE">CONJECTURE.QUARK_ALONE</a>). No row ties the closing of color to a force or to an overlap, and the rows of the strong overlap are not listed as inputs: if the derivation needs one, it says which and why · the pattern (a,b) = (1,0), j = ½ stands under Disputes, against this conjecture (<a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#DISPUTE.QUARK_PARTS">DISPUTE.QUARK_PARTS</a>, row dispute_quark); <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.QUARK_COPIES">FOLLOWS.QUARK_COPIES</a> line 1 prints j = ½ (open point o.quark_pattern). The derivation does not take the disputed pattern as given: of the row copies_labels it does not use j = ½ · the statement is Chris Bergstrom's conjecture <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/conjectures.html#CONJECTURE.QUARK_ALONE">CONJECTURE.QUARK_ALONE</a>: a finished derivation proves it. A case that breaks it is not repaired here: it goes to Chris Bergstrom as it stands · the second line of the conjecture's row holds for a wave that comes back the same: it is not used to show that the wave comes back · the statement ends in 𝒢<sub>color</sub>Ψ<sub>p</sub> = Ψ<sub>p</sub>, and the legend says of 𝒢<sub>color</sub> only: one trip in color. The derivation says what 𝒢<sub>color</sub> does to the wave Ψ(x, t; u, S, V) (open point o.trip_in_color)</td></tr>
+<tr><td class="w"><span class="lab">Gap it answers</span></td><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#GAP.COLOR_CLOSES">GAP.COLOR_CLOSES</a></td></tr>
+<tr><td class="w"><span class="lab">State</span></td><td class="w">not derived</td></tr></tbody></table>
+<h2 id="premises">4. Premises</h2>
+<table class="obj"><thead>
+<tr><th scope="col">Row</th><th scope="col">Whose</th><th scope="col">Status</th><th scope="col">Rule</th></tr></thead><tbody>
+<tr><td class="w">FS.overlap</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a>, line 2</td><td class="w">supplied</td><td class="w">𝒪<sub>ab</sub><sup>φ</sup>(x, t) = Tr<sub>𝕂 ∖ 𝕂<sub>φ</sub></sub> [Ψ<sub>ab</sub>(x, x, t) Ψ<sub>ab</sub>*(x, x, t)], ∀(x, t) ∈ M₃ × M₁, ∀a ≠ b, ∀φ</td></tr>
+<tr><td class="w">FS.offset</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a>, line 3</td><td class="w">supplied</td><td class="w">𝐝<sub>a</sub><sup>φ</sup> = X̄<sub>a</sub><sup>φ</sup> − X<sub>a</sub> = 𝒟[Ψ<sub>a</sub>, {𝒪<sub>ab</sub><sup>φ</sup>(·, t) : b ≠ a}], 𝒟[Ψ<sub>a</sub>, 0] = 0</td></tr>
+<tr><td class="w">FS.odds_volume</td><td class="w">IMPORT · K.physical_volume</td><td class="w">supplied</td><td class="w">𝑤<sub>a</sub>(Ω) = ∫<sub>Ω</sub> |Ψ<sub>a</sub>|² dV / ∫<sub>all x</sub> |Ψ<sub>a</sub>|² dV, ∀a, ∀Ω · dV = 𝒱[o(x, t)] d³x, 𝒱[0] = 1, o &gt; o′ ⟹ 𝒱[o] &gt; 𝒱[o′]</td></tr>
+<tr><td class="w">FS.joint_odds</td><td class="w">IMPORT · K.joint_odds</td><td class="w">unknown</td><td class="w">P<sub>conf</sub> = unknown · one wave: 𝑤<sub>a</sub>(Ω) = ∫<sub>Ω</sub> |Ψ<sub>a</sub>|² dV / ∫<sub>all x</sub> |Ψ<sub>a</sub>|² dV, ∀a, ∀Ω · a product pairing in the reference volume: dΠ = ‖B<sub>J</sub>‖² ∏<sub>b</sub> dμ<sub>0b</sub> / ∫ ‖B<sub>J</sub>‖² ∏<sub>b</sub> dμ<sub>0b</sub>, B<sub>J</sub> the joint amplitude</td></tr>
+<tr><td class="w">FS.wave</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#ROOT.GEOMETRY">ROOT.GEOMETRY</a>, line 2</td><td class="w">supplied</td><td class="w">Ψ<sub>a</sub> : 𝔾 → 𝓗, ∀a</td></tr>
+<tr><td class="w">FS.center</td><td class="w">CLAUDE'S ROW · an input that each use supplies</td><td class="w">supplied</td><td class="w">X<sub>a</sub>(n, t) ∈ M₃</td></tr>
+<tr><td class="w">FS.state</td><td class="w">IMPORT · K.state</td><td class="w">supplied</td><td class="w">Ψ<sub>n</sub> = Ψ<sub>n</sub>(Y₁, …, Y<sub>N<sub>p</sub></sub>), Y<sub>i</sub> = (X<sub>i</sub>, ξ<sub>i</sub>) ∈ 𝒟, at every time of 𝒟 · ξ<sub>i</sub> ∈ G/H: both linked returns of each participant i</td></tr>
+<tr><td class="w">FS.holder</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.HOLDER">CONSERVATION.HOLDER</a>, line 1</td><td class="w">supplied</td><td class="w">Ψ<sub>n</sub> = (Ψ<sub>a</sub>)<sub>a ∈ 𝒜<sub>n</sub></sub>, ∀n</td></tr>
+<tr><td class="w">FS.pair</td><td class="w">CLAUDE'S ROW · an input that each use supplies</td><td class="w">supplied</td><td class="w">a, b ∈ 𝒜<sub>n</sub>, a ≠ b</td></tr>
+<tr><td class="w">FS.overlap_reading</td><td class="w">DECLARED UNKNOWN · class 6.5</td><td class="w">unknown</td><td class="w">Tr<sub>𝕂 ∖ 𝕂<sub>φ</sub></sub> [Ψ<sub>ab</sub>(x, x, t) Ψ<sub>ab</sub>*(x, x, t)]</td></tr>
+<tr><td class="w">FS.space_M3</td><td class="w">DECLARED UNKNOWN · class 6.4</td><td class="w">unknown</td><td class="w">x − x′ ∈ M₃ · x + x′ ∈ M₃ · every real multiple of x ∈ M₃ · 0 ∈ M₃ · |x − x′| · d³x, ∀x, x′ ∈ M₃</td></tr>
+<tr><td class="w">FS.unit_overlap</td><td class="w">DECLARED UNKNOWN · class 6.4</td><td class="w">unknown</td><td class="w">[𝒪<sub>ab</sub><sup>φ</sup>] = [Ψ<sub>ab</sub>]² × [the measure]</td></tr>
+<tr><td class="w">FS.phase_draw</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.PHASE_DRAW">COLLAPSE.PHASE_DRAW</a>, line 1</td><td class="w">supplied</td><td class="w">Prob(λ<sub>n</sub> = λ) = 𝑤<sub>λ</sub>, ∀λ ∈ Λ(Ψ<sub>n</sub>), Σ<sub>λ ∈ Λ(Ψ<sub>n</sub>)</sub> 𝑤<sub>λ</sub> = 1, ∀n</td></tr>
+<tr><td class="w">FS.next_step</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.NEXT_STEP">COLLAPSE.NEXT_STEP</a>, line 1</td><td class="w">supplied</td><td class="w">Λ(Ψ<sub>n</sub>) ≠ ∅, λ<sub>n</sub> ∈ Λ(Ψ<sub>n</sub>), Ψ<sub>n+1</sub> ≠ Ψ<sub>n</sub>, ∀n ∈ ℤ</td></tr>
+<tr><td class="w">FS.depends_all</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.DEPENDENCE">COLLAPSE.DEPENDENCE</a>, line 1</td><td class="w">supplied</td><td class="w">∂𝑤<sub>b</sub>(·, t)/∂Ψ<sub>a</sub> ≠ 0, ∀a ≠ b, ∀t</td></tr>
+<tr><td class="w">FS.observe_no_frequency</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#OBSERVE.FREQUENCY">OBSERVE.FREQUENCY</a>, line 2</td><td class="w">supplied</td><td class="w">freq(a) ∩ freq(K) = ∅ ⟹ 𝑤(Y | dV, a) = 𝑤(Y | dV), ∀Y, ∀K</td></tr>
+<tr><td class="w">FS.force</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a>, line 4</td><td class="w">supplied</td><td class="w">F<sub>a</sub><sup>φ</sup> = Φ[𝐝<sub>a</sub><sup>φ</sup>, Ψ<sub>a</sub>], F<sub>a</sub><sup>φ</sup> = 0 ⟺ 𝐝<sub>a</sub><sup>φ</sup> = 0, ∀φ ∈ {gravity, electric, weak, strong}, ∀a, ∀t, ∀n</td></tr>
+<tr><td class="w">FS.out_offset</td><td class="w">CLAUDE'S ROW · follows from the rows it uses</td><td class="w">unknown</td><td class="w">𝐝<sub>a</sub><sup>strong</sup> = 𝒟[Ψ<sub>a</sub>, {𝒪<sub>ab</sub><sup>strong</sup>(·, t) : b ≠ a}]</td></tr>
+<tr><td class="w">FS.whole_force</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.AT_ONCE">FORCES.AT_ONCE</a>, line 2</td><td class="w">supplied</td><td class="w">F<sub>a</sub>(n, t) = 𝓕<sub>a</sub>[Ψ<sub>n</sub>(·, t)], Θ(n, x, t) = 𝒬[Ψ<sub>n</sub>(·, t)](x), ∀a, ∀x, ∀t, ∀n</td></tr>
+<tr><td class="w">FS.momentum_push</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.MOMENTUM">CONSERVATION.MOMENTUM</a>, line 3</td><td class="w">supplied</td><td class="w">Δ𝐩<sub>a</sub> = F<sub>a</sub> Δτ<sub>n</sub>, ∀a ≠ light, ∀n</td></tr>
+<tr><td class="w">FS.momentum_sum</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.MOMENTUM">CONSERVATION.MOMENTUM</a>, line 2</td><td class="w">supplied</td><td class="w">Σ<sub>a</sub> Δ𝐩<sub>a</sub>(n, t) = 0, Δ𝐩<sub>a</sub>(n, t) = 𝐩<sub>a</sub>(n + 1, t) − 𝐩<sub>a</sub>(n, t), ∀t, ∀n</td></tr>
+<tr><td class="w">FS.momentum_total</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.MOMENTUM">CONSERVATION.MOMENTUM</a>, line 1</td><td class="w">supplied</td><td class="w">Σ<sub>a ∈ 𝒜<sub>n</sub></sub> 𝐩<sub>a</sub>(n, t) = 𝐩<sub>tot</sub>, Σ<sub>a ∈ 𝒜<sub>n</sub></sub> 𝐉<sub>a</sub>(n, t) = 𝐉<sub>tot</sub>, ∀t, ∀n</td></tr>
+<tr><td class="w">FS.least_step</td><td class="w">IMPORT · K.least_step</td><td class="w">unknown</td><td class="w">Δτ<sub>n</sub> = min {Δτ &gt; 0 : Λ(Ψ<sub>n</sub>, Δτ) ≠ ∅}, ∀n</td></tr>
+<tr><td class="w">FS.next_center</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION">COLLAPSE.CARRIES_MOTION</a>, line 1</td><td class="w">supplied</td><td class="w">t<sub>n+1</sub> = t<sub>n</sub> + 1, Σ<sub>λ ∈ Λ(Ψ<sub>n</sub>)</sub> 𝑤<sub>λ</sub> X<sub>a</sub><sup>λ</sup>(n + 1, t<sub>n+1</sub>) = X<sub>a</sub>(n, t<sub>n</sub> + 1) + 𝐝<sub>a</sub>(n, t<sub>n</sub> + 1), ∀a, ∀n</td></tr>
+<tr><td class="w">FS.momentum_wave</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.MOMENTUM">CONSERVATION.MOMENTUM</a>, line 4</td><td class="w">supplied</td><td class="w">𝐩<sub>a</sub> = ℏ𝐤<sub>a</sub>, ∀𝐤<sub>a</sub></td></tr>
+<tr><td class="w">FS.velocity</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION">COLLAPSE.CARRIES_MOTION</a>, line 2</td><td class="w">supplied</td><td class="w">v<sub>a</sub>(n) = [X<sub>a</sub>(n, t<sub>n</sub> + 1) − X<sub>a</sub>(n, t<sub>n</sub>)]/Δτ<sub>n</sub>, ∀a, ∀n</td></tr>
+<tr><td class="w">FS.holder_total</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.HOLDER">CONSERVATION.HOLDER</a>, line 2</td><td class="w">supplied</td><td class="w">ℳ = Σ<sub>a ∈ 𝒜<sub>n</sub></sub> E<sub>a</sub>(n, t), 𝐩<sub>tot</sub> = Σ<sub>a ∈ 𝒜<sub>n</sub></sub> 𝐩<sub>a</sub>(n, t), ∀t, ∀n</td></tr>
+<tr><td class="w">FS.energy_momentum</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GEOMETRY.REST_ENERGY">GEOMETRY.REST_ENERGY</a>, line 1</td><td class="w">supplied</td><td class="w">E² = (C|𝐩|)² + E₀², v = C²𝐩/E, ∀a</td></tr>
+<tr><td class="w">FS.at_once_all</td><td class="w">CLAUDE'S ROW · follows from the rows it uses</td><td class="w">derived</td><td class="w">Δt = t<sub>end</sub> − t<sub>start</sub> = 0, ∀a, ∀b ≠ a, ∀|X<sub>a</sub> − X<sub>b</sub>| ∈ [0, ∞)</td></tr>
+<tr><td class="w">FS.whole_offset</td><td class="w">DECLARED UNKNOWN · class 6.4</td><td class="w">unknown</td><td class="w">𝐝<sub>a</sub>(n, t) from 𝐝<sub>a</sub><sup>gravity</sup>, 𝐝<sub>a</sub><sup>electric</sup>, 𝐝<sub>a</sub><sup>weak</sup>, 𝐝<sub>a</sub><sup>strong</sup></td></tr>
+<tr><td class="w">FS.other_offsets</td><td class="w">DECLARED UNKNOWN · class 6.2</td><td class="w">unknown</td><td class="w">𝐝<sub>a</sub><sup>φ</sup> ∈ M₃, ∀φ ∈ {gravity, electric, weak, strong}, φ ≠ strong</td></tr>
+<tr><td class="w">FS.everywhere</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#WAVE.EVERYWHERE">WAVE.EVERYWHERE</a>, line 2</td><td class="w">supplied</td><td class="w">so ∫ |Ψ<sub>a</sub>(x, t)|² |Ψ<sub>b</sub>(x, t)|² dV &gt; 0, ∀a, ∀b, ∀t</td></tr>
+<tr><td class="w">FS.extra_volume</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GRAVITY.LOCAL_VOLUME">GRAVITY.LOCAL_VOLUME</a>, line 1</td><td class="w">supplied</td><td class="w">dV<sub>h</sub>/dV₀ = 1 + η<sub>V</sub> Σ<sub>k≠1</sub> p<sub>k</sub>(z − y<sub>k</sub>), η<sub>V</sub> ≥ 0</td></tr>
+<tr><td class="w">FS.open_eta</td><td class="w">OPEN VALUE · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/open-values-and-gaps.html#OPEN.VOLUME_FACTOR">OPEN.VOLUME_FACTOR</a>, line 1</td><td class="w">unknown</td><td class="w">1 + η<sub>V</sub> 𝒞 · η<sub>V</sub> to be measured</td></tr>
+<tr><td class="w">FS.candidates</td><td class="w">IMPORT · K.candidates</td><td class="w">unknown</td><td class="w">Λ = Λ[Ψ<sub>n</sub>, Δτ] = {λ : Ψ⁺<sub>λ</sub> is a complete candidate} · O<sub>fin</sub> ⟹ Λ = {λ : d<sub>λ</sub> &gt; 0}</td></tr>
+<tr><td class="w">FS.outcome_odds</td><td class="w">IMPORT · K.only_permitted</td><td class="w">supplied</td><td class="w">𝑤<sub>λ</sub> = 0, ∀λ ∉ Λ(Ψ<sub>n</sub>), ∀n · 𝑤<sub>λ</sub> = 𝑤<sup>all</sup><sub>λ</sub> / Σ<sub>λ′ ∈ Λ(Ψ<sub>n</sub>)</sub> 𝑤<sup>all</sup><sub>λ′</sub>, ∀λ ∈ Λ(Ψ<sub>n</sub>), ∀n</td></tr>
+<tr><td class="w">FS.configuration</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#PATHS.ALL">PATHS.ALL</a>, line 2</td><td class="w">supplied</td><td class="w">Ψ<sub>n</sub>(Q₁, …, Q<sub>m</sub>), Qᵢ = (xᵢ, tᵢ, gᵢ) ∈ 𝔾, tᵢ ∈ 𝕋, ∀i</td></tr>
+<tr><td class="w">FS.reading</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#PATHS.ALL">PATHS.ALL</a>, line 3</td><td class="w">supplied</td><td class="w">a reading at the time t : t₁ = t₂ = … = t<sub>m</sub> = t</td></tr>
+<tr><td class="w">FS.paths</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#PATHS.ALL">PATHS.ALL</a>, line 1</td><td class="w">supplied</td><td class="w">Ψ(x, t, g) = Σ<sub>γ ∈ 𝒫(x, t, g)</sub> ψ(γ), ψ(γ) ≠ 0, ∀γ ∈ 𝒫(x, t, g), ∀(x, t, g) ∈ 𝔾</td></tr>
+<tr><td class="w">FS.joint_wave</td><td class="w">CLAUDE'S ROW · an input that each use supplies</td><td class="w">supplied</td><td class="w">Ψ<sub>ab</sub>(x, x, t) = Ψ<sub>ab</sub>(x, t; g<sub>a</sub>; g<sub>b</sub>), g<sub>a</sub> = (u<sub>a</sub>, S<sub>a</sub>, V<sub>a</sub>), g<sub>b</sub> = (u<sub>b</sub>, S<sub>b</sub>, V<sub>b</sub>) · one value at linked points of g<sub>a</sub> and one value at linked points of g<sub>b</sub></td></tr>
+<tr><td class="w">FS.measure</td><td class="w">IMPORT · S.measure</td><td class="w">fixed</td><td class="w">A<sub>int</sub> ∧ A<sub>R</sub> ⟹ dν<sub>K</sub> = dμ<sub>charge</sub> dμ<sub>S</sub> dμ<sub>color</sub> on U(1) × SU(2) × SU(3) · dμ<sub>S</sub> = ω⁵ ∧ ω⁶ ∧ ω⁷/∫<sub>SU(2)</sub> ω⁵ ∧ ω⁶ ∧ ω⁷, ∫<sub>SU(2)</sub> dμ<sub>S</sub> = 1</td></tr>
+<tr><td class="w">FS.measure_choice</td><td class="w">IMPORT · S.measure_choice</td><td class="w">supplied</td><td class="w">dν<sub>K</sub> = √k<sub>s</sub> d¹²ξ/∫√k<sub>s</sub> d¹²ξ, k<sub>s</sub> = det(k<sub>ab</sub>)<sub>a,b=4,…,15</sub></td></tr>
+<tr><td class="w">FS.same_point</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#ROOT.GEOMETRY">ROOT.GEOMETRY</a>, line 4</td><td class="w">supplied</td><td class="w">(z, S, U) = (ζz, S, ζU) = (z, S·diag(ζ, ζ⁻¹), ζU), ∀(z, S, U)</td></tr>
+<tr><td class="w">FS.thirds</td><td class="w">FOLLOWS · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.THIRDS">FOLLOWS.THIRDS</a>, line 1</td><td class="w">derived</td><td class="w">h<sub>E</sub> = (ζ, I₂, ζI₃), ζ<sup>n+τ</sup> = 1 ⟺ n ≡ −τ (mod 3)</td></tr>
+<tr><td class="w">FS.thirds_charge</td><td class="w">FOLLOWS · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.THIRDS">FOLLOWS.THIRDS</a>, line 2</td><td class="w">derived</td><td class="w">τ = 0: q/e = m · τ = 1: q/e = m − ⅓ · τ = −1: q/e = m + ⅓, m ∈ ℤ</td></tr>
+<tr><td class="w">FS.copies_labels</td><td class="w">FOLLOWS · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.QUARK_COPIES">FOLLOWS.QUARK_COPIES</a>, line 1</td><td class="w">derived</td><td class="w">j = ½, κ = 2m<sub>R</sub> = ±1, n = 3q/e = −1 or 2: κ = −1 returns, κ = +1 doesn’t</td></tr>
+<tr><td class="w">FS.copies_rows</td><td class="w">FOLLOWS · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.QUARK_COPIES">FOLLOWS.QUARK_COPIES</a>, line 2</td><td class="w">derived</td><td class="w">color row r = 1, 2, 3: h<sub>E</sub> and h<sub>S</sub> turn the color by ζI₃, the same factor for every r</td></tr>
+<tr><td class="w">FS.copies_three</td><td class="w">FOLLOWS · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.QUARK_COPIES">FOLLOWS.QUARK_COPIES</a>, line 3</td><td class="w">derived</td><td class="w">⟹ at κ = −1 all three rows return: 3 independent copies at fixed spin and charge</td></tr>
+<tr><td class="w">FS.alone_count</td><td class="w">CONJECTURE · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/conjectures.html#CONJECTURE.QUARK_ALONE">CONJECTURE.QUARK_ALONE</a>, line 2</td><td class="w">derived</td><td class="w">𝒢<sub>color</sub>Ψ<sub>p</sub> = ζ<sup>N<sub>q</sub> − N<sub>q̄</sub></sup> Ψ<sub>p</sub>, ζ = e<sup>2πi/3</sup> ⟹ N<sub>q</sub> − N<sub>q̄</sub> ∈ {0, ±3, ±6, …}</td></tr>
+<tr><td class="w">FS.triality</td><td class="w">IMPORT · C.triality</td><td class="w">derived</td><td class="w">τ ≡ a − b<sub>C</sub> (mod 3), τ ∈ {−1, 0, 1}</td></tr>
+<tr><td class="w">FS.harmonic</td><td class="w">IMPORT · C.harmonic</td><td class="w">derived</td><td class="w">exp(+iμθ), μ ∈ spec(C<sub>i</sub><sup>(a, b)</sup>)</td></tr>
+<tr><td class="w">FS.linked_value</td><td class="w">CLAUDE'S ROW · follows from the rows it uses</td><td class="w">derived</td><td class="w">Ψ<sub>a</sub>(x, t; ζu, S, ζV) = Ψ<sub>a</sub>(x, t; u, S, V) = Ψ<sub>a</sub>(x, t; u, S·diag(ζ, ζ⁻¹), ζV), ∀(u, S, V), ∀(x, t), ∀a</td></tr>
+<tr><td class="w">FS.linked_return</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#ROOT.GRANULARITY">ROOT.GRANULARITY</a>, line 8</td><td class="w">supplied</td><td class="w">Ψ ∈ 𝒲 ⟺ c₁ + m₁ − m₂ ∈ 3ℤ, ξ + m₁ − m₂ ∈ 3ℤ, (c₁, j, m₁, m₂) ≠ (0, 0, 0, 0), ξ ∈ {−2j, −2j + 2, …, 2j}</td></tr>
+<tr><td class="w">FS.standing_set</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#ROOT.GRANULARITY">ROOT.GRANULARITY</a>, line 3</td><td class="w">supplied</td><td class="w">𝒲 = {Ψ : ∃i ∈ 𝕂, ∂<sub>i</sub>Ψ ≠ 0, γΨ(·, t) = Ψ(·, t), ∀γ ∈ Γ, ∀t ∈ 𝕋}</td></tr>
+<tr><td class="w">FS.participants_standing</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#ROOT.GRANULARITY">ROOT.GRANULARITY</a>, line 4</td><td class="w">supplied</td><td class="w">Ψ<sub>a</sub> ∈ 𝒲, ∀a ∈ 𝒜<sub>n</sub> : ∃i ∈ 𝕂, ∂<sub>i</sub>Ψ<sub>a</sub> ≠ 0, ∀n</td></tr>
+<tr><td class="w">FS.return_action</td><td class="w">PREMISES ROW · <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#ROOT.GRANULARITY">ROOT.GRANULARITY</a>, line 5</td><td class="w">supplied</td><td class="w">γΨ = e<sup>iA<sub>γ</sub>[Ψ]/ℏ</sup> Ψ ⟹ (γΨ = Ψ ⟺ A<sub>γ</sub>[Ψ] ∈ 2πℏ ℤ)</td></tr></tbody></table>
+<p>A derivation may use a row that is not in this list only after the row is added here in a new revision, with its source. A row with the status proposed is Claude's reading and waits for Chris Bergstrom's check: a derivation that uses it says so.</p>
+<p>Open conflict x.volume: Is the physical volume already in the wave?</p>
+<table class="obj"><thead>
+<tr><th scope="col">Where</th><th scope="col">Text</th></tr></thead><tbody>
+<tr><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.ONE_MOTION">FOLLOWS.ONE_MOTION</a>, sentence</td><td class="w">The Collapse picks by the wave squared times the physical volume. The volume is already in the wave.</td></tr>
+<tr><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#COLLAPSE.PHYSICAL_VOLUME">COLLAPSE.PHYSICAL_VOLUME</a>, note 2</td><td class="w">The volume is used once: Ψ<sub>a</sub> doesn’t have it in it yet. The square is derived from three rules: paths to the same outcome add first, the odds of separate channels add, and the total is the same in every basis. See The Collapse, C4.</td></tr></tbody></table>
+<p>The center of the odds X̄<sub>a</sub><sup>φ</sup> is taken with the physical volume dV. Which of the two rows holds decides whether dV multiplies |Ψ<sub>a</sub>|² once more. Both sides are carried as Chris Bergstrom prints them: the note of the Premises page as the row volume_once, the sentence of What Follows as the row volume_in_wave. It is unresolved at the rows odds_volume and joint_odds and in the derivations D1 and D3. Both rows say that the volume is used once: the note of the Premises page, and the note of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.ONE_MOTION">FOLLOWS.ONE_MOTION</a> (Derived from the conservation test and the premise that the Collapse picks by the wave squared times the physical volume, used once). What differs is whether the wave has the volume in it. Line 1 of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/what-follows.html#FOLLOWS.ONE_MOTION">FOLLOWS.ONE_MOTION</a> writes the odds with a wave χ and with an amplitude b; it holds a clock rate and is not carried (open point o.one_motion). Whether the two sentences speak of one wave or of two ways to write it: no line. Not decided here: Chris Bergstrom's to decide.</p>
+<p>Open conflict x.state_form: Is the configuration a list of single waves or one function of all the end points?</p>
+<table class="obj"><thead>
+<tr><th scope="col">Where</th><th scope="col">Text</th></tr></thead><tbody>
+<tr><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.HOLDER">CONSERVATION.HOLDER</a>, line 1</td><td class="w">Ψ<sub>n</sub> = (Ψ<sub>a</sub>)<sub>a ∈ 𝒜<sub>n</sub></sub>, ∀n</td></tr>
+<tr><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#PATHS.ALL">PATHS.ALL</a>, line 2</td><td class="w">Ψ<sub>n</sub>(Q₁, …, Q<sub>m</sub>), Qᵢ = (xᵢ, tᵢ, gᵢ) ∈ 𝔾, tᵢ ∈ 𝕋, ∀i</td></tr></tbody></table>
+<p><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#CONSERVATION.HOLDER">CONSERVATION.HOLDER</a> line 1 writes the configuration as the waves, one for each participant. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#PATHS.ALL">PATHS.ALL</a> line 2 writes one function of all the end points, and so does the import K.state. A list of single waves holds no joint wave that is not a product; one function of all the end points does. Which form holds decides what the joint wave Ψ<sub>ab</sub> is and what the unknown joint_map has to give. No row links the number of members of 𝒜<sub>n</sub>, the m of <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#PATHS.ALL">PATHS.ALL</a> and the N<sub>p</sub> of K.state. Not decided here: Chris Bergstrom's to decide.</p>
+<p>Open conflict x.D_arguments: Does the map 𝒟 take the wave Ψ<sub>a</sub> beside the overlaps?</p>
+<table class="obj"><thead>
+<tr><th scope="col">Where</th><th scope="col">Text</th></tr></thead><tbody>
+<tr><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a>, line 3</td><td class="w">𝐝<sub>a</sub><sup>φ</sup> = X̄<sub>a</sub><sup>φ</sup> − X<sub>a</sub> = 𝒟[Ψ<sub>a</sub>, {𝒪<sub>ab</sub><sup>φ</sup>(·, t) : b ≠ a}], 𝒟[Ψ<sub>a</sub>, 0] = 0</td></tr>
+<tr><td class="w"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.OVERLAP">FORCES.OVERLAP</a>, note 1</td><td class="w">𝒟: a map of the overlaps and of nothing else: no overlap, no offset</td></tr></tbody></table>
+<p>Line 3 prints Ψ<sub>a</sub> as the first argument of 𝒟. The legend of the same row says a map of the overlaps and of nothing else. The derivation D1 has to state its inputs. Not decided here: Chris Bergstrom's to decide.</p>
+<h2 id="limits">5. Limits</h2>
+<ul>
+<li>No pair energy and no gradient of one: F = −dU/dd is the conventional route and is not an input.</li>
+<li>No Maxwell or Yang–Mills equations, no potential, no exchanged particle and no delayed response. <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#FORCES.AT_ONCE">FORCES.AT_ONCE</a>: Δt = 0.</li>
+<li>No comparison with a measured value while deriving. The comparison is made once, after the derivation is finished.</li>
+<li>No demand that the result have a given form. The form is what the derivation gives.</li>
+<li>Every calculation on the 16 directions of the Geometry.</li>
+<li>A missing value is declared unknown. It is never filled.</li>
+<li>No clock rate is an input; of the row whole_force only the force is taken, not the readings Θ. No formula is taken from a page on relativity. Chris Bergstrom's premises stay inputs, <a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/housekeeping/premises.html#GEOMETRY.REST_ENERGY">GEOMETRY.REST_ENERGY</a> line 1 among them. What is needed of the physical volume comes from the Collapse through D3. This limit is Claude's: no row of the five pages prints it, and Chris Bergstrom can lift it.</li></ul>
+<p>The live pages (docs/forces/strong-reconstruction.html, docs/forces/four-force-overlaps.html) print 16 table rows in which a marker of a conventional route stands. None is an input:</p>
+<table class="obj"><thead>
+<tr><th scope="col">Flagged on the live page</th><th scope="col">Page</th><th scope="col">Under</th><th scope="col">Marker found in the row</th></tr></thead><tbody>
+<tr><td class="w">Interaction</td><td class="w">docs/forces/strong-reconstruction.html</td><td class="w">Strong Interaction — Numerical Specification</td><td class="w">screen</td></tr>
+<tr><td class="w">Boundary</td><td class="w">docs/forces/strong-reconstruction.html</td><td class="w">3. Where — M₃</td><td class="w">screen</td></tr>
+<tr><td class="w">Local vertex</td><td class="w">docs/forces/strong-reconstruction.html</td><td class="w">9. Interaction overlap</td><td class="w">∇φ</td></tr>
+<tr><td class="w">Overlap</td><td class="w">docs/forces/strong-reconstruction.html</td><td class="w">9. Interaction overlap</td><td class="w">∇φ</td></tr>
+<tr><td class="w">Gluons · QCD</td><td class="w">docs/forces/strong-reconstruction.html</td><td class="w">Carrier and range</td><td class="w">gauge, QCD, Gluon</td></tr>
+<tr><td class="w">Source law</td><td class="w">docs/forces/strong-reconstruction.html</td><td class="w">Derivations and controls</td><td class="w">Source</td></tr>
+<tr><td class="w">Pion exchange</td><td class="w">docs/forces/strong-reconstruction.html</td><td class="w">Derivations and controls</td><td class="w">Pion</td></tr>
+<tr><td class="w">Photon · γ</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">3. Which waves carry the interaction?</td><td class="w">gauge, photon</td></tr>
+<tr><td class="w">Gluon · g</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">3. Which waves carry the interaction?</td><td class="w">Gluon, propagat</td></tr>
+<tr><td class="w">One-form control</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">3. Which waves carry the interaction?</td><td class="w">propagat</td></tr>
+<tr><td class="w">Source law</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">5. What makes a color link cost energy?</td><td class="w">Source</td></tr>
+<tr><td class="w">Gradient bound</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">5. What makes a color link cost energy?</td><td class="w">∇φ</td></tr>
+<tr><td class="w">Combine</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">5. What makes a color link cost energy?</td><td class="w">∇φ</td></tr>
+<tr><td class="w">Unscreened control</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">7. What remains between two singlets?</td><td class="w">screen</td></tr>
+<tr><td class="w">One scalar per carrier</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">8. Tests for particle reconstruction</td><td class="w">photon</td></tr>
+<tr><td class="w">d and s thresholds</td><td class="w">docs/forces/four-force-overlaps.html</td><td class="w">8. Tests for particle reconstruction</td><td class="w">screen</td></tr></tbody></table>
+<h2 id="lean">6. Lean proof chain</h2>
+<p>The statements of the Lean Proofs file may be used by a derivation once they are proven. Until then a derivation that uses one names it as an open hypothesis.</p>
+<table class="obj"><thead>
+<tr><th scope="col">Lean target</th><th scope="col">Name</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td class="w">FS.L1</td><td class="w">The numbers of directions</td><td class="w">not proven</td></tr>
+<tr><td class="w">FS.L2</td><td class="w">Two separate waves: the overlap is a product</td><td class="w">not proven</td></tr>
+<tr><td class="w">FS.L3</td><td class="w">Every internal direction added up leaves the product of the squares</td><td class="w">not proven</td></tr>
+<tr><td class="w">FS.L4</td><td class="w">Adding up in two steps</td><td class="w">not proven</td></tr>
+<tr><td class="w">FS.L5</td><td class="w">A gravity overlap above zero: the overlap is not the zero function; and two separate waves inside the causal boundary</td><td class="w">not proven</td></tr>
+<tr><td class="w">FS.L6</td><td class="w">A wave and its conjugate</td><td class="w">not proven</td></tr>
+<tr><td class="w">FS.L7</td><td class="w">No overlap, no offset, no force</td><td class="w">not proven</td></tr>
+<tr><td class="w">FS.L8</td><td class="w">With the same participants and no light the whole forces add up to zero</td><td class="w">not proven</td></tr></tbody></table>
+<h2 id="tests">7. Tests</h2>
+<p>T23, for each target: the derivation starts from the rows listed under May use and from no other; every step is an equation; the result has the unit printed under Units; it keeps every line under Must keep; it is read by a reader who took no part and recomputed. A comparison with a measured value is made once, after the derivation is finished, and never steers it.</p>
+<table class="obj"><thead>
+<tr><th scope="col">Target</th><th scope="col">Sub-check</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td class="w">FS.D1</td><td class="w">inputs only from the list</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D1</td><td class="w">unit of the result</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D1</td><td class="w">lines under Must keep</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D1</td><td class="w">recomputed by a reader who took no part</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D2</td><td class="w">inputs only from the list</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D2</td><td class="w">unit of the result</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D2</td><td class="w">lines under Must keep</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D2</td><td class="w">recomputed by a reader who took no part</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D3</td><td class="w">inputs only from the list</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D3</td><td class="w">unit of the result</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D3</td><td class="w">lines under Must keep</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D3</td><td class="w">recomputed by a reader who took no part</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D4</td><td class="w">inputs only from the list</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D4</td><td class="w">unit of the result</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D4</td><td class="w">lines under Must keep</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D4</td><td class="w">recomputed by a reader who took no part</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D5</td><td class="w">inputs only from the list</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D5</td><td class="w">unit of the result</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D5</td><td class="w">lines under Must keep</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D5</td><td class="w">recomputed by a reader who took no part</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D6</td><td class="w">inputs only from the list</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D6</td><td class="w">unit of the result</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D6</td><td class="w">lines under Must keep</td><td class="w">BLOCKED: not derived</td></tr>
+<tr><td class="w">FS.D6</td><td class="w">recomputed by a reader who took no part</td><td class="w">BLOCKED: not derived</td></tr></tbody></table>
+<p>The contract tests K1 and K2 of the numerical specification are the first tests any candidate for 𝒟 and Φ must pass.</p>
+<table class="obj"><thead>
+<tr><th scope="col">Decision</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td class="w">Documentation complete</td><td class="w">PASS · the result of the checks of this program only (the groups C01 to C21 and the broken copies). It is not the result of T20, T21, T22 or T23, and it is no statement on the package as a whole</td></tr>
+<tr><td class="w">Derivation complete (T23)</td><td class="w">BLOCKED by design: 6 targets, none derived</td></tr>
+<tr><td class="w">Numerically determined</td><td class="w">NO</td></tr></tbody></table>
+<table class="obj details"><thead>
+<tr><th scope="col">Item</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td class="w">Specification</td><td class="w">The Strong Nuclear Force, revision 2, 2026-12-31</td></tr>
+<tr><td class="w">Written by</td><td class="w">Claude (Claude) personally, on Chris Bergstrom's order of 31 Dec 2026. No Codex and no helper wrote a row. Revision 2 takes in the findings of three readers of the stripped text and of three Codex reviews; Claude accepted or refused each change.</td></tr></tbody></table>
+<footer><p class="byline">Written by Chris Bergstrom with significant help from Claude</p></footer>
+</main>
+</div>
+<div class="sitefoot"><div class="in"><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/">Contents</a><a href="https://chrisbergstrombeamish.github.io/yang-mass-gap/backup/">Backup: earlier versions of articles</a></div></div>
+</body></html>

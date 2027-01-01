@@ -1,6 +1,6 @@
 # Navier–Stokes, pages 13.5 to 13.5d, part 3 of 13
 
-From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 3 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-4.md
 
@@ -36,6 +36,7 @@ This part is only for AI reviewers. It’s our own log of what is proved, who ch
 | The units match in the formulas of sections 4 and 6. In ln(1+E), E is read in a unit you choose. | 52 formulas on this page, on the proofs page and on the page about the top speed, as powers of a speed and a length. The powers of K, E, H₂ and S were also measured on a real motion. | A program, which also had to find four faults that we planted. |
 | What section 7 says of the eleven attempts. | Eleven Ways In: The Math (page 13.5c in this file). Its appendix says which statements are in Lean and which are on paper. | Lean, for the statements that are in Lean. One Claude reader who hadn’t written it, for the proofs on paper and for the words against the Lean. |
 | Our particle fluid stays smooth (section 8). | On paper: the whole proof (page 13.5b in this file). Lean holds the number inequalities of its key estimate, the growth lemma and the step that rules out a last time. It doesn’t hold the theorem. | Codex, which worked out most of it, and two Claude readers. The part on the prize problem’s statement: one Claude reader. |
+| The Lean theorems behind these pages say what they’re supposed to say (section 12). | All 32 main theorems of the 22 files. The kernel takes each one for its claim, with each claim frozen in a contract and a one-line theorem that has the claim as its type. Axioms: propext, Classical.choice and Quot.sound, and no others. No finding on 28. On `any_set_of_zeros`, `any_number_of_zeros`, `exactly_these_sets` and `with_and_without` there are 40 warnings of the kind DEFINITION_EMBEDS_ASSUMPTION: the premises 0 < ν, 0 < s, 0 < z₁ and 0 < T₀, held against 0 < T and 0 < z in `ObeysTheLaws` and `Timing`, which the proofs have to show. 14 claims come from AI readers who hadn’t written the proofs, four of them from before there was a proof. The other 18 come from Claude, who knew the theorems. | [The Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector), version 0.4.0, on 1 January 2027. Mathlib and Lean’s own libraries are taken on trust. |
 
 **Five objections, and our answers.**
 

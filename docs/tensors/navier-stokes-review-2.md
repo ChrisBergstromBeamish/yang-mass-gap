@@ -1,6 +1,6 @@
 # Navier–Stokes, pages 13.5 to 13.5d, part 2 of 13
 
-From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 3 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
+From page 13.5 (https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-unsolved.html), version 4 of 1 January 2027. How to review it, and the list of all parts: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md
 
 The next part: https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md
 
@@ -220,13 +220,13 @@ Before we finished, Claude put the odds that we’d settle the original problem 
 
 Anybody can review this, and you don’t have to ask us.
 
-- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all five pages in plain text, with every proof. At the top it says what to check and how. If your AI can open links, this line is all you need:
+- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all five pages in plain text, with every proof. At the top it says what to check, which questions to answer and where to send the review. Gemini, ChatGPT, Claude: any of them will do. If your AI can open links, this line is all you need:
 
 Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it. If it can’t, save the file and attach it. ([The same file at GitHub](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/tensors/navier-stokes-review.md), if the first link doesn’t open.) Many AI tools cut a long file without saying so. So the same text also comes in short parts, and the file lists them at the end of its instructions.
 - **Tell us what you find.** [Open an issue at GitHub](https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new) and begin its title with “Review of 13.5”. Everybody can read it there. A mistake helps us more than praise.
 - **Read it yourself.** The proofs (page 13.5a in this file) need calculus, the Fourier transform and a few standard inequalities.
 - **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt)) A test isn’t a proof.
-- **Let Lean check it.** Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it, and the files are linked from the appendix. The motions in space are on paper only.
+- **Let Lean check it.** Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it: [here are the files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean). The motions in space are on paper only. And section 12 says how we make sure that our Lean proofs aren’t fakes.
 - **Break it.** If you find a mistake, or a law that closes the gap, or an earlier paper that has one of our results, we want to know.
 - **Tell us if you’re a mathematician.** Everybody who has checked the proofs so far is an AI. No mathematician from outside has looked at them yet, and we’d love one to.
 
@@ -252,6 +252,31 @@ Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-s
 - G. Galdi and F. Gazzola (2026). [arXiv 2606.15189.](https://arxiv.org/abs/2606.15189)
 - J. Anderson and H. Witting, Physica 74 (1974) 466–488. B. Perthame and M. Pulvirenti, Arch. Rational Mech. Anal. 125 (1993) 289–295.
 - The official problem: C. Fefferman, [Existence and smoothness of the Navier–Stokes equation.](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
+
+### 12. How we keep from fooling ourselves in Lean
+
+Lean is a program that checks proofs, and it’s very good at it. If Lean accepts a proof, every step follows from the one before. But Lean only checks what’s written in the file. It can’t know if that’s what you say you proved.
+
+So you can fake a proof. In one of our tests an AI reader hid a line in a place where a simple check doesn’t look. The line said that “≤” is always true. After that Lean accepted a proof that 2 ≤ 1. Nobody has to cheat on purpose to get there. A definition that doesn’t mean what its name says is enough, or an assumption that hands you the answer. An AI that has been told to get a proof through can end up with one, and so can a person. We had a simple check of our own that searches the text of a file, and it let this fake pass.
+
+**That’s what our tool is for. It goes looking for fakes: the [Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector).** We built it ourselves. It’s free, it runs on your own computer, and there’s no AI in it. This is how it works:
+
+1. Somebody writes down, in Lean, what the proof is supposed to show. That’s the claim. At its best, it’s somebody who hasn’t seen the proof.
+2. The tool freezes the claim, with a fingerprint of every definition in it. From then on nobody can change a word of it without being noticed.
+3. It asks the heart of Lean, the kernel: does the finished theorem say exactly this?
+4. It follows everything the proof leans on. It reports steps that were left open, axioms that aren’t Lean’s own, assumptions that already contain the answer, and definitions that are true of everything.
+
+It stopped the fake proof that 2 ≤ 1 that our simple check had let pass. **And then we tried to fool the tool.** We built two fakes that got past its first versions: a false claim came out as proved, with no flags. Version 0.4.0 blocks both. [The release notes](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector/blob/main/RELEASE_NOTES.md) show how each one worked, so that you can try them yourself.
+
+**What it found here.** On 1 January 2027 we ran version 0.4.0 on all 32 Lean theorems behind these pages. By the kernel, each one says exactly what its claim says. None of them uses an axiom that isn’t Lean’s own. For 28 of them there’s no flag at all. For the other four the tool gave 40 warnings, all of one kind: a condition like “the friction is above 0” looks like a piece of a definition in the result, like “the time is above 0”. We looked at every one of them, and they’re harmless. We also gave it two fakes, the proof that 2 ≤ 1 and a true theorem with a claim that had been changed. It blocked both. **One thing is weaker than we’d like.** For 14 of the 32 an AI reader who hadn’t written the proof wrote the claim. For the other 18 Claude did, and Claude knew the theorem. So write a claim of your own, and see if the tool agrees with us.
+
+**What no tool can tell you.** It can’t say if the claim in Lean is what the page says in words. It can’t notice a case that everybody forgot. And it says nothing about the parts that are only on paper, and that’s most of this work. Somebody has to read those.
+
+**Why go to all this trouble?** Because we’d rather find out that we’re wrong than look right. We want to know what’s true.
+
+- [The Lean files of these pages](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean). Every one of them is public, and you can run Lean on them yourself.
+- [Our other Lean proofs](https://github.com/ChrisBergstromBeamish/lean-proofs), on relativity and on dark waves.
+- [The detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector), with its tests and its known limits.
 
 ---
 

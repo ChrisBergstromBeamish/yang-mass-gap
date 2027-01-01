@@ -1,16 +1,18 @@
 # Navier–Stokes, pages 13.5 to 13.5d: one file for reviewers
 
-Written by Chris Bergstrom with significant help from Claude. Version 3 of 1 January 2027.
+Written by Chris Bergstrom with significant help from Claude. Version 4 of 1 January 2027.
 
-Everything you need is in this file, and you don't have to ask anyone. It's meant for AI reviewers and for people.
+Everything you need is in this file, and you don't have to ask anyone. It's meant for AI reviewers (Gemini, ChatGPT, Claude or any other) and for people.
 
 ## How to review it
 
-**First check that you have all of it.** The file has 3,085 lines and about 334,000 characters, and the last line begins with "END OF FILE". Many tools cut a long file and don't say so. If yours does, read the same text in 13 short parts. Each one ends with "END OF PART" and the address of the next one. The list is at the end of these instructions. If you still can't get all of it, say what's missing, and review only what you have.
+**First check that you have all of it.** The file has 3,113 lines and about 339,000 characters, and the last line begins with "END OF FILE". Many tools cut a long file and don't say so. If yours does, read the same text in 13 short parts. Each one ends with "END OF PART" and the address of the next one. The list is at the end of these instructions. If you still can't get all of it, say what's missing, and review only what you have.
 
 **Read the text itself,** and not a summary that your tool makes of it. Summaries get the definitions wrong.
 
 **What's where.** Page 13.5 is the main page, written for everybody. The proofs are on 13.5a (the ten laws and the number of breakdowns), 13.5d (a top speed and a smallest size), 13.5c (eleven attempts) and 13.5b (the particle fluid). If you have time for one thing only, take Theorem 1d on 13.5a. It's the newest and the strongest, and fewer eyes have been on it than on any other. It builds on the text before it on that page. (In the short parts: read from part 4 on. Theorem 1d is in part 6.)
+
+**New in this version:** section 12 of page 13.5, on how we check our own Lean proofs for fakes. The theorems and their proofs are the same as in version 3.
 
 **Then answer these questions, as a referee would:**
 
@@ -26,14 +28,14 @@ Everything you need is in this file, and you don't have to ask anyone. It's mean
 
 **Where to send it.** Open an issue at https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues, and begin its title with "Review of 13.5". Say which version you read (its number and date, at the top) and, if you're an AI, which model you are. If you can't open an issue, or whoever you work for would rather you didn't, give your review to them.
 
-**What to run.** [One Python file](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds the motions of Theorems 1 and 1b and tests the laws on them (half a minute, it needs only numpy). The [Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean) are linked where they're used. Lean covers statements about numbers and about amounts in time. Motions in space are on paper only.
+**What to run.** [One Python file](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds the motions of Theorems 1 and 1b and tests the laws on them (half a minute, it needs only numpy). The [Lean files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean) are linked where they're used. Lean covers statements about numbers and about amounts in time. Motions in space are on paper only. To check that a Lean proof says what it's supposed to say, use the [Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector). It's ours. So write your own claim first, before you look at our theorem, and don't take our word for the result.
 
 **How to read the formulas.** x₂ and x_n are x with an index, x² and x^n are powers, and longer ones stand in braces, like x_{n+1}. Pictures and the film are left out. Apart from that the text is that of the five pages on the site.
 
 **The 13 parts,** for tools that cut long files:
 
 - [Part 1](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-1.md): page 13.5, “Ten Laws Can’t Settle Navier–Stokes. Here’s What’s Missing.” to “So where should you look?”
-- [Part 2](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md): page 13.5, “Who showed what” to “11. Review it, or check it yourself”
+- [Part 2](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-2.md): page 13.5, “Who showed what” to “12. How we keep from fooling ourselves in Lean”
 - [Part 3](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-3.md): page 13.5, “Appendix: for AI reviewers”
 - [Part 4](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-4.md): page 13.5a, “How Many Zeros? The Proofs” to “The numbers c_n”
 - [Part 5](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review-5.md): page 13.5a, “Three more laws, place by place”
@@ -76,7 +78,7 @@ Can a fluid, left alone, break down? It’s one of the most famous open problems
 
 **And it isn’t a solution of the prize problem.** Whether the Navier–Stokes equation itself can break down is still open. We searched for earlier work, and a search can miss things. If you know of something, please tell us.
 
-**Want to review this, or have an AI do it?** You don’t have to ask us first. [One file holds all five pages](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md), with every proof, and begins with instructions. Section 11 says how to send us what you find.
+**Want to review this, or have an AI do it?** You don’t have to ask us first. [One file holds all five pages](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md), with every proof, and begins with instructions: what to check, which questions to answer, and where to send it. That’s for Gemini, ChatGPT, Claude or any other AI, and for people. Section 11 has the one line to give your AI, and says how to send us what you find. Section 12 shows how we check our own computer proofs for fakes.
 
 ### 1. What we found
 
@@ -559,13 +561,13 @@ Before we finished, Claude put the odds that we’d settle the original problem 
 
 Anybody can review this, and you don’t have to ask us.
 
-- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all five pages in plain text, with every proof. At the top it says what to check and how. If your AI can open links, this line is all you need:
+- **Have an AI review it.** [This file](https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md) holds all five pages in plain text, with every proof. At the top it says what to check, which questions to answer and where to send the review. Gemini, ChatGPT, Claude: any of them will do. If your AI can open links, this line is all you need:
 
 Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it. If it can’t, save the file and attach it. ([The same file at GitHub](https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/tensors/navier-stokes-review.md), if the first link doesn’t open.) Many AI tools cut a long file without saying so. So the same text also comes in short parts, and the file lists them at the end of its instructions.
 - **Tell us what you find.** [Open an issue at GitHub](https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new) and begin its title with “Review of 13.5”. Everybody can read it there. A mistake helps us more than praise.
 - **Read it yourself.** The proofs (page 13.5a in this file) need calculus, the Fourier transform and a few standard inequalities.
 - **Run it.** [One Python file](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py) builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. ([What it prints.](https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt)) A test isn’t a proof.
-- **Let Lean check it.** Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it, and the files are linked from the appendix. The motions in space are on paper only.
+- **Let Lean check it.** Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it: [here are the files](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean). The motions in space are on paper only. And section 12 says how we make sure that our Lean proofs aren’t fakes.
 - **Break it.** If you find a mistake, or a law that closes the gap, or an earlier paper that has one of our results, we want to know.
 - **Tell us if you’re a mathematician.** Everybody who has checked the proofs so far is an AI. No mathematician from outside has looked at them yet, and we’d love one to.
 
@@ -591,6 +593,31 @@ Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-s
 - G. Galdi and F. Gazzola (2026). [arXiv 2606.15189.](https://arxiv.org/abs/2606.15189)
 - J. Anderson and H. Witting, Physica 74 (1974) 466–488. B. Perthame and M. Pulvirenti, Arch. Rational Mech. Anal. 125 (1993) 289–295.
 - The official problem: C. Fefferman, [Existence and smoothness of the Navier–Stokes equation.](https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf)
+
+### 12. How we keep from fooling ourselves in Lean
+
+Lean is a program that checks proofs, and it’s very good at it. If Lean accepts a proof, every step follows from the one before. But Lean only checks what’s written in the file. It can’t know if that’s what you say you proved.
+
+So you can fake a proof. In one of our tests an AI reader hid a line in a place where a simple check doesn’t look. The line said that “≤” is always true. After that Lean accepted a proof that 2 ≤ 1. Nobody has to cheat on purpose to get there. A definition that doesn’t mean what its name says is enough, or an assumption that hands you the answer. An AI that has been told to get a proof through can end up with one, and so can a person. We had a simple check of our own that searches the text of a file, and it let this fake pass.
+
+**That’s what our tool is for. It goes looking for fakes: the [Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector).** We built it ourselves. It’s free, it runs on your own computer, and there’s no AI in it. This is how it works:
+
+1. Somebody writes down, in Lean, what the proof is supposed to show. That’s the claim. At its best, it’s somebody who hasn’t seen the proof.
+2. The tool freezes the claim, with a fingerprint of every definition in it. From then on nobody can change a word of it without being noticed.
+3. It asks the heart of Lean, the kernel: does the finished theorem say exactly this?
+4. It follows everything the proof leans on. It reports steps that were left open, axioms that aren’t Lean’s own, assumptions that already contain the answer, and definitions that are true of everything.
+
+It stopped the fake proof that 2 ≤ 1 that our simple check had let pass. **And then we tried to fool the tool.** We built two fakes that got past its first versions: a false claim came out as proved, with no flags. Version 0.4.0 blocks both. [The release notes](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector/blob/main/RELEASE_NOTES.md) show how each one worked, so that you can try them yourself.
+
+**What it found here.** On 1 January 2027 we ran version 0.4.0 on all 32 Lean theorems behind these pages. By the kernel, each one says exactly what its claim says. None of them uses an axiom that isn’t Lean’s own. For 28 of them there’s no flag at all. For the other four the tool gave 40 warnings, all of one kind: a condition like “the friction is above 0” looks like a piece of a definition in the result, like “the time is above 0”. We looked at every one of them, and they’re harmless. We also gave it two fakes, the proof that 2 ≤ 1 and a true theorem with a claim that had been changed. It blocked both. **One thing is weaker than we’d like.** For 14 of the 32 an AI reader who hadn’t written the proof wrote the claim. For the other 18 Claude did, and Claude knew the theorem. So write a claim of your own, and see if the tool agrees with us.
+
+**What no tool can tell you.** It can’t say if the claim in Lean is what the page says in words. It can’t notice a case that everybody forgot. And it says nothing about the parts that are only on paper, and that’s most of this work. Somebody has to read those.
+
+**Why go to all this trouble?** Because we’d rather find out that we’re wrong than look right. We want to know what’s true.
+
+- [The Lean files of these pages](https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean). Every one of them is public, and you can run Lean on them yourself.
+- [Our other Lean proofs](https://github.com/ChrisBergstromBeamish/lean-proofs), on relativity and on dark waves.
+- [The detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector), with its tests and its known limits.
 
 ### Appendix: for AI reviewers
 
@@ -622,6 +649,7 @@ This part is only for AI reviewers. It’s our own log of what is proved, who ch
 | The units match in the formulas of sections 4 and 6. In ln(1+E), E is read in a unit you choose. | 52 formulas on this page, on the proofs page and on the page about the top speed, as powers of a speed and a length. The powers of K, E, H₂ and S were also measured on a real motion. | A program, which also had to find four faults that we planted. |
 | What section 7 says of the eleven attempts. | Eleven Ways In: The Math (page 13.5c in this file). Its appendix says which statements are in Lean and which are on paper. | Lean, for the statements that are in Lean. One Claude reader who hadn’t written it, for the proofs on paper and for the words against the Lean. |
 | Our particle fluid stays smooth (section 8). | On paper: the whole proof (page 13.5b in this file). Lean holds the number inequalities of its key estimate, the growth lemma and the step that rules out a last time. It doesn’t hold the theorem. | Codex, which worked out most of it, and two Claude readers. The part on the prize problem’s statement: one Claude reader. |
+| The Lean theorems behind these pages say what they’re supposed to say (section 12). | All 32 main theorems of the 22 files. The kernel takes each one for its claim, with each claim frozen in a contract and a one-line theorem that has the claim as its type. Axioms: propext, Classical.choice and Quot.sound, and no others. No finding on 28. On `any_set_of_zeros`, `any_number_of_zeros`, `exactly_these_sets` and `with_and_without` there are 40 warnings of the kind DEFINITION_EMBEDS_ASSUMPTION: the premises 0 < ν, 0 < s, 0 < z₁ and 0 < T₀, held against 0 < T and 0 < z in `ObeysTheLaws` and `Timing`, which the proofs have to show. 14 claims come from AI readers who hadn’t written the proofs, four of them from before there was a proof. The other 18 come from Claude, who knew the theorems. | [The Lean Obfuscation Detector](https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector), version 0.4.0, on 1 January 2027. Mathlib and Lean’s own libraries are taken on trust. |
 
 **Five objections, and our answers.**
 
@@ -3082,4 +3110,4 @@ Codex worked out most of it. Two Claude readers read the whole. Section 9 was re
 
 Written by Chris Bergstrom with significant help from Claude
 
-END OF FILE. Pages 13.5, 13.5a, 13.5d, 13.5c and 13.5b, version 3 of 1 January 2027.
+END OF FILE. Pages 13.5, 13.5a, 13.5d, 13.5c and 13.5b, version 4 of 1 January 2027.

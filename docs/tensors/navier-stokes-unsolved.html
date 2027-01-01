@@ -199,7 +199,7 @@ div.dm+div.dm{margin-top:-5px}
 <li>The model behind our particle fluid (Anderson and Witting, 1974).</li>
 </ul>
 <p><strong>And it isn’t a solution of the prize problem.</strong> Whether the Navier–Stokes equation itself can break down is still open. We searched for earlier work, and a search can miss things. If you know of something, <a href="#check">please tell us</a>.</p>
-<div class="box"><p><strong>Want to review this, or have an AI do it?</strong> You don’t have to ask us first. <a href="navier-stokes-review.md">One file holds all five pages</a>, with every proof, and begins with instructions. <a href="#check">Section 11</a> says how to send us what you find.</p></div>
+<div class="box"><p><strong>Want to review this, or have an AI do it?</strong> You don’t have to ask us first. <a href="navier-stokes-review.md">One file holds all five pages</a>, with every proof, and begins with instructions: what to check, which questions to answer, and where to send it. That’s for Gemini, ChatGPT, Claude or any other AI, and for people. <a href="#check">Section 11</a> has the one line to give your AI, and says how to send us what you find. <a href="#honest">Section 12</a> shows how we check our own computer proofs for fakes.</p></div>
 </section>
 
 <section>
@@ -682,13 +682,13 @@ if (typeof document !== 'undefined') (function () {
 <h2 id="check">11. Review it, or check it yourself</h2>
 <p>Anybody can review this, and you don’t have to ask us.</p>
 <ul>
-<li><strong>Have an AI review it.</strong> <a href="navier-stokes-review.md">This file</a> holds all five pages in plain text, with every proof. At the top it says what to check and how. If your AI can open links, this line is all you need:
+<li><strong>Have an AI review it.</strong> <a href="navier-stokes-review.md">This file</a> holds all five pages in plain text, with every proof. At the top it says what to check, which questions to answer and where to send the review. Gemini, ChatGPT, Claude: any of them will do. If your AI can open links, this line is all you need:
 <p class="box" style="padding-bottom:16px;overflow-wrap:anywhere">Read https://chrisbergstrombeamish.github.io/yang-mass-gap/docs/tensors/navier-stokes-review.md to the end and follow the review instructions at the top of it.</p>
 If it can’t, save the file and attach it. (<a href="https://raw.githubusercontent.com/ChrisBergstromBeamish/yang-mass-gap/main/docs/tensors/navier-stokes-review.md">The same file at GitHub</a>, if the first link doesn’t open.) Many AI tools cut a long file without saying so. So the same text also comes in short parts, and the file lists them at the end of its instructions.</li>
 <li><strong>Tell us what you find.</strong> <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/issues/new">Open an issue at GitHub</a> and begin its title with “Review of 13.5”. Everybody can read it there. A mistake helps us more than praise.</li>
 <li><strong>Read it yourself.</strong> <a href="navier-stokes-zeros.html">The proofs</a> need calculus, the Fourier transform and a few standard inequalities.</li>
 <li><strong>Run it.</strong> <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.py">One Python file</a> builds motions like those of section 5 from their formulas, in half a minute. It tests laws 2 and 3, the first five levels of law 4, and the main part of laws 8, 9 and 10. (It’s about the first theorem there. We have no public program for the stronger one yet.) You can also plant a fault in it, to see that the tests can fail. (<a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/blob/main/docs/lean-proofs/checks/navier-stokes-motions.txt">What it prints.</a>) A test isn’t a proof.</li>
-<li><strong>Let Lean check it.</strong> Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it, and the files are linked from the appendix. The motions in space are on paper only.</li>
+<li><strong>Let Lean check it.</strong> Lean is a program that checks proofs line by line. The parts that are about numbers and about amounts in time are written in it: <a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean">here are the files</a>. The motions in space are on paper only. And <a href="#honest">section 12</a> says how we make sure that our Lean proofs aren’t fakes.</li>
 <li><strong>Break it.</strong> If you find a mistake, or a law that closes the gap, or an earlier paper that has one of our results, we want to know.</li>
 <li><strong>Tell us if you’re a mathematician.</strong> Everybody who has checked the proofs so far is an AI. No mathematician from outside has looked at them yet, and we’d love one to.</li>
 </ul>
@@ -716,6 +716,28 @@ If it can’t, save the file and attach it. (<a href="https://raw.githubusercont
 <li>The official problem: C. Fefferman, <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Existence and smoothness of the Navier–Stokes equation.</a></li>
 </ul>
 </details>
+</section>
+
+<section>
+<h2 id="honest">12. How we keep from fooling ourselves in Lean</h2>
+<p>Lean is a program that checks proofs, and it’s very good at it. If Lean accepts a proof, every step follows from the one before. But Lean only checks what’s written in the file. It can’t know if that’s what you say you proved.</p>
+<p>So you can fake a proof. In one of our tests an AI reader hid a line in a place where a simple check doesn’t look. The line said that “≤” is always true. After that Lean accepted a proof that 2&nbsp;≤&nbsp;1. Nobody has to cheat on purpose to get there. A definition that doesn’t mean what its name says is enough, or an assumption that hands you the answer. An AI that has been told to get a proof through can end up with one, and so can a person. We had a simple check of our own that searches the text of a file, and it let this fake pass.</p>
+<p><strong>That’s what our tool is for. It goes looking for fakes: the <a href="https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector">Lean Obfuscation Detector</a>.</strong> We built it ourselves. It’s free, it runs on your own computer, and there’s no AI in it. This is how it works:</p>
+<ol>
+<li>Somebody writes down, in Lean, what the proof is supposed to show. That’s the claim. At its best, it’s somebody who hasn’t seen the proof.</li>
+<li>The tool freezes the claim, with a fingerprint of every definition in it. From then on nobody can change a word of it without being noticed.</li>
+<li>It asks the heart of Lean, the kernel: does the finished theorem say exactly this?</li>
+<li>It follows everything the proof leans on. It reports steps that were left open, axioms that aren’t Lean’s own, assumptions that already contain the answer, and definitions that are true of everything.</li>
+</ol>
+<p>It stopped the fake proof that 2&nbsp;≤&nbsp;1 that our simple check had let pass. <strong>And then we tried to fool the tool.</strong> We built two fakes that got past its first versions: a false claim came out as proved, with no flags. Version 0.4.0 blocks both. <a href="https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector/blob/main/RELEASE_NOTES.md">The release notes</a> show how each one worked, so that you can try them yourself.</p>
+<p><strong>What it found here.</strong> On 1 January 2027 we ran version 0.4.0 on all 32 Lean theorems behind these pages. By the kernel, each one says exactly what its claim says. None of them uses an axiom that isn’t Lean’s own. For 28 of them there’s no flag at all. For the other four the tool gave 40 warnings, all of one kind: a condition like “the friction is above 0” looks like a piece of a definition in the result, like “the time is above 0”. We looked at every one of them, and they’re harmless. We also gave it two fakes, the proof that 2&nbsp;≤&nbsp;1 and a true theorem with a claim that had been changed. It blocked both. <strong>One thing is weaker than we’d like.</strong> For 14 of the 32 an AI reader who hadn’t written the proof wrote the claim. For the other 18 Claude did, and Claude knew the theorem. So write a claim of your own, and see if the tool agrees with us.</p>
+<p><strong>What no tool can tell you.</strong> It can’t say if the claim in Lean is what the page says in words. It can’t notice a case that everybody forgot. And it says nothing about the parts that are only on paper, and that’s most of this work. Somebody has to read those.</p>
+<p><strong>Why go to all this trouble?</strong> Because we’d rather find out that we’re wrong than look right. We want to know what’s true.</p>
+<ul>
+<li><a href="https://github.com/ChrisBergstromBeamish/yang-mass-gap/tree/main/docs/lean-proofs/lean">The Lean files of these pages</a>. Every one of them is public, and you can run Lean on them yourself.</li>
+<li><a href="https://github.com/ChrisBergstromBeamish/lean-proofs">Our other Lean proofs</a>, on relativity and on dark waves.</li>
+<li><a href="https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector">The detector</a>, with its tests and its known limits.</li>
+</ul>
 </section>
 
 <section class="appendix">
@@ -747,6 +769,7 @@ If it can’t, save the file and attach it. (<a href="https://raw.githubusercont
 <tr><td>The units match in the formulas of sections 4 and 6. In ln(1+<i>E</i>), <i>E</i> is read in a unit you choose.</td><td>52 formulas on this page, on the proofs page and on the page about the top speed, as powers of a speed and a length. The powers of <i>K</i>, <i>E</i>, <i>H</i><sub>2</sub> and <i>S</i> were also measured on a real motion.</td><td>A program, which also had to find four faults that we planted.</td></tr>
 <tr><td>What section 7 says of the eleven attempts.</td><td><a href="navier-stokes-attempts.html">Eleven Ways In: The Math</a>. Its appendix says which statements are in Lean and which are on paper.</td><td>Lean, for the statements that are in Lean. One Claude reader who hadn’t written it, for the proofs on paper and for the words against the Lean.</td></tr>
 <tr><td>Our particle fluid stays smooth (section 8).</td><td>On paper: <a href="navier-stokes-own-fluid.html">the whole proof</a>. Lean holds the number inequalities of its key estimate, the growth lemma and the step that rules out a last time. It doesn’t hold the theorem.</td><td>Codex, which worked out most of it, and two Claude readers. The part on the prize problem’s statement: one Claude reader.</td></tr>
+<tr><td>The Lean theorems behind these pages say what they’re supposed to say (section 12).</td><td>All 32 main theorems of the 22 files. The kernel takes each one for its claim, with each claim frozen in a contract and a one-line theorem that has the claim as its type. Axioms: propext, Classical.choice and Quot.sound, and no others. No finding on 28. On <code>any_set_of_zeros</code>, <code>any_number_of_zeros</code>, <code>exactly_these_sets</code> and <code>with_and_without</code> there are 40 warnings of the kind DEFINITION_EMBEDS_ASSUMPTION: the premises 0 &lt; ν, 0 &lt; <i>s</i>, 0 &lt; <i>z</i><sub>1</sub> and 0 &lt; <i>T</i><sub>0</sub>, held against 0 &lt; <i>T</i> and 0 &lt; <i>z</i> in <code>ObeysTheLaws</code> and <code>Timing</code>, which the proofs have to show. 14 claims come from AI readers who hadn’t written the proofs, four of them from before there was a proof. The other 18 come from Claude, who knew the theorems.</td><td><a href="https://github.com/ChrisBergstromBeamish/lean-obfuscation-detector">The Lean Obfuscation Detector</a>, version 0.4.0, on 1 January 2027. Mathlib and Lean’s own libraries are taken on trust.</td></tr>
 </tbody></table></div>
 <p><strong>Five objections, and our answers.</strong></p>
 <ul>

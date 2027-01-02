@@ -1324,7 +1324,7 @@ SYM             = B<sub>p</sub></pre></details></td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-K.energy_kept">O<sub>ℳ</sub></a> (premise), <a href="#row-K.whole">O<sub>C0</sub></a> (premise), <a href="#row-K.holder">O<sub>hold</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-K.state">Ψ<sub>n</sub></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = K.energy
 TYPE            = function
 DOMAIN          = the complete configurations on 𝒟
-CODOMAIN        = real numbers; no source prints a lower limit
+CODOMAIN        = [0, ∞)
 UNIT            = J
 FRAME           = K<sub>obs</sub> for places, times and energies; one global step n, the same for every frame
 ROLE            = definition
@@ -1333,7 +1333,7 @@ RULE            = 𝓜[Ψ] = ∑<sub>e∈𝓔</sub> E<sub>e</sub>, every kind of
 VALUE           = unknown
 STATUS          = unknown
 DEPENDS         = K.state
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#C0 (line 258) · site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#open (line 447) · site df3f7d2 · docs/housekeeping/premises.html#CONSERVATION.ENERGY (line 169) · site df3f7d2 · docs/constraints/numerical-specification.html#s10 (line 398) · handoff of 31 Dec 2026, 07 Explicit open-input register (line 624) · written ℳ in the Premises
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#C0 (line 258) · site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#open (line 447) · site df3f7d2 · docs/housekeeping/premises.html#CONSERVATION.ENERGY (line 169) · site df3f7d2 · docs/constraints/numerical-specification.html#s10 (line 398) · handoff of 31 Dec 2026, 07 Explicit open-input register (line 624) · written ℳ in the Premises · the lower limit: site df3f7d2 · docs/thought-experiments/requirements-of-a-theory-of-general-relativity.html, line 552 (𝓜 &gt; 0, the binding included)
 PROOF           = unknown
 FIXED_BY        = the complete energy functional, with reservoirs, recoil and shared terms once
 TESTS           = none
@@ -1961,7 +1961,7 @@ SYM             = O<sub>I</sub></pre></details></td></tr>
 <tr id="row-K.dependence"><td class="eq">O<sub>dep</sub><span class="rid">K.dependence</span></td><td class="w">No event is independent</td><td class="eq">∂𝑤<sub>b</sub>(·, t)/∂Ψ<sub>a</sub> ≠ 0, ∀a ≠ b, ∀t</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-K.odds">P<sub>λ</sub></a>, <a href="#row-K.state">Ψ<sub>n</sub></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = K.dependence
 TYPE            = predicate
-DOMAIN          = every pair of waves a ≠ b, every t · letters: 𝑤<sub>b</sub>(·, t): the odds of b at the time t, over all places; ∂/∂Ψ<sub>a</sub>: the change when the wave of a changes and nothing else does
+DOMAIN          = every pair of waves a ≠ b in the causal boundary, every t · letters: 𝑤<sub>b</sub>(·, t): the odds of b at the time t, over all places; ∂/∂Ψ<sub>a</sub>: the change when the wave of a changes and nothing else does
 CODOMAIN        = {true, false}
 UNIT            = 1
 FRAME           = K<sub>obs</sub> for places, times and energies; one global step n, the same for every frame
@@ -2664,9 +2664,9 @@ RULE            = ⟨b, b′⟩<sub>act</sub> = b<sup>†</sup>b′ = z<sup>†<
 VALUE           = unknown
 STATUS          = unknown
 DEPENDS         = none
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#object, line 251 (Action pairing K) · handoff of 31 Dec 2026, 05 Packet construction (the physical inner product, including integration weights) · site df3f7d2 · docs/lean-proofs/our-geometry-premises.html#granularity, line 401 (once a profile and action pairing are specified) · handoff of 31 Dec 2026, 03 One joint domain, line 250 (Declare the finite causal domain, the actual boundary and sampling rule, all companions and the measure) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#scope, line 333 (Removing gauge redundancy and fixing the field norm require the field law) · site df3f7d2 · docs/three-objects/Internal-Spaces-Map.html, line 289 (The field law supplies their actions and polarizations; said of the bosons) · site df3f7d2 · docs/tensors/schrodinger.html#sec-5-1, line 255 (dμ = dV<sub>h</sub> dν<sub>K</sub>/f)
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#object, line 251 (Action pairing K) · handoff of 31 Dec 2026, 05 Packet construction (the physical inner product, including integration weights) · site df3f7d2 · docs/lean-proofs/our-geometry-premises.html#granularity, line 401 (once a profile and action pairing are specified) · handoff of 31 Dec 2026, 03 One joint domain, line 250 (Declare the finite causal domain, the actual boundary and sampling rule, all companions and the measure) · site df3f7d2 · docs/tensors/schrodinger.html#sec-5-1, line 255 (dμ = dV<sub>h</sub> dν<sub>K</sub>/f)
 PROOF           = unknown
-FIXED_BY        = the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · gauge waves and the other bosons: “the field law” fixes “the field norm” and supplies the actions · every other packet that interacts: no line says what fixes it
+FIXED_BY        = the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · a packet that interacts: “An interaction must fix u” (11.2, line 330); no line gives the value
 TESTS           = none
 IMPORT          = docs/lean-proofs/11.2_granularity-new.html#row-G.pairing
 SYM             = ⟨b, b′⟩<sub>act</sub></pre></details></td></tr>
@@ -4428,9 +4428,9 @@ HELPER          = true
 LEGACY          = domain:2
 SYM             = (x, y, z, ct)</pre></details></td></tr>
 <tr id="row-K.time_list"><td class="eq">𝕋<span class="rid">K.time_list</span></td><td class="w">List of times</td><td class="eq">𝕋 = {…, t − 1, t, t + 1, …}, from −∞ to +∞</td><td class="w">s</td><td class="eq">{…, t − 1, t, t + 1, …}</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-K.discrete">O<sub>ℤ</sub></a> (premise), <a href="#row-K.global_clock">O<sub>glob</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> none<details><summary>The sixteen lines</summary><pre class="rec">ID              = K.time_list
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-K.discrete">O<sub>ℤ</sub></a> (premise), <a href="#row-K.global_clock">O<sub>glob</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-K.interval">δt</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = K.time_list
 TYPE            = set
-DOMAIN          = all times, past, present and future, one list for every frame · the seconds from t<sub>n</sub> to t<sub>n</sub> + 1 are Δτ<sub>n</sub>, unknown in size; between two other neighbors no line says
+DOMAIN          = all times, past, present and future, one list for every frame · in the configuration of step n there is the one interval δt between two neighboring times, for every j; it is Δτ<sub>n</sub>, unknown in size; whether Δτ<sub>n</sub> is the same for every n: unknown, no line says
 CODOMAIN        = set of times
 UNIT            = s
 FRAME           = K<sub>obs</sub> for places, times and energies; one global step n, the same for every frame
@@ -4439,12 +4439,13 @@ REQUIRES        = K.discrete, K.global_clock
 RULE            = 𝕋 = {…, t − 1, t, t + 1, …}, from −∞ to +∞
 VALUE           = {…, t − 1, t, t + 1, …}
 STATUS          = fixed
-DEPENDS         = none
-SOURCE          = site df3f7d2 · docs/housekeeping/premises.html#ROOT.COLLAPSE (line 148) · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.STEPS (line 150) · site df3f7d2 · docs/housekeeping/premises.html#FRAMES.SHARED_TIME (line 179) · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION (line 152): the time from t<sub>n</sub> to t<sub>n+1</sub> = t<sub>n</sub> + 1 is Δτ<sub>n</sub>, whose size is unknown (the row K.least_step); for other neighboring times no line gives the time between · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION (line 152)
+DEPENDS         = K.interval
+SOURCE          = site df3f7d2 · docs/housekeeping/premises.html#ROOT.COLLAPSE (line 148) · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.STEPS (line 150) · site df3f7d2 · docs/housekeeping/premises.html#FRAMES.SHARED_TIME (line 179) · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION (line 152): the time from t<sub>n</sub> to t<sub>n+1</sub> = t<sub>n</sub> + 1 is Δτ<sub>n</sub>, whose size is unknown (the row K.least_step); for every j the old page has the same one interval: “Reference change by one interval δt &gt; 0” (site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html, line 419) and v(j) = ΔX(j)/δt (line 423); δt is the least step (line 425, the row K.interval_is_least) · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION (line 152)
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 HELPER          = true
+USES_ONLY_IN_RULE = K.interval
 SYM             = 𝕋</pre></details></td></tr>
 <tr id="row-K.inner_place"><td class="eq">ξ<span class="rid">K.inner_place</span></td><td class="w">Place inside</td><td class="eq">ξ = (θ<sub>E</sub>, S₁, S₂, S₃, C₁, …, C₈)</td><td class="w">rad</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.right_turns">O<sub>H</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.class">[g]</a>, <a href="#row-K.inner">𝕂</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = K.inner_place
@@ -6013,25 +6014,26 @@ USES_ONLY_IN_RULE = K.crossing
 LEGACY          = C5:5, properties:7
 SYM             = ℏ/w<sub>min</sub></pre></details></td></tr>
 <tr id="row-K.unit_product"><td class="eq">E₀T₀<span class="rid">K.unit_product</span></td><td class="w">Product of the energy unit and the time unit</td><td class="eq">E₀T₀ = ℏ</td><td class="w">J s</td><td class="eq">ℏ</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Modes.P2">P2</a> (premise), <a href="#row-E.reference_wave">O<sub>ref</sub></a> (convention), <a href="#row-G.unit_rule">O<sub>ℏ⋆</sub></a> (calibration), <a href="#row-Geometry.fixed_radii">A<sub>R</sub></a> (postulate), <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.E0">E₀</a>, <a href="#row-E.T0">T₀</a>, <a href="#row-Geometry.hbar">ℏ</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = K.unit_product
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Modes.P2">P2</a> (premise), <a href="#row-E.reference_wave">O<sub>ref</sub></a> (convention), <a href="#row-G.unit_rule">O<sub>ℏ⋆</sub></a> (calibration) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.E0">E₀</a>, <a href="#row-E.T0">T₀</a>, <a href="#row-Geometry.hbar">ℏ</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = K.unit_product
 TYPE            = real scalar
 DOMAIN          = R<sub>E</sub> ∈ (0, ∞)
 CODOMAIN        = (0, ∞)
 UNIT            = J s
 FRAME           = one analyser with its own clock τ, from τ₀ on
 ROLE            = result
-REQUIRES        = Modes.P2, E.reference_wave, G.unit_rule, Geometry.fixed_radii, Geometry.three_radii
+REQUIRES        = Modes.P2, E.reference_wave, G.unit_rule
 RULE            = E₀T₀ = ℏ
 VALUE           = ℏ
 STATUS          = derived
 DEPENDS         = E.E0, E.T0, Geometry.hbar
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#clock-units (line 369) · site df3f7d2 · docs/housekeeping/numbers-and-anchors.html#ANCHOR.ENERGY (line 142) · site df3f7d2 · docs/housekeeping/premises.html#GEOMETRY.THREE_RADII (line 140) · site df3f7d2 · docs/lean-proofs/11.1_the_geometry.html (line 488)
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#clock-units (line 369) · site df3f7d2 · docs/housekeeping/numbers-and-anchors.html#ANCHOR.ENERGY (line 142)
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 CALC            = E_E0*E_T0
 CANCELS         = E.radius
 USES_ONLY_IN_RULE = Geometry.hbar
+GUARD_NOT_NEEDED = {"Geometry.fixed_radii": "E₀T₀ = ℏ holds for every L₀ &gt; 0 (11.3, line 369): the radius cancels", "Geometry.three_radii": "E₀T₀ = ℏ holds for every L₀ &gt; 0 (11.3, line 369): the radius cancels"}
 LEGACY          = clock-units:1
 SYM             = E₀T₀</pre></details></td></tr>
 <tr id="row-K.elapsed_number"><td class="eq">Δτ/T₀<span class="rid">K.elapsed_number</span></td><td class="w">Elapsed time in time units</td><td class="eq">u = Δτ/T₀, u ≥ 0</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
@@ -7030,7 +7032,7 @@ SYM             = 𝓜[(u + e<sup>iφ</sup>v)/√2]</pre></details></td></tr>
 <tr id="row-K.interval_is_least"><td class="eq">δt/Δτ<sub>n</sub><span class="rid">K.interval_is_least</span></td><td class="w">Interval over the least step</td><td class="eq">δt = Δτ<sub>n</sub>, ∀n ⟹ δt/Δτ<sub>n</sub> = 1</td><td class="w">1</td><td class="eq">1</td><td class="w">derived</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-K.carries_motion">O<sub>move</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-K.interval">δt</a>, <a href="#row-K.least_step">Δτ<sub>n</sub></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = K.interval_is_least
 TYPE            = real scalar
-DOMAIN          = the step from t<sub>n</sub> to t<sub>n</sub> + 1, every n
+DOMAIN          = every j, every n
 CODOMAIN        = {1}
 UNIT            = 1
 FRAME           = K<sub>obs</sub> for places, times and energies; one global step n, the same for every frame
@@ -7040,7 +7042,7 @@ RULE            = δt = Δτ<sub>n</sub>, ∀n ⟹ δt/Δτ<sub>n</sub> = 1
 VALUE           = 1
 STATUS          = derived
 DEPENDS         = K.interval, K.least_step
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#C9 (line 425): “The interval δt is the least step of §8.” · site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#C5 (lines 359, 360): §8 calls min B the least step, B the set of times that have a permitted outcome · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.SEPARATE (line 150): the same minimum is Δτ<sub>n</sub> · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION (line 152): the velocity divides by Δτ<sub>n</sub>, and by δt on the old page (11.3, line 423) · handoff of 31 Dec 2026, 07 C9–C10 (line 606): “δt versus Δτ_n = unknown unless a conversion is supplied”: 11.3, line 425, is that conversion · the size of the step stays unknown, in the row K.least_step · line 152 has Δτ<sub>n</sub> between t<sub>n</sub> and t<sub>n</sub> + 1; for other neighboring times no line gives the time between
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#C9 (line 425): “The interval δt is the least step of §8.” · site df3f7d2 · docs/lean-proofs/11.3_the_collapse.html#C5 (lines 359, 360): §8 calls min B the least step, B the set of times that have a permitted outcome · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.SEPARATE (line 150): the same minimum is Δτ<sub>n</sub> · site df3f7d2 · docs/housekeeping/premises.html#COLLAPSE.CARRIES_MOTION (line 152): the velocity divides by Δτ<sub>n</sub>, and by δt on the old page (11.3, line 423) · handoff of 31 Dec 2026, 07 C9–C10 (line 606): “δt versus Δτ_n = unknown unless a conversion is supplied”: 11.3, line 425, is that conversion · the size of the step stays unknown, in the row K.least_step · line 152 has Δτ<sub>n</sub> between t<sub>n</sub> and t<sub>n</sub> + 1; for every other pair of neighbors the old page has the same one interval: “Reference change by one interval δt &gt; 0” (11.3, line 419) and v(j) = ΔX(j)/δt (11.3, line 423)
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
@@ -9223,7 +9225,7 @@ SYM             = Q⁺ of the example</pre></details></td></tr>
 <tr><td class="eq"><a href="#row-K.profile_scale">scale(f)</a><span class="rid">K.profile_scale</span></td><td class="eq">every permitted profile f</td><td class="w">no source prints one</td><td class="eq">unknown</td><td class="w">a common scale bound for every profile</td><td class="eq"><a href="#row-K.object">𝔠</a>, <a href="#row-K.displacement_bound">√(2(1 − η)/B<sub>p</sub>)</a>, <a href="#row-K.displacement_bound_zero">√(2/B<sub>p</sub>)</a></td></tr>
 <tr><td class="eq"><a href="#row-K.window_boundary">C10 on a finite window</a><span class="rid">K.window_boundary</span></td><td class="eq">a finite causal window in place of ℝ⁴ · C10: the estimate of the rows K.upper_estimate and K.displacement_bound</td><td class="w">1</td><td class="eq">unknown</td><td class="w">the boundary treatment of the window</td><td class="eq"><a href="#row-K.displacement_bound">√(2(1 − η)/B<sub>p</sub>)</a>, <a href="#row-K.displacement_bound_zero">√(2/B<sub>p</sub>)</a></td></tr>
 <tr><td class="eq"><a href="#row-K.profile_from_state">Ψ ↦ f</a><span class="rid">K.profile_from_state</span></td><td class="eq">Ψ on all sixteen directions</td><td class="w longunit">no source prints one for the profile</td><td class="eq">unknown</td><td class="w">the derivation of f from the state on sixteen directions</td><td class="eq">none</td></tr>
-<tr><td class="eq"><a href="#row-G.pairing">⟨b, b′⟩<sub>act</sub></a><span class="rid">G.pairing</span></td><td class="eq">the profiles of one packet, over all its participants and all 16 directions; ⟨b, b′⟩<sub>act</sub> of packets in J s, ⟨u<sub>r</sub>, u<sub>s</sub>⟩<sub>act</sub> of profiles a pure number</td><td class="w longunit">makes ‖Uz‖² come out in J s</td><td class="eq">unknown</td><td class="w">the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · gauge waves and the other bosons: “the field law” fixes “the field norm” and supplies the actions · every other packet that interacts: no line says what fixes it</td><td class="eq"><a href="#row-G.action">Q</a>, <a href="#row-G.complete_packet">O<sub>Σb</sub></a>, <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a>, <a href="#row-G.own_measure">O<sub>act</sub></a></td></tr>
+<tr><td class="eq"><a href="#row-G.pairing">⟨b, b′⟩<sub>act</sub></a><span class="rid">G.pairing</span></td><td class="eq">the profiles of one packet, over all its participants and all 16 directions; ⟨b, b′⟩<sub>act</sub> of packets in J s, ⟨u<sub>r</sub>, u<sub>s</sub>⟩<sub>act</sub> of profiles a pure number</td><td class="w longunit">makes ‖Uz‖² come out in J s</td><td class="eq">unknown</td><td class="w">the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · a packet that interacts: “An interaction must fix u” (11.2, line 330); no line gives the value</td><td class="eq"><a href="#row-G.action">Q</a>, <a href="#row-G.complete_packet">O<sub>Σb</sub></a>, <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a>, <a href="#row-G.own_measure">O<sub>act</sub></a></td></tr>
 <tr><td class="eq"><a href="#row-G.trip_action">A<sub>γ</sub>[Ψ]</a><span class="rid">G.trip_action</span></td><td class="eq">a wave Ψ, γ a closed trip in 𝕂</td><td class="w">J s</td><td class="eq">unknown</td><td class="w">the way each wave turns along each trip · 𝐤 as a formula in Ψ: line 143 has none</td><td class="eq"><a href="#row-G.closed_trips">O<sub>Γ</sub></a>, <a href="#row-K.trip_change_allowed">x<sub>γ</sub> ∈ ℕ₀</a></td></tr>
 <tr><td class="eq"><a href="#row-G.moves">𝒴<sub>a</sub>(n)</a><span class="rid">G.moves</span></td><td class="eq">a wave a, a step n</td><td class="w longunit">m for Δx, Δy, Δz; s for Δt</td><td class="eq">unknown</td><td class="w">a derivation of which moves Granularity permits each wave: the sources print three requirements on the set, and no source gives the set · two points are still to derive: how a wave with one single frequency reaches I = 0 (line 145: “It never reaches I = 0 by waiting”), and the size of ℓ<sub>a</sub> (G.smallest_distance, line 146) · for light also: its smallest distance, still to derive (line 146), and the frame in which its σ is read</td><td class="eq"><a href="#row-K.not_interfere">O<sub>I</sub></a>, <a href="#row-G.minimum_distance">O<sub>ℓ</sub></a>, <a href="#row-G.move_x">Δx</a>, <a href="#row-G.move_y">Δy</a>, <a href="#row-G.move_z">Δz</a>, <a href="#row-G.move_t">Δt</a>, <a href="#row-K.gate_extra">A<sub>extra</sub>(λ)</a></td></tr>
 <tr><td class="eq"><a href="#row-G.smallest_distance_light">ℓ<sub>light</sub></a><span class="rid">G.smallest_distance_light</span></td><td class="eq">light</td><td class="w">m</td><td class="eq">unknown</td><td class="w">a derivation of the smallest distance of light: still to derive (Premises, line 146; Open Values and Gaps, line 141)</td><td class="eq"><a href="#row-G.moves">𝒴<sub>a</sub>(n)</a></td></tr>
@@ -9288,11 +9290,11 @@ SYM             = Q⁺ of the example</pre></details></td></tr>
 <tr><td class="w">M15</td><td class="w">the condition that every projection keeps the energy is dropped from a zero: the cross term between two outcome spaces is 0 with no condition</td><td class="w">yes</td></tr>
 </tbody></table>
 <h3 id="acceptance">7.3 Acceptance</h3>
-<p class="ns-note">T21 PASS / FAIL / BLOCKED and scope = PASS (T21: K rows revision 25, Geometry revision 10, reference revision 9; site revision df3f7d2deb50bfa87c56bb1b00da61ef5301e686)</p>
+<p class="ns-note">T21 PASS / FAIL / BLOCKED and scope = PASS (T21: K rows revision 28, Geometry revision 10, reference revision 10; site revision df3f7d2deb50bfa87c56bb1b00da61ef5301e686)</p>
 <h3 id="versions">7.4 Versions and proofs</h3>
 <table class="obj ns"><tbody>
 <tr><th scope="row">Object</th><td class="w">K</td></tr>
-<tr><th scope="row">Revision</th><td class="w">25</td></tr>
+<tr><th scope="row">Revision</th><td class="w">28</td></tr>
 <tr><th scope="row">Imports</th><td class="w">Geometry, revision 10</td></tr>
 <tr><th scope="row">Frozen site revision</th><td class="w">df3f7d2deb50bfa87c56bb1b00da61ef5301e686</td></tr>
 <tr><th scope="row">Proofs</th><td class="w">unknown<br>CollapsePremise.lean (site df3f7d2, docs/lean-proofs/lean), theorem N1d: h(p + q) = h(p) + h(q), h ≥ 0 and h(1) = 1 give h(p) = p on [0, 1]; statement read 31 Dec 2026, not compiled in this run<br>CollapsePremise.lean (site df3f7d2, docs/lean-proofs/lean), theorem N1d with h(p) = w(√p); that w is such an h is not stated there; statement read 31 Dec 2026, not compiled in this run<br>CollapsePremise.lean (site df3f7d2, docs/lean-proofs/lean), def odds and theorem N1c_iii (Q_pass = 0: no odds), with ‖b_o‖² where this row has d<sub>λ</sub>; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def ζ and theorem F4 (ζ³ = 1, ζ ≠ 1, ζ<sup>k</sup> = 1 ⇔ 3 ∣ k); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean (site df3f7d2, docs/lean-proofs/lean), theorem N9c_formula, its first part (the spin part of the return h<sub>pr</sub>, for every r); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean, Premise.Geometry.N9d_card (|H| = 9); N9e_nine: each point of G/H has nine representatives in G; that the nine turns are 3 × 3 is not stated in either; statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean, Premise.Geometry.N9a_classes (the classes of the right action); statement read 31 Dec 2026, not compiled in this run</td></tr>

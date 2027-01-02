@@ -3293,14 +3293,14 @@ TESTS           = none
 IMPORT          = docs/lean-proofs/11.1_the_geometry.html#modes
 SYM             = O<sub>clock</sub></pre></details></td></tr>
 <tr id="row-Modes.k0sq"><td class="eq">k₀²<span class="rid">Modes.k0sq</span></td><td class="w">Rest constant</td><td class="eq">k₀² = 1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>²</td><td class="w">1/m²</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Modes.D1">D1</a> (postulate), <a href="#row-Modes.P2">P2</a> (premise), <a href="#row-Geometry.fixed_radii">A<sub>R</sub></a> (postulate), <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise), <a href="#row-Geometry.T_norm">2 tr(T<sub>a</sub>T<sub>b</sub>) = δ<sub>ab</sub></a> (result), <a href="#row-Geometry.equal_axes">A<sub>=</sub></a> (convention), <a href="#row-Geometry.right_angles_int">A<sub>int</sub></a> (conjecture) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-C.radius">R<sub>C</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> docs/lean-proofs/11.1_the_geometry.html#modes<details><summary>The sixteen lines</summary><pre class="rec">ID              = Modes.k0sq
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Modes.P2">P2</a> (premise), <a href="#row-Geometry.fixed_radii">A<sub>R</sub></a> (postulate), <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise), <a href="#row-Geometry.T_norm">2 tr(T<sub>a</sub>T<sub>b</sub>) = δ<sub>ab</sub></a> (result), <a href="#row-Geometry.equal_axes">A<sub>=</sub></a> (convention), <a href="#row-Geometry.right_angles_int">A<sub>int</sub></a> (conjecture) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-C.radius">R<sub>C</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> docs/lean-proofs/11.1_the_geometry.html#modes<details><summary>The sixteen lines</summary><pre class="rec">ID              = Modes.k0sq
 TYPE            = real scalar
 DOMAIN          = R<sub>S</sub>, R<sub>C</sub> ∈ (0, ∞)
 CODOMAIN        = (0, ∞)
 UNIT            = 1/m²
 FRAME           = K<sub>obs</sub>; invariant frame (ω<sup>0</sup>, …, ω<sup>15</sup>); angles in rad
 ROLE            = conditional result
-REQUIRES        = Modes.D1, Modes.P2, Geometry.fixed_radii, Geometry.three_radii, Geometry.T_norm, Geometry.equal_axes, Geometry.right_angles_int
+REQUIRES        = Modes.P2, Geometry.fixed_radii, Geometry.three_radii, Geometry.T_norm, Geometry.equal_axes, Geometry.right_angles_int
 RULE            = k₀² = 1/(4R<sub>S</sub>²) + 1/R<sub>C</sub>²
 VALUE           = unknown
 STATUS          = unknown
@@ -4609,9 +4609,9 @@ RULE            = ⟨b, b′⟩<sub>act</sub> = b<sup>†</sup>b′ = z<sup>†<
 VALUE           = unknown
 STATUS          = unknown
 DEPENDS         = G.weights
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#object, line 251 (Action pairing K) · handoff of 31 Dec 2026, 05 Packet construction (the physical inner product, including integration weights) · site df3f7d2 · docs/lean-proofs/our-geometry-premises.html#granularity, line 401 (once a profile and action pairing are specified) · handoff of 31 Dec 2026, 03 One joint domain, line 250 (Declare the finite causal domain, the actual boundary and sampling rule, all companions and the measure) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#scope, line 333 (Removing gauge redundancy and fixing the field norm require the field law) · site df3f7d2 · docs/three-objects/Internal-Spaces-Map.html, line 289 (The field law supplies their actions and polarizations; said of the bosons) · site df3f7d2 · docs/tensors/schrodinger.html#sec-5-1, line 255 (dμ = dV<sub>h</sub> dν<sub>K</sub>/f)
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#object, line 251 (Action pairing K) · handoff of 31 Dec 2026, 05 Packet construction (the physical inner product, including integration weights) · site df3f7d2 · docs/lean-proofs/our-geometry-premises.html#granularity, line 401 (once a profile and action pairing are specified) · handoff of 31 Dec 2026, 03 One joint domain, line 250 (Declare the finite causal domain, the actual boundary and sampling rule, all companions and the measure) · site df3f7d2 · docs/tensors/schrodinger.html#sec-5-1, line 255 (dμ = dV<sub>h</sub> dν<sub>K</sub>/f)
 PROOF           = unknown
-FIXED_BY        = the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · gauge waves and the other bosons: “the field law” fixes “the field norm” and supplies the actions · every other packet that interacts: no line says what fixes it
+FIXED_BY        = the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · a packet that interacts: “An interaction must fix u” (11.2, line 330); no line gives the value
 TESTS           = none
 LEGACY          = object:2
 SYM             = ⟨b, b′⟩<sub>act</sub></pre></details></td></tr>
@@ -5286,20 +5286,20 @@ USES_ONLY_IN_RULE = G.canonical_form, G.tensor, G.profile_map
 GUARD_NOT_NEEDED = {"G.own_measure": "Q is taken as the number that G.action gives; the measure is asked for there", "G.lifted_frame": "line 289 does not name the frame; the number is that of G.component_map, which asks for it"}
 LEGACY          = canonical:3
 SYM             = (−dΘ)<sub>AB</sub>, dQ = 0</pre></details></td></tr>
-<tr id="row-G.winding_action"><td class="eq">Q a(∂<sub>α</sub>)<span class="rid">G.winding_action</span></td><td class="w">Signed action of the windings</td><td class="eq">Q a(∂<sub>α</sub>) = n<sub>𝖠</sub>Q<sub>𝖠</sub> + n<sub>𝖡</sub>Q<sub>𝖡</sub><br>Q = 0: no c<sub>n</sub>, so no Q<sub>n</sub></td><td class="w">J s</td><td class="eq">n<sub>𝖠</sub>Q<sub>𝖠</sub> + n<sub>𝖡</sub>Q<sub>𝖡</sub><br>undefined</td><td class="w">derived<br>undefined</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition), <a href="#row-G.nonempty">O<sub>Q</sub></a> (definition), <a href="#row-G.phase_convention">O<sub>−iχ</sub></a> (convention) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.empty">[b = 0]</a>, <a href="#row-G.winding_A">n<sub>𝖠</sub></a>, <a href="#row-G.winding_B">n<sub>𝖡</sub></a>, <a href="#row-G.share_A">Q<sub>𝖠</sub></a>, <a href="#row-G.share_B">Q<sub>𝖡</sub></a>, <a href="#row-G.mode_pair">𝖠, 𝖡</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.winding_action
+<tr id="row-G.winding_action"><td class="eq">Q a(∂<sub>α</sub>)<span class="rid">G.winding_action</span></td><td class="w">Signed action of the windings</td><td class="eq">Q a(∂<sub>α</sub>) = n<sub>𝖠</sub>Q<sub>𝖠</sub> + n<sub>𝖡</sub>Q<sub>𝖡</sub><br>Q = 0 ⟹ every Q<sub>n</sub> = 0 ⟹ Q a(∂<sub>α</sub>) = 0 · c<sub>n</sub> has no value there</td><td class="w">J s</td><td class="eq">n<sub>𝖠</sub>Q<sub>𝖠</sub> + n<sub>𝖡</sub>Q<sub>𝖡</sub><br>0</td><td class="w">derived<br>derived</td></tr>
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition), <a href="#row-G.phase_convention">O<sub>−iχ</sub></a> (convention) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.empty">[b = 0]</a>, <a href="#row-G.winding_A">n<sub>𝖠</sub></a>, <a href="#row-G.winding_B">n<sub>𝖡</sub></a>, <a href="#row-G.share_A">Q<sub>𝖠</sub></a>, <a href="#row-G.share_B">Q<sub>𝖡</sub></a>, <a href="#row-G.mode_pair">𝖠, 𝖡</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.winding_action
 TYPE            = real scalar
 DOMAIN          = orthogonal parts with the windings n<sub>𝖠</sub>, n<sub>𝖡</sub>
 CODOMAIN        = ℝ
 UNIT            = J s
 FRAME           = the sphere of relative weights and phases of two modes; dp<sub>𝖡</sub> ∧ dφ is the positive orientation; angles in rad
 ROLE            = result
-REQUIRES        = G.orthonormal, G.nonempty, G.phase_convention
+REQUIRES        = G.orthonormal, G.phase_convention
 RULE            = (𝖠, 𝖡) → (e<sup>in<sub>𝖠</sub>α</sup>𝖠, e<sup>in<sub>𝖡</sub>α</sup>𝖡), ∀α ∈ ℝ ⟹ Q a(∂<sub>α</sub>) = ∑<sub>n</sub> nQ<sub>n</sub>, Q<sub>n</sub> = Q‖c<sub>n</sub>‖² · two parts: n<sub>𝖠</sub>Q<sub>𝖠</sub> + n<sub>𝖡</sub>Q<sub>𝖡</sub>
 VALUE           = by case
 STATUS          = derived
 DEPENDS         = G.empty, G.winding_A, G.winding_B, G.share_A, G.share_B, G.mode_pair
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#canonical, line 290 (Winding check: Q a(∂<sub>α</sub>) = Σ nQ<sub>n</sub>, with Q<sub>n</sub> = Q‖c<sub>n</sub>‖²) · site df3f7d2 · docs/internal-spaces/charge.html#calibration-1, line 334 (Use the packet’s action measure throughout) · handoff of 31 Dec 2026, 08 T06 (J_E = 0) · at Q = 0: the handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined)
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#canonical, line 290 (Winding check: Q a(∂<sub>α</sub>) = Σ nQ<sub>n</sub>, with Q<sub>n</sub> = Q‖c<sub>n</sub>‖²) · site df3f7d2 · docs/internal-spaces/charge.html#calibration-1, line 334 (Use the packet’s action measure throughout) · handoff of 31 Dec 2026, 08 T06 (J_E = 0) · at Q = 0: every part of b = 0 has the action 0: site df3f7d2 · docs/housekeeping/premises.html#GRANULARITY.WHOLE_PACKET, line 144; only the shape and p<sub>𝖡</sub> have no value there: the handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined)
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = T06
@@ -5309,11 +5309,12 @@ CASE.1.VALUE    = n<sub>𝖠</sub>Q<sub>𝖠</sub> + n<sub>𝖡</sub>Q<sub>𝖡<
 CASE.1.STATUS   = derived
 CASE.1.CALC     = G_winding_A*G_share_A + G_winding_B*G_share_B
 CASE.2.WHEN     = G_empty == 1
-CASE.2.RULE     = Q = 0: no c<sub>n</sub>, so no Q<sub>n</sub>
-CASE.2.VALUE    = undefined
-CASE.2.STATUS   = undefined
+CASE.2.RULE     = Q = 0 ⟹ every Q<sub>n</sub> = 0 ⟹ Q a(∂<sub>α</sub>) = 0 · c<sub>n</sub> has no value there
+CASE.2.VALUE    = 0
+CASE.2.STATUS   = derived
+CASE.2.CALC     = 0.0
 USES_ONLY_IN_RULE = G.mode_pair
-GUARD_NOT_NEEDED = {"G.own_measure": "line 334 of the page of charge asks for the packet’s action measure: O<sub>𝖠𝖡</sub> names it for the two modes, and the rows of Q<sub>𝖠</sub> and Q<sub>𝖡</sub>, whose numbers are taken, ask for it"}
+GUARD_NOT_NEEDED = {"G.own_measure": "line 334 of the page of charge asks for the packet’s action measure: O<sub>𝖠𝖡</sub> names it for the two modes, and the rows of Q<sub>𝖠</sub> and Q<sub>𝖡</sub>, whose numbers are taken, ask for it", "G.nonempty": "the case Q = 0 has its own line: b = 0, so every part has action 0"}
 LEGACY          = canonical:4
 SYM             = Q a(∂<sub>α</sub>)</pre></details></td></tr>
 </tbody></table>
@@ -5338,7 +5339,7 @@ FIXED_BY        = not applicable
 TESTS           = none
 HELPER          = true
 SYM             = 𝖠, 𝖡</pre></details></td></tr>
-<tr id="row-G.p"><td class="eq">p<sub>𝖡</sub><span class="rid">G.p</span></td><td class="w">Share of the second mode</td><td class="eq">O<sub>𝖠𝖡</sub>: p<sub>𝖡</sub> = Q₂/(Q₁ + Q₂)<br>Q = 0: no shares</td><td class="w">1</td><td class="eq">Q₂/(Q₁ + Q₂)<br>undefined</td><td class="w">derived<br>undefined</td></tr>
+<tr id="row-G.p"><td class="eq">p<sub>𝖡</sub><span class="rid">G.p</span></td><td class="w">Share of the second mode</td><td class="eq">O<sub>𝖠𝖡</sub>: p<sub>𝖡</sub> = Q₂/(Q₁ + Q₂)<br>Q = 0 ⟹ Q<sub>𝖠</sub> = Q<sub>𝖡</sub> = 0: no ratio</td><td class="w">1</td><td class="eq">Q₂/(Q₁ + Q₂)<br>undefined</td><td class="w">derived<br>undefined</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.empty">[b = 0]</a>, <a href="#row-G.part_one">Q₁</a>, <a href="#row-G.part_two">Q₂</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.p
 TYPE            = real scalar
 DOMAIN          = Q &gt; 0
@@ -5351,7 +5352,7 @@ RULE            = p<sub>𝖡</sub> = Q<sub>𝖡</sub>/Q, 0 ≤ p<sub>𝖡</sub> 
 VALUE           = by case
 STATUS          = derived
 DEPENDS         = G.empty, G.part_one, G.part_two
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares: Q<sub>𝖡</sub> = pQ) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 295 (Range)
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares: Q<sub>𝖡</sub> = pQ) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 295 (Range) · at Q = 0: both parts have the action 0 (site df3f7d2 · docs/housekeeping/premises.html#GRANULARITY.WHOLE_PACKET, line 144), and the ratio has no value (handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined))
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
@@ -5361,7 +5362,7 @@ CASE.1.VALUE    = Q₂/(Q₁ + Q₂)
 CASE.1.STATUS   = derived
 CASE.1.CALC     = G_part_two/(G_part_one + G_part_two)
 CASE.2.WHEN     = G_empty == 1
-CASE.2.RULE     = Q = 0: no shares
+CASE.2.RULE     = Q = 0 ⟹ Q<sub>𝖠</sub> = Q<sub>𝖡</sub> = 0: no ratio
 CASE.2.VALUE    = undefined
 CASE.2.STATUS   = undefined
 LEGACY          = two-mode:1, two-mode:2
@@ -5509,10 +5510,10 @@ CASE.3.VALUE    = undefined
 CASE.3.STATUS   = undefined
 USES_ONLY_IN_RULE = G.two_shape, G.p, G.phi
 SYM             = [φ changes [c]]</pre></details></td></tr>
-<tr id="row-G.share_A"><td class="eq">Q<sub>𝖠</sub><span class="rid">G.share_A</span></td><td class="w">Action share of the first mode</td><td class="eq">Q<sub>𝖠</sub> = (1 − p<sub>𝖡</sub>)Q<br>Q = 0: no p<sub>𝖡</sub>, so no share</td><td class="w">J s</td><td class="eq">(1 − p<sub>𝖡</sub>)Q<br>undefined</td><td class="w">derived<br>undefined</td></tr>
+<tr id="row-G.share_A"><td class="eq">Q<sub>𝖠</sub><span class="rid">G.share_A</span></td><td class="w">Action share of the first mode</td><td class="eq">Q<sub>𝖠</sub> = (1 − p<sub>𝖡</sub>)Q<br>Q = 0 ⟹ b = 0 ⟹ Q<sub>𝖠</sub> = 0 · p<sub>𝖡</sub> has no value there</td><td class="w">J s</td><td class="eq">(1 − p<sub>𝖡</sub>)Q<br>0</td><td class="w">derived<br>derived</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition), <a href="#row-G.own_measure">O<sub>act</sub></a> (definition) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.empty">[b = 0]</a>, <a href="#row-G.p">p<sub>𝖡</sub></a>, <a href="#row-G.action">Q</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.share_A
 TYPE            = real scalar
-DOMAIN          = Q ∈ [0, ∞), p<sub>𝖡</sub> ∈ [0, 1]
+DOMAIN          = Q ∈ [0, ∞); p<sub>𝖡</sub> ∈ [0, 1] for Q &gt; 0
 CODOMAIN        = [0, Q]
 UNIT            = J s
 FRAME           = the sphere of relative weights and phases of two modes; dp<sub>𝖡</sub> ∧ dφ is the positive orientation; angles in rad
@@ -5522,7 +5523,7 @@ RULE            = Q<sub>𝖠</sub> = (1 − p<sub>𝖡</sub>)Q
 VALUE           = by case
 STATUS          = derived
 DEPENDS         = G.empty, G.p, G.action
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares: Q<sub>A</sub> = (1 − p)Q; Q<sub>B</sub> = pQ) · site df3f7d2 · docs/constraints/numerical-specification.html#s4, line 262 (Separate integer tests on coherent shares: 0) · handoff of 31 Dec 2026, 08 T06 · at Q = 0: the handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined), and the row G.p
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares: Q<sub>A</sub> = (1 − p)Q; Q<sub>B</sub> = pQ) · site df3f7d2 · docs/constraints/numerical-specification.html#s4, line 262 (Separate integer tests on coherent shares: 0) · handoff of 31 Dec 2026, 08 T06 · at Q = 0: every part of b = 0 has the action 0: site df3f7d2 · docs/housekeeping/premises.html#GRANULARITY.WHOLE_PACKET, line 144 (|b<sub>j</sub>|² ∈ [0, Σ<sub>j</sub> |b<sub>j</sub>|²]) and the row G.share_range ([0, 0] there); the shape and p<sub>𝖡</sub> have no value there (handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined); the row G.p), the share has
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = T06
@@ -5532,16 +5533,17 @@ CASE.1.VALUE    = (1 − p<sub>𝖡</sub>)Q
 CASE.1.STATUS   = derived
 CASE.1.CALC     = (1 - G_p)*G_action
 CASE.2.WHEN     = G_empty == 1
-CASE.2.RULE     = Q = 0: no p<sub>𝖡</sub>, so no share
-CASE.2.VALUE    = undefined
-CASE.2.STATUS   = undefined
+CASE.2.RULE     = Q = 0 ⟹ b = 0 ⟹ Q<sub>𝖠</sub> = 0 · p<sub>𝖡</sub> has no value there
+CASE.2.VALUE    = 0
+CASE.2.STATUS   = derived
+CASE.2.CALC     = 0.0
 HELPER          = true
 LEGACY          = two-mode:3
 SYM             = Q<sub>𝖠</sub></pre></details></td></tr>
-<tr id="row-G.share_B"><td class="eq">Q<sub>𝖡</sub><span class="rid">G.share_B</span></td><td class="w">Action share of the second mode</td><td class="eq">Q<sub>𝖡</sub> = p<sub>𝖡</sub>Q<br>Q = 0: no p<sub>𝖡</sub>, so no share</td><td class="w">J s</td><td class="eq">p<sub>𝖡</sub>Q<br>undefined</td><td class="w">derived<br>undefined</td></tr>
+<tr id="row-G.share_B"><td class="eq">Q<sub>𝖡</sub><span class="rid">G.share_B</span></td><td class="w">Action share of the second mode</td><td class="eq">Q<sub>𝖡</sub> = p<sub>𝖡</sub>Q<br>Q = 0 ⟹ b = 0 ⟹ Q<sub>𝖡</sub> = 0 · p<sub>𝖡</sub> has no value there</td><td class="w">J s</td><td class="eq">p<sub>𝖡</sub>Q<br>0</td><td class="w">derived<br>derived</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition), <a href="#row-G.own_measure">O<sub>act</sub></a> (definition) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.empty">[b = 0]</a>, <a href="#row-G.p">p<sub>𝖡</sub></a>, <a href="#row-G.action">Q</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.share_B
 TYPE            = real scalar
-DOMAIN          = Q ∈ [0, ∞), p<sub>𝖡</sub> ∈ [0, 1]
+DOMAIN          = Q ∈ [0, ∞); p<sub>𝖡</sub> ∈ [0, 1] for Q &gt; 0
 CODOMAIN        = [0, Q]
 UNIT            = J s
 FRAME           = the sphere of relative weights and phases of two modes; dp<sub>𝖡</sub> ∧ dφ is the positive orientation; angles in rad
@@ -5551,7 +5553,7 @@ RULE            = Q<sub>𝖡</sub> = p<sub>𝖡</sub>Q
 VALUE           = by case
 STATUS          = derived
 DEPENDS         = G.empty, G.p, G.action
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares: Q<sub>A</sub> = (1 − p)Q; Q<sub>B</sub> = pQ) · site df3f7d2 · docs/constraints/numerical-specification.html#s4, line 262 (Separate integer tests on coherent shares: 0) · handoff of 31 Dec 2026, 08 T06 · at Q = 0: the handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined), and the row G.p
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares: Q<sub>A</sub> = (1 − p)Q; Q<sub>B</sub> = pQ) · site df3f7d2 · docs/constraints/numerical-specification.html#s4, line 262 (Separate integer tests on coherent shares: 0) · handoff of 31 Dec 2026, 08 T06 · at Q = 0: every part of b = 0 has the action 0: site df3f7d2 · docs/housekeeping/premises.html#GRANULARITY.WHOLE_PACKET, line 144 (|b<sub>j</sub>|² ∈ [0, Σ<sub>j</sub> |b<sub>j</sub>|²]) and the row G.share_range ([0, 0] there); the shape and p<sub>𝖡</sub> have no value there (handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined); the row G.p), the share has
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = T06
@@ -5561,26 +5563,27 @@ CASE.1.VALUE    = p<sub>𝖡</sub>Q
 CASE.1.STATUS   = derived
 CASE.1.CALC     = G_p*G_action
 CASE.2.WHEN     = G_empty == 1
-CASE.2.RULE     = Q = 0: no p<sub>𝖡</sub>, so no share
-CASE.2.VALUE    = undefined
-CASE.2.STATUS   = undefined
+CASE.2.RULE     = Q = 0 ⟹ b = 0 ⟹ Q<sub>𝖡</sub> = 0 · p<sub>𝖡</sub> has no value there
+CASE.2.VALUE    = 0
+CASE.2.STATUS   = derived
+CASE.2.CALC     = 0.0
 HELPER          = true
 LEGACY          = two-mode:3
 SYM             = Q<sub>𝖡</sub></pre></details></td></tr>
-<tr id="row-G.shares"><td class="eq">(Q<sub>𝖠</sub>, Q<sub>𝖡</sub>)<span class="rid">G.shares</span></td><td class="w">The two action shares</td><td class="eq">Q<sub>𝖠</sub> = (1 − p<sub>𝖡</sub>)Q · Q<sub>𝖡</sub> = p<sub>𝖡</sub>Q<br>Q = 0: no p<sub>𝖡</sub>, so no shares</td><td class="w">J s</td><td class="eq">((1 − p<sub>𝖡</sub>)Q, p<sub>𝖡</sub>Q)<br>undefined</td><td class="w">derived<br>undefined</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition), <a href="#row-G.nonempty">O<sub>Q</sub></a> (definition) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.empty">[b = 0]</a>, <a href="#row-G.share_A">Q<sub>𝖠</sub></a>, <a href="#row-G.share_B">Q<sub>𝖡</sub></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.shares
+<tr id="row-G.shares"><td class="eq">(Q<sub>𝖠</sub>, Q<sub>𝖡</sub>)<span class="rid">G.shares</span></td><td class="w">The two action shares</td><td class="eq">Q<sub>𝖠</sub> = (1 − p<sub>𝖡</sub>)Q · Q<sub>𝖡</sub> = p<sub>𝖡</sub>Q<br>Q = 0 ⟹ Q<sub>𝖠</sub> = Q<sub>𝖡</sub> = 0 · p<sub>𝖡</sub> has no value there</td><td class="w">J s</td><td class="eq">((1 − p<sub>𝖡</sub>)Q, p<sub>𝖡</sub>Q)<br>(0, 0)</td><td class="w">derived<br>derived</td></tr>
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.empty">[b = 0]</a>, <a href="#row-G.share_A">Q<sub>𝖠</sub></a>, <a href="#row-G.share_B">Q<sub>𝖡</sub></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.shares
 TYPE            = pair of real scalars
-DOMAIN          = Q ∈ [0, ∞), p<sub>𝖡</sub> ∈ [0, 1]
+DOMAIN          = Q ∈ [0, ∞); p<sub>𝖡</sub> ∈ [0, 1] for Q &gt; 0
 CODOMAIN        = [0, Q] × [0, Q]
 UNIT            = J s
 FRAME           = the sphere of relative weights and phases of two modes; dp<sub>𝖡</sub> ∧ dφ is the positive orientation; angles in rad
 ROLE            = result
-REQUIRES        = G.orthonormal, G.nonempty
+REQUIRES        = G.orthonormal
 RULE            = Q<sub>𝖠</sub> = (1 − p<sub>𝖡</sub>)Q · Q<sub>𝖡</sub> = p<sub>𝖡</sub>Q
 VALUE           = by case
 STATUS          = derived
 DEPENDS         = G.empty, G.share_A, G.share_B
-SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares) · at Q = 0: the handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined), and the row G.p
+SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 296 (Action shares) · at Q = 0: every part of b = 0 has the action 0: site df3f7d2 · docs/housekeeping/premises.html#GRANULARITY.WHOLE_PACKET, line 144; only the shape and p<sub>𝖡</sub> have no value there: the handoff of 31 Dec 2026, 05 Packet construction, line 423 (normalized shape=undefined)
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
@@ -5590,10 +5593,11 @@ CASE.1.VALUE    = ((1 − p<sub>𝖡</sub>)Q, p<sub>𝖡</sub>Q)
 CASE.1.STATUS   = derived
 CASE.1.CALC     = array([G_share_A, G_share_B])
 CASE.2.WHEN     = G_empty == 1
-CASE.2.RULE     = Q = 0: no p<sub>𝖡</sub>, so no shares
-CASE.2.VALUE    = undefined
-CASE.2.STATUS   = undefined
-GUARD_NOT_NEEDED = {"G.own_measure": "asked for in the rows of Q<sub>𝖠</sub> and Q<sub>𝖡</sub>, whose numbers are taken"}
+CASE.2.RULE     = Q = 0 ⟹ Q<sub>𝖠</sub> = Q<sub>𝖡</sub> = 0 · p<sub>𝖡</sub> has no value there
+CASE.2.VALUE    = (0, 0)
+CASE.2.STATUS   = derived
+CASE.2.CALC     = array([0.0, 0.0])
+GUARD_NOT_NEEDED = {"G.own_measure": "asked for in the rows of Q<sub>𝖠</sub> and Q<sub>𝖡</sub>, whose numbers are taken", "G.nonempty": "the case Q = 0 has its own line: b = 0, so every part has action 0"}
 SYM             = (Q<sub>𝖠</sub>, Q<sub>𝖡</sub>)</pre></details></td></tr>
 <tr id="row-G.half_grain"><td class="eq">Q<sub>𝖠</sub> = Q<sub>𝖡</sub>, N = 1<span class="rid">G.half_grain</span></td><td class="w">Two equal shares of one grain</td><td class="eq">p<sub>𝖡</sub> = ½, Q = ℏ ⟹ Q<sub>𝖠</sub> = Q<sub>𝖡</sub> = ℏ/2</td><td class="w">J s</td><td class="eq">ℏ/2</td><td class="w">derived</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a> (definition), <a href="#row-G.unit_rule">O<sub>ℏ⋆</sub></a> (calibration) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.unit">s<sub>⋆</sub></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.half_grain
@@ -8064,7 +8068,7 @@ SYM             = 𝒢<sub>AB</sub>, gauge wave</pre></details></td></tr>
 <tr><td class="eq"><a href="#row-G.smallest_distance_light">ℓ<sub>light</sub></a><span class="rid">G.smallest_distance_light</span></td><td class="eq">light</td><td class="w">m</td><td class="eq">unknown</td><td class="w">a derivation of the smallest distance of light: still to derive (Premises, line 146; Open Values and Gaps, line 141)</td><td class="eq"><a href="#row-G.moves">𝒴<sub>a</sub>(n)</a></td></tr>
 <tr><td class="eq"><a href="#row-G.moves">𝒴<sub>a</sub>(n)</a><span class="rid">G.moves</span></td><td class="eq">a wave a, a step n</td><td class="w longunit">m for Δx, Δy, Δz; s for Δt</td><td class="eq">unknown</td><td class="w">a derivation of which moves Granularity permits each wave: the sources print three requirements on the set, and no source gives the set · two points are still to derive: how a wave with one single frequency reaches I = 0 (line 145: “It never reaches I = 0 by waiting”), and the size of ℓ<sub>a</sub> (G.smallest_distance, line 146) · for light also: its smallest distance, still to derive (line 146), and the frame in which its σ is read</td><td class="eq"><a href="#row-G.minimum_distance">O<sub>ℓ</sub></a>, <a href="#row-G.move_x">Δx</a>, <a href="#row-G.move_y">Δy</a>, <a href="#row-G.move_z">Δz</a>, <a href="#row-G.move_t">Δt</a>, <a href="#row-K.not_interfere">O<sub>I</sub></a></td></tr>
 <tr><td class="eq"><a href="#row-K.least_step">Δτ<sub>n</sub></a><span class="rid">K.least_step</span></td><td class="eq">(0, ∞) · letters: Λ(Ψ<sub>n</sub>, Δτ): the configurations that Granularity permits after a time Δτ; min: the finest in time; the set behind min is B<sub>n</sub> = {s &gt; 0 : a permitted outcome exists, 0 &lt; Z(s) &lt; ∞}</td><td class="w">s</td><td class="eq">unknown</td><td class="w">the list of times, and the candidates of Ψ<sub>n</sub> at each of them with their tests</td><td class="eq"><a href="#row-K.separate_rule">O<sub>sep</sub></a></td></tr>
-<tr><td class="eq"><a href="#row-G.pairing">⟨b, b′⟩<sub>act</sub></a><span class="rid">G.pairing</span></td><td class="eq">the profiles of one packet, over all its participants and all 16 directions; ⟨b, b′⟩<sub>act</sub> of packets in J s, ⟨u<sub>r</sub>, u<sub>s</sub>⟩<sub>act</sub> of profiles a pure number</td><td class="w longunit">makes ‖Uz‖² come out in J s</td><td class="eq">unknown</td><td class="w">the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · gauge waves and the other bosons: “the field law” fixes “the field norm” and supplies the actions · every other packet that interacts: no line says what fixes it</td><td class="eq"><a href="#row-G.object">𝔊</a>, <a href="#row-G.gram">K<sub>act</sub></a>, <a href="#row-G.gram_orthonormal">K<sub>act</sub> of orthonormal profiles</a>, <a href="#row-G.domain">𝒟</a>, <a href="#row-G.gram_11">K₁₁</a>, <a href="#row-G.gram_22">K₂₂</a>, <a href="#row-G.overlap">|K₁₂|/√(K₁₁K₂₂)</a>, <a href="#row-G.overlap_phase">arg K₁₂</a>, <a href="#row-G.own_measure">O<sub>act</sub></a>, <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a>, <a href="#row-G.complete_packet">O<sub>Σb</sub></a>, <a href="#row-G.profiles">U</a>, <a href="#row-G.inputs_G2">in(𝒢<sub>Q</sub>)</a>, <a href="#row-G.inputs_G1">in(𝒜<sub>G</sub>)</a></td></tr>
+<tr><td class="eq"><a href="#row-G.pairing">⟨b, b′⟩<sub>act</sub></a><span class="rid">G.pairing</span></td><td class="eq">the profiles of one packet, over all its participants and all 16 directions; ⟨b, b′⟩<sub>act</sub> of packets in J s, ⟨u<sub>r</sub>, u<sub>s</sub>⟩<sub>act</sub> of profiles a pure number</td><td class="w longunit">makes ‖Uz‖² come out in J s</td><td class="eq">unknown</td><td class="w">the physical inner product with its integration weights (handoff, 05 and 07) · a free wave on the static product has them: dV<sub>h</sub> dν<sub>K</sub>/f · a packet that interacts: “An interaction must fix u” (11.2, line 330); no line gives the value</td><td class="eq"><a href="#row-G.object">𝔊</a>, <a href="#row-G.gram">K<sub>act</sub></a>, <a href="#row-G.gram_orthonormal">K<sub>act</sub> of orthonormal profiles</a>, <a href="#row-G.domain">𝒟</a>, <a href="#row-G.gram_11">K₁₁</a>, <a href="#row-G.gram_22">K₂₂</a>, <a href="#row-G.overlap">|K₁₂|/√(K₁₁K₂₂)</a>, <a href="#row-G.overlap_phase">arg K₁₂</a>, <a href="#row-G.own_measure">O<sub>act</sub></a>, <a href="#row-G.orthonormal">O<sub>𝖠𝖡</sub></a>, <a href="#row-G.complete_packet">O<sub>Σb</sub></a>, <a href="#row-G.profiles">U</a>, <a href="#row-G.inputs_G2">in(𝒢<sub>Q</sub>)</a>, <a href="#row-G.inputs_G1">in(𝒜<sub>G</sub>)</a></td></tr>
 <tr><td class="eq"><a href="#row-G.weights">dμ<sub>act</sub></a><span class="rid">G.weights</span></td><td class="eq">the arguments of the profiles of one packet, those of every participant in it</td><td class="w longunit">not printed by a source · J s for every norm taken in it</td><td class="eq">unknown</td><td class="w">for a packet that interacts: the physical inner product (handoff, 05 and 07)</td><td class="eq"><a href="#row-G.joint_wave">O<sub>Y₁…</sub></a>, <a href="#row-G.pairing">⟨b, b′⟩<sub>act</sub></a>, <a href="#row-G.action_integral">∫‖b‖² dV<sub>h</sub> dν<sub>K</sub>/f</a>, <a href="#row-G.inputs_G2">in(𝒢<sub>Q</sub>)</a>, <a href="#row-G.inputs_G1">in(𝒜<sub>G</sub>)</a></td></tr>
 <tr><td class="eq"><a href="#row-G.permitted_profiles">𝒟<sub>perm</sub></a><span class="rid">G.permitted_profiles</span></td><td class="eq">waves on the linked space</td><td class="w">1</td><td class="eq">unknown</td><td class="w">the physical rules for extra waves and for the selection of particles</td><td class="eq">none</td></tr>
 <tr><td class="eq"><a href="#row-G.profile_map">F(X, g)</a><span class="rid">G.profile_map</span></td><td class="eq">(X, g), g ∈ G, every other argument held fixed</td><td class="w">1</td><td class="eq">unknown</td><td class="w">dynamics</td><td class="eq"><a href="#row-G.tensor">𝒢<sub>Q</sub></a>, <a href="#row-G.connection">a<sub>A</sub></a>, <a href="#row-G.shape_derivative">D<sub>A</sub>c</a>, <a href="#row-G.map_norm">‖F(Y)‖</a>, <a href="#row-G.map_re">Re w</a>, <a href="#row-G.map_im">Im w</a>, <a href="#row-G.map_re_A">Re ∂<sub>A</sub>w</a>, <a href="#row-G.map_im_A">Im ∂<sub>A</sub>w</a>, <a href="#row-G.map_re_B">Re ∂<sub>B</sub>w</a>, <a href="#row-G.map_im_B">Im ∂<sub>B</sub>w</a>, <a href="#row-G.smooth_shape">O<sub>c</sub></a>, <a href="#row-G.descends">O<sub>F</sub></a>, <a href="#row-G.component_map">𝒢<sub>AB</sub>[F]</a>, <a href="#row-G.component_connection">𝒢<sub>AB</sub>[a]</a>, <a href="#row-G.inputs_G2">in(𝒢<sub>Q</sub>)</a>, <a href="#row-G.action_form">Θ<sub>A</sub></a>, <a href="#row-G.canonical_form">(−dΘ)<sub>AB</sub></a>, <a href="#row-G.restricted_form">(−dΘ)<sub>AB</sub>, dQ = 0</a></td></tr>
@@ -8118,11 +8122,11 @@ SYM             = 𝒢<sub>AB</sub>, gauge wave</pre></details></td></tr>
 <tr><td class="w">M13</td><td class="w">a value is given to the phase comparison on one local patch, where the other filling need not exist</td><td class="w">yes</td></tr>
 </tbody></table>
 <h3 id="acceptance">7.3 Acceptance</h3>
-<p class="ns-note">T21 PASS / FAIL / BLOCKED and scope = PASS (T21: G rows revision 20, Geometry revision 10, reference revision 11; site revision df3f7d2deb50bfa87c56bb1b00da61ef5301e686)</p>
+<p class="ns-note">T21 PASS / FAIL / BLOCKED and scope = PASS (T21: G rows revision 23, Geometry revision 10, reference revision 13; site revision df3f7d2deb50bfa87c56bb1b00da61ef5301e686)</p>
 <h3 id="versions">7.4 Versions and proofs</h3>
 <table class="obj ns"><tbody>
 <tr><th scope="row">Object</th><td class="w">G</td></tr>
-<tr><th scope="row">Revision</th><td class="w">20</td></tr>
+<tr><th scope="row">Revision</th><td class="w">23</td></tr>
 <tr><th scope="row">Imports</th><td class="w">Geometry, revision 10</td></tr>
 <tr><th scope="row">Frozen site revision</th><td class="w">df3f7d2deb50bfa87c56bb1b00da61ef5301e686</td></tr>
 <tr><th scope="row">Proofs</th><td class="w">unknown<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def HasCharge (the file's n is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def HasSpinLabel: for all p and β, ψ(turnSpin β p) = exp(−iκβ/2)·ψ(p), so the label of the file is minus this κ; that κ = 2m<sub>R</sub> has no declaration there; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean, lines 309–312), theorem T3: Ω = 2πf and E = Ω · N · h/(2π) give E = N · h · f; that E = ΩQ is a hypothesis there; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def ζ and theorem F4 (ζ³ = 1, ζ ≠ 1, ζ<sup>k</sup> = 1 ⇔ 3 ∣ k); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean (site df3f7d2, docs/lean-proofs/lean), theorem N9c_formula, its first part (the spin part of the return h<sub>pr</sub>, for every r); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean, Premise.Geometry.N9a_classes (the classes of the right action); statement read 31 Dec 2026, not compiled in this run</td></tr>

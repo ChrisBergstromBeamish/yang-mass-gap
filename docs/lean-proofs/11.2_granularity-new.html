@@ -341,7 +341,7 @@ main p.ns-note{font:13px/1.55 var(--sans);color:var(--muted)}
 </tbody></table></div></div>
 <table class="obj ns"><thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">Rule</th><th scope="col">Unit</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead><tbody>
 <tr id="row-G.tensor"><td class="eq">𝒢<sub>Q</sub><span class="rid">G.tensor</span></td><td class="w">Granularity tensor</td><td class="eq">𝒢<sub>Q</sub> = Q da = ∑<sub>0≤A&lt;B≤15</sub> 𝒢<sub>AB</sub> ω<sup>A</sup> ∧ ω<sup>B</sup> · 𝒢<sub>AB</sub> = 2Q Im[(D<sub>A</sub>c)<sup>†</sup>D<sub>B</sub>c] · the 120 pairs: 6 external + 48 mixed + 66 internal (G.pairs_external, G.pairs_mixed, G.pairs_internal)</td><td class="w longunit">J s integrated; a component is per unit of its two directions</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.nonempty">O<sub>Q</sub></a> (definition), <a href="#row-G.fixed_action">O<sub>dQ</sub></a> (definition), <a href="#row-G.smooth_shape">O<sub>c</sub></a> (definition), <a href="#row-G.descends">O<sub>F</sub></a> (definition), <a href="#row-G.one_participant">O<sub>i</sub></a> (definition), <a href="#row-G.lifted_frame">O<sub>ω</sub></a> (convention), <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.root">O<sub>𝔾</sub></a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise), <a href="#row-Geometry.right_turns">O<sub>H</sub></a> (premise), <a href="#row-G.index_order">O<sub>0…15</sub></a> (convention) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.action">Q</a>, <a href="#row-G.connection">a<sub>A</sub></a>, <a href="#row-G.component">𝒢<sub>AB</sub></a>, <a href="#row-Geometry.frame">ω<sup>I</sup></a>, <a href="#row-G.profile_map">F(X, g)</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.tensor
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-G.nonempty">O<sub>Q</sub></a> (definition), <a href="#row-G.fixed_action">O<sub>dQ</sub></a> (definition), <a href="#row-G.smooth_shape">O<sub>c</sub></a> (definition), <a href="#row-G.descends">O<sub>F</sub></a> (definition), <a href="#row-G.one_participant">O<sub>i</sub></a> (definition), <a href="#row-G.lifted_frame">O<sub>ω</sub></a> (convention), <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.root">O<sub>𝔾</sub></a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise), <a href="#row-Geometry.right_turns">O<sub>H</sub></a> (premise), <a href="#row-G.index_order">O<sub>0…15</sub></a> (convention) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.action">Q</a>, <a href="#row-G.connection">a<sub>A</sub></a>, <a href="#row-G.component">𝒢<sub>AB</sub></a>, <a href="#row-Geometry.frame">ω<sup>I</sup></a>, <a href="#row-G.profile_map">F(X, g)</a>, <a href="#row-G.pairs_external">|{A &lt; B ≤ 3}|</a>, <a href="#row-G.pairs_mixed">|{A ≤ 3 &lt; B}|</a>, <a href="#row-G.pairs_internal">|{4 ≤ A &lt; B}|</a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.tensor
 TYPE            = tensor field, covariant (0,2), real, antisymmetric, 16×16 on one participant's directions
 DOMAIN          = [c] at fixed Q &gt; 0, on the 16 directions of one participant
 CODOMAIN        = real two-forms
@@ -352,7 +352,7 @@ REQUIRES        = G.nonempty, G.fixed_action, G.smooth_shape, G.descends, G.one_
 RULE            = 𝒢<sub>Q</sub> = Q da = ∑<sub>0≤A&lt;B≤15</sub> 𝒢<sub>AB</sub> ω<sup>A</sup> ∧ ω<sup>B</sup> · 𝒢<sub>AB</sub> = 2Q Im[(D<sub>A</sub>c)<sup>†</sup>D<sub>B</sub>c] · the 120 pairs: 6 external + 48 mixed + 66 internal (G.pairs_external, G.pairs_mixed, G.pairs_internal)
 VALUE           = unknown
 STATUS          = unknown
-DEPENDS         = G.action, G.connection, G.component, Geometry.frame, G.profile_map
+DEPENDS         = G.action, G.connection, G.component, Geometry.frame, G.profile_map, G.pairs_external, G.pairs_mixed, G.pairs_internal
 SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#object, line 254 (Tensor 𝒢<sub>Q</sub>) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#G2, line 279 (Components) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#G2, line 280 (Phase independence) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#G2, line 281 (Type and units) · site df3f7d2 · docs/lean-proofs/our-geometry-premises.html#granularity, line 399 (G2 · Action tensor: Definition) · handoff of 31 Dec 2026, 05 G2 (𝒢_Q = Q da; 0 ≤ A &lt; B ≤ 15) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#scope, line 328 (For the shape to descend, [F(X,gh)] must equal [F(X,g)] for every linked turn h) · handoff of 31 Dec 2026, 05 G2, line 459 (0≤A&lt;B≤15 ⇒ 120 pairs) · site df3f7d2 · docs/lean-proofs/our-geometry-premises.html#granularity, line 401 (once a profile and action pairing are specified)
 PROOF           = unknown
 FIXED_BY        = the profile map F of the physical packet (G.profile_map): dynamics selects it · the action pairing (G.pairing)
@@ -1266,7 +1266,7 @@ SAMPLE          = [0.0, 1.5707963267948966, 3.141592653589793, 5.0]
 LEGACY          = two-mode:2
 SYM             = φ</pre></details></td></tr>
 <tr id="row-G.theta"><td class="eq">θ<span class="rid">G.theta</span></td><td class="w">Polar angle of the sphere</td><td class="eq">0 ≤ θ ≤ π, the polar angle of a point of the sphere · the packet whose share is p<sub>𝖡</sub> (G.p) stands at θ = 2 arcsin √p<sub>𝖡</sub></td><td class="w">rad</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none<details><summary>The sixteen lines</summary><pre class="rec">ID              = G.theta
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-G.p">p<sub>𝖡</sub></a><details><summary>The sixteen lines</summary><pre class="rec">ID              = G.theta
 TYPE            = real scalar
 DOMAIN          = [0, π]
 CODOMAIN        = [0, π]
@@ -1277,7 +1277,7 @@ REQUIRES        = true
 RULE            = 0 ≤ θ ≤ π, the polar angle of a point of the sphere · the packet whose share is p<sub>𝖡</sub> (G.p) stands at θ = 2 arcsin √p<sub>𝖡</sub>
 VALUE           = supplied by each use
 STATUS          = supplied
-DEPENDS         = none
+DEPENDS         = G.p
 SOURCE          = site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 294 (Normalized pair) · site df3f7d2 · docs/lean-proofs/11.2_granularity.html#two-mode, line 295 (Range) · θ is read here as any point of the sphere; the point of a packet has the θ with sin²(θ/2) = p<sub>𝖡</sub>, the share of the row G.p
 PROOF           = unknown
 FIXED_BY        = not applicable
@@ -3071,7 +3071,7 @@ SAMPLE          = [0.0, 6.2831853]
 IMPORT          = docs/internal-spaces/charge-new.html#row-E.angle
 SYM             = θ<sub>E</sub></pre></details></td></tr>
 <tr id="row-E.winding"><td class="eq">n<span class="rid">E.winding</span></td><td class="w">Winding</td><td class="eq">F(θ<sub>E</sub> + α, …) = e<sup>inα</sup> F(θ<sub>E</sub>, …) for all α ∈ ℝ, F ≠ 0, the event and every other coordinate held fixed · n ∈ ℤ</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.angle">θ<sub>E</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.winding<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.winding
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.angle">θ<sub>E</sub></a>, <a href="#row-Geometry.participants">Ψ</a> &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.winding<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.winding
 TYPE            = integer
 DOMAIN          = ℤ
 CODOMAIN        = ℤ
@@ -3082,7 +3082,7 @@ REQUIRES        = true
 RULE            = F(θ<sub>E</sub> + α, …) = e<sup>inα</sup> F(θ<sub>E</sub>, …) for all α ∈ ℝ, F ≠ 0, the event and every other coordinate held fixed · n ∈ ℤ
 VALUE           = supplied by each use
 STATUS          = supplied
-DEPENDS         = E.angle
+DEPENDS         = E.angle, Geometry.participants
 SOURCE          = site df3f7d2 · docs/internal-spaces/charge.html#waves (Integer winding; Winding test; Profile test) · handoff of 31 Dec 2026, 04
 PROOF           = InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def HasCharge (the file's n is minus this page's); statement read 31 Dec 2026, not compiled in this run
 FIXED_BY        = not applicable
@@ -3358,7 +3358,7 @@ GUARD_NOT_NEEDED = {"Geometry.space": "the rule holds for each set of labels and
 LEGACY          = packet:5, scope:8
 SYM             = Ω</pre></details></td></tr>
 <tr id="row-E.reference_wave"><td class="eq">O<sub>ref</sub><span class="rid">E.reference_wave</span></td><td class="w">The reference wave</td><td class="eq">λ<sub>ref</sub> = L<sub>E</sub>/3, n = ±3, j = 0, (a,b) = (0,0) · L₀ = λ<sub>ref</sub>/(2π) = R<sub>E</sub>/3 · to be determined · ℓ/λ<sub>ref</sub> ∈ (0, ∞), ∀ lengths ℓ</td><td class="w">1</td><td class="eq">true by the convention</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.reference_wave<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.reference_wave
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.reference_wave · at home Depends also names: E.lambda_ref, E.L0<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.reference_wave
 TYPE            = predicate
 DOMAIN          = the longest standing wave that winds charge alone, for an ordinary scalar
 CODOMAIN        = {true, false}
@@ -3374,10 +3374,10 @@ SOURCE          = site df3f7d2 · docs/housekeeping/numbers-and-anchors.html#ANC
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
-IMPORT          = docs/internal-spaces/charge-new.html#row-E.reference_wave
+IMPORT          = docs/internal-spaces/charge-new.html#row-E.reference_wave · at home Depends also names: E.lambda_ref, E.L0
 SYM             = O<sub>ref</sub></pre></details></td></tr>
 <tr id="row-E.T0"><td class="eq">T₀<span class="rid">E.T0</span></td><td class="w">Time unit</td><td class="eq">T₀ = L₀/C</td><td class="w">s</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-E.reference_wave">O<sub>ref</sub></a> (convention), <a href="#row-Modes.P2">P2</a> (premise), <a href="#row-Geometry.fixed_radii">A<sub>R</sub></a> (postulate), <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-Geometry.c0">c₀</a> &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.T0<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.T0
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-E.reference_wave">O<sub>ref</sub></a> (convention), <a href="#row-Modes.P2">P2</a> (premise), <a href="#row-Geometry.fixed_radii">A<sub>R</sub></a> (postulate), <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-Geometry.c0">c₀</a> &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.T0 · at home Depends also names: E.L0<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.T0
 TYPE            = real scalar
 DOMAIN          = R<sub>E</sub> ∈ (0, ∞) · T₀ is a unit of time; 1/T₀ is not the frequency of a wave, which has its own, Ω
 CODOMAIN        = (0, ∞)
@@ -3394,7 +3394,7 @@ PROOF           = unknown
 FIXED_BY        = R<sub>E</sub>
 TESTS           = none
 CALC            = E_radius/(3*Geometry_c0)
-IMPORT          = docs/internal-spaces/charge-new.html#row-E.T0
+IMPORT          = docs/internal-spaces/charge-new.html#row-E.T0 · at home Depends also names: E.L0
 SYM             = T₀</pre></details></td></tr>
 <tr id="row-K.least_step"><td class="eq">Δτ<sub>n</sub><span class="rid">K.least_step</span></td><td class="w">Least step</td><td class="eq">Δτ<sub>n</sub> = min {Δτ &gt; 0 : Λ(Ψ<sub>n</sub>, Δτ) ≠ ∅}, ∀n</td><td class="w">s</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
 <tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-K.separate_rule">O<sub>sep</sub></a> (premise), <a href="#row-K.next_step">O<sub>next</sub></a> (premise), <a href="#row-K.discrete">O<sub>ℤ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> docs/lean-proofs/11.3_the_collapse-new.html#row-K.least_step<details><summary>The sixteen lines</summary><pre class="rec">ID              = K.least_step
@@ -3493,7 +3493,7 @@ TESTS           = none
 IMPORT          = docs/lean-proofs/11.3_the_collapse-new.html#row-K.not_interfere
 SYM             = O<sub>I</sub></pre></details></td></tr>
 <tr id="row-E.rest"><td class="eq">O<sub>rest</sub><span class="rid">E.rest</span></td><td class="w">Rest in the frame of the observer</td><td class="eq">‖k<sub>ext</sub>‖ = 0</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.rest<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.rest
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> docs/internal-spaces/charge-new.html#row-E.rest · at home Depends also names: Modes.kext<details><summary>The sixteen lines</summary><pre class="rec">ID              = E.rest
 TYPE            = predicate
 DOMAIN          = one wave in K<sub>obs</sub>
 CODOMAIN        = {true, false}
@@ -3509,13 +3509,13 @@ SOURCE          = site df3f7d2 · docs/internal-spaces/charge.html#waves (Charge
 PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
-IMPORT          = docs/internal-spaces/charge-new.html#row-E.rest
+IMPORT          = docs/internal-spaces/charge-new.html#row-E.rest · at home Depends also names: Modes.kext
 SYM             = O<sub>rest</sub></pre></details></td></tr>
 </tbody></table>
 <h3 id="imported">3.5 Imported</h3>
 <table class="obj ns"><thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">Rule</th><th scope="col">Unit</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead><tbody>
 <tr id="row-Geometry.observer"><td class="eq">K<sub>obs</sub><span class="rid">Geometry.observer</span></td><td class="w">Reporting observer</td><td class="eq">K<sub>obs</sub> = the reporting observer of one calculation</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.observer
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.observer
 TYPE            = observer
 DOMAIN          = one observer for one calculation
 CODOMAIN        = K<sub>obs</sub>
@@ -3532,9 +3532,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = K<sub>obs</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.region"><td class="eq">ℬ<sub>causal</sub>(K<sub>obs</sub>)<span class="rid">Geometry.region</span></td><td class="w">Causal region</td><td class="eq">ℬ<sub>causal</sub>(K<sub>obs</sub>) = the finite region inside the causal boundary of K<sub>obs</sub> · the boundary is the actual one of that observer, ∂B<sub>P</sub> with P = K<sub>obs</sub> (Geometry.causal_boundary) · each use declares it, together with the sampling rule</td><td class="w">m</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.causal_boundary">O<sub>∂B</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.observer">K<sub>obs</sub></a>, <a href="#row-Geometry.event">X</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.region
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.causal_boundary">O<sub>∂B</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.observer">K<sub>obs</sub></a>, <a href="#row-Geometry.event">X</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.region
 TYPE            = region of events
 DOMAIN          = K<sub>obs</sub>
 CODOMAIN        = finite region of M₃ × M₁
@@ -3551,9 +3551,9 @@ PROOF           = unknown
 FIXED_BY        = the boundary data of K<sub>obs</sub> for the use: the boundary and the sampling rule; no line gives either
 TESTS           = none
 SYM             = ℬ<sub>causal</sub>(K<sub>obs</sub>)
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.causal_boundary"><td class="eq">O<sub>∂B</sub><span class="rid">Geometry.causal_boundary</span></td><td class="w">The causal boundary</td><td class="eq">∂B<sub>P</sub> = {(x, t) : E<sub>P</sub>(x, t) = E<sub>min</sub>(P)}, ∀P · ∫<sub>(x, t)</sub><sup>P</sup> (𝐅·d𝐫/E + ∂<sub>t</sub> ln 𝓈 dt) = ln(E<sub>sent</sub>/E<sub>min</sub>(P)), ∀(x, t) ∈ ∂B<sub>P</sub>, ∀P</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.observer">K<sub>obs</sub></a>, <a href="#row-Geometry.region">ℬ<sub>causal</sub>(K<sub>obs</sub>)</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.causal_boundary
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.observer">K<sub>obs</sub></a>, <a href="#row-Geometry.region">ℬ<sub>causal</sub>(K<sub>obs</sub>)</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.causal_boundary
 TYPE            = predicate
 DOMAIN          = every observer P · letters: ∂B<sub>P</sub>: P’s own causal boundary · E<sub>P</sub>(x, t), E<sub>sent</sub>: the energy that arrives at P from (x, t), whenever it arrives, and the energy it was sent with · E<sub>min</sub>(P): the least energy that P can take in, as someone at rest at P’s place reads it · ∫<sub>(x, t)</sub><sup>P</sup>: added up along the way of the light from (x, t) to P · d𝐫, dt: the distance and the time of each piece of the way · 𝐅·d𝐫/E: the force that holds a body at rest there, for each joule the body has there · 𝓈(x, t): the scale: the length of a ruler at rest at x that lies along the way
 CODOMAIN        = {true, false}
@@ -3570,9 +3570,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = O<sub>∂B</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.c0"><td class="eq">c₀<span class="rid">Geometry.c0</span></td><td class="w">Speed convention</td><td class="eq">c₀ = C = 299792458</td><td class="w">m/s</td><td class="eq">299792458, exact</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.c0
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.c0
 TYPE            = real scalar
 DOMAIN          = none: a constant
 CODOMAIN        = (0, ∞)
@@ -3590,9 +3590,9 @@ FIXED_BY        = not applicable
 TESTS           = none
 CALC            = 299792458.0
 SYM             = c₀
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.event"><td class="eq">X<span class="rid">Geometry.event</span></td><td class="w">Event</td><td class="eq">X = (X⁰, X¹, X², X³) = (c₀t, x, y, z)</td><td class="w">m</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.c0">c₀</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.event
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.c0">c₀</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.event
 TYPE            = vector
 DOMAIN          = M₃ × M₁
 CODOMAIN        = ℝ⁴
@@ -3609,9 +3609,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = X
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.U1"><td class="eq">U(1)<span class="rid">Geometry.U1</span></td><td class="w">Circle group</td><td class="eq">U(1) = {u ∈ ℂ : |u| = 1}</td><td class="w">1</td><td class="eq">{u ∈ ℂ : |u| = 1}</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.U1
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.U1
 TYPE            = set
 DOMAIN          = none: a set
 CODOMAIN        = subset of ℂ
@@ -3628,9 +3628,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = U(1)
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.I2"><td class="eq">I₂<span class="rid">Geometry.I2</span></td><td class="w">Identity of size two</td><td class="eq">I₂ = [1 0; 0 1]</td><td class="w">1</td><td class="eq">[1 0; 0 1]</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.I2
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.I2
 TYPE            = matrix
 DOMAIN          = none: a constant
 CODOMAIN        = ℂ<sup>2×2</sup>
@@ -3648,9 +3648,9 @@ FIXED_BY        = not applicable
 TESTS           = none
 CALC            = eye(2)
 SYM             = I₂
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.I3"><td class="eq">I₃<span class="rid">Geometry.I3</span></td><td class="w">Identity of size three</td><td class="eq">I₃ = [1 0 0; 0 1 0; 0 0 1]</td><td class="w">1</td><td class="eq">[1 0 0; 0 1 0; 0 0 1]</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.I3
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.I3
 TYPE            = matrix
 DOMAIN          = none: a constant
 CODOMAIN        = ℂ<sup>3×3</sup>
@@ -3668,9 +3668,9 @@ FIXED_BY        = not applicable
 TESTS           = none
 CALC            = eye(3)
 SYM             = I₃
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.SU2"><td class="eq">SU(2)<span class="rid">Geometry.SU2</span></td><td class="w">Spin group</td><td class="eq">SU(2) = {A ∈ ℂ<sup>2×2</sup> : A<sup>†</sup>A = I₂, det A = 1}</td><td class="w">1</td><td class="eq">{A ∈ ℂ<sup>2×2</sup> : A<sup>†</sup>A = I₂, det A = 1}</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.I2">I₂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.SU2
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.I2">I₂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.SU2
 TYPE            = set
 DOMAIN          = none: a set
 CODOMAIN        = subset of ℂ<sup>2×2</sup>
@@ -3687,9 +3687,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = SU(2)
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.SU3"><td class="eq">SU(3)<span class="rid">Geometry.SU3</span></td><td class="w">Color group</td><td class="eq">SU(3) = {A ∈ ℂ<sup>3×3</sup> : A<sup>†</sup>A = I₃, det A = 1}</td><td class="w">1</td><td class="eq">{A ∈ ℂ<sup>3×3</sup> : A<sup>†</sup>A = I₃, det A = 1}</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.SU3
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.SU3
 TYPE            = set
 DOMAIN          = none: a set
 CODOMAIN        = subset of ℂ<sup>3×3</sup>
@@ -3706,9 +3706,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = SU(3)
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.cover"><td class="eq">G<span class="rid">Geometry.cover</span></td><td class="w">Cover group</td><td class="eq">G = U(1) × SU(2) × SU(3) · (u, S, V)(u′, S′, V′) = (uu′, SS′, VV′)</td><td class="w">1</td><td class="eq">U(1) × SU(2) × SU(3)</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.U1">U(1)</a>, <a href="#row-Geometry.SU2">SU(2)</a>, <a href="#row-Geometry.SU3">SU(3)</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.cover
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.U1">U(1)</a>, <a href="#row-Geometry.SU2">SU(2)</a>, <a href="#row-Geometry.SU3">SU(3)</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.cover
 TYPE            = set
 DOMAIN          = none: a set
 CODOMAIN        = group
@@ -3725,9 +3725,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = G
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.point"><td class="eq">g<span class="rid">Geometry.point</span></td><td class="w">Point of the cover</td><td class="eq">g = (u, S, V) ∈ G</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.cover">G</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.point
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.cover">G</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.point
 TYPE            = group element
 DOMAIN          = G
 CODOMAIN        = G
@@ -3744,9 +3744,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = g
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.zeta"><td class="eq">ζ<span class="rid">Geometry.zeta</span></td><td class="w">Third root of one</td><td class="eq">ζ = e<sup>2πi/3</sup> = (−1 + i√3)/2 · ζ³ = 1</td><td class="w">1</td><td class="eq">(−1 + i√3)/2</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.zeta
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.zeta
 TYPE            = complex scalar
 DOMAIN          = none: a constant
 CODOMAIN        = U(1)
@@ -3764,9 +3764,9 @@ FIXED_BY        = not applicable
 TESTS           = T01
 CALC            = exp(2*pi*I/3)
 SYM             = ζ
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.p"><td class="eq">p<span class="rid">Geometry.p</span></td><td class="w">Charge third</td><td class="eq">p ∈ {−1, 0, 1}</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.p
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.p
 TYPE            = integer
 DOMAIN          = {−1, 0, 1}
 CODOMAIN        = {−1, 0, 1}
@@ -3785,9 +3785,9 @@ TESTS           = none
 PRIM            = true
 SAMPLE          = [-1, 0, 1]
 SYM             = p
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.r"><td class="eq">r<span class="rid">Geometry.r</span></td><td class="w">Spin third</td><td class="eq">r ∈ {−1, 0, 1}</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.r
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.r
 TYPE            = integer
 DOMAIN          = {−1, 0, 1}
 CODOMAIN        = {−1, 0, 1}
@@ -3806,9 +3806,9 @@ TESTS           = none
 PRIM            = true
 SAMPLE          = [-1, 0, 1]
 SYM             = r
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.D"><td class="eq">D<sub>r</sub><span class="rid">Geometry.D</span></td><td class="w">Spin part of a return</td><td class="eq">D<sub>r</sub> = diag(ζ<sup>r</sup>, ζ<sup>−r</sup>)</td><td class="w">1</td><td class="eq">diag(ζ<sup>r</sup>, ζ<sup>−r</sup>)</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.r">r</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.D
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.r">r</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.D
 TYPE            = matrix
 DOMAIN          = r ∈ {−1, 0, 1}
 CODOMAIN        = SU(2)
@@ -3826,9 +3826,9 @@ FIXED_BY        = not applicable
 TESTS           = T01a, T01b
 CALC            = diag(array([Geometry_zeta**Geometry_r, Geometry_zeta**(-Geometry_r)]))
 SYM             = D<sub>r</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.h_u"><td class="eq">(h<sub>pr</sub>)<sub>E</sub><span class="rid">Geometry.h_u</span></td><td class="w">Charge part of a return</td><td class="eq">(h<sub>pr</sub>)<sub>E</sub> = ζ<sup>p</sup></td><td class="w">1</td><td class="eq">ζ<sup>p</sup></td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.p">p</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_u
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.p">p</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_u
 TYPE            = complex scalar
 DOMAIN          = p ∈ {−1, 0, 1}
 CODOMAIN        = U(1)
@@ -3846,9 +3846,9 @@ FIXED_BY        = not applicable
 TESTS           = T01a, T01b
 CALC            = Geometry_zeta**Geometry_p
 SYM             = (h<sub>pr</sub>)<sub>E</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.h_V"><td class="eq">(h<sub>pr</sub>)<sub>C</sub><span class="rid">Geometry.h_V</span></td><td class="w">Color part of a return</td><td class="eq">(h<sub>pr</sub>)<sub>C</sub> = ζ<sup>p+r</sup> I₃</td><td class="w">1</td><td class="eq">ζ<sup>p+r</sup> I₃</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.p">p</a>, <a href="#row-Geometry.r">r</a>, <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_V
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.p">p</a>, <a href="#row-Geometry.r">r</a>, <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_V
 TYPE            = matrix
 DOMAIN          = p, r ∈ {−1, 0, 1}
 CODOMAIN        = SU(3)
@@ -3866,9 +3866,9 @@ FIXED_BY        = not applicable
 TESTS           = T01a, T01b
 CALC            = Geometry_zeta**(Geometry_p + Geometry_r)*Geometry_I3
 SYM             = (h<sub>pr</sub>)<sub>C</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.h"><td class="eq">h<sub>pr</sub><span class="rid">Geometry.h</span></td><td class="w">Return element</td><td class="eq">h<sub>pr</sub> = (ζ<sup>p</sup>, D<sub>r</sub>, ζ<sup>p+r</sup> I₃)</td><td class="w">1</td><td class="eq">(ζ<sup>p</sup>, D<sub>r</sub>, ζ<sup>p+r</sup> I₃)</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h_u">(h<sub>pr</sub>)<sub>E</sub></a>, <a href="#row-Geometry.D">D<sub>r</sub></a>, <a href="#row-Geometry.h_V">(h<sub>pr</sub>)<sub>C</sub></a>, <a href="#row-Geometry.cover">G</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h_u">(h<sub>pr</sub>)<sub>E</sub></a>, <a href="#row-Geometry.D">D<sub>r</sub></a>, <a href="#row-Geometry.h_V">(h<sub>pr</sub>)<sub>C</sub></a>, <a href="#row-Geometry.cover">G</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h
 TYPE            = group element
 DOMAIN          = p, r ∈ {−1, 0, 1}
 CODOMAIN        = G
@@ -3885,9 +3885,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = h<sub>pr</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.H"><td class="eq">H<span class="rid">Geometry.H</span></td><td class="w">Return group</td><td class="eq">H = {h<sub>pr</sub> : p, r ∈ {−1, 0, 1}} ⊂ G</td><td class="w">1</td><td class="eq">{h<sub>pr</sub> : p, r ∈ {−1, 0, 1}}</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h">h<sub>pr</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.H
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h">h<sub>pr</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.H
 TYPE            = set
 DOMAIN          = none: a set
 CODOMAIN        = subgroup of G
@@ -3904,9 +3904,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = H
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.h_E"><td class="eq">h<sub>E</sub><span class="rid">Geometry.h_E</span></td><td class="w">Charge and color return</td><td class="eq">h<sub>E</sub> = h<sub>10</sub> = (ζ, I₂, ζI₃)</td><td class="w">1</td><td class="eq">(ζ, I₂, ζI₃)</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h">h<sub>pr</sub></a>, <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.I2">I₂</a>, <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_E
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h">h<sub>pr</sub></a>, <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.I2">I₂</a>, <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_E
 TYPE            = element of U(1)×SU(2)×SU(3), written as a diagonal 1+2+3 block matrix
 DOMAIN          = none: a constant
 CODOMAIN        = H
@@ -3925,9 +3925,9 @@ TESTS           = none
 CALC            = diag(array([Geometry_zeta, 1, 1, Geometry_zeta, Geometry_zeta, Geometry_zeta]))
 USES_ONLY_IN_RULE = Geometry.h, Geometry.I2, Geometry.I3
 SYM             = h<sub>E</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.h_S"><td class="eq">h<sub>S</sub><span class="rid">Geometry.h_S</span></td><td class="w">Spin and color return</td><td class="eq">h<sub>S</sub> = h<sub>01</sub> = (1, diag(ζ, ζ⁻¹), ζI₃)</td><td class="w">1</td><td class="eq">(1, diag(ζ, ζ⁻¹), ζI₃)</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h">h<sub>pr</sub></a>, <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_S
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h">h<sub>pr</sub></a>, <a href="#row-Geometry.zeta">ζ</a>, <a href="#row-Geometry.I3">I₃</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_S
 TYPE            = element of U(1)×SU(2)×SU(3), written as a diagonal 1+2+3 block matrix
 DOMAIN          = none: a constant
 CODOMAIN        = H
@@ -3946,9 +3946,9 @@ TESTS           = none
 CALC            = diag(array([1, Geometry_zeta, 1/Geometry_zeta, Geometry_zeta, Geometry_zeta, Geometry_zeta]))
 USES_ONLY_IN_RULE = Geometry.h, Geometry.I3
 SYM             = h<sub>S</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.color_turn"><td class="eq">O<sub>ζ</sub><span class="rid">Geometry.color_turn</span></td><td class="w">The linked turns</td><td class="eq">ζ = exp(2πi/3) · h<sub>E</sub> = (ζ, I₂, ζI₃) · h<sub>S</sub> = (1, diag(ζ, ζ⁻¹), ζI₃) · H = ⟨h<sub>E</sub>, h<sub>S</sub>⟩</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h_E">h<sub>E</sub></a>, <a href="#row-Geometry.h_S">h<sub>S</sub></a>, <a href="#row-Geometry.H">H</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.color_turn
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h_E">h<sub>E</sub></a>, <a href="#row-Geometry.h_S">h<sub>S</sub></a>, <a href="#row-Geometry.H">H</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.color_turn
 TYPE            = predicate
 DOMAIN          = none: one statement
 CODOMAIN        = {true, false}
@@ -3965,9 +3965,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = O<sub>ζ</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.action"><td class="eq">(X, g) ↦ (X, gh)<span class="rid">Geometry.action</span></td><td class="w">Right action</td><td class="eq">(X, g) ↦ (X, gh), h ∈ H · (X, (u, S, V)) ↦ (X, (ζ<sup>p</sup>u, S D<sub>r</sub>, ζ<sup>p+r</sup>V)) · (X, [gh]) = (X, [g]) ∈ 𝔾, ∀(X, g), ∀h ∈ H</td><td class="w">1</td><td class="eq">(X, (ζ<sup>p</sup>u, S D<sub>r</sub>, ζ<sup>p+r</sup>V))</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.right_turns">O<sub>H</sub></a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.h">h<sub>pr</sub></a>, <a href="#row-Geometry.H">H</a>, <a href="#row-Geometry.class">[g]</a>, <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.action
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.right_turns">O<sub>H</sub></a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.h">h<sub>pr</sub></a>, <a href="#row-Geometry.H">H</a>, <a href="#row-Geometry.class">[g]</a>, <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.action
 TYPE            = map
 DOMAIN          = (X, g) ∈ (M₃ × M₁) × G, h = h<sub>pr</sub> ∈ H
 CODOMAIN        = (M₃ × M₁) × G
@@ -3984,9 +3984,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = (X, g) ↦ (X, gh)
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.right_turns"><td class="eq">O<sub>H</sub><span class="rid">Geometry.right_turns</span></td><td class="w">Side of the linked turns</td><td class="eq">(z, S, U) = (ζz, S, ζU) = (z, S·diag(ζ, ζ⁻¹), ζU), ∀(z, S, U)</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.action">(X, g) ↦ (X, gh)</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.right_turns
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.action">(X, g) ↦ (X, gh)</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.right_turns
 TYPE            = predicate
 DOMAIN          = every point (z, S, U)
 CODOMAIN        = {true, false}
@@ -4003,9 +4003,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = O<sub>H</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.class"><td class="eq">[g]<span class="rid">Geometry.class</span></td><td class="w">Class of a point</td><td class="eq">[g] = {gh : h ∈ H} · π : G → G/H, π(g) = [g] · π(gh<sub>pr</sub>) = π(g)</td><td class="w">1</td><td class="eq">{gh : h ∈ H}</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.H">H</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.class
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.H">H</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.class
 TYPE            = set
 DOMAIN          = g ∈ G
 CODOMAIN        = G/H
@@ -4022,9 +4022,9 @@ PROOF           = GeometryPremise.lean, Premise.Geometry.N9a_classes (the classe
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = [g]
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.space"><td class="eq">𝔾 = M₃ × M₁ × 𝕂<span class="rid">Geometry.space</span></td><td class="w">The Geometry</td><td class="eq">𝔾 = M₃ × M₁ × 𝕂, 𝕂 = [U(1) × SU(2) × SU(3)]/H, 3 + 1 + 1 + 3 + 8 = 16</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.cover">G</a>, <a href="#row-Geometry.H">H</a>, <a href="#row-Geometry.class">[g]</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.space
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.cover">G</a>, <a href="#row-Geometry.H">H</a>, <a href="#row-Geometry.class">[g]</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.space
 TYPE            = predicate
 DOMAIN          = none: one statement
 CODOMAIN        = {true, false}
@@ -4041,9 +4041,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = 𝔾 = M₃ × M₁ × 𝕂
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.participant"><td class="eq">Y<sub>i</sub><span class="rid">Geometry.participant</span></td><td class="w">One participant</td><td class="eq">Y<sub>i</sub> = (X<sub>i</sub>, [g<sub>i</sub>]) = (Ct<sub>i</sub>, x<sub>i</sub>, y<sub>i</sub>, z<sub>i</sub>, [exp(iθ<sub>i</sub>), S<sub>i</sub>, U<sub>i</sub>]) · 4 + 1 + 3 + 8 = 16</td><td class="w longunit">m for the event, rad for the angles</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.root">O<sub>𝔾</sub></a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise), <a href="#row-Geometry.right_turns">O<sub>H</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a>, <a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.point">g</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.participant
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.root">O<sub>𝔾</sub></a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise), <a href="#row-Geometry.right_turns">O<sub>H</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a>, <a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.point">g</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.participant
 TYPE            = point of the 16 directions
 DOMAIN          = i = 1, …, N_p participants
 CODOMAIN        = 𝔾
@@ -4060,9 +4060,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = Y<sub>i</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.root"><td class="eq">O<sub>𝔾</sub><span class="rid">Geometry.root</span></td><td class="w">A wave on the product space</td><td class="eq">Ψ<sub>a</sub> : 𝔾 → 𝓗, ∀a</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a>, <a href="#row-Geometry.participants">Ψ</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.root
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a>, <a href="#row-Geometry.participants">Ψ</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.root
 TYPE            = predicate
 DOMAIN          = every wave Ψ<sub>a</sub>
 CODOMAIN        = {true, false}
@@ -4079,9 +4079,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = O<sub>𝔾</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.participants"><td class="eq">Ψ<span class="rid">Geometry.participants</span></td><td class="w">Joint wave</td><td class="eq">Ψ = Ψ(Y₁, …, Y<sub>N_p</sub>), Y<sub>i</sub> = (X<sub>i</sub>, [g<sub>i</sub>]), each participant its own argument</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.root">O<sub>𝔾</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.participants
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.root">O<sub>𝔾</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.participants
 TYPE            = function
 DOMAIN          = 𝔾 × … × 𝔾, N_p factors
 CODOMAIN        = ℂ
@@ -4098,9 +4098,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = Ψ
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.index"><td class="eq">I<span class="rid">Geometry.index</span></td><td class="w">Direction index</td><td class="eq">I = 0, …, 15 · external: 0, …, 3 · E: 4 · S: 5, 6, 7 · C: 8, …, 15</td><td class="w">1</td><td class="eq">{0, …, 15}</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.index
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.index
 TYPE            = index set
 DOMAIN          = none: a set
 CODOMAIN        = {0, …, 15}
@@ -4117,9 +4117,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = I
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.dim"><td class="eq">dim 𝔾<span class="rid">Geometry.dim</span></td><td class="w">Number of directions</td><td class="eq">dim 𝔾 = 4 + 1 + 3 + 8 = 16</td><td class="w">1</td><td class="eq">16</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.index">I</a>, <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.dim
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise), <a href="#row-Geometry.color_turn">O<sub>ζ</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.index">I</a>, <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.dim
 TYPE            = integer
 DOMAIN          = none: a constant
 CODOMAIN        = ℕ
@@ -4138,9 +4138,9 @@ TESTS           = T01
 CALC            = 4 + 1 + 3 + 8
 USES_ONLY_IN_RULE = Geometry.index, Geometry.space
 SYM             = dim 𝔾
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.scalar"><td class="eq">Ψ(gh) = Ψ(g)<span class="rid">Geometry.scalar</span></td><td class="w">Scalar return</td><td class="eq">Ψ(…, g<sub>i</sub>h<sub>pr</sub>, …) = Ψ(…, g<sub>i</sub>, …), for each participant i and all p, r ∈ {−1, 0, 1}</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.participants">Ψ</a>, <a href="#row-Geometry.h">h<sub>pr</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.scalar
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.participants">Ψ</a>, <a href="#row-Geometry.h">h<sub>pr</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.scalar
 TYPE            = predicate
 DOMAIN          = Ψ, each participant i, h<sub>pr</sub> ∈ H
 CODOMAIN        = {true, false}
@@ -4157,9 +4157,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = Ψ(gh) = Ψ(g)
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.unit_matrix"><td class="eq">E<sub>ab</sub><span class="rid">Geometry.unit_matrix</span></td><td class="w">Unit matrix</td><td class="eq">(E<sub>ab</sub>)<sub>ij</sub> = δ<sub>ai</sub> δ<sub>bj</sub> · δ<sub>mn</sub> = 1 for m = n, 0 for m ≠ n · size 2 for spin, 3 for color</td><td class="w">1</td><td class="eq">(E<sub>ab</sub>)<sub>ij</sub> = δ<sub>ai</sub> δ<sub>bj</sub></td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.unit_matrix
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.unit_matrix
 TYPE            = matrix
 DOMAIN          = a, b, i, j ∈ {1, 2} for spin, {1, 2, 3} for color
 CODOMAIN        = ℂ<sup>2×2</sup> or ℂ<sup>3×3</sup>
@@ -4176,9 +4176,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = E<sub>ab</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.T_S"><td class="eq">T<sup>S</sup><sub>i</sub><span class="rid">Geometry.T_S</span></td><td class="w">Spin generators</td><td class="eq">T<sup>S</sup> = (X₁₂, Y₁₂, Z₁₂) · X<sub>ab</sub> = (E<sub>ab</sub> + E<sub>ba</sub>)/2 · Y<sub>ab</sub> = (E<sub>ab</sub> − E<sub>ba</sub>)/(2i) · Z₁₂ = (E₁₁ − E₂₂)/2</td><td class="w">1</td><td class="eq">[0 ½; ½ 0], [0 −i/2; i/2 0], [½ 0; 0 −½]</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.unit_matrix">E<sub>ab</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.T_S
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.unit_matrix">E<sub>ab</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.T_S
 TYPE            = matrix
 DOMAIN          = i ∈ {1, 2, 3}
 CODOMAIN        = ℂ<sup>2×2</sup>
@@ -4198,9 +4198,9 @@ CALC            = array([[[0,0.5],[0.5,0]], [[0,-0.5*I],[0.5*I,0]], [[0.5,0],[0,
 INDEX           = i: 1, 2, 3
 USES_ONLY_IN_RULE = Geometry.unit_matrix
 SYM             = T<sup>S</sup><sub>i</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.T_C"><td class="eq">T<sup>C</sup><sub>a</sub><span class="rid">Geometry.T_C</span></td><td class="w">Color generators</td><td class="eq">T<sup>C</sup> = (C₁, …, C₈) = (X₁₂, Y₁₂, Z₁₂, X₁₃, Y₁₃, X₂₃, Y₂₃, Z₈) · Z₈ = (E₁₁ + E₂₂ − 2E₃₃)/(2√3)</td><td class="w">1</td><td class="eq">the eight matrices of the rule, size 3</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.unit_matrix">E<sub>ab</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.T_C
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.unit_matrix">E<sub>ab</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.T_C
 TYPE            = matrix
 DOMAIN          = a ∈ {1, …, 8}
 CODOMAIN        = ℂ<sup>3×3</sup>
@@ -4220,9 +4220,9 @@ CALC            = array([[[0,0.5,0],[0.5,0,0],[0,0,0]], [[0,-0.5*I,0],[0.5*I,0,0
 INDEX           = a: 1, 2, 3, 4, 5, 6, 7, 8
 USES_ONLY_IN_RULE = Geometry.unit_matrix
 SYM             = T<sup>C</sup><sub>a</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.T_norm"><td class="eq">2 tr(T<sub>a</sub>T<sub>b</sub>) = δ<sub>ab</sub><span class="rid">Geometry.T_norm</span></td><td class="w">Size of the generators</td><td class="eq">T<sup>†</sup> = T · tr T = 0 · 2 tr(T<sub>a</sub>T<sub>b</sub>) = δ<sub>ab</sub> inside spin and inside color</td><td class="w">1</td><td class="eq">true</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.T_S">T<sup>S</sup><sub>i</sub></a>, <a href="#row-Geometry.T_C">T<sup>C</sup><sub>a</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.T_norm
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.T_S">T<sup>S</sup><sub>i</sub></a>, <a href="#row-Geometry.T_C">T<sup>C</sup><sub>a</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.T_norm
 TYPE            = predicate
 DOMAIN          = T ∈ T<sup>S</sup> or T ∈ T<sup>C</sup>
 CODOMAIN        = {true, false}
@@ -4239,9 +4239,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = 2 tr(T<sub>a</sub>T<sub>b</sub>) = δ<sub>ab</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.rotation"><td class="eq">rotation(g, T, α)<span class="rid">Geometry.rotation</span></td><td class="w">Turn by a generator</td><td class="eq">rotation(g, T, α) = g exp(iαT)</td><td class="w">α in rad</td><td class="eq">g exp(iαT)</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.T_S">T<sup>S</sup><sub>i</sub></a>, <a href="#row-Geometry.T_C">T<sup>C</sup><sub>a</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.rotation
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.T_S">T<sup>S</sup><sub>i</sub></a>, <a href="#row-Geometry.T_C">T<sup>C</sup><sub>a</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.rotation
 TYPE            = operator
 DOMAIN          = g ∈ G, T a generator, α ∈ ℝ
 CODOMAIN        = G
@@ -4258,9 +4258,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = rotation(g, T, α)
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.frame"><td class="eq">ω<sup>I</sup><span class="rid">Geometry.frame</span></td><td class="w">Invariant frame</td><td class="eq">ω⁰ = c₀dt · ω¹ = dx · ω² = dy · ω³ = dz · ω⁴ = −i u⁻¹du · S⁻¹dS = i ∑<sub>i=1</sub><sup>3</sup> T<sup>S</sup><sub>i</sub> ω<sup>4+i</sup> · V⁻¹dV = i ∑<sub>a=1</sub><sup>8</sup> T<sup>C</sup><sub>a</sub> ω<sup>7+a</sup></td><td class="w longunit">m for I = 0, …, 3 · rad for I = 4, …, 15</td><td class="eq">the sixteen one-forms of the rule</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.c0">c₀</a>, <a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.T_S">T<sup>S</sup><sub>i</sub></a>, <a href="#row-Geometry.T_C">T<sup>C</sup><sub>a</sub></a>, <a href="#row-Geometry.index">I</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.frame
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.c0">c₀</a>, <a href="#row-Geometry.event">X</a>, <a href="#row-Geometry.point">g</a>, <a href="#row-Geometry.T_S">T<sup>S</sup><sub>i</sub></a>, <a href="#row-Geometry.T_C">T<sup>C</sup><sub>a</sub></a>, <a href="#row-Geometry.index">I</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.frame
 TYPE            = one-forms
 DOMAIN          = I ∈ {0, …, 15}, at each (X, g)
 CODOMAIN        = one-forms on (M₃ × M₁) × G
@@ -4277,9 +4277,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = ω<sup>I</sup>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.dual"><td class="eq">∂<sub>I</sub><span class="rid">Geometry.dual</span></td><td class="w">Dual frame</td><td class="eq">ω<sup>I</sup>(∂<sub>J</sub>) = δ<sub>IJ</sub>, I, J = 0, …, 15</td><td class="w longunit">1/m for I = 0, …, 3 · 1/rad for I = 4, …, 15</td><td class="eq">the sixteen vector fields with ω<sup>I</sup>(∂<sub>J</sub>) = δ<sub>IJ</sub></td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.frame">ω<sup>I</sup></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.dual
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.frame">ω<sup>I</sup></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.dual
 TYPE            = vector fields
 DOMAIN          = I ∈ {0, …, 15}, at each (X, g)
 CODOMAIN        = vector fields on (M₃ × M₁) × G
@@ -4296,9 +4296,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = ∂<sub>I</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.metric"><td class="eq">g<sub>IJ</sub><span class="rid">Geometry.metric</span></td><td class="w">Metric</td><td class="eq">metric = ∑<sub>I,J=0</sub><sup>15</sup> g<sub>IJ</sub> ω<sup>I</sup> ⊗ ω<sup>J</sup> · g<sub>IJ</sub> = g<sub>JI</sub> · k<sub>IJ</sub> = −g<sub>IJ</sub>, I, J = 4, …, 15 · k = k<sup>T</sup> &gt; 0</td><td class="w longunit">1 for I, J ≤ 3 · m/rad for one index ≥ 4 · m²/rad² for both ≥ 4</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.frame">ω<sup>I</sup></a>, <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.metric
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.frame">ω<sup>I</sup></a>, <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.metric
 TYPE            = symmetric (0, 2) tensor
 DOMAIN          = each Y ∈ 𝔾 · letters: ω<sup>I</sup>: the row Geometry.frame · k<sub>IJ</sub>: the internal block with its sign turned, k<sup>T</sup> its transpose
 CODOMAIN        = symmetric 16 × 16 components g<sub>IJ</sub>
@@ -4315,9 +4315,9 @@ PROOF           = unknown
 FIXED_BY        = its 136 positions: the external block (Tensors, 3), the three radii (OG-D08), and the conditions Geometry.right_angles_ext, Geometry.right_angles_int, Geometry.equal_axes, Geometry.static (g<sub>0j</sub> = 0, j = 1, 2, 3)
 TESTS           = none
 SYM             = g<sub>IJ</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.right_angles_ext"><td class="eq">A<sub>ext</sub><span class="rid">Geometry.right_angles_ext</span></td><td class="w">Right angles to the internal spaces</td><td class="eq">dℓ² = dx² + dy² + dz² + dℓ<sub>in</sub>²</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.right_angles_ext
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.right_angles_ext
 TYPE            = predicate
 DOMAIN          = each Y ∈ 𝔾
 CODOMAIN        = {true, false}
@@ -4334,9 +4334,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = A<sub>ext</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.right_angles_int"><td class="eq">A<sub>int</sub><span class="rid">Geometry.right_angles_int</span></td><td class="w">Right angles between the internal spaces</td><td class="eq">dℓ<sub>in</sub>² = dℓ<sub>charge</sub>² + dℓ<sub>spin</sub>² + dℓ<sub>color</sub>²</td><td class="w">1</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.right_angles_int
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.right_angles_int
 TYPE            = predicate
 DOMAIN          = each Y ∈ 𝔾
 CODOMAIN        = {true, false}
@@ -4353,9 +4353,9 @@ PROOF           = unknown
 FIXED_BY        = a proof or a disproof of CONJECTURE.RIGHT_ANGLES
 TESTS           = none
 SYM             = A<sub>int</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.D_fixed"><td class="eq">D<sub>fixed</sub><span class="rid">Geometry.D_fixed</span></td><td class="w">Domain of the fixed radii</td><td class="eq">D<sub>fixed</sub> ⊆ 𝔾 = the points Y over which the use holds R<sub>E</sub>, R<sub>S</sub> and R<sub>C</sub> constant</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.D_fixed
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.space">𝔾 = M₃ × M₁ × 𝕂</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.D_fixed
 TYPE            = set
 DOMAIN          = none: a set
 CODOMAIN        = subset of 𝔾
@@ -4372,9 +4372,9 @@ PROOF           = unknown
 FIXED_BY        = the use that selects the fixed-radius model
 TESTS           = none
 SYM             = D<sub>fixed</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.fixed_radii"><td class="eq">A<sub>R</sub><span class="rid">Geometry.fixed_radii</span></td><td class="w">Fixed radii</td><td class="eq">R<sub>E</sub>(Y) = R<sub>E</sub>(Y′) = R<sub>E</sub> &gt; 0 · R<sub>S</sub>(Y) = R<sub>S</sub>(Y′) = R<sub>S</sub> &gt; 0 · R<sub>C</sub>(Y) = R<sub>C</sub>(Y′) = R<sub>C</sub> &gt; 0, ∀Y, Y′ ∈ D<sub>fixed</sub></td><td class="w">1</td><td class="eq">true by the postulate</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-C.radius">R<sub>C</sub></a>, <a href="#row-Geometry.D_fixed">D<sub>fixed</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.fixed_radii
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-C.radius">R<sub>C</sub></a>, <a href="#row-Geometry.D_fixed">D<sub>fixed</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.fixed_radii
 TYPE            = predicate
 DOMAIN          = Y, Y′ ∈ D<sub>fixed</sub>
 CODOMAIN        = {true, false}
@@ -4391,9 +4391,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = A<sub>R</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.equal_axes"><td class="eq">A<sub>=</sub><span class="rid">Geometry.equal_axes</span></td><td class="w">Equal axes inside spin and inside color</td><td class="eq">k<sub>mn</sub> = R<sub>S</sub>² δ<sub>mn</sub>, m, n = 5, 6, 7 · k<sub>ab</sub> = R<sub>C</sub>² δ<sub>ab</sub>, a, b = 8, …, 15</td><td class="w">1</td><td class="eq">true by the convention</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a>, <a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-C.radius">R<sub>C</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.equal_axes
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a>, <a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-C.radius">R<sub>C</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.equal_axes
 TYPE            = predicate
 DOMAIN          = each Y ∈ 𝔾
 CODOMAIN        = {true, false}
@@ -4410,9 +4410,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = A<sub>=</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.signature"><td class="eq">O<sub>sig</sub><span class="rid">Geometry.signature</span></td><td class="w">Static block metric</td><td class="eq">g₁₆ = diag(f², −h, −k) · f(𝐱) &gt; 0, h(𝐱) &gt; 0, k(ξ) &gt; 0</td><td class="w">1</td><td class="eq">supplied by each use</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.signature
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.metric">g<sub>IJ</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.signature
 TYPE            = predicate
 DOMAIN          = each Y ∈ 𝔾
 CODOMAIN        = {true, false}
@@ -4429,9 +4429,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = O<sub>sig</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
-<tr id="row-Geometry.s"><td class="eq">s<span class="rid">Geometry.s</span></td><td class="w">Spin radius over charge radius</td><td class="eq">s = R<sub>S</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0</td><td class="w">1</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.s
+FROM            = Geometry, revision 11</pre></details></td></tr>
+<tr id="row-Geometry.s"><td class="eq">s<span class="rid">Geometry.s</span></td><td class="w">Spin radius over charge radius</td><td class="eq">s = R<sub>S</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0 · s and u<sub>C</sub> are restricted together by the row Geometry.no_shared_frequency: α + β/s² + γ/u<sub>C</sub>² ≠ 0, ∀(α, β, γ) ∈ ℤ³, (α, β, γ) ≠ (0, 0, 0)</td><td class="w">1</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.s
 TYPE            = real scalar
 DOMAIN          = (0, ∞)
 CODOMAIN        = (0, ∞)
@@ -4439,20 +4439,20 @@ UNIT            = 1
 FRAME           = K<sub>obs</sub>; invariant frame (ω<sup>0</sup>, …, ω<sup>15</sup>); angles in rad
 ROLE            = definition
 REQUIRES        = Geometry.three_radii
-RULE            = s = R<sub>S</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0
+RULE            = s = R<sub>S</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0 · s and u<sub>C</sub> are restricted together by the row Geometry.no_shared_frequency: α + β/s² + γ/u<sub>C</sub>² ≠ 0, ∀(α, β, γ) ∈ ℤ³, (α, β, γ) ≠ (0, 0, 0)
 VALUE           = unknown
 STATUS          = unknown
 DEPENDS         = none
-SOURCE          = site df3f7d2 · docs/housekeeping/premises.html#GEOMETRY.THREE_RADII · site df3f7d2 · docs/lean-proofs/11.1_the_geometry.html#lengths · #tbd
+SOURCE          = site df3f7d2 · docs/housekeeping/premises.html#GEOMETRY.THREE_RADII · site df3f7d2 · docs/lean-proofs/11.1_the_geometry.html#lengths · #tbd · site 5138cbb · docs/housekeeping/premises.html#GEOMETRY.THREE_RADII, line 141 (The two ratios are restricted by the row The frequencies of one internal space cannot inhabit another) · in the two ratios: the row’s own step, the line of Geometry.no_shared_frequency times R<sub>E</sub>²/C²
 PROOF           = unknown
-FIXED_BY        = OG-D08: a reading that is sensitive to spin and independent of the charge reading, for example α = ℓ<sub>E+S</sub>/L<sub>E</sub>: s = √(9α² − 1)/2
+FIXED_BY        = OG-D08: a reading that is sensitive to spin and independent of the charge reading, for example the ratio ℓ<sub>E+S</sub>/L<sub>E</sub>: s = √(9(ℓ<sub>E+S</sub>/L<sub>E</sub>)² − 1)/2
 TESTS           = T19
 PRIM            = true
 SAMPLE          = [0.3, 3.0]
 SYM             = s
-FROM            = Geometry, revision 10</pre></details></td></tr>
-<tr id="row-Geometry.u_C"><td class="eq">u<sub>C</sub><span class="rid">Geometry.u_C</span></td><td class="w">Color radius over charge radius</td><td class="eq">u<sub>C</sub> = R<sub>C</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0</td><td class="w">1</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.u_C
+FROM            = Geometry, revision 11</pre></details></td></tr>
+<tr id="row-Geometry.u_C"><td class="eq">u<sub>C</sub><span class="rid">Geometry.u_C</span></td><td class="w">Color radius over charge radius</td><td class="eq">u<sub>C</sub> = R<sub>C</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0 · s and u<sub>C</sub> are restricted together by the row Geometry.no_shared_frequency: α + β/s² + γ/u<sub>C</sub>² ≠ 0, ∀(α, β, γ) ∈ ℤ³, (α, β, γ) ≠ (0, 0, 0)</td><td class="w">1</td><td class="eq">unknown</td><td class="w">unknown</td></tr>
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> <a href="#row-Geometry.three_radii">O<sub>R</sub></a> (premise) &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.u_C
 TYPE            = real scalar
 DOMAIN          = (0, ∞)
 CODOMAIN        = (0, ∞)
@@ -4460,20 +4460,20 @@ UNIT            = 1
 FRAME           = K<sub>obs</sub>; invariant frame (ω<sup>0</sup>, …, ω<sup>15</sup>); angles in rad
 ROLE            = definition
 REQUIRES        = Geometry.three_radii
-RULE            = u<sub>C</sub> = R<sub>C</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0
+RULE            = u<sub>C</sub> = R<sub>C</sub>/R<sub>E</sub> · R<sub>E</sub> &gt; 0 · s and u<sub>C</sub> are restricted together by the row Geometry.no_shared_frequency: α + β/s² + γ/u<sub>C</sub>² ≠ 0, ∀(α, β, γ) ∈ ℤ³, (α, β, γ) ≠ (0, 0, 0)
 VALUE           = unknown
 STATUS          = unknown
 DEPENDS         = none
-SOURCE          = site df3f7d2 · docs/housekeeping/premises.html#GEOMETRY.THREE_RADII · site df3f7d2 · docs/lean-proofs/11.1_the_geometry.html#lengths · #tbd
+SOURCE          = site df3f7d2 · docs/housekeeping/premises.html#GEOMETRY.THREE_RADII · site df3f7d2 · docs/lean-proofs/11.1_the_geometry.html#lengths · #tbd · site 5138cbb · docs/housekeeping/premises.html#GEOMETRY.THREE_RADII, line 141 (The two ratios are restricted by the row The frequencies of one internal space cannot inhabit another) · in the two ratios: the row’s own step, the line of Geometry.no_shared_frequency times R<sub>E</sub>²/C²
 PROOF           = unknown
 FIXED_BY        = OG-D08: a reading that is sensitive to color and independent of the charge reading, for example δ = ℓ<sub>E+C</sub>/L<sub>E</sub>: u<sub>C</sub> = √((9δ² − 1)/12)
 TESTS           = T19, W1
 PRIM            = true
 SAMPLE          = [0.3, 3.0]
 SYM             = u<sub>C</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.three_radii"><td class="eq">O<sub>R</sub><span class="rid">Geometry.three_radii</span></td><td class="w">The three radii</td><td class="eq">(R<sub>charge</sub>, R<sub>spin</sub>, R<sub>color</sub>) = R<sub>charge</sub> · (1, μ₁, μ₂), R<sub>charge</sub>, μ₁, μ₂ ∈ (0, ∞)</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-Geometry.s">s</a>, <a href="#row-Geometry.u_C">u<sub>C</sub></a>, <a href="#row-Geometry.no_shared_frequency">O<sub>𝔽</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.three_radii
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-Geometry.s">s</a>, <a href="#row-Geometry.u_C">u<sub>C</sub></a>, <a href="#row-Geometry.no_shared_frequency">O<sub>𝔽</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.three_radii
 TYPE            = predicate
 DOMAIN          = none: one statement · letters: R<sub>charge</sub> = R<sub>E</sub>, R<sub>spin</sub> = R<sub>S</sub>, R<sub>color</sub> = R<sub>C</sub>: the size of each internal space, measured as C times the time that the wave needs for one radius · μ₁ = s, μ₂ = u<sub>C</sub>: two ratios, R<sub>S</sub>/R<sub>E</sub> and R<sub>C</sub>/R<sub>E</sub>
 CODOMAIN        = {true, false}
@@ -4490,9 +4490,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = O<sub>R</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.no_shared_frequency"><td class="eq">O<sub>𝔽</sub><span class="rid">Geometry.no_shared_frequency</span></td><td class="w">No shared frequency</td><td class="eq">𝔽<sub>charge</sub> ∩ 𝔽<sub>spin</sub> = ∅, 𝔽<sub>charge</sub> ∩ 𝔽<sub>color</sub> = ∅, 𝔽<sub>spin</sub> ∩ 𝔽<sub>color</sub> = ∅ · α/T<sub>charge</sub>² + β/T<sub>spin</sub>² + γ/T<sub>color</sub>² ≠ 0, ∀(α, β, γ) ∈ ℤ³, (α, β, γ) ≠ (0, 0, 0) · 𝔽<sub>charge</sub> = {n/T<sub>charge</sub> : n = 1, 2, …}, 𝔽<sub>spin</sub> = {(j + ½)/T<sub>spin</sub> : 2j = 0, 1, 2, …}, 𝔽<sub>color</sub> = {√(c₂ + 1)/T<sub>color</sub>}</td><td class="w">1</td><td class="eq">true by the premise</td><td class="w">supplied</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-Geometry.s">s</a>, <a href="#row-Geometry.u_C">u<sub>C</sub></a>, <a href="#row-Geometry.c0">c₀</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.no_shared_frequency
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-E.radius">R<sub>E</sub></a>, <a href="#row-Geometry.s">s</a>, <a href="#row-Geometry.u_C">u<sub>C</sub></a>, <a href="#row-Geometry.c0">c₀</a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.no_shared_frequency
 TYPE            = predicate
 DOMAIN          = none: one statement · letters: 𝔽<sub>s</sub>: the allowable frequencies of the space s; the frequency 0 in charge is left out here · T<sub>charge</sub> = R<sub>E</sub>/C, T<sub>spin</sub> = R<sub>S</sub>/C, T<sub>color</sub> = R<sub>C</sub>/C: the time the wave needs there for one radius · n, j, c₂ = 𝒞₂(a, b<sub>C</sub>): the turns around charge, the turning around spin and the color number · α, β, γ: whole numbers
 CODOMAIN        = {true, false}
@@ -4509,9 +4509,9 @@ PROOF           = unknown
 FIXED_BY        = not applicable
 TESTS           = none
 SYM             = O<sub>𝔽</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.h_P"><td class="eq">h<sub>P</sub><span class="rid">Geometry.h_P</span></td><td class="w">Planck constant</td><td class="eq">h<sub>P</sub> = 6.62607015 × 10⁻³⁴</td><td class="w">J s</td><td class="eq">6.62607015 × 10⁻³⁴, exact</td><td class="w">fixed</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_P
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> none &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.h_P
 TYPE            = real scalar
 DOMAIN          = none: a constant
 CODOMAIN        = (0, ∞)
@@ -4529,9 +4529,9 @@ FIXED_BY        = not applicable
 TESTS           = none
 CALC            = 6.62607015e-34
 SYM             = h<sub>P</sub>
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 <tr id="row-Geometry.hbar"><td class="eq">ℏ<span class="rid">Geometry.hbar</span></td><td class="w">Action unit</td><td class="eq">ℏ = h<sub>P</sub>/(2π)</td><td class="w">J s</td><td class="eq">h<sub>P</sub>/(2π) = 1.054571817… × 10⁻³⁴</td><td class="w">derived</td></tr>
-<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h_P">h<sub>P</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 10<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.hbar
+<tr class="sub"><td colspan="6"><span class="lab">Requires</span> true &nbsp;·&nbsp; <span class="lab">Depends</span> <a href="#row-Geometry.h_P">h<sub>P</sub></a> &nbsp;·&nbsp; <span class="lab">From</span> Geometry, revision 11<details><summary>The sixteen lines</summary><pre class="rec">ID              = Geometry.hbar
 TYPE            = real scalar
 DOMAIN          = none: a constant
 CODOMAIN        = (0, ∞)
@@ -4549,7 +4549,7 @@ FIXED_BY        = not applicable
 TESTS           = none
 CALC            = Geometry_h_P/(2*pi)
 SYM             = ℏ
-FROM            = Geometry, revision 10</pre></details></td></tr>
+FROM            = Geometry, revision 11</pre></details></td></tr>
 </tbody></table>
 <h2 id="construction">4. Construction</h2>
 <a id="packet"></a><h3 id="grp-packet">4.1 The packet</h3>
@@ -8038,7 +8038,7 @@ SYM             = 𝒢<sub>AB</sub>, gauge wave</pre></details></td></tr>
 <h3 id="imported-unknowns">6.2 Imported unknowns</h3>
 <table class="obj ns"><thead><tr><th scope="col">Symbol</th><th scope="col">Range</th><th scope="col">Unit</th><th scope="col">Value</th><th scope="col">Fixed by</th><th scope="col">Needed by</th></tr></thead><tbody>
 <tr><td class="eq"><a href="#row-E.radius">R<sub>E</sub></a><span class="rid">E.radius</span></td><td class="eq">(0, ∞)</td><td class="w">m/rad</td><td class="eq">unknown</td><td class="w">OG-D08, by one of three ways: the circumference (E.radius_from_period) · three paired paths (E.period_from_paths) · under D1, the rest frequency Ω₃ (E.radius_from_frequency)</td><td class="eq"><a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-C.radius">R<sub>C</sub></a>, <a href="#row-Modes.k0sq">k₀²</a>, <a href="#row-Modes.mu">μ</a>, <a href="#row-Modes.Omega_rest">Ω</a>, <a href="#row-E.T0">T₀</a>, <a href="#row-G.reference_energy">ℏ/T₀</a>, <a href="#row-G.ref_length">𝒢<sup>ref</sup><sub>AB</sub>/(ρ<sub>A</sub>ρ<sub>B</sub>)</a></td></tr>
-<tr><td class="eq"><a href="#row-Geometry.s">s</a><span class="rid">Geometry.s</span></td><td class="eq">(0, ∞)</td><td class="w">1</td><td class="eq">unknown</td><td class="w">OG-D08: a reading that is sensitive to spin and independent of the charge reading, for example α = ℓ<sub>E+S</sub>/L<sub>E</sub>: s = √(9α² − 1)/2</td><td class="eq"><a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-Modes.k0sq">k₀²</a>, <a href="#row-Modes.mu">μ</a>, <a href="#row-Modes.Omega_rest">Ω</a>, <a href="#row-G.ref_length">𝒢<sup>ref</sup><sub>AB</sub>/(ρ<sub>A</sub>ρ<sub>B</sub>)</a></td></tr>
+<tr><td class="eq"><a href="#row-Geometry.s">s</a><span class="rid">Geometry.s</span></td><td class="eq">(0, ∞)</td><td class="w">1</td><td class="eq">unknown</td><td class="w">OG-D08: a reading that is sensitive to spin and independent of the charge reading, for example the ratio ℓ<sub>E+S</sub>/L<sub>E</sub>: s = √(9(ℓ<sub>E+S</sub>/L<sub>E</sub>)² − 1)/2</td><td class="eq"><a href="#row-S.radius">R<sub>S</sub></a>, <a href="#row-Modes.k0sq">k₀²</a>, <a href="#row-Modes.mu">μ</a>, <a href="#row-Modes.Omega_rest">Ω</a>, <a href="#row-G.ref_length">𝒢<sup>ref</sup><sub>AB</sub>/(ρ<sub>A</sub>ρ<sub>B</sub>)</a></td></tr>
 <tr><td class="eq"><a href="#row-Geometry.u_C">u<sub>C</sub></a><span class="rid">Geometry.u_C</span></td><td class="eq">(0, ∞)</td><td class="w">1</td><td class="eq">unknown</td><td class="w">OG-D08: a reading that is sensitive to color and independent of the charge reading, for example δ = ℓ<sub>E+C</sub>/L<sub>E</sub>: u<sub>C</sub> = √((9δ² − 1)/12)</td><td class="eq"><a href="#row-C.radius">R<sub>C</sub></a>, <a href="#row-Modes.k0sq">k₀²</a>, <a href="#row-Modes.mu">μ</a>, <a href="#row-Modes.Omega_rest">Ω</a>, <a href="#row-G.ref_length">𝒢<sup>ref</sup><sub>AB</sub>/(ρ<sub>A</sub>ρ<sub>B</sub>)</a></td></tr>
 </tbody></table>
 <h3 id="derived">6.3 Derived unknowns</h3>
@@ -8122,12 +8122,12 @@ SYM             = 𝒢<sub>AB</sub>, gauge wave</pre></details></td></tr>
 <tr><td class="w">M13</td><td class="w">a value is given to the phase comparison on one local patch, where the other filling need not exist</td><td class="w">yes</td></tr>
 </tbody></table>
 <h3 id="acceptance">7.3 Acceptance</h3>
-<p class="ns-note">T21 PASS / FAIL / BLOCKED and scope = PASS (T21: G rows revision 23, Geometry revision 10, reference revision 13; site revision df3f7d2deb50bfa87c56bb1b00da61ef5301e686)</p>
+<p class="ns-note">T21 PASS / FAIL / BLOCKED and scope = PASS (T21: G rows revision 24, Geometry revision 11, reference revision 13; site revision df3f7d2deb50bfa87c56bb1b00da61ef5301e686)</p>
 <h3 id="versions">7.4 Versions and proofs</h3>
 <table class="obj ns"><tbody>
 <tr><th scope="row">Object</th><td class="w">G</td></tr>
-<tr><th scope="row">Revision</th><td class="w">23</td></tr>
-<tr><th scope="row">Imports</th><td class="w">Geometry, revision 10</td></tr>
+<tr><th scope="row">Revision</th><td class="w">24</td></tr>
+<tr><th scope="row">Imports</th><td class="w">Geometry, revision 11</td></tr>
 <tr><th scope="row">Frozen site revision</th><td class="w">df3f7d2deb50bfa87c56bb1b00da61ef5301e686</td></tr>
 <tr><th scope="row">Proofs</th><td class="w">unknown<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def HasCharge (the file's n is minus this page's); statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def HasSpinLabel: for all p and β, ψ(turnSpin β p) = exp(−iκβ/2)·ψ(p), so the label of the file is minus this κ; that κ = 2m<sub>R</sub> has no declaration there; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean, lines 309–312), theorem T3: Ω = 2πf and E = Ω · N · h/(2π) give E = N · h · f; that E = ΩQ is a hypothesis there; statement read 31 Dec 2026, not compiled in this run<br>InternalSpaces.lean (site df3f7d2, docs/internal-spaces/lean), def ζ and theorem F4 (ζ³ = 1, ζ ≠ 1, ζ<sup>k</sup> = 1 ⇔ 3 ∣ k); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean (site df3f7d2, docs/lean-proofs/lean), theorem N9c_formula, its first part (the spin part of the return h<sub>pr</sub>, for every r); statement read 31 Dec 2026, not compiled in this run<br>GeometryPremise.lean, Premise.Geometry.N9a_classes (the classes of the right action); statement read 31 Dec 2026, not compiled in this run</td></tr>
 <tr><th scope="row">T20</th><td class="w">PASS</td></tr>
